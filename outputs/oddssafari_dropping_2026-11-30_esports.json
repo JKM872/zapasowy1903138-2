@@ -1,0 +1,364 @@
+{
+  "meta": {
+    "generated_at": "2026-11-30T08:35:32.173394+01:00",
+    "target_date": "2026-11-30",
+    "filter": {
+      "min_odds": 1.35,
+      "max_odds": 2.5,
+      "per_sport_range": true
+    },
+    "totals": {
+      "events": 3,
+      "qualified": 2
+    },
+    "enrichment_status_counts": {
+      "enriched": 2,
+      "resolve_failed": 0,
+      "process_match_error": 0
+    },
+    "skip_reason_counts": {
+      "odds_out_of_range": 1
+    },
+    "odds_change_counts": {
+      "down": 0,
+      "up": 0,
+      "flat": 1,
+      "new": 2
+    },
+    "elapsed_seconds": 15.2,
+    "dry_run": false
+  },
+  "events": [
+    {
+      "league": "CS2 - Journey",
+      "match_url": "https://www.oddssafari.com/matches/e-sports/cs2-journey/inner-circle-vs-nexus-gaming/24586282?MarketTypeID=1201",
+      "match_id": "24586282",
+      "sport_slug": "e-sports",
+      "sport": "esports",
+      "home_team": "Inner Circle",
+      "away_team": "Nexus Gaming",
+      "event_date": "02/12",
+      "event_time": "11:00",
+      "outcome": "2",
+      "open_odds": 4.4,
+      "current_odds": 2.5,
+      "drop_pct": 43.0,
+      "max_odds": 2.6,
+      "sport_page_id": "120",
+      "notes": [],
+      "qualifies": true,
+      "skip_reason": null,
+      "dropped_outcome": "2",
+      "focus_team": "away",
+      "away_team_focus": true,
+      "odds_change": {
+        "prev_odds": 2.49,
+        "prev_seen_at": "2026-11-23T07:03:43+00:00",
+        "current_odds": 2.5,
+        "change_pct": 0.4,
+        "direction": "flat",
+        "runs_seen": 2,
+        "first_odds": 2.49,
+        "first_seen_at": "2026-11-23T07:03:43+00:00",
+        "change_from_first_pct": 0.4
+      },
+      "enrichment_status": "enriched",
+      "livesport_url": null,
+      "livesport_confidence": 0.0,
+      "enrichment": {
+        "home_team": "Inner Circle Esports",
+        "away_team": "Nexus",
+        "sport": "esports",
+        "league": "ROG Journey Group C",
+        "match_time": "11:00",
+        "home_odds": null,
+        "away_odds": 2.5,
+        "sofascore_event_id": 17579800,
+        "form_source": "sofascore_api",
+        "home_form": [
+          "L",
+          "L",
+          "W",
+          "L",
+          "L"
+        ],
+        "home_form_overall": [
+          "L",
+          "L",
+          "W",
+          "L",
+          "L"
+        ],
+        "away_form": [
+          "L",
+          "L",
+          "W",
+          "W",
+          "W"
+        ],
+        "away_form_overall": [
+          "L",
+          "L",
+          "W",
+          "W",
+          "W"
+        ],
+        "h2h_count": 1,
+        "home_wins_in_h2h_last5": 1,
+        "away_wins_in_h2h_last5": 0,
+        "win_rate": 0.0,
+        "form_advantage": true
+      },
+      "enrichment_error": null
+    },
+    {
+      "league": "CS2 - United21",
+      "match_url": "https://www.oddssafari.com/matches/e-sports/cs2-united21/pcific-vs-state-esport/28366158?MarketTypeID=1201",
+      "match_id": "28366158",
+      "sport_slug": "e-sports",
+      "sport": "esports",
+      "home_team": "PCIFIC",
+      "away_team": "STATE Esport",
+      "event_date": "30/11",
+      "event_time": "09:00",
+      "outcome": "1",
+      "open_odds": 3.0,
+      "current_odds": 2.31,
+      "drop_pct": 23.0,
+      "max_odds": 2.4,
+      "sport_page_id": "120",
+      "notes": [],
+      "qualifies": true,
+      "skip_reason": null,
+      "dropped_outcome": "1",
+      "focus_team": "home",
+      "away_team_focus": false,
+      "enrichment_status": "enriched",
+      "livesport_url": null,
+      "livesport_confidence": 0.0,
+      "enrichment": {
+        "home_team": "S2G Esports",
+        "away_team": "PCIFIC",
+        "sport": "esports",
+        "league": "TCL Playoffs",
+        "match_time": "09:00",
+        "home_odds": 2.31,
+        "away_odds": null,
+        "sofascore_event_id": 15502151,
+        "form_source": "sofascore_api",
+        "home_form": [
+          "L",
+          "W",
+          "W",
+          "L",
+          "L"
+        ],
+        "home_form_overall": [
+          "L",
+          "W",
+          "W",
+          "L",
+          "L"
+        ],
+        "away_form": [
+          "L",
+          "W",
+          "L",
+          "L",
+          "W"
+        ],
+        "away_form_overall": [
+          "L",
+          "W",
+          "L",
+          "L",
+          "W"
+        ],
+        "h2h_count": 1,
+        "home_wins_in_h2h_last5": 1,
+        "away_wins_in_h2h_last5": 0,
+        "win_rate": 1.0,
+        "form_advantage": false
+      },
+      "enrichment_error": null
+    },
+    {
+      "league": "CS2 - Journey",
+      "match_url": "https://www.oddssafari.com/matches/e-sports/cs2-journey/b8-vs-pure/24586283?MarketTypeID=1201",
+      "match_id": "24586283",
+      "sport_slug": "e-sports",
+      "sport": "esports",
+      "home_team": "B8",
+      "away_team": "PURE",
+      "event_date": "01/12",
+      "event_time": "11:00",
+      "outcome": "2",
+      "open_odds": 4.9,
+      "current_odds": 4.27,
+      "drop_pct": 13.0,
+      "max_odds": 4.4,
+      "sport_page_id": "120",
+      "notes": [],
+      "qualifies": false,
+      "skip_reason": "odds_out_of_range",
+      "dropped_outcome": "2",
+      "focus_team": "away",
+      "away_team_focus": true
+    }
+  ],
+  "qualified": [
+    {
+      "league": "CS2 - Journey",
+      "match_url": "https://www.oddssafari.com/matches/e-sports/cs2-journey/inner-circle-vs-nexus-gaming/24586282?MarketTypeID=1201",
+      "match_id": "24586282",
+      "sport_slug": "e-sports",
+      "sport": "esports",
+      "home_team": "Inner Circle",
+      "away_team": "Nexus Gaming",
+      "event_date": "02/12",
+      "event_time": "11:00",
+      "outcome": "2",
+      "open_odds": 4.4,
+      "current_odds": 2.5,
+      "drop_pct": 43.0,
+      "max_odds": 2.6,
+      "sport_page_id": "120",
+      "notes": [],
+      "qualifies": true,
+      "skip_reason": null,
+      "dropped_outcome": "2",
+      "focus_team": "away",
+      "away_team_focus": true,
+      "odds_change": {
+        "prev_odds": 2.49,
+        "prev_seen_at": "2026-11-23T07:03:43+00:00",
+        "current_odds": 2.5,
+        "change_pct": 0.4,
+        "direction": "flat",
+        "runs_seen": 2,
+        "first_odds": 2.49,
+        "first_seen_at": "2026-11-23T07:03:43+00:00",
+        "change_from_first_pct": 0.4
+      },
+      "enrichment_status": "enriched",
+      "livesport_url": null,
+      "livesport_confidence": 0.0,
+      "enrichment": {
+        "home_team": "Inner Circle Esports",
+        "away_team": "Nexus",
+        "sport": "esports",
+        "league": "ROG Journey Group C",
+        "match_time": "11:00",
+        "home_odds": null,
+        "away_odds": 2.5,
+        "sofascore_event_id": 17579800,
+        "form_source": "sofascore_api",
+        "home_form": [
+          "L",
+          "L",
+          "W",
+          "L",
+          "L"
+        ],
+        "home_form_overall": [
+          "L",
+          "L",
+          "W",
+          "L",
+          "L"
+        ],
+        "away_form": [
+          "L",
+          "L",
+          "W",
+          "W",
+          "W"
+        ],
+        "away_form_overall": [
+          "L",
+          "L",
+          "W",
+          "W",
+          "W"
+        ],
+        "h2h_count": 1,
+        "home_wins_in_h2h_last5": 1,
+        "away_wins_in_h2h_last5": 0,
+        "win_rate": 0.0,
+        "form_advantage": true
+      },
+      "enrichment_error": null
+    },
+    {
+      "league": "CS2 - United21",
+      "match_url": "https://www.oddssafari.com/matches/e-sports/cs2-united21/pcific-vs-state-esport/28366158?MarketTypeID=1201",
+      "match_id": "28366158",
+      "sport_slug": "e-sports",
+      "sport": "esports",
+      "home_team": "PCIFIC",
+      "away_team": "STATE Esport",
+      "event_date": "30/11",
+      "event_time": "09:00",
+      "outcome": "1",
+      "open_odds": 3.0,
+      "current_odds": 2.31,
+      "drop_pct": 23.0,
+      "max_odds": 2.4,
+      "sport_page_id": "120",
+      "notes": [],
+      "qualifies": true,
+      "skip_reason": null,
+      "dropped_outcome": "1",
+      "focus_team": "home",
+      "away_team_focus": false,
+      "enrichment_status": "enriched",
+      "livesport_url": null,
+      "livesport_confidence": 0.0,
+      "enrichment": {
+        "home_team": "S2G Esports",
+        "away_team": "PCIFIC",
+        "sport": "esports",
+        "league": "TCL Playoffs",
+        "match_time": "09:00",
+        "home_odds": 2.31,
+        "away_odds": null,
+        "sofascore_event_id": 15502151,
+        "form_source": "sofascore_api",
+        "home_form": [
+          "L",
+          "W",
+          "W",
+          "L",
+          "L"
+        ],
+        "home_form_overall": [
+          "L",
+          "W",
+          "W",
+          "L",
+          "L"
+        ],
+        "away_form": [
+          "L",
+          "W",
+          "L",
+          "L",
+          "W"
+        ],
+        "away_form_overall": [
+          "L",
+          "W",
+          "L",
+          "L",
+          "W"
+        ],
+        "h2h_count": 1,
+        "home_wins_in_h2h_last5": 1,
+        "away_wins_in_h2h_last5": 0,
+        "win_rate": 1.0,
+        "form_advantage": false
+      },
+      "enrichment_error": null
+    }
+  ]
+}
