@@ -2,7 +2,7 @@
   "date": "2026-12-01",
   "sport": "tennis",
   "source": "forebet",
-  "generatedAt": "2026-12-01T17:04:41.233607+00:00",
+  "generatedAt": "2026-12-01T17:31:10.330325+00:00",
   "matches": [
     {
       "homeTeam": "J. C. Martin Manzano",
@@ -2072,10 +2072,10 @@
         }
       },
       "ai": {
-        "prediction": "Błąd API (po 6 modelach)",
-        "confidence": 0,
-        "recommendation": "SKIP",
-        "reasoning": "404 models/gemini-1.5-flash-8b is not found for API version v1beta, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods."
+        "prediction": "C. Hemery is expected to secure a victory over K. Miyoshi, driven by a significant edge in recent overall form and strong backing from both statistical models and the betting market.",
+        "confidence": 72,
+        "recommendation": "MEDIUM",
+        "reasoning": "Although K. Miyoshi holds a 1-0 head-to-head advantage, this single data point is outweighed by the substantial disparity in recent form, where Hemery rates 4.0/10 compared to Miyoshi's 2.0/10. The absence of specific venue-specific data for both players introduces uncertainty, but the general home advantage in tennis typically favors the local player. Bookmaker odds of 1.6 for Hemery imply a 62.5% probability of winning, which aligns closely with the Forebet prediction of 59%, indicating market confidence in the home side. The 87% fan vote further supports the narrative that Hemery is the clear favorite despite the historical H2H result."
       },
       "scoring": {
         "pick": "1",
@@ -2820,10 +2820,10 @@
         }
       },
       "ai": {
-        "prediction": "The home player is likely to edge out a win, buoyed by the bookmaker odds (1.75 vs 1.95) and a 52% forebet probability, despite the opponent’s superior recent form.",
-        "confidence": 60,
+        "prediction": "W. Falkowska is expected to secure the victory due to her significantly superior recent form and the only head-to-head advantage, despite the slight home favorite status in the odds.",
+        "confidence": 62,
         "recommendation": "MEDIUM",
-        "reasoning": "Head‑to‑head shows the away player has the only win (0‑1), but the home side enjoys a slight odds edge (1.75 implies 57% probability) and a 52% forebet win chance. Recent form is starkly different: Dencheva averages 2.0/10 while Falkowska averages 6.0/10, indicating the away player is in better shape. The fan vote (74% home) adds marginal support for the home side, yet the small odds spread and the away’s stronger form introduce uncertainty. Overall, the data lean toward a home win but with notable risk."
+        "reasoning": "The head-to-head record shows W. Falkowska holds the sole meeting win, giving her a psychological edge over R. Dencheva. Recent form metrics heavily favor Falkowska, who has a 6.0/10 rating compared to Dencheva's struggling 2.0/10, indicating a clear performance gap. Although the bookmaker odds (1.75 vs 1.95) and Forebet prediction (52%) slightly favor the home player, this appears to be a market bias toward the home venue rather than a reflection of current player quality. The absence of specific venue-specific form data for both players makes the home advantage difficult to quantify, leaving Falkowska's superior overall form as the primary driver. The 5-point form difference suggests Dencheva is likely to struggle against Falkowska's current level of play."
       },
       "scoring": {
         "pick": "1",
@@ -4522,7 +4522,7 @@
         "prediction": "K. Szymkowiak is heavily favored to win based on a significant recent form advantage (8.0 vs 4.0) and strong algorithmic support, despite the lack of specific venue data.",
         "confidence": 78,
         "recommendation": "MEDIUM",
-        "reasoning": "Although the head-to-head record shows L. Borg winning their only previous meeting, K. Szymkowiak's current form rating of 8.0 significantly outperforms Borg's 4.0, suggesting a recent performance gap. The Forebet model predicts a 96% probability for a home win, which aligns with the bookmaker odds of 1.7 for Szymkowiak, indicating a clear market favorite. However, the absence of specific home/away venue form data introduces a layer of uncertainty, as we cannot verify if Szymkowiak performs well at this specific location. The fan vote (61% for Borg) contradicts the statistical models, potentially reflecting public bias or recent narrative, but the quantitative data strongly favors the home player. The odds of 1.7 offer reasonable value given the 96% model confidence, though the single H2H loss serves as a minor cautionary note."
+        "reasoning": "The most compelling data point is the stark contrast in recent form, where Szymkowiak rates 8.0/10 compared to Borg's 4.0/10, suggesting a clear performance gap. Although the head-to-head record favors Borg (1-0), this is based on a single meeting and is likely outweighed by current momentum. The Forebet prediction of a 96% home win probability aligns with the bookmaker odds of 1.7 for Szymkowiak, indicating the market agrees on his superiority. However, the absence of venue-specific form data (N/A) introduces a slight uncertainty regarding how Szymkowiak performs specifically at home. The fan vote (61% for Borg) contradicts the statistical models, but historical data and form metrics are generally more reliable predictors than public sentiment in tennis."
       },
       "scoring": {
         "pick": "1",
@@ -5538,10 +5538,12 @@
       "source": "forebet",
       "matchUrl": "https://www.livesport.com/pl/mecz/tenis/kravchenko-georgii-4hA6NLxd/peniston-ryan-E7o4KyVI/?mid=M7cJqkXI",
       "forebetUrl": "https://www.forebet.com/en/tennis/matches/challenger-men/hersonissos-5/g-kravchenko-r-peniston/364484",
-      "qualifies": true,
-      "channelQualifies": true,
-      "emailQualifies": true,
-      "skipReasons": [],
+      "qualifies": false,
+      "channelQualifies": false,
+      "emailQualifies": false,
+      "skipReasons": [
+        "score_50.1<51.0"
+      ],
       "forebet": {
         "prediction": "1",
         "probability": 58.0,
@@ -5554,58 +5556,30 @@
         "gap": 16
       },
       "h2h": {
-        "total": 5,
-        "homeWins": 2,
-        "awayWins": 0,
-        "lastDate": "26.11.26",
-        "lastScore": "0-2",
-        "effectiveTotal": 2.0,
-        "homeWinsEff": 2.0,
-        "awayWinsEff": 0.0,
+        "total": 1,
+        "homeWins": 0,
+        "awayWins": 1,
+        "lastDate": "01.12.26",
+        "lastScore": "1-2",
+        "effectiveTotal": 1.0,
+        "homeWinsEff": 0.0,
+        "awayWinsEff": 1.0,
         "allStale": false,
         "meetings": [
           {
-            "date": "2026-11-26",
+            "date": "2026-12-01",
             "home": "Kravchenko G.",
-            "away": "Ovcharenko O.",
-            "score": "0-2",
-            "winner": "Ovcharenko O."
-          },
-          {
-            "date": "2026-11-23",
-            "home": "Kravchenko G.",
-            "away": "Vasami J.",
-            "score": "2-0",
-            "winner": "Kravchenko G."
-          },
-          {
-            "date": "2026-11-19",
-            "home": "Efstathiou M.",
-            "away": "Kravchenko G.",
-            "score": "2-0",
-            "winner": "Efstathiou M."
-          },
-          {
-            "date": "2026-11-18",
-            "home": "Longwe-Smit T.",
-            "away": "Kravchenko G.",
-            "score": "0-2",
-            "winner": "Kravchenko G."
-          },
-          {
-            "date": "2026-11-09",
-            "home": "Monday J.",
-            "away": "Kravchenko G.",
-            "score": "2-0",
-            "winner": "Monday J."
+            "away": "Peniston R.",
+            "score": "1-2",
+            "winner": "Peniston R."
           }
         ],
         "last": {
-          "date": "2026-11-26",
-          "score": "0-2",
-          "winner": "Ovcharenko O.",
+          "date": "2026-12-01",
+          "score": "1-2",
+          "winner": "Peniston R.",
           "home": "Kravchenko G.",
-          "away": "Ovcharenko O."
+          "away": "Peniston R."
         },
         "edge": {
           "team": "even",
@@ -5615,22 +5589,22 @@
           "record": "0-0-0",
           "even": true
         },
-        "line": "H2H: G. Kravchenko 0-0-0 (even) (last: 2026-11-26 Kravchenko G. 0-2 Ovcharenko O.)"
+        "line": "H2H: G. Kravchenko 0-0-0 (even) (last: 2026-12-01 Kravchenko G. 1-2 Peniston R.)"
       },
       "form": {
         "home": [
           "L",
-          "W",
           "L",
           "W",
-          "L"
-        ],
-        "away": [
-          "L",
-          "W",
-          "L",
           "L",
           "W"
+        ],
+        "away": [
+          "W",
+          "L",
+          "W",
+          "L",
+          "L"
         ],
         "homeAtHome": [],
         "awayAtAway": [],
@@ -5639,17 +5613,17 @@
         "surface": "hard",
         "homeSurface": [
           "L",
-          "W",
           "L",
           "W",
-          "L"
-        ],
-        "awaySurface": [
-          "L",
-          "W",
-          "L",
           "L",
           "W"
+        ],
+        "awaySurface": [
+          "W",
+          "L",
+          "W",
+          "L",
+          "L"
         ],
         "surfaceIsProxy": null,
         "source": null,
@@ -5663,17 +5637,17 @@
         "awaySeasonStart": null,
         "homeClean": [
           "L",
-          "W",
           "L",
           "W",
-          "L"
-        ],
-        "awayClean": [
-          "L",
-          "W",
-          "L",
           "L",
           "W"
+        ],
+        "awayClean": [
+          "W",
+          "L",
+          "W",
+          "L",
+          "L"
         ],
         "homeAtHomeClean": [],
         "awayAtAwayClean": [],
@@ -5724,13 +5698,12 @@
       },
       "scoring": {
         "pick": "1",
-        "prob": 53.6,
-        "ev": -0.115,
-        "edge": -7.0,
-        "sources": 7,
+        "prob": 50.1,
+        "ev": -0.173,
+        "edge": -10.5,
+        "sources": 6,
         "components": {
           "forebet": 0.58,
-          "h2h": 1.0,
           "form": 0.4,
           "opponent": 0.6,
           "surface": 0.4,
@@ -5749,9 +5722,9 @@
         "gemini_available": false,
         "odds_available": true,
         "form_available": true,
-        "h2h_count": 2,
+        "h2h_count": 1,
         "consensus_strength": "moderate",
-        "market_model_gap": -7.006,
+        "market_model_gap": -10.506,
         "skip_reason": null
       },
       "sidesReversed": false,
@@ -6350,10 +6323,10 @@
         }
       },
       "ai": {
-        "prediction": "Błąd API (po 6 modelach)",
-        "confidence": 0,
-        "recommendation": "SKIP",
-        "reasoning": "404 models/gemini-1.5-flash-8b is not found for API version v1beta, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods."
+        "prediction": "O. Paldanius is projected to secure a narrow victory at home, leveraging the slight statistical edge provided by the 51% win probability and favorable odds of 1.6.",
+        "confidence": 58,
+        "recommendation": "LOW",
+        "reasoning": "The head-to-head record is a significant negative for the home side, as O. Paldanius has lost the only previous meeting against I. Ivanov (0% home H2H win rate). However, I. Ivanov's superior recent form (6.0/10 vs 4.0/10) suggests he is currently in better condition, creating a conflict with the home advantage. The bookmaker odds (1.6 for Paldanius) imply a 62.5% implied probability, which is higher than the Forebet prediction of 51%, indicating the market may be overvaluing the home win. Given the lack of specific venue data and the contradictory signals between form and H2H, the edge for the home win is marginal and risky."
       },
       "scoring": {
         "pick": "1",
@@ -6975,7 +6948,7 @@
       "channelQualifies": false,
       "emailQualifies": false,
       "skipReasons": [
-        "kurs_ponizej_progu"
+        "kurs_faworyta_2.06>1.78"
       ],
       "forebet": {
         "prediction": "2",
@@ -7040,8 +7013,8 @@
       "seasonMatchCount": null,
       "earlySeason": false,
       "seasonFormConflict": false,
-      "staleModel": false,
-      "marketGapPp": -4.9,
+      "staleModel": true,
+      "marketGapPp": 21.6,
       "predictionGradeRaw": null,
       "sofascore": {
         "found": null,
@@ -7054,9 +7027,9 @@
         "skipReason": null
       },
       "odds": {
-        "home": 3.53,
+        "home": 1.781,
         "draw": null,
-        "away": 1.314,
+        "away": 2.06,
         "source": "pinnacle",
         "bookmaker": "Pinnacle",
         "note": null,
@@ -7074,13 +7047,13 @@
       },
       "scoring": {
         "pick": "2",
-        "prob": 71.4,
-        "ev": -0.062,
-        "edge": -4.7,
+        "prob": 59.9,
+        "ev": 0.234,
+        "edge": 11.3,
         "sources": 2,
         "components": {
           "forebet": 0.68,
-          "odds": 0.761
+          "odds": 0.485
         }
       },
       "predictionGrade": "D",
@@ -7096,7 +7069,7 @@
         "form_available": false,
         "h2h_count": 0,
         "consensus_strength": "weak",
-        "market_model_gap": -4.704,
+        "market_model_gap": 0.0,
         "skip_reason": null
       },
       "sidesReversed": false,
@@ -7264,10 +7237,10 @@
         }
       },
       "ai": {
-        "prediction": "L. Maxted will win at home, thanks to a dominant 8.0/10 recent form and a 58% home‑win probability from Forebet.",
-        "confidence": 88,
+        "prediction": "L. Maxted is the clear favorite to secure a victory, supported by a dominant head-to-head record and significantly superior recent form compared to C. Kingsley.",
+        "confidence": 78,
         "recommendation": "HIGH",
-        "reasoning": "The head‑to‑head record shows Maxted has already beaten Kingsley at home (1–0) and enjoys a 100% home win rate in their last meeting. His recent form score of 8.0/10 far outpaces Kingsley’s 4.0/10, indicating a clear performance gap. Bookmakers set odds of 1.5 for Maxted versus 2.4 for Kingsley, translating to implied probabilities of 66.7% and 41.7% respectively, which aligns with the Forebet forecast. Fan sentiment is overwhelmingly in favor of the home side (89% vs 11%), reinforcing the expectation of a home victory. Overall, the convergence of H2H advantage, superior form, favorable odds, and fan support makes the risk of an upset low."
+        "reasoning": "The head-to-head record shows L. Maxted has won 100% of previous meetings, establishing a psychological and tactical edge. Recent form metrics heavily favor Maxted with a score of 8.0/10, which is double Kingsley's 4.0/10, indicating a substantial performance gap. Bookmaker odds of 1.5 for Maxted imply a 66.7% probability of winning, which is higher than the Forebet prediction of 58%, suggesting the market may be slightly overvaluing the home advantage or underestimating the form disparity. The absence of specific venue-specific data introduces a minor variable, but the overall strength of the home player's recent performance mitigates this risk. The 89% fan vote further aligns with the statistical indicators, reinforcing the likelihood of a home win."
       },
       "scoring": {
         "pick": "1",
@@ -7526,7 +7499,7 @@
       "earlySeason": false,
       "seasonFormConflict": false,
       "staleModel": false,
-      "marketGapPp": -14.0,
+      "marketGapPp": -28.0,
       "predictionGradeRaw": null,
       "sofascore": {
         "found": null,
@@ -7539,11 +7512,11 @@
         "skipReason": null
       },
       "odds": {
-        "home": 3.73,
+        "home": 7.8,
         "draw": null,
-        "away": 1.309,
-        "source": "pinnacle",
-        "bookmaker": "Pinnacle",
+        "away": 1.06,
+        "source": "livesport_bulk",
+        "bookmaker": "Livesport (bukm. 1133)",
         "note": null,
         "forebet": {
           "home": 550.0,
@@ -7559,13 +7532,13 @@
       },
       "scoring": {
         "pick": "2",
-        "prob": 66.8,
-        "ev": -0.125,
-        "edge": -9.6,
+        "prob": 74.3,
+        "ev": -0.212,
+        "edge": -20.0,
         "sources": 2,
         "components": {
           "forebet": 0.6,
-          "odds": 0.764
+          "odds": 0.943
         }
       },
       "predictionGrade": "D",
@@ -7581,151 +7554,7 @@
         "form_available": false,
         "h2h_count": 0,
         "consensus_strength": "weak",
-        "market_model_gap": -9.594,
-        "skip_reason": null
-      },
-      "sidesReversed": false,
-      "oddsOrientationUnknown": false
-    },
-    {
-      "homeTeam": "F. Labrana",
-      "awayTeam": "L. Ayala",
-      "time": "16:00",
-      "kickoffUtc": null,
-      "kickoffSource": null,
-      "league": "ChQ",
-      "country": null,
-      "source": "forebet",
-      "matchUrl": null,
-      "forebetUrl": "https://www.forebet.com/en/tennis/matches/challenger-women/quito/f-labrana-l-ayala/364375",
-      "qualifies": false,
-      "channelQualifies": false,
-      "emailQualifies": false,
-      "skipReasons": [
-        "kurs_ponizej_progu",
-        "score_37.7<51.0",
-        "kurs_faworyta_26.48>1.03"
-      ],
-      "forebet": {
-        "prediction": "2",
-        "probability": 62.0,
-        "homeProb": 38,
-        "drawProb": null,
-        "awayProb": 62,
-        "exactScore": "0-2",
-        "avgGoals": 9.3,
-        "favorite": "away",
-        "gap": 24
-      },
-      "h2h": {
-        "total": 0,
-        "homeWins": 0,
-        "awayWins": 0,
-        "lastDate": null,
-        "lastScore": null,
-        "effectiveTotal": null,
-        "homeWinsEff": null,
-        "awayWinsEff": null,
-        "allStale": null,
-        "meetings": [],
-        "last": null,
-        "edge": null,
-        "line": "No previous meetings"
-      },
-      "form": {
-        "home": [],
-        "away": [],
-        "homeAtHome": [],
-        "awayAtAway": [],
-        "homeDated": [],
-        "awayDated": [],
-        "surface": null,
-        "homeSurface": null,
-        "awaySurface": null,
-        "surfaceIsProxy": null,
-        "source": null,
-        "homeSeason": null,
-        "awaySeason": null,
-        "homeAtHomeSeason": null,
-        "awayAtAwaySeason": null,
-        "homeSeasonMatches": null,
-        "awaySeasonMatches": null,
-        "homeSeasonStart": null,
-        "awaySeasonStart": null,
-        "homeClean": [],
-        "awayClean": [],
-        "homeAtHomeClean": [],
-        "awayAtAwayClean": [],
-        "homeCup": [],
-        "awayCup": [],
-        "homeCupCompetitions": [],
-        "awayCupCompetitions": [],
-        "homeCompetitions": [],
-        "awayCompetitions": [],
-        "friendliesExcluded": 0
-      },
-      "category": null,
-      "nationalFriendly": false,
-      "seasonMatchCount": null,
-      "earlySeason": false,
-      "seasonFormConflict": false,
-      "staleModel": true,
-      "marketGapPp": 58.2,
-      "predictionGradeRaw": null,
-      "sofascore": {
-        "found": null,
-        "votes": null,
-        "homeProb": null,
-        "awayProb": null,
-        "url": null,
-        "orientation": null,
-        "unavailable": null,
-        "skipReason": null
-      },
-      "odds": {
-        "home": 1.033,
-        "draw": null,
-        "away": 26.48,
-        "source": "pinnacle",
-        "bookmaker": "Pinnacle",
-        "note": null,
-        "forebet": {
-          "home": null,
-          "draw": null,
-          "away": null
-        }
-      },
-      "ai": {
-        "prediction": null,
-        "confidence": null,
-        "recommendation": null,
-        "reasoning": null
-      },
-      "scoring": {
-        "pick": "2",
-        "prob": 37.7,
-        "ev": 8.994,
-        "edge": 34.0,
-        "sources": 2,
-        "components": {
-          "forebet": 0.62,
-          "odds": 0.038
-        }
-      },
-      "predictionGrade": "D",
-      "dataQuality": {
-        "sources_available": 1,
-        "quality_score": 0.65,
-        "h2h_available": false,
-        "h2h_neutral": true,
-        "forebet_available": true,
-        "sofascore_available": false,
-        "gemini_available": false,
-        "odds_available": true,
-        "form_available": false,
-        "h2h_count": 0,
-        "consensus_strength": "weak",
-        "market_model_gap": 0.0,
+        "market_model_gap": -20.04,
         "skip_reason": null
       },
       "sidesReversed": false,
@@ -7901,10 +7730,10 @@
         }
       },
       "ai": {
-        "prediction": "Dickerson will win at home, leveraging his 2‑0 H2H advantage and superior recent form.",
-        "confidence": 70,
-        "recommendation": "SKIP",
-        "reasoning": "The head‑to‑head record shows Dickerson winning both encounters, giving him a 100 % home win rate. His recent form score of 4.0/10 contrasts sharply with Fernandez’s 0.0/10, indicating a clear performance gap. Forebet’s 57 % home win probability further supports the home advantage. Bookmaker odds are close (1.88 vs 1.83), but the slight edge for the home team and the overall data tilt the balance toward Dickerson. The risk remains that the odds and fan vote slightly favor Fernandez, and venue‑specific form data is missing."
+        "prediction": "R. Dickerson is expected to secure the victory, leveraging a perfect head-to-head record and a slight statistical edge in the model predictions.",
+        "confidence": 62,
+        "recommendation": "MEDIUM",
+        "reasoning": "The head-to-head record is decisive, with R. Dickerson holding a 2-0 advantage in their last two meetings, including a 100% win rate at home. While both players show poor recent overall form (4.0/10 for Dickerson vs 0.0/10 for Fernandez), the Forebet model favors the home side with a 57% probability, creating a 14-point edge over the away team. The bookmaker odds are nearly even (1.88 vs 1.83), suggesting the market views this as a tight contest, which introduces uncertainty despite the model's lean. The lack of specific venue-specific form data prevents a higher confidence rating, as we cannot verify if the home advantage is statistically significant beyond the H2H. Overall, the combination of historical dominance and the model's slight preference for the home team makes Dickerson the safer bet, though the close odds indicate a high-risk environment."
       },
       "scoring": {
         "pick": "1",
@@ -8303,10 +8132,10 @@
         }
       },
       "ai": {
-        "prediction": "Błąd API (po 6 modelach)",
-        "confidence": 0,
-        "recommendation": "SKIP",
-        "reasoning": "404 models/gemini-1.5-flash-8b is not found for API version v1beta, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods."
+        "prediction": "A. Ayeni is the clear favorite to win this match, supported by significantly better recent form and strong market consensus. The data indicates a high probability of an away victory despite the home player's single head-to-head win.",
+        "confidence": 78,
+        "recommendation": "HIGH",
+        "reasoning": "Although P. A. Saraiva Dos Santos holds a 100% head-to-head record (1-0), this sample size is too small to outweigh current performance metrics. A. Ayeni demonstrates superior recent form with a 2.0/10 rating compared to Saraiva's 4.0/10, suggesting better current consistency. The bookmaker odds heavily favor the away team at 1.40 versus 2.75 for the home player, reflecting a perceived 71% implied probability of an Ayeni win. This aligns with the Forebet prediction of a 51% away win chance and the fan vote, which shows 72% support for the away side. The lack of specific venue data for both players removes potential home advantage variables, making the form and odds the primary decision drivers."
       },
       "scoring": {
         "pick": "2",
@@ -8323,7 +8152,7 @@
           "odds": 0.714
         }
       },
-      "predictionGrade": "C",
+      "predictionGrade": "B",
       "dataQuality": {
         "sources_available": 4,
         "quality_score": 1.0,
@@ -8335,7 +8164,7 @@
         "odds_available": true,
         "form_available": true,
         "h2h_count": 1,
-        "consensus_strength": "moderate",
+        "consensus_strength": "strong",
         "market_model_gap": -32.429,
         "skip_reason": null
       },
@@ -8621,6 +8450,150 @@
         "h2h_count": 0,
         "consensus_strength": "weak",
         "market_model_gap": -17.054,
+        "skip_reason": null
+      },
+      "sidesReversed": false,
+      "oddsOrientationUnknown": false
+    },
+    {
+      "homeTeam": "F. Labrana",
+      "awayTeam": "L. Ayala",
+      "time": "16:00",
+      "kickoffUtc": null,
+      "kickoffSource": null,
+      "league": "ChQ",
+      "country": null,
+      "source": "forebet",
+      "matchUrl": null,
+      "forebetUrl": "https://www.forebet.com/en/tennis/matches/challenger-women/quito/f-labrana-l-ayala/364375",
+      "qualifies": false,
+      "channelQualifies": false,
+      "emailQualifies": false,
+      "skipReasons": [
+        "kurs_ponizej_progu",
+        "score_41.1<51.0",
+        "kurs_faworyta_8.50>1.05"
+      ],
+      "forebet": {
+        "prediction": "2",
+        "probability": 62.0,
+        "homeProb": 38,
+        "drawProb": null,
+        "awayProb": 62,
+        "exactScore": "0-2",
+        "avgGoals": 9.3,
+        "favorite": "away",
+        "gap": 24
+      },
+      "h2h": {
+        "total": 0,
+        "homeWins": 0,
+        "awayWins": 0,
+        "lastDate": null,
+        "lastScore": null,
+        "effectiveTotal": null,
+        "homeWinsEff": null,
+        "awayWinsEff": null,
+        "allStale": null,
+        "meetings": [],
+        "last": null,
+        "edge": null,
+        "line": "No previous meetings"
+      },
+      "form": {
+        "home": [],
+        "away": [],
+        "homeAtHome": [],
+        "awayAtAway": [],
+        "homeDated": [],
+        "awayDated": [],
+        "surface": null,
+        "homeSurface": null,
+        "awaySurface": null,
+        "surfaceIsProxy": null,
+        "source": null,
+        "homeSeason": null,
+        "awaySeason": null,
+        "homeAtHomeSeason": null,
+        "awayAtAwaySeason": null,
+        "homeSeasonMatches": null,
+        "awaySeasonMatches": null,
+        "homeSeasonStart": null,
+        "awaySeasonStart": null,
+        "homeClean": [],
+        "awayClean": [],
+        "homeAtHomeClean": [],
+        "awayAtAwayClean": [],
+        "homeCup": [],
+        "awayCup": [],
+        "homeCupCompetitions": [],
+        "awayCupCompetitions": [],
+        "homeCompetitions": [],
+        "awayCompetitions": [],
+        "friendliesExcluded": 0
+      },
+      "category": null,
+      "nationalFriendly": false,
+      "seasonMatchCount": null,
+      "earlySeason": false,
+      "seasonFormConflict": false,
+      "staleModel": true,
+      "marketGapPp": 51.0,
+      "predictionGradeRaw": null,
+      "sofascore": {
+        "found": null,
+        "votes": null,
+        "homeProb": null,
+        "awayProb": null,
+        "url": null,
+        "orientation": null,
+        "unavailable": null,
+        "skipReason": null
+      },
+      "odds": {
+        "home": 1.05,
+        "draw": null,
+        "away": 8.5,
+        "source": "livesport_bulk",
+        "bookmaker": "Livesport (bukm. 1133)",
+        "note": null,
+        "forebet": {
+          "home": null,
+          "draw": null,
+          "away": null
+        }
+      },
+      "ai": {
+        "prediction": null,
+        "confidence": null,
+        "recommendation": null,
+        "reasoning": null
+      },
+      "scoring": {
+        "pick": "2",
+        "prob": 41.1,
+        "ev": 2.491,
+        "edge": 29.3,
+        "sources": 2,
+        "components": {
+          "forebet": 0.62,
+          "odds": 0.118
+        }
+      },
+      "predictionGrade": "D",
+      "dataQuality": {
+        "sources_available": 1,
+        "quality_score": 0.65,
+        "h2h_available": false,
+        "h2h_neutral": true,
+        "forebet_available": true,
+        "sofascore_available": false,
+        "gemini_available": false,
+        "odds_available": true,
+        "form_available": false,
+        "h2h_count": 0,
+        "consensus_strength": "weak",
+        "market_model_gap": 0.0,
         "skip_reason": null
       },
       "sidesReversed": false,
@@ -9061,7 +9034,7 @@
       "league": null,
       "country": null,
       "source": "forebet",
-      "matchUrl": "https://www.livesport.com/pl/mecz/tenis/ambrogi-luciano-emanuel-zuhsTKYK/heredia-samuel-bs9auq6m/?mid=GfC9oj1e",
+      "matchUrl": null,
       "forebetUrl": "https://www.forebet.com/en/tennis/matches/challenger-men/bogota-2/l-e-ambrogi-s-heredia/364361",
       "qualifies": false,
       "channelQualifies": false,
@@ -9081,75 +9054,30 @@
         "gap": 52
       },
       "h2h": {
-        "total": 1,
-        "homeWins": 1,
+        "total": 0,
+        "homeWins": 0,
         "awayWins": 0,
-        "lastDate": "16.06.26",
-        "lastScore": "1-2",
-        "effectiveTotal": 1.0,
-        "homeWinsEff": 1.0,
-        "awayWinsEff": 0.0,
-        "allStale": false,
-        "meetings": [
-          {
-            "date": "2026-06-16",
-            "home": "Heredia S.",
-            "away": "Ambrogi L. E.",
-            "score": "1-2",
-            "winner": "Ambrogi L. E."
-          }
-        ],
-        "last": {
-          "date": "2026-06-16",
-          "score": "1-2",
-          "winner": "Ambrogi L. E.",
-          "home": "Heredia S.",
-          "away": "Ambrogi L. E."
-        },
-        "edge": {
-          "team": "even",
-          "wins": 0,
-          "draws": 0,
-          "losses": 0,
-          "record": "0-0-0",
-          "even": true
-        },
-        "line": "H2H: L. E. Ambrogi 0-0-0 (even) (last: 2026-06-16 Heredia S. 1-2 Ambrogi L. E.)"
+        "lastDate": null,
+        "lastScore": null,
+        "effectiveTotal": null,
+        "homeWinsEff": null,
+        "awayWinsEff": null,
+        "allStale": null,
+        "meetings": [],
+        "last": null,
+        "edge": null,
+        "line": "No previous meetings"
       },
       "form": {
-        "home": [
-          "W",
-          "L",
-          "W",
-          "W",
-          "L"
-        ],
-        "away": [
-          "L",
-          "W",
-          "W",
-          "L",
-          "L"
-        ],
+        "home": [],
+        "away": [],
         "homeAtHome": [],
         "awayAtAway": [],
         "homeDated": [],
         "awayDated": [],
-        "surface": "clay",
-        "homeSurface": [
-          "W",
-          "L",
-          "W",
-          "L",
-          "W"
-        ],
-        "awaySurface": [
-          "L",
-          "L",
-          "L",
-          "L",
-          "W"
-        ],
+        "surface": null,
+        "homeSurface": null,
+        "awaySurface": null,
         "surfaceIsProxy": null,
         "source": null,
         "homeSeason": null,
@@ -9160,20 +9088,8 @@
         "awaySeasonMatches": null,
         "homeSeasonStart": null,
         "awaySeasonStart": null,
-        "homeClean": [
-          "W",
-          "L",
-          "W",
-          "W",
-          "L"
-        ],
-        "awayClean": [
-          "L",
-          "W",
-          "W",
-          "L",
-          "L"
-        ],
+        "homeClean": [],
+        "awayClean": [],
         "homeAtHomeClean": [],
         "awayAtAwayClean": [],
         "homeCup": [],
@@ -9190,7 +9106,7 @@
       "earlySeason": false,
       "seasonFormConflict": false,
       "staleModel": false,
-      "marketGapPp": 6.4,
+      "marketGapPp": 1.6,
       "predictionGradeRaw": null,
       "sofascore": {
         "found": null,
@@ -9203,9 +9119,9 @@
         "skipReason": null
       },
       "odds": {
-        "home": 1.33,
+        "home": 1.298,
         "draw": null,
-        "away": 3.05,
+        "away": 3.77,
         "source": "pinnacle",
         "bookmaker": "Pinnacle",
         "note": null,
@@ -9223,300 +9139,13 @@
       },
       "scoring": {
         "pick": "1",
-        "prob": 64.3,
-        "ev": -0.145,
-        "edge": -10.9,
-        "sources": 5,
+        "prob": 76.4,
+        "ev": -0.008,
+        "edge": -0.6,
+        "sources": 2,
         "components": {
           "forebet": 0.76,
-          "form": 0.6,
-          "opponent": 0.6,
-          "surface": 0.6,
-          "odds": 0.752
-        }
-      },
-      "predictionGrade": "D",
-      "dataQuality": {
-        "sources_available": 2,
-        "quality_score": 0.75,
-        "h2h_available": true,
-        "h2h_neutral": false,
-        "forebet_available": true,
-        "sofascore_available": false,
-        "gemini_available": false,
-        "odds_available": true,
-        "form_available": true,
-        "h2h_count": 1,
-        "consensus_strength": "weak",
-        "market_model_gap": -10.888,
-        "skip_reason": null
-      },
-      "sidesReversed": false,
-      "oddsOrientationUnknown": false
-    },
-    {
-      "homeTeam": "G. Villanueva",
-      "awayTeam": "F. Aguilar Cardozo",
-      "time": "17:30",
-      "kickoffUtc": null,
-      "kickoffSource": null,
-      "league": null,
-      "country": null,
-      "source": "forebet",
-      "matchUrl": null,
-      "forebetUrl": "https://www.forebet.com/en/tennis/matches/challenger-men/temuco/g-villanueva-f-aguilar-cardozo/364369",
-      "qualifies": false,
-      "channelQualifies": false,
-      "emailQualifies": false,
-      "skipReasons": [
-        "kurs_ponizej_progu"
-      ],
-      "forebet": {
-        "prediction": "1",
-        "probability": 54.0,
-        "homeProb": 54,
-        "drawProb": null,
-        "awayProb": 46,
-        "exactScore": "2-0",
-        "avgGoals": 9.4,
-        "favorite": "home",
-        "gap": 8
-      },
-      "h2h": {
-        "total": 0,
-        "homeWins": 0,
-        "awayWins": 0,
-        "lastDate": null,
-        "lastScore": null,
-        "effectiveTotal": null,
-        "homeWinsEff": null,
-        "awayWinsEff": null,
-        "allStale": null,
-        "meetings": [],
-        "last": null,
-        "edge": null,
-        "line": "No previous meetings"
-      },
-      "form": {
-        "home": [],
-        "away": [],
-        "homeAtHome": [],
-        "awayAtAway": [],
-        "homeDated": [],
-        "awayDated": [],
-        "surface": null,
-        "homeSurface": null,
-        "awaySurface": null,
-        "surfaceIsProxy": null,
-        "source": null,
-        "homeSeason": null,
-        "awaySeason": null,
-        "homeAtHomeSeason": null,
-        "awayAtAwaySeason": null,
-        "homeSeasonMatches": null,
-        "awaySeasonMatches": null,
-        "homeSeasonStart": null,
-        "awaySeasonStart": null,
-        "homeClean": [],
-        "awayClean": [],
-        "homeAtHomeClean": [],
-        "awayAtAwayClean": [],
-        "homeCup": [],
-        "awayCup": [],
-        "homeCupCompetitions": [],
-        "awayCupCompetitions": [],
-        "homeCompetitions": [],
-        "awayCompetitions": [],
-        "friendliesExcluded": 0
-      },
-      "category": null,
-      "nationalFriendly": false,
-      "seasonMatchCount": null,
-      "earlySeason": false,
-      "seasonFormConflict": false,
-      "staleModel": false,
-      "marketGapPp": -19.8,
-      "predictionGradeRaw": null,
-      "sofascore": {
-        "found": null,
-        "votes": null,
-        "homeProb": null,
-        "awayProb": null,
-        "url": null,
-        "orientation": null,
-        "unavailable": null,
-        "skipReason": null
-      },
-      "odds": {
-        "home": 1.308,
-        "draw": null,
-        "away": 3.69,
-        "source": "pinnacle",
-        "bookmaker": "Pinnacle",
-        "note": null,
-        "forebet": {
-          "home": 400.0,
-          "draw": null,
-          "away": 275.0
-        }
-      },
-      "ai": {
-        "prediction": null,
-        "confidence": null,
-        "recommendation": null,
-        "reasoning": null
-      },
-      "scoring": {
-        "pick": "1",
-        "prob": 63.4,
-        "ev": -0.171,
-        "edge": -13.1,
-        "sources": 2,
-        "components": {
-          "forebet": 0.54,
-          "odds": 0.765
-        }
-      },
-      "predictionGrade": "D",
-      "dataQuality": {
-        "sources_available": 1,
-        "quality_score": 0.65,
-        "h2h_available": false,
-        "h2h_neutral": true,
-        "forebet_available": true,
-        "sofascore_available": false,
-        "gemini_available": false,
-        "odds_available": true,
-        "form_available": false,
-        "h2h_count": 0,
-        "consensus_strength": "weak",
-        "market_model_gap": -13.053,
-        "skip_reason": null
-      },
-      "sidesReversed": false,
-      "oddsOrientationUnknown": false
-    },
-    {
-      "homeTeam": "V. Lepchenko",
-      "awayTeam": "A. Rencheli",
-      "time": "17:30",
-      "kickoffUtc": null,
-      "kickoffSource": null,
-      "league": "ChQ",
-      "country": null,
-      "source": "forebet",
-      "matchUrl": null,
-      "forebetUrl": "https://www.forebet.com/en/tennis/matches/challenger-women/quito/v-lepchenko-a-rencheli/364376",
-      "qualifies": false,
-      "channelQualifies": false,
-      "emailQualifies": false,
-      "skipReasons": [
-        "kurs_ponizej_progu"
-      ],
-      "forebet": {
-        "prediction": "1",
-        "probability": 65.0,
-        "homeProb": 65,
-        "drawProb": null,
-        "awayProb": 35,
-        "exactScore": "2-0",
-        "avgGoals": 9.5,
-        "favorite": "home",
-        "gap": 30
-      },
-      "h2h": {
-        "total": 0,
-        "homeWins": 0,
-        "awayWins": 0,
-        "lastDate": null,
-        "lastScore": null,
-        "effectiveTotal": null,
-        "homeWinsEff": null,
-        "awayWinsEff": null,
-        "allStale": null,
-        "meetings": [],
-        "last": null,
-        "edge": null,
-        "line": "No previous meetings"
-      },
-      "form": {
-        "home": [],
-        "away": [],
-        "homeAtHome": [],
-        "awayAtAway": [],
-        "homeDated": [],
-        "awayDated": [],
-        "surface": null,
-        "homeSurface": null,
-        "awaySurface": null,
-        "surfaceIsProxy": null,
-        "source": null,
-        "homeSeason": null,
-        "awaySeason": null,
-        "homeAtHomeSeason": null,
-        "awayAtAwaySeason": null,
-        "homeSeasonMatches": null,
-        "awaySeasonMatches": null,
-        "homeSeasonStart": null,
-        "awaySeasonStart": null,
-        "homeClean": [],
-        "awayClean": [],
-        "homeAtHomeClean": [],
-        "awayAtAwayClean": [],
-        "homeCup": [],
-        "awayCup": [],
-        "homeCupCompetitions": [],
-        "awayCupCompetitions": [],
-        "homeCompetitions": [],
-        "awayCompetitions": [],
-        "friendliesExcluded": 0
-      },
-      "category": null,
-      "nationalFriendly": false,
-      "seasonMatchCount": null,
-      "earlySeason": false,
-      "seasonFormConflict": false,
-      "staleModel": false,
-      "marketGapPp": -27.0,
-      "predictionGradeRaw": null,
-      "sofascore": {
-        "found": null,
-        "votes": null,
-        "homeProb": null,
-        "awayProb": null,
-        "url": null,
-        "orientation": null,
-        "unavailable": null,
-        "skipReason": null
-      },
-      "odds": {
-        "home": 1.042,
-        "draw": null,
-        "away": 12.02,
-        "source": "pinnacle",
-        "bookmaker": "Pinnacle",
-        "note": null,
-        "forebet": {
-          "home": null,
-          "draw": null,
-          "away": null
-        }
-      },
-      "ai": {
-        "prediction": null,
-        "confidence": null,
-        "recommendation": null,
-        "reasoning": null
-      },
-      "scoring": {
-        "pick": "1",
-        "prob": 77.9,
-        "ev": -0.188,
-        "edge": -18.1,
-        "sources": 2,
-        "components": {
-          "forebet": 0.65,
-          "odds": 0.96
+          "odds": 0.77
         }
       },
       "predictionGrade": "C",
@@ -9532,7 +9161,7 @@
         "form_available": false,
         "h2h_count": 0,
         "consensus_strength": "weak",
-        "market_model_gap": -18.069,
+        "market_model_gap": -0.642,
         "skip_reason": null
       },
       "sidesReversed": false,
@@ -9619,7 +9248,7 @@
       "earlySeason": false,
       "seasonFormConflict": false,
       "staleModel": false,
-      "marketGapPp": -19.0,
+      "marketGapPp": -32.8,
       "predictionGradeRaw": null,
       "sofascore": {
         "found": null,
@@ -9632,11 +9261,11 @@
         "skipReason": null
       },
       "odds": {
-        "home": 4.9,
+        "home": 19.14,
         "draw": null,
-        "away": 1.15,
-        "source": "livesport_bulk",
-        "bookmaker": "Livesport (bukm. 1133)",
+        "away": 1.046,
+        "source": "pinnacle",
+        "bookmaker": "Pinnacle",
         "note": null,
         "forebet": {
           "home": 333.0,
@@ -9652,13 +9281,157 @@
       },
       "scoring": {
         "pick": "2",
-        "prob": 72.4,
-        "ev": -0.167,
-        "edge": -14.6,
+        "prob": 76.0,
+        "ev": -0.205,
+        "edge": -19.6,
         "sources": 2,
         "components": {
           "forebet": 0.62,
-          "odds": 0.87
+          "odds": 0.956
+        }
+      },
+      "predictionGrade": "C",
+      "dataQuality": {
+        "sources_available": 1,
+        "quality_score": 0.65,
+        "h2h_available": false,
+        "h2h_neutral": true,
+        "forebet_available": true,
+        "sofascore_available": false,
+        "gemini_available": false,
+        "odds_available": true,
+        "form_available": false,
+        "h2h_count": 0,
+        "consensus_strength": "weak",
+        "market_model_gap": -19.602,
+        "skip_reason": null
+      },
+      "sidesReversed": false,
+      "oddsOrientationUnknown": false
+    },
+    {
+      "homeTeam": "D. Egorova",
+      "awayTeam": "D. Semenistaja",
+      "time": "17:30",
+      "kickoffUtc": null,
+      "kickoffSource": null,
+      "league": "ChQ",
+      "country": null,
+      "source": "forebet",
+      "matchUrl": null,
+      "forebetUrl": "https://www.forebet.com/en/tennis/matches/challenger-women/quito/d-egorova-d-semenistaja/364351",
+      "qualifies": false,
+      "channelQualifies": false,
+      "emailQualifies": false,
+      "skipReasons": [
+        "kurs_ponizej_progu",
+        "score_44.0<51.0",
+        "kurs_faworyta_3.68>1.31"
+      ],
+      "forebet": {
+        "prediction": "2",
+        "probability": 56.0,
+        "homeProb": 44,
+        "drawProb": null,
+        "awayProb": 56,
+        "exactScore": "0-2",
+        "avgGoals": 9.2,
+        "favorite": "away",
+        "gap": 12
+      },
+      "h2h": {
+        "total": 0,
+        "homeWins": 0,
+        "awayWins": 0,
+        "lastDate": null,
+        "lastScore": null,
+        "effectiveTotal": null,
+        "homeWinsEff": null,
+        "awayWinsEff": null,
+        "allStale": null,
+        "meetings": [],
+        "last": null,
+        "edge": null,
+        "line": "No previous meetings"
+      },
+      "form": {
+        "home": [],
+        "away": [],
+        "homeAtHome": [],
+        "awayAtAway": [],
+        "homeDated": [],
+        "awayDated": [],
+        "surface": null,
+        "homeSurface": null,
+        "awaySurface": null,
+        "surfaceIsProxy": null,
+        "source": null,
+        "homeSeason": null,
+        "awaySeason": null,
+        "homeAtHomeSeason": null,
+        "awayAtAwaySeason": null,
+        "homeSeasonMatches": null,
+        "awaySeasonMatches": null,
+        "homeSeasonStart": null,
+        "awaySeasonStart": null,
+        "homeClean": [],
+        "awayClean": [],
+        "homeAtHomeClean": [],
+        "awayAtAwayClean": [],
+        "homeCup": [],
+        "awayCup": [],
+        "homeCupCompetitions": [],
+        "awayCupCompetitions": [],
+        "homeCompetitions": [],
+        "awayCompetitions": [],
+        "friendliesExcluded": 0
+      },
+      "category": null,
+      "nationalFriendly": false,
+      "seasonMatchCount": null,
+      "earlySeason": false,
+      "seasonFormConflict": false,
+      "staleModel": true,
+      "marketGapPp": 29.7,
+      "predictionGradeRaw": null,
+      "sofascore": {
+        "found": null,
+        "votes": null,
+        "homeProb": null,
+        "awayProb": null,
+        "url": null,
+        "orientation": null,
+        "unavailable": null,
+        "skipReason": null
+      },
+      "odds": {
+        "home": 1.313,
+        "draw": null,
+        "away": 3.68,
+        "source": "pinnacle",
+        "bookmaker": "Pinnacle",
+        "note": null,
+        "forebet": {
+          "home": 120.0,
+          "draw": null,
+          "away": 120.0
+        }
+      },
+      "ai": {
+        "prediction": null,
+        "confidence": null,
+        "recommendation": null,
+        "reasoning": null
+      },
+      "scoring": {
+        "pick": "2",
+        "prob": 44.0,
+        "ev": 0.619,
+        "edge": 16.8,
+        "sources": 2,
+        "components": {
+          "forebet": 0.56,
+          "odds": 0.272
         }
       },
       "predictionGrade": "D",
@@ -9674,93 +9447,80 @@
         "form_available": false,
         "h2h_count": 0,
         "consensus_strength": "weak",
-        "market_model_gap": -14.557,
+        "market_model_gap": 0.0,
         "skip_reason": null
       },
       "sidesReversed": false,
       "oddsOrientationUnknown": false
     },
     {
-      "homeTeam": "D. Egorova",
-      "awayTeam": "D. Semenistaja",
+      "homeTeam": "I. Monzon",
+      "awayTeam": "T. Farjat",
       "time": "17:30",
       "kickoffUtc": null,
       "kickoffSource": null,
-      "league": "ChQ",
+      "league": null,
       "country": null,
       "source": "forebet",
-      "matchUrl": "https://www.livesport.com/pl/mecz/tenis/egorova-daria-pfPm5Dq9/semenistaja-darja-fLqCAoUb/?mid=QHsgkhQG",
-      "forebetUrl": "https://www.forebet.com/en/tennis/matches/challenger-women/quito/d-egorova-d-semenistaja/364351",
+      "matchUrl": "https://www.livesport.com/pl/mecz/tenis/farjat-tomas-fqOHNblU/monzon-ignacio-IFnIgEEe/?mid=8U81mCWr",
+      "forebetUrl": "https://www.forebet.com/en/tennis/matches/challenger-men/bogota-2/i-monzon-t-farjat/364364",
       "qualifies": false,
       "channelQualifies": false,
       "emailQualifies": false,
       "skipReasons": [
-        "score_39.6<51.0"
+        "score_35.4<51.0",
+        "kurs_faworyta_2.30>1.55"
       ],
       "forebet": {
         "prediction": "2",
-        "probability": 56.0,
-        "homeProb": 44,
+        "probability": 55.0,
+        "homeProb": 45,
         "drawProb": null,
-        "awayProb": 56,
+        "awayProb": 55,
         "exactScore": "0-2",
-        "avgGoals": 9.2,
+        "avgGoals": 9.8,
         "favorite": "away",
-        "gap": 12
+        "gap": 10
       },
       "h2h": {
-        "total": 5,
-        "homeWins": 4,
-        "awayWins": 0,
-        "lastDate": "28.11.26",
-        "lastScore": "2-0",
-        "effectiveTotal": 4.0,
-        "homeWinsEff": 4.0,
+        "total": 3,
+        "homeWins": 1,
+        "awayWins": 2,
+        "lastDate": "18.11.23",
+        "lastScore": "1-2",
+        "effectiveTotal": 0.0,
+        "homeWinsEff": 0.0,
         "awayWinsEff": 0.0,
-        "allStale": false,
+        "allStale": true,
         "meetings": [
           {
-            "date": "2026-11-28",
-            "home": "Strakhova V.",
-            "away": "Egorova D.",
-            "score": "2-0",
-            "winner": "Strakhova V."
+            "date": "2023-11-18",
+            "home": "Monzon I.",
+            "away": "Farjat T.",
+            "score": "1-2",
+            "winner": "Farjat T."
           },
           {
-            "date": "2026-11-27",
-            "home": "Egorova D.",
-            "away": "Rodriguez V.",
-            "score": "2-1",
-            "winner": "Egorova D."
-          },
-          {
-            "date": "2026-11-26",
-            "home": "Egorova D.",
-            "away": "Labrana F.",
-            "score": "2-0",
-            "winner": "Egorova D."
-          },
-          {
-            "date": "2026-11-24",
-            "home": "Egorova D.",
-            "away": "Garcia Vidal L.",
-            "score": "2-0",
-            "winner": "Egorova D."
-          },
-          {
-            "date": "2026-11-01",
-            "home": "Schunk N.",
-            "away": "Egorova D.",
+            "date": "2023-11-07",
+            "home": "Farjat T.",
+            "away": "Monzon I.",
             "score": "0-2",
-            "winner": "Egorova D."
+            "winner": "Monzon I."
+          },
+          {
+            "date": "2022-04-06",
+            "home": "Farjat T.",
+            "away": "Monzon I.",
+            "score": "2-1",
+            "winner": "Farjat T."
           }
         ],
         "last": {
-          "date": "2026-11-28",
-          "score": "2-0",
-          "winner": "Strakhova V.",
-          "home": "Strakhova V.",
-          "away": "Egorova D."
+          "date": "2023-11-18",
+          "score": "1-2",
+          "winner": "Farjat T.",
+          "home": "Monzon I.",
+          "away": "Farjat T."
         },
         "edge": {
           "team": "even",
@@ -9770,21 +9530,21 @@
           "record": "0-0-0",
           "even": true
         },
-        "line": "H2H: D. Egorova 0-0-0 (even) (last: 2026-11-28 Strakhova V. 2-0 Egorova D.)"
+        "line": "H2H: I. Monzon 0-0-0 (even) (last: 2023-11-18 Monzon I. 1-2 Farjat T.)"
       },
       "form": {
         "home": [
-          "L",
+          "W",
           "W",
           "W",
           "W",
           "W"
         ],
         "away": [
-          "L",
-          "W",
           "W",
           "L",
+          "L",
+          "W",
           "L"
         ],
         "homeAtHome": [],
@@ -9793,16 +9553,17 @@
         "awayDated": [],
         "surface": "clay",
         "homeSurface": [
-          "L",
+          "W",
+          "W",
           "W",
           "W",
           "W"
         ],
         "awaySurface": [
-          "L",
-          "W",
           "W",
           "L",
+          "L",
+          "W",
           "L"
         ],
         "surfaceIsProxy": null,
@@ -9816,17 +9577,17 @@
         "homeSeasonStart": null,
         "awaySeasonStart": null,
         "homeClean": [
-          "L",
+          "W",
           "W",
           "W",
           "W",
           "W"
         ],
         "awayClean": [
-          "L",
-          "W",
           "W",
           "L",
+          "L",
+          "W",
           "L"
         ],
         "homeAtHomeClean": [],
@@ -9845,75 +9606,74 @@
       "earlySeason": false,
       "seasonFormConflict": false,
       "staleModel": false,
-      "marketGapPp": 6.0,
+      "marketGapPp": 14.7,
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 837,
-        "homeProb": 28,
-        "awayProb": 72,
-        "url": "https://www.sofascore.com/tennis/match/17660846",
+        "votes": 626,
+        "homeProb": 82,
+        "awayProb": 18,
+        "url": "https://www.sofascore.com/tennis/match/17667431",
         "orientation": "direct",
         "unavailable": false,
         "skipReason": null
       },
       "odds": {
-        "home": 1.85,
+        "home": 1.55,
         "draw": null,
-        "away": 1.85,
+        "away": 2.3,
         "source": "pinnacle",
         "bookmaker": "Pinnacle",
         "note": null,
         "forebet": {
-          "home": 120.0,
+          "home": 175.0,
           "draw": null,
-          "away": 120.0
+          "away": 125.0
         }
       },
       "ai": {
-        "prediction": "D. Egorova will win at home, leveraging her dominant H2H record and superior recent form.",
-        "confidence": 72,
-        "recommendation": "SKIP",
-        "reasoning": "Egorova has a 4‑0‑1 advantage in the last five meetings and an 80% home win rate, while her recent form score of 8.0/10 dwarfs Semenist"
+        "prediction": "Considering the recent form, T. Farjat seems to be improving, while I. Monzon lacks significant recent matches to analyze. However, I. Monzon has a strong 4/5 head-to-head record against T. Farjat, suggesting a potential advantage. Additionally, the odds value leans towards I. Monzon with a lower spread (1.55 vs 2.3).",
+        "confidence": 70,
+        "recommendation": "MEDIUM",
+        "reasoning": ""
       },
       "scoring": {
         "pick": "2",
-        "prob": 39.6,
-        "ev": -0.267,
-        "edge": -14.4,
-        "sources": 7,
+        "prob": 35.4,
+        "ev": -0.185,
+        "edge": -8.1,
+        "sources": 6,
         "components": {
-          "forebet": 0.56,
-          "h2h": 0.0,
+          "forebet": 0.55,
           "form": 0.4,
-          "opponent": 0.2,
+          "opponent": 0.0,
           "surface": 0.4,
-          "sofascore": 0.72,
-          "odds": 0.541
+          "sofascore": 0.18,
+          "odds": 0.435
         }
       },
       "predictionGrade": "C",
       "dataQuality": {
         "sources_available": 4,
         "quality_score": 1.0,
-        "h2h_available": true,
-        "h2h_neutral": false,
+        "h2h_available": false,
+        "h2h_neutral": true,
         "forebet_available": true,
         "sofascore_available": true,
         "gemini_available": true,
         "odds_available": true,
         "form_available": true,
-        "h2h_count": 4,
-        "consensus_strength": "moderate",
-        "market_model_gap": -14.454,
+        "h2h_count": 0,
+        "consensus_strength": "weak",
+        "market_model_gap": -8.078,
         "skip_reason": null
       },
       "sidesReversed": false,
       "oddsOrientationUnknown": false
     },
     {
-      "homeTeam": "I. Monzon",
-      "awayTeam": "T. Farjat",
+      "homeTeam": "G. Villanueva",
+      "awayTeam": "F. Aguilar Cardozo",
       "time": "17:30",
       "kickoffUtc": null,
       "kickoffSource": null,
@@ -9921,24 +9681,23 @@
       "country": null,
       "source": "forebet",
       "matchUrl": null,
-      "forebetUrl": "https://www.forebet.com/en/tennis/matches/challenger-men/bogota-2/i-monzon-t-farjat/364364",
+      "forebetUrl": "https://www.forebet.com/en/tennis/matches/challenger-men/temuco/g-villanueva-f-aguilar-cardozo/364369",
       "qualifies": false,
       "channelQualifies": false,
       "emailQualifies": false,
       "skipReasons": [
-        "kurs_faworyta_2.24>1.60",
-        "score_50.7<51.0"
+        "kurs_ponizej_progu"
       ],
       "forebet": {
-        "prediction": "2",
-        "probability": 55.0,
-        "homeProb": 45,
+        "prediction": "1",
+        "probability": 54.0,
+        "homeProb": 54,
         "drawProb": null,
-        "awayProb": 55,
-        "exactScore": "0-2",
-        "avgGoals": 9.8,
-        "favorite": "away",
-        "gap": 10
+        "awayProb": 46,
+        "exactScore": "2-0",
+        "avgGoals": 9.4,
+        "favorite": "home",
+        "gap": 8
       },
       "h2h": {
         "total": 0,
@@ -9993,7 +9752,7 @@
       "earlySeason": false,
       "seasonFormConflict": false,
       "staleModel": false,
-      "marketGapPp": 13.3,
+      "marketGapPp": -40.4,
       "predictionGradeRaw": null,
       "sofascore": {
         "found": null,
@@ -10006,16 +9765,16 @@
         "skipReason": null
       },
       "odds": {
-        "home": 1.6,
+        "home": 1.046,
         "draw": null,
-        "away": 2.24,
-        "source": "livesport_bulk",
-        "bookmaker": "Livesport (bukm. 1133)",
+        "away": 17.54,
+        "source": "pinnacle",
+        "bookmaker": "Pinnacle",
         "note": null,
         "forebet": {
-          "home": 175.0,
+          "home": 400.0,
           "draw": null,
-          "away": 125.0
+          "away": 275.0
         }
       },
       "ai": {
@@ -10025,14 +9784,14 @@
         "reasoning": null
       },
       "scoring": {
-        "pick": "2",
-        "prob": 50.7,
-        "ev": 0.135,
-        "edge": 6.0,
+        "pick": "1",
+        "prob": 71.3,
+        "ev": -0.254,
+        "edge": -24.3,
         "sources": 2,
         "components": {
-          "forebet": 0.55,
-          "odds": 0.446
+          "forebet": 0.54,
+          "odds": 0.956
         }
       },
       "predictionGrade": "D",
@@ -10048,7 +9807,149 @@
         "form_available": false,
         "h2h_count": 0,
         "consensus_strength": "weak",
-        "market_model_gap": 6.057,
+        "market_model_gap": -24.302,
+        "skip_reason": null
+      },
+      "sidesReversed": false,
+      "oddsOrientationUnknown": false
+    },
+    {
+      "homeTeam": "V. Lepchenko",
+      "awayTeam": "A. Rencheli",
+      "time": "17:30",
+      "kickoffUtc": null,
+      "kickoffSource": null,
+      "league": "ChQ",
+      "country": null,
+      "source": "forebet",
+      "matchUrl": null,
+      "forebetUrl": "https://www.forebet.com/en/tennis/matches/challenger-women/quito/v-lepchenko-a-rencheli/364376",
+      "qualifies": false,
+      "channelQualifies": false,
+      "emailQualifies": false,
+      "skipReasons": [
+        "kurs_ponizej_progu"
+      ],
+      "forebet": {
+        "prediction": "1",
+        "probability": 65.0,
+        "homeProb": 65,
+        "drawProb": null,
+        "awayProb": 35,
+        "exactScore": "2-0",
+        "avgGoals": 9.5,
+        "favorite": "home",
+        "gap": 30
+      },
+      "h2h": {
+        "total": 0,
+        "homeWins": 0,
+        "awayWins": 0,
+        "lastDate": null,
+        "lastScore": null,
+        "effectiveTotal": null,
+        "homeWinsEff": null,
+        "awayWinsEff": null,
+        "allStale": null,
+        "meetings": [],
+        "last": null,
+        "edge": null,
+        "line": "No previous meetings"
+      },
+      "form": {
+        "home": [],
+        "away": [],
+        "homeAtHome": [],
+        "awayAtAway": [],
+        "homeDated": [],
+        "awayDated": [],
+        "surface": null,
+        "homeSurface": null,
+        "awaySurface": null,
+        "surfaceIsProxy": null,
+        "source": null,
+        "homeSeason": null,
+        "awaySeason": null,
+        "homeAtHomeSeason": null,
+        "awayAtAwaySeason": null,
+        "homeSeasonMatches": null,
+        "awaySeasonMatches": null,
+        "homeSeasonStart": null,
+        "awaySeasonStart": null,
+        "homeClean": [],
+        "awayClean": [],
+        "homeAtHomeClean": [],
+        "awayAtAwayClean": [],
+        "homeCup": [],
+        "awayCup": [],
+        "homeCupCompetitions": [],
+        "awayCupCompetitions": [],
+        "homeCompetitions": [],
+        "awayCompetitions": [],
+        "friendliesExcluded": 0
+      },
+      "category": null,
+      "nationalFriendly": false,
+      "seasonMatchCount": null,
+      "earlySeason": false,
+      "seasonFormConflict": false,
+      "staleModel": false,
+      "marketGapPp": -24.0,
+      "predictionGradeRaw": null,
+      "sofascore": {
+        "found": null,
+        "votes": null,
+        "homeProb": null,
+        "awayProb": null,
+        "url": null,
+        "orientation": null,
+        "unavailable": null,
+        "skipReason": null
+      },
+      "odds": {
+        "home": 1.05,
+        "draw": null,
+        "away": 8.5,
+        "source": "livesport_bulk",
+        "bookmaker": "Livesport (bukm. 1133)",
+        "note": null,
+        "forebet": {
+          "home": null,
+          "draw": null,
+          "away": null
+        }
+      },
+      "ai": {
+        "prediction": null,
+        "confidence": null,
+        "recommendation": null,
+        "reasoning": null
+      },
+      "scoring": {
+        "pick": "1",
+        "prob": 77.6,
+        "ev": -0.185,
+        "edge": -17.6,
+        "sources": 2,
+        "components": {
+          "forebet": 0.65,
+          "odds": 0.952
+        }
+      },
+      "predictionGrade": "C",
+      "dataQuality": {
+        "sources_available": 1,
+        "quality_score": 0.65,
+        "h2h_available": false,
+        "h2h_neutral": true,
+        "forebet_available": true,
+        "sofascore_available": false,
+        "gemini_available": false,
+        "odds_available": true,
+        "form_available": false,
+        "h2h_count": 0,
+        "consensus_strength": "weak",
+        "market_model_gap": -17.638,
         "skip_reason": null
       },
       "sidesReversed": false,
@@ -10309,18 +10210,18 @@
         "awayDated": [],
         "surface": "clay",
         "homeSurface": [
-          "L",
           "W",
           "L",
           "W",
+          "L",
           "W"
         ],
         "awaySurface": [
           "L",
           "L",
-          "W",
           "L",
-          "W"
+          "W",
+          "L"
         ],
         "surfaceIsProxy": null,
         "source": null,
@@ -10441,8 +10342,8 @@
       "channelQualifies": false,
       "emailQualifies": false,
       "skipReasons": [
-        "score_36.6<51.0",
-        "kurs_faworyta_1.85>1.83"
+        "score_36.5<51.0",
+        "kurs_faworyta_1.88>1.83"
       ],
       "forebet": {
         "prediction": "2",
@@ -10561,11 +10462,11 @@
       "earlySeason": false,
       "seasonFormConflict": false,
       "staleModel": false,
-      "marketGapPp": 4.3,
+      "marketGapPp": 4.7,
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 664,
+        "votes": 666,
         "homeProb": 71,
         "awayProb": 29,
         "url": "https://www.sofascore.com/tennis/match/17660847",
@@ -10576,7 +10477,7 @@
       "odds": {
         "home": 1.83,
         "draw": null,
-        "away": 1.85,
+        "away": 1.88,
         "source": "pinnacle",
         "bookmaker": "Pinnacle",
         "note": null,
@@ -10587,16 +10488,16 @@
         }
       },
       "ai": {
-        "prediction": "Błąd API (po 6 modelach)",
-        "confidence": 0,
-        "recommendation": "SKIP",
-        "reasoning": "404 models/gemini-1.5-flash-8b is not found for API version v1beta, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods."
+        "prediction": "Based on the data, we can see that D. Cherubini has a better recent form with a rating of 2.0/10 compared to A. Akli's rating of 6.0/10. However, A. Akli has a strong home advantage and Forebet prediction favors A. Akli with a 54% chance of winning.",
+        "confidence": 80,
+        "recommendation": "MEDIUM",
+        "reasoning": ""
       },
       "scoring": {
         "pick": "2",
-        "prob": 36.6,
-        "ev": -0.323,
-        "edge": -17.5,
+        "prob": 36.5,
+        "ev": -0.314,
+        "edge": -16.7,
         "sources": 6,
         "components": {
           "forebet": 0.54,
@@ -10604,7 +10505,7 @@
           "opponent": 0.4,
           "surface": 0.4,
           "sofascore": 0.29,
-          "odds": 0.541
+          "odds": 0.532
         }
       },
       "predictionGrade": "C",
@@ -10620,7 +10521,7 @@
         "form_available": true,
         "h2h_count": 1,
         "consensus_strength": "weak",
-        "market_model_gap": -17.454,
+        "market_model_gap": -16.691,
         "skip_reason": null
       },
       "sidesReversed": false,
@@ -10707,7 +10608,7 @@
       "earlySeason": false,
       "seasonFormConflict": false,
       "staleModel": false,
-      "marketGapPp": -7.2,
+      "marketGapPp": -7.4,
       "predictionGradeRaw": null,
       "sofascore": {
         "found": null,
@@ -10720,9 +10621,9 @@
         "skipReason": null
       },
       "odds": {
-        "home": 3.87,
+        "home": 3.9,
         "draw": null,
-        "away": 1.274,
+        "away": 1.27,
         "source": "pinnacle",
         "bookmaker": "Pinnacle",
         "note": null,
@@ -10740,13 +10641,13 @@
       },
       "scoring": {
         "pick": "2",
-        "prob": 72.4,
-        "ev": -0.078,
-        "edge": -6.1,
+        "prob": 72.5,
+        "ev": -0.08,
+        "edge": -6.3,
         "sources": 2,
         "components": {
           "forebet": 0.68,
-          "odds": 0.785
+          "odds": 0.787
         }
       },
       "predictionGrade": "D",
@@ -10762,7 +10663,7 @@
         "form_available": false,
         "h2h_count": 0,
         "consensus_strength": "weak",
-        "market_model_gap": -6.093,
+        "market_model_gap": -6.24,
         "skip_reason": null
       },
       "sidesReversed": false,
@@ -10936,7 +10837,7 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 699,
+        "votes": 755,
         "homeProb": 58,
         "awayProb": 42,
         "url": "https://www.sofascore.com/tennis/match/17660845",
@@ -10958,10 +10859,10 @@
         }
       },
       "ai": {
-        "prediction": "Strakhova’s stronger recent form (8.0/10 vs 6.0/10) and the slight odds edge (1.8 vs 1.9) suggest she will win, despite Wolff’s 60 % home H2H win rate.",
-        "confidence": 65,
-        "recommendation": "SKIP",
-        "reasoning": "The head‑to‑head record shows Wolff winning 3 of 5 matches, but Strakhova has not lost any and there are 2 draws, indicating a balanced rivalry. Strakhova’s recent form is 2 points higher than Wolff’s, which is a significant margin in tennis. The odds favor Strakhova (1.8) over Wolff (1.9), and Forebet predicts a 59 %"
+        "prediction": "V. Strakhova is the likely winner, driven by superior recent form and statistical backing, despite the home advantage for Wolff. The away team's higher form rating (8.0 vs 6.0) and the model's 59% win probability outweigh the historical head-to-head edge.",
+        "confidence": 62,
+        "recommendation": "MEDIUM",
+        "reasoning": "While V. Wolff holds a 3-0 head-to-head record in decisive matches, this historical dominance is contradicted by current form metrics where Strakhova rates 8.0/10 compared to Wolff's 6.0/10. The Forebet model predicts a 59% probability for an away win, aligning with the bookmaker odds of 1.8 for Strakhova versus 1.9 for Wolff, indicating the market favors the visitor. The absence of specific venue-specific data (N/A) removes a potential home advantage variable, making the overall form and model prediction the primary drivers. The 18-point percentage edge in the model's favor for the away team suggests a clear, albeit not overwhelming, statistical edge."
       },
       "scoring": {
         "pick": "2",
@@ -11848,7 +11749,7 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 700,
+        "votes": 739,
         "homeProb": 27,
         "awayProb": 73,
         "url": "https://www.sofascore.com/tennis/match/17656348",
@@ -11870,10 +11771,10 @@
         }
       },
       "ai": {
-        "prediction": "A. Chepelev is likely to win, driven by a superior recent form (6.0/10 vs 4.0/10) and a 1‑0 H2H advantage.",
-        "confidence": 68,
+        "prediction": "Based on the available data, I predict a draw between R. D. Turcanu and A. Chepelev. The recent head-to-head record shows a 1-1 tie, indicating balanced competition. A. Chepelev has been in better form lately, with a rating of 6.0/10 compared to R. D. Turcanu's rating of 4.0/10. The odds suggest a close match, with both players having similar values.",
+        "confidence": 75,
         "recommendation": "MEDIUM",
-        "reasoning": "The head‑to‑head record shows Chepelev winning the only previous encounter, giving him a 100% advantage in that metric. Chepelev’s recent form score of 6.0/10 outpaces Turcanu’s 4.0/10, indicating better momentum. Forebet’s 56% probability for an away win and the fan vote (73% vs 27%) both favor Chepelev, while the bookmaker odds are equal at 1.85, suggesting a balanced market but still tilting slightly toward the away side. No venue‑specific data is available, so the home advantage for Turcanu is neutral. Overall, the evidence leans toward Chepelev but with some uncertainty due to the equal odds."
+        "reasoning": ""
       },
       "scoring": {
         "pick": "2",
@@ -12208,7 +12109,7 @@
       "channelQualifies": false,
       "emailQualifies": false,
       "skipReasons": [
-        "kurs_faworyta_2.19>1.70"
+        "kurs_faworyta_2.19>1.71"
       ],
       "forebet": {
         "prediction": "1",
@@ -12289,7 +12190,7 @@
       "odds": {
         "home": 2.19,
         "draw": null,
-        "away": 1.704,
+        "away": 1.709,
         "source": "pinnacle",
         "bookmaker": "Pinnacle",
         "note": null,
@@ -12919,22 +12820,22 @@
       "earlySeason": false,
       "seasonFormConflict": false,
       "staleModel": false,
-      "marketGapPp": -7.8,
+      "marketGapPp": -6.8,
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 379,
-        "homeProb": 90,
-        "awayProb": 10,
+        "votes": 403,
+        "homeProb": 91,
+        "awayProb": 9,
         "url": "https://www.sofascore.com/tennis/match/17667229",
         "orientation": "direct",
         "unavailable": false,
         "skipReason": null
       },
       "odds": {
-        "home": 1.45,
+        "home": 1.48,
         "draw": null,
-        "away": 2.55,
+        "away": 2.5,
         "source": "pinnacle",
         "bookmaker": "Pinnacle",
         "note": null,
@@ -12945,27 +12846,27 @@
         }
       },
       "ai": {
-        "prediction": "A. Nefve will win at home, leveraging a dominant H2H record and superior recent form.",
-        "confidence": 90,
-        "recommendation": "SKIP",
-        "reasoning": "H2H shows 4 wins for Nefve out of 5 encounters, with an 80% home win rate. Recent form scores 8.0/10 for Nefve versus 6.0/10 for Pagotto, indicating a clear performance edge. Bookmakers offer 1.45 odds for the home side, reflecting market confidence, while Forebet gives a 56% win probability. Fan support is overwhelmingly in favor of Nefve (90%). These converging signals reduce risk."
+        "prediction": "Based on the strong head-to-head record (4/5 wins) and A. Nefve's impressive overall form (8.0/10), I predict A. Nefve to win this match with a high level of confidence (85/100).",
+        "confidence": 0,
+        "recommendation": "HIGH",
+        "reasoning": ""
       },
       "scoring": {
         "pick": "1",
-        "prob": 69.8,
-        "ev": 0.012,
-        "edge": 0.8,
+        "prob": 69.7,
+        "ev": 0.031,
+        "edge": 2.1,
         "sources": 6,
         "components": {
           "forebet": 0.56,
           "h2h": 1.0,
           "form": 0.8,
           "opponent": 0.4,
-          "sofascore": 0.9,
-          "odds": 0.69
+          "sofascore": 0.91,
+          "odds": 0.676
         }
       },
-      "predictionGrade": "B",
+      "predictionGrade": "A",
       "dataQuality": {
         "sources_available": 4,
         "quality_score": 1.0,
@@ -12977,8 +12878,8 @@
         "odds_available": true,
         "form_available": true,
         "h2h_count": 4,
-        "consensus_strength": "moderate",
-        "market_model_gap": 0.834,
+        "consensus_strength": "strong",
+        "market_model_gap": 2.132,
         "skip_reason": null
       },
       "sidesReversed": false,

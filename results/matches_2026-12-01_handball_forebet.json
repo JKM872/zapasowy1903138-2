@@ -2,7 +2,7 @@
   "date": "2026-12-01",
   "sport": "handball",
   "source": "forebet",
-  "generatedAt": "2026-12-01T16:59:28.592497+00:00",
+  "generatedAt": "2026-12-01T17:26:30.408568+00:00",
   "matches": [
     {
       "homeTeam": "Thailand W",
@@ -562,9 +562,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 59,
-        "homeProb": 86,
-        "awayProb": 12,
+        "votes": 63,
+        "homeProb": 84,
+        "awayProb": 14,
         "url": "https://www.sofascore.com/handball/match/17527229",
         "orientation": "direct",
         "unavailable": false,
@@ -584,22 +584,22 @@
         }
       },
       "ai": {
-        "prediction": "Błąd API (po 6 modelach)",
-        "confidence": 0,
-        "recommendation": "SKIP",
-        "reasoning": "404 models/gemini-1.5-flash-8b is not found for API version v1beta, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods."
+        "prediction": "MK Holon is expected to secure an away victory, driven by their perfect 10.0/10 away form which significantly outweighs Hapoel Le Zion's mediocre 6.0/10 home performance. The data strongly favors the visitors despite the home team's historical head-to-head edge.",
+        "confidence": 72,
+        "recommendation": "MEDIUM",
+        "reasoning": "While Hapoel Le Zion holds a 60% head-to-head win rate (3 wins in last 5), this historical advantage is heavily contradicted by current form metrics. MK Holon boasts a perfect 10.0/10 away form compared to Hapoel Le Zion's 6.0/10 home form, indicating a significant performance gap in the current season. The bookmaker odds (2.65 for away vs 1.55 for home) suggest the market is undervaluing the away team's superior recent performance, offering potential value on the underdog. The 53% Forebet prediction for a home win appears overly optimistic given the 4-point form disparity (8.0 vs 6.0 overall) and the specific venue-based stats. The high draw odds (9.0) indicate that a decisive result is likely, and the momentum clearly favors the visitors."
       },
       "scoring": {
         "pick": "1",
-        "prob": 67.0,
-        "ev": 0.039,
-        "edge": 2.5,
+        "prob": 66.7,
+        "ev": 0.034,
+        "edge": 2.2,
         "sources": 5,
         "components": {
           "forebet": 0.53,
           "h2h": 1.0,
           "form": 0.4,
-          "sofascore": 0.86,
+          "sofascore": 0.84,
           "odds": 0.645
         }
       },
@@ -616,7 +616,7 @@
         "form_available": true,
         "h2h_count": 2,
         "consensus_strength": "moderate",
-        "market_model_gap": 2.484,
+        "market_model_gap": 2.184,
         "skip_reason": null
       },
       "sidesReversed": false,
@@ -1000,9 +1000,9 @@
         "skipReason": null
       },
       "odds": {
-        "home": 1.198,
+        "home": 1.195,
         "draw": null,
-        "away": 3.82,
+        "away": 3.85,
         "source": "pinnacle",
         "bookmaker": "Pinnacle",
         "note": null,
@@ -1020,13 +1020,13 @@
       },
       "scoring": {
         "pick": "1",
-        "prob": 71.3,
-        "ev": -0.146,
-        "edge": -12.2,
+        "prob": 71.4,
+        "ev": -0.147,
+        "edge": -12.3,
         "sources": 2,
         "components": {
           "forebet": 0.67,
-          "odds": 0.835
+          "odds": 0.837
         }
       },
       "predictionGrade": "D",
@@ -1042,7 +1042,7 @@
         "form_available": false,
         "h2h_count": 0,
         "consensus_strength": "weak",
-        "market_model_gap": -12.172,
+        "market_model_gap": -12.282,
         "skip_reason": null
       },
       "sidesReversed": false,
@@ -1199,14 +1199,12 @@
       "league": "EHE",
       "country": null,
       "source": "forebet",
-      "matchUrl": null,
+      "matchUrl": "https://www.livesport.com/pl/mecz/pilka-reczna/mors-lzQbyqua/tatabanya-vHMUlKir/?mid=U9Ciuz9c",
       "forebetUrl": "https://www.forebet.com/en/handball/matches/ehf-european-league/tatabanya-mors/196851",
-      "qualifies": false,
-      "channelQualifies": false,
-      "emailQualifies": false,
-      "skipReasons": [
-        "kurs_ponizej_progu"
-      ],
+      "qualifies": true,
+      "channelQualifies": true,
+      "emailQualifies": true,
+      "skipReasons": [],
       "forebet": {
         "prediction": "1",
         "probability": 58.0,
@@ -1219,74 +1217,245 @@
         "gap": 16
       },
       "h2h": {
-        "total": 0,
-        "homeWins": 0,
+        "total": 1,
+        "homeWins": 1,
         "awayWins": 0,
-        "lastDate": null,
-        "lastScore": null,
-        "effectiveTotal": null,
-        "homeWinsEff": null,
-        "awayWinsEff": null,
-        "allStale": null,
-        "meetings": [],
-        "last": null,
-        "edge": null,
-        "line": "No previous meetings"
+        "lastDate": "06.10.26",
+        "lastScore": "35-33",
+        "effectiveTotal": 1.0,
+        "homeWinsEff": 0.0,
+        "awayWinsEff": 1.0,
+        "allStale": false,
+        "meetings": [
+          {
+            "date": "2026-10-06",
+            "home": "Mors",
+            "away": "Tatabanya",
+            "score": "35-33",
+            "winner": "Mors"
+          }
+        ],
+        "last": {
+          "date": "2026-10-06",
+          "score": "35-33",
+          "winner": "Mors",
+          "home": "Mors",
+          "away": "Tatabanya"
+        },
+        "edge": {
+          "team": "Mors",
+          "wins": 0,
+          "draws": 0,
+          "losses": 1,
+          "record": "0-0-1",
+          "even": false
+        },
+        "line": "H2H: Mors 1-0-0 (last: 2026-10-06 Mors 35-33 Tatabanya)"
       },
       "form": {
-        "home": [],
-        "away": [],
-        "homeAtHome": [],
-        "awayAtAway": [],
-        "homeDated": [],
-        "awayDated": [],
+        "home": [
+          "W",
+          "L",
+          "L",
+          "W",
+          "W"
+        ],
+        "away": [
+          "L",
+          "W",
+          "L",
+          "L",
+          "L"
+        ],
+        "homeAtHome": [
+          "W",
+          "W",
+          "W",
+          "W",
+          "D"
+        ],
+        "awayAtAway": [
+          "L",
+          "L",
+          "L",
+          "W",
+          "W"
+        ],
+        "homeDated": [
+          {
+            "date": "28.11.26",
+            "result": "W",
+            "score": "35-28",
+            "event": "NB I (Węgry)"
+          },
+          {
+            "date": "24.11.26",
+            "result": "L",
+            "score": "30-25",
+            "event": "Liga Europejska EHF (Europa)"
+          },
+          {
+            "date": "21.11.26",
+            "result": "L",
+            "score": "39-30",
+            "event": "NB I (Węgry)"
+          },
+          {
+            "date": "17.11.26",
+            "result": "W",
+            "score": "29-28",
+            "event": "Liga Europejska EHF (Europa)"
+          },
+          {
+            "date": "14.11.26",
+            "result": "W",
+            "score": "40-26",
+            "event": "NB I (Węgry)"
+          }
+        ],
+        "awayDated": [
+          {
+            "date": "27.11.26",
+            "result": "L",
+            "score": "32-29",
+            "event": "Herre Handbold Ligaen (Dania)"
+          },
+          {
+            "date": "24.11.26",
+            "result": "W",
+            "score": "36-33",
+            "event": "Liga Europejska EHF (Europa)"
+          },
+          {
+            "date": "21.11.26",
+            "result": "L",
+            "score": "34-37",
+            "event": "Herre Handbold Ligaen (Dania)"
+          },
+          {
+            "date": "17.11.26",
+            "result": "L",
+            "score": "37-26",
+            "event": "Liga Europejska EHF (Europa)"
+          },
+          {
+            "date": "14.11.26",
+            "result": "L",
+            "score": "32-29",
+            "event": "Herre Handbold Ligaen (Dania)"
+          }
+        ],
         "surface": null,
         "homeSurface": null,
         "awaySurface": null,
         "surfaceIsProxy": null,
         "source": null,
-        "homeSeason": null,
-        "awaySeason": null,
-        "homeAtHomeSeason": null,
-        "awayAtAwaySeason": null,
-        "homeSeasonMatches": null,
-        "awaySeasonMatches": null,
-        "homeSeasonStart": null,
-        "awaySeasonStart": null,
-        "homeClean": [],
-        "awayClean": [],
-        "homeAtHomeClean": [],
-        "awayAtAwayClean": [],
-        "homeCup": [],
-        "awayCup": [],
-        "homeCupCompetitions": [],
-        "awayCupCompetitions": [],
-        "homeCompetitions": [],
-        "awayCompetitions": [],
+        "homeSeason": [
+          "W",
+          "L",
+          "L",
+          "W",
+          "W"
+        ],
+        "awaySeason": [
+          "L",
+          "W",
+          "L",
+          "L",
+          "L"
+        ],
+        "homeAtHomeSeason": [
+          "W",
+          "W",
+          "W",
+          "W",
+          "D"
+        ],
+        "awayAtAwaySeason": [
+          "L",
+          "L",
+          "L",
+          "W",
+          "W"
+        ],
+        "homeSeasonMatches": 5,
+        "awaySeasonMatches": 5,
+        "homeSeasonStart": "2026-10-02",
+        "awaySeasonStart": "2026-10-02",
+        "homeClean": [
+          "W",
+          "L",
+          "L",
+          "W",
+          "W"
+        ],
+        "awayClean": [
+          "L",
+          "W",
+          "L",
+          "L",
+          "L"
+        ],
+        "homeAtHomeClean": [
+          "W",
+          "W",
+          "W",
+          "W",
+          "D"
+        ],
+        "awayAtAwayClean": [
+          "L",
+          "L",
+          "L",
+          "W",
+          "W"
+        ],
+        "homeCup": [
+          "L",
+          "W"
+        ],
+        "awayCup": [
+          "W",
+          "L"
+        ],
+        "homeCupCompetitions": [
+          "Liga Europejska EHF (Europa)"
+        ],
+        "awayCupCompetitions": [
+          "Liga Europejska EHF (Europa)"
+        ],
+        "homeCompetitions": [
+          "NB I (Węgry)",
+          "Liga Europejska EHF (Europa)"
+        ],
+        "awayCompetitions": [
+          "Herre Handbold Ligaen (Dania)",
+          "Liga Europejska EHF (Europa)"
+        ],
         "friendliesExcluded": 0
       },
       "category": null,
       "nationalFriendly": false,
-      "seasonMatchCount": null,
+      "seasonMatchCount": 5,
       "earlySeason": false,
       "seasonFormConflict": false,
       "staleModel": false,
-      "marketGapPp": null,
+      "marketGapPp": 3.4,
       "predictionGradeRaw": null,
       "sofascore": {
-        "found": null,
-        "votes": null,
-        "homeProb": null,
-        "awayProb": null,
-        "url": null,
-        "orientation": null,
-        "unavailable": null,
+        "found": true,
+        "votes": 379,
+        "homeProb": 64,
+        "awayProb": 32,
+        "url": "https://www.sofascore.com/handball/match/16825670",
+        "orientation": "direct",
+        "unavailable": false,
         "skipReason": null
       },
       "odds": {
-        "home": 1.408,
-        "draw": null,
-        "away": 2.68,
+        "home": 1.63,
+        "draw": 8.5,
+        "away": 2.55,
         "source": "pinnacle",
         "bookmaker": "Pinnacle",
         "note": null,
@@ -1297,36 +1466,38 @@
         }
       },
       "ai": {
-        "prediction": null,
-        "confidence": null,
-        "recommendation": null,
-        "reasoning": null
+        "prediction": "Tatabanya is strongly favored to win at home due to their superior overall and venue-specific form, combined with a dominant H2H record against Mors.",
+        "confidence": 88,
+        "recommendation": "HIGH",
+        "reasoning": "Tatabanya won the only previous encounter against Mors (1-0), establishing a 100% home H2H win rate, albeit from a single data point. Tatabanya's overall form (6.0/10) significantly surpasses Mors's poor overall form (2.0/10). This is further amplified by Tatabanya's exceptional 8.7/10 home form, contrasting sharply with Mors's mediocre 4.0/10 away form, indicating a strong venue-specific advantage. Bookmakers price Tatabanya at 1.63, implying a win probability of approximately 61.3%, aligning with Forebet's 58% and the fan vote of 64%. All metrics consistently point towards a comfortable home victory, with minimal conflicting signals."
       },
       "scoring": {
         "pick": "1",
-        "prob": 61.4,
-        "ev": -0.136,
-        "edge": -9.6,
-        "sources": 2,
+        "prob": 62.4,
+        "ev": 0.016,
+        "edge": 1.0,
+        "sources": 4,
         "components": {
           "forebet": 0.58,
-          "odds": 0.71
+          "form": 0.7,
+          "sofascore": 0.64,
+          "odds": 0.613
         }
       },
-      "predictionGrade": "D",
+      "predictionGrade": "B",
       "dataQuality": {
-        "sources_available": 1,
-        "quality_score": 0.65,
-        "h2h_available": false,
-        "h2h_neutral": true,
+        "sources_available": 4,
+        "quality_score": 1.0,
+        "h2h_available": true,
+        "h2h_neutral": false,
         "forebet_available": true,
-        "sofascore_available": false,
-        "gemini_available": false,
+        "sofascore_available": true,
+        "gemini_available": true,
         "odds_available": true,
-        "form_available": false,
-        "h2h_count": 0,
-        "consensus_strength": "weak",
-        "market_model_gap": -9.623,
+        "form_available": true,
+        "h2h_count": 1,
+        "consensus_strength": "strong",
+        "market_model_gap": 1.05,
         "skip_reason": null
       },
       "sidesReversed": false,
@@ -1348,7 +1519,7 @@
       "emailQualifies": false,
       "skipReasons": [
         "kurs_ponizej_progu",
-        "kurs_faworyta_5.03>1.11"
+        "kurs_faworyta_4.55>1.14"
       ],
       "forebet": {
         "prediction": "1",
@@ -1427,9 +1598,9 @@
         "skipReason": null
       },
       "odds": {
-        "home": 5.03,
+        "home": 4.55,
         "draw": null,
-        "away": 1.108,
+        "away": 1.136,
         "source": "pinnacle",
         "bookmaker": "Pinnacle",
         "note": null,
@@ -1447,13 +1618,13 @@
       },
       "scoring": {
         "pick": "1",
-        "prob": 47.3,
-        "ev": 1.38,
-        "edge": 27.4,
+        "prob": 47.9,
+        "ev": 1.178,
+        "edge": 25.9,
         "sources": 2,
         "components": {
           "forebet": 0.57,
-          "odds": 0.199
+          "odds": 0.22
         }
       },
       "predictionGrade": "C",
@@ -1469,7 +1640,7 @@
         "form_available": false,
         "h2h_count": 0,
         "consensus_strength": "weak",
-        "market_model_gap": 27.419,
+        "market_model_gap": 25.922,
         "skip_reason": null
       },
       "sidesReversed": false,
@@ -1491,7 +1662,7 @@
       "emailQualifies": false,
       "skipReasons": [
         "kurs_ponizej_progu",
-        "kurs_faworyta_3.34>1.26"
+        "kurs_faworyta_3.35>1.26"
       ],
       "forebet": {
         "prediction": "2",
@@ -1570,9 +1741,9 @@
         "skipReason": null
       },
       "odds": {
-        "home": 1.262,
+        "home": 1.26,
         "draw": null,
-        "away": 3.34,
+        "away": 3.35,
         "source": "pinnacle",
         "bookmaker": "Pinnacle",
         "note": null,
@@ -1591,7 +1762,7 @@
       "scoring": {
         "pick": "2",
         "prob": 49.2,
-        "ev": 0.643,
+        "ev": 0.647,
         "edge": 19.3,
         "sources": 2,
         "components": {
@@ -1612,7 +1783,7 @@
         "form_available": false,
         "h2h_count": 0,
         "consensus_strength": "none",
-        "market_model_gap": -30.039,
+        "market_model_gap": -30.165,
         "skip_reason": null
       },
       "sidesReversed": false,
@@ -1855,9 +2026,9 @@
         "skipReason": null
       },
       "odds": {
-        "home": 3.23,
+        "home": 2.96,
         "draw": null,
-        "away": 1.279,
+        "away": 1.333,
         "source": "pinnacle",
         "bookmaker": "Pinnacle",
         "note": null,
@@ -1875,13 +2046,13 @@
       },
       "scoring": {
         "pick": "2",
-        "prob": 53.7,
-        "ev": -0.314,
-        "edge": -24.5,
+        "prob": 52.8,
+        "ev": -0.296,
+        "edge": -22.2,
         "sources": 2,
         "components": {
           "forebet": 0.45,
-          "odds": 0.782
+          "odds": 0.75
         }
       },
       "predictionGrade": "C",
@@ -1897,7 +2068,7 @@
         "form_available": false,
         "h2h_count": 0,
         "consensus_strength": "none",
-        "market_model_gap": 22.74,
+        "market_model_gap": 19.016,
         "skip_reason": null
       },
       "sidesReversed": false,
@@ -1997,9 +2168,9 @@
         "skipReason": null
       },
       "odds": {
-        "home": 1.312,
+        "home": 1.298,
         "draw": null,
-        "away": 3.31,
+        "away": 3.41,
         "source": "pinnacle",
         "bookmaker": "Pinnacle",
         "note": null,
@@ -2017,13 +2188,13 @@
       },
       "scoring": {
         "pick": "1",
-        "prob": 70.1,
-        "ev": -0.08,
-        "edge": -6.1,
+        "prob": 70.4,
+        "ev": -0.087,
+        "edge": -6.7,
         "sources": 2,
         "components": {
           "forebet": 0.68,
-          "odds": 0.762
+          "odds": 0.77
         }
       },
       "predictionGrade": "D",
@@ -2039,7 +2210,7 @@
         "form_available": false,
         "h2h_count": 0,
         "consensus_strength": "weak",
-        "market_model_gap": -6.12,
+        "market_model_gap": -6.642,
         "skip_reason": null
       },
       "sidesReversed": false,
@@ -2677,7 +2848,7 @@
       "league": "ATW",
       "country": null,
       "source": "forebet",
-      "matchUrl": "https://www.livesport.com/pl/mecz/pilka-reczna/atzgersdorf-UosT5A2D/fuechse-4reOkfqg/?mid=4YXOH5xR",
+      "matchUrl": "https://www.livesport.com/pl/mecz/pilka-reczna/perchtoldsdorf-Y77T9VnK/union-sleasing-st-polten-MLwu1bLB/?mid=YgsJEMHc",
       "forebetUrl": "https://www.forebet.com/en/handball/matches/wha-women/fuchse-w-atzgersdorf-w/188710",
       "qualifies": false,
       "channelQualifies": false,
@@ -2698,57 +2869,57 @@
       },
       "h2h": {
         "total": 5,
-        "homeWins": 3,
-        "awayWins": 2,
-        "lastDate": "18.04.26",
-        "lastScore": "37-24",
-        "effectiveTotal": 3.0,
+        "homeWins": 2,
+        "awayWins": 3,
+        "lastDate": "17.02.26",
+        "lastScore": "23-36",
+        "effectiveTotal": 0.0,
         "homeWinsEff": 0.0,
-        "awayWinsEff": 3.0,
+        "awayWinsEff": 0.0,
         "allStale": false,
         "meetings": [
           {
-            "date": "2026-04-18",
-            "home": "Atzgersdorf K",
-            "away": "Fuechse K",
-            "score": "37-24",
-            "winner": "Atzgersdorf K"
+            "date": "2026-02-18",
+            "home": "St. Polten",
+            "away": "Eggenburg",
+            "score": "25-32",
+            "winner": "Eggenburg"
           },
           {
-            "date": "2025-11-23",
-            "home": "Fuechse K",
-            "away": "Atzgersdorf K",
-            "score": "26-34",
-            "winner": "Atzgersdorf K"
+            "date": "2026-02-17",
+            "home": "Perchtoldsdorf",
+            "away": "Alpla HC Hard",
+            "score": "23-36",
+            "winner": "Alpla HC Hard"
           },
           {
-            "date": "2025-04-26",
-            "home": "Atzgersdorf K",
-            "away": "Fuechse K",
-            "score": "28-20",
-            "winner": "Atzgersdorf K"
+            "date": "2025-12-09",
+            "home": "Perchtoldsdorf",
+            "away": "West Wien",
+            "score": "37-36",
+            "winner": "Perchtoldsdorf"
           },
           {
-            "date": "2025-02-25",
-            "home": "Atzgersdorf K",
-            "away": "Fuechse K",
-            "score": "34-16",
-            "winner": "Atzgersdorf K"
+            "date": "2025-12-08",
+            "home": "St. Polten",
+            "away": "Fuechse",
+            "score": "32-31",
+            "winner": "St. Polten"
           },
           {
-            "date": "2025-01-11",
-            "home": "Fuechse K",
-            "away": "Atzgersdorf K",
-            "score": "23-24",
-            "winner": "Atzgersdorf K"
+            "date": "2025-02-01",
+            "home": "St. Polten",
+            "away": "Alpla HC Hard",
+            "score": "24-43",
+            "winner": "Alpla HC Hard"
           }
         ],
         "last": {
-          "date": "2026-04-18",
-          "score": "37-24",
-          "winner": "Atzgersdorf K",
-          "home": "Atzgersdorf K",
-          "away": "Fuechse K"
+          "date": "2026-02-18",
+          "score": "25-32",
+          "winner": "Eggenburg",
+          "home": "St. Polten",
+          "away": "Eggenburg"
         },
         "edge": {
           "team": "even",
@@ -2758,99 +2929,75 @@
           "record": "0-0-0",
           "even": true
         },
-        "line": "H2H: Fuchse W 0-0-0 (even) (last: 2026-04-18 Atzgersdorf K 37-24 Fuechse K)"
+        "line": "H2H: Fuchse W 0-0-0 (even) (last: 2026-02-18 St. Polten 25-32 Eggenburg)"
       },
       "form": {
         "home": [
-          "D",
+          "L",
+          "D"
+        ],
+        "away": [
+          "L",
           "W",
-          "W",
+          "L",
           "W",
           "L"
         ],
-        "away": [
-          "W",
-          "W",
-          "L",
-          "L",
-          "W"
-        ],
         "homeAtHome": [
-          "W",
           "L",
-          "W",
-          "W",
           "D"
         ],
         "awayAtAway": [
-          "L",
           "W",
           "L",
           "W",
+          "L",
           "L"
         ],
         "homeDated": [
           {
-            "date": "22.11.26",
-            "result": "D",
-            "score": "27-27",
-            "event": "WHA Kobiety (Austria)"
-          },
-          {
-            "date": "07.11.26",
-            "result": "W",
-            "score": "28-29",
-            "event": "WHA Kobiety (Austria)"
-          },
-          {
-            "date": "31.10.26",
-            "result": "W",
-            "score": "36-25",
-            "event": "WHA Kobiety (Austria)"
-          },
-          {
-            "date": "17.10.26",
-            "result": "W",
-            "score": "22-24",
-            "event": "WHA Kobiety (Austria)"
-          },
-          {
-            "date": "03.10.26",
+            "date": "17.02.26",
             "result": "L",
-            "score": "32-33",
-            "event": "WHA Kobiety (Austria)"
+            "score": "23-36",
+            "event": "OHB Cup (Austria)"
+          },
+          {
+            "date": "09.12.25",
+            "result": "D",
+            "score": "37-36",
+            "event": "OHB Cup (Austria)"
           }
         ],
         "awayDated": [
           {
-            "date": "21.11.26",
-            "result": "W",
-            "score": "36-29",
-            "event": "WHA Kobiety (Austria)"
-          },
-          {
-            "date": "18.11.26",
-            "result": "W",
-            "score": "35-26",
-            "event": "WHA Kobiety (Austria)"
-          },
-          {
-            "date": "14.11.26",
+            "date": "18.02.26",
             "result": "L",
-            "score": "29-31",
-            "event": "Puchar EHF Kobiety (Europa)"
+            "score": "25-32",
+            "event": "OHB Cup (Austria)"
           },
           {
-            "date": "08.11.26",
-            "result": "L",
-            "score": "30-24",
-            "event": "Puchar EHF Kobiety (Europa)"
-          },
-          {
-            "date": "01.11.26",
+            "date": "08.12.25",
             "result": "W",
-            "score": "17-31",
-            "event": "WHA Kobiety (Austria)"
+            "score": "32-31",
+            "event": "OHB Cup (Austria)"
+          },
+          {
+            "date": "01.02.25",
+            "result": "L",
+            "score": "24-43",
+            "event": "OHB Cup (Austria)"
+          },
+          {
+            "date": "10.12.24",
+            "result": "W",
+            "score": "29-32",
+            "event": "OHB Cup (Austria)"
+          },
+          {
+            "date": "18.02.24",
+            "result": "L",
+            "score": "26-25",
+            "event": "OHB Cup (Austria)"
           }
         ],
         "surface": null,
@@ -2859,81 +3006,70 @@
         "surfaceIsProxy": null,
         "source": null,
         "homeSeason": [
-          "D",
-          "W",
-          "W",
-          "W",
           "L"
         ],
         "awaySeason": [
-          "W",
-          "W",
-          "L",
-          "L",
-          "W"
+          "L"
         ],
         "homeAtHomeSeason": [
-          "W",
           "L"
         ],
-        "awayAtAwaySeason": [
-          "L",
-          "W"
-        ],
-        "homeSeasonMatches": 5,
-        "awaySeasonMatches": 5,
-        "homeSeasonStart": "2026-10-02",
-        "awaySeasonStart": "2026-10-02",
+        "awayAtAwaySeason": [],
+        "homeSeasonMatches": 1,
+        "awaySeasonMatches": 1,
+        "homeSeasonStart": "2026-02-17",
+        "awaySeasonStart": "2026-02-18",
         "homeClean": [
-          "D",
-          "W",
-          "W",
-          "W",
-          "L"
+          "L",
+          "D"
         ],
         "awayClean": [
-          "W",
+          "L",
           "W",
           "L",
-          "L",
-          "W"
+          "W",
+          "L"
         ],
         "homeAtHomeClean": [
-          "W",
           "L",
-          "W",
-          "W",
           "D"
         ],
         "awayAtAwayClean": [
-          "L",
           "W",
           "L",
           "W",
+          "L",
           "L"
         ],
-        "homeCup": [],
+        "homeCup": [
+          "L",
+          "D"
+        ],
         "awayCup": [
           "L",
+          "W",
+          "L",
+          "W",
           "L"
         ],
-        "homeCupCompetitions": [],
+        "homeCupCompetitions": [
+          "OHB Cup (Austria)"
+        ],
         "awayCupCompetitions": [
-          "Puchar EHF Kobiety (Europa)"
+          "OHB Cup (Austria)"
         ],
         "homeCompetitions": [
-          "WHA Kobiety (Austria)"
+          "OHB Cup (Austria)"
         ],
         "awayCompetitions": [
-          "WHA Kobiety (Austria)",
-          "Puchar EHF Kobiety (Europa)"
+          "OHB Cup (Austria)"
         ],
         "friendliesExcluded": 0
       },
       "category": null,
       "nationalFriendly": false,
-      "seasonMatchCount": 5,
-      "earlySeason": false,
+      "seasonMatchCount": 1,
+      "earlySeason": true,
       "seasonFormConflict": false,
       "staleModel": false,
       "marketGapPp": null,
@@ -2969,28 +3105,27 @@
       },
       "scoring": {
         "pick": "1",
-        "prob": 35.9,
+        "prob": 46.0,
         "ev": null,
         "edge": null,
-        "sources": 3,
+        "sources": 2,
         "components": {
           "forebet": 0.5,
-          "h2h": 0.0,
-          "form": 0.533
+          "form": 0.383
         }
       },
       "predictionGrade": "F",
       "dataQuality": {
         "sources_available": 2,
-        "quality_score": 0.55,
-        "h2h_available": true,
-        "h2h_neutral": false,
+        "quality_score": 0.5,
+        "h2h_available": false,
+        "h2h_neutral": true,
         "forebet_available": true,
         "sofascore_available": false,
         "gemini_available": false,
         "odds_available": false,
         "form_available": true,
-        "h2h_count": 3,
+        "h2h_count": 0,
         "consensus_strength": "weak",
         "market_model_gap": null,
         "skip_reason": "no_odds"
@@ -3013,7 +3148,8 @@
       "channelQualifies": false,
       "emailQualifies": false,
       "skipReasons": [
-        "kurs_faworyta_2.47>1.46"
+        "kurs_ponizej_progu",
+        "kurs_faworyta_2.73>1.38"
       ],
       "forebet": {
         "prediction": "1",
@@ -3092,9 +3228,9 @@
         "skipReason": null
       },
       "odds": {
-        "home": 2.47,
+        "home": 2.73,
         "draw": null,
-        "away": 1.459,
+        "away": 1.375,
         "source": "pinnacle",
         "bookmaker": "Pinnacle",
         "note": null,
@@ -3112,13 +3248,13 @@
       },
       "scoring": {
         "pick": "1",
-        "prob": 46.0,
-        "ev": 0.137,
-        "edge": 5.6,
+        "prob": 45.0,
+        "ev": 0.229,
+        "edge": 8.4,
         "sources": 2,
         "components": {
           "forebet": 0.48,
-          "odds": 0.405
+          "odds": 0.366
         }
       },
       "predictionGrade": "D",
@@ -3134,7 +3270,7 @@
         "form_available": false,
         "h2h_count": 0,
         "consensus_strength": "weak",
-        "market_model_gap": 5.514,
+        "market_model_gap": 8.37,
         "skip_reason": null
       },
       "sidesReversed": false,
@@ -4420,12 +4556,12 @@
       "earlySeason": false,
       "seasonFormConflict": false,
       "staleModel": false,
-      "marketGapPp": -3.7,
+      "marketGapPp": -4.8,
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 274,
-        "homeProb": 50,
+        "votes": 297,
+        "homeProb": 51,
         "awayProb": 38,
         "url": "https://www.sofascore.com/handball/match/16825638",
         "orientation": "direct",
@@ -4433,9 +4569,9 @@
         "skipReason": null
       },
       "odds": {
-        "home": 1.9,
+        "home": 1.85,
         "draw": 8.0,
-        "away": 2.1,
+        "away": 2.15,
         "source": "pinnacle",
         "bookmaker": "Pinnacle",
         "note": null,
@@ -4446,22 +4582,22 @@
         }
       },
       "ai": {
-        "prediction": "Aguas Santas will likely edge Buzau at home, leveraging a marginal home advantage and slightly better venue‑specific form.",
-        "confidence": 60,
-        "recommendation": "SKIP",
-        "reasoning": "The last head‑to‑head was a draw, so no clear H2H advantage exists. Aguas Santas’ home form (4.7/10) is slightly better than Buzau’s away form (4.0/10), while Buzau’s overall form (6.0/10) is higher but not decisive. Bookmaker odds favor the home side at 1.9 versus 2.1 for the away team, and the fan vote (50% vs 38%) also leans home. The draw odds are high (8.0), indicating low expectation of a level result. Overall, the data suggest a modest edge for the home side but with notable uncertainty."
+        "prediction": "Aguas Santas are expected to secure a narrow victory at home, leveraging their venue-specific stability against Buzau's weaker away performance. The match is likely to be tight, but the home advantage tips the balance in favor of the hosts.",
+        "confidence": 62,
+        "recommendation": "MEDIUM",
+        "reasoning": "The head-to-head record is inconclusive with only one previous meeting ending in a draw, offering no clear historical dominance for either side. While Buzau has a slightly better overall form (6.0/10 vs 4.7/10), their away form drops significantly to 4.0/10, which is inferior to Aguas Santas' consistent 4.7/10 home rating. The bookmaker odds (1.85 for home vs 2.15 for away) and Forebet's 43% home win probability suggest a close contest where the home team holds a slight statistical edge. The high draw odds (8.0) indicate that a level result is considered unlikely by the market, pushing the probability toward a decisive outcome. Given the marginal difference in form and the specific weakness of the away team on the road, the home win is the most logical data-driven choice despite the low confidence margin."
       },
       "scoring": {
         "pick": "1",
-        "prob": 45.8,
-        "ev": -0.13,
-        "edge": -6.8,
+        "prob": 46.2,
+        "ev": -0.145,
+        "edge": -7.8,
         "sources": 4,
         "components": {
           "forebet": 0.43,
           "form": 0.433,
-          "sofascore": 0.5,
-          "odds": 0.526
+          "sofascore": 0.51,
+          "odds": 0.541
         }
       },
       "predictionGrade": "C",
@@ -4477,7 +4613,7 @@
         "form_available": true,
         "h2h_count": 1,
         "consensus_strength": "moderate",
-        "market_model_gap": -6.832,
+        "market_model_gap": -7.854,
         "skip_reason": null
       },
       "sidesReversed": false,
@@ -4564,7 +4700,7 @@
       "earlySeason": false,
       "seasonFormConflict": false,
       "staleModel": false,
-      "marketGapPp": -3.6,
+      "marketGapPp": -2.5,
       "predictionGradeRaw": null,
       "sofascore": {
         "found": null,
@@ -4577,11 +4713,11 @@
         "skipReason": null
       },
       "odds": {
-        "home": 1.07,
-        "draw": 17.5,
-        "away": 11.5,
+        "home": 1.08,
+        "draw": 15.0,
+        "away": 11.0,
         "source": "livesport_bulk",
-        "bookmaker": "Livesport (bukm. 851)",
+        "bookmaker": "Livesport (bukm. 1205)",
         "note": null,
         "forebet": {
           "home": null,
@@ -4597,13 +4733,13 @@
       },
       "scoring": {
         "pick": "1",
-        "prob": 85.7,
-        "ev": -0.083,
-        "edge": -7.7,
+        "prob": 85.5,
+        "ev": -0.077,
+        "edge": -7.1,
         "sources": 2,
         "components": {
           "forebet": 0.83,
-          "odds": 0.935
+          "odds": 0.926
         }
       },
       "predictionGrade": "C",
@@ -4619,7 +4755,7 @@
         "form_available": false,
         "h2h_count": 0,
         "consensus_strength": "weak",
-        "market_model_gap": -7.758,
+        "market_model_gap": -7.093,
         "skip_reason": null
       },
       "sidesReversed": false,
