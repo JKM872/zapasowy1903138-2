@@ -1,6 +1,6 @@
 {
   "date": "2026-12-02",
-  "generated_at": "2026-12-02T07:12:53.333612+00:00",
+  "generated_at": "2026-12-02T13:14:57.192488+00:00",
   "issues": [
     {
       "level": "ALERT",
@@ -34,12 +34,12 @@
     },
     {
       "level": "ALERT",
-      "workflow": "oddssafari_dropping.yml",
+      "workflow": "outputs",
       "sport": "",
-      "code": "no_run",
-      "problem": "Brak runu mimo harmonogramu",
-      "meaning": "Workflow zaplanowany na dziś, a nie ma żadnego runu.",
-      "action": "Sprawdź, czy workflow nie jest wyłączony; uruchom ręcznie.",
+      "code": "missing_output",
+      "problem": "Missing matches_2026-12-02_baseball_forebet.json",
+      "meaning": "Expected output file is missing.",
+      "action": "Check the workflow run that should have written it; re-run it.",
       "url": ""
     },
     {
@@ -47,7 +47,117 @@
       "workflow": "outputs",
       "sport": "",
       "code": "missing_output",
-      "problem": "Missing coupons/coupons_2026-12-01.json",
+      "problem": "Missing matches_2026-12-02_basketball_forebet.json",
+      "meaning": "Expected output file is missing.",
+      "action": "Check the workflow run that should have written it; re-run it.",
+      "url": ""
+    },
+    {
+      "level": "ALERT",
+      "workflow": "outputs",
+      "sport": "",
+      "code": "missing_output",
+      "problem": "Missing matches_2026-12-02_football_forebet.json",
+      "meaning": "Expected output file is missing.",
+      "action": "Check the workflow run that should have written it; re-run it.",
+      "url": ""
+    },
+    {
+      "level": "ALERT",
+      "workflow": "outputs",
+      "sport": "",
+      "code": "missing_output",
+      "problem": "Missing matches_2026-12-02_handball_forebet.json",
+      "meaning": "Expected output file is missing.",
+      "action": "Check the workflow run that should have written it; re-run it.",
+      "url": ""
+    },
+    {
+      "level": "ALERT",
+      "workflow": "outputs",
+      "sport": "",
+      "code": "missing_output",
+      "problem": "Missing matches_2026-12-02_hockey_forebet.json",
+      "meaning": "Expected output file is missing.",
+      "action": "Check the workflow run that should have written it; re-run it.",
+      "url": ""
+    },
+    {
+      "level": "ALERT",
+      "workflow": "outputs",
+      "sport": "",
+      "code": "missing_output",
+      "problem": "Missing matches_2026-12-02_rugby_forebet.json",
+      "meaning": "Expected output file is missing.",
+      "action": "Check the workflow run that should have written it; re-run it.",
+      "url": ""
+    },
+    {
+      "level": "ALERT",
+      "workflow": "outputs",
+      "sport": "",
+      "code": "missing_output",
+      "problem": "Missing matches_2026-12-02_tennis_forebet.json",
+      "meaning": "Expected output file is missing.",
+      "action": "Check the workflow run that should have written it; re-run it.",
+      "url": ""
+    },
+    {
+      "level": "ALERT",
+      "workflow": "outputs",
+      "sport": "",
+      "code": "missing_output",
+      "problem": "Missing matches_2026-12-02_volleyball_forebet.json",
+      "meaning": "Expected output file is missing.",
+      "action": "Check the workflow run that should have written it; re-run it.",
+      "url": ""
+    },
+    {
+      "level": "ALERT",
+      "workflow": "outputs",
+      "sport": "",
+      "code": "missing_output",
+      "problem": "Missing matches_2026-12-02_basketball.json",
+      "meaning": "Expected output file is missing.",
+      "action": "Check the workflow run that should have written it; re-run it.",
+      "url": ""
+    },
+    {
+      "level": "ALERT",
+      "workflow": "outputs",
+      "sport": "",
+      "code": "missing_output",
+      "problem": "Missing matches_2026-12-02_football.json",
+      "meaning": "Expected output file is missing.",
+      "action": "Check the workflow run that should have written it; re-run it.",
+      "url": ""
+    },
+    {
+      "level": "ALERT",
+      "workflow": "outputs",
+      "sport": "",
+      "code": "missing_output",
+      "problem": "Missing matches_2026-12-02_handball.json",
+      "meaning": "Expected output file is missing.",
+      "action": "Check the workflow run that should have written it; re-run it.",
+      "url": ""
+    },
+    {
+      "level": "ALERT",
+      "workflow": "outputs",
+      "sport": "",
+      "code": "missing_output",
+      "problem": "Missing matches_2026-12-02_hockey.json",
+      "meaning": "Expected output file is missing.",
+      "action": "Check the workflow run that should have written it; re-run it.",
+      "url": ""
+    },
+    {
+      "level": "ALERT",
+      "workflow": "outputs",
+      "sport": "",
+      "code": "missing_output",
+      "problem": "Missing matches_2026-12-02_volleyball.json",
       "meaning": "Expected output file is missing.",
       "action": "Check the workflow run that should have written it; re-run it.",
       "url": ""
@@ -104,19 +214,14 @@
     },
     {
       "workflow": "oddssafari_dropping.yml",
-      "runs_today": 0,
-      "issues": [
-        {
-          "level": "ALERT",
-          "workflow": "oddssafari_dropping.yml",
-          "sport": "",
-          "code": "no_run",
-          "problem": "Brak runu mimo harmonogramu",
-          "meaning": "Workflow zaplanowany na dziś, a nie ma żadnego runu.",
-          "action": "Sprawdź, czy workflow nie jest wyłączony; uruchom ręcznie.",
-          "url": ""
-        }
-      ]
+      "runs_today": 4,
+      "issues": [],
+      "run": {
+        "databaseId": 46880827693,
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/JKM872/zapasowy1903138-2/actions/runs/46880827693"
+      }
     },
     {
       "workflow": "top_picks.yml",
@@ -131,8 +236,14 @@
     },
     {
       "workflow": "daily_digest.yml",
-      "runs_today": 0,
-      "issues": []
+      "runs_today": 1,
+      "issues": [],
+      "run": {
+        "databaseId": 46869539756,
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/JKM872/zapasowy1903138-2/actions/runs/46869539756"
+      }
     },
     {
       "workflow": "fan_favourites.yml",
@@ -169,8 +280,14 @@
     },
     {
       "workflow": "coupons.yml",
-      "runs_today": 0,
-      "issues": []
+      "runs_today": 1,
+      "issues": [],
+      "run": {
+        "databaseId": 46839384582,
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/JKM872/zapasowy1903138-2/actions/runs/46839384582"
+      }
     },
     {
       "workflow": "check_results.yml",
@@ -185,13 +302,13 @@
     },
     {
       "workflow": "top_live.yml",
-      "runs_today": 1,
+      "runs_today": 2,
       "issues": [],
       "run": {
-        "databaseId": 46814143300,
+        "databaseId": 46847855261,
         "status": "completed",
         "conclusion": "success",
-        "url": "https://github.com/JKM872/zapasowy1903138-2/actions/runs/46814143300"
+        "url": "https://github.com/JKM872/zapasowy1903138-2/actions/runs/46847855261"
       }
     }
   ],
@@ -234,7 +351,7 @@
     }
   ],
   "counts": {
-    "ALERT": 5,
+    "ALERT": 16,
     "WARN": 0
   }
 }
