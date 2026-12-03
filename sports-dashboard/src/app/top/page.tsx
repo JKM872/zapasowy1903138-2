@@ -18,6 +18,8 @@ import { SportIcon } from '@/components/shared/SportIcon'
 import { formatOdds } from '@/lib/format'
 import { getTopPicks, teamHref, topKickoff, topStatus, topTodayLine, topWithdrawn, type TopPick, type TopSummary } from '@/lib/api'
 import { TopPickDetails } from '@/components/match/TopPicksSection'
+import { EntityAvatar } from '@/components/match/SideAvatar'
+import type { MediaInfo } from '@/lib/types'
 import { ClvTile } from '@/components/top/ClvTile'
 import { BankrollChart } from '@/components/top/BankrollChart'
 import { WithdrawnList } from '@/components/top/WithdrawnList'
@@ -98,15 +100,19 @@ function Methodology({ s }: { s: TopSummary }) {
   )
 }
 
-/** "Home vs Away" with each side linking to its team history. */
-function MatchTeams({ match, sport }: { match: string; sport: string }) {
+/** "Home vs Away" with each side linking to its team history + team/player avatar. */
+function MatchTeams({
+  match, sport, homeMedia, awayMedia,
+}: { match: string; sport: string; homeMedia?: MediaInfo | null; awayMedia?: MediaInfo | null }) {
   const parts = match.split(/\s+vs\.?\s+/)
   if (parts.length !== 2) return <span className="font-medium">{match}</span>
+  const medias = [homeMedia, awayMedia]
   return (
-    <span className="font-medium">
+    <span className="inline-flex flex-wrap items-center gap-1.5 font-medium">
       {parts.map((name, i) => (
-        <span key={i}>
-          {i > 0 && <span className="text-muted-foreground"> vs </span>}
+        <span key={i} className="inline-flex items-center gap-1">
+          {i > 0 && <span className="mx-0.5 text-muted-foreground">vs</span>}
+          <EntityAvatar name={name} sport={sport} media={medias[i]} size="xs" />
           <Link href={teamHref(name, sport)} className="hover:text-primary hover:underline" title={`Team history: ${name}`}>
             {name}
           </Link>
@@ -217,7 +223,7 @@ export default function TopPage() {
                         <SportIcon sport={p.sport} className="h-4 w-4 shrink-0" />
                         <span className="w-12 tabular-nums text-muted-foreground">{topKickoff(p)}</span>
                         <span className="min-w-0 flex-1">
-                          <MatchTeams match={p.match} sport={p.sport} />
+                          <MatchTeams match={p.match} sport={p.sport} homeMedia={p.homeMedia} awayMedia={p.awayMedia} />
                           {p.league && <span className="ml-2 text-xs text-muted-foreground">{p.league}</span>}
                         </span>
                         {p.selectionLocked || !p.pick ? (

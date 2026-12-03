@@ -15,6 +15,7 @@ import { cn } from '@/lib/utils'
 import { getSportConfig, PREDICTION_LABELS } from '@/lib/constants'
 import { SportIcon } from '@/components/shared/SportIcon'
 import { FormTimeline } from '@/components/charts/FormTimeline'
+import { EntityAvatar } from '@/components/match/SideAvatar'
 import { formatOdds } from '@/lib/format'
 import { getDroppingOdds, type DroppingOddsEvent, type DropVerdict } from '@/lib/api'
 
@@ -348,8 +349,16 @@ function DropRow({ event: e }: { event: DroppingOddsEvent }) {
         <span className="text-[11px] tabular-nums text-muted-foreground">
           {e.eventTime}
         </span>
-        <span className="min-w-0 flex-1 truncate text-sm font-medium">
-          {e.homeTeam} <span className="text-muted-foreground">vs</span> {e.awayTeam}
+        <span className="inline-flex min-w-0 flex-1 flex-wrap items-center gap-1.5 text-sm font-medium">
+          <span className="inline-flex items-center gap-1 truncate">
+            <EntityAvatar name={e.homeTeam} sport={e.sport} media={e.homeMedia} url={e.homeLogo} size="xs" />
+            <span className="truncate">{e.homeTeam}</span>
+          </span>
+          <span className="text-muted-foreground">vs</span>
+          <span className="inline-flex items-center gap-1 truncate">
+            <EntityAvatar name={e.awayTeam} sport={e.sport} media={e.awayMedia} url={e.awayLogo} size="xs" />
+            <span className="truncate">{e.awayTeam}</span>
+          </span>
         </span>
 
         <Badge

@@ -20,6 +20,7 @@ import { formatOdds } from '@/lib/format'
 import { getFanFavourites, teamHref, type FanLastMatch, type FanPick, type FanRecentMatch, type FanRecord } from '@/lib/api'
 import { RiskDisclaimer } from '@/components/top/RiskDisclaimer'
 import { OddsMoveBadge, OddsMoveLine, TeamNewsBadge, TeamNewsLine } from '@/components/match/PickSignals'
+import { EntityAvatar } from '@/components/match/SideAvatar'
 
 const SPORTS = ['football', 'basketball', 'hockey', 'tennis', 'volleyball', 'handball', 'baseball', 'rugby', 'table_tennis']
 const ALL = 'all'
@@ -144,14 +145,18 @@ function PickCard({ p }: { p: FanPick }) {
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
         <SportIcon sport={p.sport} className="h-4 w-4 shrink-0" />
         <span className="tabular-nums text-muted-foreground">{kickoff(p)}</span>
-        <span className="min-w-0 flex-1 font-medium">
-          {[p.home, p.away].map((name, i) => (
-            <span key={i}>
-              {i > 0 && <span className="text-muted-foreground"> vs </span>}
+        <span className="inline-flex min-w-0 flex-1 flex-wrap items-center gap-1.5 font-medium">
+          {[
+            { name: p.home, media: p.homeMedia },
+            { name: p.away, media: p.awayMedia },
+          ].map(({ name, media }, i) => (
+            <span key={i} className="inline-flex items-center gap-1">
+              {i > 0 && <span className="mx-0.5 text-muted-foreground">vs</span>}
+              {name && <EntityAvatar name={name} sport={p.sport} media={media} size="xs" />}
               <Link href={teamHref(name ?? '', p.sport)} className={cn('hover:underline', name === p.team && 'text-primary')}>{name}</Link>
             </span>
           ))}
-          {p.league && <span className="ml-2 text-xs font-normal text-muted-foreground">{p.league}</span>}
+          {p.league && <span className="ml-1 text-xs font-normal text-muted-foreground">{p.league}</span>}
         </span>
         {p.status === 'watch' && <Badge variant="outline" title="No settled record for this sport yet – not staked">Watch only</Badge>}
         <ResultBadge p={p} />

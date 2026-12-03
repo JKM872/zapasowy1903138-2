@@ -71,7 +71,7 @@ export function TeamLogo({ name, size = 'md', className, media, badgeUrl }: Prop
   if (logoUrl && failedUrl !== logoUrl) {
     return (
       <div className={cn('relative shrink-0', sizeClass)}>
-        <div className={cn('h-full w-full rounded-full overflow-hidden bg-muted', className)}>
+        <div className={cn('h-full w-full rounded-full overflow-hidden bg-white/95 dark:bg-zinc-100/95', className)}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={logoUrl}

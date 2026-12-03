@@ -2,7 +2,7 @@
 // SPORTS DASHBOARD - API Client
 // ============================================================================
 import { API_BASE_URL } from './constants'
-import type { Match, StatsData, ApiResponse, LiveScore, WeatherData, OddsMove, TeamNews } from './types'
+import type { Match, MediaInfo, StatsData, ApiResponse, LiveScore, WeatherData, OddsMove, TeamNews } from './types'
 
 /** Get auth token from zustand store (lazy import to avoid circular deps) */
 function getAuthToken(): string {
@@ -355,6 +355,10 @@ export interface DroppingOddsEvent {
   league: string
   homeTeam: string
   awayTeam: string
+  homeLogo?: string
+  awayLogo?: string
+  homeMedia?: MediaInfo | null
+  awayMedia?: MediaInfo | null
   eventDate: string
   eventTime: string
   matchUrl: string
@@ -499,6 +503,8 @@ export type TopAvailStatus = 'ok' | 'block' | 'unknown' | 'stale'
 export interface TopPick {
   date: string
   match: string
+  homeMedia?: MediaInfo | null
+  awayMedia?: MediaInfo | null
   /** Missing on withdrawn picks before kick-off for visitors (selectionLocked). */
   pick?: string
   odds?: number | null
@@ -645,6 +651,8 @@ export interface FanPick {
   started?: boolean
   home?: string
   away?: string
+  homeMedia?: MediaInfo | null
+  awayMedia?: MediaInfo | null
   match?: string
   side?: 'home' | 'away'
   team?: string
@@ -719,6 +727,8 @@ export interface WeekendLeg {
   match?: string
   home?: string
   away?: string
+  homeMedia?: MediaInfo | null
+  awayMedia?: MediaInfo | null
   pick?: string
   price?: number
   bookmaker?: string | null
@@ -795,6 +805,7 @@ export interface TeamPickRow {
 export interface TeamHistory {
   team: string
   sport: string
+  media?: MediaInfo | null
   aliases: string[]
   games: number
   last: TeamGame[]

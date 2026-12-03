@@ -18,6 +18,7 @@ import { SportIcon } from '@/components/shared/SportIcon'
 import { formatOdds } from '@/lib/format'
 import { getWeekendSlip, type WeekendLeg, type WeekendSlip } from '@/lib/api'
 import { OddsMoveBadge, TeamNewsBadge } from '@/components/match/PickSignals'
+import { EntityAvatar } from '@/components/match/SideAvatar'
 
 function pct(v: number | null | undefined, signed = false) {
   if (v === null || v === undefined) return '—'
@@ -72,7 +73,23 @@ function LegRow({ l }: { l: WeekendLeg }) {
       ) : (
         <>
           <span className="min-w-0 flex-1">
-            <span className={cn('font-medium', l.status === 'withdrawn' && 'line-through')}>{l.match}</span>
+            <span className={cn('inline-flex flex-wrap items-center gap-1.5 font-medium', l.status === 'withdrawn' && 'line-through')}>
+              {l.home && l.away ? (
+                <>
+                  <span className="inline-flex items-center gap-1">
+                    <EntityAvatar name={l.home} sport={l.sport} media={l.homeMedia} size="xs" />
+                    {l.home}
+                  </span>
+                  <span className="text-muted-foreground">vs</span>
+                  <span className="inline-flex items-center gap-1">
+                    <EntityAvatar name={l.away} sport={l.sport} media={l.awayMedia} size="xs" />
+                    {l.away}
+                  </span>
+                </>
+              ) : (
+                l.match
+              )}
+            </span>
             {l.league && <span className="ml-2 text-xs text-muted-foreground">{l.league}</span>}
             <span className="mt-0.5 block text-xs text-muted-foreground">
               Pick <b className="text-foreground">{l.pick}</b>

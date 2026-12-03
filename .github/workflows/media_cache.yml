@@ -1,9 +1,10 @@
 name: Media cache (logos / photos)
-# Fills outputs/media_cache.json for today's and tomorrow's competitors (design K7)
-# so the API never blocks on image lookups. Free sources only: TheSportsDB key 123
-# (25 req/min), Wikidata + Wikimedia Commons (1 req/s, license/author stored).
-# ESPN stays off (MEDIA_ALLOW_ESPN unset). Runs before the 07:30 / 15:00 deploys.
-# Commits only outputs/media_cache.json.
+# Fills outputs/media_cache.json for today's and tomorrow's competitors (design K7+)
+# so the API never blocks on image lookups. Multi-tier waterfall:
+#   1. TheSportsDB key 123 (transparent badges + full-name tennis cutouts)
+#   2. Wikidata + Wikimedia Commons (free licensed photos & flags)
+#   3. LiveSport participantsData (from matchUrl — fills remaining clubs & players)
+# Runs before the 07:30 / 15:00 deploys. Commits only outputs/media_cache.json.
 on:
   schedule:
     - cron: '37 6,14 * * *'

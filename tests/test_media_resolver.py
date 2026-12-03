@@ -288,3 +288,57 @@ class TestPageAndCacheFile:
         out = tlr.competitors(['2026-10-26'], tmp_path)
         assert [c[0] for c in out[:2]] == ['B Team', 'Z Team'] and out[0][3] is True
         assert [c[0] for c in out] == ['B Team', 'Z Team', 'C Team']
+
+
+class TestLiveSportAndFullNames:
+    def test_livesport_cdn_allowed_and_tagged(self):
+        url = 'https://static.flashscore.com/res/image/data/jJ1euGzS-j16NkjZ6.png'
+        assert tlr.allowed_media_url(url)
+        rec = tlr.media_from_url(url)
+        assert rec and rec['source'] == 'livesport'
+
+    def test_full_player_name_extracted_from_livesport_url(self):
+        u = 'https://www.livesport.com/pl/mecz/tenis/fritz-taylor-UH09iaZ6/kovacevic-aleksandar-AudsF90U/?mid=0fG2iTEt'
+        assert tlr.match_full_player_name('Fritz T.', 'tennis', u) == 'Taylor Fritz'
+        assert tlr.match_full_player_name('Kovacevic A.', 'tennis', u) == 'Aleksandar Kovacevic'
+
+    def test_english_womens_suffix_and_country_tag_variants(self):
+        assert 'Aberdeen' in tlr._name_variants('Aberdeen W')
+        assert 'AEK' in tlr._name_variants('AEK (CYP)')
+        assert 'Bielsko Biala' in tlr._name_variants('Bielsko Biala W')
+
+    def test_parse_participants_skips_generic_small_icon_and_handles_swapped_sides(self, _isolated):
+        html = (
+            'window.environment = {"participantsData":{"home":[{"name":"Fritz T.",'
+            '"image_path":"https://static.flashscore.com/res/image/data/fritz123-abc.png",'
+            '"small_image_path":"https://static.flashscore.com/res/image/data/generic-icon.png",'
+            '"detail_link":"/pl/zawodnik/fritz-taylor/UH09iaZ6"}],'
+            '"away":[{"name":"Kovacevic A.",'
+            '"image_path":"https://static.flashscore.com/res/image/data/generic-icon.png",'
+            '"small_image_path":"https://static.flashscore.com/res/image/data/generic-icon.png"}]}};'
+        )
+        pd = tlr.parse_livesport_participants(html)
+        assert pd['home'][0]['name'] == 'Fritz T.'
+
+        # Simulate swapped home/away order in our match dict
+        ls_media = {
+            'home': {'name': 'Fritz T.', 'url': 'https://static.flashscore.com/res/image/data/fritz123-abc.png',
+                     'source': 'livesport', 'license': None, 'author': None, 'attributionUrl': 'https://www.livesport.com'},
+            'away': {'name': 'Kovacevic A.', 'url': 'https://static.flashscore.com/res/image/data/kova456-def.png',
+                     'source': 'livesport', 'license': None, 'author': None, 'attributionUrl': 'https://www.livesport.com'},
+        }
+        added = tlr._store_livesport_pair(_isolated, 'Kovacevic A.', 'Fritz T.', 'tennis', ls_media, int(time.time()))
+        assert added == 2
+        assert tlr.resolve_media('Fritz T.', 'tennis', network='none')['url'].endswith('fritz123-abc.png')
+        assert tlr.resolve_media('Kovacevic A.', 'tennis', network='none')['url'].endswith('kova456-def.png')
+
+    def test_attach_cached_media_respects_locked_rows(self, _isolated):
+        _isolated[tlr.cache_key('Arsenal', 'football')] = {
+            'url': 'https://r2.thesportsdb.com/ars.png', 'source': 'thesportsdb', 'ts': int(time.time())}
+        locked_row = {'match': 'Arsenal vs Chelsea', 'sport': 'football', 'locked': True}
+        tlr.attach_cached_media(locked_row)
+        assert 'homeMedia' not in locked_row
+
+        open_row = {'match': 'Arsenal vs Chelsea', 'sport': 'football'}
+        tlr.attach_cached_media(open_row)
+        assert open_row['homeMedia']['url'] == 'https://r2.thesportsdb.com/ars.png'

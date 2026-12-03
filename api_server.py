@@ -2206,6 +2206,12 @@ def get_dropping_odds():
             payload['comparison'] = counts
     except Exception as e:
         logger.warning('dropping comparison failed: %s', e)
+    try:
+        from team_logo_resolver import attach_cached_media
+        for ev in payload.get('events') or []:
+            attach_cached_media(ev)
+    except Exception as e:
+        logger.debug('dropping media attach skipped: %s', e)
     return jsonify(payload)
 
 
@@ -2222,11 +2228,19 @@ def get_top():
         logger.warning('top_feed unavailable: %s', e)
         return jsonify({'days': [], 'summary': {'picks': 0}, 'bySport': {},
                         'isSubscriber': False})
-    return jsonify(load_top(is_subscriber=_current_user_is_subscriber()))
+    data = load_top(is_subscriber=_current_user_is_subscriber())
+    try:
+        from team_logo_resolver import attach_cached_media
+        for day in data.get('days') or []:
+            for pick in day.get('picks') or []:
+                attach_cached_media(pick)
+    except Exception as e:
+        logger.debug('top media attach skipped: %s', e)
+    return jsonify(data)
 
 
 # =============================================================================
-# FAN FAVOURITES — SofaScore Fan Vote board; pending picks only for subscribers
+# FAN FAVOURITES — Fan Vote board; pending picks only for subscribers
 # =============================================================================
 _FAN_SPORTS = {'football', 'basketball', 'hockey', 'tennis', 'volleyball', 'handball',
                'baseball', 'rugby', 'table_tennis'}
@@ -2247,7 +2261,16 @@ def get_fan_favourites():
     except Exception as e:
         logger.warning('fan_feed unavailable: %s', e)
         return jsonify({'days': [], 'record': {}, 'isSubscriber': False})
-    return jsonify(load_fan(is_subscriber=_current_user_is_subscriber(), sport=sport, date=day))
+    data = load_fan(is_subscriber=_current_user_is_subscriber(), sport=sport, date=day)
+    try:
+        from team_logo_resolver import attach_cached_media
+        for day_obj in data.get('days') or []:
+            for sp_key, block in (day_obj.get('sports') or {}).items():
+                for pick in (block or {}).get('picks') or []:
+                    attach_cached_media(pick, sport=sp_key)
+    except Exception as e:
+        logger.debug('fan media attach skipped: %s', e)
+    return jsonify(data)
 
 
 @app.route('/api/weekend-slip', methods=['GET'])
@@ -2262,7 +2285,16 @@ def get_weekend_slip():
     except Exception as e:
         logger.warning('weekend_feed unavailable: %s', e)
         return jsonify({'weekends': [], 'record': {}, 'isSubscriber': False})
-    return jsonify(load_weekend(is_subscriber=_current_user_is_subscriber(), friday=friday))
+    data = load_weekend(is_subscriber=_current_user_is_subscriber(), friday=friday)
+    try:
+        from team_logo_resolver import attach_cached_media
+        for wk in data.get('weekends') or []:
+            for slip in wk.get('slips') or []:
+                for leg in slip.get('legs') or []:
+                    attach_cached_media(leg)
+    except Exception as e:
+        logger.debug('weekend media attach skipped: %s', e)
+    return jsonify(data)
 
 # =============================================================================
 # TEAM HISTORY — stored results (result_store + Supabase) per team, public
@@ -2279,6 +2311,13 @@ def get_team_history(name):
         logger.warning('team_feed unavailable: %s', e)
         return jsonify({'error': 'team history unavailable'}), 503
     status, body = get_team(name, request.args.get('sport'), request.args.get('limit'))
+    if status == 200 and isinstance(body, dict):
+        try:
+            from team_logo_resolver import resolve_media
+            sp = body.get('sport') or request.args.get('sport')
+            body['media'] = resolve_media(body.get('team') or name, sp, network='none')
+        except Exception as e:
+            logger.debug('team media attach skipped: %s', e)
     resp = jsonify(body)
     resp.status_code = status
     if status == 200:

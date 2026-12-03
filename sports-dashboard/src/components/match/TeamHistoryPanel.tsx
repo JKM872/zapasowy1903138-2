@@ -10,6 +10,7 @@ import { useQuery } from '@tanstack/react-query'
 import { History, Loader2, TriangleAlert } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { FormTimeline } from '@/components/charts/FormTimeline'
+import { EntityAvatar } from '@/components/match/SideAvatar'
 import { getTeamHistory, teamHref, type TeamHistory, type TeamRecord } from '@/lib/api'
 
 const RESULT_CLS: Record<string, string> = {
@@ -42,11 +43,14 @@ function HistoryBody({ data, compact }: { data: TeamHistory; compact?: boolean }
   return (
     <div className="space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="min-w-0">
-          <p className="truncate text-sm font-semibold">{data.team}</p>
-          {data.aliases.length > 0 && (
-            <p className="truncate text-[11px] text-muted-foreground">Also listed as {data.aliases.slice(0, 3).join(', ')}</p>
-          )}
+        <div className="flex min-w-0 items-center gap-2.5">
+          <EntityAvatar name={data.team} sport={data.sport} media={data.media} size={compact ? 'sm' : 'md'} />
+          <div className="min-w-0">
+            <p className="truncate text-sm font-semibold">{data.team}</p>
+            {data.aliases.length > 0 && (
+              <p className="truncate text-[11px] text-muted-foreground">Also listed as {data.aliases.slice(0, 3).join(', ')}</p>
+            )}
+          </div>
         </div>
         {data.form && (
           <div className="flex items-center gap-1.5">

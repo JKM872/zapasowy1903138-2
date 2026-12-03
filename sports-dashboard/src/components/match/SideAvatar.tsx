@@ -1,5 +1,5 @@
 // ============================================================================
-// SideAvatar – round logo / player photo for one side of a match.
+// SideAvatar & EntityAvatar – round logo / player photo for any team or player.
 // Wraps TeamLogo for team sports; for individual sports (tennis, table tennis)
 // renders a player avatar circle (photo when the API sends one, else initials).
 // ============================================================================
@@ -10,18 +10,51 @@ import { getTeamInitials, getTeamColor } from '@/lib/team-logos'
 import { TeamLogo, MediaCredit } from './TeamLogo'
 import type { Match, MediaInfo, Sport } from '@/lib/types'
 
-type Size = 'sm' | 'md' | 'lg' | 'xl'
+type Size = 'xs' | 'sm' | 'md' | 'lg' | 'xl'
 
-const INDIVIDUAL_SPORTS: readonly Sport[] = ['tennis', 'table_tennis']
+const INDIVIDUAL_SPORTS: readonly string[] = ['tennis', 'table_tennis', 'table-tennis']
 
 /** Fixed pixel boxes, so images never shift the layout while loading. */
-const PX: Record<Size, number> = { sm: 28, md: 36, lg: 48, xl: 64 }
+const PX: Record<Size, number> = { xs: 20, sm: 28, md: 36, lg: 48, xl: 64 }
 const TEXT: Record<Size, string> = {
-  sm: 'text-[10px]', md: 'text-xs', lg: 'text-sm', xl: 'text-base',
+  xs: 'text-[8px]', sm: 'text-[10px]', md: 'text-xs', lg: 'text-sm', xl: 'text-base',
 }
 
-export function isIndividualSport(sport: Sport): boolean {
-  return INDIVIDUAL_SPORTS.includes(sport)
+export function isIndividualSport(sport: Sport | string | undefined): boolean {
+  return Boolean(sport && INDIVIDUAL_SPORTS.includes(String(sport).toLowerCase()))
+}
+
+interface EntityProps {
+  name: string
+  sport?: Sport | string
+  media?: MediaInfo | null
+  url?: string | null
+  size?: Size
+  className?: string
+}
+
+/** Standalone avatar for a team or player on any page (TOP, Fan, Weekend, Dropping, Team). */
+export function EntityAvatar({ name, sport, media, url, size = 'xs', className }: EntityProps) {
+  if (!isIndividualSport(sport)) {
+    return (
+      <TeamLogo
+        name={name}
+        size={size}
+        media={media}
+        badgeUrl={url || undefined}
+        className={cn('ring-1 ring-border', className)}
+      />
+    )
+  }
+  return (
+    <PlayerAvatar
+      name={name}
+      url={media?.url || url || undefined}
+      media={media}
+      size={size}
+      className={className}
+    />
+  )
 }
 
 interface Props {
@@ -37,19 +70,15 @@ export function SideAvatar({ match, side, size = 'sm', className }: Props) {
   const photo = side === 'home' ? match.homePhoto : match.awayPhoto
   const media = side === 'home' ? match.homeMedia : match.awayMedia
 
-  if (!isIndividualSport(match.sport)) {
-    return (
-      <TeamLogo
-        name={name}
-        size={size}
-        media={media}
-        badgeUrl={photo || logo}
-        className={cn('ring-1 ring-border', className)}
-      />
-    )
-  }
   return (
-    <PlayerAvatar name={name} url={media?.url || photo || logo} media={media} size={size} className={className} />
+    <EntityAvatar
+      name={name}
+      sport={match.sport}
+      media={media}
+      url={photo || logo}
+      size={size}
+      className={className}
+    />
   )
 }
 
@@ -64,7 +93,7 @@ function PlayerAvatar({
   )
   if (url && failedUrl !== url) {
     return (
-      <div className="relative shrink-0" style={{ width: px, height: px }}>
+      <div className="relative inline-flex shrink-0 align-middle" style={{ width: px, height: px }}>
         <div className={cn(box, 'bg-muted')} style={{ width: px, height: px }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
@@ -85,7 +114,7 @@ function PlayerAvatar({
   // Initials on a tinted circle with a ring, styled as a person avatar.
   return (
     <div
-      className={cn(box, 'flex items-center justify-center font-bold text-white select-none', TEXT[size])}
+      className={cn(box, 'inline-flex items-center justify-center font-bold text-white select-none align-middle', TEXT[size])}
       style={{ width: px, height: px, backgroundColor: getTeamColor(name) }}
       title={name}
       role="img"
