@@ -417,7 +417,9 @@
     "kind": "lineups_ok"
    }
   ],
-  "status": "lineups_ok"
+  "status": "lineups_ok",
+  "aiSummary": "New Orleans Pelicans face significant absences with multiple players out or doubtful, while the Los Angeles Lakers have no reported absences. This strengthens our pick for the Lakers.",
+  "aiSummarySig": "2026-12-03T16:29:10.696278+00:00|True"
  },
  "basketball|Milwaukee Bucks|New York Knicks": {
   "checkedAt": "2026-12-03T16:29:10.696278+00:00",
@@ -825,7 +827,9 @@
     "kind": "lineups_ok"
    }
   ],
-  "status": "lineups_ok"
+  "status": "lineups_ok",
+  "aiSummary": "The Bucks are missing K. Jakučionis and M.",
+  "aiSummarySig": "2026-12-03T16:29:10.696278+00:00|True"
  },
  "basketball|Nebraska|Ohio State": {
   "checkedAt": "2026-12-03T16:29:10.696278+00:00",
@@ -1027,7 +1031,9 @@
     "kind": "lineups_ok"
    }
   ],
-  "status": "lineups_ok"
+  "status": "lineups_ok",
+  "aiSummary": "Nebraska is missing Jacob Lanier due to a knee injury, while Ohio State has no reported absences. This absence weakens our pick as it removes a key player from the home team.",
+  "aiSummarySig": "2026-12-03T16:29:10.696278+00:00|False"
  },
  "basketball|Utah Utes|California": {
   "checkedAt": "2026-12-03T16:29:10.696278+00:00",
@@ -1464,7 +1470,9 @@
     "kind": "lineups_ok"
    }
   ],
-  "status": "lineups_ok"
+  "status": "lineups_ok",
+  "aiSummary": "Miami's star Caleb Gaskins is a game-time decision due to an upper-body injury, while Alabama is missing key players Keitenn Bristow and London Jemison. These absences favor our pick as they weaken the away team more significantly.",
+  "aiSummarySig": "2026-12-03T16:29:10.696278+00:00|False"
  },
  "basketball|Anadolu Efes|Valencia": {
   "checkedAt": "2026-12-03T16:29:10.696278+00:00",
@@ -1579,7 +1587,9 @@
    }
   },
   "signals": [],
-  "status": "no_key_absence"
+  "status": "no_key_absence",
+  "aiSummary": "Anadolu Efes is significantly weakened by the absence of star Mike James and key player Isaia Cordinier, while Valencia's missing Nate Reuvers and doubtful Jasiel Rivero are less impactful. These absences favor our pick, Valencia.",
+  "aiSummarySig": "2026-12-03T16:29:10.696278+00:00|False"
  },
  "basketball|Hapoel Tel-Aviv|Olimpia Milano": {
   "checkedAt": "2026-12-03T16:29:10.696278+00:00",
@@ -1681,8 +1691,11 @@
     "eid": 17111772
    }
   },
+  "lastFailAt": "2026-12-03T17:09:42.847120+00:00",
   "signals": [],
-  "status": "no_key_absence"
+  "status": "no_key_absence",
+  "aiSummary": "Olimpia Milano is significantly weakened by the injuries to star Devin Booker and key player Alec Peters, while Hapoel Tel-Aviv only misses key player Tyler Ennis. This disparity in absences favors our pick, Hapoel Tel-Aviv.",
+  "aiSummarySig": "2026-12-03T16:29:10.696278+00:00|False"
  },
  "football|Maccabi Neve Sha'anan|Ironi Nesher": {
   "checkedAt": "2026-12-03T16:29:10.696278+00:00",
@@ -1728,7 +1741,9 @@
    }
   },
   "signals": [],
-  "status": "no_key_absence"
+  "status": "no_key_absence",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-03T16:29:10.696278+00:00|False"
  },
  "football|Rijeka|Dinamo Zagreb": {
   "checkedAt": "2026-12-03T16:29:10.696278+00:00",
@@ -2315,10 +2330,12 @@
     "kind": "lineups_ok"
    }
   ],
-  "status": "lineups_ok"
+  "status": "lineups_ok",
+  "aiSummary": "Rijeka's absences of Gojak and Barišić are notable, while Dinamo's missing Almena, Prevljak, and Mudražija are largely due to coach decisions. These absences do not significantly weaken our pick, Dinamo Zagreb.",
+  "aiSummarySig": "2026-12-03T16:29:10.696278+00:00|True"
  },
  "football|Partizani Tirana|Egnatia Rrogozhine": {
-  "checkedAt": "2026-12-03T16:29:10.696278+00:00",
+  "checkedAt": "2026-12-03T17:09:42.847120+00:00",
   "source": "sofascore",
   "confirmed": false,
   "side": "away",
@@ -2400,18 +2417,28 @@
    }
   },
   "signals": [],
-  "status": "no_key_absence"
+  "status": "no_key_absence",
+  "aiSummary": "Egnatia Rrogozhine is missing star player S. Bakayoko due to a cruciate ligament injury, while Partizani Tirana has no reported absences.",
+  "aiSummarySig": "2026-12-03T17:09:42.847120+00:00|False"
  },
  "football|Emmen|Utrecht": {
-  "checkedAt": "2026-12-03T16:29:10.696278+00:00",
+  "checkedAt": "2026-12-03T17:09:42.847120+00:00",
   "source": "sofascore",
-  "confirmed": false,
+  "confirmed": true,
   "side": "away",
   "home": [],
   "away": [
    {
-    "name": "N. Ohio",
+    "name": "M. Broholm",
     "importance": "star",
+    "status": "out",
+    "reason": "on the bench (confirmed line-up)",
+    "id": 1130111,
+    "source": "sofascore"
+   },
+   {
+    "name": "N. Ohio",
+    "importance": "other",
     "status": "out",
     "reason": "Cruciate Ligament Injury",
     "id": 1100456,
@@ -2419,11 +2446,461 @@
    }
   ],
   "sources": null,
-  "lineup": null,
+  "lineup": {
+   "home": [
+    {
+     "name": "K. Roos",
+     "id": 373210,
+     "star": false
+    },
+    {
+     "name": "V. Carus",
+     "id": 2650748,
+     "star": false
+    },
+    {
+     "name": "J. Mukeh",
+     "id": 1100603,
+     "star": true
+    },
+    {
+     "name": "Y. Dede-Lhomme",
+     "id": 1387910,
+     "star": false
+    },
+    {
+     "name": "B. V. Hove",
+     "id": 1047728,
+     "star": false
+    },
+    {
+     "name": "A. Hojabrpour",
+     "id": 984418,
+     "star": false
+    },
+    {
+     "name": "T. Rhein",
+     "id": 997174,
+     "star": true
+    },
+    {
+     "name": "S. Veldhuis",
+     "id": 1653779,
+     "star": false
+    },
+    {
+     "name": "F. Quispel",
+     "id": 981529,
+     "star": true
+    },
+    {
+     "name": "M. Breij",
+     "id": 915171,
+     "star": false
+    },
+    {
+     "name": "S. v. Manen",
+     "id": 2039796,
+     "star": false
+    }
+   ],
+   "away": [
+    {
+     "name": "V. Barkas",
+     "id": 347726,
+     "star": false
+    },
+    {
+     "name": "N. Vesterlund",
+     "id": 837010,
+     "star": false
+    },
+    {
+     "name": "M. Didden",
+     "id": 996992,
+     "star": false
+    },
+    {
+     "name": "N. Panagiotou",
+     "id": 949605,
+     "star": false
+    },
+    {
+     "name": "P. Kloosterboer",
+     "id": 1511724,
+     "star": false
+    },
+    {
+     "name": "D. v. d. Berg",
+     "id": 1001468,
+     "star": false
+    },
+    {
+     "name": "J. Overeem",
+     "id": 138842,
+     "star": false
+    },
+    {
+     "name": "N. Amrabat",
+     "id": 27714,
+     "star": false
+    },
+    {
+     "name": "D. De Wit",
+     "id": 855854,
+     "star": false
+    },
+    {
+     "name": "Y. Cathline",
+     "id": 1105700,
+     "star": true
+    },
+    {
+     "name": "A. Stepanov",
+     "id": 1489193,
+     "star": true
+    }
+   ]
+  },
   "board": "downgrade",
   "top_block": true,
   "netStars": 1,
   "netKey": 1,
+  "lineupInfo": {
+   "confirmed": true,
+   "lineup": {
+    "home": [
+     {
+      "name": "K. Roos",
+      "id": 373210,
+      "star": false
+     },
+     {
+      "name": "V. Carus",
+      "id": 2650748,
+      "star": false
+     },
+     {
+      "name": "J. Mukeh",
+      "id": 1100603,
+      "star": true
+     },
+     {
+      "name": "Y. Dede-Lhomme",
+      "id": 1387910,
+      "star": false
+     },
+     {
+      "name": "B. V. Hove",
+      "id": 1047728,
+      "star": false
+     },
+     {
+      "name": "A. Hojabrpour",
+      "id": 984418,
+      "star": false
+     },
+     {
+      "name": "T. Rhein",
+      "id": 997174,
+      "star": true
+     },
+     {
+      "name": "S. Veldhuis",
+      "id": 1653779,
+      "star": false
+     },
+     {
+      "name": "F. Quispel",
+      "id": 981529,
+      "star": true
+     },
+     {
+      "name": "M. Breij",
+      "id": 915171,
+      "star": false
+     },
+     {
+      "name": "S. v. Manen",
+      "id": 2039796,
+      "star": false
+     }
+    ],
+    "away": [
+     {
+      "name": "V. Barkas",
+      "id": 347726,
+      "star": false
+     },
+     {
+      "name": "N. Vesterlund",
+      "id": 837010,
+      "star": false
+     },
+     {
+      "name": "M. Didden",
+      "id": 996992,
+      "star": false
+     },
+     {
+      "name": "N. Panagiotou",
+      "id": 949605,
+      "star": false
+     },
+     {
+      "name": "P. Kloosterboer",
+      "id": 1511724,
+      "star": false
+     },
+     {
+      "name": "D. v. d. Berg",
+      "id": 1001468,
+      "star": false
+     },
+     {
+      "name": "J. Overeem",
+      "id": 138842,
+      "star": false
+     },
+     {
+      "name": "N. Amrabat",
+      "id": 27714,
+      "star": false
+     },
+     {
+      "name": "D. De Wit",
+      "id": 855854,
+      "star": false
+     },
+     {
+      "name": "Y. Cathline",
+      "id": 1105700,
+      "star": true
+     },
+     {
+      "name": "A. Stepanov",
+      "id": 1489193,
+      "star": true
+     }
+    ]
+   },
+   "squad": {
+    "home": [
+     {
+      "id": 373210,
+      "name": "K. Roos",
+      "sub": false
+     },
+     {
+      "id": 2650748,
+      "name": "V. Carus",
+      "sub": false
+     },
+     {
+      "id": 1100603,
+      "name": "J. Mukeh",
+      "sub": false
+     },
+     {
+      "id": 1387910,
+      "name": "Y. Dede-Lhomme",
+      "sub": false
+     },
+     {
+      "id": 1047728,
+      "name": "B. V. Hove",
+      "sub": false
+     },
+     {
+      "id": 984418,
+      "name": "A. Hojabrpour",
+      "sub": false
+     },
+     {
+      "id": 997174,
+      "name": "T. Rhein",
+      "sub": false
+     },
+     {
+      "id": 1653779,
+      "name": "S. Veldhuis",
+      "sub": false
+     },
+     {
+      "id": 981529,
+      "name": "F. Quispel",
+      "sub": false
+     },
+     {
+      "id": 915171,
+      "name": "M. Breij",
+      "sub": false
+     },
+     {
+      "id": 2039796,
+      "name": "S. v. Manen",
+      "sub": false
+     },
+     {
+      "id": 2016104,
+      "name": "K. Norder",
+      "sub": true
+     },
+     {
+      "id": 1201942,
+      "name": "S. Karssies",
+      "sub": true
+     },
+     {
+      "id": 1159437,
+      "name": "C. Østergaard",
+      "sub": true
+     },
+     {
+      "id": 1397633,
+      "name": "M. Abdullatif",
+      "sub": true
+     },
+     {
+      "id": 1891086,
+      "name": "C. Sunder",
+      "sub": true
+     },
+     {
+      "id": 792319,
+      "name": "R. Kongolo",
+      "sub": true
+     },
+     {
+      "id": 2669026,
+      "name": "D. Lambers",
+      "sub": true
+     },
+     {
+      "id": 2678059,
+      "name": "J. Huijzer",
+      "sub": true
+     },
+     {
+      "id": 2723268,
+      "name": "D. Timmerman",
+      "sub": true
+     }
+    ],
+    "away": [
+     {
+      "id": 347726,
+      "name": "V. Barkas",
+      "sub": false
+     },
+     {
+      "id": 837010,
+      "name": "N. Vesterlund",
+      "sub": false
+     },
+     {
+      "id": 996992,
+      "name": "M. Didden",
+      "sub": false
+     },
+     {
+      "id": 949605,
+      "name": "N. Panagiotou",
+      "sub": false
+     },
+     {
+      "id": 1511724,
+      "name": "P. Kloosterboer",
+      "sub": false
+     },
+     {
+      "id": 1001468,
+      "name": "D. v. d. Berg",
+      "sub": false
+     },
+     {
+      "id": 138842,
+      "name": "J. Overeem",
+      "sub": false
+     },
+     {
+      "id": 27714,
+      "name": "N. Amrabat",
+      "sub": false
+     },
+     {
+      "id": 855854,
+      "name": "D. De Wit",
+      "sub": false
+     },
+     {
+      "id": 1105700,
+      "name": "Y. Cathline",
+      "sub": false
+     },
+     {
+      "id": 1489193,
+      "name": "A. Stepanov",
+      "sub": false
+     },
+     {
+      "id": 42894,
+      "name": "S. Padt",
+      "sub": true
+     },
+     {
+      "id": 1472799,
+      "name": "M. Eppink",
+      "sub": true
+     },
+     {
+      "id": 1418395,
+      "name": "N. Nwankwo",
+      "sub": true
+     },
+     {
+      "id": 1047396,
+      "name": "G. Offerhaus",
+      "sub": true
+     },
+     {
+      "id": 910053,
+      "name": "A. Zagre",
+      "sub": true
+     },
+     {
+      "id": 872307,
+      "name": "J. Medić",
+      "sub": true
+     },
+     {
+      "id": 794990,
+      "name": "S. Horemans",
+      "sub": true
+     },
+     {
+      "id": 1142574,
+      "name": "O. Agougil",
+      "sub": true
+     },
+     {
+      "id": 1130111,
+      "name": "M. Broholm",
+      "sub": true
+     },
+     {
+      "id": 1548834,
+      "name": "S. v. Duijn",
+      "sub": true
+     },
+     {
+      "id": 1214695,
+      "name": "A. Blake",
+      "sub": true
+     }
+    ]
+   }
+  },
   "sport": "football",
   "eventId": 17472384,
   "teams": {
@@ -2484,11 +2961,17 @@
     "eid": 16312124
    }
   },
-  "signals": [],
-  "status": "no_key_absence"
+  "signals": [
+   {
+    "kind": "lineups_ok"
+   }
+  ],
+  "status": "lineups_ok",
+  "aiSummary": "Utrecht's star player M. Broholm is confirmed on the bench, while N.",
+  "aiSummarySig": "2026-12-03T17:09:42.847120+00:00|True"
  },
  "football|Real Ávila|Getafe": {
-  "checkedAt": "2026-12-03T16:29:10.696278+00:00",
+  "checkedAt": "2026-12-03T17:09:42.847120+00:00",
   "source": "sofascore",
   "confirmed": false,
   "side": "away",
@@ -2542,7 +3025,9 @@
     "source": "sofascore"
    }
   ],
-  "status": "star_out"
+  "status": "star_out",
+  "aiSummary": "Real Ávila has no reported absences, while Getafe is missing star player D. Carvajal due to a muscle injury.",
+  "aiSummarySig": "2026-12-03T17:09:42.847120+00:00|False"
  },
  "football|Real Jaén|Valencia": {
   "checkedAt": "2026-12-03T16:29:10.696278+00:00",
@@ -2665,7 +3150,9 @@
    }
   },
   "signals": [],
-  "status": "no_key_absence"
+  "status": "no_key_absence",
+  "aiSummary": "Valencia is missing key forward Umar Sadiq and several other players due to injuries, while Real Jaén is only missing Cristian Pehlivanov. These absences slightly weaken our pick, Valencia.",
+  "aiSummarySig": "2026-12-03T16:29:10.696278+00:00|False"
  },
  "football|Club Rubio Ñu|Cerro Porteño": {
   "checkedAt": "2026-12-03T16:29:10.696278+00:00",
@@ -2734,7 +3221,9 @@
    "away": null
   },
   "signals": [],
-  "status": "no_key_absence"
+  "status": "no_key_absence",
+  "aiSummary": "Club Rubio Ñu will be without G. Aguayo Díaz due to surgery, while Cerro Porteño has no reported absences.",
+  "aiSummarySig": "2026-12-03T16:29:10.696278+00:00|False"
  },
  "handball|Slovenia W|Iceland W": {
   "checkedAt": "2026-12-03T16:29:10.696278+00:00",
@@ -2946,7 +3435,9 @@
     "kind": "lineups_ok"
    }
   ],
-  "status": "lineups_ok"
+  "status": "lineups_ok",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-03T16:29:10.696278+00:00|False"
  },
  "hockey|Utah Mammoth|Winnipeg Jets": {
   "checkedAt": "2026-12-03T16:29:10.696278+00:00",
@@ -3612,7 +4103,9 @@
    }
   },
   "signals": [],
-  "status": "no_key_absence"
+  "status": "no_key_absence",
+  "aiSummary": "Ontario Reign's absence of key player Erik Portillo is a significant concern, while Calgary's missing Jared Tori and Sam Morton are less impactful. This injury to a key home player slightly weakens our pick.",
+  "aiSummarySig": "2026-12-03T16:29:10.696278+00:00|False"
  },
  "hockey|Coachella Valley Firebirds|Tucson Roadrunners": {
   "checkedAt": "2026-12-03T16:29:10.696278+00:00",
@@ -3647,7 +4140,9 @@
    }
   },
   "signals": [],
-  "status": "unknown"
+  "status": "unknown",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-03T16:29:10.696278+00:00|False"
  },
  "hockey|Allen Americans|Kansas City": {
   "checkedAt": "2026-12-03T16:29:10.696278+00:00",
@@ -3682,10 +4177,12 @@
    }
   },
   "signals": [],
-  "status": "unknown"
+  "status": "unknown",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-03T16:29:10.696278+00:00|False"
  },
  "hockey|Budapest Akademia|Brasov": {
-  "checkedAt": "2026-12-03T16:29:10.696278+00:00",
+  "checkedAt": "2026-12-03T17:09:42.847120+00:00",
   "source": null,
   "confirmed": false,
   "side": "away",
@@ -3720,7 +4217,7 @@
   "status": "unknown"
  },
  "hockey|IF Bjorkloven|Djurgarden": {
-  "checkedAt": "2026-12-03T16:29:10.696278+00:00",
+  "checkedAt": "2026-12-03T17:09:42.847120+00:00",
   "source": null,
   "confirmed": false,
   "side": "away",
@@ -3928,10 +4425,12 @@
    }
   },
   "signals": [],
-  "status": "no_key_absence"
+  "status": "no_key_absence",
+  "aiSummary": "Skellefteå's missing players include M. Forsfjäll, Lindvall, Söderström, Krogdahl, and Davidsson.",
+  "aiSummarySig": "2026-12-03T16:29:10.696278+00:00|False"
  },
  "hockey|Vipiteno|Eisbaren": {
-  "checkedAt": "2026-12-03T16:29:10.696278+00:00",
+  "checkedAt": "2026-12-03T17:09:42.847120+00:00",
   "source": null,
   "confirmed": false,
   "side": "away",
@@ -3989,10 +4488,12 @@
   "llmAt": "2026-12-03T16:29:10.696278+00:00",
   "sport": "hockey",
   "signals": [],
-  "status": "unknown"
+  "status": "unknown",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-03T16:29:10.696278+00:00|False"
  },
  "volleyball|Liberec|VK Lvi Prague": {
-  "checkedAt": "2026-12-03T16:29:10.696278+00:00",
+  "checkedAt": "2026-12-03T17:09:42.847120+00:00",
   "source": null,
   "confirmed": false,
   "side": "away",
@@ -4024,7 +4525,9 @@
    }
   },
   "signals": [],
-  "status": "unknown"
+  "status": "unknown",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-03T17:09:42.847120+00:00|False"
  },
  "volleyball|Gentofte|Middelfart": {
   "checkedAt": "2026-12-03T16:29:10.696278+00:00",
@@ -4075,7 +4578,7 @@
   "status": "unknown"
  },
  "basketball|Atlanta Hawks|Indiana Pacers": {
-  "checkedAt": "2026-12-03T16:29:10.696278+00:00",
+  "checkedAt": "2026-12-03T17:09:42.847120+00:00",
   "source": "sofascore",
   "confirmed": true,
   "side": "home",
@@ -4373,8 +4876,6 @@
     ]
    }
   },
-  "infoOnly": true,
-  "infoVerdict": "ok",
   "sport": "basketball",
   "extra": {
    "home": [
@@ -4530,7 +5031,9 @@
     "kind": "lineups_ok"
    }
   ],
-  "status": "lineups_ok"
+  "status": "lineups_ok",
+  "aiSummary": "Indiana Pacers are missing T. Haliburton, a key player, while Atlanta Hawks are missing several rotation players including C.",
+  "aiSummarySig": "2026-12-03T17:09:42.847120+00:00|True"
  },
  "basketball|UALR W|Arkansas State W": {
   "checkedAt": "2026-12-03T16:29:10.696278+00:00",
@@ -4912,7 +5415,7 @@
   "status": "lineups_ok"
  },
  "basketball|Plunges Olimpas|Alytaus Patriotai": {
-  "checkedAt": "2026-12-03T16:29:10.696278+00:00",
+  "checkedAt": "2026-12-03T17:09:42.847120+00:00",
   "source": null,
   "confirmed": false,
   "side": "home",
@@ -4985,7 +5488,7 @@
   "status": "unknown"
  },
  "basketball|Al Ahli|Al Wakrah": {
-  "checkedAt": "2026-12-03T16:29:10.696278+00:00",
+  "checkedAt": "2026-12-03T17:09:42.847120+00:00",
   "source": null,
   "confirmed": false,
   "side": "away",
@@ -4999,15 +5502,25 @@
   "status": "unknown"
  },
  "basketball|Jurbarkas|Omega-Tauras": {
-  "checkedAt": "2026-12-03T16:29:10.696278+00:00",
-  "source": null,
+  "checkedAt": "2026-12-03T17:09:42.847120+00:00",
+  "source": "llm",
   "confirmed": false,
   "side": "home",
+  "home": [],
+  "away": [],
+  "sources": [
+   "https://basketball.realgm.com/international/preview/2026-12-03/Omega-Tauras-Kauno-at-Jurbarko-Jurbarkas-Karys/546501",
+   "https://www.flashscore.co.uk/match/basketball/jurbarkas-Qg4acK02/omega-tauras-f1xDBHjS/summary/lineups/",
+   "https://dunk.lt/rungtynes/jurbarkas-karys-manvesta-kauno-omega-tauras-lsu-3489/",
+   "https://basketballpredicts.com/en/game/523879/",
+   "https://pythiabasketball.com/jurbarkas-vs-omega-tauras-prediction-and-stats/?d=2026-12-03"
+  ],
+  "lineup": null,
   "board": "ok",
   "top_block": false,
-  "unknown": true,
-  "infoOnly": true,
-  "infoVerdict": "ok",
+  "netStars": 0,
+  "netKey": 0,
+  "llmAt": "2026-12-03T17:09:42.847120+00:00",
   "sport": "basketball",
   "eventId": 17209040,
   "teams": {
@@ -5069,10 +5582,12 @@
    }
   },
   "signals": [],
-  "status": "unknown"
+  "status": "no_key_absence",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-03T17:09:42.847120+00:00|False"
  },
  "basketball|Fenerbahce|Crvena zvezda": {
-  "checkedAt": "2026-12-03T16:29:10.696278+00:00",
+  "checkedAt": "2026-12-03T17:09:42.847120+00:00",
   "source": null,
   "confirmed": false,
   "side": "home",
@@ -5145,15 +5660,32 @@
   "status": "unknown"
  },
  "basketball|Evreux|Caen": {
-  "checkedAt": "2026-12-03T16:29:10.696278+00:00",
-  "source": null,
+  "checkedAt": "2026-12-03T17:09:42.847120+00:00",
+  "source": "llm",
   "confirmed": false,
   "side": "home",
+  "home": [],
+  "away": [
+   {
+    "name": "Darel Poirier",
+    "importance": "key",
+    "status": "out",
+    "reason": "Not reintegrated into the team; departure imminent"
+   }
+  ],
+  "sources": [
+   "https://www.ouest-france.fr/sport/basket/caen-bc/basket-pour-le-caen-bc-decembre-sapparente-au-mois-de-tous-les-dangers-celui-de-la-bascule-assurement-e57c60e2-ed6f-11f1-abac-4b71c6510ef6",
+   "https://www.flashscore.com.au/match/basketball/caen-calvados-IuOSB1Vo/evreux-SEd32ZOh/summary/lineups/",
+   "https://france3-regions.franceinfo.fr/normandie/eure/evreux/direct-video-basket-elite-2-alm-evreux-basket-recoit-caen-basket-calvados-3458609.html",
+   "https://www.bebasket.fr/caen-perd-son-maitre-a-jouer-pour-deux-mois-et-enchaine-les-defaites-un-pigiste-medical-recherche",
+   "https://alm-evreux-basket.com/calendrier-alm/"
+  ],
+  "lineup": null,
   "board": "ok",
   "top_block": false,
-  "unknown": true,
-  "infoOnly": true,
-  "infoVerdict": "ok",
+  "netStars": 0,
+  "netKey": -1,
+  "llmAt": "2026-12-03T17:09:42.847120+00:00",
   "sport": "basketball",
   "eventId": 16606999,
   "teams": {
@@ -5215,10 +5747,12 @@
    }
   },
   "signals": [],
-  "status": "unknown"
+  "status": "no_key_absence",
+  "aiSummary": "Caen is missing key player Darel Poirier, who is not reintegrated into the team and has an imminent departure. This absence strengthens our pick for Evreux, which has no reported absences.",
+  "aiSummarySig": "2026-12-03T17:09:42.847120+00:00|False"
  },
  "basketball|Atlas|Hoops": {
-  "checkedAt": "2026-12-03T16:29:10.696278+00:00",
+  "checkedAt": "2026-12-03T17:09:42.847120+00:00",
   "source": null,
   "confirmed": false,
   "side": "away",
@@ -5291,7 +5825,7 @@
   "status": "unknown"
  },
  "basketball|Bayern|Paris": {
-  "checkedAt": "2026-12-03T16:29:10.696278+00:00",
+  "checkedAt": "2026-12-03T17:09:42.847120+00:00",
   "source": null,
   "confirmed": false,
   "side": "away",
@@ -5364,15 +5898,25 @@
   "status": "unknown"
  },
  "basketball|Stjarnan|Tindastoll": {
-  "checkedAt": "2026-12-03T16:29:10.696278+00:00",
-  "source": null,
+  "checkedAt": "2026-12-03T17:09:42.847120+00:00",
+  "source": "llm",
   "confirmed": false,
   "side": "home",
+  "home": [],
+  "away": [],
+  "sources": [
+   "https://basketballpredicts.com/en/game/501577/",
+   "https://offsidescores.com/basketball/match/stjarnan-umf-tindastoll-20261203/b0748d77-adbb-4305-85b3-da0ac7beb958/detail",
+   "https://statshub.sportradar.com/sportradar/en/match/72467064/report",
+   "https://www.leikirdagsins.is/en/korfubolti/leikir/stjarnan-tindastoll-2026-12-03",
+   "https://abasketballreport.com/predictions/head-to-head/2026-12-03/iceland/urvalsdeild/stjarnan/umf-tindastoll/NzA5MjMtODc3MTE="
+  ],
+  "lineup": null,
   "board": "ok",
   "top_block": false,
-  "unknown": true,
-  "infoOnly": true,
-  "infoVerdict": "ok",
+  "netStars": 0,
+  "netKey": 0,
+  "llmAt": "2026-12-03T17:09:42.847120+00:00",
   "sport": "basketball",
   "eventId": 16413866,
   "teams": {
@@ -5434,10 +5978,12 @@
    }
   },
   "signals": [],
-  "status": "unknown"
+  "status": "no_key_absence",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-03T17:09:42.847120+00:00|False"
  },
  "football|Hapoel Migdal HaEmek|FC Karmiel Safed": {
-  "checkedAt": "2026-12-03T16:29:10.696278+00:00",
+  "checkedAt": "2026-12-03T17:09:42.847120+00:00",
   "source": null,
   "confirmed": false,
   "side": "away",
@@ -5473,12 +6019,20 @@
   "status": "unknown"
  },
  "football|Varbergs BoIS|Örgryte IS": {
-  "checkedAt": "2026-12-03T16:29:10.696278+00:00",
+  "checkedAt": "2026-12-03T17:09:42.847120+00:00",
   "source": "sofascore",
-  "confirmed": false,
+  "confirmed": true,
   "side": "home",
   "home": [],
   "away": [
+   {
+    "name": "M. Parker",
+    "importance": "star",
+    "status": "out",
+    "reason": "on the bench (confirmed line-up)",
+    "id": 1506772,
+    "source": "sofascore"
+   },
    {
     "name": "A. Abukar",
     "importance": "other",
@@ -5489,7 +6043,7 @@
    },
    {
     "name": "W. Svensson",
-    "importance": "other",
+    "importance": "key",
     "status": "out",
     "reason": "Foot Injury",
     "id": 1023083,
@@ -5497,11 +6051,451 @@
    }
   ],
   "sources": null,
-  "lineup": null,
+  "lineup": {
+   "home": [
+    {
+     "name": "D. Strindholm",
+     "id": 1006138,
+     "star": false
+    },
+    {
+     "name": "N. Dahlström",
+     "id": 1033344,
+     "star": false
+    },
+    {
+     "name": "G. Broman",
+     "id": 999115,
+     "star": false
+    },
+    {
+     "name": "E. Tellgren",
+     "id": 1157906,
+     "star": true
+    },
+    {
+     "name": "E. Hellman",
+     "id": 1386018,
+     "star": false
+    },
+    {
+     "name": "N. Johansson",
+     "id": 1092392,
+     "star": false
+    },
+    {
+     "name": "E. Sadiku",
+     "id": 927064,
+     "star": true
+    },
+    {
+     "name": "A. Winbo",
+     "id": 1014572,
+     "star": true
+    },
+    {
+     "name": "W. Arlig",
+     "id": 930648,
+     "star": false
+    },
+    {
+     "name": "O. Alfonsi",
+     "id": 1114215,
+     "star": false
+    },
+    {
+     "name": "L. Sibelius",
+     "id": 1156569,
+     "star": false
+    }
+   ],
+   "away": [
+    {
+     "name": "A. Rahm",
+     "id": 1384431,
+     "star": false
+    },
+    {
+     "name": "S. Lagerlund",
+     "id": 1100256,
+     "star": false
+    },
+    {
+     "name": "M. Dyrestam",
+     "id": 49190,
+     "star": false
+    },
+    {
+     "name": "C. Styffe",
+     "id": 992541,
+     "star": false
+    },
+    {
+     "name": "A. Andersson",
+     "id": 791952,
+     "star": false
+    },
+    {
+     "name": "O. P. Price",
+     "id": 822750,
+     "star": true
+    },
+    {
+     "name": "B. Laturnus",
+     "id": 1483239,
+     "star": true
+    },
+    {
+     "name": "D. Paulson",
+     "id": 307528,
+     "star": false
+    },
+    {
+     "name": "W. Hofvander",
+     "id": 1126778,
+     "star": false
+    },
+    {
+     "name": "J. T. Ugwo",
+     "id": 816114,
+     "star": false
+    },
+    {
+     "name": "T. Sana",
+     "id": 36048,
+     "star": false
+    }
+   ]
+  },
   "board": "ok",
   "top_block": false,
-  "netStars": 0,
-  "netKey": 0,
+  "netStars": -1,
+  "netKey": -2,
+  "lineupInfo": {
+   "confirmed": true,
+   "lineup": {
+    "home": [
+     {
+      "name": "D. Strindholm",
+      "id": 1006138,
+      "star": false
+     },
+     {
+      "name": "N. Dahlström",
+      "id": 1033344,
+      "star": false
+     },
+     {
+      "name": "G. Broman",
+      "id": 999115,
+      "star": false
+     },
+     {
+      "name": "E. Tellgren",
+      "id": 1157906,
+      "star": true
+     },
+     {
+      "name": "E. Hellman",
+      "id": 1386018,
+      "star": false
+     },
+     {
+      "name": "N. Johansson",
+      "id": 1092392,
+      "star": false
+     },
+     {
+      "name": "E. Sadiku",
+      "id": 927064,
+      "star": true
+     },
+     {
+      "name": "A. Winbo",
+      "id": 1014572,
+      "star": true
+     },
+     {
+      "name": "W. Arlig",
+      "id": 930648,
+      "star": false
+     },
+     {
+      "name": "O. Alfonsi",
+      "id": 1114215,
+      "star": false
+     },
+     {
+      "name": "L. Sibelius",
+      "id": 1156569,
+      "star": false
+     }
+    ],
+    "away": [
+     {
+      "name": "A. Rahm",
+      "id": 1384431,
+      "star": false
+     },
+     {
+      "name": "S. Lagerlund",
+      "id": 1100256,
+      "star": false
+     },
+     {
+      "name": "M. Dyrestam",
+      "id": 49190,
+      "star": false
+     },
+     {
+      "name": "C. Styffe",
+      "id": 992541,
+      "star": false
+     },
+     {
+      "name": "A. Andersson",
+      "id": 791952,
+      "star": false
+     },
+     {
+      "name": "O. P. Price",
+      "id": 822750,
+      "star": true
+     },
+     {
+      "name": "B. Laturnus",
+      "id": 1483239,
+      "star": true
+     },
+     {
+      "name": "D. Paulson",
+      "id": 307528,
+      "star": false
+     },
+     {
+      "name": "W. Hofvander",
+      "id": 1126778,
+      "star": false
+     },
+     {
+      "name": "J. T. Ugwo",
+      "id": 816114,
+      "star": false
+     },
+     {
+      "name": "T. Sana",
+      "id": 36048,
+      "star": false
+     }
+    ]
+   },
+   "squad": {
+    "home": [
+     {
+      "id": 1006138,
+      "name": "D. Strindholm",
+      "sub": false
+     },
+     {
+      "id": 1033344,
+      "name": "N. Dahlström",
+      "sub": false
+     },
+     {
+      "id": 999115,
+      "name": "G. Broman",
+      "sub": false
+     },
+     {
+      "id": 1157906,
+      "name": "E. Tellgren",
+      "sub": false
+     },
+     {
+      "id": 1386018,
+      "name": "E. Hellman",
+      "sub": false
+     },
+     {
+      "id": 1092392,
+      "name": "N. Johansson",
+      "sub": false
+     },
+     {
+      "id": 927064,
+      "name": "E. Sadiku",
+      "sub": false
+     },
+     {
+      "id": 1014572,
+      "name": "A. Winbo",
+      "sub": false
+     },
+     {
+      "id": 930648,
+      "name": "W. Arlig",
+      "sub": false
+     },
+     {
+      "id": 1114215,
+      "name": "O. Alfonsi",
+      "sub": false
+     },
+     {
+      "id": 1156569,
+      "name": "L. Sibelius",
+      "sub": false
+     },
+     {
+      "id": 911140,
+      "name": "O. Ekman",
+      "sub": true
+     },
+     {
+      "id": 242321,
+      "name": "H. Zackrisson",
+      "sub": true
+     },
+     {
+      "id": 150378,
+      "name": "J. Lindner",
+      "sub": true
+     },
+     {
+      "id": 1034806,
+      "name": "I. Vidjeskog",
+      "sub": true
+     },
+     {
+      "id": 1483120,
+      "name": "O. Brynéus",
+      "sub": true
+     },
+     {
+      "id": 879807,
+      "name": "A. Vidjeskog",
+      "sub": true
+     },
+     {
+      "id": 2056001,
+      "name": "J. Nilsson",
+      "sub": true
+     },
+     {
+      "id": 909621,
+      "name": "L. Shabani",
+      "sub": true
+     },
+     {
+      "id": 1025195,
+      "name": "S. Borgelin",
+      "sub": true
+     }
+    ],
+    "away": [
+     {
+      "id": 1384431,
+      "name": "A. Rahm",
+      "sub": false
+     },
+     {
+      "id": 1100256,
+      "name": "S. Lagerlund",
+      "sub": false
+     },
+     {
+      "id": 49190,
+      "name": "M. Dyrestam",
+      "sub": false
+     },
+     {
+      "id": 992541,
+      "name": "C. Styffe",
+      "sub": false
+     },
+     {
+      "id": 791952,
+      "name": "A. Andersson",
+      "sub": false
+     },
+     {
+      "id": 822750,
+      "name": "O. P. Price",
+      "sub": false
+     },
+     {
+      "id": 1483239,
+      "name": "B. Laturnus",
+      "sub": false
+     },
+     {
+      "id": 307528,
+      "name": "D. Paulson",
+      "sub": false
+     },
+     {
+      "id": 1126778,
+      "name": "W. Hofvander",
+      "sub": false
+     },
+     {
+      "id": 816114,
+      "name": "J. T. Ugwo",
+      "sub": false
+     },
+     {
+      "id": 36048,
+      "name": "T. Sana",
+      "sub": false
+     },
+     {
+      "id": 937871,
+      "name": "H. Gustafsson",
+      "sub": true
+     },
+     {
+      "id": 94633,
+      "name": "J. Azulay",
+      "sub": true
+     },
+     {
+      "id": 283217,
+      "name": "J. Hammar",
+      "sub": true
+     },
+     {
+      "id": 1506772,
+      "name": "M. Parker",
+      "sub": true
+     },
+     {
+      "id": 351478,
+      "name": "R. Alm",
+      "sub": true
+     },
+     {
+      "id": 338879,
+      "name": "A. Andreasson",
+      "sub": true
+     },
+     {
+      "id": 978161,
+      "name": "C. Vindehall",
+      "sub": true
+     },
+     {
+      "id": 824359,
+      "name": "W. Kenndal",
+      "sub": true
+     },
+     {
+      "id": 1383761,
+      "name": "L. F. Andersson",
+      "sub": true
+     }
+    ]
+   }
+  },
   "infoOnly": true,
   "infoVerdict": "ok",
   "sport": "football",
@@ -5558,11 +6552,25 @@
   "nextFixture": {
    "home": null
   },
-  "signals": [],
-  "status": "no_key_absence"
+  "signals": [
+   {
+    "kind": "star_out",
+    "name": "I. Vidjeskog",
+    "share": 0.25,
+    "unit": "G+A",
+    "reason": "on the bench (confirmed line-up)",
+    "source": "sofascore"
+   },
+   {
+    "kind": "reserves",
+    "reason": "2 key players on the bench",
+    "reasonPl": "2 kluczowych na ławce"
+   }
+  ],
+  "status": "star_out"
  },
  "football|Hapoel Tel Aviv|Maccabi Netanya": {
-  "checkedAt": "2026-12-03T16:29:10.696278+00:00",
+  "checkedAt": "2026-12-03T17:09:42.847120+00:00",
   "source": "sofascore",
   "confirmed": false,
   "side": "home",
@@ -5588,12 +6596,10 @@
   ],
   "sources": null,
   "lineup": null,
-  "board": "ok",
-  "top_block": false,
+  "board": "downgrade",
+  "top_block": true,
   "netStars": 1,
   "netKey": 1,
-  "infoOnly": true,
-  "infoVerdict": "downgrade",
   "sport": "football",
   "eventId": 16367223,
   "teams": {
@@ -5655,18 +6661,30 @@
    }
   },
   "signals": [],
-  "status": "no_key_absence"
+  "status": "no_key_absence",
+  "aiSummary": "Hapoel Tel Aviv is missing star player S. Turiel due to a groin strain, while Maccabi Netanya is without N.",
+  "aiSummarySig": "2026-12-03T17:09:42.847120+00:00|False"
  },
  "football|Gazte Berriak|CD Cortes": {
-  "checkedAt": "2026-12-03T16:29:10.696278+00:00",
-  "source": null,
+  "checkedAt": "2026-12-03T17:09:42.847120+00:00",
+  "source": "llm",
   "confirmed": false,
   "side": "home",
+  "home": [],
+  "away": [],
+  "sources": [
+   "https://exa.ai/search?q=Gazte+Berriak+CD+Cortes+injury+doubtful+2026",
+   "https://sportscore.uk/football/match/team-4wyrn4h9ky0q86p-vs-cd-cortes/y39mp1h6794zmoj/",
+   "https://stadiro.com/matches/spain/tercera-rfef/2026-12-03/gazte-berriak-v-cortes/",
+   "https://sportscore.es/blog/previa-gazte-berriak-vs-cd-cortes-tercera-division-rfef-y39mp1h6794z/",
+   "https://www.resultados-futbol.com/equipo/cortes/gazte-berriak"
+  ],
+  "lineup": null,
   "board": "ok",
   "top_block": false,
-  "unknown": true,
-  "infoOnly": true,
-  "infoVerdict": "ok",
+  "netStars": 0,
+  "netKey": 0,
+  "llmAt": "2026-12-03T17:09:42.847120+00:00",
   "sport": "football",
   "eventId": 17182665,
   "teams": {
@@ -5691,10 +6709,12 @@
    }
   },
   "signals": [],
-  "status": "unknown"
+  "status": "no_key_absence",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-03T17:09:42.847120+00:00|False"
  },
  "football|Neuchâtel Xamax|Servette": {
-  "checkedAt": "2026-12-03T16:29:10.696278+00:00",
+  "checkedAt": "2026-12-03T17:09:42.847120+00:00",
   "source": "sofascore",
   "confirmed": false,
   "side": "away",
@@ -5719,12 +6739,10 @@
   ],
   "sources": null,
   "lineup": null,
-  "board": "ok",
-  "top_block": false,
+  "board": "drop",
+  "top_block": true,
   "netStars": 2,
   "netKey": 2,
-  "infoOnly": true,
-  "infoVerdict": "drop",
   "sport": "football",
   "eventId": 17357605,
   "teams": {
@@ -5786,10 +6804,12 @@
    }
   },
   "signals": [],
-  "status": "no_key_absence"
+  "status": "no_key_absence",
+  "aiSummary": "Servette is missing two star players, E. Gertmonas and M.",
+  "aiSummarySig": "2026-12-03T17:09:42.847120+00:00|False"
  },
  "football|CD Coria|Málaga CF": {
-  "checkedAt": "2026-12-03T16:29:10.696278+00:00",
+  "checkedAt": "2026-12-03T17:09:42.847120+00:00",
   "source": "sofascore",
   "confirmed": false,
   "side": "away",
@@ -5814,12 +6834,10 @@
   ],
   "sources": null,
   "lineup": null,
-  "board": "ok",
-  "top_block": false,
+  "board": "drop",
+  "top_block": true,
   "netStars": 2,
   "netKey": 2,
-  "infoOnly": true,
-  "infoVerdict": "drop",
   "sport": "football",
   "eventId": 17619870,
   "teams": {
@@ -5881,10 +6899,12 @@
    }
   },
   "signals": [],
-  "status": "no_key_absence"
+  "status": "no_key_absence",
+  "aiSummary": "Málaga CF is missing two star players, J. Lobete and R.",
+  "aiSummarySig": "2026-12-03T17:09:42.847120+00:00|False"
  },
  "football|Tottenham|Fulham": {
-  "checkedAt": "2026-12-03T16:29:10.696278+00:00",
+  "checkedAt": "2026-12-03T17:09:42.847120+00:00",
   "source": "sofascore",
   "confirmed": false,
   "side": "home",
@@ -5978,8 +6998,6 @@
   "top_block": false,
   "netStars": -1,
   "netKey": 1,
-  "infoOnly": true,
-  "infoVerdict": "ok",
   "sport": "football",
   "eventId": 16363693,
   "teams": {
@@ -6041,18 +7059,50 @@
    }
   },
   "signals": [],
-  "status": "no_key_absence"
+  "status": "no_key_absence",
+  "aiSummary": "Tottenham's absence of key players X. Simons and Sávio is significant, while Fulham's loss of star O.",
+  "aiSummarySig": "2026-12-03T17:09:42.847120+00:00|False"
  },
  "football|San Pedro|Deportivo Mixco": {
-  "checkedAt": "2026-12-03T16:29:10.696278+00:00",
-  "source": null,
+  "checkedAt": "2026-12-03T17:09:42.847120+00:00",
+  "source": "search",
   "confirmed": false,
   "side": "home",
+  "home": [
+   {
+    "name": "Allen Yanes",
+    "importance": "other",
+    "status": "out",
+    "reason": "national duty",
+    "url": "https://www.clarosports.com/centroamerica/futbol-cenam/mixco-vs-san-pedro-en-vivo-donde-mirar-el-apertura-2026-de-la-liga-de-guatemala"
+   },
+   {
+    "name": "José Bolaños",
+    "importance": "other",
+    "status": "out",
+    "reason": "national duty",
+    "url": "https://www.clarosports.com/centroamerica/futbol-cenam/mixco-vs-san-pedro-en-vivo-donde-mirar-el-apertura-2026-de-la-liga-de-guatemala"
+   }
+  ],
+  "away": [
+   {
+    "name": "Jorge Sotomayor",
+    "importance": "key",
+    "status": "out",
+    "reason": "injury",
+    "url": "https://www.transfermarkt.us/deportivo-mixco/sperrenundverletzungen/verein/35101"
+   }
+  ],
+  "sources": [
+   "https://www.clarosports.com/centroamerica/futbol-cenam/mixco-vs-san-pedro-en-vivo-donde-mirar-el-apertura-2026-de-la-liga-de-guatemala",
+   "https://www.transfermarkt.us/deportivo-mixco/sperrenundverletzungen/verein/35101"
+  ],
+  "lineup": null,
   "board": "ok",
   "top_block": false,
-  "unknown": true,
-  "infoOnly": true,
-  "infoVerdict": "ok",
+  "netStars": 0,
+  "netKey": -1,
+  "llmAt": "2026-12-03T17:09:42.847120+00:00",
   "sport": "football",
   "eventId": 17656606,
   "teams": {
@@ -6114,10 +7164,12 @@
    }
   },
   "signals": [],
-  "status": "unknown"
+  "status": "no_key_absence",
+  "aiSummary": "San Pedro vs Deportivo Mixco football match. Our pick: San Pedro (home).",
+  "aiSummarySig": "2026-12-03T17:09:42.847120+00:00|False"
  },
  "handball|Fuchse Berlin|PSG": {
-  "checkedAt": "2026-12-03T16:29:10.696278+00:00",
+  "checkedAt": "2026-12-03T17:09:42.847120+00:00",
   "source": null,
   "confirmed": false,
   "side": "home",
@@ -6190,15 +7242,38 @@
   "status": "unknown"
  },
  "handball|Stuttgart|Goppingen": {
-  "checkedAt": "2026-12-03T16:29:10.696278+00:00",
-  "source": null,
+  "checkedAt": "2026-12-03T17:09:42.847120+00:00",
+  "source": "llm",
   "confirmed": false,
   "side": "home",
+  "home": [],
+  "away": [
+   {
+    "name": "Elias Newel",
+    "importance": "key",
+    "status": "out",
+    "reason": "injury"
+   },
+   {
+    "name": "Ymir Örn Gislason",
+    "importance": "key",
+    "status": "out",
+    "reason": "injury"
+   }
+  ],
+  "sources": [
+   "https://www.frischauf-gp.de/news/frisch-auf-spielmacher-elias-newel-faellt-vorerst-aus/",
+   "https://www.handball-world.news/artikel/wegen-newel-verletzung-goeppingen-muss-im-angriff-umstellen-1277270",
+   "https://www.sportschau.de/live-und-ergebnisse/handball/deutschland-hbl/ma12190747/tvb-1898-stuttgart_frisch-auf-goeppingen/spiel-kader",
+   "https://www.tvbstuttgart.de/news/tvb-empfangt-den-lokalrivalen-goppingen",
+   "https://www.upskill-handball.com/club/tvb-stuttgart"
+  ],
+  "lineup": null,
   "board": "ok",
   "top_block": false,
-  "unknown": true,
-  "infoOnly": true,
-  "infoVerdict": "ok",
+  "netStars": 0,
+  "netKey": -2,
+  "llmAt": "2026-12-03T17:09:42.847120+00:00",
   "sport": "handball",
   "eventId": 16419153,
   "teams": {
@@ -6260,10 +7335,12 @@
    }
   },
   "signals": [],
-  "status": "unknown"
+  "status": "no_key_absence",
+  "aiSummary": "Stuttgart vs Goppingen (handball) match preview.",
+  "aiSummarySig": "2026-12-03T17:09:42.847120+00:00|False"
  },
  "handball|Kobierzyce II W|Kepno W": {
-  "checkedAt": "2026-12-03T16:29:10.696278+00:00",
+  "checkedAt": "2026-12-03T17:09:42.847120+00:00",
   "source": null,
   "confirmed": false,
   "side": "home",
@@ -6277,7 +7354,7 @@
   "status": "unknown"
  },
  "handball|Fredericia|Bjerringbro/Silkeborg": {
-  "checkedAt": "2026-12-03T16:29:10.696278+00:00",
+  "checkedAt": "2026-12-03T17:09:42.847120+00:00",
   "source": null,
   "confirmed": false,
   "side": "home",
@@ -6327,7 +7404,7 @@
   "status": "unknown"
  },
  "hockey|Orebro|Luleå": {
-  "checkedAt": "2026-12-03T16:29:10.696278+00:00",
+  "checkedAt": "2026-12-03T17:09:42.847120+00:00",
   "source": null,
   "confirmed": false,
   "side": "home",
@@ -6412,7 +7489,7 @@
   "status": "unknown"
  },
  "hockey|Djurgarden W|SDE HF W": {
-  "checkedAt": "2026-12-03T16:29:10.696278+00:00",
+  "checkedAt": "2026-12-03T17:09:42.847120+00:00",
   "source": null,
   "confirmed": false,
   "side": "away",
@@ -6484,21 +7561,37 @@
   "status": "unknown"
  },
  "rugby|Biarritz Olympique|Provence Rugby": {
-  "checkedAt": "2026-12-03T16:29:10.696278+00:00",
-  "source": null,
+  "checkedAt": "2026-12-03T17:09:42.847120+00:00",
+  "source": "search",
   "confirmed": false,
-  "side": "home",
+  "side": "away",
+  "home": [
+   {
+    "name": "Nicolas Elissondo",
+    "importance": "key",
+    "status": "out",
+    "reason": "injury",
+    "url": "https://www.rugby-addict.com/fr/news/pro-d2/biarritz-olympique-bo"
+   }
+  ],
+  "away": [],
+  "sources": [
+   "https://www.rugby-addict.com/fr/news/pro-d2/biarritz-olympique-bo"
+  ],
+  "lineup": null,
   "board": "ok",
   "top_block": false,
-  "unknown": true,
-  "infoOnly": true,
-  "infoVerdict": "ok",
+  "netStars": 0,
+  "netKey": -1,
+  "llmAt": "2026-12-03T17:09:42.847120+00:00",
   "sport": "rugby",
   "signals": [],
-  "status": "unknown"
+  "status": "no_key_absence",
+  "aiSummary": "Biarritz Olympique will be without key player Nicolas Elissondo due to injury. Provence Rugby has no reported absences.",
+  "aiSummarySig": "2026-12-03T17:09:42.847120+00:00|False"
  },
  "tennis|D. Azoides|J. Bilardo": {
-  "checkedAt": "2026-12-03T16:29:10.696278+00:00",
+  "checkedAt": "2026-12-03T17:09:42.847120+00:00",
   "source": null,
   "confirmed": false,
   "side": "away",
@@ -6512,15 +7605,25 @@
   "status": "unknown"
  },
  "volleyball|Olsztyn|Slepsk Suwalki": {
-  "checkedAt": "2026-12-03T16:29:10.696278+00:00",
-  "source": null,
+  "checkedAt": "2026-12-03T17:09:42.847120+00:00",
+  "source": "llm",
   "confirmed": false,
   "side": "home",
+  "home": [],
+  "away": [],
+  "sources": [
+   "https://www.mecze24.pl/wyniki-na-zywo/slepsk-suwalki-indykpol-azs-olsztyn/3657763",
+   "https://www.polsatsport.pl/wiadomosc/2026-12-03/tauron-liga-energa-indykpol-azs-olsztyn-slepsk-malow-suwalki-relacja-live-i-wynik-na-zywo/",
+   "https://www.slepskmalowsuwalki.pl/w/po-prze%C5%82amaniu-jedziemy-do-olsztyna-",
+   "https://volleyballtv.net/en/match/azs-olsztyn-slepsk-suwalki-457be0003b1a8ed2",
+   "https://en.volleyballworld.com/volleyball/competitions/plusliga/teams/8316/players/"
+  ],
+  "lineup": null,
   "board": "ok",
   "top_block": false,
-  "unknown": true,
-  "infoOnly": true,
-  "infoVerdict": "ok",
+  "netStars": 0,
+  "netKey": 0,
+  "llmAt": "2026-12-03T17:09:42.847120+00:00",
   "sport": "volleyball",
   "eventId": 16501429,
   "teams": {
@@ -6545,10 +7648,12 @@
    }
   },
   "signals": [],
-  "status": "unknown"
+  "status": "no_key_absence",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-03T17:09:42.847120+00:00|False"
  },
  "volleyball|Aras Kargo W|ZAON Kifissia W": {
-  "checkedAt": "2026-12-03T16:29:10.696278+00:00",
+  "checkedAt": "2026-12-03T17:09:42.847120+00:00",
   "source": null,
   "confirmed": false,
   "side": "home",
@@ -6584,7 +7689,7 @@
   "status": "unknown"
  },
  "volleyball|Hapoel Kiryat Ata|Hapoel Nazareth": {
-  "checkedAt": "2026-12-03T16:29:10.696278+00:00",
+  "checkedAt": "2026-12-03T17:09:42.847120+00:00",
   "source": null,
   "confirmed": false,
   "side": "home",
@@ -6596,5 +7701,1243 @@
   "sport": "volleyball",
   "signals": [],
   "status": "unknown"
+ },
+ "basketball|Texas State|Louisiana Tech": {
+  "checkedAt": "2026-12-03T17:09:42.847120+00:00",
+  "source": "llm",
+  "confirmed": false,
+  "side": "home",
+  "home": [],
+  "away": [],
+  "sources": [
+   "https://www.covers.com/sport/basketball/ncaab/teams/main/texas-state-bobcats/injuries",
+   "https://www.covers.com/sport/basketball/ncaab/teams/main/louisiana-tech-bulldogs/injuries",
+   "https://www.sportsline.com/college-basketball/game-forecast/NCAAB_20261202_LATECH@TEXST/daily-fantasy-projections/",
+   "https://txst.com/sports/mens-basketball/roster",
+   "https://www.boydsbets.com/ncaa-basketball-injuries/"
+  ],
+  "lineup": null,
+  "board": "ok",
+  "top_block": false,
+  "netStars": 0,
+  "netKey": 0,
+  "llmAt": "2026-12-03T17:09:42.847120+00:00",
+  "lineupInfo": {
+   "confirmed": true,
+   "lineup": {
+    "home": [],
+    "away": []
+   },
+   "squad": {
+    "home": [
+     {
+      "id": 2343077,
+      "name": "D. Pernell",
+      "sub": true
+     },
+     {
+      "id": 2795916,
+      "name": "D. Abisogun",
+      "sub": true
+     },
+     {
+      "id": 2348355,
+      "name": "K. Younger",
+      "sub": true
+     },
+     {
+      "id": 1600225,
+      "name": "K. Gumbs",
+      "sub": true
+     },
+     {
+      "id": 2795912,
+      "name": "K. Grandison",
+      "sub": true
+     },
+     {
+      "id": 1601978,
+      "name": "R. Jessamy",
+      "sub": true
+     },
+     {
+      "id": 1908701,
+      "name": "Q. House",
+      "sub": true
+     },
+     {
+      "id": 2343274,
+      "name": "K. Pernell",
+      "sub": true
+     },
+     {
+      "id": 1599111,
+      "name": "P. Djobet",
+      "sub": true
+     },
+     {
+      "id": 2798882,
+      "name": "R. Livingston",
+      "sub": true
+     },
+     {
+      "id": 2795908,
+      "name": "K. Sanders",
+      "sub": true
+     },
+     {
+      "id": 2343075,
+      "name": "D. Hall",
+      "sub": true
+     },
+     {
+      "id": 2341916,
+      "name": "C. Steger",
+      "sub": true
+     },
+     {
+      "id": 2343376,
+      "name": "R. Fields",
+      "sub": true
+     }
+    ],
+    "away": [
+     {
+      "id": 2309730,
+      "name": "J. Fenner",
+      "sub": true
+     },
+     {
+      "id": 2809963,
+      "name": "K. Tilley",
+      "sub": true
+     },
+     {
+      "id": 2809969,
+      "name": "J. Sanderson",
+      "sub": true
+     },
+     {
+      "id": 1986027,
+      "name": "E. Blackmon",
+      "sub": true
+     },
+     {
+      "id": 2824956,
+      "name": "J. Tyler",
+      "sub": true
+     },
+     {
+      "id": 2824950,
+      "name": "T. Combs-Pierce",
+      "sub": true
+     },
+     {
+      "id": 2809964,
+      "name": "B. Wenger",
+      "sub": true
+     },
+     {
+      "id": 2809962,
+      "name": "I. Francis",
+      "sub": true
+     },
+     {
+      "id": 2824951,
+      "name": "A. Boyd",
+      "sub": true
+     },
+     {
+      "id": 2809974,
+      "name": "D. Bates",
+      "sub": true
+     }
+    ]
+   }
+  },
+  "sport": "basketball",
+  "eventId": 17459791,
+  "teams": {
+   "home": 86644,
+   "away": 86702
+  },
+  "competition": {
+   "name": "NCAA Men's Division I",
+   "ts": 1796259600,
+   "tier": 1
+  },
+  "keyPlayers": {
+   "home": [
+    {
+     "id": 2343075,
+     "name": "D. Hall",
+     "goalie": false,
+     "apps": 5,
+     "starts": 0,
+     "avg": 13.8,
+     "last": 14.0,
+     "share": 0.159,
+     "minutes": 24.6,
+     "unit": "pts"
+    },
+    {
+     "id": 2343077,
+     "name": "D. Pernell",
+     "goalie": false,
+     "apps": 5,
+     "starts": 0,
+     "avg": 12.2,
+     "last": 8.0,
+     "share": 0.141,
+     "minutes": 22.2,
+     "unit": "pts"
+    },
+    {
+     "id": 1599111,
+     "name": "P. Djobet",
+     "goalie": false,
+     "apps": 5,
+     "starts": 0,
+     "avg": 11.6,
+     "last": 18.0,
+     "share": 0.134,
+     "minutes": 27.6,
+     "unit": "pts"
+    }
+   ]
+  },
+  "nextFixture": {
+   "home": {
+    "ts": 1796509800,
+    "tournament": "NCAA Men's Division I",
+    "round": "",
+    "tier": 1,
+    "eid": 17460037
+   }
+  },
+  "signals": [
+   {
+    "kind": "lineups_ok"
+   }
+  ],
+  "status": "lineups_ok",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-03T17:09:42.847120+00:00|False"
+ },
+ "basketball|Bristol Flyers|Kapfenberg Bulls": {
+  "checkedAt": "2026-12-03T17:09:42.847120+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "home",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "llmAt": "2026-12-03T17:09:42.847120+00:00",
+  "sport": "basketball",
+  "eventId": 17117441,
+  "teams": {
+   "home": 173442,
+   "away": 5688
+  },
+  "competition": {
+   "name": "European North Basketball League",
+   "ts": 1796327100,
+   "tier": 1
+  },
+  "keyPlayers": {
+   "home": [
+    {
+     "id": 1180504,
+     "name": "K. Jennings",
+     "goalie": false,
+     "apps": 5,
+     "starts": 5,
+     "avg": 12.2,
+     "last": 6.0,
+     "share": 0.159,
+     "minutes": 29.8,
+     "unit": "pts"
+    },
+    {
+     "id": 1831822,
+     "name": "M. Diggins",
+     "goalie": false,
+     "apps": 5,
+     "starts": 5,
+     "avg": 11.6,
+     "last": 14.0,
+     "share": 0.151,
+     "minutes": 27.4,
+     "unit": "pts"
+    },
+    {
+     "id": 1180414,
+     "name": "Z. Anderson",
+     "goalie": false,
+     "apps": 5,
+     "starts": 5,
+     "avg": 10.2,
+     "last": 15.0,
+     "share": 0.133,
+     "minutes": 32.7,
+     "unit": "pts"
+    }
+   ]
+  },
+  "nextFixture": {
+   "home": {
+    "ts": 1796569200,
+    "tournament": "Super League Basketball",
+    "round": "",
+    "tier": 1,
+    "eid": 16860693
+   }
+  },
+  "signals": [],
+  "status": "unknown",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-03T17:09:42.847120+00:00|False"
+ },
+ "basketball|Dallas Mavericks|Orlando Magic": {
+  "checkedAt": "2026-12-03T17:09:42.847120+00:00",
+  "source": "sofascore",
+  "confirmed": true,
+  "side": "home",
+  "home": [
+   {
+    "name": "C. Martin",
+    "importance": "other",
+    "status": "out",
+    "reason": "1",
+    "id": 990763,
+    "source": "sofascore"
+   },
+   {
+    "name": "D. Lively II",
+    "importance": "other",
+    "status": "out",
+    "reason": "1",
+    "id": 1430916,
+    "source": "sofascore"
+   },
+   {
+    "name": "M. Sasser",
+    "importance": "other",
+    "status": "out",
+    "reason": "1",
+    "id": 1179506,
+    "source": "sofascore"
+   },
+   {
+    "name": "S. D. Larrea",
+    "importance": "other",
+    "status": "out",
+    "reason": "1",
+    "id": 1413189,
+    "source": "sofascore"
+   },
+   {
+    "name": "T. Biberović",
+    "importance": "other",
+    "status": "out",
+    "reason": "1",
+    "id": 975506,
+    "source": "sofascore"
+   },
+   {
+    "name": "T. Lawal",
+    "importance": "other",
+    "status": "out",
+    "reason": "1",
+    "id": 1430927,
+    "source": "sofascore"
+   }
+  ],
+  "away": [
+   {
+    "name": "I. Nelson",
+    "importance": "other",
+    "status": "out",
+    "reason": "1",
+    "id": 1458214,
+    "source": "sofascore"
+   },
+   {
+    "name": "J. Isaac",
+    "importance": "other",
+    "status": "out",
+    "reason": "1",
+    "id": 885228,
+    "source": "sofascore"
+   },
+   {
+    "name": "N. Penda",
+    "importance": "other",
+    "status": "out",
+    "reason": "1",
+    "id": 1503503,
+    "source": "sofascore"
+   },
+   {
+    "name": "P. Banchero",
+    "importance": "other",
+    "status": "out",
+    "reason": "1",
+    "id": 1181231,
+    "source": "sofascore"
+   }
+  ],
+  "sources": null,
+  "lineup": {
+   "home": [
+    {
+     "name": "K. Irving",
+     "id": 817177,
+     "star": false
+    },
+    {
+     "name": "D. Gafford",
+     "id": 989026,
+     "star": false
+    },
+    {
+     "name": "P. Washington",
+     "id": 987613,
+     "star": false
+    },
+    {
+     "name": "Z. Risacher",
+     "id": 1163019,
+     "star": false
+    },
+    {
+     "name": "C. Flagg",
+     "id": 1908739,
+     "star": false
+    }
+   ],
+   "away": [
+    {
+     "name": "D. Bane",
+     "id": 1092872,
+     "star": false
+    },
+    {
+     "name": "W. Carter Jr.",
+     "id": 940800,
+     "star": false
+    },
+    {
+     "name": "G. Bitadze",
+     "id": 958769,
+     "star": false
+    },
+    {
+     "name": "F. Wagner",
+     "id": 905191,
+     "star": false
+    },
+    {
+     "name": "J. Suggs",
+     "id": 1134017,
+     "star": false
+    }
+   ]
+  },
+  "board": "ok",
+  "top_block": false,
+  "netStars": 0,
+  "netKey": 0,
+  "lineupInfo": {
+   "confirmed": true,
+   "lineup": {
+    "home": [
+     {
+      "name": "K. Irving",
+      "id": 817177,
+      "star": false
+     },
+     {
+      "name": "D. Gafford",
+      "id": 989026,
+      "star": false
+     },
+     {
+      "name": "P. Washington",
+      "id": 987613,
+      "star": false
+     },
+     {
+      "name": "Z. Risacher",
+      "id": 1163019,
+      "star": false
+     },
+     {
+      "name": "C. Flagg",
+      "id": 1908739,
+      "star": false
+     }
+    ],
+    "away": [
+     {
+      "name": "D. Bane",
+      "id": 1092872,
+      "star": false
+     },
+     {
+      "name": "W. Carter Jr.",
+      "id": 940800,
+      "star": false
+     },
+     {
+      "name": "G. Bitadze",
+      "id": 958769,
+      "star": false
+     },
+     {
+      "name": "F. Wagner",
+      "id": 905191,
+      "star": false
+     },
+     {
+      "name": "J. Suggs",
+      "id": 1134017,
+      "star": false
+     }
+    ]
+   },
+   "squad": {
+    "home": [
+     {
+      "id": 817177,
+      "name": "K. Irving",
+      "sub": false
+     },
+     {
+      "id": 989026,
+      "name": "D. Gafford",
+      "sub": false
+     },
+     {
+      "id": 987613,
+      "name": "P. Washington",
+      "sub": false
+     },
+     {
+      "id": 1133988,
+      "name": "S. Aldama",
+      "sub": true
+     },
+     {
+      "id": 1093316,
+      "name": "N. Marshall",
+      "sub": true
+     },
+     {
+      "id": 1178651,
+      "name": "M. Christie",
+      "sub": true
+     },
+     {
+      "id": 1182375,
+      "name": "W. Clayton Jr",
+      "sub": true
+     },
+     {
+      "id": 1163019,
+      "name": "Z. Risacher",
+      "sub": false
+     },
+     {
+      "id": 1908739,
+      "name": "C. Flagg",
+      "sub": false
+     },
+     {
+      "id": 1958823,
+      "name": "M. Johnson",
+      "sub": true
+     }
+    ],
+    "away": [
+     {
+      "id": 817423,
+      "name": "N. Vučević",
+      "sub": true
+     },
+     {
+      "id": 1092872,
+      "name": "D. Bane",
+      "sub": false
+     },
+     {
+      "id": 940800,
+      "name": "W. Carter Jr.",
+      "sub": false
+     },
+     {
+      "id": 958769,
+      "name": "G. Bitadze",
+      "sub": false
+     },
+     {
+      "id": 987558,
+      "name": "K. Porter Jr.",
+      "sub": true
+     },
+     {
+      "id": 905191,
+      "name": "F. Wagner",
+      "sub": false
+     },
+     {
+      "id": 1134017,
+      "name": "J. Suggs",
+      "sub": false
+     },
+     {
+      "id": 1183279,
+      "name": "T. da Silva",
+      "sub": true
+     },
+     {
+      "id": 1458552,
+      "name": "A. Black",
+      "sub": true
+     }
+    ]
+   }
+  },
+  "sport": "basketball",
+  "extra": {
+   "home": [
+    {
+     "name": "Marcus Sasser",
+     "status": "doubtful",
+     "reason": "Day-To-Day (Sasser is out for Wednesday's game against the Magic due to left tibialis posterior tendinopathy.)",
+     "position": "G",
+     "date": "2026-12-03T05:53Z",
+     "source": "espn",
+     "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries"
+    },
+    {
+     "name": "Caleb Martin",
+     "status": "doubtful",
+     "reason": "Day-To-Day (Martin (ankle) has been ruled out for Wednesday's game against the Magic.)",
+     "position": "F",
+     "date": "2026-12-03T05:53Z",
+     "source": "espn",
+     "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries"
+    },
+    {
+     "name": "Tobi Lawal",
+     "status": "out",
+     "reason": "Out (Lawal (groin) won't play Wednesday versus the Magic.)",
+     "position": "F",
+     "date": "2026-12-01T23:31Z",
+     "source": "espn",
+     "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries"
+    },
+    {
+     "name": "Tarik Biberovic",
+     "status": "out",
+     "reason": "Out (Biberovic (heel) will remain on the inactive list for Wednesday's game against the Magic.)",
+     "position": "F",
+     "date": "2026-12-01T23:22Z",
+     "source": "espn",
+     "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries"
+    },
+    {
+     "name": "Dereck Lively II",
+     "status": "out",
+     "reason": "Out (Lively (foot) has been ruled out for Monday's game against Boston.)",
+     "position": "C",
+     "date": "2026-11-29T22:57Z",
+     "source": "espn",
+     "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries"
+    },
+    {
+     "name": "Sergio de Larrea",
+     "status": "out",
+     "reason": "Out (De Larrea (knee) is out for Friday's game against the Suns.)",
+     "position": "F",
+     "date": "2026-11-26T23:59Z",
+     "source": "espn",
+     "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries"
+    }
+   ],
+   "away": [
+    {
+     "name": "Paolo Banchero",
+     "status": "out",
+     "reason": "Out (Banchero (ankle) has been participating in on-court work and remains \"right on schedule,\" Jason Beede of the Orlando Sen)",
+     "position": "F",
+     "date": "2026-11-29T18:55Z",
+     "source": "espn",
+     "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries"
+    },
+    {
+     "name": "Izaiyah Nelson",
+     "status": "out",
+     "reason": "Out (Nelson (ankle) remains on the inactive list for Sunday's game against the Pistons.)",
+     "position": "F",
+     "date": "2026-11-29T18:13Z",
+     "source": "espn",
+     "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries"
+    },
+    {
+     "name": "Jonathan Isaac",
+     "status": "out",
+     "reason": "Out (Isaac (knee) has been ruled out for Sunday's game against the Pistons.)",
+     "position": "F",
+     "date": "2026-11-29T18:01Z",
+     "source": "espn",
+     "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries"
+    },
+    {
+     "name": "Noah Penda",
+     "status": "out",
+     "reason": "Out (Penda (hamstring) has been ruled out for Sunday's game against the Pistons.)",
+     "position": "F",
+     "date": "2026-11-29T18:00Z",
+     "source": "espn",
+     "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries"
+    }
+   ]
+  },
+  "extraSources": [
+   "espn_nba"
+  ],
+  "eventId": 16824963,
+  "teams": {
+   "home": 3411,
+   "away": 3437
+  },
+  "competition": {
+   "name": "NBA",
+   "ts": 1796259600,
+   "tier": 1
+  },
+  "keyPlayers": {
+   "home": [
+    {
+     "id": 1908739,
+     "name": "C. Flagg",
+     "goalie": false,
+     "apps": 5,
+     "starts": 5,
+     "avg": 26.2,
+     "last": 28.0,
+     "share": 0.24,
+     "minutes": 35.1,
+     "unit": "pts"
+    },
+    {
+     "id": 817177,
+     "name": "K. Irving",
+     "goalie": false,
+     "apps": 4,
+     "starts": 4,
+     "avg": 14.2,
+     "last": 15.0,
+     "share": 0.104,
+     "minutes": 32.0,
+     "unit": "pts"
+    },
+    {
+     "id": 987613,
+     "name": "P. Washington",
+     "goalie": false,
+     "apps": 4,
+     "starts": 2,
+     "avg": 12.8,
+     "last": 19.0,
+     "share": 0.093,
+     "minutes": 28.7,
+     "unit": "pts"
+    }
+   ]
+  },
+  "nextFixture": {
+   "home": {
+    "ts": 1796437800,
+    "tournament": "NBA",
+    "round": "",
+    "tier": 1,
+    "eid": 17652037
+   }
+  },
+  "signals": [
+   {
+    "kind": "lineups_ok"
+   }
+  ],
+  "status": "lineups_ok",
+  "aiSummary": "Dallas Mavericks (home) face Orlando Magic (away) in a basketball match.",
+  "aiSummarySig": "2026-12-03T17:09:42.847120+00:00|True"
+ },
+ "basketball|Oklahoma State|Grand Canyon": {
+  "checkedAt": "2026-12-03T17:09:42.847120+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "home",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "llmAt": "2026-12-03T17:09:42.847120+00:00",
+  "lineupInfo": {
+   "confirmed": true,
+   "lineup": {
+    "home": [],
+    "away": []
+   },
+   "squad": {
+    "home": [
+     {
+      "id": 1666670,
+      "name": "K. Natt",
+      "sub": true
+     },
+     {
+      "id": 2779476,
+      "name": "P. Robinson",
+      "sub": true
+     },
+     {
+      "id": 2348316,
+      "name": "B. Ahmed",
+      "sub": true
+     },
+     {
+      "id": 2343116,
+      "name": "J. Walker",
+      "sub": true
+     },
+     {
+      "id": 1505440,
+      "name": "J. Halaifonua",
+      "sub": true
+     },
+     {
+      "id": 1599614,
+      "name": "J. Burks",
+      "sub": true
+     },
+     {
+      "id": 2779475,
+      "name": "L. Allmond",
+      "sub": true
+     },
+     {
+      "id": 2779481,
+      "name": "A. Felesi",
+      "sub": true
+     },
+     {
+      "id": 2342077,
+      "name": "L. Bogavac",
+      "sub": true
+     },
+     {
+      "id": 2348403,
+      "name": "R. Crotty",
+      "sub": true
+     },
+     {
+      "id": 2748820,
+      "name": "J. Montonati",
+      "sub": true
+     },
+     {
+      "id": 2348391,
+      "name": "M. Ragland",
+      "sub": true
+     },
+     {
+      "id": 1392489,
+      "name": "A. Grbović",
+      "sub": true
+     }
+    ],
+    "away": [
+     {
+      "id": 1441085,
+      "name": "D. Darling",
+      "sub": true
+     },
+     {
+      "id": 1958352,
+      "name": "T. Behrend",
+      "sub": true
+     },
+     {
+      "id": 1436479,
+      "name": "J. Henley",
+      "sub": true
+     },
+     {
+      "id": 2342927,
+      "name": "E. Demirel",
+      "sub": true
+     },
+     {
+      "id": 1908407,
+      "name": "A. Dickerson",
+      "sub": true
+     },
+     {
+      "id": 1600041,
+      "name": "M. Williams",
+      "sub": true
+     },
+     {
+      "id": 2342039,
+      "name": "M. Tucker",
+      "sub": true
+     },
+     {
+      "id": 1599691,
+      "name": "B. Barkley",
+      "sub": true
+     },
+     {
+      "id": 1899082,
+      "name": "J. Zimmerman",
+      "sub": true
+     },
+     {
+      "id": 1436493,
+      "name": "T. Holloman",
+      "sub": true
+     }
+    ]
+   }
+  },
+  "sport": "basketball",
+  "eventId": 16836588,
+  "teams": {
+   "home": 34632,
+   "away": 183677
+  },
+  "competition": {
+   "name": "NCAA Men's Division I",
+   "ts": 1796259600,
+   "tier": 1
+  },
+  "keyPlayers": {
+   "home": [
+    {
+     "id": 1666670,
+     "name": "K. Natt",
+     "goalie": false,
+     "apps": 5,
+     "starts": 0,
+     "avg": 14.6,
+     "last": 4.0,
+     "share": 0.169,
+     "minutes": 28.2,
+     "unit": "pts"
+    },
+    {
+     "id": 1505440,
+     "name": "J. Halaifonua",
+     "goalie": false,
+     "apps": 5,
+     "starts": 0,
+     "avg": 14.0,
+     "last": 11.0,
+     "share": 0.162,
+     "minutes": 22.8,
+     "unit": "pts"
+    },
+    {
+     "id": 2343116,
+     "name": "J. Walker",
+     "goalie": false,
+     "apps": 5,
+     "starts": 0,
+     "avg": 13.8,
+     "last": 20.0,
+     "share": 0.16,
+     "minutes": 28.8,
+     "unit": "pts"
+    }
+   ]
+  },
+  "nextFixture": {
+   "home": {
+    "ts": 1796501700,
+    "tournament": "NCAA Men's Division I",
+    "round": "",
+    "tier": 1,
+    "eid": 16836584
+   }
+  },
+  "signals": [
+   {
+    "kind": "lineups_ok"
+   }
+  ],
+  "status": "lineups_ok",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-03T17:09:42.847120+00:00|False"
+ },
+ "basketball|Ukmerges Stekas|Vilkaviskis": {
+  "checkedAt": "2026-12-03T17:09:42.847120+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "away",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "llmAt": "2026-12-03T17:09:42.847120+00:00",
+  "sport": "basketball",
+  "eventId": 17209048,
+  "teams": {
+   "home": 450346,
+   "away": 368183
+  },
+  "competition": {
+   "name": "URBO-NKL",
+   "ts": 1796317200,
+   "tier": 1
+  },
+  "keyPlayers": {
+   "away": [
+    {
+     "id": 1467546,
+     "name": "E. Bartninkas",
+     "goalie": false,
+     "apps": 5,
+     "starts": 4,
+     "avg": 14.6,
+     "last": 23.0,
+     "share": 0.166,
+     "minutes": 27.9,
+     "unit": "pts"
+    },
+    {
+     "id": 1563750,
+     "name": "J. Marcinkevicius",
+     "goalie": false,
+     "apps": 5,
+     "starts": 5,
+     "avg": 12.0,
+     "last": 10.0,
+     "share": 0.136,
+     "minutes": 29.3,
+     "unit": "pts"
+    },
+    {
+     "id": 2853038,
+     "name": "J. N. Stafford",
+     "goalie": false,
+     "apps": 5,
+     "starts": 3,
+     "avg": 10.8,
+     "last": 2.0,
+     "share": 0.123,
+     "minutes": 24.4,
+     "unit": "pts"
+    }
+   ]
+  },
+  "nextFixture": {
+   "away": {
+    "ts": 1796472600,
+    "tournament": "URBO-NKL",
+    "round": "",
+    "tier": 1,
+    "eid": 17209050
+   }
+  },
+  "signals": [],
+  "status": "unknown",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-03T17:09:42.847120+00:00|False"
+ },
+ "hockey|Rögle|Vaxjo": {
+  "checkedAt": "2026-12-03T17:09:42.847120+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "home",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "llmAt": "2026-12-03T17:09:42.847120+00:00",
+  "sport": "hockey",
+  "eventId": 16230847,
+  "teams": {
+   "home": 3758,
+   "away": 3803
+  },
+  "competition": {
+   "name": "SHL",
+   "ts": 1796320800,
+   "tier": 1
+  },
+  "keyPlayers": {
+   "home": [
+    {
+     "id": 998008,
+     "name": "F. Olofsson",
+     "goalie": false,
+     "apps": 3,
+     "starts": 3,
+     "avg": 1.7,
+     "last": 2.0,
+     "share": 0.128,
+     "minutes": 0.0,
+     "unit": "pts"
+    },
+    {
+     "id": 995318,
+     "name": "J. Kellman",
+     "goalie": false,
+     "apps": 4,
+     "starts": 4,
+     "avg": 1.2,
+     "last": 2.0,
+     "share": 0.128,
+     "minutes": 0.0,
+     "unit": "pts"
+    },
+    {
+     "id": 107020,
+     "name": "D. Everberg",
+     "goalie": false,
+     "apps": 5,
+     "starts": 5,
+     "avg": 1.0,
+     "last": 1.0,
+     "share": 0.128,
+     "minutes": 0.0,
+     "unit": "pts"
+    },
+    {
+     "id": 970504,
+     "name": "C. Clang",
+     "goalie": true,
+     "apps": 3,
+     "starts": 3,
+     "avg": 29.7,
+     "last": 0.0,
+     "share": 0.742,
+     "minutes": 0.0,
+     "unit": "saves"
+    }
+   ]
+  },
+  "nextFixture": {
+   "home": {
+    "ts": 1796490000,
+    "tournament": "SHL",
+    "round": "",
+    "tier": 1,
+    "eid": 16230854
+   }
+  },
+  "signals": [],
+  "status": "unknown",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-03T17:09:42.847120+00:00|False"
+ },
+ "tennis|L. Angelini|J. Cizek": {
+  "checkedAt": "2026-12-03T17:09:42.847120+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "home",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "llmAt": "2026-12-03T17:09:42.847120+00:00",
+  "sport": "tennis",
+  "signals": [],
+  "status": "unknown",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-03T17:09:42.847120+00:00|False"
+ },
+ "tennis|E. Jacquemot|A. Falei": {
+  "checkedAt": "2026-12-03T17:09:42.847120+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "home",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "llmAt": "2026-12-03T17:09:42.847120+00:00",
+  "sport": "tennis",
+  "signals": [],
+  "status": "unknown",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-03T17:09:42.847120+00:00|False"
+ },
+ "tennis|A. Nefve|M. Soto": {
+  "checkedAt": "2026-12-03T17:09:42.847120+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "away",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "llmAt": "2026-12-03T17:09:42.847120+00:00",
+  "sport": "tennis",
+  "extra": {
+   "home": [
+    {
+     "name": "A. Nefve",
+     "importance": "star",
+     "status": "out",
+     "reason": "walkover",
+     "id": 212763,
+     "source": "sofascore_status"
+    }
+   ],
+   "away": []
+  },
+  "extraSources": [
+   "sofascore_status"
+  ],
+  "signals": [],
+  "status": "no_key_absence",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-03T17:09:42.847120+00:00|False"
+ },
+ "volleyball|Amager|Hvidovre": {
+  "checkedAt": "2026-12-03T17:09:42.847120+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "away",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "llmAt": "2026-12-03T17:09:42.847120+00:00",
+  "sport": "volleyball",
+  "eventId": 17664912,
+  "teams": {
+   "home": 209039,
+   "away": 119174
+  },
+  "competition": {
+   "name": "VolleyLigaen",
+   "ts": 1796324400,
+   "tier": 1
+  },
+  "keyPlayers": {
+   "away": []
+  },
+  "nextFixture": {
+   "away": {
+    "ts": 1796326200,
+    "tournament": "VolleyLigaen",
+    "round": "",
+    "tier": 1,
+    "eid": 16577657
+   }
+  },
+  "signals": [],
+  "status": "unknown",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-03T17:09:42.847120+00:00|False"
  }
 }
