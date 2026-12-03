@@ -26,7 +26,7 @@ def build_app(monkeypatch, *, secret=None, port=None, allow_insecure=None):
     # these tests exercise the "nothing configured" path regardless of the
     # machine's environment.
     for var in ('SUPABASE_URL', 'SUPABASE_KEY', 'SUPABASE_ANON_KEY',
-                'SUPABASE_SERVICE_ROLE_KEY'):
+                'SUPABASE_SERVICE_ROLE_KEY', 'FIREBASE_PROJECT_ID'):
         monkeypatch.delenv(var, raising=False)
     for var, value in (('SUPABASE_JWT_SECRET', secret),
                        ('PORT', port),

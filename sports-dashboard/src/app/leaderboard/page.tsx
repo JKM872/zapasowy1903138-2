@@ -40,7 +40,7 @@ export default function LeaderboardPage() {
   const sources: SourceEntry[] = [
     {
       rank: 1,
-      name: 'Forebet AI',
+      name: 'Statistical prediction',
       icon: Target,
       color: 'text-blue-500',
       coverage: totalMatches > 0 ? Math.round(((stats?.matches_with_predictions ?? 0) / totalMatches) * 100) : 0,
@@ -49,12 +49,12 @@ export default function LeaderboardPage() {
     },
     {
       rank: 2,
-      name: 'SofaScore Votes',
+      name: 'Fan Vote',
       icon: BarChart3,
       color: 'text-orange-500',
       coverage: totalMatches > 0 ? Math.round(((stats?.matches_with_sofascore ?? 0) / totalMatches) * 100) : 0,
       matchesTracked: stats?.matches_with_sofascore ?? 0,
-      description: 'Fan votes from SofaScore',
+      description: 'Pre-match community Fan Vote consensus',
     },
     {
       rank: 3,

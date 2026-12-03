@@ -33,8 +33,9 @@ logging.basicConfig(
 )
 logger = logging.getLogger('api_server')
 
-# Auth middleware
-from auth_middleware import require_auth, optional_auth
+# Auth middleware & subscription store
+from auth_middleware import require_auth, optional_auth, auth_is_configured
+import subscription_store
 
 # ---------------------------------------------------------------------------
 # Per-sport minimum odds thresholds (same as email_notifier)
@@ -565,11 +566,18 @@ def resolve_logos_for_page(matches: list) -> list:
 def _current_user_is_subscriber() -> bool:
     """Return True when the current request comes from an active subscriber."""
     user_id = getattr(request, 'user_id', 'anonymous')
-    if not user_id or user_id == 'anonymous' or not SUPABASE_AVAILABLE:
+    if not user_id or user_id == 'anonymous':
+        return False
+    if not SUPABASE_AVAILABLE and not STRIPE_AVAILABLE:
         return False
     try:
-        from supabase_manager import is_subscription_active
-        return is_subscription_active(supabase.get_subscription(user_id))
+        sub = subscription_store.get_subscription(
+            user_id,
+            email=getattr(request, 'user_email', None),
+            supabase=supabase if SUPABASE_AVAILABLE else None,
+            stripe_mod=_stripe if STRIPE_AVAILABLE else None,
+        )
+        return subscription_store.is_subscription_active(sub)
     except Exception as e:
         logger.warning('Subscription check failed: %s', e)
         return False
@@ -1135,7 +1143,11 @@ def health_check():
         'timestamp': datetime.now().isoformat(),
         'resultsDir': RESULTS_DIR,
         'resultsExist': os.path.exists(RESULTS_DIR),
-        'supabaseAvailable': SUPABASE_AVAILABLE
+        'supabaseAvailable': SUPABASE_AVAILABLE,
+        'authConfigured': auth_is_configured(),
+        'firebaseAuthConfigured': bool(os.environ.get('FIREBASE_PROJECT_ID', '').strip()),
+        'stripeConfigured': bool(STRIPE_AVAILABLE and STRIPE_PRICE_ID),
+        'stripeWebhookConfigured': bool(STRIPE_WEBHOOK_SECRET),
     })
 
 
@@ -1423,11 +1435,15 @@ def get_betting_stats():
 
 def _get_or_create_stripe_customer(user_id: str, email: str | None) -> str:
     """Return an existing Stripe customer id for the user, or create one."""
-    # Reuse the customer id we already stored, if any.
-    if SUPABASE_AVAILABLE:
-        existing = supabase.get_subscription(user_id)
-        if existing and existing.get('stripe_customer_id'):
-            return existing['stripe_customer_id']
+    # Reuse the customer id from cache, Supabase, or Stripe metadata lookup.
+    existing = subscription_store.get_subscription(
+        user_id,
+        email=email,
+        supabase=supabase if SUPABASE_AVAILABLE else None,
+        stripe_mod=_stripe if STRIPE_AVAILABLE else None,
+    )
+    if existing and existing.get('stripe_customer_id'):
+        return existing['stripe_customer_id']
     customer = _stripe.Customer.create(
         email=email or None,
         metadata={'user_id': user_id},
@@ -1449,7 +1465,7 @@ def create_checkout_session():
         return jsonify({'error': 'Authentication required'}), 401
 
     body = request.get_json(silent=True) or {}
-    email = body.get('email')
+    email = body.get('email') or getattr(request, 'user_email', None)
 
     try:
         customer_id = _get_or_create_stripe_customer(user_id, email)
@@ -1471,8 +1487,11 @@ def create_checkout_session():
 
         # Persist the customer id early so we can map webhooks even before
         # the first successful payment. Status stays inactive until webhook.
-        if SUPABASE_AVAILABLE:
-            supabase.upsert_subscription(user_id, stripe_customer_id=customer_id)
+        subscription_store.upsert_subscription(
+            user_id,
+            supabase=supabase if SUPABASE_AVAILABLE else None,
+            stripe_customer_id=customer_id,
+        )
 
         return jsonify({'url': session.url, 'id': session.id})
     except Exception as e:
@@ -1490,7 +1509,12 @@ def create_billing_portal_session():
     user_id = getattr(request, 'user_id', 'anonymous')
     if not user_id or user_id == 'anonymous':
         return jsonify({'error': 'Authentication required'}), 401
-    sub = supabase.get_subscription(user_id) if SUPABASE_AVAILABLE else None
+    sub = subscription_store.get_subscription(
+        user_id,
+        email=getattr(request, 'user_email', None),
+        supabase=supabase if SUPABASE_AVAILABLE else None,
+        stripe_mod=_stripe if STRIPE_AVAILABLE else None,
+    )
     customer_id = (sub or {}).get('stripe_customer_id')
     if not customer_id:
         return jsonify({'error': 'No subscription found'}), 404
@@ -1506,62 +1530,79 @@ def create_billing_portal_session():
 @app.route('/api/subscription/status', methods=['GET'])
 @require_auth
 def subscription_status():
-    """Return the current user's subscription status."""
+    """Return the current user's subscription status.
+
+    Pass ``?refresh=1`` (e.g. after returning from Stripe Checkout) to bypass
+    the short-lived cache and verify directly with Stripe.
+    """
     user_id = getattr(request, 'user_id', 'anonymous')
+    payments_configured = bool(STRIPE_AVAILABLE and STRIPE_PRICE_ID)
     if not user_id or user_id == 'anonymous':
-        return jsonify({'active': False, 'status': 'inactive', 'current_period_end': None})
+        return jsonify({
+            'active': False,
+            'status': 'inactive',
+            'current_period_end': None,
+            'paymentsConfigured': payments_configured,
+        })
 
-    if not SUPABASE_AVAILABLE:
-        return jsonify({'active': False, 'status': 'inactive', 'current_period_end': None})
+    if not SUPABASE_AVAILABLE and not STRIPE_AVAILABLE:
+        return jsonify({
+            'active': False,
+            'status': 'inactive',
+            'current_period_end': None,
+            'paymentsConfigured': payments_configured,
+        })
 
-    from supabase_manager import is_subscription_active
-    sub = supabase.get_subscription(user_id)
+    force_refresh = request.args.get('refresh', '').strip().lower() in ('1', 'true', 'yes')
+    sub = subscription_store.get_subscription(
+        user_id,
+        email=getattr(request, 'user_email', None),
+        supabase=supabase if SUPABASE_AVAILABLE else None,
+        stripe_mod=_stripe if STRIPE_AVAILABLE else None,
+        refresh=force_refresh,
+    )
     return jsonify({
-        'active': is_subscription_active(sub),
+        'active': subscription_store.is_subscription_active(sub),
         'status': (sub or {}).get('status', 'inactive'),
         'current_period_end': (sub or {}).get('current_period_end'),
+        'paymentsConfigured': payments_configured,
     })
 
 
 def _iso_from_epoch(ts):
     """Convert a Stripe epoch timestamp to an ISO-8601 string (UTC), or None."""
-    if not ts:
-        return None
-    try:
-        from datetime import timezone
-        return datetime.fromtimestamp(int(ts), tz=timezone.utc).isoformat()
-    except (ValueError, TypeError, OSError):
-        return None
+    return subscription_store.iso_from_epoch(ts)
 
 
 def _user_id_from_subscription(sub_obj: dict) -> str | None:
     """Resolve our user_id from a Stripe subscription object.
 
-    Prefers subscription metadata; falls back to looking up the customer id
-    in our subscriptions table (updated/deleted events carry no metadata).
+    Prefers subscription metadata; falls back to cache, Supabase, or Stripe
+    customer metadata.
     """
     meta = (sub_obj.get('metadata') or {})
     uid = meta.get('user_id')
     if uid:
-        return uid
+        return str(uid)
     customer_id = sub_obj.get('customer')
-    if customer_id and SUPABASE_AVAILABLE:
-        row = supabase.get_subscription_by_customer(customer_id)
-        if row:
-            return row.get('user_id')
+    if customer_id:
+        return subscription_store.get_user_id_by_customer(
+            str(customer_id),
+            supabase=supabase if SUPABASE_AVAILABLE else None,
+            stripe_mod=_stripe if STRIPE_AVAILABLE else None,
+        )
     return None
 
 
 def _sync_subscription_from_stripe(sub_obj: dict) -> None:
-    """Upsert our subscriptions row from a Stripe subscription object."""
-    if not SUPABASE_AVAILABLE:
-        return
+    """Upsert subscription state from a Stripe subscription object."""
     user_id = _user_id_from_subscription(sub_obj)
     if not user_id:
         logger.warning('Stripe webhook: could not map subscription %s to a user', sub_obj.get('id'))
         return
-    supabase.upsert_subscription(
+    subscription_store.upsert_subscription(
         user_id,
+        supabase=supabase if SUPABASE_AVAILABLE else None,
         stripe_customer_id=sub_obj.get('customer'),
         stripe_subscription_id=sub_obj.get('id'),
         status=sub_obj.get('status'),
@@ -1572,11 +1613,7 @@ def _sync_subscription_from_stripe(sub_obj: dict) -> None:
 def _period_end(sub_obj: dict):
     """Period end epoch. Newer Stripe API versions moved it from the
     subscription onto its items; read whichever is present."""
-    if sub_obj.get('current_period_end'):
-        return sub_obj['current_period_end']
-    items = ((sub_obj.get('items') or {}).get('data')) or []
-    ends = [i.get('current_period_end') for i in items if i.get('current_period_end')]
-    return max(ends) if ends else None
+    return subscription_store.period_end_epoch(sub_obj)
 
 
 # Simple in-memory idempotency guard against Stripe event retries.
@@ -1585,7 +1622,7 @@ _processed_stripe_events: dict = {}
 
 @app.route('/api/stripe/webhook', methods=['POST'])
 def stripe_webhook():
-    """Receive Stripe webhook events and sync subscription state to Supabase.
+    """Receive Stripe webhook events and sync subscription state.
 
     Public endpoint — authenticated solely by the Stripe signature.
     """
@@ -1604,7 +1641,7 @@ def stripe_webhook():
     try:
         event = _stripe.Webhook.construct_event(payload, sig_header, STRIPE_WEBHOOK_SECRET)
         # stripe>=8 objects no longer support dict-style .get(); work on plain dicts.
-        event = event.to_dict()
+        event = event.to_dict() if hasattr(event, 'to_dict') else dict(event)
     except ValueError:
         return jsonify({'error': 'Invalid payload'}), 400
     except _stripe.error.SignatureVerificationError:
@@ -1628,26 +1665,51 @@ def stripe_webhook():
             user_id = data_object.get('client_reference_id') or (data_object.get('metadata') or {}).get('user_id')
             customer_id = data_object.get('customer')
             if sub_id:
-                sub_obj = _stripe.Subscription.retrieve(sub_id).to_dict()
+                sub_raw = _stripe.Subscription.retrieve(sub_id)
+                sub_obj = sub_raw.to_dict() if hasattr(sub_raw, 'to_dict') else dict(sub_raw)
                 # Ensure user_id is present even if metadata was lost.
                 if user_id and not (sub_obj.get('metadata') or {}).get('user_id'):
                     sub_obj.setdefault('metadata', {})['user_id'] = user_id
                 _sync_subscription_from_stripe(sub_obj)
-            elif user_id and SUPABASE_AVAILABLE:
-                supabase.upsert_subscription(user_id, stripe_customer_id=customer_id, status='active')
+            elif user_id:
+                subscription_store.upsert_subscription(
+                    str(user_id),
+                    supabase=supabase if SUPABASE_AVAILABLE else None,
+                    stripe_customer_id=customer_id,
+                    status='active',
+                )
 
         elif event_type in ('customer.subscription.updated', 'customer.subscription.created'):
             _sync_subscription_from_stripe(data_object)
 
         elif event_type == 'customer.subscription.deleted':
             user_id = _user_id_from_subscription(data_object)
-            if user_id and SUPABASE_AVAILABLE:
-                supabase.upsert_subscription(
+            if user_id:
+                subscription_store.upsert_subscription(
                     user_id,
+                    supabase=supabase if SUPABASE_AVAILABLE else None,
+                    stripe_customer_id=data_object.get('customer'),
                     stripe_subscription_id=data_object.get('id'),
                     status='canceled',
                     current_period_end=_iso_from_epoch(_period_end(data_object)),
                 )
+
+        elif event_type == 'invoice.payment_failed':
+            customer_id = data_object.get('customer')
+            if customer_id:
+                user_id = subscription_store.get_user_id_by_customer(
+                    str(customer_id),
+                    supabase=supabase if SUPABASE_AVAILABLE else None,
+                    stripe_mod=_stripe if STRIPE_AVAILABLE else None,
+                )
+                if user_id:
+                    subscription_store.upsert_subscription(
+                        user_id,
+                        supabase=supabase if SUPABASE_AVAILABLE else None,
+                        stripe_customer_id=customer_id,
+                        stripe_subscription_id=data_object.get('subscription'),
+                        status='past_due',
+                    )
         # Other event types are acknowledged but ignored.
 
         if event_id:

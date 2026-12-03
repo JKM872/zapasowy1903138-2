@@ -465,21 +465,21 @@ def _build_factors(m: Dict[str, Any], sport: str) -> List[Dict[str, Any]]:
         'description': odds_desc,
     })
 
-    # 5. Forebet
+    # 5. Statistical prediction (Forebet feed)
     fb_prob = _sf(m.get('forebet_probability'))
     fb_pred = m.get('forebet_prediction', '')
     fb_quality = 1.0 if fb_prob > 0 else 0.0
     if fb_prob > 0:
         fb_impact = "positive" if fb_prob >= 60 else ("neutral" if fb_prob >= 45 else "negative")
-        fb_desc = f"Forebet predicts {fb_pred} with {fb_prob:.0f}% confidence"
+        fb_desc = f"Statistical prediction: {fb_pred} with {fb_prob:.0f}% confidence"
         exact = m.get('forebet_exact_score', '')
         if exact:
             fb_desc += f" (exact: {exact})"
     else:
         fb_impact = "neutral"
-        fb_desc = "No Forebet prediction available"
+        fb_desc = "No statistical prediction available"
     factors.append({
-        'name': 'Forebet Analysis',
+        'name': 'Statistical prediction',
         'value': round(fb_prob, 1),
         'weight': 0.15,
         'impact': fb_impact,
@@ -487,7 +487,7 @@ def _build_factors(m: Dict[str, Any], sport: str) -> List[Dict[str, Any]]:
         'description': fb_desc,
     })
 
-    # 6. SofaScore
+    # 6. Fan Vote
     ss_h = _sf(m.get('sofascore_home_win_prob'))
     ss_d = _sf(m.get('sofascore_draw_prob'))
     ss_a = _sf(m.get('sofascore_away_win_prob'))
@@ -495,12 +495,12 @@ def _build_factors(m: Dict[str, Any], sport: str) -> List[Dict[str, Any]]:
     ss_quality = 1.0 if (ss_h + ss_a > 0) else 0.0
     if ss_h + ss_a > 0:
         ss_impact = "positive" if ss_h >= 55 else ("neutral" if ss_h >= 40 else "negative")
-        ss_desc = f"Fans: {home} {ss_h:.0f}% | Draw {ss_d:.0f}% | {away} {ss_a:.0f}% ({int(ss_votes)} votes)"
+        ss_desc = f"Fan Vote: {home} {ss_h:.0f}% | Draw {ss_d:.0f}% | {away} {ss_a:.0f}% ({int(ss_votes)} votes)"
     else:
         ss_impact = "neutral"
-        ss_desc = "No SofaScore data"
+        ss_desc = "No Fan Vote data"
     factors.append({
-        'name': 'SofaScore Community',
+        'name': 'Fan Vote',
         'value': round(ss_h, 1),
         'weight': 0.10,
         'impact': ss_impact,

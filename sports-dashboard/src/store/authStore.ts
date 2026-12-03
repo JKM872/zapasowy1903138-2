@@ -1,26 +1,100 @@
 // ============================================================================
-// Auth Store — Zustand store for Supabase auth state
+// Auth Store — Zustand store (Firebase Auth primary, Supabase fallback)
 // ============================================================================
 'use client'
 
 import { create } from 'zustand'
+import {
+  createUserWithEmailAndPassword,
+  getRedirectResult,
+  onIdTokenChanged,
+  sendEmailVerification,
+  signInWithEmailAndPassword,
+  signInWithPopup,
+  signInWithRedirect,
+  signOut as fbSignOut,
+  type User as FirebaseUser,
+} from 'firebase/auth'
+import { firebaseAuth, googleProvider } from '@/lib/firebase'
 import { supabase } from '@/lib/supabase'
-import type { User, Session } from '@supabase/supabase-js'
+import type { Session } from '@supabase/supabase-js'
+
+export interface AuthUser {
+  id: string
+  email: string | null
+  displayName?: string | null
+  photoURL?: string | null
+  emailVerified?: boolean
+  provider: 'firebase' | 'supabase'
+}
+
+interface AuthResult {
+  error: string | null
+  /** True when registration immediately established an authenticated session */
+  immediateSignIn?: boolean
+  /** True when user closed the OAuth popup intentionally (not an error) */
+  canceled?: boolean
+}
 
 interface AuthState {
-  user: User | null
+  user: AuthUser | null
+  token: string
   session: Session | null
   loading: boolean
   initialized: boolean
+  authProvider: 'firebase' | 'supabase' | 'none'
 
   init: () => Promise<void>
-  signIn: (email: string, password: string) => Promise<{ error: string | null }>
-  signUp: (email: string, password: string) => Promise<{ error: string | null }>
-  signInWithGoogle: () => Promise<{ error: string | null }>
+  signIn: (email: string, password: string) => Promise<AuthResult>
+  signUp: (email: string, password: string) => Promise<AuthResult>
+  signInWithGoogle: () => Promise<AuthResult>
   signOut: () => Promise<void>
 
   /** Convenience: returns Bearer token or empty string */
   getToken: () => string
+}
+
+function mapFirebaseUser(u: FirebaseUser): AuthUser {
+  return {
+    id: u.uid,
+    email: u.email ?? null,
+    displayName: u.displayName ?? null,
+    photoURL: u.photoURL ?? null,
+    emailVerified: u.emailVerified,
+    provider: 'firebase',
+  }
+}
+
+/** Map Firebase Auth error codes to concise user-friendly messages */
+export function friendlyFirebaseError(err: unknown): { message: string; canceled?: boolean } {
+  const code = (err as { code?: string } | null)?.code ?? ''
+  switch (code) {
+    case 'auth/invalid-credential':
+    case 'auth/wrong-password':
+    case 'auth/user-not-found':
+      return { message: 'Invalid email or password.' }
+    case 'auth/invalid-email':
+      return { message: 'Enter a valid email address.' }
+    case 'auth/email-already-in-use':
+      return { message: 'An account with this email already exists. Try signing in.' }
+    case 'auth/weak-password':
+      return { message: 'Password must be at least 6 characters.' }
+    case 'auth/too-many-requests':
+      return { message: 'Too many attempts. Please wait a moment and try again.' }
+    case 'auth/popup-closed-by-user':
+    case 'auth/cancelled-popup-request':
+      return { message: '', canceled: true }
+    case 'auth/unauthorized-domain':
+      return { message: 'This domain is not authorized in Firebase Auth yet. Please try email & password or check Firebase authorized domains.' }
+    case 'auth/operation-not-allowed':
+      return { message: 'This sign-in method is not enabled yet in Firebase Authentication.' }
+    case 'auth/network-request-failed':
+      return { message: 'Network error. Please check your connection and try again.' }
+    default: {
+      const msg = err instanceof Error ? err.message : ''
+      return { message: msg || 'Authentication failed. Please try again.' }
+    }
+  }
 }
 
 /** Map raw Supabase OAuth errors to a friendly English message */
@@ -34,34 +108,95 @@ export function friendlyOAuthError(raw?: string | null): string {
 
 export const useAuthStore = create<AuthState>((set, get) => ({
   user: null,
+  token: '',
   session: null,
   loading: true,
   initialized: false,
+  authProvider: firebaseAuth ? 'firebase' : supabase ? 'supabase' : 'none',
 
   init: async () => {
     if (get().initialized) return
-    if (!supabase) {
-      set({ loading: false, initialized: true })
+
+    // Primary: Firebase Authentication
+    if (firebaseAuth) {
+      set({ initialized: true, authProvider: 'firebase' })
+
+      // Complete any pending mobile redirect sign-in silently
+      getRedirectResult(firebaseAuth).catch(() => {})
+
+      onIdTokenChanged(firebaseAuth, async (fbUser) => {
+        if (!fbUser) {
+          set({ user: null, token: '', session: null, loading: false })
+          return
+        }
+        try {
+          const idToken = await fbUser.getIdToken()
+          set({
+            user: mapFirebaseUser(fbUser),
+            token: idToken,
+            session: null,
+            loading: false,
+          })
+        } catch {
+          set({
+            user: mapFirebaseUser(fbUser),
+            token: '',
+            session: null,
+            loading: false,
+          })
+        }
+      })
       return
     }
 
-    // Get current session
+    // Fallback: Supabase Auth
+    if (!supabase) {
+      set({ loading: false, initialized: true, authProvider: 'none' })
+      return
+    }
+
     const { data } = await supabase.auth.getSession()
+    const supaUser = data.session?.user
     set({
-      user: data.session?.user ?? null,
+      user: supaUser
+        ? { id: supaUser.id, email: supaUser.email ?? null, provider: 'supabase' }
+        : null,
+      token: data.session?.access_token ?? '',
       session: data.session ?? null,
       loading: false,
       initialized: true,
+      authProvider: 'supabase',
     })
 
-    // Listen for auth changes
     supabase.auth.onAuthStateChange((_event, session) => {
-      set({ user: session?.user ?? null, session })
+      const u = session?.user
+      set({
+        user: u ? { id: u.id, email: u.email ?? null, provider: 'supabase' } : null,
+        token: session?.access_token ?? '',
+        session,
+      })
     })
   },
 
   signIn: async (email, password) => {
-    if (!supabase) return { error: 'Supabase not configured' }
+    if (firebaseAuth) {
+      set({ loading: true })
+      try {
+        const cred = await signInWithEmailAndPassword(firebaseAuth, email, password)
+        const idToken = await cred.user.getIdToken()
+        set({
+          user: mapFirebaseUser(cred.user),
+          token: idToken,
+          loading: false,
+        })
+        return { error: null }
+      } catch (err) {
+        set({ loading: false })
+        return { error: friendlyFirebaseError(err).message }
+      }
+    }
+
+    if (!supabase) return { error: 'Authentication is not configured' }
     set({ loading: true })
     const { error } = await supabase.auth.signInWithPassword({ email, password })
     set({ loading: false })
@@ -69,7 +204,26 @@ export const useAuthStore = create<AuthState>((set, get) => ({
   },
 
   signUp: async (email, password) => {
-    if (!supabase) return { error: 'Supabase not configured' }
+    if (firebaseAuth) {
+      set({ loading: true })
+      try {
+        const cred = await createUserWithEmailAndPassword(firebaseAuth, email, password)
+        const idToken = await cred.user.getIdToken()
+        // Send verification email in the background without blocking sign-in
+        sendEmailVerification(cred.user).catch(() => {})
+        set({
+          user: mapFirebaseUser(cred.user),
+          token: idToken,
+          loading: false,
+        })
+        return { error: null, immediateSignIn: true }
+      } catch (err) {
+        set({ loading: false })
+        return { error: friendlyFirebaseError(err).message }
+      }
+    }
+
+    if (!supabase) return { error: 'Authentication is not configured' }
     set({ loading: true })
     const { error } = await supabase.auth.signUp({
       email,
@@ -77,10 +231,40 @@ export const useAuthStore = create<AuthState>((set, get) => ({
       options: { emailRedirectTo: window.location.origin },
     })
     set({ loading: false })
-    return { error: error?.message ?? null }
+    return { error: error?.message ?? null, immediateSignIn: false }
   },
 
   signInWithGoogle: async () => {
+    if (firebaseAuth) {
+      set({ loading: true })
+      try {
+        const cred = await signInWithPopup(firebaseAuth, googleProvider)
+        const idToken = await cred.user.getIdToken()
+        set({
+          user: mapFirebaseUser(cred.user),
+          token: idToken,
+          loading: false,
+        })
+        return { error: null }
+      } catch (err) {
+        const code = (err as { code?: string } | null)?.code ?? ''
+        // Fallback to redirect flow if the browser blocks popups
+        if (code === 'auth/popup-blocked') {
+          try {
+            await signInWithRedirect(firebaseAuth, googleProvider)
+            return { error: null }
+          } catch (redirErr) {
+            set({ loading: false })
+            return { error: friendlyFirebaseError(redirErr).message }
+          }
+        }
+        set({ loading: false })
+        const mapped = friendlyFirebaseError(err)
+        if (mapped.canceled) return { error: null, canceled: true }
+        return { error: mapped.message }
+      }
+    }
+
     if (!supabase) return { error: 'Sign-in is not available right now. Please try again later.' }
     set({ loading: true })
     const { data, error } = await supabase.auth.signInWithOAuth({
@@ -91,7 +275,6 @@ export const useAuthStore = create<AuthState>((set, get) => ({
       set({ loading: false })
       return { error: friendlyOAuthError(error?.message) }
     }
-    // Preflight: a disabled provider answers 400 JSON instead of redirecting to Google
     try {
       const res = await fetch(data.url, { redirect: 'manual' })
       if (res.type !== 'opaqueredirect' && !res.ok) {
@@ -107,13 +290,19 @@ export const useAuthStore = create<AuthState>((set, get) => ({
   },
 
   signOut: async () => {
+    if (firebaseAuth) {
+      await fbSignOut(firebaseAuth)
+      set({ user: null, token: '', session: null })
+      return
+    }
     if (!supabase) return
     await supabase.auth.signOut()
-    set({ user: null, session: null })
+    set({ user: null, token: '', session: null })
   },
 
   getToken: () => {
-    const session = get().session
-    return session?.access_token ? `Bearer ${session.access_token}` : ''
+    const { token, session } = get()
+    const raw = token || session?.access_token || ''
+    return raw ? `Bearer ${raw}` : ''
   },
 }))

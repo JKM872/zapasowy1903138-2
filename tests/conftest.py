@@ -18,10 +18,11 @@ def app():
     """Create a Flask test app with Supabase disabled (pure in-memory)."""
     import importlib
 
-    # Prevent real Supabase connections during tests
+    # Prevent real Supabase/Firebase connections during tests
     os.environ.pop('SUPABASE_URL', None)
     os.environ.pop('SUPABASE_KEY', None)
     os.environ.pop('SUPABASE_JWT_SECRET', None)
+    os.environ.pop('FIREBASE_PROJECT_ID', None)
     os.environ.pop('FOOTBALL_DATA_API_KEY', None)
 
     # Reload auth_middleware so it sees empty JWT_SECRET (dev mode = anonymous OK)

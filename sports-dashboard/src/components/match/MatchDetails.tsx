@@ -146,11 +146,11 @@ export function MatchDetails({ match, open, onOpenChange, liveScore }: Props) {
                   {match.teamNews && <TeamNewsLine news={match.teamNews} />}
                 </div>
               )}
-              {/* Forebet */}
+              {/* Statistical prediction */}
               {match.forebet && (
                 <div className="rounded-xl border bg-card p-4 space-y-3">
                   <div className="flex items-center gap-2 text-sm font-medium">
-                    <Target className="h-4 w-4 text-blue-500" /> Forebet Prediction
+                    <Target className="h-4 w-4 text-blue-500" /> Statistical prediction
                   </div>
 
                   {/* Probability bar – all 3 outcomes */}
@@ -210,7 +210,7 @@ export function MatchDetails({ match, open, onOpenChange, liveScore }: Props) {
               {SHOW_FAN_VOTE && match.sofascore?.home != null && (
                 <div className="rounded-xl border bg-card p-4 space-y-3">
                   <div className="flex items-center gap-2 text-sm font-medium">
-                    <BarChart3 className="h-4 w-4 text-orange-500" /> SofaScore Fan Vote
+                    <BarChart3 className="h-4 w-4 text-orange-500" /> Fan Vote
                   </div>
                   <div className="flex items-center justify-around py-2">
                     <RadialProgress value={match.sofascore.home ?? 0} size={56} strokeWidth={4} color="#10b981" label="Home" />

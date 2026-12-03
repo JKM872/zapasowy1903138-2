@@ -261,12 +261,14 @@ export interface SubscriptionStatus {
   active: boolean
   status: string
   current_period_end: string | null
+  paymentsConfigured?: boolean
 }
 
 /** Fetch the current user's subscription status (requires auth). */
-export async function getSubscriptionStatus(): Promise<SubscriptionStatus> {
+export async function getSubscriptionStatus(refresh = false): Promise<SubscriptionStatus> {
   const token = getAuthToken()
-  return fetchApi<SubscriptionStatus>('/api/subscription/status', {
+  const qs = refresh ? '?refresh=1' : ''
+  return fetchApi<SubscriptionStatus>(`/api/subscription/status${qs}`, {
     headers: token ? { Authorization: token } : {},
   })
 }

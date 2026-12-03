@@ -10,8 +10,8 @@ google-generativeai>=0.8.0
 groq>=0.4.0
 supabase>=2.0.0
 
-# Auth
-PyJWT>=2.8.0
+# Auth (crypto extra enables RS256 Firebase ID token verification)
+PyJWT[crypto]>=2.8.0
 
 # Production server
 gunicorn>=21.2.0

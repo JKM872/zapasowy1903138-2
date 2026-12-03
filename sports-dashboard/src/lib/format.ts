@@ -80,7 +80,7 @@ export function derivePrediction(
   sofascore: { home: number | null; draw: number | null; away: number | null } | null,
 ): { label: string; source: string; confidence: number } | null {
   if (forebet?.prediction && forebet.probability) {
-    return { label: forebet.prediction, source: 'Forebet', confidence: forebet.probability }
+    return { label: forebet.prediction, source: 'Statistical prediction', confidence: forebet.probability }
   }
   if (sofascore?.home != null) {
     const h = sofascore.home ?? 0
@@ -88,7 +88,7 @@ export function derivePrediction(
     const a = sofascore.away ?? 0
     const max = Math.max(h, d, a)
     const label = max === h ? '1' : max === d ? 'X' : '2'
-    return { label, source: 'SofaScore', confidence: max }
+    return { label, source: 'Fan Vote', confidence: max }
   }
   return null
 }

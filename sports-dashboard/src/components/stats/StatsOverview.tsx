@@ -70,7 +70,7 @@ export function StatsOverview({ data }: StatsOverviewProps) {
         icon={Target}
         label="With predictions"
         value={data.matches_with_predictions.toLocaleString('en-GB')}
-        subtitle="from Forebet"
+        subtitle="statistical prediction"
       />
       <StatCard
         icon={Percent}

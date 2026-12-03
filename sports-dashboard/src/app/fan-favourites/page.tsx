@@ -216,7 +216,7 @@ function PickCard({ p }: { p: FanPick }) {
           <LastMatch m={p.lastMatch?.opponent} />
         </div>
         <div>
-          <div className="text-muted-foreground">Forebet · model · grade</div>
+          <div className="text-muted-foreground">Statistical prediction · model · grade</div>
           <div className="tabular-nums">
             {pct(p.forebet?.prob)} · {p.modelProb != null ? pct(p.modelProb * 100) : '—'} · {p.grade ?? '—'}
           </div>
@@ -307,7 +307,7 @@ export default function FanFavouritesPage() {
           <Users className="h-6 w-6 text-primary" /> Fan Favourites
         </h1>
         <p className="mt-1 max-w-3xl text-sm text-muted-foreground">
-          Matches where SofaScore fans clearly back one side (≥ {data?.thresholds?.fanPct?.default ?? 70}%; sports with a draw (1X2, e.g. football, handball) ≥ {data?.thresholds?.fanPct?.drawWithForm ?? 60}% when both teams&apos; form is available, at least {data?.thresholds?.minVotes ?? 100} votes),
+          Matches where Fan Vote clearly backs one side (≥ {data?.thresholds?.fanPct?.default ?? 70}%; sports with a draw (1X2, e.g. football, handball) ≥ {data?.thresholds?.fanPct?.drawWithForm ?? 60}% when both teams&apos; form is available, at least {data?.thresholds?.minVotes ?? 100} votes),
           listed only when the price passes our standard odds limit, sorted by kick-off time, then Fan Vote. A strong crowd favourite is
           often a short price, so judge the record by ROI, not only by hit rate.
         </p>

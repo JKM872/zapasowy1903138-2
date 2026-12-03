@@ -1,16 +1,18 @@
 // ============================================================================
-// AuthDialog — login / register modal
+// AuthDialog — login / register modal (Firebase Auth + Google)
 // ============================================================================
 'use client'
 
 import { useState } from 'react'
+import { toast } from 'sonner'
 import {
-  Dialog, DialogContent, DialogHeader, DialogTitle,
+  Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription,
 } from '@/components/ui/dialog'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Loader2 } from 'lucide-react'
+import { PicklyLogo } from '@/components/shared/PicklyLogo'
 import { useAuthStore } from '@/store/authStore'
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
@@ -39,11 +41,23 @@ export function AuthDialog({ open, onOpenChange }: Props) {
   const [success, setSuccess] = useState<string | null>(null)
   const { signIn, signUp, signInWithGoogle, loading } = useAuthStore()
 
+  const handleOpenChange = (next: boolean) => {
+    if (!next) {
+      setError(null)
+      setSuccess(null)
+    }
+    onOpenChange(next)
+  }
+
   const handleGoogle = async () => {
     setError(null)
     setSuccess(null)
-    const { error: err } = await signInWithGoogle()
-    if (err) setError(err)
+    const { error: err, canceled } = await signInWithGoogle()
+    if (err) {
+      setError(err)
+    } else if (!canceled) {
+      handleOpenChange(false)
+    }
   }
 
   const handleSubmit = async () => {
@@ -65,21 +79,31 @@ export function AuthDialog({ open, onOpenChange }: Props) {
     if (mode === 'login') {
       const { error: err } = await signIn(email.trim(), password)
       if (err) setError(err)
-      else onOpenChange(false)
+      else handleOpenChange(false)
     } else {
-      const { error: err } = await signUp(email.trim(), password)
-      if (err) setError(err)
-      else {
+      const { error: err, immediateSignIn } = await signUp(email.trim(), password)
+      if (err) {
+        setError(err)
+      } else if (immediateSignIn) {
+        toast.success(`Account created — signed in as ${email.trim()}`)
+        handleOpenChange(false)
+      } else {
         setSuccess(`Account created. Check your inbox (${email.trim()}) to confirm your email, then sign in.`)
       }
     }
   }
 
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
+    <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogContent className="max-w-sm">
-        <DialogHeader>
-          <DialogTitle>{mode === 'login' ? 'Sign in' : 'Create account'}</DialogTitle>
+        <DialogHeader className="space-y-2">
+          <PicklyLogo />
+          <DialogTitle>{mode === 'login' ? 'Sign in to Pickly' : 'Create your account'}</DialogTitle>
+          <DialogDescription className="text-xs">
+            {mode === 'login'
+              ? 'Save picks, sync preferences, and unlock Grade A analysis.'
+              : 'Free account for Grade B picks, saved bets, and Pro upgrades.'}
+          </DialogDescription>
         </DialogHeader>
 
         <div className="grid gap-4 py-2">
@@ -121,6 +145,7 @@ export function AuthDialog({ open, onOpenChange }: Props) {
             <Input
               id="auth-password"
               type="password"
+              autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
               placeholder="••••••••"
               value={password}
               onChange={(e) => setPassword(e.target.value)}

@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { Github } from 'lucide-react'
 import { RiskDisclaimer } from '@/components/top/RiskDisclaimer'
+import { PicklyLogo } from '@/components/shared/PicklyLogo'
 
 /**
  * The layout deliberately mirrors a bookmaker, so the footer has to state
@@ -11,6 +12,9 @@ export function Footer() {
   return (
     <footer className="mt-6 border-t border-border bg-panel">
       <div className="mx-auto max-w-[1700px] space-y-3 px-2 py-5 text-xs text-muted-foreground sm:px-4">
+        <div className="flex items-center gap-2">
+          <PicklyLogo />
+        </div>
         <p className="max-w-3xl leading-relaxed">
           <strong className="text-foreground">Pickly</strong> is an analytics
           tool. We are not a bookmaker: we do not accept bets, settle wagers or pay

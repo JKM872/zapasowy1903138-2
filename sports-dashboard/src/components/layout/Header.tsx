@@ -7,7 +7,7 @@ import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import {
-  Trophy, BarChart3, Ticket, Users, Sun, Moon, Menu, LogIn, LogOut, Crown,
+  BarChart3, Ticket, Users, Sun, Moon, Menu, LogIn, LogOut, Crown,
   TrendingDown, Star, CalendarDays, LayoutGrid,
 } from 'lucide-react'
 import { useTheme } from 'next-themes'
@@ -15,6 +15,7 @@ import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
 import { AuthDialog } from '@/components/auth/AuthDialog'
+import { PicklyLogo } from '@/components/shared/PicklyLogo'
 import { useAuthStore } from '@/store/authStore'
 import { useSubscription } from '@/hooks/useSubscription'
 
@@ -91,9 +92,8 @@ export function Header() {
           </SheetTrigger>
           <SheetContent side="left" className="w-64">
             <SheetHeader className="pb-2">
-              <SheetTitle className="flex items-center gap-2 text-left">
-                <Trophy className="h-5 w-5 text-primary" />
-                Pickly
+              <SheetTitle className="flex items-center text-left">
+                <PicklyLogo />
               </SheetTitle>
             </SheetHeader>
             <nav className="mt-2 flex flex-col gap-1">
@@ -103,15 +103,8 @@ export function Header() {
         </Sheet>
 
         {/* Logo */}
-        <Link href="/" className="flex shrink-0 items-center gap-2 whitespace-nowrap font-bold">
-          <Trophy className="h-5 w-5 shrink-0 text-primary" />
-          <span className="hidden flex-col leading-none sm:flex">
-            <span className="text-lg tracking-tight">Pickly</span>
-            <span className="hidden text-[10px] font-normal text-muted-foreground 2xl:block">
-              picks with results
-            </span>
-          </span>
-          <span className="text-lg tracking-tight sm:hidden">Pickly</span>
+        <Link href="/" className="flex shrink-0 items-center" aria-label="Pickly — home">
+          <PicklyLogo showTagline compactMobile />
         </Link>
 
         {/* Desktop nav */}

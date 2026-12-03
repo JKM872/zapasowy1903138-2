@@ -429,7 +429,7 @@ function DropRow({ event: e }: { event: DroppingOddsEvent }) {
 
           {e.forebetPrediction && (
             <span className="text-muted-foreground">
-              Forebet <span className="font-semibold text-foreground">
+              Statistical prediction <span className="font-semibold text-foreground">
                 {e.forebetPrediction}
               </span>
               {e.forebetProbability != null && (

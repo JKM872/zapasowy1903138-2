@@ -51,21 +51,45 @@ function PricingContent() {
   // Handle Stripe redirect result
   useEffect(() => {
     if (searchParams.get('success')) {
-      toast.success('Subscription active. Grade A unlocked.')
-      // Give the webhook a moment, then refresh status
-      const t = setTimeout(() => {
-        queryClient.invalidateQueries({ queryKey: ['subscription'] })
-        queryClient.invalidateQueries({ queryKey: ['matches'] })
-        refetch()
-      }, 1500)
+      let cancelled = false
+      const syncNow = async () => {
+        try {
+          const fresh = await api.getSubscriptionStatus(true)
+          if (!cancelled) {
+            queryClient.setQueryData(['subscription', user?.id ?? 'anon'], fresh)
+            toast.success(
+              fresh.active
+                ? 'Subscription active. Grade A unlocked.'
+                : 'Payment received. Activating Grade A access…'
+            )
+          }
+        } catch {
+          if (!cancelled) {
+            toast.success('Payment completed. Refreshing your subscription…')
+          }
+        }
+        if (!cancelled) {
+          queryClient.invalidateQueries({ queryKey: ['subscription'] })
+          queryClient.invalidateQueries({ queryKey: ['matches'] })
+          queryClient.invalidateQueries({ queryKey: ['top'] })
+          queryClient.invalidateQueries({ queryKey: ['fan-favourites'] })
+          queryClient.invalidateQueries({ queryKey: ['weekend-slip'] })
+          refetch()
+        }
+      }
+      // Small delay so Stripe finalises the subscription, then force-refresh from API
+      const t = setTimeout(syncNow, 900)
       router.replace('/pricing')
-      return () => clearTimeout(t)
+      return () => {
+        cancelled = true
+        clearTimeout(t)
+      }
     }
     if (searchParams.get('canceled')) {
       toast('Payment cancelled. You have not been charged.')
       router.replace('/pricing')
     }
-  }, [searchParams, queryClient, refetch, router])
+  }, [searchParams, queryClient, refetch, router, user?.id])
 
   const handleSubscribe = async () => {
     if (!user) {
@@ -81,7 +105,15 @@ function PricingContent() {
         toast.error('Couldn’t start checkout. Please try again.')
       }
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : 'Couldn’t start checkout')
+      const raw = err instanceof Error ? err.message : ''
+      if (raw.includes('503') || raw.toLowerCase().includes('not configured')) {
+        toast.error('Stripe checkout is being finalized on the server. Please try again shortly.')
+      } else if (raw.includes('401')) {
+        toast.error('Your session expired. Please sign in again.')
+        setAuthOpen(true)
+      } else {
+        toast.error(raw || 'Couldn’t start checkout')
+      }
     } finally {
       setLoading(false)
     }
