@@ -36,19 +36,20 @@ export function EventsShell({
   const [basketOpen, setBasketOpen] = useState(false)
 
   return (
-    <div className="mx-auto w-full max-w-[1700px] px-2 sm:px-4">
-      {/* Mobile panel triggers */}
-      <div className="flex items-center gap-2 py-2 lg:hidden">
+    <div className="mx-auto w-full max-w-[1700px] px-2 pt-2 sm:px-4">
+      {/* Mobile panel triggers – Sports are already shown in SportTabs above, so
+          the left button opens the Leagues tree and the right opens the Slip. */}
+      <div className="flex items-center gap-2 pb-2 lg:hidden">
         <Sheet open={sportsOpen} onOpenChange={setSportsOpen}>
           <SheetTrigger asChild>
-            <Button variant="outline" size="sm" className="gap-1.5">
-              <PanelLeft className="h-4 w-4" />
-              Sports
+            <Button variant="outline" size="sm" className="h-8 gap-1.5 text-xs">
+              <PanelLeft className="h-3.5 w-3.5" />
+              Leagues
             </Button>
           </SheetTrigger>
           <SheetContent side="left" className="w-[280px] overflow-y-auto">
             <SheetHeader>
-              <SheetTitle>Sports</SheetTitle>
+              <SheetTitle>Sports &amp; Leagues</SheetTitle>
             </SheetHeader>
             <div className="mt-3">
               <SportSidebar
@@ -63,11 +64,15 @@ export function EventsShell({
         {aside && (
           <Sheet open={basketOpen} onOpenChange={setBasketOpen}>
             <SheetTrigger asChild>
-              <Button variant="outline" size="sm" className="ml-auto gap-1.5">
-                <ShoppingCart className="h-4 w-4" />
+              <Button
+                variant={asideCount > 0 ? 'default' : 'outline'}
+                size="sm"
+                className="ml-auto h-8 gap-1.5 text-xs"
+              >
+                <ShoppingCart className="h-3.5 w-3.5" />
                 Slip
                 {asideCount > 0 && (
-                  <span className="rounded-full bg-primary px-1.5 text-[10px] font-bold text-primary-foreground tabular-nums">
+                  <span className="rounded-full bg-background/20 px-1.5 text-[10px] font-bold tabular-nums">
                     {asideCount}
                   </span>
                 )}
@@ -90,20 +95,20 @@ export function EventsShell({
             : 'grid gap-3 lg:grid-cols-[232px_minmax(0,1fr)]'
         }
       >
-        {/* Sports tree – sticky so it stays put while the event list scrolls */}
+        {/* Sports tree – anchored below both Header (3.5rem) and sticky DateCarousel (~3.25rem) */}
         <aside className="hidden lg:block">
-          <div className="sticky top-16 max-h-[calc(100vh-5rem)] overflow-y-auto rounded-md border border-border bg-panel p-2 scrollbar-thin">
+          <div className="sticky top-[7.25rem] max-h-[calc(100vh-8rem)] overflow-y-auto rounded-md border border-border bg-panel p-2 scrollbar-thin">
             <SportSidebar sportCounts={sportCounts} matches={matches} />
           </div>
         </aside>
 
         {/* Events */}
-        <div className="min-w-0 py-1">{children}</div>
+        <div className="min-w-0 pb-4">{children}</div>
 
         {/* Basket */}
         {aside && (
           <aside className="hidden xl:block">
-            <div className="sticky top-16 max-h-[calc(100vh-5rem)] overflow-y-auto rounded-md border border-border bg-panel scrollbar-thin">
+            <div className="sticky top-[7.25rem] max-h-[calc(100vh-8rem)] overflow-y-auto rounded-md border border-border bg-panel scrollbar-thin">
               {aside}
             </div>
           </aside>

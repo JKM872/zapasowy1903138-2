@@ -34,10 +34,10 @@ function applyLocalFilters(matches: Match[], filters: ReturnType<typeof useFilte
     result = result.filter((m) => m.league === filters.league)
   }
   if (filters.hasOdds) {
-    result = result.filter((m) => m.odds?.home != null)
+    result = result.filter((m) => m.odds?.home != null || m.odds?.away != null)
   }
   if (filters.hasPredictions) {
-    result = result.filter((m) => m.forebet?.prediction != null || m.sofascore?.home != null)
+    result = result.filter((m) => m.scoring?.pick != null || m.forebet?.prediction != null || m.sofascore?.home != null)
   }
   if (filters.hasSofascore) {
     result = result.filter((m) => m.sofascore?.home != null)
@@ -186,9 +186,9 @@ export function MatchList({ matches, liveScores, isLoading, onSelect }: Props) {
             hasLive={hasLive}
             defaultOpen={true}
           >
-            {leagueMatches.map((m) => (
+            {leagueMatches.map((m, idx) => (
               <MatchRow
-                key={m.id}
+                key={`${m.id}-${idx}`}
                 match={m}
                 liveScore={findLiveScore(m)}
                 onSelect={onSelect}

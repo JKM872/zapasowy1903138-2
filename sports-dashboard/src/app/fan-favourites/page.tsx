@@ -263,11 +263,12 @@ function RecordTable({ title, rows }: { title: string; rows: [string, FanRecord 
 
 export default function FanFavouritesPage() {
   const [sport, setSport] = useState(ALL)
-  const { data, isLoading, isError } = useQuery({
+  const { data, isLoading, isError, refetch } = useQuery({
     queryKey: ['fan-favourites'],
     queryFn: getFanFavourites,
     staleTime: 60_000,
     refetchInterval: 300_000,
+    retry: 2,
   })
 
   const counts = useMemo(() => {
@@ -314,10 +315,25 @@ export default function FanFavouritesPage() {
 
       <RiskDisclaimer />
 
-      {isLoading && <div className="flex items-center gap-2 text-sm text-muted-foreground"><Loader2 className="h-4 w-4 animate-spin" /> Loading…</div>}
+      {isLoading && (
+        <div className="space-y-3" aria-busy="true">
+          <div className="flex items-center gap-2 text-sm text-muted-foreground">
+            <Loader2 className="h-4 w-4 animate-spin" /> Loading Fan Favourites (waking backend if idle)…
+          </div>
+          <div className="grid gap-3 md:grid-cols-2">
+            <div className="h-36 animate-pulse rounded-lg border bg-card" />
+            <div className="h-36 animate-pulse rounded-lg border bg-card" />
+          </div>
+        </div>
+      )}
       {isError && (
-        <div className="flex items-center gap-2 rounded-md border border-red-500/30 p-3 text-sm text-red-600" role="alert">
-          <TriangleAlert className="h-4 w-4" /> Couldn’t load Fan Favourites.
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-red-500/30 p-3 text-sm text-red-600" role="alert">
+          <span className="flex items-center gap-2">
+            <TriangleAlert className="h-4 w-4 shrink-0" /> Couldn’t load Fan Favourites.
+          </span>
+          <Button type="button" variant="outline" size="sm" onClick={() => refetch()}>
+            Try again
+          </Button>
         </div>
       )}
 

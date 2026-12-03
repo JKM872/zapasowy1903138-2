@@ -25,11 +25,13 @@ function getDateLabel(date: Date): string {
   if (isToday(date)) return 'Today'
   if (isTomorrow(date)) return 'Tomorrow'
   if (isYesterday(date)) return 'Yesterday'
-  return format(date, 'd MMM', { locale: enGB })
+  return format(date, 'EEE', { locale: enGB })
 }
 
-function getWeekdayLabel(date: Date): string {
-  if (isToday(date)) return ''
+function getMobileDateLabel(date: Date): string {
+  if (isToday(date)) return 'Today'
+  if (isTomorrow(date)) return 'Tmrw'
+  if (isYesterday(date)) return 'Yest'
   return format(date, 'EEE', { locale: enGB })
 }
 
@@ -56,54 +58,49 @@ export function DateCarousel() {
   return (
     /* Sits directly under the 56px header now that the sport tabs moved into the
        sidebar, so it anchors at top-14 rather than top-[100px]. */
-    <div className="sticky top-14 z-30 w-full border-b border-border bg-card/95 backdrop-blur supports-[backdrop-filter]:bg-card/80">
-      <div className="mx-auto max-w-[1700px] px-2 sm:px-4">
-        <div className="flex items-center justify-center gap-1 py-1.5">
+    <div className="sticky top-14 z-30 w-full border-b border-border bg-card/95 backdrop-blur supports-[backdrop-filter]:bg-card/85">
+      <div className="mx-auto max-w-[1700px] px-1.5 sm:px-4">
+        <div className="flex items-center justify-center gap-0.5 py-1.5 sm:gap-1">
           {/* Back arrow */}
           <Button
             variant="ghost"
             size="icon"
             className="h-8 w-8 shrink-0"
             onClick={goBack}
+            aria-label="Previous day"
           >
             <ChevronLeft className="h-4 w-4" />
           </Button>
 
-          {/* Date buttons */}
-          <div className="flex items-center gap-0.5 overflow-x-auto">
+          {/* Date buttons – compact 2-line pills, zero native horizontal scrollbar */}
+          <div className="flex items-center gap-1 overflow-x-auto scrollbar-none">
             {days.map((day) => {
               const isSelected = isSameDay(day, centre)
               const isTodayDate = isToday(day)
-              const weekday = getWeekdayLabel(day)
 
               return (
                 <button
                   key={day.toISOString()}
                   onClick={() => selectDay(day)}
                   className={cn(
-                    'flex flex-col items-center rounded-lg px-3 py-1.5 text-xs transition-all min-w-[56px]',
+                    'flex shrink-0 flex-col items-center whitespace-nowrap rounded-lg px-2.5 py-1 text-xs transition-colors sm:min-w-[74px] sm:px-3.5 sm:py-1.5',
                     'hover:bg-accent',
-                    isSelected && 'bg-primary text-primary-foreground shadow-sm hover:bg-primary/90',
-                    !isSelected && isTodayDate && 'font-bold',
+                    isSelected && 'bg-primary text-primary-foreground shadow-xs hover:bg-primary/90',
+                    !isSelected && isTodayDate && 'font-semibold text-foreground',
                     !isSelected && !isTodayDate && 'text-muted-foreground',
                   )}
                 >
-                  {weekday && (
-                    <span className={cn(
-                      'text-[10px] uppercase leading-tight',
-                      isSelected ? 'text-primary-foreground/70' : 'text-muted-foreground',
-                    )}>
-                      {weekday}
-                    </span>
-                  )}
-                  <span className="font-medium leading-tight">
+                  <span className="font-medium leading-tight sm:hidden">
+                    {getMobileDateLabel(day)}
+                  </span>
+                  <span className="hidden font-medium leading-tight sm:inline">
                     {getDateLabel(day)}
                   </span>
                   <span className={cn(
                     'text-[10px] leading-tight tabular-nums',
-                    isSelected ? 'text-primary-foreground/70' : 'text-muted-foreground/70',
+                    isSelected ? 'text-primary-foreground/80' : 'text-muted-foreground/80',
                   )}>
-                    {format(day, 'd/MM')}
+                    {format(day, 'd MMM', { locale: enGB })}
                   </span>
                 </button>
               )
@@ -116,6 +113,7 @@ export function DateCarousel() {
             size="icon"
             className="h-8 w-8 shrink-0"
             onClick={goForward}
+            aria-label="Next day"
           >
             <ChevronRight className="h-4 w-4" />
           </Button>
@@ -123,7 +121,7 @@ export function DateCarousel() {
           {/* Calendar picker */}
           <Popover>
             <PopoverTrigger asChild>
-              <Button variant="ghost" size="icon" className="h-8 w-8 shrink-0 ml-1">
+              <Button variant="ghost" size="icon" className="h-8 w-8 shrink-0 sm:ml-1" aria-label="Pick date">
                 <CalendarDays className="h-4 w-4" />
               </Button>
             </PopoverTrigger>

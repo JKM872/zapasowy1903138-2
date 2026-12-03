@@ -17,7 +17,6 @@ import { getSportConfig } from '@/lib/constants'
 import { SportIcon } from '@/components/shared/SportIcon'
 import { formatOdds } from '@/lib/format'
 import { getWeekendSlip, type WeekendLeg, type WeekendSlip } from '@/lib/api'
-import { RiskDisclaimer } from '@/components/top/RiskDisclaimer'
 import { OddsMoveBadge, TeamNewsBadge } from '@/components/match/PickSignals'
 
 function pct(v: number | null | undefined, signed = false) {
@@ -45,11 +44,23 @@ const SLIP_STATUS: Record<WeekendSlip['status'], { label: string; cls: string }>
   void: { label: 'Void', cls: 'bg-muted text-muted-foreground' },
 }
 
+const BOOKMAKER_NAMES: Record<string, string> = {
+  pinnacle: 'Pinnacle',
+  oddssafari: 'OddsSafari',
+  livesport: 'Livesport',
+  superbet: 'Superbet',
+}
+
+function formatBookmaker(name?: string | null): string {
+  if (!name) return ''
+  return BOOKMAKER_NAMES[name.toLowerCase()] ?? name
+}
+
 function LegRow({ l }: { l: WeekendLeg }) {
   const st = LEG_STATUS[l.status] ?? LEG_STATUS.pending
   const Icon = st.icon
   return (
-    <div className={cn('flex flex-wrap items-center gap-x-3 gap-y-1 rounded-md border p-2.5 text-sm', l.status === 'withdrawn' && 'opacity-70')}>
+    <div className={cn('flex flex-wrap items-center gap-x-3 gap-y-1.5 rounded-md border p-3 text-sm', l.status === 'withdrawn' && 'opacity-70')}>
       <Icon className={cn('h-4 w-4 shrink-0', st.cls)} aria-label={st.label} />
       <SportIcon sport={l.sport} className="h-4 w-4 shrink-0" />
       <span className="w-24 shrink-0 tabular-nums text-muted-foreground">{kickoff(l)}</span>
@@ -61,9 +72,9 @@ function LegRow({ l }: { l: WeekendLeg }) {
       ) : (
         <>
           <span className="min-w-0 flex-1">
-            <span className={cn(l.status === 'withdrawn' && 'line-through')}>{l.match}</span>
+            <span className={cn('font-medium', l.status === 'withdrawn' && 'line-through')}>{l.match}</span>
             {l.league && <span className="ml-2 text-xs text-muted-foreground">{l.league}</span>}
-            <span className="block text-xs text-muted-foreground">
+            <span className="mt-0.5 block text-xs text-muted-foreground">
               Pick <b className="text-foreground">{l.pick}</b>
               {' · '}{l.source === 'top+fan' ? 'TOP + Fan Favourite' : l.source === 'top' ? 'TOP pick' : 'Fan Favourite'}
               {l.fanPct != null && ` · fans ${l.fanPct.toFixed(0)}%`}
@@ -76,11 +87,16 @@ function LegRow({ l }: { l: WeekendLeg }) {
               {l.status === 'withdrawn' && l.withdrawnReason && <span className="text-amber-600">{` · withdrawn: ${l.withdrawnReason}`}</span>}
             </span>
           </span>
-          <span className="text-right tabular-nums">
-            <b>{l.price ? formatOdds(l.price) : '—'}</b>
-            {l.bookmaker && <span className="block text-xs text-muted-foreground">{l.bookmaker}</span>}
-            {l.limit && <span className="block text-xs text-muted-foreground">limit ≥ {l.limit.min.toFixed(2)} ({l.limit.source})</span>}
-          </span>
+          <div className="flex flex-col items-end gap-0.5 text-right tabular-nums">
+            <span className="font-bold">{l.price ? formatOdds(l.price) : '—'}</span>
+            {(l.bookmaker || l.limit) && (
+              <span className="text-[11px] text-muted-foreground">
+                {l.bookmaker ? formatBookmaker(l.bookmaker) : ''}
+                {l.bookmaker && l.limit ? ' · ' : ''}
+                {l.limit ? `min ${l.limit.min.toFixed(2)}` : ''}
+              </span>
+            )}
+          </div>
           <span className={cn('w-20 text-right text-xs font-medium', st.cls)}>{st.label}{l.score ? ` ${l.score}` : ''}</span>
         </>
       )}
@@ -144,12 +160,15 @@ export default function WeekendPage() {
         </p>
       </div>
 
-      <div className="flex gap-2 rounded-md border border-amber-500/40 bg-amber-500/10 p-3 text-sm" role="note">
-        <TriangleAlert className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
-        <span>{data?.note ?? 'Accumulators multiply the bookmaker margin with every leg and lose more often than singles.'}</span>
+      {/* Single concise note — general risk disclaimer already sits in the footer */}
+      <div className="flex gap-2.5 rounded-lg border border-amber-500/35 bg-amber-500/10 p-3 text-xs leading-relaxed text-muted-foreground" role="note">
+        <TriangleAlert className="mt-0.5 h-4 w-4 shrink-0 text-amber-500" />
+        <p>
+          <strong className="text-foreground">Accumulators carry higher variance.</strong>{' '}
+          {data?.note ?? 'Accumulators multiply the bookmaker margin with every leg and lose more often than singles.'}{' '}
+          <Link href="/how-to-use" className="text-primary underline-offset-2 hover:underline">How to use our picks</Link>
+        </p>
       </div>
-
-      <RiskDisclaimer />
 
       {isLoading && <div className="flex items-center gap-2 text-sm text-muted-foreground"><Loader2 className="h-4 w-4 animate-spin" /> Loading…</div>}
       {isError && (

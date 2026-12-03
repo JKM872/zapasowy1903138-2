@@ -271,12 +271,31 @@ const VERDICT_STYLE: Record<DropVerdict['verdict'], { label: string; cls: string
   za_malo_danych: { label: 'Not enough data', cls: 'border-border bg-muted text-muted-foreground' },
 }
 
+const POLISH_REASON_MAP: Record<string, string> = {
+  'traci na historii': 'unprofitable historically',
+  'traci po realistycznym kursie': 'unprofitable at realistic odds',
+  'zarabia w obu okresach i po obnizeniu kursu o 5%': 'profitable in both halves even at -5% odds',
+  'zarabia w obu okresach i po obniżeniu kursu o 5%': 'profitable in both halves even at -5% odds',
+  'za malo danych': 'not enough settled data',
+  'za mało danych': 'not enough settled data',
+  'niestabilne miedzy polowami': 'inconsistent across halves',
+  'niestabilne między połowami': 'inconsistent across halves',
+}
+
+function formatVerdictReason(v: DropVerdict): string | null {
+  if (v.reasonEn) return v.reasonEn
+  if (!v.reason) return null
+  const key = v.reason.trim().toLowerCase()
+  return POLISH_REASON_MAP[key] ?? null
+}
+
 /**
  * The verdict always travels with the number of settled moves behind it, so a
- * reader can see how much evidence a "zarabiało" actually rests on.
+ * reader can see how much evidence a rating actually rests on.
  */
 function VerdictLine({ verdict: v }: { verdict: DropVerdict }) {
   const style = VERDICT_STYLE[v.verdict] ?? VERDICT_STYLE.za_malo_danych
+  const reasonText = formatVerdictReason(v)
   return (
     <div className="mt-2 flex flex-wrap items-center gap-2 text-[11px]">
       <span className={cn('rounded border px-1.5 py-0.5 font-semibold', style.cls)}>
@@ -295,7 +314,7 @@ function VerdictLine({ verdict: v }: { verdict: DropVerdict }) {
           )}
         </span>
       )}
-      {(v.reasonEn || v.reason) && <span className="text-muted-foreground/70">({v.reasonEn ?? v.reason})</span>}
+      {reasonText && <span className="text-muted-foreground/70">({reasonText})</span>}
     </div>
   )
 }

@@ -100,7 +100,7 @@ function PricingContent() {
   }
 
   return (
-    <main className="mx-auto max-w-4xl px-4 py-10">
+    <div className="mx-auto max-w-4xl px-4 py-10">
       {/* Hero */}
       <div className="text-center mb-10">
         <Badge variant="secondary" className="mb-3 gap-1">
@@ -201,6 +201,6 @@ function PricingContent() {
       </p>
 
       <AuthDialog open={authOpen} onOpenChange={setAuthOpen} />
-    </main>
+    </div>
   )
 }

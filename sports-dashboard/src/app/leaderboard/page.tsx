@@ -86,8 +86,10 @@ export default function LeaderboardPage() {
       <div>
         <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">Data Sources</h1>
         <p className="text-muted-foreground mt-1">
-          Where the data comes from and how many events it covers. Based on{' '}
-          {totalMatches.toLocaleString('en-GB')} events from the last 30 days.
+          Where the data comes from and how many events it covers.
+          {!isLoading && (
+            <> Based on {totalMatches.toLocaleString('en-GB')} events from the last 30 days.</>
+          )}
         </p>
       </div>
 

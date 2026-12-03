@@ -152,49 +152,52 @@
   }
 }
 
-/* ── 2026 refresh: soft ambient gradient, glassy surfaces, smooth hovers ── */
+/* ── Refined surfaces: crisp light mode, soft dark-mode ambiance, clean motion ── */
 :root {
-  --radius: 0.75rem;
+  --radius: 0.625rem;
 }
 .dark body {
-  background:
-    radial-gradient(1200px 600px at 10% -10%, oklch(0.75 0.17 155 / 0.10), transparent 60%),
-    radial-gradient(900px 500px at 100% 0%, oklch(0.6 0.2 264 / 0.10), transparent 60%),
-    var(--background);
-  background-attachment: fixed;
+  background-image:
+    radial-gradient(1100px 480px at 12% 0%, oklch(0.75 0.17 155 / 0.08), transparent 62%),
+    radial-gradient(850px 420px at 96% 0%, oklch(0.6 0.2 264 / 0.08), transparent 60%);
+  background-repeat: no-repeat;
 }
 [data-slot="card"] {
-  background: color-mix(in oklab, var(--card) 78%, transparent);
-  backdrop-filter: blur(12px) saturate(140%);
-  -webkit-backdrop-filter: blur(12px) saturate(140%);
-  border-color: oklch(1 0 0 / 8%);
-  box-shadow: 0 1px 0 oklch(1 0 0 / 5%) inset, 0 8px 24px -12px oklch(0 0 0 / 45%);
-  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+  background: var(--card);
+  border-color: var(--border);
+  box-shadow: 0 1px 2px oklch(0 0 0 / 5%);
+  transition: border-color 150ms ease, box-shadow 150ms ease;
 }
-[data-slot="card"]:hover {
-  border-color: color-mix(in oklab, var(--primary) 35%, transparent);
-  box-shadow: 0 1px 0 oklch(1 0 0 / 6%) inset, 0 14px 32px -14px oklch(0 0 0 / 55%);
+.dark [data-slot="card"] {
+  background: color-mix(in oklab, var(--card) 88%, transparent);
+  border-color: oklch(1 0 0 / 9%);
+  box-shadow: 0 1px 0 oklch(1 0 0 / 4%) inset, 0 8px 20px -12px oklch(0 0 0 / 50%);
 }
 header {
   backdrop-filter: blur(14px) saturate(150%);
   -webkit-backdrop-filter: blur(14px) saturate(150%);
 }
 a, button {
-  transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease, transform 150ms ease;
-}
-button:active {
-  transform: scale(0.98);
+  transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease;
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; }
 }
 
 /* ── Scrollbar utilities ── */
+.scrollbar-none {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
 .scrollbar-thin {
   scrollbar-width: thin;
 }
 .scrollbar-thin::-webkit-scrollbar {
-  height: 4px;
+  width: 5px;
+  height: 5px;
 }
 .scrollbar-thin::-webkit-scrollbar-track {
   background: transparent;

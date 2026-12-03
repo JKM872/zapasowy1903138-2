@@ -9,6 +9,7 @@ import {
 } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { cn } from '@/lib/utils'
+import { getSportConfig } from '@/lib/constants'
 import { RadialProgress } from '@/components/charts/RadialProgress'
 import type { AIPrediction, AIFactor } from '@/lib/types'
 import { useState } from 'react'
@@ -17,6 +18,7 @@ interface Props {
   prediction: AIPrediction
   homeTeam: string
   awayTeam: string
+  sport?: string
   compact?: boolean
 }
 
@@ -68,8 +70,26 @@ export function AIPredictionBadge({ prediction }: { prediction: AIPrediction }) 
 }
 
 // ── Full panel for MatchDetails ──
-export function AIPredictionPanel({ prediction: p, homeTeam, awayTeam, compact }: Props) {
+export function AIPredictionPanel({ prediction: p, homeTeam, awayTeam, sport, compact }: Props) {
   const [showFactors, setShowFactors] = useState(!compact)
+  const hasDraw = sport ? getSportConfig(sport).hasDraw : p.probDraw > 0
+
+  // Avoid displaying a bogus 33%/33%/33% fallback (which also shows Draw for
+  // two-way sports and contradicts the scoring engine) when zero external sources exist.
+  if (p.dataQuality <= 0 || p.consensus.total === 0) {
+    return (
+      <div className="rounded-xl border bg-card p-5 text-center space-y-2">
+        <div className="mx-auto flex h-9 w-9 items-center justify-center rounded-full bg-muted text-muted-foreground">
+          <Brain className="h-4 w-4" />
+        </div>
+        <p className="text-sm font-medium">Insufficient external sources for AI breakdown</p>
+        <p className="mx-auto max-w-md text-xs text-muted-foreground leading-relaxed">
+          Multi-source AI factor analysis requires external form, head-to-head or prediction feeds.
+          Check the <strong>Predict</strong> tab for our scoring engine estimate on this event.
+        </p>
+      </div>
+    )
+  }
 
   return (
     <div className="space-y-4">
@@ -104,7 +124,7 @@ export function AIPredictionPanel({ prediction: p, homeTeam, awayTeam, compact }
               style={{ width: `${p.probHome}%` }}>
               {p.probHome > 10 ? `${p.probHome.toFixed(0)}%` : ''}
             </div>
-            {p.probDraw > 0 && (
+            {hasDraw && p.probDraw > 0 && (
               <div className="flex items-center justify-center bg-amber-500 transition-all"
                 style={{ width: `${p.probDraw}%` }}>
                 {p.probDraw > 10 ? `${p.probDraw.toFixed(0)}%` : ''}
@@ -117,7 +137,7 @@ export function AIPredictionPanel({ prediction: p, homeTeam, awayTeam, compact }
           </div>
           <div className="flex justify-between text-[10px] text-muted-foreground">
             <span>{homeTeam} {p.probHome.toFixed(0)}%</span>
-            {p.probDraw > 0 && <span>Draw {p.probDraw.toFixed(0)}%</span>}
+            {hasDraw && p.probDraw > 0 && <span>Draw {p.probDraw.toFixed(0)}%</span>}
             <span>{awayTeam} {p.probAway.toFixed(0)}%</span>
           </div>
         </div>

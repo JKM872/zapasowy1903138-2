@@ -7,7 +7,6 @@ import { cn } from '@/lib/utils'
 import { sportsFromCounts } from '@/lib/constants'
 import { SportIcon } from '@/components/shared/SportIcon'
 import { useFilterStore } from '@/store/filterStore'
-import { ScrollArea, ScrollBar } from '@/components/ui/scroll-area'
 import type { Sport } from '@/lib/types'
 
 interface Props {
@@ -25,46 +24,43 @@ export function SportTabs({ sportCounts = {}, className }: Props) {
 
   return (
     <div className={cn('w-full border-b border-border bg-card', className)}>
-      <ScrollArea className="w-full">
-        <div className="flex items-center gap-1 px-2 py-1.5">
-          <button
-            onClick={() => setSport('all')}
-            className={cn(
-              'flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md px-3 py-1.5 text-sm font-medium transition-colors',
-              activeSport === 'all'
-                ? 'bg-primary text-primary-foreground'
-                : 'text-muted-foreground hover:bg-accent hover:text-foreground',
-            )}
-          >
-            All
-            <span className="text-[10px] tabular-nums opacity-70">{allCount}</span>
-          </button>
+      <div className="flex items-center gap-1.5 overflow-x-auto px-2 py-1.5 scrollbar-none">
+        <button
+          onClick={() => setSport('all')}
+          className={cn(
+            'flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md px-3 py-1.5 text-xs font-medium transition-colors sm:text-sm',
+            activeSport === 'all'
+              ? 'bg-primary text-primary-foreground'
+              : 'text-muted-foreground hover:bg-accent hover:text-foreground',
+          )}
+        >
+          All
+          <span className="text-[10px] tabular-nums opacity-70">{allCount}</span>
+        </button>
 
-          {sports.map(({ config, count }) => {
-            const isActive = activeSport === config.id
-            return (
-              <button
-                key={config.id}
-                onClick={() => setSport(config.id as Sport)}
-                className={cn(
-                  'flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md px-3 py-1.5 text-sm font-medium transition-colors',
-                  isActive
-                    ? 'bg-primary text-primary-foreground'
-                    : 'text-muted-foreground hover:bg-accent hover:text-foreground',
-                )}
-              >
-                <SportIcon
-                  sport={config.id}
-                  className={cn('h-[18px] w-[18px]', !isActive && config.color)}
-                />
-                <span>{config.name}</span>
-                <span className="text-[10px] tabular-nums opacity-70">{count}</span>
-              </button>
-            )
-          })}
-        </div>
-        <ScrollBar orientation="horizontal" className="h-1.5" />
-      </ScrollArea>
+        {sports.map(({ config, count }) => {
+          const isActive = activeSport === config.id
+          return (
+            <button
+              key={config.id}
+              onClick={() => setSport(config.id as Sport)}
+              className={cn(
+                'flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md px-3 py-1.5 text-xs font-medium transition-colors sm:text-sm',
+                isActive
+                  ? 'bg-primary text-primary-foreground'
+                  : 'text-muted-foreground hover:bg-accent hover:text-foreground',
+              )}
+            >
+              <SportIcon
+                sport={config.id}
+                className={cn('h-4 w-4', !isActive && config.color)}
+              />
+              <span>{config.name}</span>
+              <span className="text-[10px] tabular-nums opacity-70">{count}</span>
+            </button>
+          )
+        })}
+      </div>
     </div>
   )
 }

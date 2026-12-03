@@ -112,7 +112,7 @@ function HistoryBody({ data, compact }: { data: TeamHistory; compact?: boolean }
       </div>
 
       <p className="text-[10px] text-muted-foreground">
-        {data.games} stored results · source: {data.sources.join(' + ') || '—'} · score shown with this team first
+        {data.games} stored results · score shown with this team first
       </p>
     </div>
   )

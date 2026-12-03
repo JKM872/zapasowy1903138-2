@@ -43,7 +43,7 @@ export function WithdrawnList({ days, totals }: { days: TopDay[]; totals: TopWit
                 </span>
                 <span className="rounded bg-muted px-2 py-0.5 text-xs">{KIND[p.withdrawKind ?? 'availability'] ?? 'Line-up'}</span>
                 <span className="basis-full pl-7 text-xs text-muted-foreground">
-                  Reason: {p.withdrawReason ?? p.result?.reason ?? 'not recorded'}
+                  Reason: {(p.withdrawReason ?? p.result?.reason ?? 'not recorded').replace(/_/g, ' ')}
                 </span>
               </li>
             ))}

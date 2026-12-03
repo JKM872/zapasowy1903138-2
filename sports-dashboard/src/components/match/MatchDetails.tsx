@@ -15,10 +15,11 @@ import {
   Thermometer, Wind, Droplets, Lock, Crown, Radio, Users,
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
-import { PREDICTION_COLORS, SHOW_FAN_VOTE } from '@/lib/constants'
+import { PREDICTION_COLORS, PREDICTION_LABELS, SHOW_FAN_VOTE, getSportConfig } from '@/lib/constants'
 import { SportIcon } from '@/components/shared/SportIcon'
 import { MatchComments } from './MatchComments'
-import { formatFractionPct, formatOdds, formatPct, formatVotes } from '@/lib/format'
+import { formatOdds, formatPct, formatVotes } from '@/lib/format'
+import { normalizeOutcome } from '@/lib/probability'
 import { RecommendationBadge } from './RecommendationBadge'
 import { MatchHeaderHero } from './MatchHeaderHero'
 import { GradeBadge } from './GradeBadge'
@@ -31,6 +32,17 @@ import { useWeather } from '@/hooks/useMatches'
 import type { Match, LiveScore } from '@/lib/types'
 import { OddsMoveLine, TeamNewsLine, TeamNewsPanel } from './PickSignals'
 
+const OUTDOOR_SPORTS = new Set(['football', 'baseball', 'rugby'])
+
+function guessOutdoorCity(match: Match | null): string {
+  if (!match || !OUTDOOR_SPORTS.has(match.sport)) return ''
+  const raw = match.homeTeam?.trim() ?? ''
+  // Skip initials/abbreviated player names (e.g. "Maltsev D.")
+  const candidate = raw.split(/\s+/).pop() ?? ''
+  if (candidate.length < 3 || candidate.endsWith('.')) return ''
+  return candidate
+}
+
 interface Props {
   match: Match | null
   open: boolean
@@ -40,25 +52,42 @@ interface Props {
 }
 
 export function MatchDetails({ match, open, onOpenChange, liveScore }: Props) {
-  // Weather – guess city from home team name (last word)
-  // Hooks must be called unconditionally (rules-of-hooks)
-  const weatherCity = match?.homeTeam?.split(/\s+/).pop() ?? match?.homeTeam ?? ''
+  // Only fetch weather for outdoor team sports while the dialog is open — avoids
+  // sending table-tennis player surnames (e.g. ?city=Potapov -> HTTP 400).
+  const isOutdoor = Boolean(match && OUTDOOR_SPORTS.has(match.sport))
+  const weatherCity = open && isOutdoor ? guessOutdoorCity(match) : ''
   const { data: weather } = useWeather(weatherCity, match?.date)
 
   if (!match) return null
 
   const conf = match.gemini?.confidence ?? match.scoring?.confidence ?? match.confidence ?? match.forebet?.probability ?? 0
+  const hasDraw = getSportConfig(match.sport).hasDraw
+  const scoringPickNorm = normalizeOutcome(match.scoring?.pick)
+  const scoringPickLabel =
+    scoringPickNorm === '1'
+      ? match.homeTeam
+      : scoringPickNorm === '2'
+        ? match.awayTeam
+        : scoringPickNorm
+          ? (PREDICTION_LABELS[scoringPickNorm] ?? scoringPickNorm)
+          : '-'
+  const hasRealEv = match.scoring?.ev != null && Number.isFinite(match.scoring.ev) && match.scoring.ev > -99
+  const showNewsTab = Boolean(match.teamNews)
+  const showCentreTab = Boolean(match.sofascoreEventId || liveScore)
+  const leagueHeader = [match.league ?? getSportConfig(match.sport).name, match.country]
+    .filter((v, i, arr) => Boolean(v) && (i === 0 || !String(arr[0]).toLowerCase().includes(String(v).toLowerCase())))
+    .join(' · ')
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-2xl max-h-[85vh] overflow-y-auto p-0">
+      <DialogContent className="max-w-2xl max-h-[85vh] overflow-y-auto p-0 scrollbar-thin">
         {/* ── Match header ── */}
         <div className="p-5 pb-0">
           <DialogHeader>
-            <div className="flex items-center gap-2 mb-3">
-              <SportIcon sport={match.sport} colored className="h-[18px] w-[18px]" />
-              <span className="text-xs text-muted-foreground">{match.league ?? match.sport}</span>
-              <GradeBadge grade={match.predictionGrade} className="ml-1" />
+            <div className="flex items-center gap-2 mb-2 pr-6">
+              <SportIcon sport={match.sport} colored className="h-[18px] w-[18px] shrink-0" />
+              <span className="truncate text-xs text-muted-foreground">{leagueHeader}</span>
+              <GradeBadge grade={match.predictionGrade} className="ml-1 shrink-0" />
             </div>
 
             {/* Teams face-off */}
@@ -91,16 +120,22 @@ export function MatchDetails({ match, open, onOpenChange, liveScore }: Props) {
         {/* ── Tabs ── */}
         <div className="px-5 pb-5">
           <Tabs defaultValue="predictions" className="mt-3">
-            {/* 8 tabs: wrap onto a second row instead of overlapping on narrow widths */}
-            <TabsList className="flex h-auto w-full flex-wrap justify-start gap-1 p-1 group-data-[orientation=horizontal]/tabs:h-auto">
-              <TabsTrigger value="predictions" className="h-7 flex-none text-xs gap-1 px-2.5"><Target className="h-3 w-3" /> Predict</TabsTrigger>
-              <TabsTrigger value="odds" className="h-7 flex-none text-xs gap-1 px-2.5"><TrendingUp className="h-3 w-3" /> Odds</TabsTrigger>
-              <TabsTrigger value="h2h" className="h-7 flex-none text-xs gap-1 px-2.5"><History className="h-3 w-3" /> H2H</TabsTrigger>
-              <TabsTrigger value="teams" className="h-7 flex-none text-xs gap-1 px-2.5"><Users className="h-3 w-3" /> Teams</TabsTrigger>
-              <TabsTrigger value="news" className="h-7 flex-none text-xs gap-1 px-2.5"><Users className="h-3 w-3" /> Team news</TabsTrigger>
-              <TabsTrigger value="ai" className="h-7 flex-none text-xs gap-1 px-2.5"><Brain className="h-3 w-3" /> AI</TabsTrigger>
-              <TabsTrigger value="weather" className="h-7 flex-none text-xs gap-1 px-2.5"><CloudSun className="h-3 w-3" /> Weather</TabsTrigger>
-              <TabsTrigger value="centre" className="h-7 flex-none text-xs gap-1 px-2.5"><Radio className="h-3 w-3" /> Match Centre</TabsTrigger>
+            {/* Single-row scrollable tab strip; context-irrelevant tabs stay hidden */}
+            <TabsList className="flex h-auto w-full flex-nowrap justify-start gap-1 overflow-x-auto p-1 scrollbar-none">
+              <TabsTrigger value="predictions" className="h-7 shrink-0 flex-none text-xs gap-1 px-2.5"><Target className="h-3 w-3" /> Predict</TabsTrigger>
+              <TabsTrigger value="odds" className="h-7 shrink-0 flex-none text-xs gap-1 px-2.5"><TrendingUp className="h-3 w-3" /> Odds</TabsTrigger>
+              <TabsTrigger value="h2h" className="h-7 shrink-0 flex-none text-xs gap-1 px-2.5"><History className="h-3 w-3" /> H2H</TabsTrigger>
+              <TabsTrigger value="teams" className="h-7 shrink-0 flex-none text-xs gap-1 px-2.5"><Users className="h-3 w-3" /> Teams</TabsTrigger>
+              {showNewsTab && (
+                <TabsTrigger value="news" className="h-7 shrink-0 flex-none text-xs gap-1 px-2.5"><Users className="h-3 w-3" /> Team news</TabsTrigger>
+              )}
+              <TabsTrigger value="ai" className="h-7 shrink-0 flex-none text-xs gap-1 px-2.5"><Brain className="h-3 w-3" /> AI</TabsTrigger>
+              {isOutdoor && (
+                <TabsTrigger value="weather" className="h-7 shrink-0 flex-none text-xs gap-1 px-2.5"><CloudSun className="h-3 w-3" /> Weather</TabsTrigger>
+              )}
+              {showCentreTab && (
+                <TabsTrigger value="centre" className="h-7 shrink-0 flex-none text-xs gap-1 px-2.5"><Radio className="h-3 w-3" /> Match Centre</TabsTrigger>
+              )}
             </TabsList>
 
             {/* ── Predictions tab ── */}
@@ -198,20 +233,30 @@ export function MatchDetails({ match, open, onOpenChange, liveScore }: Props) {
                   </div>
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                     <StatBox label="Pick" value={
-                      <Badge className="bg-violet-500 text-white mt-0.5">{match.scoring.pick || '-'}</Badge>
+                      <Badge className="bg-violet-500 text-white mt-0.5 max-w-full" title={scoringPickLabel}>
+                        <span className="truncate">{scoringPickLabel}</span>
+                      </Badge>
                     } />
                     <StatBox label="Probability" value={
                       <span className="font-bold">{formatPct(num(match.scoring.prob))}</span>
                     } />
                     <StatBox label="Expected Value" value={
-                      <span className={cn('font-bold', num(match.scoring.ev) > 0 ? 'text-emerald-600' : 'text-rose-600')}>
-                        {num(match.scoring.ev) > 0 ? '+' : ''}{num(match.scoring.ev).toFixed(3)}
-                      </span>
+                      hasRealEv ? (
+                        <span className={cn('font-bold', num(match.scoring.ev) > 0 ? 'text-emerald-600' : 'text-rose-600')}>
+                          {num(match.scoring.ev) > 0 ? '+' : ''}{num(match.scoring.ev).toFixed(3)}
+                        </span>
+                      ) : (
+                        <span className="font-bold text-muted-foreground">—</span>
+                      )
                     } />
                     <StatBox label="Edge" value={
-                      <span className={cn('font-bold', num(match.scoring.edge) > 0 ? 'text-emerald-600' : 'text-muted-foreground')}>
-                        {num(match.scoring.edge) > 0 ? '+' : ''}{num(match.scoring.edge).toFixed(1)}%
-                      </span>
+                      hasRealEv ? (
+                        <span className={cn('font-bold', num(match.scoring.edge) > 0 ? 'text-emerald-600' : 'text-muted-foreground')}>
+                          {num(match.scoring.edge) > 0 ? '+' : ''}{num(match.scoring.edge).toFixed(1)}%
+                        </span>
+                      ) : (
+                        <span className="font-bold text-muted-foreground">—</span>
+                      )
                     } />
                   </div>
                   <div className="grid grid-cols-2 gap-3">
@@ -254,12 +299,12 @@ export function MatchDetails({ match, open, onOpenChange, liveScore }: Props) {
                       <span className="text-xs text-muted-foreground">{match.odds.bookmaker}</span>
                     )}
                   </div>
-                  <div className="grid grid-cols-3 gap-2">
-                    <OddsBox label="Home" value={match.odds.home} highlighted={match.forebet?.prediction === '1'} />
-                    {match.odds.draw != null && (
-                      <OddsBox label="Draw" value={match.odds.draw} highlighted={match.forebet?.prediction === 'X'} />
+                  <div className={cn('grid gap-2', hasDraw && match.odds.draw != null ? 'grid-cols-3' : 'grid-cols-2')}>
+                    <OddsBox label={match.homeTeam} value={match.odds.home} highlighted={scoringPickNorm === '1' || match.forebet?.prediction === '1'} />
+                    {hasDraw && match.odds.draw != null && (
+                      <OddsBox label="Draw" value={match.odds.draw} highlighted={scoringPickNorm === 'X' || match.forebet?.prediction === 'X'} />
                     )}
-                    <OddsBox label="Away" value={match.odds.away} highlighted={match.forebet?.prediction === '2'} />
+                    <OddsBox label={match.awayTeam} value={match.odds.away} highlighted={scoringPickNorm === '2' || match.forebet?.prediction === '2'} />
                   </div>
                   <OddsMoveLine move={match.oddsMove} />
                   {match.value_bet && (
@@ -307,13 +352,15 @@ export function MatchDetails({ match, open, onOpenChange, liveScore }: Props) {
                     homeTeam={match.homeTeam}
                     awayTeam={match.awayTeam}
                   />
-                  <div className="grid grid-cols-3 gap-2 text-center">
+                  <div className={cn('grid gap-2 text-center', hasDraw ? 'grid-cols-3' : 'grid-cols-2')}>
                     <StatBox label={match.homeTeam} value={
                       <span className="text-2xl font-bold text-emerald-600">{match.h2h.home}</span>
                     } />
-                    <StatBox label="Draws" value={
-                      <span className="text-2xl font-bold text-amber-600">{match.h2h.draw}</span>
-                    } />
+                    {hasDraw && (
+                      <StatBox label="Draws" value={
+                        <span className="text-2xl font-bold text-amber-600">{match.h2h.draw}</span>
+                      } />
+                    )}
                     <StatBox label={match.awayTeam} value={
                       <span className="text-2xl font-bold text-rose-600">{match.h2h.away}</span>
                     } />
@@ -338,6 +385,7 @@ export function MatchDetails({ match, open, onOpenChange, liveScore }: Props) {
                   prediction={match.aiPrediction}
                   homeTeam={match.homeTeam}
                   awayTeam={match.awayTeam}
+                  sport={match.sport}
                 />
               ) : match.gemini ? (
                 <div className="rounded-xl border bg-card p-4 space-y-4">
@@ -374,19 +422,21 @@ export function MatchDetails({ match, open, onOpenChange, liveScore }: Props) {
                   </div>
                   <div className="flex items-center gap-3 rounded-lg bg-violet-500/5 border border-violet-500/10 p-3">
                     <span className="text-sm text-muted-foreground">Pick:</span>
-                    <Badge className="bg-violet-500 text-white">{match.scoring.pick || '-'}</Badge>
+                    <Badge className="bg-violet-500 text-white">{scoringPickLabel}</Badge>
                     <RadialProgress value={num(match.scoring.confidence)} size={36} strokeWidth={3} color="#8b5cf6" />
                   </div>
                   <div className="grid grid-cols-3 gap-3 text-center">
                     <div className="rounded-lg bg-muted/40 p-2.5">
                       <p className="text-[10px] text-muted-foreground mb-1">EV</p>
-                      <p className={cn('text-lg font-bold tabular-nums', num(match.scoring.ev) > 0 ? 'text-emerald-600' : 'text-rose-600')}>
-                        {num(match.scoring.ev) > 0 ? '+' : ''}{num(match.scoring.ev).toFixed(3)}
+                      <p className={cn('text-lg font-bold tabular-nums', !hasRealEv ? 'text-muted-foreground' : num(match.scoring.ev) > 0 ? 'text-emerald-600' : 'text-rose-600')}>
+                        {hasRealEv ? `${num(match.scoring.ev) > 0 ? '+' : ''}${num(match.scoring.ev).toFixed(3)}` : '—'}
                       </p>
                     </div>
                     <div className="rounded-lg bg-muted/40 p-2.5">
                       <p className="text-[10px] text-muted-foreground mb-1">Edge</p>
-                      <p className="text-lg font-bold tabular-nums">{num(match.scoring.edge) > 0 ? '+' : ''}{num(match.scoring.edge).toFixed(1)}%</p>
+                      <p className="text-lg font-bold tabular-nums">
+                        {hasRealEv ? `${num(match.scoring.edge) > 0 ? '+' : ''}${num(match.scoring.edge).toFixed(1)}%` : '—'}
+                      </p>
                     </div>
                     <div className="rounded-lg bg-muted/40 p-2.5">
                       <p className="text-[10px] text-muted-foreground mb-1">Kelly</p>

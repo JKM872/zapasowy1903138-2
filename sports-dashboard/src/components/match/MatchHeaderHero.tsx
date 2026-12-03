@@ -6,6 +6,7 @@ import Link from 'next/link'
 import { Lock } from 'lucide-react'
 import { PREDICTION_LABELS } from '@/lib/constants'
 import { formatMatchDate, formatMatchTime, formatOdds } from '@/lib/format'
+import { normalizeOutcome } from '@/lib/probability'
 import { SideAvatar } from './SideAvatar'
 import { RecommendationBadge } from './RecommendationBadge'
 import { RadialProgress } from '@/components/charts/RadialProgress'
@@ -20,7 +21,7 @@ function ourPick(match: Match): string | null {
   const sA = match.sofascore?.away ?? 0
   const sMax = Math.max(sH, sD, sA)
   const sofa = sMax > 0 ? (sMax === sH ? '1' : sMax === sD ? 'X' : '2') : null
-  return match.scoring?.pick ?? match.forebet?.prediction ?? sofa ?? null
+  return normalizeOutcome(match.scoring?.pick ?? match.forebet?.prediction ?? sofa ?? null)
 }
 
 function pickOdds(match: Match, pick: string | null): number | null {
@@ -36,7 +37,6 @@ export function MatchHeaderHero({ match, conf }: { match: Match; conf: number })
   const odds = pickOdds(match, pick)
   const pickName =
     pick === '1' ? match.homeTeam : pick === '2' ? match.awayTeam : null
-  const leagueLine = [match.league, match.country].filter(Boolean).join(' · ')
 
   const side = (s: 'home' | 'away') => {
     const name = s === 'home' ? match.homeTeam : match.awayTeam
@@ -74,7 +74,6 @@ export function MatchHeaderHero({ match, conf }: { match: Match; conf: number })
       </div>
 
       <div className="mt-3 flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 text-xs">
-        {leagueLine && <span className="text-muted-foreground">{leagueLine}</span>}
         {match.locked ? (
           <Link
             href="/pricing"
@@ -83,11 +82,10 @@ export function MatchHeaderHero({ match, conf }: { match: Match; conf: number })
             <Lock className="h-3 w-3" /> Pick locked – Premium
           </Link>
         ) : pick ? (
-          <span className="inline-flex items-center gap-1.5 rounded border border-primary/40 bg-primary/10 px-2 py-0.5">
+          <span className="inline-flex items-center gap-1.5 rounded border border-primary/40 bg-primary/10 px-2.5 py-0.5">
             <span className="text-muted-foreground">Our pick:</span>
             <span className="font-semibold text-foreground">
-              {PREDICTION_LABELS[pick] ?? pick}
-              {pickName ? ` (${pickName})` : ''}
+              {pickName ?? (PREDICTION_LABELS[pick] ?? pick)}
             </span>
             {odds != null && (
               <span className="font-bold tabular-nums text-primary">@ {formatOdds(odds)}</span>

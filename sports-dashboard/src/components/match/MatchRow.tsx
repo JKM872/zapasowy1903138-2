@@ -9,6 +9,7 @@ import { Badge } from '@/components/ui/badge'
 import { cn } from '@/lib/utils'
 import { PREDICTION_LABELS } from '@/lib/constants'
 import { formatMatchTime, formatOdds, formatPct } from '@/lib/format'
+import { normalizeOutcome } from '@/lib/probability'
 import { LiveScoreBadge } from './LiveScoreBadge'
 import { SideAvatar } from './SideAvatar'
 import { GradeBadge } from './GradeBadge'
@@ -62,7 +63,10 @@ export function MatchRow({
   const sofaPred = sofaMax > 0 ? (sofaMax === sofaH ? '1' : sofaMax === sofaD ? 'X' : '2') : null
 
   // Our own engine drives the highlight: it is what the emails act on.
-  const pick = match.scoring?.pick ?? forebetPred ?? sofaPred ?? null
+  // Normalise A/B -> 1/2 so tennis/table-tennis picks highlight the right side & odds button.
+  const pick = normalizeOutcome(match.scoring?.pick ?? forebetPred ?? sofaPred ?? null)
+  const pickDisplayName =
+    pick === '1' ? match.homeTeam : pick === '2' ? match.awayTeam : pick ? (PREDICTION_LABELS[pick] ?? pick) : null
   const { gridClass, columns } = marketLayout(match.sport)
 
   return (
@@ -148,11 +152,11 @@ export function MatchRow({
         <div className="flex min-w-0 items-center gap-1.5 overflow-hidden pt-0.5">
           <GradeBadge grade={match.predictionGrade} />
 
-          {pick && (
-            <span className="shrink-0 text-[11px] text-muted-foreground">
-              Pick:{' '}
-              <span className="font-semibold text-foreground">
-                {PREDICTION_LABELS[pick] ?? pick}
+          {pick && pickDisplayName && (
+            <span className="flex min-w-0 items-center gap-1 text-[11px] text-muted-foreground">
+              <span className="shrink-0">Pick:</span>
+              <span className="truncate font-semibold text-foreground" title={pickDisplayName}>
+                {pickDisplayName}
               </span>
             </span>
           )}
@@ -306,7 +310,7 @@ function OddsButton({
         'flex flex-col items-center justify-center rounded-md border font-semibold tabular-nums transition-colors',
         compact ? 'h-8 min-w-[52px] px-1 text-xs' : 'h-9 w-full text-[13px]',
         odds == null
-          ? 'cursor-default border-transparent bg-transparent text-muted-foreground/40'
+          ? 'cursor-default border-border/25 bg-muted/15 text-muted-foreground/35'
           : isSelected
             ? 'border-primary bg-primary text-primary-foreground font-bold'
             : cn(
