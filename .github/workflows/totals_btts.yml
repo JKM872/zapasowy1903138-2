@@ -1,0 +1,81 @@
+name: Over/Under, BTTS & Sets O/U Pipeline (Pinnacle + LiveSport + Forebet)
+
+# Dedicated workflow that analyzes Over/Under totals, Football BTTS, and
+# Tennis/Volleyball Sets O/U strictly anchored to real bookmaker lines
+# (Pinnacle guest API primary + LiveSport GraphQL multi-bookmaker fallback),
+# combined with 400-day scored team history, H2H, Forebet statistical
+# predictions, and multi-source lineups/injuries.
+# Runs before the 07:37, 12:37, and 18:07 UTC Heroku deploys.
+on:
+  schedule:
+    - cron: '23 7 * * *'
+    - cron: '23 12 * * *'
+    - cron: '47 16 * * *'
+  workflow_dispatch:
+    inputs:
+      date:
+        description: 'Date YYYY-MM-DD (empty = today UTC)'
+        required: false
+        default: ''
+      max_ls_odds:
+        description: 'Max LiveSport GraphQL odds lookups'
+        required: false
+        default: '160'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: totals-btts
+  cancel-in-progress: false
+
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PYTHONUNBUFFERED: '1'
+      PYTHONIOENCODING: utf-8
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+      - name: Install dependencies
+        run: |
+          pip install -q requests curl-cffi pyyaml
+      - name: Refresh fast multi-source lineups & injuries (RotoWire + SportsGambler + ESPN + CBS)
+        run: |
+          DAY="${{ github.event.inputs.date }}"; [ -z "$DAY" ] && DAY=$(date -u +%F)
+          echo "DAY=$DAY" >> "$GITHUB_ENV"
+          python tools/lineups_prefetch.py --date "$DAY" --skip-transfermarkt || true
+      - name: Run Over/Under, BTTS & Sets O/U analyzer
+        run: |
+          MAX_LS="${{ github.event.inputs.max_ls_odds }}"; [ -z "$MAX_LS" ] && MAX_LS=160
+          python tools/totals_btts.py --date "$DAY" --max-ls-odds "$MAX_LS"
+      - name: Commit outputs/totals_btts.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -f outputs/totals_btts.json outputs/lineups_latest.json 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo "No totals/BTTS changes to commit."
+            exit 0
+          fi
+          git commit -q -m "data: totals/BTTS & lineups ${DAY} [skip ci]"
+          pushed=false
+          for attempt in 1 2 3 4 5; do
+            if git push origin HEAD:main; then
+              pushed=true
+              break
+            fi
+            echo "Push rejected (attempt $attempt) — stashing & rebasing..."
+            git stash push --include-untracked -m "auto-rebase-totals" >/dev/null 2>&1 || true
+            git pull --rebase -X theirs origin main || git rebase --abort 2>/dev/null || true
+            git stash pop >/dev/null 2>&1 || true
+            sleep $(( attempt * 3 ))
+          done
+          [ "$pushed" = "true" ] || exit 1

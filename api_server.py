@@ -2296,6 +2296,80 @@ def get_weekend_slip():
         logger.debug('weekend media attach skipped: %s', e)
     return jsonify(data)
 
+
+# =============================================================================
+# OVER/UNDER, BTTS & SETS O/U — Pinnacle + LiveSport + Forebet + H2H/Form
+# =============================================================================
+
+@app.route('/api/totals', methods=['GET'])
+@optional_auth
+def get_totals_btts():
+    """Over/Under totals, Football BTTS, and Tennis/Volleyball Sets O/U picks
+    anchored to Pinnacle / bookmaker lines, with public settled track record."""
+    import re
+    sport = request.args.get('sport') or None
+    market = request.args.get('market') or None
+    day = request.args.get('date') or None
+    if sport is not None and sport != 'all' and sport not in _FAN_SPORTS:
+        return jsonify({'error': 'unknown sport'}), 400
+    if market is not None and market not in ('all', 'over_under', 'btts', 'sets_ou'):
+        return jsonify({'error': 'unknown market'}), 400
+    if day is not None and not re.fullmatch(r'\d{4}-\d{2}-\d{2}', day):
+        return jsonify({'error': 'date must be YYYY-MM-DD'}), 400
+    try:
+        from totals_feed import load_totals
+    except Exception as e:
+        logger.warning('totals_feed unavailable: %s', e)
+        return jsonify({'days': [], 'record': {}, 'isSubscriber': False})
+    data = load_totals(
+        is_subscriber=_current_user_is_subscriber(),
+        sport=sport,
+        market=market,
+        date=day,
+    )
+    try:
+        from team_logo_resolver import attach_cached_media
+        for day_obj in data.get('days') or []:
+            for pick in day_obj.get('picks') or []:
+                attach_cached_media(pick)
+    except Exception as e:
+        logger.debug('totals media attach skipped: %s', e)
+    return jsonify(data)
+
+
+@app.route('/api/lineups', methods=['GET'])
+def get_lineups_snapshot():
+    """Public multi-source lineups & injuries snapshot (RotoWire, SportsGambler,
+    ESPN, Transfermarkt, DailyFaceoff, CBS Sports)."""
+    path = os.path.join(os.path.dirname(__file__), 'outputs', 'lineups_latest.json')
+    if not os.path.exists(path):
+        return jsonify({'date': None, 'sourcesCount': 0, 'teamsCount': 0, 'playersCount': 0, 'sources': {}, 'teams': {}})
+    try:
+        with open(path, 'r', encoding='utf-8') as fh:
+            data = json.load(fh)
+        team_q = (request.args.get('team') or '').strip().lower()
+        if team_q:
+            from tools import availability_sources as avs
+            teams = data.get('teams') or {}
+            key = avs.match_team(team_q, teams)
+            return jsonify({
+                'date': data.get('date'),
+                'updatedAt': data.get('updatedAt'),
+                'team': key,
+                'players': teams.get(key, []) if key else [],
+            })
+        return jsonify({
+            'date': data.get('date'),
+            'updatedAt': data.get('updatedAt'),
+            'sourcesCount': data.get('sourcesCount', 0),
+            'teamsCount': data.get('teamsCount', 0),
+            'playersCount': data.get('playersCount', 0),
+            'sources': data.get('sources', {}),
+        })
+    except Exception as e:
+        logger.warning('lineups snapshot read failed: %s', e)
+        return jsonify({'error': 'lineups snapshot unavailable'}), 503
+
 # =============================================================================
 # TEAM HISTORY — stored results (result_store + Supabase) per team, public
 # =============================================================================

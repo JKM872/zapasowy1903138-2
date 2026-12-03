@@ -8,7 +8,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import {
   BarChart3, Ticket, Users, Sun, Moon, Menu, LogIn, LogOut, Crown,
-  TrendingDown, Star, CalendarDays, LayoutGrid,
+  TrendingDown, Star, CalendarDays, LayoutGrid, Layers,
 } from 'lucide-react'
 import { useTheme } from 'next-themes'
 import { cn } from '@/lib/utils'
@@ -25,6 +25,7 @@ import { useSubscription } from '@/hooks/useSubscription'
 // linking to it would send every visitor to an error.
 const NAV_ITEMS = [
   { href: '/top',            label: 'Top Picks',      icon: Star         },
+  { href: '/totals',         label: 'O/U & BTTS',     icon: Layers       },
   { href: '/fan-favourites', label: 'Fan Favourites', icon: Users        },
   { href: '/weekend',        label: 'Weekend',        icon: CalendarDays },
   { href: '/dropping-odds',  label: 'Dropping Odds',  icon: TrendingDown },

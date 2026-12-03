@@ -1,5 +1,5 @@
 {
-  "_doc": "Availability source registry. sport -> league key (or 'default') -> ordered list of free sources. A league key is matched against the Forebet row's league code/name (case-insensitive, exact). Each source names a fetcher in tools/availability_sources.py (FETCHERS). Adding a source = one entry here + one fetcher function. 'enabled': false entries are documented but never fetched. 'provides' is informational: injuries, suspensions, predicted_lineup, confirmed_lineup, starting_goalie, player_stats, fixtures. Verified 2026-11-19 from a residential IP with plain requests (10 s timeout); SofaScore needs the curl_cffi/relay/Tor path in sofascore_scraper.",
+  "_doc": "Availability & lineup source registry. sport -> league key (or 'default') -> ordered list of free sources. Every enabled source is robots.txt-verified, timeout <= 10s, cached once/day under results/cache/. Covers RotoWire (Soccer EPL/LaLiga/Bundesliga/Serie A/Ligue 1/UCL/MLS/LMX, NBA, NHL, MLB, EuroLeague, NCAAB), SportsGambler (Football/Basketball/Hockey), ESPN (NBA/WNBA/NHL/MLB/NFL), Transfermarkt (17 European football leagues), DailyFaceoff (NHL goalies), and CBS Sports (NBA/NHL).",
   "sofascore": {
     "fetcher": "sofascore_lineups",
     "timeout": 10,
@@ -11,62 +11,171 @@
       "fixtures"
     ],
     "enabled": true,
-    "note": "Primary for every team sport. missingPlayers appear 1-24 h before kick-off in football/NBA; hockey/volleyball/handball/lower leagues usually have no missingPlayers and often no player statistics."
+    "note": "Primary for every team sport when reachable."
   },
   "sports": {
     "football": {
       "default": [
-        "sofascore"
+        "sofascore",
+        "sportsgambler_football"
       ],
       "leagues": {
         "england|premier league": [
           "sofascore",
-          "transfermarkt_gb1"
+          "rotowire_soccer_epl",
+          "transfermarkt_gb1",
+          "sportsgambler_football"
+        ],
+        "premier league": [
+          "sofascore",
+          "rotowire_soccer_epl",
+          "transfermarkt_gb1",
+          "sportsgambler_football"
+        ],
+        "england|championship": [
+          "sofascore",
+          "transfermarkt_gb2",
+          "sportsgambler_football"
         ],
         "spain|laliga": [
           "sofascore",
-          "transfermarkt_es1"
+          "rotowire_soccer_liga",
+          "transfermarkt_es1",
+          "sportsgambler_football"
         ],
         "spain|la liga": [
           "sofascore",
-          "transfermarkt_es1"
+          "rotowire_soccer_liga",
+          "transfermarkt_es1",
+          "sportsgambler_football"
         ],
         "italy|serie a": [
           "sofascore",
-          "transfermarkt_it1"
+          "rotowire_soccer_seri",
+          "transfermarkt_it1",
+          "sportsgambler_football"
         ],
         "germany|bundesliga": [
           "sofascore",
-          "transfermarkt_l1"
+          "rotowire_soccer_bund",
+          "transfermarkt_l1",
+          "sportsgambler_football"
         ],
         "france|ligue 1": [
           "sofascore",
-          "transfermarkt_fr1"
+          "rotowire_soccer_fran",
+          "transfermarkt_fr1",
+          "sportsgambler_football"
+        ],
+        "champions league": [
+          "sofascore",
+          "rotowire_soccer_ucl",
+          "sportsgambler_football"
+        ],
+        "uefa champions league": [
+          "sofascore",
+          "rotowire_soccer_ucl",
+          "sportsgambler_football"
+        ],
+        "usa|mls": [
+          "sofascore",
+          "rotowire_soccer_mls",
+          "sportsgambler_football"
+        ],
+        "mexico|liga mx": [
+          "sofascore",
+          "rotowire_soccer_lmx",
+          "sportsgambler_football"
         ],
         "poland|ekstraklasa": [
           "sofascore",
-          "transfermarkt_pl1"
+          "transfermarkt_pl1",
+          "sportsgambler_football"
+        ],
+        "netherlands|eredivisie": [
+          "sofascore",
+          "transfermarkt_nl1",
+          "sportsgambler_football"
+        ],
+        "portugal|liga portugal": [
+          "sofascore",
+          "transfermarkt_po1",
+          "sportsgambler_football"
+        ],
+        "turkey|super lig": [
+          "sofascore",
+          "transfermarkt_tr1",
+          "sportsgambler_football"
+        ],
+        "belgium|jupiler pro league": [
+          "sofascore",
+          "transfermarkt_be1",
+          "sportsgambler_football"
+        ],
+        "scotland|premiership": [
+          "sofascore",
+          "transfermarkt_sc1",
+          "sportsgambler_football"
+        ],
+        "greece|super league": [
+          "sofascore",
+          "transfermarkt_gr1",
+          "sportsgambler_football"
+        ],
+        "austria|bundesliga": [
+          "sofascore",
+          "transfermarkt_a1",
+          "sportsgambler_football"
+        ],
+        "switzerland|super league": [
+          "sofascore",
+          "transfermarkt_c1",
+          "sportsgambler_football"
+        ],
+        "denmark|superliga": [
+          "sofascore",
+          "transfermarkt_dk1",
+          "sportsgambler_football"
+        ],
+        "czech republic|chance liga": [
+          "sofascore",
+          "transfermarkt_ts1",
+          "sportsgambler_football"
         ]
       }
     },
     "basketball": {
       "default": [
-        "sofascore"
+        "sofascore",
+        "sportsgambler_basketball"
       ],
       "leagues": {
         "nba": [
           "sofascore",
           "espn_nba",
           "rotowire_nba",
+          "cbssports_nba",
           "nba_official_injury_report"
         ],
         "eur": [
           "sofascore",
-          "rotowire_euroleague"
+          "rotowire_euroleague",
+          "sportsgambler_basketball"
         ],
         "euroleague": [
           "sofascore",
-          "rotowire_euroleague"
+          "rotowire_euroleague",
+          "sportsgambler_basketball"
+        ],
+        "ncaa": [
+          "sofascore",
+          "rotowire_ncaab",
+          "sportsgambler_basketball"
+        ],
+        "ncaab": [
+          "sofascore",
+          "rotowire_ncaab",
+          "sportsgambler_basketball"
         ],
         "wnba": [
           "sofascore",
@@ -76,14 +185,16 @@
     },
     "hockey": {
       "default": [
-        "sofascore"
+        "sofascore",
+        "sportsgambler_hockey"
       ],
       "leagues": {
         "nhl": [
           "sofascore",
           "espn_nhl",
           "rotowire_nhl",
-          "dailyfaceoff_goalies"
+          "dailyfaceoff_goalies",
+          "cbssports_nhl"
         ]
       }
     },
@@ -141,246 +252,358 @@
       "fetcher": "rotowire_nba",
       "url": "https://www.rotowire.com/basketball/nba-lineups.php",
       "timeout": 10,
-      "provides": [
-        "injuries",
-        "predicted_lineup",
-        "confirmed_lineup"
-      ],
+      "provides": ["injuries", "predicted_lineup", "confirmed_lineup"],
       "enabled": true,
-      "note": "200 OK, ~400 KB HTML; expected/confirmed starters plus Out/GTD/Ques per team. robots.txt allows the page."
+      "note": "200 OK; expected/confirmed NBA starters + Out/GTD/Ques per team."
     },
     "rotowire_nhl": {
       "fetcher": "rotowire_nhl",
       "url": "https://www.rotowire.com/hockey/nhl-lineups.php",
       "timeout": 10,
-      "provides": [
-        "injuries",
-        "predicted_lineup",
-        "starting_goalie"
-      ],
+      "provides": ["injuries", "predicted_lineup", "starting_goalie"],
       "enabled": true,
-      "note": "200 OK, ~470 KB HTML; goalie (Confirmed/Likely) plus injuries per team."
+      "note": "200 OK; confirmed/likely starting goalies + NHL lineups & injuries."
+    },
+    "rotowire_soccer_epl": {
+      "fetcher": "rotowire_soccer",
+      "league_code": "EPL",
+      "url": "https://www.rotowire.com/soccer/lineups.php?league=EPL",
+      "timeout": 10,
+      "provides": ["injuries", "suspensions", "predicted_lineup", "confirmed_lineup"],
+      "enabled": true,
+      "note": "RotoWire Premier League confirmed & expected XIs + absences."
+    },
+    "rotowire_soccer_liga": {
+      "fetcher": "rotowire_soccer",
+      "league_code": "LIGA",
+      "url": "https://www.rotowire.com/soccer/lineups.php?league=LIGA",
+      "timeout": 10,
+      "provides": ["injuries", "suspensions", "predicted_lineup", "confirmed_lineup"],
+      "enabled": true,
+      "note": "RotoWire LaLiga confirmed & expected XIs + absences."
+    },
+    "rotowire_soccer_bund": {
+      "fetcher": "rotowire_soccer",
+      "league_code": "BUND",
+      "url": "https://www.rotowire.com/soccer/lineups.php?league=BUND",
+      "timeout": 10,
+      "provides": ["injuries", "suspensions", "predicted_lineup", "confirmed_lineup"],
+      "enabled": true,
+      "note": "RotoWire Bundesliga confirmed & expected XIs + absences."
+    },
+    "rotowire_soccer_seri": {
+      "fetcher": "rotowire_soccer",
+      "league_code": "SERI",
+      "url": "https://www.rotowire.com/soccer/lineups.php?league=SERI",
+      "timeout": 10,
+      "provides": ["injuries", "suspensions", "predicted_lineup", "confirmed_lineup"],
+      "enabled": true,
+      "note": "RotoWire Serie A confirmed & expected XIs + absences."
+    },
+    "rotowire_soccer_fran": {
+      "fetcher": "rotowire_soccer",
+      "league_code": "FRAN",
+      "url": "https://www.rotowire.com/soccer/lineups.php?league=FRAN",
+      "timeout": 10,
+      "provides": ["injuries", "suspensions", "predicted_lineup", "confirmed_lineup"],
+      "enabled": true,
+      "note": "RotoWire Ligue 1 confirmed & expected XIs + absences."
+    },
+    "rotowire_soccer_ucl": {
+      "fetcher": "rotowire_soccer",
+      "league_code": "UCL",
+      "url": "https://www.rotowire.com/soccer/lineups.php?league=UCL",
+      "timeout": 10,
+      "provides": ["injuries", "suspensions", "predicted_lineup", "confirmed_lineup"],
+      "enabled": true,
+      "note": "RotoWire UEFA Champions League confirmed & expected XIs + absences."
+    },
+    "rotowire_soccer_mls": {
+      "fetcher": "rotowire_soccer",
+      "league_code": "MLS",
+      "url": "https://www.rotowire.com/soccer/lineups.php?league=MLS",
+      "timeout": 10,
+      "provides": ["injuries", "suspensions", "predicted_lineup", "confirmed_lineup"],
+      "enabled": true,
+      "note": "RotoWire MLS confirmed & expected XIs + absences."
+    },
+    "rotowire_soccer_lmx": {
+      "fetcher": "rotowire_soccer",
+      "league_code": "LMX",
+      "url": "https://www.rotowire.com/soccer/lineups.php?league=LMX",
+      "timeout": 10,
+      "provides": ["injuries", "suspensions", "predicted_lineup", "confirmed_lineup"],
+      "enabled": true,
+      "note": "RotoWire Liga MX confirmed & expected XIs + absences."
+    },
+    "rotowire_euroleague": {
+      "fetcher": "rotowire_euroleague",
+      "url": "https://www.rotowire.com/euro/tables/injury-report.php?team=ALL&pos=ALL",
+      "timeout": 10,
+      "provides": ["injuries"],
+      "enabled": true,
+      "note": "200 OK JSON injury report for all EuroLeague clubs."
+    },
+    "rotowire_ncaab": {
+      "fetcher": "rotowire_ncaab",
+      "url": "https://www.rotowire.com/cbasketball/tables/injury-report.php?team=ALL&pos=ALL",
+      "timeout": 10,
+      "provides": ["injuries"],
+      "enabled": true,
+      "note": "200 OK JSON injury report for NCAA D1 men's basketball."
+    },
+    "rotowire_mlb": {
+      "fetcher": "rotowire_mlb",
+      "url": "https://www.rotowire.com/baseball/daily-lineups.php",
+      "timeout": 10,
+      "provides": ["predicted_lineup", "confirmed_lineup", "injuries"],
+      "enabled": true,
+      "note": "200 OK; MLB daily batting orders, starting pitchers, and injuries."
+    },
+    "rotowire_nfl": {
+      "fetcher": null,
+      "url": "https://www.rotowire.com/football/lineups.php",
+      "timeout": 10,
+      "provides": ["injuries"],
+      "enabled": false,
+      "note": "Not enabled; no NFL picks currently."
+    },
+    "sportsgambler_football": {
+      "fetcher": "sportsgambler_injuries",
+      "sport_key": "football",
+      "url": "https://www.sportsgambler.com/injuries/football/",
+      "timeout": 10,
+      "provides": ["injuries", "suspensions"],
+      "enabled": true,
+      "note": "200 OK, robots.txt allowed; global football injuries & suspensions."
+    },
+    "sportsgambler_basketball": {
+      "fetcher": "sportsgambler_injuries",
+      "sport_key": "basketball",
+      "url": "https://www.sportsgambler.com/injuries/basketball/",
+      "timeout": 10,
+      "provides": ["injuries"],
+      "enabled": true,
+      "note": "200 OK, robots.txt allowed; global basketball injuries."
+    },
+    "sportsgambler_hockey": {
+      "fetcher": "sportsgambler_injuries",
+      "sport_key": "hockey",
+      "url": "https://www.sportsgambler.com/injuries/hockey/",
+      "timeout": 10,
+      "provides": ["injuries"],
+      "enabled": true,
+      "note": "200 OK, robots.txt allowed; global hockey injuries."
+    },
+    "cbssports_nba": {
+      "fetcher": "cbssports_injuries",
+      "league_key": "nba",
+      "url": "https://www.cbssports.com/nba/injuries/",
+      "timeout": 10,
+      "provides": ["injuries"],
+      "enabled": true,
+      "note": "200 OK, robots.txt allowed; NBA injury table backup."
+    },
+    "cbssports_nhl": {
+      "fetcher": "cbssports_injuries",
+      "league_key": "nhl",
+      "url": "https://www.cbssports.com/nhl/injuries/",
+      "timeout": 10,
+      "provides": ["injuries"],
+      "enabled": true,
+      "note": "200 OK, robots.txt allowed; NHL injury table backup."
     },
     "dailyfaceoff_goalies": {
       "fetcher": "dailyfaceoff_goalies",
       "url": "https://www.dailyfaceoff.com/starting-goalies",
       "timeout": 10,
-      "provides": [
-        "starting_goalie"
-      ],
+      "provides": ["starting_goalie"],
       "enabled": true,
-      "note": "200 OK; __NEXT_DATA__ JSON with home/away goalie and news strength (Confirmed/Likely/Unconfirmed)."
+      "note": "200 OK; __NEXT_DATA__ JSON with NHL starting goalies."
     },
     "transfermarkt_gb1": {
       "fetcher": "transfermarkt_injuries",
       "league_code": "GB1",
       "url": "https://www.transfermarkt.com/premier-league/verletztespieler/wettbewerb/GB1",
       "timeout": 10,
-      "provides": [
-        "injuries"
-      ],
-      "enabled": true,
-      "note": "200 OK, ~195 KB HTML table (player, club, injury)."
+      "provides": ["injuries"],
+      "enabled": true
+    },
+    "transfermarkt_gb2": {
+      "fetcher": "transfermarkt_injuries",
+      "league_code": "GB2",
+      "url": "https://www.transfermarkt.com/championship/verletztespieler/wettbewerb/GB2",
+      "timeout": 10,
+      "provides": ["injuries"],
+      "enabled": true
     },
     "transfermarkt_es1": {
       "fetcher": "transfermarkt_injuries",
       "league_code": "ES1",
       "url": "https://www.transfermarkt.com/laliga/verletztespieler/wettbewerb/ES1",
       "timeout": 10,
-      "provides": [
-        "injuries"
-      ],
-      "enabled": true,
-      "note": "Same page layout as GB1."
+      "provides": ["injuries"],
+      "enabled": true
     },
     "transfermarkt_it1": {
       "fetcher": "transfermarkt_injuries",
       "league_code": "IT1",
       "url": "https://www.transfermarkt.com/serie-a/verletztespieler/wettbewerb/IT1",
       "timeout": 10,
-      "provides": [
-        "injuries"
-      ],
-      "enabled": true,
-      "note": "Same page layout as GB1."
+      "provides": ["injuries"],
+      "enabled": true
     },
     "transfermarkt_l1": {
       "fetcher": "transfermarkt_injuries",
       "league_code": "L1",
       "url": "https://www.transfermarkt.com/bundesliga/verletztespieler/wettbewerb/L1",
       "timeout": 10,
-      "provides": [
-        "injuries"
-      ],
-      "enabled": true,
-      "note": "Same page layout as GB1."
+      "provides": ["injuries"],
+      "enabled": true
     },
     "transfermarkt_fr1": {
       "fetcher": "transfermarkt_injuries",
       "league_code": "FR1",
       "url": "https://www.transfermarkt.com/ligue-1/verletztespieler/wettbewerb/FR1",
       "timeout": 10,
-      "provides": [
-        "injuries"
-      ],
-      "enabled": true,
-      "note": "Same page layout as GB1."
+      "provides": ["injuries"],
+      "enabled": true
     },
     "transfermarkt_pl1": {
       "fetcher": "transfermarkt_injuries",
       "league_code": "PL1",
       "url": "https://www.transfermarkt.com/pko-bp-ekstraklasa/verletztespieler/wettbewerb/PL1",
       "timeout": 10,
-      "provides": [
-        "injuries"
-      ],
-      "enabled": true,
-      "note": "Same page layout as GB1."
+      "provides": ["injuries"],
+      "enabled": true
     },
-    "transfermarkt_suspensions": {
-      "fetcher": null,
+    "transfermarkt_nl1": {
+      "fetcher": "transfermarkt_injuries",
+      "league_code": "NL1",
+      "url": "https://www.transfermarkt.com/eredivisie/verletztespieler/wettbewerb/NL1",
       "timeout": 10,
-      "provides": [
-        "suspensions"
-      ],
-      "enabled": false,
-      "note": "Not probed; suspensions come from SofaScore missingPlayers. Add a fetcher for /sperrenausfaelle/wettbewerb/<code> if needed."
+      "provides": ["injuries"],
+      "enabled": true
+    },
+    "transfermarkt_po1": {
+      "fetcher": "transfermarkt_injuries",
+      "league_code": "PO1",
+      "url": "https://www.transfermarkt.com/liga-portugal/verletztespieler/wettbewerb/PO1",
+      "timeout": 10,
+      "provides": ["injuries"],
+      "enabled": true
+    },
+    "transfermarkt_tr1": {
+      "fetcher": "transfermarkt_injuries",
+      "league_code": "TR1",
+      "url": "https://www.transfermarkt.com/super-lig/verletztespieler/wettbewerb/TR1",
+      "timeout": 10,
+      "provides": ["injuries"],
+      "enabled": true
+    },
+    "transfermarkt_be1": {
+      "fetcher": "transfermarkt_injuries",
+      "league_code": "BE1",
+      "url": "https://www.transfermarkt.com/jupiler-pro-league/verletztespieler/wettbewerb/BE1",
+      "timeout": 10,
+      "provides": ["injuries"],
+      "enabled": true
+    },
+    "transfermarkt_sc1": {
+      "fetcher": "transfermarkt_injuries",
+      "league_code": "SC1",
+      "url": "https://www.transfermarkt.com/scottish-premiership/verletztespieler/wettbewerb/SC1",
+      "timeout": 10,
+      "provides": ["injuries"],
+      "enabled": true
+    },
+    "transfermarkt_gr1": {
+      "fetcher": "transfermarkt_injuries",
+      "league_code": "GR1",
+      "url": "https://www.transfermarkt.com/super-league-1/verletztespieler/wettbewerb/GR1",
+      "timeout": 10,
+      "provides": ["injuries"],
+      "enabled": true
+    },
+    "transfermarkt_a1": {
+      "fetcher": "transfermarkt_injuries",
+      "league_code": "A1",
+      "url": "https://www.transfermarkt.com/bundesliga/verletztespieler/wettbewerb/A1",
+      "timeout": 10,
+      "provides": ["injuries"],
+      "enabled": true
+    },
+    "transfermarkt_c1": {
+      "fetcher": "transfermarkt_injuries",
+      "league_code": "C1",
+      "url": "https://www.transfermarkt.com/super-league/verletztespieler/wettbewerb/C1",
+      "timeout": 10,
+      "provides": ["injuries"],
+      "enabled": true
+    },
+    "transfermarkt_dk1": {
+      "fetcher": "transfermarkt_injuries",
+      "league_code": "DK1",
+      "url": "https://www.transfermarkt.com/superligaen/verletztespieler/wettbewerb/DK1",
+      "timeout": 10,
+      "provides": ["injuries"],
+      "enabled": true
+    },
+    "transfermarkt_ts1": {
+      "fetcher": "transfermarkt_injuries",
+      "league_code": "TS1",
+      "url": "https://www.transfermarkt.com/chance-liga/verletztespieler/wettbewerb/TS1",
+      "timeout": 10,
+      "provides": ["injuries"],
+      "enabled": true
     },
     "nba_official_injury_report": {
       "fetcher": null,
       "url": "https://official.nba.com/nba-injury-report-2025-26-season/",
       "timeout": 10,
-      "provides": [
-        "injuries"
-      ],
+      "provides": ["injuries"],
       "enabled": false,
-      "note": "Page returns 200 but the report is a PDF; no PDF parser yet. RotoWire NBA covers the same statuses."
-    },
-    "rotowire_euroleague": {
-      "fetcher": null,
-      "url": "https://www.rotowire.com/euroleague/lineups.php",
-      "timeout": 10,
-      "provides": [
-        "predicted_lineup"
-      ],
-      "enabled": false,
-      "note": "404 at both /euroleague/lineups.php and /basketball/euroleague-lineups.php on 2026-11-19."
-    },
-    "rotowire_mlb": {
-      "fetcher": null,
-      "url": "https://www.rotowire.com/baseball/daily-lineups.php",
-      "timeout": 10,
-      "provides": [
-        "predicted_lineup",
-        "confirmed_lineup"
-      ],
-      "enabled": false,
-      "note": "Off-season (Nov); not probed. Our baseball picks are ABL/NPB, not MLB."
-    },
-    "rotowire_nfl": {
-      "fetcher": null,
-      "url": "https://www.rotowire.com/football/lineups.php",
-      "timeout": 10,
-      "provides": [
-        "injuries"
-      ],
-      "enabled": false,
-      "note": "Not probed; we have no NFL picks."
-    },
-    "livesport_missing": {
-      "fetcher": null,
-      "timeout": 10,
-      "provides": [
-        "injuries",
-        "suspensions"
-      ],
-      "enabled": false,
-      "note": "JS-rendered; existing H2H scrapers already depend on Livesport, so no extra load."
+      "note": "PDF report; RotoWire NBA + ESPN + CBS Sports cover the same statuses."
     },
     "espn_nba": {
       "fetcher": "espn_injuries",
       "path": "basketball/nba",
       "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries",
       "timeout": 10,
-      "provides": [
-        "injuries"
-      ],
-      "enabled": true,
-      "note": "Keyless public JSON; whole league in one request (Out/Day-To-Day/Questionable + comment). Verified 2026-11-20."
+      "provides": ["injuries"],
+      "enabled": true
     },
     "espn_wnba": {
       "fetcher": "espn_injuries",
       "path": "basketball/wnba",
       "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/wnba/injuries",
       "timeout": 10,
-      "provides": [
-        "injuries"
-      ],
-      "enabled": true,
-      "note": "Keyless public JSON; whole league in one request (Out/Day-To-Day/Questionable + comment). Verified 2026-11-20."
+      "provides": ["injuries"],
+      "enabled": true
     },
     "espn_nhl": {
       "fetcher": "espn_injuries",
       "path": "hockey/nhl",
       "url": "https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/injuries",
       "timeout": 10,
-      "provides": [
-        "injuries"
-      ],
-      "enabled": true,
-      "note": "Keyless public JSON; whole league in one request (Out/Day-To-Day/Questionable + comment). Verified 2026-11-20."
+      "provides": ["injuries"],
+      "enabled": true
     },
     "espn_mlb": {
       "fetcher": "espn_injuries",
       "path": "baseball/mlb",
       "url": "https://site.api.espn.com/apis/site/v2/sports/baseball/mlb/injuries",
       "timeout": 10,
-      "provides": [
-        "injuries"
-      ],
-      "enabled": true,
-      "note": "Keyless public JSON; whole league in one request (Out/Day-To-Day/Questionable + comment). Verified 2026-11-20."
+      "provides": ["injuries"],
+      "enabled": true
     },
     "espn_nfl": {
       "fetcher": "espn_injuries",
       "path": "football/nfl",
       "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/injuries",
       "timeout": 10,
-      "provides": [
-        "injuries"
-      ],
-      "enabled": true,
-      "note": "Keyless public JSON; whole league in one request (Out/Day-To-Day/Questionable + comment). Verified 2026-11-20."
-    },
-    "espn_soccer": {
-      "fetcher": null,
-      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/injuries",
-      "timeout": 10,
-      "provides": [
-        "injuries"
-      ],
-      "enabled": false,
-      "note": "200 but empty for eng.1/esp.1 on 2026-11-20; ESPN publishes no soccer injuries."
-    },
-    "espn_ncaab": {
-      "fetcher": null,
-      "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/injuries",
-      "timeout": 10,
-      "provides": [
-        "injuries"
-      ],
-      "enabled": false,
-      "note": "200 but empty on 2026-11-20."
-    },
-    "nhl_official": {
-      "fetcher": null,
-      "url": "https://api-web.nhle.com/v1/roster/{team}/current",
-      "timeout": 10,
-      "provides": [
-        "fixtures"
-      ],
-      "enabled": false,
-      "note": "Free roster/schedule JSON, but no injury or scratch fields; ESPN + RotoWire + DailyFaceoff cover NHL absences."
+      "provides": ["injuries"],
+      "enabled": true
     }
   }
 }

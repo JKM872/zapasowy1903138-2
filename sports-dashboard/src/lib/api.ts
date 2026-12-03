@@ -842,3 +842,136 @@ export function teamHref(name: string, sport: string): string {
 export async function openBillingPortal(): Promise<{ url: string }> {
   return fetchApi('/api/billing-portal', { method: 'POST' })
 }
+
+// ---------------------------------------------------------------------------
+// Over/Under, BTTS & Sets O/U (/api/totals) + Multi-Source Lineups (/api/lineups)
+// ---------------------------------------------------------------------------
+
+export interface TotalsSideStats {
+  n: number
+  avgScored: number
+  avgConceded: number
+  avgTotal?: number
+  overPct?: number
+  bttsPct?: number
+  scoredPct?: number
+  last5Totals?: number[]
+}
+
+export interface TotalsH2HStats {
+  n: number
+  avgTotal?: number | null
+  overPct?: number | null
+  bttsPct?: number | null
+  scores: string[]
+}
+
+export interface TotalsLineups {
+  homeOut: string[]
+  awayOut: string[]
+  homeOutCount: number
+  awayOutCount: number
+  homeConfirmed: number
+  awayConfirmed: number
+  sources: string[]
+}
+
+export interface TotalsPick {
+  id: string
+  date: string
+  sport: string
+  league?: string
+  time?: string
+  kickoff?: string | null
+  market: 'over_under' | 'btts' | 'sets_ou'
+  line?: number | null
+  grade: 'A' | 'B' | 'C'
+  bookmaker?: string
+  locked?: boolean
+  edgeBand?: string
+  home?: string
+  away?: string
+  match?: string
+  homeMedia?: MediaInfo | null
+  awayMedia?: MediaInfo | null
+  side?: 'OVER' | 'UNDER' | 'YES' | 'NO'
+  pickLabel?: string
+  odds?: number
+  overOdds?: number
+  underOdds?: number
+  yesOdds?: number
+  noOdds?: number
+  vigPct?: number | null
+  modelPct?: number
+  impliedPct?: number
+  fairPct?: number
+  edgePct?: number
+  evPct?: number
+  expectedTotal?: number | null
+  forebet?: { avgGoals?: number; exactScore?: string; exactTotal?: number; exactBtts?: boolean } | null
+  forebetAgrees?: boolean | null
+  h2hAgrees?: boolean | null
+  stats?: {
+    home: TotalsSideStats
+    away: TotalsSideStats
+    h2h: TotalsH2HStats
+  }
+  lineups?: TotalsLineups | null
+  result?: { status: 'won' | 'lost' | 'void'; score?: string } | null
+}
+
+export interface TotalsRecordRow {
+  n: number
+  won: number
+  void: number
+  hitPct: number | null
+  roiPct: number | null
+  profitUnits: number | null
+  avgOdds: number | null
+}
+
+export interface TotalsDay {
+  date: string
+  generatedAt?: string
+  stats?: { matchesScanned: number; withPinnacleLines: number; withLivesportLines: number }
+  locked: number
+  picks: TotalsPick[]
+}
+
+export interface TotalsResponse {
+  isSubscriber: boolean
+  updatedAt: string | null
+  days: TotalsDay[]
+  record: {
+    all: TotalsRecordRow
+    bySport: Record<string, TotalsRecordRow>
+    byMarket: Record<string, TotalsRecordRow>
+    byGrade: Record<string, TotalsRecordRow>
+  }
+}
+
+export async function getTotalsBtts(params?: {
+  sport?: string
+  market?: string
+  date?: string
+}): Promise<TotalsResponse> {
+  const sp = new URLSearchParams()
+  if (params?.sport && params.sport !== 'all') sp.set('sport', params.sport)
+  if (params?.market && params.market !== 'all') sp.set('market', params.market)
+  if (params?.date) sp.set('date', params.date)
+  const qs = sp.toString()
+  return fetchApi<TotalsResponse>(`/api/totals${qs ? '?' + qs : ''}`)
+}
+
+export interface LineupsSummary {
+  date: string | null
+  updatedAt?: string | null
+  sourcesCount: number
+  teamsCount: number
+  playersCount: number
+  sources: Record<string, { teams: number; players: number }>
+}
+
+export async function getLineupsSummary(): Promise<LineupsSummary> {
+  return fetchApi<LineupsSummary>('/api/lineups')
+}

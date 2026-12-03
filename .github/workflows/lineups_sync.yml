@@ -1,0 +1,70 @@
+name: Multi-Source Lineups & Injuries Sync (RotoWire + SportsGambler + ESPN + Transfermarkt)
+
+# Fast, zero-browser lineup & injury aggregator covering:
+#   - RotoWire Soccer (EPL, LaLiga, Bundesliga, Serie A, Ligue 1, UCL, MLS, Liga MX)
+#   - RotoWire NBA, NHL, MLB, EuroLeague, NCAA Basketball
+#   - SportsGambler (Football, Basketball, Hockey)
+#   - ESPN Injuries (NBA, WNBA, NHL, MLB, NFL)
+#   - DailyFaceoff NHL Starting Goalies + CBS Sports (NBA, NHL)
+#   - Transfermarkt (17 European football leagues)
+on:
+  schedule:
+    - cron: '17 10,13,16,19 * * *'
+  workflow_dispatch:
+    inputs:
+      date:
+        description: 'Date YYYY-MM-DD (empty = today UTC)'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+concurrency:
+  group: lineups-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PYTHONUNBUFFERED: '1'
+      PYTHONIOENCODING: utf-8
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+      - name: Install dependencies
+        run: pip install -q requests
+      - name: Fetch RotoWire + multi-source lineups & injuries
+        run: |
+          DAY="${{ github.event.inputs.date }}"; [ -z "$DAY" ] && DAY=$(date -u +%F)
+          echo "DAY=$DAY" >> "$GITHUB_ENV"
+          python tools/lineups_prefetch.py --date "$DAY"
+      - name: Commit lineups snapshot
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -f outputs/lineups_latest.json
+          if git diff --cached --quiet; then
+            echo "No lineups changes to commit."
+            exit 0
+          fi
+          git commit -q -m "data: multi-source lineups ${DAY} [skip ci]"
+          pushed=false
+          for attempt in 1 2 3 4; do
+            if git push origin HEAD:main; then
+              pushed=true
+              break
+            fi
+            git stash push --include-untracked -m "auto-rebase-lineups" >/dev/null 2>&1 || true
+            git pull --rebase -X theirs origin main || git rebase --abort 2>/dev/null || true
+            git stash pop >/dev/null 2>&1 || true
+            sleep $(( attempt * 3 ))
+          done
+          [ "$pushed" = "true" ] || exit 1

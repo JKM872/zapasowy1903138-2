@@ -1,4 +1,4 @@
-"""Free availability sources beside SofaScore, driven by a registry.
+"""Free availability & lineup sources beside SofaScore, driven by a registry.
 
 The registry ``config/availability_sources.json`` maps sport -> league ->
 ordered source names; each source names a fetcher in ``FETCHERS``. Adding a
@@ -6,6 +6,15 @@ source is one registry entry plus one fetcher function returning
 
     {normalised_team_name: [{'name', 'status': 'out|doubtful|plays',
                              'reason', 'source', 'url'}]}
+
+Covers:
+- RotoWire Lineups (Soccer across EPL/LaLiga/Bundesliga/Serie A/Ligue 1/UCL/MLS/LMX,
+  NBA, NHL, MLB) + RotoWire JSON Injury Reports (EuroLeague, NCAA Basketball)
+- SportsGambler global injuries (Football, Basketball, Hockey)
+- ESPN public JSON injuries (NBA, WNBA, NHL, MLB, NFL)
+- Transfermarkt injuries (17 top European football leagues)
+- DailyFaceoff NHL starting goalies
+- CBS Sports injuries (NBA, NHL)
 
 Every fetcher is non-blocking: one GET with a timeout (<= 10 s), robots.txt
 checked first (unreachable robots = skip, like urllib.robotparser), at most
@@ -29,7 +38,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REGISTRY_PATH = os.path.join(ROOT, 'config', 'availability_sources.json')
 CACHE_DIR = os.path.join(ROOT, 'results', 'cache')
 UA = ('Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 '
-      '(KHTML, like Gecko) Chrome/124.0 Safari/537.36')
+      '(KHTML, like Gecko) Chrome/126.0 Safari/537.36')
 STATS: Dict[str, int] = {}
 
 _registry: Optional[Dict[str, Any]] = None
@@ -130,7 +139,8 @@ def _allowed(url: str, timeout: float) -> bool:
     return bool(rp and rp.can_fetch(UA, url))
 
 
-def fetch_page(name: str, url: str, timeout: float = 10, day: Optional[str] = None) -> Optional[str]:
+def fetch_page(name: str, url: str, timeout: float = 10, day: Optional[str] = None,
+               extra_headers: Optional[Dict[str, str]] = None) -> Optional[str]:
     """Cached GET (one copy per page per day); None on any error or robots deny."""
     day = day or _today()
     path = os.path.join(CACHE_DIR, f'avail_src_{name}_{day}.html')
@@ -150,7 +160,10 @@ def fetch_page(name: str, url: str, timeout: float = 10, day: Optional[str] = No
         if wait > 0:
             time.sleep(wait)
         _last_hit[host] = time.monotonic()
-        r = requests.get(url, headers={'User-Agent': UA, 'Accept-Language': 'en'}, timeout=timeout)
+        headers = {'User-Agent': UA, 'Accept-Language': 'en'}
+        if extra_headers:
+            headers.update(extra_headers)
+        r = requests.get(url, headers=headers, timeout=timeout)
         if r.status_code != 200 or not r.text:
             _stat(f'{name}_http_{r.status_code}')
             return None
@@ -173,46 +186,76 @@ def _strip(s: str) -> str:
 
 # ── parsers (pure, tested on saved pages) ─────────────────────────────────────
 
-_RW_STATUS = {'out': 'out', 'ofs': 'out', 'ir': 'out', 'ir-lt': 'out', 'ir-nr': 'out', 'susp': 'out',
-              'ltir': 'out', 'ques': 'doubtful', 'gtd': 'doubtful', 'doubt': 'doubtful',
-              'dtd': 'doubtful', 'prob': 'plays'}
+_RW_STATUS = {
+    'out': 'out', 'ofs': 'out', 'ir': 'out', 'ir-lt': 'out', 'ir-nr': 'out',
+    'susp': 'out', 'suspended': 'out', 'ltir': 'out', 'il': 'out', 'il-10': 'out',
+    'il-15': 'out', 'il-60': 'out', 'not expected to play': 'out',
+    'ques': 'doubtful', 'questionable': 'doubtful', 'gtd': 'doubtful',
+    'game time decision': 'doubtful', 'doubt': 'doubtful', 'doubtful': 'doubtful',
+    'dtd': 'doubtful', 'day-to-day': 'doubtful',
+    'prob': 'plays', 'probable': 'plays',
+}
+
+_EUROLEAGUE_TEAMS: Dict[str, str] = {
+    'rmb': 'Real Madrid', 'bar': 'Barcelona', 'fcb': 'Barcelona',
+    'oly': 'Olympiacos', 'pao': 'Panathinaikos', 'fnb': 'Fenerbahce',
+    'efs': 'Anadolu Efes', 'mac': 'Maccabi Tel Aviv', 'mil': 'Olimpia Milano',
+    'vir': 'Virtus Bologna', 'bay': 'Bayern Munich', 'alb': 'Alba Berlin',
+    'zal': 'Zalgiris Kaunas', 'bas': 'Baskonia', 'par': 'Partizan',
+    'czv': 'Crvena Zvezda', 'mon': 'Monaco', 'asv': 'ASVEL',
+    'prs': 'Paris Basketball', 'val': 'Valencia', 'dub': 'Dubai Basketball',
+    'hap': 'Hapoel Tel Aviv',
+}
 
 
 def parse_rotowire(page: str, source: str, url: str = '') -> Dict[str, List[Dict[str, Any]]]:
-    """RotoWire lineups page (NBA / NHL) -> {team: rows}.
+    """RotoWire lineups page (NBA / NHL / Soccer / MLB / NFL) -> {team: rows}.
 
-    Starters of an expected/confirmed line-up and a highlighted goalie are
-    'plays'; players with an injury tag (Out, IR, Ques, GTD ...) are out or
+    Starters of an expected/confirmed line-up and a highlighted goalie/pitcher are
+    'plays'; players with an injury tag (Out, IR, Ques, GTD, Susp ...) are out or
     doubtful."""
     out: Dict[str, List[Dict[str, Any]]] = {}
     if not page:
         return out
-    blocks = re.split(r'<div class="lineup is-(?:nba|nhl)[^"]*"', page)[1:]
+    blocks = re.split(r'<div class="lineup is-(?:nba|nhl|soccer|mlb|nfl)[^"]*"', page)[1:]
     for b in blocks:
         names = {}
         for side in ('visit', 'home'):
             m = re.search(r'class="lineup__mteam is-%s[^"]*"[^>]*>(.*?)<span' % side, b, re.S)
+            if not m:
+                m = re.search(r'class="lineup__mteam is-%s[^"]*"[^>]*>(.*?)</div>' % side, b, re.S)
             names[side] = _strip(m.group(1)) if m else ''
         for side in ('visit', 'home'):
-            m = re.search(r'<ul class="lineup__list is-%s">(.*?)</ul>' % side, b, re.S)
+            m = re.search(r'<ul class="lineup__list is-%s[^"]*">(.*?)</ul>' % side, b, re.S)
             team = norm(names.get(side))
             if not m or not team:
                 continue
             ul = m.group(1)
-            st = re.search(r'lineup__status is-(\w+)', ul)
+            st = re.search(r'lineup__status is-([\w-]+)', ul)
             lineup_kind = st.group(1) if st else ''
             rows: List[Dict[str, Any]] = []
-            g = re.search(r'lineup__player-highlight-name">\s*<a[^>]*>(.*?)</a>.*?is-(confirmed|likely|expected|unconfirmed)',
-                          ul, re.S)
+            g = re.search(
+                r'lineup__player-highlight-name">\s*<a[^>]*>(.*?)</a>.*?is-(confirmed|likely|expected|unconfirmed)',
+                ul, re.S,
+            )
             if g:
-                rows.append({'name': _strip(g.group(1)), 'status': 'plays' if g.group(2) in ('confirmed', 'likely') else 'doubtful',
-                             'reason': f'starting goalie ({g.group(2)})', 'source': source, 'url': url})
+                rows.append({
+                    'name': _strip(g.group(1)),
+                    'status': 'plays' if g.group(2) in ('confirmed', 'likely') else 'doubtful',
+                    'reason': f'starting goalie ({g.group(2)})',
+                    'source': source, 'url': url,
+                })
             middle = ul.find('lineup__title is-middle')
             for li in re.finditer(r'<li class="lineup__player[^"]*"[^>]*>(.*?)</li>', ul, re.S):
-                a = re.search(r'<a title="([^"]+)"', li.group(1))
+                item_html = li.group(1)
+                a = re.search(r'<a[^>]*title="([^"]+)"', item_html)
+                if not a:
+                    a = re.search(r'<a[^>]*>([^<]+)</a>', item_html)
                 if not a:
                     continue
-                inj = re.search(r'lineup__inj">([^<]+)<', li.group(1))
+                pos_m = re.search(r'lineup__pos[^"]*"[^>]*>([^<]+)<', item_html)
+                pos = pos_m.group(1).strip() if pos_m else None
+                inj = re.search(r'lineup__inj">([^<]+)<', item_html)
                 tag = (inj.group(1).strip().lower() if inj else '')
                 if tag:
                     status = _RW_STATUS.get(tag, 'doubtful')
@@ -221,8 +264,16 @@ def parse_rotowire(page: str, source: str, url: str = '') -> Dict[str, List[Dict
                     status, reason = 'plays', f'{lineup_kind or "expected"} line-up'
                 else:
                     continue
-                rows.append({'name': _html.unescape(a.group(1)), 'status': status, 'reason': reason,
-                             'source': source, 'url': url})
+                row: Dict[str, Any] = {
+                    'name': _html.unescape(a.group(1).strip()),
+                    'status': status,
+                    'reason': reason,
+                    'source': source,
+                    'url': url,
+                }
+                if pos:
+                    row['position'] = pos
+                rows.append(row)
             if rows:
                 seen, uniq = set(), []
                 for r in rows:   # a starter tagged "Ques" also appears under MAY NOT PLAY
@@ -231,6 +282,134 @@ def parse_rotowire(page: str, source: str, url: str = '') -> Dict[str, List[Dict
                         seen.add(k)
                         uniq.append(r)
                 out.setdefault(team, []).extend(uniq)
+    return out
+
+
+def parse_rotowire_injury_json(
+    data: Any,
+    source: str = 'rotowire',
+    url: str = '',
+    team_map: Optional[Dict[str, str]] = None,
+) -> Dict[str, List[Dict[str, Any]]]:
+    """Parse RotoWire ``tables/injury-report.php?team=ALL&pos=ALL`` JSON arrays
+    (EuroLeague, NCAA Basketball)."""
+    out: Dict[str, List[Dict[str, Any]]] = {}
+    if not isinstance(data, list):
+        return out
+    for item in data:
+        if not isinstance(item, dict):
+            continue
+        raw_team = str(item.get('team') or '').strip()
+        if not raw_team:
+            continue
+        mapped = (team_map or {}).get(raw_team.lower(), raw_team)
+        team = norm(mapped)
+        player = _html.unescape(str(item.get('player') or '').strip())
+        if not team or not player:
+            continue
+        raw_st = str(item.get('status') or '').strip()
+        st_low = raw_st.lower()
+        status = _RW_STATUS.get(st_low)
+        if status is None:
+            status = 'out' if ('out' in st_low or 'ir' in st_low or 'susp' in st_low) else 'doubtful'
+        if status == 'plays':
+            continue
+        injury = _strip(str(item.get('injury') or ''))
+        reason = f'{raw_st} ({injury})' if injury and raw_st else (injury or raw_st or 'injury')
+        row: Dict[str, Any] = {
+            'name': player, 'status': status, 'reason': reason,
+            'source': source, 'url': url,
+        }
+        if item.get('position'):
+            row['position'] = str(item['position']).strip()
+        out.setdefault(team, []).append(row)
+    return out
+
+
+def parse_sportsgambler_injuries(
+    page: str,
+    source: str = 'sportsgambler',
+    url: str = '',
+) -> Dict[str, List[Dict[str, Any]]]:
+    """Parse SportsGambler ``/injuries/<sport>/`` pages (Football, Basketball, Hockey)."""
+    out: Dict[str, List[Dict[str, Any]]] = {}
+    if not page:
+        return out
+    chunks = re.split(r'<h3 class="injuries-title[^"]*"', page)[1:]
+    for ch in chunks:
+        tm = re.search(r'>(.*?)</h3>', ch, re.S)
+        team = norm(_strip(tm.group(1))) if tm else ''
+        if not team:
+            continue
+        rows: List[Dict[str, Any]] = []
+        for row_m in re.finditer(r'class="inj-container"[^>]*>(.*?)</div>', ch, re.S):
+            blk = row_m.group(1)
+            pl = re.search(r'class="inj-player"[^>]*>(.*?)</span>', blk, re.S)
+            if not pl:
+                continue
+            name = _strip(pl.group(1))
+            if not name or name.lower() in ('name', 'player'):
+                continue
+            info_m = re.search(r'class="inj-info"[^>]*>(.*?)</span>', blk, re.S)
+            pos_m = re.search(r'class="inj-position[^"]*"[^>]*>(.*?)</span>', blk, re.S)
+            type_m = re.search(r'class="inj-type\s+([^"]+)"', blk)
+            info = _strip(info_m.group(1)) if info_m else 'injury'
+            pos = _strip(pos_m.group(1)) if pos_m else None
+            tcls = (type_m.group(1).lower() if type_m else '')
+            status = 'doubtful' if ('doubt' in tcls or 'question' in tcls or 'ques' in info.lower()) else 'out'
+            rec: Dict[str, Any] = {
+                'name': name, 'status': status, 'reason': info or 'injury',
+                'source': source, 'url': url,
+            }
+            if pos and pos != '-':
+                rec['position'] = pos
+            rows.append(rec)
+        if rows:
+            out.setdefault(team, []).extend(rows)
+    return out
+
+
+def parse_cbssports_injuries(
+    page: str,
+    source: str = 'cbssports',
+    url: str = '',
+) -> Dict[str, List[Dict[str, Any]]]:
+    """Parse CBS Sports ``/<league>/injuries/`` HTML tables (NBA / NHL)."""
+    out: Dict[str, List[Dict[str, Any]]] = {}
+    if not page:
+        return out
+    sections = re.split(r'<div class="TableBaseWrapper"', page)[1:]
+    for sec in sections:
+        tm = re.search(r'class="TeamName"[^>]*>.*?<a[^>]*>([^<]+)<', sec, re.S)
+        team = norm(_strip(tm.group(1))) if tm else ''
+        if not team:
+            continue
+        rows: List[Dict[str, Any]] = []
+        for tr in re.finditer(r'<tr class="TableBase-bodyTr"[^>]*>(.*?)</tr>', sec, re.S):
+            tds = re.findall(r'<td[^>]*>(.*?)</td>', tr.group(1), re.S)
+            if len(tds) < 4:
+                continue
+            long_name = re.search(r'CellPlayerName--long[^>]*>.*?<a[^>]*>([^<]+)<', tds[0], re.S)
+            name = _strip(long_name.group(1)) if long_name else _strip(tds[0])
+            pos = _strip(tds[1]) if len(tds) > 1 else ''
+            injury = _strip(tds[3]) if len(tds) > 3 else ''
+            st_txt = _strip(tds[4]) if len(tds) > 4 else ''
+            if not name:
+                continue
+            low = st_txt.lower()
+            if 'probable' in low:
+                continue
+            status = 'out' if ('out' in low or 'ir' in low or 'indefinitely' in low or 'expected to be out' in low) else 'doubtful'
+            rec: Dict[str, Any] = {
+                'name': name, 'status': status,
+                'reason': f'{injury} ({st_txt[:90]})'.strip(' ()') or 'injury',
+                'source': source, 'url': url,
+            }
+            if pos:
+                rec['position'] = pos
+            rows.append(rec)
+        if rows:
+            out.setdefault(team, []).extend(rows)
     return out
 
 
@@ -303,6 +482,54 @@ def rotowire_nhl(day: Optional[str] = None) -> Dict[str, List[Dict[str, Any]]]:
         fetch_page('rotowire_nhl', url, s.get('timeout', 10), day) or '', 'rotowire', url))
 
 
+def rotowire_soccer(league_code: str = 'EPL', day: Optional[str] = None) -> Dict[str, List[Dict[str, Any]]]:
+    code = str(league_code or 'EPL').upper()
+    key = f'rotowire_soccer_{code.lower()}'
+    s = _src(key)
+    url = s.get('url') or f'https://www.rotowire.com/soccer/lineups.php?league={code}'
+    return _cached_parse(key, lambda: parse_rotowire(
+        fetch_page(key, url, s.get('timeout', 10), day) or '', 'rotowire', url))
+
+
+def rotowire_mlb(day: Optional[str] = None) -> Dict[str, List[Dict[str, Any]]]:
+    s = _src('rotowire_mlb')
+    url = s.get('url') or 'https://www.rotowire.com/baseball/daily-lineups.php'
+    return _cached_parse('rotowire_mlb', lambda: parse_rotowire(
+        fetch_page('rotowire_mlb', url, s.get('timeout', 10), day) or '', 'rotowire', url))
+
+
+def rotowire_injury_json(
+    key: str,
+    url: str,
+    referer: str,
+    timeout: float = 10,
+    day: Optional[str] = None,
+    team_map: Optional[Dict[str, str]] = None,
+) -> Dict[str, List[Dict[str, Any]]]:
+    def _get():
+        raw = fetch_page(key, url, timeout, day, extra_headers={'Referer': referer})
+        if not raw:
+            return {}
+        try:
+            data = json.loads(raw)
+        except ValueError:
+            return {}
+        return parse_rotowire_injury_json(data, 'rotowire', referer, team_map=team_map)
+    return _cached_parse(key, _get)
+
+
+def sportsgambler_injuries(sport_key: str, url: str, timeout: float = 10, day: Optional[str] = None) -> Dict[str, List[Dict[str, Any]]]:
+    key = f'sportsgambler_{sport_key}'
+    return _cached_parse(key, lambda: parse_sportsgambler_injuries(
+        fetch_page(key, url, timeout, day) or '', 'sportsgambler', url))
+
+
+def cbssports_injuries(league_key: str, url: str, timeout: float = 10, day: Optional[str] = None) -> Dict[str, List[Dict[str, Any]]]:
+    key = f'cbssports_{league_key}'
+    return _cached_parse(key, lambda: parse_cbssports_injuries(
+        fetch_page(key, url, timeout, day) or '', 'cbssports', url))
+
+
 def dailyfaceoff_goalies(day: Optional[str] = None) -> Dict[str, List[Dict[str, Any]]]:
     s = _src('dailyfaceoff_goalies')
     url = s.get('url') or 'https://www.dailyfaceoff.com/starting-goalies'
@@ -352,21 +579,50 @@ def parse_espn_injuries(data: Any, url: str = '') -> Dict[str, List[Dict[str, An
     return out
 
 
-def espn_injuries(path: str, timeout: float = 12, day: Optional[str] = None) -> Dict[str, List[Dict[str, Any]]]:
+def espn_injuries(path: str, timeout: float = 10, day: Optional[str] = None) -> Dict[str, List[Dict[str, Any]]]:
     url = f'https://site.api.espn.com/apis/site/v2/sports/{path}/injuries'
 
     def _get():
         import requests
-        r = requests.get(url, timeout=timeout, headers={'User-Agent': UA})
+        r = requests.get(url, timeout=min(float(timeout or 10), 10.0), headers={'User-Agent': UA})
         _stat(f'espn_http_{r.status_code}')
         return parse_espn_injuries(r.json() if r.status_code == 200 else {}, url)
     return _cached_parse(f'espn_{path}', _get)
 
 
 FETCHERS: Dict[str, Callable[..., Dict[str, List[Dict[str, Any]]]]] = {
-    'espn_injuries': lambda meta, day=None: espn_injuries(meta.get('path'), meta.get('timeout', 12), day),
+    'espn_injuries': lambda meta, day=None: espn_injuries(meta.get('path'), meta.get('timeout', 10), day),
     'rotowire_nba': lambda meta, day=None: rotowire_nba(day),
     'rotowire_nhl': lambda meta, day=None: rotowire_nhl(day),
+    'rotowire_soccer': lambda meta, day=None: rotowire_soccer(meta.get('league_code', 'EPL'), day),
+    'rotowire_mlb': lambda meta, day=None: rotowire_mlb(day),
+    'rotowire_euroleague': lambda meta, day=None: rotowire_injury_json(
+        'rotowire_euroleague',
+        meta.get('url') or 'https://www.rotowire.com/euro/tables/injury-report.php?team=ALL&pos=ALL',
+        'https://www.rotowire.com/euro/injury-report.php',
+        meta.get('timeout', 10),
+        day,
+        team_map=_EUROLEAGUE_TEAMS,
+    ),
+    'rotowire_ncaab': lambda meta, day=None: rotowire_injury_json(
+        'rotowire_ncaab',
+        meta.get('url') or 'https://www.rotowire.com/cbasketball/tables/injury-report.php?team=ALL&pos=ALL',
+        'https://www.rotowire.com/cbasketball/injury-report.php',
+        meta.get('timeout', 10),
+        day,
+    ),
+    'sportsgambler_injuries': lambda meta, day=None: sportsgambler_injuries(
+        meta.get('sport_key', 'football'),
+        meta.get('url', ''),
+        meta.get('timeout', 10),
+        day,
+    ),
+    'cbssports_injuries': lambda meta, day=None: cbssports_injuries(
+        meta.get('league_key', 'nba'),
+        meta.get('url', ''),
+        meta.get('timeout', 10),
+        day,
+    ),
     'dailyfaceoff_goalies': lambda meta, day=None: dailyfaceoff_goalies(day),
     'transfermarkt_injuries': lambda meta, day=None: transfermarkt_injuries(meta.get('league_code'), day),
 }

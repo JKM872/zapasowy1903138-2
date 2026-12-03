@@ -29,6 +29,8 @@ def test_espn_registered_and_matched(monkeypatch):
     monkeypatch.setitem(src._parsed, 'espn_basketball/nba', src.parse_espn_injuries(ESPN))
     for k in [k for k in src._parsed if k.startswith('rotowire')]:
         monkeypatch.setitem(src._parsed, k, {})
+    monkeypatch.setitem(src._parsed, 'rotowire_nba', {})
+    monkeypatch.setitem(src._parsed, 'cbssports_nba', {})
     res = src.rows_for_match('basketball', 'NBA', None, 'Hawks', 'Celtics', '2026-11-20')
     assert 'espn_nba' in res['sources'] and res['home'][0]['name'] == 'Jock Landale' and res['away'] == []
 

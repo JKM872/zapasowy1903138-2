@@ -50,17 +50,68 @@ def test_team_matching_is_strict():
 
 
 def test_registry_routes_by_sport_and_league_and_skips_disabled():
-    assert src.sources_for('basketball', 'NBA') == ['sofascore', 'espn_nba', 'rotowire_nba']   # official report disabled
-    assert src.sources_for('basketball', 'EUR') == ['sofascore']                      # RotoWire EL 404
-    assert src.sources_for('hockey', 'NHL') == ['sofascore', 'espn_nhl', 'rotowire_nhl', 'dailyfaceoff_goalies']
-    assert src.sources_for('football', 'Premier League', 'England') == ['sofascore', 'transfermarkt_gb1']
-    assert src.sources_for('football', 'Premier League', 'Ghana') == ['sofascore']
+    assert src.sources_for('basketball', 'NBA') == ['sofascore', 'espn_nba', 'rotowire_nba', 'cbssports_nba']
+    assert src.sources_for('basketball', 'EUR') == ['sofascore', 'rotowire_euroleague', 'sportsgambler_basketball']
+    assert src.sources_for('basketball', 'NCAA') == ['sofascore', 'rotowire_ncaab', 'sportsgambler_basketball']
+    assert src.sources_for('hockey', 'NHL') == ['sofascore', 'espn_nhl', 'rotowire_nhl', 'dailyfaceoff_goalies', 'cbssports_nhl']
+    assert src.sources_for('football', 'Premier League', 'England') == ['sofascore', 'rotowire_soccer_epl', 'transfermarkt_gb1', 'sportsgambler_football']
+    assert src.sources_for('football', 'Champions League') == ['sofascore', 'rotowire_soccer_ucl', 'sportsgambler_football']
+    assert src.sources_for('football', 'Premier League', 'Ghana') == ['sofascore', 'rotowire_soccer_epl', 'transfermarkt_gb1', 'sportsgambler_football']
+    assert src.sources_for('football', 'Some Local Cup', 'Ghana') == ['sofascore', 'sportsgambler_football']
     assert src.sources_for('volleyball', 'PL1') == ['sofascore']
     reg = src.registry()
     for name, meta in reg['sources'].items():
         assert 'enabled' in meta and 'provides' in meta and 'timeout' in meta, name
         if meta['enabled']:
             assert meta['fetcher'] in src.FETCHERS and meta['timeout'] <= 10, name
+
+
+def test_rotowire_soccer_euroleague_ncaab_sportsgambler_and_cbssports_parsers():
+    soccer_html = '''
+    <div class="lineup is-soccer">
+      <div class="lineup__mteam is-home">Tottenham Hotspur<span class="lineup__wl"></span></div>
+      <div class="lineup__mteam is-visit">Fulham<span class="lineup__wl"></span></div>
+      <ul class="lineup__list is-home">
+        <li class="lineup__status is-confirmed">Confirmed Lineup</li>
+        <li class="lineup__player"><div class="lineup__pos">GK</div><a title="Antonin Kinsky">A. Kinsky</a></li>
+        <li class="lineup__title is-middle">INJURIES</li>
+        <li class="lineup__player"><a title="James Maddison">J. Maddison</a><span class="lineup__inj">OUT</span></li>
+      </ul>
+      <ul class="lineup__list is-visit">
+        <li class="lineup__status is-expected">Expected</li>
+        <li class="lineup__player"><a title="Bernd Leno">B. Leno</a></li>
+      </ul>
+    </div>'''
+    soc = src.parse_rotowire(soccer_html, 'rotowire')
+    assert 'tottenham hotspur' in soc and 'fulham' in soc
+    spurs = {r['name']: r for r in soc['tottenham hotspur']}
+    assert spurs['Antonin Kinsky']['status'] == 'plays' and spurs['Antonin Kinsky']['position'] == 'GK'
+    assert spurs['James Maddison']['status'] == 'out'
+
+    euro = src.parse_rotowire_injury_json(
+        [{'player': 'Alberto Abalde', 'team': 'RMB', 'position': 'F', 'injury': 'Foot', 'status': 'OUT'}],
+        team_map=src._EUROLEAGUE_TEAMS,
+    )
+    assert 'real madrid' in euro and euro['real madrid'][0]['status'] == 'out'
+
+    sg_html = '''
+    <h3 class="injuries-title">Arsenal</h3>
+    <div class="inj-container"><span class="inj-player">Name</span><span class="inj-info">Info</span></div>
+    <div class="inj-container"><span class="inj-type injury-plus"></span><span class="inj-player">Bukayo Saka</span><span class="inj-position">F</span><span class="inj-info">Thigh</span></div>
+    '''
+    sg = src.parse_sportsgambler_injuries(sg_html)
+    assert 'arsenal' in sg and len(sg['arsenal']) == 1 and sg['arsenal'][0]['name'] == 'Bukayo Saka'
+
+    cbs_html = '''
+    <div class="TableBaseWrapper">
+      <span class="TeamName"><a href="/nba/teams/ATL/">Atlanta</a></span>
+      <tr class="TableBase-bodyTr">
+        <td><span class="CellPlayerName--long"><a href="#">Trae Young</a></span></td>
+        <td>PG</td><td>Dec 3</td><td>Achilles</td><td>Expected to be out</td>
+      </tr>
+    </div>'''
+    cbs = src.parse_cbssports_injuries(cbs_html)
+    assert 'atlanta' in cbs and cbs['atlanta'][0]['name'] == 'Trae Young' and cbs['atlanta'][0]['status'] == 'out'
 
 
 @pytest.fixture
@@ -107,6 +158,7 @@ def test_rows_for_match_uses_cached_page(monkeypatch, tmp_path):
     shutil.copy(os.path.join(FIX, 'rotowire_nba.html'), tmp_path / 'avail_src_rotowire_nba_2026-11-19.html')
     src._parsed.clear()
     src._parsed['espn_basketball/nba'] = {}   # no network in tests
+    src._parsed['cbssports_nba'] = {}
     res = src.rows_for_match('basketball', 'NBA', '', 'Milwaukee Bucks', 'Portland Trail Blazers', '2026-11-19')
     assert res['sources'] == ['rotowire_nba']
     assert any(r['name'] == 'Ja Morant' and r['status'] == 'out' for r in res['away'])
