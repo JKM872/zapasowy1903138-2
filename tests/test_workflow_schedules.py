@@ -38,3 +38,13 @@ def test_schedule_strings_match_crons():
             assert m.group(1) in crons, f'{os.path.basename(path)}: {m.group(1)}'
         for m in re.finditer(r"^\s*'([^']+)'\) MODE=", text, re.M):
             assert m.group(1) in crons, f'{os.path.basename(path)}: {m.group(1)}'
+
+
+def test_no_secrets_in_if_expressions():
+    """GitHub Actions rejects `secrets.*` inside step/job `if:` with immediate startup failure."""
+    for path in FILES:
+        text, _ = _load(path)
+        for i, line in enumerate(text.splitlines(), 1):
+            assert not re.search(r'^\s*if:.*\bsecrets\.', line), (
+                f'{os.path.basename(path)}:{i} uses secrets.* inside if: (causes GitHub startup failure)'
+            )

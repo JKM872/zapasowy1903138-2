@@ -91,10 +91,16 @@ jobs:
           PYTHONIOENCODING: utf-8
         run: python -u tools/top_picks.py "$DAY" --fanvote
       - name: Commit TOP json + Encrypted Pro Vault
+        id: commit_top
         if: always()
         env:
           PICKLY_DATA_KEY: ${{ secrets.PICKLY_DATA_KEY }}
         run: |
+          if [ -n "$PICKLY_DATA_KEY" ]; then
+            echo "vault_active=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "vault_active=false" >> "$GITHUB_OUTPUT"
+          fi
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           # Odds snapshot of our picks from files this run wrote (no page loads);
@@ -148,7 +154,7 @@ jobs:
           git stash pop -q || true
           [ "$ok" = 1 ] || exit 1
       - uses: actions/upload-artifact@v7
-        if: ${{ secrets.PICKLY_DATA_KEY == '' }}
+        if: steps.commit_top.outputs.vault_active != 'true'
         with:
           name: TOP-${{ github.run_id }}
           path: results/TOP.xlsx

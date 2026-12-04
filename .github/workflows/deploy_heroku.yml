@@ -23,6 +23,18 @@ name: Deploy to Heroku (refresh site data)
 # committed since the last one, whichever workflow wrote it.
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'api_server.py'
+      - 'api_security.py'
+      - '*_feed.py'
+      - 'auth_middleware.py'
+      - 'subscription_store.py'
+      - 'team_logo_resolver.py'
+      - 'tools/pro_vault.py'
+      - 'requirements.txt'
+      - '.github/workflows/deploy_heroku.yml'
   schedule:
     # Refresh live Heroku dyno every 3 hours right after scrapers, dropping odds & totals finish
     - cron: '47 2,5,8,11,14,17,20,23 * * *'
