@@ -4,7 +4,8 @@
 'use client'
 
 import { useState } from 'react'
-import { MatchList } from '@/components/match/MatchList'
+import { MatchList, applyLocalFilters } from '@/components/match/MatchList'
+import { useFilterStore } from '@/store/filterStore'
 import { MatchDetails } from '@/components/match/MatchDetails'
 import { EventsShell } from '@/components/layout/EventsShell'
 import { SportTabs } from '@/components/navigation/SportTabs'
@@ -23,8 +24,10 @@ export default function HomePage() {
   const [selectedMatch, setSelectedMatch] = useState<Match | null>(null)
 
   const basketCount = useBasketStore(s => s.items.length)
+  const filters = useFilterStore()
 
   const matches = data?.data ?? []
+  const filteredCount = applyLocalFilters(matches, filters).length
   const sportCounts = data?.sportCounts ?? {}
 
   return (
@@ -37,7 +40,7 @@ export default function HomePage() {
 
       <div className="border-b border-border bg-card">
         <div className="mx-auto max-w-[1700px] px-2 py-1.5 sm:px-4">
-          <CompactFilters />
+          <CompactFilters matchCount={filteredCount} />
         </div>
       </div>
 

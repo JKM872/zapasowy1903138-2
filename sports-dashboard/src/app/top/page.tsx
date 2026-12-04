@@ -75,6 +75,90 @@ function StatusBadge({ pick }: { pick: TopPick }) {
   )
 }
 
+/** Direct 2-column Pro (Grade A) vs Free (Grade B+C) bankroll head-to-head banner */
+function PlanComparisonBanner({
+  pro,
+  free,
+  isSubscriber,
+  onSelectGrade,
+}: {
+  pro?: TopSummary
+  free?: TopSummary
+  isSubscriber: boolean
+  onSelectGrade: (g: GradeView) => void
+}) {
+  if (!pro || !free || (pro.settled === 0 && free.settled === 0)) return null
+  const proFinal = pro.bankroll?.final ?? (pro.bankroll?.points?.length ? pro.bankroll.points[pro.bankroll.points.length - 1].value : null)
+  const freeFinal = free.bankroll?.final ?? (free.bankroll?.points?.length ? free.bankroll.points[free.bankroll.points.length - 1].value : null)
+
+  return (
+    <div className="grid gap-3 md:grid-cols-2">
+      <Card
+        onClick={() => onSelectGrade('A')}
+        className="cursor-pointer border-emerald-500/40 bg-emerald-500/[0.04] transition-all hover:border-emerald-500/70"
+      >
+        <CardContent className="p-4 space-y-2">
+          <div className="flex items-center justify-between gap-2">
+            <span className="flex items-center gap-1.5 font-bold text-sm">
+              <Crown className="h-4 w-4 text-amber-500" />
+              Pickly Pro Bankroll (Grade A)
+            </span>
+            {!isSubscriber && (
+              <Button asChild size="sm" className="h-7 px-2.5 text-xs" onClick={(e) => e.stopPropagation()}>
+                <Link href="/pricing">Unlock Pro · $6.99/wk</Link>
+              </Button>
+            )}
+          </div>
+          <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1 tabular-nums">
+            <span className={cn('text-2xl font-bold', (pro.roi ?? 0) >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-red-600')}>
+              {fmtPct(pro.roi, true)} ROI
+            </span>
+            <span className="text-sm font-mono font-semibold text-emerald-600 dark:text-emerald-400">
+              {fmtUnits(pro.profitUnits)}
+            </span>
+            <span className="text-xs text-muted-foreground">
+              Hit <b>{fmtPct(pro.hitRate)}</b> · {pro.settled} settled
+            </span>
+          </div>
+          <p className="text-xs text-muted-foreground tabular-nums">
+            100u bankroll → <b className="text-foreground">{proFinal != null ? `${proFinal.toFixed(2)}u` : '—'}</b>
+            {pro.bankroll?.maxDrawdownPct != null && <> · max drawdown <b className="text-foreground">{pro.bankroll.maxDrawdownPct.toFixed(1)}%</b></>}
+          </p>
+        </CardContent>
+      </Card>
+
+      <Card
+        onClick={() => onSelectGrade('B')}
+        className="cursor-pointer border-border bg-card transition-all hover:border-primary/40"
+      >
+        <CardContent className="p-4 space-y-2">
+          <div className="flex items-center justify-between gap-2">
+            <span className="font-bold text-sm text-muted-foreground">
+              Free Plan Bankroll (Grade B + C)
+            </span>
+            <Badge variant="secondary" className="text-[10px]">Public Free Tier</Badge>
+          </div>
+          <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1 tabular-nums">
+            <span className={cn('text-2xl font-bold', (free.roi ?? 0) >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-red-600 dark:text-red-400')}>
+              {fmtPct(free.roi, true)} ROI
+            </span>
+            <span className={cn('text-sm font-mono font-semibold', (free.profitUnits ?? 0) >= 0 ? 'text-emerald-600' : 'text-red-600 dark:text-red-400')}>
+              {fmtUnits(free.profitUnits)}
+            </span>
+            <span className="text-xs text-muted-foreground">
+              Hit <b>{fmtPct(free.hitRate)}</b> · {free.settled} settled
+            </span>
+          </div>
+          <p className="text-xs text-muted-foreground tabular-nums">
+            100u bankroll → <b className="text-foreground">{freeFinal != null ? `${freeFinal.toFixed(2)}u` : '—'}</b>
+            {free.bankroll?.maxDrawdownPct != null && <> · max drawdown <b className="text-foreground">{free.bankroll.maxDrawdownPct.toFixed(1)}%</b></>}
+          </p>
+        </CardContent>
+      </Card>
+    </div>
+  )
+}
+
 /** 4-column interactive comparison strip so free visitors can audit every grade's bankroll & ROI */
 function GradeBankrollSelector({
   byGrade,
@@ -312,6 +396,15 @@ export default function TopPage() {
 
       {data && activeSummary && (
         <>
+          {data.byPlan && (
+            <PlanComparisonBanner
+              pro={data.byPlan.pro?.summary}
+              free={data.byPlan.free?.summary}
+              isSubscriber={data.isSubscriber}
+              onSelectGrade={setGradeView}
+            />
+          )}
+
           {data.byGrade && (
             <GradeBankrollSelector
               byGrade={data.byGrade}

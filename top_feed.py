@@ -621,11 +621,24 @@ def load_top(results_dir: str = RESULTS_DIR, store_path: str = STORE_PATH,
                         lbg[g] += 1
         day_obj['lockedByGrade'] = lbg
 
+    # Also compute direct 2-tier Pro (Grade A) vs Free (Grade B+C) bankroll comparison
+    pro_picks = [p for p in everything if str(p.get('grade') or '').upper() == 'A']
+    free_picks = [p for p in everything if str(p.get('grade') or '').upper() in ('B', 'C')]
+    pro_sum = _summary(pro_picks)
+    pro_sum['bankroll'] = _bankroll(pro_picks)
+    free_sum = _summary(free_picks)
+    free_sum['bankroll'] = _bankroll(free_picks)
+    by_plan = {
+        'pro': {'summary': pro_sum},
+        'free': {'summary': free_sum},
+    }
+
     return {
         'days': days,
         'todayStatus': _today_status(results_dir, now.date().isoformat(), remote),
         'summary': summary,
         'bySport': {s: _summary(v) for s, v in sorted(by_sport.items(), key=lambda kv: -len(kv[1]))},
         'byGrade': by_grade,
+        'byPlan': by_plan,
         'isSubscriber': is_subscriber,
     }

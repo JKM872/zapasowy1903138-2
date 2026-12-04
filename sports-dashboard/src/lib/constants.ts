@@ -149,10 +149,11 @@ export function getConfidenceTier(confidence: number) {
 // Quick filter presets
 // ---------------------------------------------------------------------------
 export const QUICK_FILTERS = [
-  { label: 'Top confidence'   , action: { minConfidence: 85, hasPredictions: true } },
-  { label: 'With odds',         action: { hasOdds: true, hasPredictions: true }     },
-  { label: 'Today',             action: { date: 'today' as const }                  },
-  { label: 'Tomorrow',          action: { date: 'tomorrow' as const }               },
+  { id: 'top-conf',   label: 'Top confidence', action: { minConfidence: 70, hasPredictions: true } },
+  { id: 'model-picks', label: 'Model picks',   action: { geminiRecommendation: 'HIGH' as const, hasPredictions: true } },
+  { id: 'with-odds',  label: 'With odds',      action: { hasOdds: true } },
+  { id: 'today',      label: 'Today',          action: { date: 'today' as const } },
+  { id: 'tomorrow',   label: 'Tomorrow',       action: { date: 'tomorrow' as const } },
 ]
 
 // ---------------------------------------------------------------------------

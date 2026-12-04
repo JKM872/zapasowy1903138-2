@@ -19,16 +19,47 @@ interface Props {
   onSelect?: (match: Match) => void
 }
 
-function applyLocalFilters(matches: Match[], filters: ReturnType<typeof useFilterStore.getState>): Match[] {
-  let result = matches
+/** Unified model confidence percentage (0..100) across Gemini, Scoring, Forebet & AI Consensus. */
+export function getMatchConfidence(m: Match): number {
+  const aiConf = m.aiPrediction && m.aiPrediction.dataQuality > 0
+    ? (m.aiPrediction.compositeConfidence ?? 0)
+    : 0
+  return Math.max(
+    m.gemini?.confidence ?? 0,
+    m.confidence ?? 0,
+    m.scoring?.prob ?? 0,
+    m.forebet?.probability ?? 0,
+    aiConf,
+  )
+}
 
-  // Gemini recommendation filter
+/** True when a match is a qualified Pickly Model Pick (Grade A/B, +EV scoring pick, or Gemini HIGH). */
+export function isModelPick(m: Match): boolean {
+  if (m.gemini?.recommendation === 'HIGH') return true
+  const grade = (m.predictionGrade ?? '').toUpperCase()
+  if (grade === 'A' || grade === 'B') return true
+  if (m.scoring?.pick && (m.scoring.ev ?? 0) > 0) return true
+  return false
+}
+
+export function applyLocalFilters(
+  matches: Match[],
+  filters: ReturnType<typeof useFilterStore.getState>,
+): Match[] {
+  // Always work on a shallow copy so React Query's cached array is never mutated in place.
+  let result = [...matches]
+
+  // "Model picks" filter (mapped via geminiRecommendation === 'HIGH')
   if (filters.geminiRecommendation && filters.geminiRecommendation !== 'all') {
-    result = result.filter((m) => m.gemini?.recommendation === filters.geminiRecommendation)
+    if (filters.geminiRecommendation === 'HIGH') {
+      result = result.filter(isModelPick)
+    } else {
+      result = result.filter((m) => m.gemini?.recommendation === filters.geminiRecommendation)
+    }
   }
 
   if (filters.minConfidence > 0) {
-    result = result.filter((m) => (m.gemini?.confidence ?? m.confidence ?? m.forebet?.probability ?? 0) >= filters.minConfidence)
+    result = result.filter((m) => getMatchConfidence(m) >= filters.minConfidence)
   }
   if (filters.league) {
     result = result.filter((m) => m.league === filters.league)
@@ -37,36 +68,43 @@ function applyLocalFilters(matches: Match[], filters: ReturnType<typeof useFilte
     result = result.filter((m) => m.odds?.home != null || m.odds?.away != null)
   }
   if (filters.hasPredictions) {
-    result = result.filter((m) => m.scoring?.pick != null || m.forebet?.prediction != null || m.sofascore?.home != null)
+    result = result.filter(
+      (m) =>
+        m.scoring?.pick != null ||
+        m.forebet?.prediction != null ||
+        m.sofascore?.home != null ||
+        m.predictionGrade != null,
+    )
   }
   if (filters.hasSofascore) {
     result = result.filter((m) => m.sofascore?.home != null)
   }
   if (filters.search) {
-    const q = filters.search.toLowerCase()
-    result = result.filter(
-      (m) =>
-        m.homeTeam.toLowerCase().includes(q) ||
-        m.awayTeam.toLowerCase().includes(q) ||
-        (m.league?.toLowerCase().includes(q) ?? false),
-    )
+    const q = filters.search.toLowerCase().trim()
+    if (q) {
+      result = result.filter(
+        (m) =>
+          m.homeTeam.toLowerCase().includes(q) ||
+          m.awayTeam.toLowerCase().includes(q) ||
+          (m.league?.toLowerCase().includes(q) ?? false) ||
+          m.sport.toLowerCase().includes(q),
+      )
+    }
   }
 
-  // Sort – HIGH recommendations first, then by selected sort
-  const recOrder: Record<string, number> = { HIGH: 0, MEDIUM: 1, LOW: 2 }
+  // Sort strictly according to the user's selected sortBy & sortOrder
+  const dir = filters.sortOrder === 'desc' ? -1 : 1
   result.sort((a, b) => {
-    // Recommendation priority first
-    const recA = recOrder[a.gemini?.recommendation ?? ''] ?? 3
-    const recB = recOrder[b.gemini?.recommendation ?? ''] ?? 3
-    if (recA !== recB) return recA - recB
-
     let cmp = 0
-    const confA = a.gemini?.confidence ?? a.confidence ?? a.forebet?.probability ?? 0
-    const confB = b.gemini?.confidence ?? b.confidence ?? b.forebet?.probability ?? 0
-    if (filters.sortBy === 'confidence') cmp = confB - confA
-    else if (filters.sortBy === 'sport') cmp = a.sport.localeCompare(b.sport)
-    else cmp = (a.time ?? '').localeCompare(b.time ?? '')
-    return filters.sortOrder === 'desc' ? -cmp : cmp
+    if (filters.sortBy === 'confidence') {
+      // Higher confidence first in 'asc' (default) and reversed when toggled
+      cmp = getMatchConfidence(b) - getMatchConfidence(a)
+    } else if (filters.sortBy === 'sport') {
+      cmp = a.sport.localeCompare(b.sport) || (a.time ?? '').localeCompare(b.time ?? '')
+    } else {
+      cmp = (a.time ?? '99:99').localeCompare(b.time ?? '99:99')
+    }
+    return cmp * dir
   })
 
   return result
@@ -92,8 +130,6 @@ function promoteFollowed(
     return 2
   }
 
-  // A stable sort keeps live-first and the rest of the existing ordering intact
-  // within each tier.
   return groups
     .map((group, index) => ({ group, index, tier: rank(group) }))
     .sort((a, b) => a.tier - b.tier || a.index - b.index)
@@ -151,22 +187,42 @@ export function MatchList({ matches, liveScores, isLoading, onSelect }: Props) {
   if (filtered.length === 0) {
     return (
       <EmptyState
-        title="No events"
-        description="Change the filters or pick another day."
+        title="No events match these filters"
+        description="Try clearing a filter, lowering Min confidence, or picking another day."
       />
     )
   }
 
-  // Group matches by league, then lead with what this reader follows. A
-  // newcomer meets 670 events in time order, which says nothing about what is
-  // worth their attention; the questionnaire's answers reorder the board rather
-  // than filter it, so nothing is hidden.
+  // Group matches by league, honoring the user's chosen sortBy & sortOrder!
   const grouped = groupMatchesByLeague(filtered)
-  const sortedGroups = promoteFollowed(
-    sortLeagueGroups(grouped, liveMatchIds),
-    followedSports,
-    followedLeagues,
-  )
+  const dir = filters.sortOrder === 'desc' ? -1 : 1
+  let sortedGroups: [string, Match[]][]
+
+  if (filters.sortBy === 'confidence') {
+    sortedGroups = Object.entries(grouped).sort(([, a], [, b]) => {
+      const maxA = Math.max(...a.map(getMatchConfidence))
+      const maxB = Math.max(...b.map(getMatchConfidence))
+      return (maxB - maxA) * dir
+    })
+  } else if (filters.sortBy === 'sport') {
+    sortedGroups = Object.entries(grouped).sort(([la, a], [lb, b]) => {
+      const spA = a[0]?.sport ?? ''
+      const spB = b[0]?.sport ?? ''
+      return (spA.localeCompare(spB) || la.localeCompare(lb)) * dir
+    })
+  } else if (filters.sortOrder === 'desc') {
+    sortedGroups = Object.entries(grouped).sort(([, a], [, b]) => {
+      const tA = a[0]?.time ?? ''
+      const tB = b[0]?.time ?? ''
+      return tB.localeCompare(tA)
+    })
+  } else {
+    sortedGroups = promoteFollowed(
+      sortLeagueGroups(grouped, liveMatchIds),
+      followedSports,
+      followedLeagues,
+    )
+  }
 
   return (
     <div className="overflow-hidden rounded-md border border-border bg-card">

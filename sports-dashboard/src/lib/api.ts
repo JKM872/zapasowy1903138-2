@@ -618,6 +618,10 @@ export interface TopResponse {
   summary: TopSummary
   bySport: Record<string, TopSummary>
   byGrade?: Record<string, TopGradeBucket>
+  byPlan?: {
+    pro?: { summary: TopSummary }
+    free?: { summary: TopSummary }
+  }
   days: TopDay[]
 }
 

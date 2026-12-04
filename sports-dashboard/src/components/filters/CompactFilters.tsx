@@ -3,6 +3,7 @@
 // ============================================================================
 'use client'
 
+import { useState } from 'react'
 import {
   Search,
   SlidersHorizontal,
@@ -33,7 +34,7 @@ const QUICK_CHIPS = [
     label: 'With odds',
     icon: CircleDollarSign,
     activeColor: 'bg-primary/15 text-primary border-primary/40',
-    filter: { hasOdds: true },
+    filter: { hasOdds: true, hasPredictions: false },
     clear: { hasOdds: false },
     check: (f: ReturnType<typeof useFilterStore.getState>) =>
       f.hasOdds && !f.hasPredictions,
@@ -63,10 +64,10 @@ const QUICK_CHIPS = [
     label: 'High confidence',
     icon: Target,
     activeColor: 'bg-blue-500/15 text-blue-700 dark:text-blue-400 border-blue-300/50',
-    filter: { minConfidence: 75, hasPredictions: true },
+    filter: { minConfidence: 70, hasPredictions: true },
     clear: { minConfidence: 0, hasPredictions: false },
     check: (f: ReturnType<typeof useFilterStore.getState>) =>
-      f.minConfidence >= 75,
+      f.minConfidence >= 70,
   },
 ]
 
@@ -76,8 +77,9 @@ const SORT_OPTIONS = [
   { label: 'Sport', value: 'sport' as const },
 ]
 
-export function CompactFilters() {
+export function CompactFilters({ matchCount }: { matchCount?: number }) {
   const filters = useFilterStore()
+  const [sheetOpen, setSheetOpen] = useState(false)
 
   const toggleChip = (chip: typeof QUICK_CHIPS[number]) => {
     const isActive = chip.check(filters)
@@ -129,17 +131,25 @@ export function CompactFilters() {
               {SORT_OPTIONS.map((opt) => (
                 <DropdownMenuItem
                   key={opt.value}
-                  onClick={() => filters.setSortBy(opt.value)}
-                  className={cn(filters.sortBy === opt.value && 'font-bold')}
+                  onClick={() => {
+                    if (filters.sortBy === opt.value) filters.toggleSortOrder()
+                    else filters.setSortBy(opt.value)
+                  }}
+                  className={cn('justify-between gap-2', filters.sortBy === opt.value && 'font-bold')}
                 >
-                  {opt.label}
+                  <span>{opt.label}</span>
+                  {filters.sortBy === opt.value && (
+                    <span className="text-[10px] text-muted-foreground uppercase">
+                      {filters.sortOrder}
+                    </span>
+                  )}
                 </DropdownMenuItem>
               ))}
             </DropdownMenuContent>
           </DropdownMenu>
 
           {/* More filters (opens sheet with full FilterBar) */}
-          <Sheet>
+          <Sheet open={sheetOpen} onOpenChange={setSheetOpen}>
             <SheetTrigger asChild>
               <Button variant="ghost" size="sm" className="relative h-8 gap-1 px-2 text-xs shrink-0" aria-label="All filters">
                 <SlidersHorizontal className="h-3.5 w-3.5" />
@@ -151,12 +161,16 @@ export function CompactFilters() {
                 )}
               </Button>
             </SheetTrigger>
-            <SheetContent side="right" className="w-[320px] sm:w-[380px] overflow-y-auto">
-              <SheetHeader>
+            <SheetContent side="right" className="w-[330px] sm:w-[400px] overflow-y-auto px-4">
+              <SheetHeader className="pb-2">
                 <SheetTitle>Filters</SheetTitle>
               </SheetHeader>
-              <div className="mt-4">
-                <FilterBar />
+              <div className="mt-2">
+                <FilterBar
+                  embedded
+                  onClose={() => setSheetOpen(false)}
+                  matchCount={matchCount}
+                />
               </div>
             </SheetContent>
           </Sheet>
