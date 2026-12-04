@@ -732,7 +732,10 @@ def mail_only(day: str, force: bool = False) -> bool:
     analyst = None
     if budget_left() >= ANALYST_BUDGET_S and merged:
         analyst = run_analyst(day, merged)
-    ok = send_email(merged, day, attach=os.path.join(ROOT, 'results', 'TOP.xlsx'),
+    xlsx_p = os.path.join(ROOT, 'results', 'TOP.xlsx')
+    if not os.path.exists(xlsx_p):
+        write_excel(day)
+    ok = send_email(merged, day, attach=xlsx_p,
                     new_count=len(new), analyst=analyst,
                     subject_suffix=' — wysyłka ręczna' if force else '')
     if ok:
