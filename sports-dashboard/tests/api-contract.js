@@ -32,7 +32,13 @@ function section(title) {
 
 async function get(path) {
   try {
-    return await fetch(`${API_BASE}${path}`)
+    const headers = {
+      'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36',
+    }
+    if (process.env.PICKLY_INTERNAL_KEY) {
+      headers['X-Pickly-Internal-Key'] = process.env.PICKLY_INTERNAL_KEY
+    }
+    return await fetch(`${API_BASE}${path}`, { headers })
   } catch (err) {
     throw new Error(`Failed to connect: ${err.message}`)
   }

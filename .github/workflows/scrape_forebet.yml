@@ -85,7 +85,7 @@ jobs:
 
     strategy:
       fail-fast: false
-      max-parallel: 4
+      max-parallel: 8
       matrix:
         sport:
           - football
@@ -452,3 +452,20 @@ jobs:
               exit 1
             fi
           fi
+
+      - name: Deploy to Heroku (instant site refresh)
+        if: always()
+        env:
+          HEROKU_API_KEY: ${{ secrets.HEROKU_API_KEY }}
+        run: |
+          if [ -z "$HEROKU_API_KEY" ]; then
+            echo "⚠️ HEROKU_API_KEY not set — skipping Heroku deploy"
+            exit 0
+          fi
+          curl -s -X POST https://api.heroku.com/apps/pickly/builds \
+            -d '{"source_blob":{"url":"https://github.com/JKM872/zapasowy1903138-2/tarball/main"}}' \
+            -H "Content-Type: application/json" \
+            -H "Accept: application/vnd.heroku+json; version=3" \
+            -H "Authorization: Bearer $HEROKU_API_KEY" \
+            && echo "✅ Heroku build triggered after Forebet commit" \
+            || echo "⚠️ Heroku deploy failed (non-critical)"

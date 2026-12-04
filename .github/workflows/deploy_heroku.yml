@@ -35,6 +35,14 @@ on:
       - 'tools/pro_vault.py'
       - 'requirements.txt'
       - '.github/workflows/deploy_heroku.yml'
+  workflow_run:
+    workflows:
+      - 'Forebet Scraper Pipeline (Forebet-first)'
+      - 'Sports Scraper Pipeline'
+      - 'Sports Scraper Pipeline - AWAY FOCUS'
+      - 'OddsSafari Dropping Odds Pipeline'
+      - 'Over/Under, BTTS & Sets O/U Pipeline (Pinnacle + LiveSport + Forebet)'
+    types: [completed]
   schedule:
     # Refresh live Heroku dyno every 3 hours right after scrapers, dropping odds & totals finish
     - cron: '47 2,5,8,11,14,17,20,23 * * *'
