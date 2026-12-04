@@ -16,8 +16,10 @@ from __future__ import annotations
 import copy
 import json
 import os
+import time
+import urllib.request
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Tuple
 
 from tools import pro_vault
 
@@ -25,6 +27,9 @@ ROOT = Path(__file__).resolve().parent
 DATA_PATH = ROOT / 'outputs' / 'totals_btts.json'
 VAULT_PATH = ROOT / 'outputs' / 'vault' / 'totals_btts.enc'
 REMOTE_VAULT_URL = 'https://raw.githubusercontent.com/JKM872/zapasowy1903138-2/main/outputs/vault/totals_btts.enc'
+REMOTE_PUBLIC_URL = 'https://raw.githubusercontent.com/JKM872/zapasowy1903138-2/main/outputs/totals_btts.json'
+_REMOTE_TTL_S = 120
+_REMOTE_CACHE: Dict[str, Tuple[float, Any]] = {}
 FREE_PREVIEW_ROWS = 3
 
 
@@ -91,6 +96,20 @@ def _load_raw_store(path: Path) -> Optional[Dict[str, Any]]:
         )
         if isinstance(dec, dict) and isinstance(dec.get('days'), list):
             return dec
+    if use_remote:
+        now = time.monotonic()
+        cached = _REMOTE_CACHE.get(REMOTE_PUBLIC_URL)
+        if cached and now - cached[0] < _REMOTE_TTL_S:
+            return cached[1]
+        try:
+            req = urllib.request.Request(REMOTE_PUBLIC_URL, headers={'User-Agent': 'pickly-totals/1'})
+            with urllib.request.urlopen(req, timeout=4) as resp:
+                data = json.loads(resp.read().decode('utf-8'))
+            if isinstance(data, dict) and isinstance(data.get('days'), list):
+                _REMOTE_CACHE[REMOTE_PUBLIC_URL] = (now, data)
+                return data
+        except Exception:
+            pass
     if not path.exists():
         return None
     try:

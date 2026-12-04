@@ -11,7 +11,9 @@ on:
     # Every 6 hours after Forebet & Dropping Odds finish (04:47, 10:47, 16:47, 22:47 CET)
     - cron: '47 3,9,15,21 * * *'
   workflow_run:
-    workflows: ['Forebet Scraper Pipeline (Forebet-first)']
+    workflows:
+      - 'Forebet Scraper Pipeline (Forebet-first)'
+      - 'Sports Scraper Pipeline'
     types: [completed]
   workflow_dispatch:
     inputs:
