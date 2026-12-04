@@ -1375,6 +1375,10 @@ def build_day(
     }
 
 
+def _vault_path_for(output_path: Path) -> Path:
+    return output_path.parent / 'vault' / (output_path.stem + '.enc')
+
+
 def update_store(
     day: str,
     *,
@@ -1382,9 +1386,15 @@ def update_store(
     max_ls_odds: int = 120,
     with_lineups: bool = True,
 ) -> Dict[str, Any]:
-    """Run daily totals/BTTS analysis, settle past days, compute public record, save JSON."""
+    """Run daily totals/BTTS analysis, settle past days, compute public record, save JSON (+ encrypted Pro vault)."""
+    from tools import pro_vault
+
+    vault_p = _vault_path_for(output_path)
     existing: Dict[str, Any] = {'days': []}
-    if output_path.exists():
+    dec = pro_vault.read_vault(vault_p)
+    if isinstance(dec, dict) and isinstance(dec.get('days'), list):
+        existing = dec
+    elif output_path.exists():
         try:
             existing = json.loads(output_path.read_text(encoding='utf-8'))
         except Exception:
@@ -1423,9 +1433,16 @@ def update_store(
     store['settledThisRun'] = settled_now
 
     output_path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = output_path.with_suffix('.tmp')
-    tmp.write_text(json.dumps(store, ensure_ascii=False, indent=2), encoding='utf-8')
-    os.replace(tmp, output_path)
+    if pro_vault.is_vault_active():
+        pro_vault.write_vault(vault_p, store)
+        public_store = pro_vault.redact_totals_store_for_public(store)
+        tmp = output_path.with_suffix('.tmp')
+        tmp.write_text(json.dumps(public_store, ensure_ascii=False, indent=2), encoding='utf-8')
+        os.replace(tmp, output_path)
+    else:
+        tmp = output_path.with_suffix('.tmp')
+        tmp.write_text(json.dumps(store, ensure_ascii=False, indent=2), encoding='utf-8')
+        os.replace(tmp, output_path)
     return store
 
 

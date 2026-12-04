@@ -116,19 +116,33 @@ export function Header() {
         {/* Spacer */}
         <div className="min-w-0 flex-1" />
 
+        {/* Live status pulse (dynamic SaaS feel on desktop) */}
+        <div
+          className="hidden 2xl:flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 text-[11px] font-medium text-emerald-500"
+          title="Automated pipelines refresh matches, odds & line-ups every 3–6 hours"
+        >
+          <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-500" />
+          Live Feed
+        </div>
+
         {/* Watchlist (saved interesting matches) */}
         <WatchlistDrawer />
 
         {/* Premium / Upgrade */}
         <Link href="/pricing" className="shrink-0">
           <Button
-            variant={isSubscriber ? 'ghost' : 'default'}
+            variant={isSubscriber ? 'outline' : 'default'}
             size="sm"
-            className={cn('shrink-0 gap-1.5', isSubscriber && 'text-amber-500')}
-            title={isSubscriber ? 'Premium active' : 'Unlock Grade A'}
+            className={cn(
+              'shrink-0 gap-1.5 transition-all',
+              isSubscriber
+                ? 'border-amber-500/40 bg-amber-500/10 text-amber-500 hover:bg-amber-500/20'
+                : 'bg-gradient-to-r from-emerald-600 to-teal-500 text-white shadow-xs hover:from-emerald-500 hover:to-teal-400',
+            )}
+            title={isSubscriber ? 'Pickly Pro active' : 'Unlock Grade A, Smart Money & Full Tables'}
           >
             <Crown className="h-3.5 w-3.5" />
-            <span className="hidden sm:inline">{isSubscriber ? 'Premium' : 'Get Premium'}</span>
+            <span className="hidden sm:inline">{isSubscriber ? 'Pro Active' : 'Go Pro'}</span>
           </Button>
         </Link>
 

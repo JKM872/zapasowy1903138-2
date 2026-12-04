@@ -83,12 +83,17 @@ jobs:
           GEMINI_API_KEYS: ${{ secrets.GEMINI_API_KEYS }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          PICKLY_DATA_KEY: ${{ secrets.PICKLY_DATA_KEY }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
           AI_ANALYST_FINAL_MODEL: gemini-4-argon
           TOP_BUILD_BUDGET_S: '1500'
           PYTHONIOENCODING: utf-8
         run: python -u tools/top_picks.py "$DAY" --fanvote
-      - name: Commit TOP json + Excel
+      - name: Commit TOP json + Encrypted Pro Vault
         if: always()
+        env:
+          PICKLY_DATA_KEY: ${{ secrets.PICKLY_DATA_KEY }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
@@ -96,7 +101,14 @@ jobs:
           # odds_movement.py uses first vs latest when the archive has nothing.
           python odds_movement.py top || true
           git add results/odds_snapshots_*_top.json 2>/dev/null || true
-          git add results/top_*.json results/status_top_*.json results/TOP.xlsx 2>/dev/null || true
+          git add results/top_*.json results/status_top_*.json 2>/dev/null || true
+          git add -f results/vault/top_*.enc 2>/dev/null || true
+          # When PICKLY_DATA_KEY is enabled, NEVER commit plaintext TOP.xlsx to public git (it is emailed privately)
+          if [ -z "$PICKLY_DATA_KEY" ]; then
+            git add results/TOP.xlsx 2>/dev/null || true
+          else
+            git rm --cached --ignore-unmatch results/TOP.xlsx 2>/dev/null || true
+          fi
           git add results/availability_*.json results/key_players_*.json 2>/dev/null || true
           git add -f outputs/search_usage_*.json 2>/dev/null || true
           git add results/ai_analyst_*.json 2>/dev/null || true
@@ -111,6 +123,7 @@ jobs:
           GEMINI_API_KEYS: ${{ secrets.GEMINI_API_KEYS }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          PICKLY_DATA_KEY: ${{ secrets.PICKLY_DATA_KEY }}
           GROQ_API_KEYS: ${{ secrets.GROQ_API_KEYS }}
           TAVILY_API_KEYS: ${{ secrets.TAVILY_API_KEYS }}
           BRAVE_API_KEYS: ${{ secrets.BRAVE_API_KEYS }}
@@ -135,6 +148,7 @@ jobs:
           git stash pop -q || true
           [ "$ok" = 1 ] || exit 1
       - uses: actions/upload-artifact@v7
+        if: ${{ secrets.PICKLY_DATA_KEY == '' }}
         with:
           name: TOP-${{ github.run_id }}
           path: results/TOP.xlsx

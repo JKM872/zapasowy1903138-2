@@ -42,6 +42,17 @@ const PRO_MONTHLY_FEATURES = [
   'Cancel or switch anytime via Stripe Customer Portal',
 ]
 
+const COMPARISON_ROWS: { feature: string; free: string; pro: string }[] = [
+  { feature: 'Daily schedule, odds & 8 sports coverage', free: 'Full access', pro: 'Full access' },
+  { feature: 'Top Picks — Grade A before kick-off', free: 'Settled archive only', pro: 'Live before kick-off + stake % & floor odds' },
+  { feature: 'Lines & Totals (O/U, BTTS, Sets O/U)', free: 'Grade B & C + 3-row table preview', pro: 'Grade A + full 10-match & H2H coverage tables' },
+  { feature: 'Dropping Odds & Smart Money (≥10% drops)', free: 'Standard drops & full history', pro: 'Live 3h Smart Money alerts + Pickly pick overlap' },
+  { feature: 'AI Decision Manager (Gemini 4 / Decision 1)', free: 'Headline verdict & short preview', pro: 'Full reasoning, trap-risk & conviction breakdown' },
+  { feature: 'Saved Matches (Watchlist) & My Picks tracker', free: 'Included + 3× daily settlement', pro: 'Unlimited + full coupon ROI analytics' },
+  { feature: 'Weekend Slip & Fan Favourites', free: 'Public settled history', pro: 'Live picks & weekend coupon before kick-off' },
+  { feature: 'AI Newsroom match previews (/analysis)', free: '100% Free', pro: '100% Free + unlocked Grade A boxes' },
+]
+
 export default function PricingPage() {
   return (
     <Suspense fallback={null}>
@@ -297,6 +308,36 @@ function PricingContent() {
             </Button>
           )}
         </Card>
+      </div>
+
+      {/* Feature comparison matrix */}
+      <div className="mt-10">
+        <h2 className="text-lg font-semibold mb-3">Free vs Pickly Pro — side by side</h2>
+        <div className="overflow-x-auto rounded-xl border bg-card">
+          <table className="w-full text-sm">
+            <thead>
+              <tr className="border-b bg-muted/40 text-left text-xs uppercase tracking-wide text-muted-foreground">
+                <th className="px-4 py-3 font-semibold">Feature</th>
+                <th className="px-4 py-3 font-semibold">Free ($0)</th>
+                <th className="px-4 py-3 font-semibold text-emerald-500">Pickly Pro ($6.99/wk or $19.99/mo)</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y">
+              {COMPARISON_ROWS.map((row) => (
+                <tr key={row.feature} className="hover:bg-muted/20 transition-colors">
+                  <td className="px-4 py-3 font-medium">{row.feature}</td>
+                  <td className="px-4 py-3 text-muted-foreground">{row.free}</td>
+                  <td className="px-4 py-3 font-medium text-foreground">
+                    <span className="inline-flex items-center gap-1.5">
+                      <Check className="h-3.5 w-3.5 shrink-0 text-emerald-500" />
+                      {row.pro}
+                    </span>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </div>
 
       {/* Transparency bar */}

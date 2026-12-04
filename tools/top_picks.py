@@ -48,7 +48,7 @@ def h2h_texts(m: Dict[str, Any], team: Optional[str] = None) -> tuple:
                     f"{s['last']['date']} {ls}".strip() or h2h_summary.NO_H2H)
     return (h2h_summary.format_line(s, home, away, team),
             h2h_summary.last_line(s) if s.get('last') else h2h_summary.NO_H2H)
-from tools import best_price, league_tier, pricing, staking, top_rules  # noqa: E402
+from tools import best_price, league_tier, pricing, pro_vault, staking, top_rules  # noqa: E402
 
 # Learned segment rules (outputs/top_rules.json, tools/top_rules.py); a missing,
 # stale or invalid file logs "WARNING rules fallback" and gives the safe gate.
@@ -503,6 +503,40 @@ def _key(r: Dict[str, Any]) -> str:
     return f"{r['sport']}|{r['match']}"
 
 
+def _top_vault_path(day: str) -> str:
+    return os.path.join(ROOT, 'results', 'vault', f'top_{day}.enc')
+
+
+def _load_top_day(day: str) -> List[Dict[str, Any]]:
+    """Read a day's TOP picks — prefers decrypted Pro vault, falls back to plaintext JSON."""
+    dec = pro_vault.read_vault(_top_vault_path(day))
+    if isinstance(dec, list):
+        return dec
+    p = os.path.join(ROOT, 'results', f'top_{day}.json')
+    if os.path.exists(p):
+        try:
+            data = json.load(open(p, encoding='utf-8-sig'))
+            if isinstance(data, list):
+                return data
+        except Exception:
+            pass
+    return []
+
+
+def _save_top_day(day: str, merged: List[Dict[str, Any]]) -> None:
+    """Persist TOP picks: encrypt full payload to vault & redact public JSON when PICKLY_DATA_KEY is active."""
+    out_p = os.path.join(ROOT, 'results', f'top_{day}.json')
+    if pro_vault.is_vault_active():
+        pro_vault.write_vault(_top_vault_path(day), merged)
+        public_payload = pro_vault.redact_top_picks_for_public(merged)
+        with open(out_p, 'w', encoding='utf-8') as fh:
+            json.dump(public_payload, fh, ensure_ascii=False, indent=1)
+        print(f"   🔐 Pro Vault: zapisano zaszyfrowane results/vault/top_{day}.enc + zanonimizowano publiczny JSON")
+    else:
+        with open(out_p, 'w', encoding='utf-8') as fh:
+            json.dump(merged, fh, ensure_ascii=False, indent=1)
+
+
 def write_excel(day: str) -> Optional[str]:
     """results/TOP.xlsx — arkusz „Do gry” (dzisiaj) + „Wszystkie” (historia)."""
     try:
@@ -512,13 +546,17 @@ def write_excel(day: str) -> Optional[str]:
         print('   ⚠️ brak openpyxl — pomijam Excel')
         return None
     hist = []
-    for p in sorted(glob.glob(os.path.join(ROOT, 'results', 'top_*.json'))):
-        d = os.path.basename(p)[4:-5]
-        try:
-            for r in json.load(open(p, encoding='utf-8-sig')):
+    days_seen = sorted({
+        os.path.basename(p)[4:-5]
+        for p in glob.glob(os.path.join(ROOT, 'results', 'top_*.json'))
+    } | {
+        os.path.basename(p)[4:-4]
+        for p in glob.glob(os.path.join(ROOT, 'results', 'vault', 'top_*.enc'))
+    })
+    for d in days_seen:
+        for r in _load_top_day(d):
+            if isinstance(r, dict) and not r.get('vaultLocked'):
                 hist.append({'date': d, **r})
-        except Exception:
-            pass
     cols = [('date', 'Data'), ('time', 'Godz.'), ('sport', 'Sport'), ('league', 'Liga'),
             ('match', 'Mecz'), ('pick', 'Typ'), ('odds', 'Kurs'), ('grade', 'Grade'),
             ('score', 'Score'), ('signals', 'Sygnały za'), ('form', 'Forma'),
@@ -684,12 +722,8 @@ def save_ledger(day: str, led: Dict[str, Any]) -> None:
 
 
 def mail_only(day: str, force: bool = False) -> bool:
-    """Mailuje perełki z results/top_<day>.json, których nie ma w ledgerze."""
-    p = os.path.join(ROOT, 'results', f'top_{day}.json')
-    try:
-        merged = json.load(open(p, encoding='utf-8-sig'))
-    except Exception:
-        merged = []
+    """Mailuje perełki z odszyfrowanego vaulta / results/top_<day>.json, których nie ma w ledgerze."""
+    merged = [r for r in _load_top_day(day) if isinstance(r, dict) and not r.get('vaultLocked')]
     led = load_ledger(day)
     new = [r for r in merged if not r.get('withdrawn') and _key(r) not in led['sent']]
     if not new and not force:
@@ -737,12 +771,7 @@ if __name__ == '__main__':
     out_p = os.path.join(ROOT, 'results', f'top_{day}.json')
     # Tryb równoległy: workflow odpala się co godzinę w trakcie Forebet —
     # łączymy z tym, co już wysłaliśmy, i mailujemy tylko gdy są NOWE perełki.
-    old = []
-    if os.path.exists(out_p):
-        try:
-            old = json.load(open(out_p, encoding='utf-8-sig'))
-        except Exception:
-            old = []
+    old = [r for r in _load_top_day(day) if isinstance(r, dict) and not r.get('vaultLocked')]
     # Wcześniejszy przebieg mógł dodać mecz, który teraz ma flagę recency.
     old = drop_flagged(old, day)
     # Availability agent (tools/availability_agent.py): stars missing on the
@@ -772,8 +801,7 @@ if __name__ == '__main__':
     new = select_new(picks, old, day)
     merged = old + new
     merged.sort(key=lambda r: (r.get('time') or '99:99'))
-    with open(out_p, 'w', encoding='utf-8') as fh:
-        json.dump(merged, fh, ensure_ascii=False, indent=1)
+    _save_top_day(day, merged)
     print(f"   ➕ nowe TOP w tym przebiegu: {len(new)} (łącznie dziś {len(merged)})")
     xlsx = write_excel(day)
     _status('published' if merged else 'no_picks', len(picks), len(merged))

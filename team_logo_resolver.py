@@ -1327,13 +1327,23 @@ def fill(days: List[str], budget_sec: float, results_dir: Path) -> Dict[str, int
 
 
 def totals_competitors(totals_path: Path = _ROOT / "outputs" / "totals_btts.json") -> List[Tuple[str, str, Optional[str], bool]]:
-    """Return unique (name, sport, league, True) competitors from outputs/totals_btts.json."""
-    if not totals_path.exists():
-        return []
+    """Return unique (name, sport, league, True) competitors from outputs/totals_btts.json (or encrypted Pro vault)."""
+    raw = None
     try:
-        raw = json.loads(totals_path.read_text(encoding="utf-8"))
+        from tools import pro_vault
+        vault_p = totals_path.parent / "vault" / (totals_path.stem + ".enc")
+        dec = pro_vault.read_vault(vault_p)
+        if isinstance(dec, dict):
+            raw = dec
     except Exception:
-        return []
+        pass
+    if raw is None:
+        if not totals_path.exists():
+            return []
+        try:
+            raw = json.loads(totals_path.read_text(encoding="utf-8"))
+        except Exception:
+            return []
     seen: Dict[Tuple[str, str], Tuple[str, str, Optional[str], bool]] = {}
     for d in (raw.get("days") or [])[:3]:
         for p in d.get("picks") or []:

@@ -33,9 +33,11 @@ logging.basicConfig(
 )
 logger = logging.getLogger('api_server')
 
-# Auth middleware & subscription store
+# Auth middleware, security shield & subscription store
 from auth_middleware import require_auth, optional_auth, auth_is_configured
+import api_security
 import subscription_store
+from tools import pro_vault
 
 # ---------------------------------------------------------------------------
 # Per-sport minimum odds thresholds (same as email_notifier)
@@ -128,13 +130,20 @@ _live_scores_cache: dict = {'data': [], 'timestamp': 0}
 
 app = Flask(__name__)
 import re as _re
-CORS(app, origins=[
+_cors_origins: list = [
     'http://localhost:3000',
     'http://localhost:5000',
     'https://pickly-dashboard.vercel.app',
     _re.compile(r'^https://pickly-dashboard(-[a-z0-9-]+)?\.vercel\.app$'),
     'https://pickly-67e87ed00f70.herokuapp.com',
-])  # Enable CORS for frontend (Vercel production + previews + local dev)
+]
+for _extra_origin in (os.environ.get('CORS_ALLOWED_ORIGINS') or '').split(','):
+    _extra_origin = _extra_origin.strip().rstrip('/')
+    if _extra_origin and _extra_origin != '*' and _extra_origin not in _cors_origins:
+        _cors_origins.append(_extra_origin)
+
+CORS(app, origins=_cors_origins)  # Strict CORS allowlist (never wildcard in production)
+api_security.install_security(app)
 
 
 # ---------------------------------------------------------------------------
@@ -579,7 +588,11 @@ def _current_user_is_subscriber() -> bool:
             supabase=supabase if SUPABASE_AVAILABLE else None,
             stripe_mod=_stripe if STRIPE_AVAILABLE else None,
         )
-        return subscription_store.is_subscription_active(sub)
+        active = subscription_store.is_subscription_active(sub)
+        if active and api_security._security_enabled(app):
+            if not api_security.enforce_pro_anti_sharing(user_id):
+                return False
+        return active
     except Exception as e:
         logger.warning('Subscription check failed: %s', e)
         return False
@@ -587,16 +600,24 @@ def _current_user_is_subscriber() -> bool:
 
 def apply_paywall(match: dict, is_subscriber: bool) -> dict:
     """
-    Mask premium (Grade A) prediction data for non-subscribers.
+    Mask premium (Grade A) prediction data and deep AI Decision reasoning for
+    non-subscribers.
 
-    Keeps enough context to entice conversion (teams, date, league, grade,
-    odds, form, H2H) but strips our proprietary picks/analysis. Grade B and
-    lower are returned untouched.
+    - Grade A matches: keeps teams, date, league, grade, odds, form, H2H,
+      strips proprietary picks/analysis/probabilities/oddsMove/availability.
+    - Grade B/C matches: keeps pick, odds, statistical predictions, and
+      headline AI verdict, while previewing long AI reasoning (Pro unlocks full).
     """
     if is_subscriber:
         return match
     grade = (match.get('predictionGrade') or '').strip().upper()
     if grade != 'A':
+        gm = match.get('gemini')
+        if isinstance(gm, dict) and isinstance(gm.get('reasoning'), str) and len(gm['reasoning']) > 120:
+            gm_copy = dict(gm)
+            gm_copy['reasoning'] = gm['reasoning'][:120].rstrip() + '…'
+            gm_copy['reasoningLocked'] = True
+            match['gemini'] = gm_copy
         return match
     # Premium content — strip our proprietary picks/analysis.
     match['locked'] = True
@@ -1150,6 +1171,8 @@ def health_check():
         'firebaseAuthConfigured': bool(os.environ.get('FIREBASE_PROJECT_ID', '').strip()),
         'stripeConfigured': bool(STRIPE_AVAILABLE and STRIPE_PRICE_ID),
         'stripeWebhookConfigured': bool(STRIPE_WEBHOOK_SECRET),
+        'vaultActive': pro_vault.is_vault_active(),
+        'securityShieldActive': True,
     })
 
 
@@ -2220,12 +2243,13 @@ def get_dropping_odds():
         date=request.args.get('date'),
         sport=request.args.get('sport'),
     )
+    subscriber = _current_user_is_subscriber()
+    payload['isSubscriber'] = subscriber
     payload['summary'] = summarise(payload['events'])
     try:
         import odds_movement as om
         if payload.get('date'):
             cmp_rows = om.compare_dropping(payload['events'], om.our_picks(payload['date']))
-            subscriber = _current_user_is_subscriber()
             counts = {'with': 0, 'against': 0, 'no_pick': 0}
             for ev, row in zip(payload['events'], cmp_rows):
                 counts[row['relation']] += 1
@@ -2239,10 +2263,45 @@ def get_dropping_odds():
             payload['comparison'] = counts
     except Exception as e:
         logger.warning('dropping comparison failed: %s', e)
+
+    # Smart Money Pro gating: live sharp moves (>=10% drop or historically
+    # profitable 'warto' segment) on today/future dates are reserved for Pro;
+    # past/historical dates stay 100% open for public verification.
+    from datetime import timezone as _tz
+    today_utc = datetime.now(_tz.utc).date().isoformat()
+    is_live_date = bool(payload.get('date') and str(payload['date']) >= today_utc)
+    smart_locked = 0
+    for ev in payload.get('events') or []:
+        drop_pct = abs(float(ev.get('dropPct') or 0))
+        is_worth = isinstance(ev.get('verdict'), dict) and ev['verdict'].get('verdict') == 'warto'
+        is_smart = drop_pct >= 10.0 or is_worth
+        ev['smartMoney'] = is_smart
+        if is_smart and is_live_date and not subscriber:
+            ev['smartMoneyLocked'] = True
+            ev['homeTeam'] = 'Pro Smart Money Alert'
+            ev['awayTeam'] = f"{ev.get('league') or ev.get('sport') or 'Sharp Move'}"
+            ev['droppedTeam'] = None
+            ev['matchUrl'] = None
+            ev['homeForm'] = None
+            ev['awayForm'] = None
+            ev['h2h'] = None
+            ev['ourPick'] = None
+            ev['ourRelation'] = 'locked'
+            ev['ourPickLocked'] = True
+            if isinstance(ev.get('verdict'), dict):
+                ev['verdict'] = {
+                    'verdict': ev['verdict'].get('verdict'),
+                    'label': 'Smart Money (Pro)',
+                    'locked': True,
+                }
+            smart_locked += 1
+    payload['smartMoneyLockedCount'] = smart_locked
+
     try:
         from team_logo_resolver import attach_cached_media
         for ev in payload.get('events') or []:
-            attach_cached_media(ev)
+            if not ev.get('smartMoneyLocked'):
+                attach_cached_media(ev)
     except Exception as e:
         logger.debug('dropping media attach skipped: %s', e)
     return jsonify(payload)

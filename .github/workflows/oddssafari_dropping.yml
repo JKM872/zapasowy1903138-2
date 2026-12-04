@@ -23,8 +23,8 @@ name: OddsSafari Dropping Odds Pipeline
 
 on:
   schedule:
-    # Live refresh every 3 hours (03:07, 06:07, 09:07, 12:07, 15:07, 18:07, 21:07, 00:07 CET)
-    - cron: '7 2,5,8,11,14,17,20,23 * * *'
+    # Live refresh every 3 hours on staggered hours (02:07, 05:07, 08:07, 11:07, 14:07, 17:07, 20:07, 23:07 CET)
+    - cron: '7 1,4,7,10,13,16,19,22 * * *'
   workflow_dispatch:
     inputs:
       date:
@@ -77,15 +77,20 @@ on:
 env:
   PYTHONIOENCODING: utf-8
 
+concurrency:
+  group: oddssafari-dropping
+  cancel-in-progress: false
+
 jobs:
   dropping-odds:
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     permissions:
       contents: write
 
     strategy:
       fail-fast: false
-      max-parallel: 6
+      max-parallel: 3
       matrix:
         sport: [football, basketball, tennis, hockey, handball, volleyball, esports, baseball, rugby]
 

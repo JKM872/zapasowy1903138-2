@@ -357,6 +357,22 @@ function LineCoverageTable({ p }: { p: TotalsPick }) {
                   </tr>
                 </tfoot>
               </table>
+              {cov?.truncatedForFree && (
+                <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 rounded-md border border-dashed border-primary/40 bg-primary/[0.04] px-3 py-2 text-xs">
+                  <span className="flex items-center gap-1.5 text-muted-foreground">
+                    <Lock className="h-3.5 w-3.5 text-primary shrink-0" />
+                    <span>
+                      Free preview shows <strong>3 recent rows</strong>
+                      {cov.hiddenRowsCount ? ` (+${cov.hiddenRowsCount} more historical matches in Pro)` : ' — full 10-match & H2H coverage in Pro'}.
+                    </span>
+                  </span>
+                  <Button asChild size="sm" variant="default" className="h-7 gap-1 px-2.5 text-[11px]">
+                    <Link href="/pricing">
+                      <Crown className="h-3 w-3" /> Unlock full table
+                    </Link>
+                  </Button>
+                </div>
+              )}
             </div>
           )}
         </div>

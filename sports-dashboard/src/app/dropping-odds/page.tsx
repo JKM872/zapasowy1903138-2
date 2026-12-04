@@ -4,10 +4,12 @@
 'use client'
 
 import { useState } from 'react'
+import Link from 'next/link'
 import { useQuery } from '@tanstack/react-query'
-import { Loader2, TrendingDown, TriangleAlert } from 'lucide-react'
+import { Crown, Flame, Loader2, Lock, TrendingDown, TriangleAlert } from 'lucide-react'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
 import {
   Select, SelectContent, SelectItem, SelectTrigger, SelectValue,
 } from '@/components/ui/select'
@@ -25,41 +27,60 @@ export default function DroppingOddsPage() {
   // Off by default: on a typical day only ~1 in 7 moves sits in a segment that
   // held up, and hiding the rest without being asked would look like missing data.
   const [onlyWorth, setOnlyWorth] = useState(false)
+  const [onlySmart, setOnlySmart] = useState(false)
   const [compare, setCompare] = useState(false)
 
   const { data, isLoading, isError } = useQuery({
     queryKey: ['dropping-odds', date ?? 'latest', sport],
     queryFn: () => getDroppingOdds({ date, sport }),
     staleTime: 60_000,
-    // The workflow runs three times a day; this keeps an open tab current
-    // without a reload, like the main board.
-    refetchInterval: 300_000,
+    // Refreshes automatically so an open tab stays synced with our 3-hour pipeline.
+    refetchInterval: 180_000,
   })
 
   const allEvents = data?.events ?? []
   const worthCount = allEvents.filter(e => e.verdict?.verdict === 'warto').length
+  const smartCount = allEvents.filter(e => e.smartMoney).length
   const ourCount = allEvents.filter(e => e.ourRelation && e.ourRelation !== 'no_pick').length
   const events = compare
     ? allEvents.filter(e => e.ourRelation && e.ourRelation !== 'no_pick')
-    : onlyWorth
-      ? allEvents.filter(e => e.verdict?.verdict === 'warto')
-      : allEvents
+    : onlySmart
+      ? allEvents.filter(e => e.smartMoney)
+      : onlyWorth
+        ? allEvents.filter(e => e.verdict?.verdict === 'warto')
+        : allEvents
   const summary = data?.summary
+  const smartLockedCount = data?.smartMoneyLockedCount ?? 0
   const sportEntries = Object.entries(data?.sportCounts ?? {})
     .sort((a, b) => b[1] - a[1])
 
   return (
     <div className="mx-auto max-w-6xl space-y-5 px-3 py-6 sm:px-4">
-      <div>
-        <h1 className="flex items-center gap-2 text-2xl font-bold tracking-tight sm:text-3xl">
-          <TrendingDown className="h-6 w-6 text-primary" />
-          Dropping Odds
-        </h1>
-        <p className="mt-1 max-w-3xl text-sm text-muted-foreground">
-          Events where the odds have dropped sharply since opening. A drop means
-          money came in on that side. We show the move and what we already know
-          about the event.
-        </p>
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <div className="flex flex-wrap items-center gap-2.5">
+            <h1 className="flex items-center gap-2 text-2xl font-bold tracking-tight sm:text-3xl">
+              <TrendingDown className="h-6 w-6 text-primary" />
+              Dropping Odds
+            </h1>
+            <Badge variant="outline" className="gap-1.5 border-emerald-500/40 bg-emerald-500/10 text-[11px] text-emerald-500">
+              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-500" />
+              Live · refreshes every 3h
+            </Badge>
+          </div>
+          <p className="mt-1 max-w-3xl text-sm text-muted-foreground">
+            Events where the odds have dropped sharply since opening. Sharp Smart Money moves
+            (≥10% drop) are tracked live for Pickly Pro; all past days remain public to verify.
+          </p>
+        </div>
+        {smartLockedCount > 0 && !data?.isSubscriber && (
+          <Button asChild size="sm" className="gap-1.5 shadow-sm">
+            <Link href="/pricing">
+              <Crown className="h-4 w-4" />
+              Unlock {smartLockedCount} Smart Money alerts
+            </Link>
+          </Button>
+        )}
       </div>
 
       {/* The honest caveat, stated before the data rather than under it. */}
@@ -172,11 +193,11 @@ export default function DroppingOddsPage() {
       {allEvents.length > 0 && (
         <div className="flex flex-wrap items-center gap-2">
           <button
-            onClick={() => { setOnlyWorth(false); setCompare(false) }}
-            aria-pressed={!onlyWorth && !compare}
+            onClick={() => { setOnlyWorth(false); setOnlySmart(false); setCompare(false) }}
+            aria-pressed={!onlyWorth && !onlySmart && !compare}
             className={cn(
               'rounded-md border px-3 py-1.5 text-sm transition-colors',
-              !onlyWorth && !compare
+              !onlyWorth && !onlySmart && !compare
                 ? 'border-primary bg-primary text-primary-foreground font-semibold'
                 : 'border-border text-muted-foreground hover:bg-accent',
             )}
@@ -185,7 +206,22 @@ export default function DroppingOddsPage() {
             <span className="ml-1.5 text-[10px] tabular-nums opacity-70">{allEvents.length}</span>
           </button>
           <button
-            onClick={() => { setOnlyWorth(true); setCompare(false) }}
+            onClick={() => { setOnlySmart(true); setOnlyWorth(false); setCompare(false) }}
+            aria-pressed={onlySmart && !compare}
+            disabled={smartCount === 0}
+            className={cn(
+              'inline-flex items-center gap-1 rounded-md border px-3 py-1.5 text-sm transition-colors disabled:cursor-not-allowed disabled:opacity-50',
+              onlySmart && !compare
+                ? 'border-amber-500 bg-amber-500 text-black font-semibold'
+                : 'border-amber-500/40 text-amber-500 hover:bg-amber-500/10',
+            )}
+          >
+            <Flame className="h-3.5 w-3.5" />
+            Smart Money ≥10%
+            <span className="ml-1 text-[10px] tabular-nums opacity-80">{smartCount}</span>
+          </button>
+          <button
+            onClick={() => { setOnlyWorth(true); setOnlySmart(false); setCompare(false) }}
             aria-pressed={onlyWorth && !compare}
             disabled={worthCount === 0}
             className={cn(
@@ -199,7 +235,7 @@ export default function DroppingOddsPage() {
             <span className="ml-1.5 text-[10px] tabular-nums opacity-80">{worthCount}</span>
           </button>
           <button
-            onClick={() => setCompare(true)}
+            onClick={() => { setCompare(true); setOnlySmart(false); setOnlyWorth(false) }}
             aria-pressed={compare}
             className={cn(
               'rounded-md border px-3 py-1.5 text-sm transition-colors',
@@ -340,15 +376,49 @@ function DropRow({ event: e }: { event: DroppingOddsEvent }) {
   const drop = e.dropPct ?? 0
   // 20% is where the archive thins out, so it is the line worth marking.
   const severe = drop >= 20
-  const hasAnalysis = e.homeForm.length > 0 || e.h2hCount != null
+  const hasAnalysis = (e.homeForm?.length ?? 0) > 0 || e.h2hCount != null
+
+  if (e.smartMoneyLocked) {
+    return (
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-md border border-dashed border-amber-500/40 bg-amber-500/[0.04] p-3">
+        <div className="flex min-w-0 flex-wrap items-center gap-2">
+          <SportIcon sport={e.sport} colored className="h-4 w-4 shrink-0" />
+          <span className="text-[11px] tabular-nums text-muted-foreground">{e.eventTime}</span>
+          <Badge variant="outline" className="gap-1 border-amber-500/40 bg-amber-500/10 text-[10px] font-semibold text-amber-500">
+            <Flame className="h-3 w-3" /> Smart Money Alert
+          </Badge>
+          {e.league && (
+            <span className="truncate text-xs text-muted-foreground">{e.league}</span>
+          )}
+          <span className="font-mono text-xs tabular-nums text-muted-foreground">
+            {formatOdds(e.openOdds)} → <b className="text-foreground">{formatOdds(e.currentOdds)}</b>
+          </span>
+          <Badge className={cn('gap-0.5 text-[10px] font-bold tabular-nums', severe ? 'bg-rose-500 text-white' : 'bg-amber-500 text-black')}>
+            <TrendingDown className="h-2.5 w-2.5" />
+            {drop.toFixed(0)}%
+          </Badge>
+        </div>
+        <Button asChild size="sm" variant="outline" className="h-7 gap-1 border-amber-500/40 px-2.5 text-xs text-amber-500 hover:bg-amber-500/10">
+          <Link href="/pricing">
+            <Lock className="h-3 w-3" /> Unlock in Pro
+          </Link>
+        </Button>
+      </div>
+    )
+  }
 
   return (
-    <div className="rounded-md border border-border bg-panel p-3">
+    <div className={cn('rounded-md border bg-panel p-3 transition-colors', e.smartMoney ? 'border-amber-500/35' : 'border-border')}>
       <div className="flex flex-wrap items-center gap-2">
         <SportIcon sport={e.sport} colored className="h-4 w-4" />
         <span className="text-[11px] tabular-nums text-muted-foreground">
           {e.eventTime}
         </span>
+        {e.smartMoney && (
+          <Badge variant="outline" className="gap-0.5 border-amber-500/40 bg-amber-500/10 px-1.5 py-0 text-[9px] font-semibold text-amber-500">
+            <Flame className="h-2.5 w-2.5" /> Smart Money
+          </Badge>
+        )}
         <span className="inline-flex min-w-0 flex-1 flex-wrap items-center gap-1.5 text-sm font-medium">
           <span className="inline-flex items-center gap-1 truncate">
             <EntityAvatar name={e.homeTeam} sport={e.sport} media={e.homeMedia} url={e.homeLogo} size="xs" />

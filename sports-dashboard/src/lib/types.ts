@@ -65,6 +65,7 @@ export interface GeminiAnalysis {
   prediction: string | null
   confidence: number | null
   reasoning: string | null
+  reasoningLocked?: boolean
   recommendation?: GeminiRecommendation | null
   keyFactors?: string[]
   riskFactors?: string[]

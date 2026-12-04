@@ -8,8 +8,8 @@ name: Over/Under, BTTS & Sets O/U Pipeline (Pinnacle + LiveSport + Forebet)
 # Runs before the 07:37, 12:37, and 18:07 UTC Heroku deploys.
 on:
   schedule:
-    # Every 6 hours right after the 03:00 / 09:00 / 15:00 / 21:00 CET scrapers
-    - cron: '37 2,8,14,20 * * *'
+    # Every 6 hours after Forebet & Dropping Odds finish (04:47, 10:47, 16:47, 22:47 CET)
+    - cron: '47 3,9,15,21 * * *'
   workflow_dispatch:
     inputs:
       date:
@@ -45,24 +45,30 @@ jobs:
           cache: 'pip'
       - name: Install dependencies
         run: |
-          pip install -q requests curl-cffi pyyaml
+          pip install -q requests curl-cffi pyyaml cryptography
       - name: Refresh fast multi-source lineups & injuries (RotoWire + SportsGambler + ESPN + CBS)
         run: |
           DAY="${{ github.event.inputs.date }}"; [ -z "$DAY" ] && DAY=$(date -u +%F)
           echo "DAY=$DAY" >> "$GITHUB_ENV"
           python tools/lineups_prefetch.py --date "$DAY" --skip-transfermarkt || true
       - name: Run Over/Under, BTTS & Sets O/U analyzer
+        env:
+          PICKLY_DATA_KEY: ${{ secrets.PICKLY_DATA_KEY }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
         run: |
           MAX_LS="${{ github.event.inputs.max_ls_odds }}"; [ -z "$MAX_LS" ] && MAX_LS=160
           python tools/totals_btts.py --date "$DAY" --max-ls-odds "$MAX_LS"
       - name: Fill missing logos & player photos for Lines & Totals
+        env:
+          PICKLY_DATA_KEY: ${{ secrets.PICKLY_DATA_KEY }}
         run: |
           python team_logo_resolver.py --fill-totals --budget-sec 90 || true
-      - name: Commit outputs/totals_btts.json
+      - name: Commit outputs/totals_btts.json + Encrypted Pro Vault
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add -f outputs/totals_btts.json outputs/lineups_latest.json outputs/media_cache.json 2>/dev/null || true
+          git add -f outputs/totals_btts.json outputs/vault/totals_btts.enc outputs/lineups_latest.json outputs/media_cache.json 2>/dev/null || true
           if git diff --cached --quiet; then
             echo "No totals/BTTS changes to commit."
             exit 0

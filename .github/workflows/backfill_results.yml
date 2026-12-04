@@ -44,7 +44,7 @@ jobs:
     timeout-minutes: 330          # under the 6 h ceiling, above the 4.7 h budget
     strategy:
       fail-fast: false
-      max-parallel: 2             # polite to the source & preserves runner quota for live scrapers
+      max-parallel: 1             # single overnight lane — never competes with live scrapers
       matrix:
         sport:
           - football

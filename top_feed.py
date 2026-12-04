@@ -38,7 +38,7 @@ from typing import Any, Dict, List, Optional, Tuple
 ROOT = os.path.dirname(os.path.abspath(__file__))
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
-from tools import pricing, staking  # noqa: E402
+from tools import pricing, pro_vault, staking  # noqa: E402
 
 RESULTS_DIR = os.path.join(ROOT, 'results')
 STORE_PATH = os.path.join(ROOT, 'outputs', 'result_store.json')
@@ -535,8 +535,13 @@ def load_top(results_dir: str = RESULTS_DIR, store_path: str = STORE_PATH,
         m = _TOP_RE.search(os.path.basename(path))
         if m:
             day_paths[m.group(1)] = path
+    vault_paths = {}
+    for path in glob.glob(os.path.join(results_dir, 'vault', 'top_*.enc')):
+        m = re.search(r'top_(\d{4}-\d{2}-\d{2})\.enc$', os.path.basename(path))
+        if m:
+            vault_paths[m.group(1)] = path
     recent = {(now.date() - timedelta(days=i)).isoformat() for i in range(REMOTE_DAYS)}
-    days_all = set(day_paths) | (recent if remote else set())
+    days_all = set(day_paths) | set(vault_paths) | (recent if remote else set())
 
     days: List[Dict[str, Any]] = []
     everything: List[Dict[str, Any]] = []
@@ -545,9 +550,17 @@ def load_top(results_dir: str = RESULTS_DIR, store_path: str = STORE_PATH,
     for day in sorted(days_all, reverse=True):
         raw = None
         live_raw = None
+        # Prefer encrypted Pro Vault when PICKLY_DATA_KEY is configured (decrypts in memory only)
+        if pro_vault.is_vault_active():
+            v_local = vault_paths.get(day) or os.path.join(results_dir, 'vault', f'top_{day}.enc')
+            v_remote = f'{RAW_BASE}vault/top_{day}.enc' if (remote and day in recent) else None
+            dec = pro_vault.read_vault(v_local, remote_url=v_remote)
+            if isinstance(dec, list):
+                raw = dec
         if remote and day in recent:
-            got = _remote_json(f'top_{day}.json')
-            raw = _top_list(got) if got is not _MISS else None
+            if raw is None:
+                got = _remote_json(f'top_{day}.json')
+                raw = _top_list(got) if got is not _MISS else None
             got = _remote_json(f'top_live_{day}.json')
             live_raw = got if isinstance(got, dict) else None
         if raw is None and day in day_paths:

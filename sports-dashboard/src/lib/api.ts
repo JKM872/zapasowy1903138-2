@@ -403,6 +403,10 @@ export interface DroppingOddsEvent {
   forebetProbability: number | null
   enrichmentStatus: string
   scrapedAt: string
+  /** True for sharp moves (>=10% drop or historically profitable segment). */
+  smartMoney?: boolean
+  /** True when live Smart Money event details are reserved for Pro subscribers. */
+  smartMoneyLocked?: boolean
   /** Historical verdict for moves in the same sport and side. */
   verdict?: DropVerdict
 }
@@ -413,6 +417,8 @@ export interface DropVerdict {
   reasonCode?: string
   /** English reason; `reason` stays Polish for the e-mails. */
   reasonEn?: string
+  label?: string
+  locked?: boolean
   segment?: string
   /** Settled moves the verdict rests on. */
   n?: number
@@ -423,6 +429,8 @@ export interface DropVerdict {
 }
 
 export interface DroppingOddsResponse {
+  isSubscriber?: boolean
+  smartMoneyLockedCount?: number
   comparison?: { with: number; against: number; no_pick: number }
   date: string | null
   events: DroppingOddsEvent[]
@@ -923,6 +931,9 @@ export interface TotalsCoverageSummary {
   combinedHits: number
   combinedN: number
   combinedPct: number | null
+  truncatedForFree?: boolean
+  previewLimit?: number
+  hiddenRowsCount?: number
 }
 
 export interface TotalsPick {

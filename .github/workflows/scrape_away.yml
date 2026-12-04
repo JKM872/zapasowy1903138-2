@@ -1,9 +1,9 @@
 name: Sports Scraper Pipeline - AWAY FOCUS
 
 on:
-  # Start 03:45 CET (02:45 UTC — staggered after Home) and refresh every 6 hours
+  # Staggered 80 min after Home scraper (05:35, 11:35, 17:35, 23:35 CET) — every 6 hours, zero runner contention
   schedule:
-    - cron: '45 2,8,14,20 * * *'
+    - cron: '35 4,10,16,22 * * *'
   
   # Allow manual trigger
   workflow_dispatch:
@@ -43,7 +43,7 @@ jobs:
       matrix:
         sport: [football, basketball, volleyball, handball, hockey, tennis]
       fail-fast: false
-      max-parallel: 5
+      max-parallel: 3
     
     services:
       # FlareSolverr for Cloudflare bypass

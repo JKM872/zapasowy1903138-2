@@ -1,9 +1,9 @@
 name: Sports Scraper Pipeline
 
 on:
-  # Start 03:25 CET (02:25 UTC — staggered after Forebet) and refresh every 6 hours
+  # Staggered 70 min after Forebet (04:15, 10:15, 16:15, 22:15 CET) — every 6 hours, zero runner contention
   schedule:
-    - cron: '25 2,8,14,20 * * *'
+    - cron: '15 3,9,15,21 * * *'
   
   # Allow manual trigger
   workflow_dispatch:
@@ -43,7 +43,7 @@ jobs:
       matrix:
         sport: [football, basketball, volleyball, handball, hockey, tennis]
       fail-fast: false
-      max-parallel: 5
+      max-parallel: 3
     
     services:
       # FlareSolverr for Cloudflare bypass

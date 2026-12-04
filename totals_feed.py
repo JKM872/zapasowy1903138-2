@@ -1,20 +1,31 @@
 """
 Read-only API feed loader for GET /api/totals (Over/Under, BTTS & Sets O/U).
 
-Paywall rule (mirrors TOP & Fan Favourites):
-- Settled picks, Grade B, and Grade C picks are always public.
-- Pending Grade A picks are visible in full to subscribers; non-subscribers see
-  the locked placeholder (sport, league, market, line, edge band) without the
-  picked side or team names.
+Paywall & Encrypted Vault rules:
+- When ``PICKLY_DATA_KEY`` is configured, full unredacted picks are decrypted
+  in memory from ``outputs/vault/totals_btts.enc`` (remote GitHub raw or local),
+  so pending Grade A picks never sit in plaintext on public GitHub.
+- Settled picks remain 100% public for verifiable track-record auditing.
+- Pending Grade A picks are visible in full to Pro subscribers only;
+  non-subscribers see a locked placeholder (sport, league, market, line, edge band).
+- Pending Grade B & C picks are visible to Free users, with the match-by-match
+  coverage table capped at the first 3 preview rows (Pro unlocks all 10 + H2H).
 """
 from __future__ import annotations
 
+import copy
 import json
+import os
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
+from tools import pro_vault
+
 ROOT = Path(__file__).resolve().parent
 DATA_PATH = ROOT / 'outputs' / 'totals_btts.json'
+VAULT_PATH = ROOT / 'outputs' / 'vault' / 'totals_btts.enc'
+REMOTE_VAULT_URL = 'https://raw.githubusercontent.com/JKM872/zapasowy1903138-2/main/outputs/vault/totals_btts.enc'
+FREE_PREVIEW_ROWS = 3
 
 
 def _mask_pick(p: Dict[str, Any]) -> Dict[str, Any]:
@@ -36,6 +47,58 @@ def _mask_pick(p: Dict[str, Any]) -> Dict[str, Any]:
     }
 
 
+def _apply_free_coverage_preview(p: Dict[str, Any]) -> Dict[str, Any]:
+    """Return a copy of a pending Grade B/C pick with coverage tables limited
+    to FREE_PREVIEW_ROWS so Free visitors see the proof & Pro unlocks full tables."""
+    out = copy.deepcopy(p)
+    stats = out.get('stats')
+    if isinstance(stats, dict):
+        hidden_rows = 0
+        for key in ('homeRecent', 'awayRecent', 'h2hRecent'):
+            rows = stats.get(key)
+            if isinstance(rows, list) and len(rows) > FREE_PREVIEW_ROWS:
+                hidden_rows += len(rows) - FREE_PREVIEW_ROWS
+                stats[key] = rows[:FREE_PREVIEW_ROWS]
+        cov = stats.get('coverage') if isinstance(stats.get('coverage'), dict) else None
+        if cov is not None:
+            for key in ('homeGames', 'awayGames', 'h2hGames'):
+                rows = cov.get(key)
+                if isinstance(rows, list) and len(rows) > FREE_PREVIEW_ROWS:
+                    hidden_rows += len(rows) - FREE_PREVIEW_ROWS
+                    cov[key] = rows[:FREE_PREVIEW_ROWS]
+            if hidden_rows > 0 or cov.get('truncatedForFree'):
+                cov['truncatedForFree'] = True
+                cov['previewLimit'] = FREE_PREVIEW_ROWS
+                cov['hiddenRowsCount'] = max(hidden_rows, int(cov.get('hiddenRowsCount') or 0))
+        elif hidden_rows > 0 or stats.get('truncatedForFree'):
+            stats['truncatedForFree'] = True
+            stats['previewLimit'] = FREE_PREVIEW_ROWS
+            stats['hiddenRowsCount'] = max(hidden_rows, int(stats.get('hiddenRowsCount') or 0))
+    return out
+
+
+def _load_raw_store(path: Path) -> Optional[Dict[str, Any]]:
+    # Prefer encrypted vault when active (works for default path & custom tmp_path in tests)
+    vault_p = path.parent / 'vault' / (path.stem + '.enc')
+    use_remote = (
+        path.resolve() == DATA_PATH.resolve()
+        and os.environ.get('TOP_FEED_REMOTE', '1') != '0'
+    )
+    if pro_vault.is_vault_active():
+        dec = pro_vault.read_vault(
+            vault_p,
+            remote_url=REMOTE_VAULT_URL if use_remote else None,
+        )
+        if isinstance(dec, dict) and isinstance(dec.get('days'), list):
+            return dec
+    if not path.exists():
+        return None
+    try:
+        return json.loads(path.read_text(encoding='utf-8'))
+    except Exception:
+        return None
+
+
 def load_totals(
     *,
     is_subscriber: bool = False,
@@ -48,14 +111,13 @@ def load_totals(
         'isSubscriber': is_subscriber,
         'updatedAt': None,
         'days': [],
-        'record': {'all': {'n': 0, 'won': 0, 'void': 0, 'hitPct': None, 'roiPct': None, 'profitUnits': None, 'avgOdds': None},
-                   'bySport': {}, 'byMarket': {}, 'byGrade': {}},
+        'record': {
+            'all': {'n': 0, 'won': 0, 'void': 0, 'hitPct': None, 'roiPct': None, 'profitUnits': None, 'avgOdds': None},
+            'bySport': {}, 'byMarket': {}, 'byGrade': {},
+        },
     }
-    if not path.exists():
-        return empty
-    try:
-        raw = json.loads(path.read_text(encoding='utf-8'))
-    except Exception:
+    raw = _load_raw_store(path)
+    if not raw:
         return empty
 
     out_days: List[Dict[str, Any]] = []
@@ -71,9 +133,11 @@ def load_totals(
             if market and market != 'all' and p.get('market') != market:
                 continue
             is_settled = bool((p.get('result') or {}).get('status'))
-            if not is_subscriber and not is_settled and p.get('grade') == 'A':
+            if not is_subscriber and not is_settled and str(p.get('grade') or '').upper() == 'A':
                 out_picks.append(_mask_pick(p))
                 locked_n += 1
+            elif not is_subscriber and not is_settled:
+                out_picks.append(dict(_apply_free_coverage_preview(p), locked=False))
             else:
                 out_picks.append(dict(p, locked=False))
         out_days.append({
