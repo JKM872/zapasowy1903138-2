@@ -3,18 +3,18 @@
   "key": "basketball|Northern Colorado vs Idaho|Northern Colorado",
   "verdict": "GRAJ",
   "confidence": 4,
-  "reason": "Northern Colorado ma wyraźną przewagę w H2H (4-0-1), wsparcie Forebet (62%) i wysokie EV (+0.327) przy kursie 1.95. Idaho przegrało wszystkie 5 ostatnich meczów wyjazdowych (0-4 w tym sezonie).",
+  "reason": "Northern Colorado wygrało 4 z 5 ostatnich meczów H2H, a Idaho przegrało wszystkie mecze wyjazdowe w tym sezonie. Kurs 1.95 daje bardzo dobrą wartość przy wysokim poparciu w statystykach i głosowaniu.",
   "risks": [
-   "falująca forma domowa gospodarzy (WLWLW)",
-   "bardzo ciasny ostatni mecz bezpośredni (76-74)"
+   "Przeplatana forma gospodarzy w ostatnich tygodniach",
+   "Ostatni bezpośredni mecz wygrany zaledwie dwoma punktami"
   ],
   "decisionManager": {
    "source": "gemini-decision-1",
-   "approveProb": 0.6,
+   "approveProb": 0.519,
    "action": "PUBLISH_STANDARD",
    "trapRisk": "medium",
-   "editorialScore": 0.145,
-   "confidence": 0.4
+   "editorialScore": 0.153,
+   "confidence": 0.377
   },
   "match": "Northern Colorado vs Idaho",
   "pick": "Northern Colorado",
@@ -26,20 +26,19 @@
  {
   "key": "football|Al Nasr (KUW) vs Sulaibikhat|Al Nasr (KUW)",
   "verdict": "GRAJ",
-  "confidence": 3,
-  "reason": "Al Nasr wygrał 4 z ostatnich 5 spotkań przy 5 porażkach z rzędu gości, co przy kursie 2.01 daje wysokie EV (+0.356). Typ wspierają także Forebet (57%) i głosowanie kibiców (79%).",
+  "confidence": 4,
+  "reason": "Al Nasr prezentuje wysoką formę (4 wygrane w 5 meczach), podczas gdy Sulaibikhat przegrał 5 ostatnich spotkań. Ogromna przepaść w dyspozycji obu zespołów uzasadnia typ przy kursie powyżej 2.00.",
   "risks": [
-   "brak historii H2H oraz danych o formie dom/wyjazd i sezonowej",
-   "wysokie ryzyko remisu według Forebet (33%)",
-   "brak danych o absencjach"
+   "Brak historii bezpośrednich meczów H2H",
+   "Ryzyko niespodziewanego remisu w lidze kuwejckiej"
   ],
   "decisionManager": {
    "source": "gemini-decision-1",
-   "approveProb": 0.363,
+   "approveProb": 0.523,
    "action": "PUBLISH_STANDARD",
    "trapRisk": "medium",
-   "editorialScore": 0.144,
-   "confidence": 0.337
+   "editorialScore": 0.15,
+   "confidence": 0.428
   },
   "match": "Al Nasr (KUW) vs Sulaibikhat",
   "pick": "Al Nasr (KUW)",
@@ -51,20 +50,18 @@
  {
   "key": "hockey|Zhlobin vs Neman Grodno|Zhlobin",
   "verdict": "GRAJ",
-  "confidence": 4,
-  "reason": "Zhlobin dominuje w bezpośrednich starciach (5-0-0, ostatnio 7-2) i jest niepokonany w regulaminowym czasie w ostatnich 5 meczach u siebie (WWWDW). Wysokie prawdopodobieństwo Forebet (71%) i klasa A dają solidne value.",
+  "confidence": 5,
+  "reason": "Zhlobin całkowicie dominuje w starciach H2H (5-0), w tym po niedawnym zwycięstwie 7-2. Świetna forma gospodarzy (WWWDW) czyni ten typ jednym z najpewniejszych na ten dzień.",
   "risks": [
-   "dobra seria wyjazdowa Neman Grodno (LWWWD)",
-   "spadek najlepszego dostępnego kursu do 1.53",
-   "brak danych o absencjach"
+   "Napięty terminarz i krótki czas na regenerację od ostatniego meczu"
   ],
   "decisionManager": {
    "source": "gemini-decision-1",
-   "approveProb": 0.417,
-   "action": "PUBLISH_STANDARD",
+   "approveProb": 0.372,
+   "action": "PUBLISH_STRONG",
    "trapRisk": "medium",
-   "editorialScore": 0.304,
-   "confidence": 0.403
+   "editorialScore": 0.189,
+   "confidence": 0.404
   },
   "match": "Zhlobin vs Neman Grodno",
   "pick": "Zhlobin",
@@ -76,12 +73,11 @@
  {
   "key": "volleyball|Pirin Razlog vs Montana|Montana",
   "verdict": "ODPUŚĆ",
-  "confidence": 4,
-  "reason": "Mimo serii 5 zwycięstw Montany, kurs 1.30 jest mocno zaniżony wobec prognozy Forebet (zaledwie 54%, wynik 2-3) i generuje wyraźnie ujemne EV (-0.175). Pirin wygrał ostatni mecz H2H u siebie (3-2) i ma dodatni bilans bezpośredni.",
+  "confidence": 2,
+  "reason": "Niski kurs 1.30 nie oferuje żądanej wartości – Forebet daje Montanie tylko 54% szans na wygraną. Pirin Razlog wygrał ostatnie starcie u siebie 3-2, co stwarza spore ryzyko.",
   "risks": [
-   "nieopłacalny kurs (ujemny edge -13.5%)",
-   "przeciętna gra Montany na wyjazdach (WWLLW)",
-   "niekorzystne H2H (2-0-3)"
+   "Ujemna wartość oczekiwana (EV -0.175)",
+   "Pirin Razlog potrafi stawiać zacięty opór Montanie na własnym parkiecie"
   ],
   "match": "Pirin Razlog vs Montana",
   "pick": "Montana",
@@ -94,11 +90,10 @@
   "key": "hockey|Kettera vs K-Vantaa|K-Vantaa",
   "verdict": "OBSERWUJ",
   "confidence": 3,
-  "reason": "K-Vantaa ma nieznacznie lepszą formę i bilans H2H (3-2), ale Forebet daje jej tylko 56% szans (w formule 2-drogowej) w wyrównanym starciu wyjazdowym. Przy spadającym kursie (bestOdds 1.83) przewaga jest zbyt mała na pewną grę w 3-drogowym rynku.",
+  "reason": "K-Vantaa ma serię 3 zwycięstw i przewagę w H2H, jednak Kettera gra solidnie na własnym lodzie. Kurs 2.15 jest atrakcyjny, ale wyrównany poziom ligowy wymaga ostrożności.",
   "risks": [
-   "bardzo wyrównany poziom obu ekip (10 pkt vs 9 pkt)",
-   "niska przewaga modelu Forebet (gap 12%)",
-   "brak danych o absencjach"
+   "Dobra dyspozycja domowa Kettery",
+   "Mecz wyjazdowy o podwyższonym ryzyku"
   ],
   "match": "Kettera vs K-Vantaa",
   "pick": "K-Vantaa",
@@ -109,14 +104,21 @@
  },
  {
   "key": "hockey|Kladno vs Ceske Budejovice|Kladno",
-  "verdict": "OBSERWUJ",
-  "confidence": 3,
-  "reason": "Kladno jest w świetnej formie (WWWDW) i wygrało dwa ostatnie mecze H2H, ale model Forebet ocenia szanse dość ostrożnie na 56% (3-2). Ceske Budejovice bardzo dobrze radzą sobie na wyjazdach (WWLDW), a kurs rynkowy mocno spadł (bestOdds 1.53).",
+  "verdict": "GRAJ",
+  "confidence": 4,
+  "reason": "Kladno znajduje się w bardzo dobrej formie (13 pkt w 5 meczach) i wygrało dwa ostatnie pojedynki H2H. Kurs 1.83 dobrze odzwierciedla przewagę gospodarzy.",
   "risks": [
-   "groźna forma wyjazdowa gości (WWLDW)",
-   "znikające value przy spadku kursu z 1.83 do 1.53",
-   "minimalny gap Forebet (12%)"
+   "Ceske Budejovice dobrze spisują się w meczach wyjazdowych",
+   "Ostatnie pojedynki H2H były bardzo wyrównane"
   ],
+  "decisionManager": {
+   "source": "gemini-decision-1",
+   "approveProb": 0.554,
+   "action": "PUBLISH_STANDARD",
+   "trapRisk": "medium",
+   "editorialScore": 0.444,
+   "confidence": 0.466
+  },
   "match": "Kladno vs Ceske Budejovice",
   "pick": "Kladno",
   "odds": 1.83,
@@ -126,14 +128,21 @@
  },
  {
   "key": "hockey|HK Levice vs Dubnica|Dubnica",
-  "verdict": "OBSERWUJ",
-  "confidence": 3,
-  "reason": "Dubnica dominuje w H2H (4-0-1, ostatnio 7-3) i punktuje regularnie (WDWWW), lecz gospodarze również wygrali 4 z 5 ostatnich spotkań (WLWWW). Forebet ocenia ten mecz niemal 50/50 (51% dla gości), co przy spadku kursu z 1.80 do 1.54 odbiera opłacalność.",
+  "verdict": "GRAJ",
+  "confidence": 4,
+  "reason": "Dubnica wygrała 4 z 5 ostatnich meczów przeciwko HK Levice, w tym oba w bieżącym sezonie wysoka przewagą bramek. Mimo mocnej formy obu ekip, bilans H2H wyraźnie faworyzuje gości.",
   "risks": [
-   "brak wyraźnej przewagi w modelu Forebet (51% vs 49%)",
-   "silna forma gospodarzy (4 wygrane w 5 meczach)",
-   "spadek kursu na rynku do 1.54"
+   "Mecz wyjazdowy dla Dubnicy",
+   "HK Levice wygrało 4 z 5 ostatnich pojedynków ligowych"
   ],
+  "decisionManager": {
+   "source": "gemini-decision-1",
+   "approveProb": 0.41,
+   "action": "PUBLISH_STANDARD",
+   "trapRisk": "medium",
+   "editorialScore": 0.216,
+   "confidence": 0.401
+  },
   "match": "HK Levice vs Dubnica",
   "pick": "Dubnica",
   "odds": 1.8,
@@ -144,19 +153,19 @@
  {
   "key": "hockey|Karlskrona vs Tingsryd|Karlskrona",
   "verdict": "GRAJ",
-  "confidence": 4,
-  "reason": "Karlskrona wygrała wszystkie 5 ostatnich spotkań u siebie i trzy ostatnie mecze H2H przeciwko Tingsryd (w tym dwa razy po 4-1). Silne wskazanie Forebet (70%), ocena A oraz wysokie EV (+0.528) przemawiają za typem.",
+  "confidence": 5,
+  "reason": "Karlskrona ma komplet 5 wygranych u siebie oraz zwyciężyła w 3 ostatnich meczach H2H. Kurs 2.05 daje znakomite EV przy wysokim prawdopodobieństwie wygranej gospodarzy.",
   "risks": [
-   "wyraźny spadek kursu rynkowego (bestOdds 1.67 vs 2.05)",
-   "brak danych o absencjach"
+   "Remisy Karlskrony w czasie regulaminowym w ostatnich spotkaniach",
+   "Derbowy charakter starcia"
   ],
   "decisionManager": {
    "source": "gemini-decision-1",
-   "approveProb": 0.494,
-   "action": "PUBLISH_STANDARD",
+   "approveProb": 0.587,
+   "action": "PUBLISH_STRONG",
    "trapRisk": "medium",
-   "editorialScore": 0.495,
-   "confidence": 0.336
+   "editorialScore": 0.336,
+   "confidence": 0.46
   },
   "match": "Karlskrona vs Tingsryd",
   "pick": "Karlskrona",
@@ -167,14 +176,21 @@
  },
  {
   "key": "hockey|Djurgarden U20 vs AIK U20|Djurgarden U20",
-  "verdict": "OBSERWUJ",
-  "confidence": 3,
-  "reason": "Djurgarden U20 ma lepszą ogólną formę (WLWWW vs LWLLW) i wsparcie Forebet (68%), ale to rozgrywki młodzieżowe bez dostępnego H2H i statystyk dom/wyjazd. Ponadto najlepszy aktualny kurs spadł z 1.65 aż do 1.36, co niweluje wartość zakładu.",
+  "verdict": "GRAJ",
+  "confidence": 4,
+  "reason": "Djurgarden U20 wygrało 4 z 5 ostatnich meczów, a rywale przegrali 3 z 5 spotkań. Przy 88% poparciu kibiców i wyższym poziomie gry typ na gospodarzy wygląda pewnie.",
   "risks": [
-   "brak danych H2H, formy dom/wyjazd oraz sezonowej",
-   "gwałtowny spadek kursu do 1.36",
-   "specyfika ligi juniorskiej U20"
+   "Brak historii bezpośrednich starć H2H",
+   "Duża zmienność i nieprzewidywalność rozgrywek U20"
   ],
+  "decisionManager": {
+   "source": "gemini-decision-1",
+   "approveProb": 0.274,
+   "action": "PUBLISH_STANDARD",
+   "trapRisk": "medium",
+   "editorialScore": 0.141,
+   "confidence": 0.359
+  },
   "match": "Djurgarden U20 vs AIK U20",
   "pick": "Djurgarden U20",
   "odds": 1.65,
@@ -184,13 +200,12 @@
  },
  {
   "key": "hockey|Visby/Roma vs AIK|AIK",
-  "verdict": "ODPUŚĆ",
-  "confidence": 4,
-  "reason": "Kurs 1.51 na wyjazdowe zwycięstwo AIK w regulaminowym czasie (a zaledwie 1.21 w bestOdds) daje minimalny edge (+1.0%) przy 64% szans według Forebet. Brak danych o H2H i formie w podziale na dom/wyjazd nie uzasadnia gry po tak niskim kursie.",
+  "verdict": "OBSERWUJ",
+  "confidence": 3,
+  "reason": "AIK jest faworytem spotkania, ale kurs w granicach 1.51 oferuje znikomą wartość oczekiwaną. Brak meczów H2H skłania do wstrzymania się przed grą.",
   "risks": [
-   "brak wartościowego kursu (EV +0.015, bestOdds 1.21)",
-   "brak H2H i statystyk dom/wyjazd",
-   "brak danych o absencjach"
+   "Niski zysk w stosunku do ryzyka meczu wyjazdowego",
+   "Brak danych historycznych H2H"
   ],
   "match": "Visby/Roma vs AIK",
   "pick": "AIK",
@@ -202,20 +217,19 @@
  {
   "key": "volleyball|VK Brno 2 vs Beskydy B|VK Brno 2",
   "verdict": "GRAJ",
-  "confidence": 4,
-  "reason": "VK Brno 2 wygrało wszystkie 3 bezpośrednie spotkania z Beskydy B, które przegrało 4 z 5 meczów w tym sezonie (LWLLL). Kurs 1.70 na Pinnacle przy 65% szans Forebet (prognoza 3-0) zapewnia wysokie EV (+0.322).",
+  "confidence": 5,
+  "reason": "VK Brno 2 pokonało Beskydy B we wszystkich 3 dotychczasowych pojedynkach, podczas gdy goście przegrali 4 z 5 ostatnich meczów. Kurs 1.70 przy 100% poparciu w głosowaniu to świetna okazja.",
   "risks": [
-   "niska liga (CZ2) o mniejszej płynności rynku",
-   "ostatnia domowa porażka gospodarzy 2-3",
-   "brak danych o absencjach"
+   "Wszystkie dotychczasowe mecze H2H kończyły się tie-breakami",
+   "Niestabilność wyników gospodarzy"
   ],
   "decisionManager": {
    "source": "gemini-decision-1",
-   "approveProb": 0.435,
+   "approveProb": 0.379,
    "action": "PUBLISH_STANDARD",
    "trapRisk": "medium",
-   "editorialScore": 0.081,
-   "confidence": 0.395
+   "editorialScore": 0.126,
+   "confidence": 0.346
   },
   "match": "VK Brno 2 vs Beskydy B",
   "pick": "VK Brno 2",
@@ -227,20 +241,19 @@
  {
   "key": "hockey|Nurnberg Ice Tigers vs Eisbaren Berlin|Eisbaren Berlin",
   "verdict": "GRAJ",
-  "confidence": 3,
-  "reason": "Eisbaren Berlin wygrało wszystkie 5 ostatnich meczów z Norymbergą i jest w znakomitej formie wyjazdowej (WWDWW). Przy kursie 1.90 z Pinnacle zakład ma bardzo wysokie EV (+0.386), choć należy uwzględnić intensywny terminarz gości.",
+  "confidence": 5,
+  "reason": "Eisbaren Berlin ma perfekcyjny bilans H2H z Nurnberg (5-0) oraz wygrało 4 z 5 ostatnich spotkań. Kurs 1.90 na tak zdominowanego rywala jest wysoce wartościowy.",
   "risks": [
-   "mecz Ligi Mistrzów rozegrany przez Berlin zaledwie 2 dni temu",
-   "dobra dyspozycja Norymbergi u siebie (LWDWW)",
-   "spadek kursu rynkowego do 1.55"
+   "Nurnberg często doprowadza do dogrywek na własnym lodzie",
+   "Ewentualne zmęczenie gości po występie w Lidze Mistrzów"
   ],
   "decisionManager": {
    "source": "gemini-decision-1",
-   "approveProb": 0.493,
+   "approveProb": 0.554,
    "action": "PUBLISH_STANDARD",
    "trapRisk": "medium",
-   "editorialScore": 0.61,
-   "confidence": 0.342
+   "editorialScore": 0.553,
+   "confidence": 0.409
   },
   "match": "Nurnberg Ice Tigers vs Eisbaren Berlin",
   "pick": "Eisbaren Berlin",
@@ -251,13 +264,12 @@
  },
  {
   "key": "hockey|Munchen vs Schwenninger|Munchen",
-  "verdict": "ODPUŚĆ",
-  "confidence": 4,
-  "reason": "Kurs 1.50 na wygraną Munchen w regulaminowym czasie (i 1.31 jako bestOdds) oferuje znikome EV (+0.017) przy 68% Forebet w formacie 2-drogowym. Schwenninger wygrało 2 z 5 ostatnich meczów H2H i potrafi sprawiać faworytom problemy.",
+  "verdict": "OBSERWUJ",
+  "confidence": 3,
+  "reason": "Munchen gra bardzo dobrze u siebie, jednak kurs 1.50 generuje minimalną wartość EV. Schwenninger potrafi sprawić niespodziankę i wygrało 2 z ostatnich 5 starć H2H.",
   "risks": [
-   "bardzo niski kurs nieadekwatny do ryzyka remisu w 3way",
-   "konkurencyjny bilans H2H (3-0-2)",
-   "brak danych o absencjach"
+   "Znikoma wartość oczekiwana kursu 1.50",
+   "Schwenninger potrafi punktować z wyżej notowanymi rywalami"
   ],
   "match": "Munchen vs Schwenninger",
   "pick": "Munchen",
@@ -270,11 +282,10 @@
   "key": "volleyball|Salamina vs APOEL|Salamina",
   "verdict": "OBSERWUJ",
   "confidence": 3,
-  "reason": "Salamina ma perfekcyjne H2H przeciwko APOEL (5 razy po 3-0) i 71% szans według Forebet, ale kurs 1.32 daje minimalne EV (+0.023). Dodatkowo prognoza dokładnego wyniku Forebet to zacięte 3-2, co przy dwóch porażkach u siebie nie zachęca do gry po tak niskim kursie.",
+  "reason": "Salamina zdominowała APOEL w H2H (5-0 bez straty seta), lecz niski kurs 1.32 daje znikomą wartość i nie jest opłacalny do gry pojedynczej.",
   "risks": [
-   "bardzo niski kurs (1.32) i niski edge (+1.8%)",
-   "przewidywany przez Forebet zacięty mecz (3-2)",
-   "2 domowe porażki Salaminy w ostatnich 5 meczach"
+   "Bardzo niski kurs i niskie EV (+0.023)",
+   "APOEL wygrał 2 ostatnie mecze ligowe"
   ],
   "match": "Salamina vs APOEL",
   "pick": "Salamina",
@@ -287,19 +298,18 @@
   "key": "hockey|Bytom vs Tychy|Tychy",
   "verdict": "GRAJ",
   "confidence": 4,
-  "reason": "GKS Tychy ma komplet 5 zwycięstw w H2H przeciwko Polonii Bytom i wygrał 4 ostatnie mecze wyjazdowe z rzędu (LWWWW), potwierdzając siłę triumfem 5-0 w Superpucharze. Kurs 1.80 daje solidne EV (+0.289) wsparte 62% Forebet.",
+  "reason": "GKS Tychy wygrał wszystkie 5 ostatnich starć z Polonią Bytom i prezentuje świetną formę wyjazdową. Kurs 1.80 stanowi dobrą opcję przy przytłaczającym wsparciu statystyk.",
   "risks": [
-   "dobra seria gospodarzy (3 wygrane z rzędu)",
-   "bardzo wyrównane ostatnie mecze H2H (3-2, 1-2, 3-4)",
-   "brak danych o absencjach"
+   "Dobra forma Polonii Bytom (4 wygrane w 5 meczach)",
+   "Mecze H2H bywają zacięte i kończą się różnicą jednej bramki"
   ],
   "decisionManager": {
    "source": "gemini-decision-1",
-   "approveProb": 0.811,
-   "action": "PUBLISH_STANDARD",
+   "approveProb": 0.851,
+   "action": "PUBLISH_STRONG",
    "trapRisk": "medium",
-   "editorialScore": 0.272,
-   "confidence": 0.48
+   "editorialScore": 0.309,
+   "confidence": 0.519
   },
   "match": "Bytom vs Tychy",
   "pick": "Tychy",
@@ -311,12 +321,11 @@
  {
   "key": "volleyball|Cannes vs Tourcoing|Cannes",
   "verdict": "ODPUŚĆ",
-  "confidence": 4,
-  "reason": "Obie drużyny prezentują bardzo wysoką formę (WWWWW vs LWWWW), a model Forebet ocenia ten mecz niemal jako rzut monetą (52% dla Cannes, prognoza 3-2). Kurs 1.65 generuje ujemne EV (-0.035), a bilans H2H przemawia na korzyść Tourcoing (3-2).",
+  "confidence": 2,
+  "reason": "Model szacuje szanse Cannes jedynie na 52%, co daje ujemną wartość EV przy kursie 1.65. Tourcoing jest w równej, bardzo wysokiej formie.",
   "risks": [
-   "ujemna wartość oczekiwana (EV -0.035)",
-   "minimalna przewaga w modelu Forebet (gap 4%)",
-   "niekorzystny bilans H2H (2-0-3)"
+   "Ujemna wartość oczekiwana (EV -0.035)",
+   "Tourcoing wygrało 4 z 5 ostatnich spotkań"
   ],
   "match": "Cannes vs Tourcoing",
   "pick": "Cannes",
@@ -328,20 +337,19 @@
  {
   "key": "basketball|Chalons-Reims vs Quimper|Chalons-Reims",
   "verdict": "GRAJ",
-  "confidence": 3,
-  "reason": "Chalons-Reims wygrało wszystkie 5 dotychczasowych spotkań z Quimper i ma wyraźne wsparcie modelu Forebet (69%, prognoza 89-75) oraz dodatnie EV (+0.104). Jest to solidny faworyt mimo niezłej formy rywala.",
+  "confidence": 4,
+  "reason": "Chalons-Reims wygrało 5 ostatnich pojedynków z Quimper oraz 4 z 5 ostatnich meczów ligowych. Kurs 1.45 przy 69% szans według modelu stanowi stabilny wybór.",
   "risks": [
-   "bardzo dobra gra wyjazdowa Quimper (WWLWW)",
-   "stosunkowo niski kurs (1.45)",
-   "brak danych o absencjach"
+   "Stosunkowo niski kurs",
+   "Quimper dobrze spisuje się w meczach wyjazdowych"
   ],
   "decisionManager": {
    "source": "gemini-decision-1",
-   "approveProb": 0.7,
+   "approveProb": 0.759,
    "action": "PUBLISH_STANDARD",
    "trapRisk": "medium",
-   "editorialScore": 0.247,
-   "confidence": 0.503
+   "editorialScore": 0.378,
+   "confidence": 0.505
   },
   "match": "Chalons-Reims vs Quimper",
   "pick": "Chalons-Reims",
@@ -352,13 +360,12 @@
  },
  {
   "key": "football|Banks O' Dee vs Buckie Thistle|Banks O' Dee",
-  "verdict": "OBSERWUJ",
-  "confidence": 3,
-  "reason": "Banks O' Dee jest w znacznie lepszej formie (WWLWW vs LLLLL), jednak dwa ostatnie mecze H2H w tym roku wygrał zespół Buckie Thistle i to bardzo wysoko (7-2 oraz 3-1). Przy kursie 1.546 i lekko ujemnym EV (-0.006) brakuje marginesu bezpieczeństwa.",
+  "verdict": "ODPUŚĆ",
+  "confidence": 2,
+  "reason": "Mimo serii 5 porażek Buckie Thistle, w ostatnim meczu H2H rozbiło Banks O' Dee aż 7-2. Brak dodatniej wartości EV przy kursie 1.55 przemawia za odpuszczeniem.",
   "risks": [
-   "dwie wyraźne porażki w ostatnich H2H (2-7 i 1-3)",
-   "ujemne EV (-0.006) i niski grade C",
-   "brak danych o absencjach"
+   "Wysoka porażka w ostatnim starciu bezpośrednim (2-7)",
+   "Brak wartości w kursie (brak dodatniego EV)"
   ],
   "match": "Banks O' Dee vs Buckie Thistle",
   "pick": "Banks O' Dee",
