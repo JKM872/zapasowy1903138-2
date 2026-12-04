@@ -100,6 +100,7 @@ STRIPE_SECRET_KEY = os.environ.get('STRIPE_SECRET_KEY', '')
 STRIPE_PRICE_ID = os.environ.get('STRIPE_PRICE_ID', '')
 STRIPE_PRICE_ID_WEEKLY = os.environ.get('STRIPE_PRICE_ID_WEEKLY', '') or STRIPE_PRICE_ID
 STRIPE_PRICE_ID_MONTHLY = os.environ.get('STRIPE_PRICE_ID_MONTHLY', '') or STRIPE_PRICE_ID
+STRIPE_PRICE_ID_QUARTERLY = os.environ.get('STRIPE_PRICE_ID_QUARTERLY', '') or STRIPE_PRICE_ID_MONTHLY or STRIPE_PRICE_ID
 STRIPE_WEBHOOK_SECRET = os.environ.get('STRIPE_WEBHOOK_SECRET', '')
 FRONTEND_URL = (os.environ.get('FRONTEND_URL', '') or 'http://localhost:3000').rstrip('/')
 try:
@@ -1502,13 +1503,16 @@ def _get_or_create_stripe_customer(user_id: str, email: str | None) -> str:
 @app.route('/api/checkout', methods=['POST'])
 @require_auth
 def create_checkout_session():
-    """Create a Stripe Checkout session for Pro Weekly ($6.99/wk) or Pro Monthly ($19.99/mo)."""
+    """Create a Stripe Checkout session for Pro Weekly ($6.99/wk), Pro Monthly ($19.99/mo), or 3-Month Season Pass ($44.99/3mo)."""
     if not STRIPE_AVAILABLE:
         return jsonify({'error': 'Payments not configured'}), 503
 
     body = request.get_json(silent=True) or {}
     plan = str(body.get('plan') or 'weekly').strip().lower()
-    if plan == 'monthly':
+    if plan in ('quarterly', 'season', '3month', '3months'):
+        plan = 'quarterly'
+        price_id = STRIPE_PRICE_ID_QUARTERLY or STRIPE_PRICE_ID_MONTHLY or STRIPE_PRICE_ID
+    elif plan == 'monthly':
         price_id = STRIPE_PRICE_ID_MONTHLY or STRIPE_PRICE_ID
     else:
         plan = 'weekly'

@@ -286,7 +286,7 @@ export async function getSubscriptionStatus(refresh = false): Promise<Subscripti
 /** Create a Stripe Checkout session and return the redirect URL. */
 export async function createCheckoutSession(
   email?: string,
-  plan: 'weekly' | 'monthly' = 'weekly',
+  plan: 'weekly' | 'monthly' | 'quarterly' = 'weekly',
 ): Promise<{ url: string; id: string }> {
   return fetchApi('/api/checkout', {
     method: 'POST',
