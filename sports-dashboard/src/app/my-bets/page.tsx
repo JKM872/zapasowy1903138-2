@@ -1,13 +1,14 @@
 // ============================================================================
-// My Bets Page – personal bet tracker backed by Heroku API
+// My Picks Page – personal coupon tracker & auto/manual settlement
 // ============================================================================
 'use client'
 
 import { useState } from 'react'
 import {
   Plus, Trash2, TrendingUp, TrendingDown, Minus, Loader2, AlertCircle,
-  LogIn, Target,
+  LogIn, Target, Check, X, Ban, RefreshCw, Calculator, CheckCircle2,
 } from 'lucide-react'
+import { toast } from 'sonner'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -21,18 +22,33 @@ import {
 import { Badge } from '@/components/ui/badge'
 import { Progress } from '@/components/ui/progress'
 import { cn } from '@/lib/utils'
-import { useBets, useBetStats, useCreateBet, useDeleteBet } from '@/hooks/useMatches'
+import {
+  useBets, useBetStats, useCreateBet, useDeleteBet, useSettleBet, useAutoSettleBets,
+} from '@/hooks/useMatches'
 import { useAuthStore } from '@/store/authStore'
 import { AuthDialog } from '@/components/auth/AuthDialog'
 import type { ApiBet } from '@/lib/api'
 
-/** The API returns raw English statuses; these are what the user should read. */
 const BET_STATUS_LABELS: Record<string, string> = {
-  won: 'won',
-  lost: 'lost',
-  pending: 'pending',
-  void: 'void',
+  won: 'Won',
+  lost: 'Lost',
+  pending: 'Pending',
+  void: 'Void',
 }
+
+const SPORTS = [
+  { value: 'football', label: 'Football' },
+  { value: 'basketball', label: 'Basketball' },
+  { value: 'hockey', label: 'Ice Hockey' },
+  { value: 'volleyball', label: 'Volleyball' },
+  { value: 'handball', label: 'Handball' },
+  { value: 'tennis', label: 'Tennis' },
+  { value: 'baseball', label: 'Baseball' },
+]
+
+type PickPreset =
+  | '' | '1' | 'X' | '2' | '1X' | 'X2' | '12'
+  | 'BTTS YES' | 'BTTS NO' | 'OVER' | 'UNDER'
 
 export default function MyBetsPage() {
   const { user } = useAuthStore()
@@ -40,45 +56,139 @@ export default function MyBetsPage() {
   const { data: betStats } = useBetStats()
   const createBet = useCreateBet()
   const deleteBetMut = useDeleteBet()
+  const settleBetMut = useSettleBet()
+  const autoSettleMut = useAutoSettleBets()
   const [authOpen, setAuthOpen] = useState(false)
+  const [statusFilter, setStatusFilter] = useState<'all' | 'pending' | 'won' | 'lost' | 'void'>('all')
+
+  // Inline score-settlement form state per bet ID
+  const [scoreOpenId, setScoreOpenId] = useState<number | null>(null)
+  const [homeScoreInput, setHomeScoreInput] = useState('')
+  const [awayScoreInput, setAwayScoreInput] = useState('')
+  const [settlingId, setSettlingId] = useState<number | null>(null)
 
   const bets = data?.bets ?? []
+  const filteredBets = statusFilter === 'all'
+    ? bets
+    : bets.filter((b) => b.status === statusFilter)
 
   // Add bet form state
   const [homeTeam, setHomeTeam] = useState('')
   const [awayTeam, setAwayTeam] = useState('')
-  const [pick, setPick] = useState<'1' | 'X' | '2' | ''>('')
+  const [sport, setSport] = useState('football')
+  const [pickPreset, setPickPreset] = useState<PickPreset>('')
+  const [lineValue, setLineValue] = useState('2.5')
   const [odds, setOdds] = useState('')
   const [stake, setStake] = useState('')
   const [matchDate, setMatchDate] = useState(new Date().toISOString().slice(0, 10))
   const [dialogOpen, setDialogOpen] = useState(false)
 
+  const isTotalPick = pickPreset === 'OVER' || pickPreset === 'UNDER'
+  const composedSelection = isTotalPick
+    ? (lineValue.trim()
+      ? `${pickPreset} ${lineValue.trim()}${sport === 'tennis' || sport === 'volleyball' ? ' SETS' : ''}`
+      : '')
+    : pickPreset
+
   const addBet = () => {
-    if (!homeTeam || !awayTeam || !pick) return
+    if (!homeTeam.trim() || !awayTeam.trim() || !composedSelection) return
     createBet.mutate(
       {
-        home_team: homeTeam,
-        away_team: awayTeam,
+        home_team: homeTeam.trim(),
+        away_team: awayTeam.trim(),
         match_date: matchDate,
-        bet_selection: pick,
-        odds_at_bet: parseFloat(odds) || 1.5,
+        sport,
+        bet_selection: composedSelection,
+        odds_at_bet: parseFloat(odds) || 1.85,
         stake: parseFloat(stake) || 10,
       },
       {
         onSuccess: () => {
+          toast.success(`Saved pick: ${homeTeam.trim()} vs ${awayTeam.trim()} (${composedSelection})`)
           setHomeTeam('')
           setAwayTeam('')
-          setPick('')
+          setPickPreset('')
           setOdds('')
           setStake('')
           setDialogOpen(false)
+        },
+        onError: (err) => {
+          toast.error((err as Error)?.message ?? 'Could not save pick')
         },
       },
     )
   }
 
+  const handleQuickSettle = (bet: ApiBet, status: 'won' | 'lost' | 'void') => {
+    setSettlingId(bet.id)
+    settleBetMut.mutate(
+      { betId: bet.id, status },
+      {
+        onSuccess: (res) => {
+          const p = typeof res.profit === 'number'
+            ? ` (${res.profit >= 0 ? '+' : ''}${res.profit.toFixed(2)})`
+            : ''
+          toast.success(`${bet.home_team} vs ${bet.away_team} marked ${status.toUpperCase()}${p}`)
+          if (scoreOpenId === bet.id) setScoreOpenId(null)
+        },
+        onError: (err) => {
+          toast.error((err as Error)?.message ?? 'Failed to settle pick')
+        },
+        onSettled: () => setSettlingId(null),
+      },
+    )
+  }
+
+  const handleScoreSettle = (bet: ApiBet) => {
+    const hs = Number.parseInt(homeScoreInput, 10)
+    const as_ = Number.parseInt(awayScoreInput, 10)
+    if (Number.isNaN(hs) || Number.isNaN(as_) || hs < 0 || as_ < 0) {
+      toast.error('Enter valid non-negative home and away scores')
+      return
+    }
+    setSettlingId(bet.id)
+    settleBetMut.mutate(
+      { betId: bet.id, home_score: hs, away_score: as_ },
+      {
+        onSuccess: (res) => {
+          const st = (res.status || 'settled').toUpperCase()
+          const p = typeof res.profit === 'number'
+            ? ` (${res.profit >= 0 ? '+' : ''}${res.profit.toFixed(2)})`
+            : ''
+          toast.success(`Settled ${hs}–${as_} → ${st}${p}`)
+          setScoreOpenId(null)
+          setHomeScoreInput('')
+          setAwayScoreInput('')
+        },
+        onError: (err) => {
+          toast.error((err as Error)?.message ?? 'Failed to settle pick by score')
+        },
+        onSettled: () => setSettlingId(null),
+      },
+    )
+  }
+
+  const handleAutoSettle = () => {
+    autoSettleMut.mutate(undefined, {
+      onSuccess: (res) => {
+        if (res.settled > 0) {
+          toast.success(`Auto-settled ${res.settled} pick${res.settled === 1 ? '' : 's'} from final scores`)
+        } else if (res.checked === 0) {
+          toast.info('No pending picks to check')
+        } else {
+          toast.info(`Checked ${res.checked} pending pick${res.checked === 1 ? '' : 's'} — no matching final scores yet`)
+        }
+      },
+      onError: (err) => {
+        toast.error((err as Error)?.message ?? 'Auto-settlement failed')
+      },
+    })
+  }
+
   const removeBet = (id: number) => {
-    deleteBetMut.mutate(id)
+    deleteBetMut.mutate(id, {
+      onSuccess: () => toast.success('Pick deleted'),
+    })
   }
 
   // Stats
@@ -97,7 +207,7 @@ export default function MyBetsPage() {
         <div>
           <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">My Picks</h1>
           <p className="text-muted-foreground mt-1">
-            Save your picks and see how they perform over time.
+            Save your picks, settle finished games automatically, and track hit rate &amp; ROI.
           </p>
         </div>
         <Card className="border-dashed">
@@ -108,7 +218,7 @@ export default function MyBetsPage() {
             <div className="text-center space-y-1">
               <p className="font-semibold text-lg">Sign in to save picks</p>
               <p className="text-sm text-muted-foreground max-w-sm">
-                Create an account to save picks and track your hit rate and ROI.
+                Create an account to save picks, auto-settle finished coupons, and track your ROI.
               </p>
             </div>
             <Button onClick={() => setAuthOpen(true)} className="gap-2">
@@ -123,104 +233,153 @@ export default function MyBetsPage() {
 
   return (
     <div className="mx-auto max-w-6xl space-y-5 px-3 py-6 sm:px-4">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">My Picks</h1>
-          <p className="text-muted-foreground mt-1">
-            Save your picks and see how they perform over time.
+          <p className="text-muted-foreground mt-1 text-sm">
+            Track your coupons — settle manually with 1 click or auto-settle from official scores.
           </p>
         </div>
 
-        <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
-          <DialogTrigger asChild>
-            <Button>
-              <Plus className="h-4 w-4 mr-2" /> Add pick
-            </Button>
-          </DialogTrigger>
-          <DialogContent>
-            <DialogHeader>
-              <DialogTitle>New pick</DialogTitle>
-            </DialogHeader>
-            <div className="grid gap-4 py-2">
-              <div className="grid grid-cols-2 gap-3">
-                <div className="space-y-1.5">
-                  <Label>Home</Label>
-                  <Input
-                    placeholder="e.g. Barcelona"
-                    value={homeTeam}
-                    onChange={(e) => setHomeTeam(e.target.value)}
-                  />
+        <div className="flex flex-wrap items-center gap-2">
+          <Button
+            variant="outline"
+            onClick={handleAutoSettle}
+            disabled={autoSettleMut.isPending || pending === 0}
+            className="gap-2"
+            title="Check finished results and settle matching pending picks automatically"
+          >
+            {autoSettleMut.isPending
+              ? <Loader2 className="h-4 w-4 animate-spin" />
+              : <RefreshCw className="h-4 w-4" />}
+            Auto-settle{pending > 0 ? ` (${pending})` : ''}
+          </Button>
+
+          <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
+            <DialogTrigger asChild>
+              <Button>
+                <Plus className="h-4 w-4 mr-2" /> Add pick
+              </Button>
+            </DialogTrigger>
+            <DialogContent>
+              <DialogHeader>
+                <DialogTitle>New pick</DialogTitle>
+              </DialogHeader>
+              <div className="grid gap-4 py-2">
+                <div className="grid grid-cols-2 gap-3">
+                  <div className="space-y-1.5">
+                    <Label>Home</Label>
+                    <Input
+                      placeholder="e.g. Barcelona"
+                      value={homeTeam}
+                      onChange={(e) => setHomeTeam(e.target.value)}
+                    />
+                  </div>
+                  <div className="space-y-1.5">
+                    <Label>Away</Label>
+                    <Input
+                      placeholder="e.g. Real Madrid"
+                      value={awayTeam}
+                      onChange={(e) => setAwayTeam(e.target.value)}
+                    />
+                  </div>
                 </div>
-                <div className="space-y-1.5">
-                  <Label>Away</Label>
-                  <Input
-                    placeholder="e.g. Real Madrid"
-                    value={awayTeam}
-                    onChange={(e) => setAwayTeam(e.target.value)}
-                  />
+                <div className="grid grid-cols-2 gap-3">
+                  <div className="space-y-1.5">
+                    <Label>Event date</Label>
+                    <Input
+                      type="date"
+                      value={matchDate}
+                      onChange={(e) => setMatchDate(e.target.value)}
+                    />
+                  </div>
+                  <div className="space-y-1.5">
+                    <Label>Sport</Label>
+                    <Select value={sport} onValueChange={setSport}>
+                      <SelectTrigger>
+                        <SelectValue placeholder="Sport" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {SPORTS.map((s) => (
+                          <SelectItem key={s.value} value={s.value}>{s.label}</SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  </div>
+                </div>
+                <div className={cn('grid gap-3', isTotalPick ? 'grid-cols-2' : 'grid-cols-1')}>
+                  <div className="space-y-1.5">
+                    <Label>Market / Pick</Label>
+                    <Select value={pickPreset} onValueChange={(v) => setPickPreset(v as PickPreset)}>
+                      <SelectTrigger>
+                        <SelectValue placeholder="Select outcome or total" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="1">1 — Home win</SelectItem>
+                        <SelectItem value="X">X — Draw</SelectItem>
+                        <SelectItem value="2">2 — Away win</SelectItem>
+                        <SelectItem value="1X">1X — Home or Draw</SelectItem>
+                        <SelectItem value="X2">X2 — Draw or Away</SelectItem>
+                        <SelectItem value="12">12 — Home or Away</SelectItem>
+                        <SelectItem value="OVER">OVER — Total goals/points/sets</SelectItem>
+                        <SelectItem value="UNDER">UNDER — Total goals/points/sets</SelectItem>
+                        <SelectItem value="BTTS YES">BTTS YES — Both teams score</SelectItem>
+                        <SelectItem value="BTTS NO">BTTS NO — Not both score</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+                  {isTotalPick && (
+                    <div className="space-y-1.5">
+                      <Label>Bookmaker line</Label>
+                      <Input
+                        type="number"
+                        step="0.5"
+                        placeholder="2.5"
+                        value={lineValue}
+                        onChange={(e) => setLineValue(e.target.value)}
+                      />
+                    </div>
+                  )}
+                </div>
+                <div className="grid grid-cols-2 gap-3">
+                  <div className="space-y-1.5">
+                    <Label>Odds</Label>
+                    <Input
+                      type="number"
+                      step="0.01"
+                      placeholder="1.95"
+                      value={odds}
+                      onChange={(e) => setOdds(e.target.value)}
+                    />
+                  </div>
+                  <div className="space-y-1.5">
+                    <Label>Stake</Label>
+                    <Input
+                      type="number"
+                      step="0.01"
+                      placeholder="10.00"
+                      value={stake}
+                      onChange={(e) => setStake(e.target.value)}
+                    />
+                  </div>
                 </div>
               </div>
-              <div className="grid grid-cols-2 gap-3">
-                <div className="space-y-1.5">
-                  <Label>Event date</Label>
-                  <Input
-                    type="date"
-                    value={matchDate}
-                    onChange={(e) => setMatchDate(e.target.value)}
-                  />
-                </div>
-                <div className="space-y-1.5">
-                  <Label>Pick</Label>
-                  <Select value={pick} onValueChange={(v) => setPick(v as '1' | 'X' | '2')}>
-                    <SelectTrigger>
-                      <SelectValue placeholder="Select outcome" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="1">1 — home</SelectItem>
-                      <SelectItem value="X">X — draw</SelectItem>
-                      <SelectItem value="2">2 — away</SelectItem>
-                    </SelectContent>
-                  </Select>
-                </div>
-              </div>
-              <div className="grid grid-cols-2 gap-3">
-                <div className="space-y-1.5">
-                  <Label>Odds</Label>
-                  <Input
-                    type="number"
-                    step="0.01"
-                    placeholder="2.10"
-                    value={odds}
-                    onChange={(e) => setOdds(e.target.value)}
-                  />
-                </div>
-                <div className="space-y-1.5">
-                  <Label>Stake</Label>
-                  <Input
-                    type="number"
-                    step="0.01"
-                    placeholder="10.00"
-                    value={stake}
-                    onChange={(e) => setStake(e.target.value)}
-                  />
-                </div>
-              </div>
-            </div>
-            <Button
-              className="w-full"
-              onClick={addBet}
-              disabled={!homeTeam || !awayTeam || !pick || createBet.isPending}
-            >
-              {createBet.isPending ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : null}
-              Save pick
-            </Button>
-            {createBet.isError && (
-              <p className="text-xs text-destructive text-center mt-1">
-                {(createBet.error as Error)?.message ?? 'Couldn’t save the pick'}
-              </p>
-            )}
-          </DialogContent>
-        </Dialog>
+              <Button
+                className="w-full"
+                onClick={addBet}
+                disabled={!homeTeam.trim() || !awayTeam.trim() || !composedSelection || createBet.isPending}
+              >
+                {createBet.isPending ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : null}
+                Save pick
+              </Button>
+              {createBet.isError && (
+                <p className="text-xs text-destructive text-center mt-1">
+                  {(createBet.error as Error)?.message ?? 'Couldn’t save the pick'}
+                </p>
+              )}
+            </DialogContent>
+          </Dialog>
+        </div>
       </div>
 
       {/* Summary cards */}
@@ -263,6 +422,30 @@ export default function MyBetsPage() {
         </Card>
       </div>
 
+      {/* Filter pills + auto-settlement note */}
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="flex flex-wrap items-center gap-1.5">
+          {(['all', 'pending', 'won', 'lost', 'void'] as const).map((st) => {
+            const count = st === 'all' ? bets.length : bets.filter((b) => b.status === st).length
+            return (
+              <Button
+                key={st}
+                size="sm"
+                variant={statusFilter === st ? 'default' : 'outline'}
+                className="h-7 px-2.5 text-xs capitalize"
+                onClick={() => setStatusFilter(st)}
+              >
+                {st} ({count})
+              </Button>
+            )
+          })}
+        </div>
+        <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
+          <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500 shrink-0" />
+          Auto-settlement also runs 3× daily via GitHub Actions after final scores arrive.
+        </p>
+      </div>
+
       {/* Error state */}
       {isError && (
         <div className="flex items-center gap-3 rounded-xl border border-destructive/50 bg-destructive/10 p-4">
@@ -284,72 +467,219 @@ export default function MyBetsPage() {
       {/* Bet list */}
       {!isLoading && (
         <div className="space-y-3">
-          {bets.length === 0 && !isError && (
+          {filteredBets.length === 0 && !isError && (
             <Card className="border-dashed">
               <CardContent className="py-16 text-center space-y-3">
                 <div className="rounded-full bg-muted p-3 w-fit mx-auto">
                   <Target className="h-6 w-6 text-muted-foreground" />
                 </div>
-                <p className="text-muted-foreground">No picks saved yet. Click &quot;Add pick&quot; to get started.</p>
+                <p className="text-muted-foreground">
+                  {bets.length === 0
+                    ? 'No picks saved yet. Click "Add pick" or save directly from Lines & Totals.'
+                    : `No ${statusFilter} picks.`}
+                </p>
               </CardContent>
             </Card>
           )}
-          {bets.map((bet: ApiBet) => (
-            <Card key={bet.id} className="flex items-center gap-4 p-4 hover:bg-muted/30 transition-colors">
-              {/* Result icon */}
-              <div className={cn(
-                'shrink-0 rounded-full p-2',
-                bet.status === 'won' && 'bg-emerald-500/10',
-                bet.status === 'lost' && 'bg-red-500/10',
-                bet.status === 'pending' && 'bg-muted',
-                bet.status === 'void' && 'bg-yellow-500/10',
-              )}>
-                {bet.status === 'won' && <TrendingUp className="h-4 w-4 text-emerald-500" />}
-                {bet.status === 'lost' && <TrendingDown className="h-4 w-4 text-red-500" />}
-                {bet.status === 'pending' && <Minus className="h-4 w-4 text-muted-foreground" />}
-                {bet.status === 'void' && <Minus className="h-4 w-4 text-yellow-500" />}
-              </div>
+          {filteredBets.map((bet: ApiBet) => {
+            const isPending = bet.status === 'pending'
+            const isBusy = settlingId === bet.id && settleBetMut.isPending
+            const hasScore = bet.home_score != null && bet.away_score != null
+            const realizedProfit =
+              typeof bet.profit === 'number'
+                ? bet.profit
+                : bet.status === 'won' && bet.stake != null && bet.odds_at_bet != null
+                  ? bet.stake * (bet.odds_at_bet - 1)
+                  : bet.status === 'lost' && bet.stake != null
+                    ? -bet.stake
+                    : bet.status === 'void'
+                      ? 0
+                      : null
 
-              {/* Details */}
-              <div className="flex-1 min-w-0">
-                <p className="font-medium text-sm truncate">{bet.home_team} vs {bet.away_team}</p>
-                <div className="flex items-center gap-2 mt-0.5 flex-wrap">
-                  <Badge variant="outline" className="text-[10px] py-0 h-5 font-mono">{bet.bet_selection}</Badge>
-                  {bet.odds_at_bet != null && (
-                    <span className="text-[10px] text-muted-foreground">@ <span className="font-mono">{bet.odds_at_bet}</span></span>
-                  )}
-                  {bet.stake != null && (
-                    <span className="text-[10px] text-muted-foreground">Stake: <span className="font-mono">{bet.stake}</span></span>
-                  )}
-                  {bet.match_date && (
-                    <span className="text-[10px] text-muted-foreground/60">{bet.match_date}</span>
-                  )}
+            return (
+              <Card key={bet.id} className="p-4 hover:bg-muted/20 transition-colors">
+                <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
+                  <div className="flex items-center gap-3 flex-1 min-w-0">
+                    {/* Result icon */}
+                    <div className={cn(
+                      'shrink-0 rounded-full p-2',
+                      bet.status === 'won' && 'bg-emerald-500/10',
+                      bet.status === 'lost' && 'bg-red-500/10',
+                      bet.status === 'pending' && 'bg-muted',
+                      bet.status === 'void' && 'bg-yellow-500/10',
+                    )}>
+                      {bet.status === 'won' && <TrendingUp className="h-4 w-4 text-emerald-500" />}
+                      {bet.status === 'lost' && <TrendingDown className="h-4 w-4 text-red-500" />}
+                      {bet.status === 'pending' && <Minus className="h-4 w-4 text-muted-foreground" />}
+                      {bet.status === 'void' && <Minus className="h-4 w-4 text-yellow-500" />}
+                    </div>
+
+                    {/* Details */}
+                    <div className="flex-1 min-w-0">
+                      <div className="flex items-center gap-2 flex-wrap">
+                        <p className="font-medium text-sm truncate">
+                          {bet.home_team} vs {bet.away_team}
+                        </p>
+                        {hasScore && (
+                          <Badge variant="secondary" className="text-[10px] py-0 h-5 font-mono">
+                            FT {bet.home_score}–{bet.away_score}
+                          </Badge>
+                        )}
+                      </div>
+                      <div className="flex items-center gap-2 mt-1 flex-wrap">
+                        <Badge variant="outline" className="text-[10px] py-0 h-5 font-mono">
+                          {bet.bet_selection}
+                        </Badge>
+                        {bet.sport && (
+                          <span className="text-[10px] uppercase tracking-wide text-muted-foreground/80">
+                            {bet.sport}
+                          </span>
+                        )}
+                        {bet.odds_at_bet != null && (
+                          <span className="text-[10px] text-muted-foreground">
+                            @ <span className="font-mono">{Number(bet.odds_at_bet).toFixed(2)}</span>
+                          </span>
+                        )}
+                        {bet.stake != null && (
+                          <span className="text-[10px] text-muted-foreground">
+                            Stake: <span className="font-mono">{bet.stake}</span>
+                          </span>
+                        )}
+                        {bet.match_date && (
+                          <span className="text-[10px] text-muted-foreground/60">{bet.match_date}</span>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Right controls: quick settle (when pending) OR settled profit + status + delete */}
+                  <div className="flex items-center justify-end gap-1.5 flex-wrap shrink-0">
+                    {isPending ? (
+                      <>
+                        <Button
+                          size="sm"
+                          variant="outline"
+                          disabled={isBusy}
+                          onClick={() => handleQuickSettle(bet, 'won')}
+                          className="h-7 px-2 text-xs text-emerald-600 border-emerald-500/30 hover:bg-emerald-500/10 hover:text-emerald-700"
+                          title="Mark pick as Won"
+                        >
+                          <Check className="h-3.5 w-3.5 mr-1" /> Won
+                        </Button>
+                        <Button
+                          size="sm"
+                          variant="outline"
+                          disabled={isBusy}
+                          onClick={() => handleQuickSettle(bet, 'lost')}
+                          className="h-7 px-2 text-xs text-red-600 border-red-500/30 hover:bg-red-500/10 hover:text-red-700"
+                          title="Mark pick as Lost"
+                        >
+                          <X className="h-3.5 w-3.5 mr-1" /> Lost
+                        </Button>
+                        <Button
+                          size="sm"
+                          variant="outline"
+                          disabled={isBusy}
+                          onClick={() => handleQuickSettle(bet, 'void')}
+                          className="h-7 px-2 text-xs text-amber-600 border-amber-500/30 hover:bg-amber-500/10 hover:text-amber-700"
+                          title="Mark pick as Void / Push"
+                        >
+                          <Ban className="h-3 w-3 mr-1" /> Void
+                        </Button>
+                        <Button
+                          size="sm"
+                          variant={scoreOpenId === bet.id ? 'secondary' : 'ghost'}
+                          disabled={isBusy}
+                          onClick={() => {
+                            if (scoreOpenId === bet.id) {
+                              setScoreOpenId(null)
+                            } else {
+                              setScoreOpenId(bet.id)
+                              setHomeScoreInput('')
+                              setAwayScoreInput('')
+                            }
+                          }}
+                          className="h-7 px-2 text-xs"
+                          title="Enter exact final score to evaluate pick automatically"
+                        >
+                          <Calculator className="h-3.5 w-3.5 mr-1" /> Score
+                        </Button>
+                      </>
+                    ) : (
+                      <>
+                        {realizedProfit !== null && (
+                          <span className={cn(
+                            'text-xs font-mono font-semibold tabular-nums mr-1',
+                            realizedProfit > 0 && 'text-emerald-600',
+                            realizedProfit < 0 && 'text-red-600',
+                            realizedProfit === 0 && 'text-muted-foreground',
+                          )}>
+                            {realizedProfit > 0 ? '+' : ''}{realizedProfit.toFixed(2)}
+                          </span>
+                        )}
+                        <Badge className={cn(
+                          'shrink-0',
+                          bet.status === 'won' && 'bg-emerald-500/10 text-emerald-600 border-emerald-500/30',
+                          bet.status === 'lost' && 'bg-red-500/10 text-red-600 border-red-500/30',
+                          bet.status === 'void' && 'bg-yellow-500/10 text-yellow-600 border-yellow-500/30',
+                        )} variant="outline">
+                          {BET_STATUS_LABELS[bet.status] ?? bet.status}
+                        </Badge>
+                      </>
+                    )}
+
+                    {/* Delete */}
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      className="h-8 w-8 shrink-0"
+                      onClick={() => removeBet(bet.id)}
+                      disabled={deleteBetMut.isPending}
+                      title="Delete pick"
+                    >
+                      <Trash2 className="h-3.5 w-3.5 text-muted-foreground" />
+                    </Button>
+                  </div>
                 </div>
-              </div>
 
-              {/* Status badge */}
-              <Badge className={cn(
-                'shrink-0',
-                bet.status === 'won' && 'bg-emerald-500/10 text-emerald-600 border-emerald-500/30',
-                bet.status === 'lost' && 'bg-red-500/10 text-red-600 border-red-500/30',
-                bet.status === 'pending' && 'bg-muted text-muted-foreground',
-                bet.status === 'void' && 'bg-yellow-500/10 text-yellow-600 border-yellow-500/30',
-              )} variant="outline">
-                {BET_STATUS_LABELS[bet.status] ?? bet.status}
-              </Badge>
-
-              {/* Delete */}
-              <Button
-                variant="ghost"
-                size="icon"
-                className="h-8 w-8 shrink-0"
-                onClick={() => removeBet(bet.id)}
-                disabled={deleteBetMut.isPending}
-              >
-                <Trash2 className="h-3.5 w-3.5 text-muted-foreground" />
-              </Button>
-            </Card>
-          ))}
+                {/* Inline exact-score evaluation bar */}
+                {isPending && scoreOpenId === bet.id && (
+                  <div className="mt-3 pt-3 border-t flex flex-wrap items-center gap-2 text-xs">
+                    <span className="text-muted-foreground">Final score:</span>
+                    <Input
+                      type="number"
+                      min={0}
+                      placeholder={bet.home_team.slice(0, 12)}
+                      value={homeScoreInput}
+                      onChange={(e) => setHomeScoreInput(e.target.value)}
+                      className="h-7 w-24 text-xs"
+                    />
+                    <span className="font-bold text-muted-foreground">–</span>
+                    <Input
+                      type="number"
+                      min={0}
+                      placeholder={bet.away_team.slice(0, 12)}
+                      value={awayScoreInput}
+                      onChange={(e) => setAwayScoreInput(e.target.value)}
+                      className="h-7 w-24 text-xs"
+                    />
+                    <Button
+                      size="sm"
+                      className="h-7 px-3 text-xs"
+                      disabled={isBusy || homeScoreInput === '' || awayScoreInput === ''}
+                      onClick={() => handleScoreSettle(bet)}
+                    >
+                      {isBusy ? <Loader2 className="h-3 w-3 animate-spin mr-1" /> : null}
+                      Settle by score
+                    </Button>
+                    <span className="text-[11px] text-muted-foreground">
+                      Evaluates {bet.bet_selection} automatically (handles O/U pushes &amp; BTTS).
+                    </span>
+                  </div>
+                )}
+              </Card>
+            )
+          })}
         </div>
       )}
     </div>

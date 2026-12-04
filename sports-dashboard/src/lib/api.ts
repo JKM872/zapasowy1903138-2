@@ -117,8 +117,9 @@ export interface ApiBet {
   stake: number
   status: string          // pending | won | lost | void
   actual_result?: string
-  home_score?: number
-  away_score?: number
+  home_score?: number | null
+  away_score?: number | null
+  profit?: number | null
   notes?: string
   created_at: string
 }
@@ -153,7 +154,7 @@ export async function createBet(data: {
   away_team: string
   match_date: string
   match_time?: string
-  bet_selection: '1' | 'X' | '2'
+  bet_selection: string
   odds_at_bet: number
   stake?: number
   sport?: string
@@ -167,14 +168,23 @@ export async function createBet(data: {
 }
 
 export async function settleBet(betId: number, data: {
-  actual_result: string
-  home_score: number
-  away_score: number
-}): Promise<{ success: boolean }> {
+  actual_result?: string
+  home_score?: number
+  away_score?: number
+  status?: 'won' | 'lost' | 'void'
+}): Promise<{ success: boolean; status?: string; profit?: number }> {
   return fetchApi(`/api/bets/${betId}`, {
     method: 'PUT',
     body: JSON.stringify(data),
   })
+}
+
+export async function autoSettleBets(): Promise<{
+  settled: number
+  checked: number
+  details: { bet_id: number; match: string; status: string; score: string; profit: number }[]
+}> {
+  return fetchApi('/api/bets/auto-settle', { method: 'POST' })
 }
 
 export async function deleteBet(betId: number): Promise<{ success: boolean }> {
@@ -876,6 +886,31 @@ export interface TotalsLineups {
   sources: string[]
 }
 
+export interface TotalsGameRow {
+  date: string
+  venue?: 'H' | 'A'
+  opponent?: string
+  score: string
+  total: number
+  btts: boolean
+  status: 'hit' | 'miss' | 'push'
+}
+
+export interface TotalsCoverageSummary {
+  homeHits: number
+  homeN: number
+  homePct: number | null
+  awayHits: number
+  awayN: number
+  awayPct: number | null
+  h2hHits: number
+  h2hN: number
+  h2hPct: number | null
+  combinedHits: number
+  combinedN: number
+  combinedPct: number | null
+}
+
 export interface TotalsPick {
   id: string
   date: string
@@ -915,6 +950,10 @@ export interface TotalsPick {
     home: TotalsSideStats
     away: TotalsSideStats
     h2h: TotalsH2HStats
+    homeRecent?: TotalsGameRow[]
+    awayRecent?: TotalsGameRow[]
+    h2hRecent?: TotalsGameRow[]
+    coverage?: TotalsCoverageSummary
   }
   lineups?: TotalsLineups | null
   result?: { status: 'won' | 'lost' | 'void'; score?: string } | null

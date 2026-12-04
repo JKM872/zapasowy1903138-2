@@ -158,3 +158,48 @@ class TestSettlementAndPaywall:
         sub = tf.load_totals(is_subscriber=True, path=p)
         assert sub['days'][0]['locked'] == 0
         assert sub['days'][0]['picks'][0]['home'] == 'Arsenal'
+
+
+class TestLineGuardsAndCoverageTables:
+    def test_rejects_below_minimum_bookmaker_lines(self):
+        hg = _mk_games([(3, 1), (2, 1), (3, 0), (2, 2), (4, 1), (2, 1)], 'home')
+        ag = _mk_games([(2, 1), (1, 2), (2, 1), (3, 1), (2, 0), (1, 2)], 'away')
+        # Football line 1.5 is below MIN_LINE_BY_SPORT['football'] (2.0)
+        assert tb.analyze_over_under(
+            sport='football', market_type='over_under',
+            line=1.5, over_odds=1.70, under_odds=2.10, bookmaker='pinnacle',
+            home_games=hg, away_games=ag, h2h_games=[], forebet=None,
+        ) is None
+        # Hockey line 3.5 is below MIN_LINE_BY_SPORT['hockey'] (4.5)
+        assert tb.analyze_over_under(
+            sport='hockey', market_type='over_under',
+            line=3.5, over_odds=1.75, under_odds=2.05, bookmaker='pinnacle',
+            home_games=hg, away_games=ag, h2h_games=[], forebet=None,
+        ) is None
+
+    def test_prop_matchup_filter_blocks_corners_and_partial_innings(self):
+        assert tb._PROP_MATCHUP_RE.search('Al Duhail (Corners)') is not None
+        assert tb._PROP_MATCHUP_RE.search('Aguilas de Mexicali (7 Innings)') is not None
+        assert tb._PROP_MATCHUP_RE.search('Arsenal') is None
+
+    def test_coverage_tables_attached_with_exact_hit_miss_push(self):
+        hg = _mk_games([(2, 1), (1, 1), (3, 0), (0, 1), (2, 0)], 'home')
+        ag = _mk_games([(2, 2), (3, 1), (1, 0), (2, 1), (1, 1)], 'away')
+        h2h = [
+            {'date': '2026-09-01', 'score': '2-1', 'total': 3, 'btts': True},
+            {'date': '2026-04-01', 'score': '1-1', 'total': 2, 'btts': True},
+        ]
+        res = tb.analyze_over_under(
+            sport='football', market_type='over_under',
+            line=2.5, over_odds=2.10, under_odds=1.80, bookmaker='pinnacle',
+            home_games=hg, away_games=ag, h2h_games=h2h,
+            forebet={'avgGoals': 3.2, 'exactScore': '2-1'},
+        )
+        assert res is not None
+        cov = res['stats']['coverage']
+        assert cov['homeN'] == 5 and cov['awayN'] == 5 and cov['h2hN'] == 2
+        assert len(res['stats']['homeRecent']) == 5
+        assert len(res['stats']['awayRecent']) == 5
+        assert len(res['stats']['h2hRecent']) == 2
+        statuses = {r['status'] for r in res['stats']['homeRecent']}
+        assert statuses <= {'hit', 'miss', 'push'}

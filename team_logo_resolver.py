@@ -159,6 +159,25 @@ def cache_key(name: str, sport: Optional[str], kind: Optional[str] = None) -> st
 # ---------------------------------------------------------------------------
 _mem_cache: Dict[str, Dict[str, Any]] = {}
 _loaded = False
+_aliases_cache: Optional[Dict[str, str]] = None
+
+
+def _load_aliases() -> Dict[str, str]:
+    global _aliases_cache
+    if _aliases_cache is not None:
+        return _aliases_cache
+    p = _ROOT / "outputs" / "team_aliases.json"
+    if p.exists():
+        try:
+            raw = json.loads(p.read_text(encoding="utf-8"))
+            _aliases_cache = raw.get("aliases") if isinstance(raw, dict) else {}
+            if not isinstance(_aliases_cache, dict):
+                _aliases_cache = {}
+        except (json.JSONDecodeError, OSError):
+            _aliases_cache = {}
+    else:
+        _aliases_cache = {}
+    return _aliases_cache
 
 
 def _load_file_cache() -> Dict[str, Dict[str, Any]]:
@@ -825,15 +844,62 @@ def resolve_media(name: str, sport: Optional[str] = None, kind: Optional[str] = 
     key = cache_key(name, sport, kind)
     now = time.time()
     cached = cache.get(key)
-    # Also check base variant key in cache for teams (e.g. "Aberdeen W" -> "Aberdeen")
+    # Also check player_alternative / abbreviated-to-full player key in cache
+    # (e.g. Pinnacle "Raluca Georgiana Serban" <-> LiveSport "Serban R. G.")
     variant_hit = None
-    if kind == "logo" and not (cached and cached.get("url")):
-        for v in _name_variants(name)[1:]:
-            vk = cache_key(v, sport, kind)
-            vc = cache.get(vk)
+    if kind == "photo" and not (cached and cached.get("url")):
+        sp_k = _sport_key(sport)
+        alt = player_alternative(name, sp_k)
+        if alt:
+            vc = cache.get(f"{sp_k}|photo|{alt}")
             if vc and vc.get("url"):
                 variant_hit = vc
-                break
+        if not variant_hit:
+            # Surname + first-initial match against cached players of the same sport
+            parts = [p for p in fold(name, sp_k).split() if p]
+            if len(parts) >= 2:
+                # Try both "Firstname Surname" -> "surname f" and "Surname Firstname"
+                for cand in (
+                    f"{parts[-1]} {parts[0][0]}",
+                    f"{parts[0]} {parts[-1][0]}",
+                    f"{parts[-1]} {parts[0]}",
+                ):
+                    vc = cache.get(f"{sp_k}|photo|{cand}")
+                    if vc and vc.get("url"):
+                        variant_hit = vc
+                        break
+    # Also check base variant key & team_aliases in cache for teams (e.g. "Aberdeen W" -> "Aberdeen")
+    if kind == "logo" and not (cached and cached.get("url")):
+        sp_k = _sport_key(sport)
+        aliases = _load_aliases()
+        alias_fold = aliases.get(f"{sp_k}|{fold(name, sp_k)}")
+        if alias_fold:
+            vc = cache.get(f"{sp_k}|logo|{alias_fold}")
+            if vc and vc.get("url"):
+                variant_hit = vc
+        if not variant_hit:
+            for v in _name_variants(name)[1:]:
+                vk = cache_key(v, sport, kind)
+                vc = cache.get(vk)
+                if vc and vc.get("url"):
+                    variant_hit = vc
+                    break
+        # Unambiguous token-subset fallback inside the same sport (e.g. "Wolverhampton Wanderers" -> "wolverhampton")
+        if not variant_hit:
+            prefix = f"{sp_k}|logo|"
+            ntoks = frozenset(t for t in fold(name, sp_k).split() if len(t) > 2)
+            if ntoks:
+                hits = []
+                for ck, cv in cache.items():
+                    if not ck.startswith(prefix) or not cv.get("url"):
+                        continue
+                    ctoks = frozenset(t for t in ck[len(prefix):].split() if len(t) > 2)
+                    if ctoks and (ntoks <= ctoks or ctoks <= ntoks):
+                        hits.append(cv)
+                        if len(hits) > 1:
+                            break
+                if len(hits) == 1:
+                    variant_hit = hits[0]
     # Migrated team_logos_cache.json hit (sport unknown): fallback for teams only.
     legacy = cache.get(f"any|logo|{fold(name, 'any')}") if kind == "logo" else None
     if cached and _fresh(cached, now) and not force:
@@ -1260,15 +1326,225 @@ def fill(days: List[str], budget_sec: float, results_dir: Path) -> Dict[str, int
     return stats
 
 
+def totals_competitors(totals_path: Path = _ROOT / "outputs" / "totals_btts.json") -> List[Tuple[str, str, Optional[str], bool]]:
+    """Return unique (name, sport, league, True) competitors from outputs/totals_btts.json."""
+    if not totals_path.exists():
+        return []
+    try:
+        raw = json.loads(totals_path.read_text(encoding="utf-8"))
+    except Exception:
+        return []
+    seen: Dict[Tuple[str, str], Tuple[str, str, Optional[str], bool]] = {}
+    for d in (raw.get("days") or [])[:3]:
+        for p in d.get("picks") or []:
+            sp = _sport_key(p.get("sport"))
+            if sp == "any":
+                continue
+            for side in ("home", "away"):
+                nm = str(p.get(side) or "").strip()
+                if not nm:
+                    continue
+                k = (sp, fold(nm, sp))
+                if k not in seen:
+                    seen[k] = (nm, sp, p.get("league"), True)
+    return sorted(seen.values(), key=lambda c: (c[1], c[0].lower()))
+
+
+def fill_totals_media(budget_sec: float = 120.0, results_dir: Path = _ROOT / "results") -> Dict[str, int]:
+    """Resolve missing logos & player photos for every competitor on /totals.
+
+    Phase 1 (fast 4x parallel): cross-match missing /totals competitors against recent
+      ``results/matches_*.json`` LiveSport URLs and pull their 100x100 badges/photos.
+    Phase 2 (remaining budget): Wikidata P154/P18 + TheSportsDB fallback.
+    """
+    from concurrent.futures import ThreadPoolExecutor
+
+    global _throttle
+    started = time.time()
+    cache = _load_file_cache()
+    comps = totals_competitors()
+    stats = {
+        "competitors": len(comps),
+        "already_resolved": 0,
+        "livesport_matches": 0,
+        "livesport_hits": 0,
+        "looked_up": 0,
+        "hits": 0,
+        "skipped_budget": 0,
+    }
+
+    missing: List[Tuple[str, str, Optional[str]]] = []
+    for name, sport, league, _q in comps:
+        kind = _kind_for(sport)
+        if kind == "photo" and "/" in name:
+            continue
+        if resolve_media(name, sport, kind, league=league, network="none"):
+            stats["already_resolved"] += 1
+            continue
+        missing.append((name, sport, league))
+
+    # Phase 1: Fast LiveSport matchUrl recovery from recent results/matches_*.json (newest first)
+    if missing and results_dir.exists():
+        ls_exact: Dict[Tuple[str, str], Tuple[str, str, str, str]] = {}
+        ls_toks: Dict[str, List[Tuple[frozenset, Tuple[str, str, str, str]]]] = {}
+        need_exact = {(sp, fold(nm, sp)) for nm, sp, _ in missing}
+        for f in sorted(results_dir.glob("matches_*.json"), reverse=True)[:120]:
+            try:
+                data = json.loads(f.read_text(encoding="utf-8-sig"))
+            except (json.JSONDecodeError, OSError):
+                continue
+            rows = data.get("matches") if isinstance(data, dict) else data
+            fsp = data.get("sport") if isinstance(data, dict) else None
+            for m in rows or []:
+                if not isinstance(m, dict):
+                    continue
+                url = str(m.get("matchUrl") or m.get("livesportUrl") or "").strip()
+                if "livesport.com" not in url:
+                    continue
+                sp = _sport_key(m.get("sport") or fsp)
+                if sp == "any":
+                    continue
+                h = str(m.get("homeTeam") or m.get("home_team") or "").strip()
+                a = str(m.get("awayTeam") or m.get("away_team") or "").strip()
+                for nm in (h, a):
+                    if not nm:
+                        continue
+                    fk = fold(nm, sp)
+                    if fk and (sp, fk) not in ls_exact:
+                        rec_t = (h, a, sp, url)
+                        ls_exact[(sp, fk)] = rec_t
+                        toks = frozenset(t for t in fk.split() if len(t) > 2)
+                        if toks:
+                            ls_toks.setdefault(sp, []).append((toks, rec_t))
+                    alt = player_alternative(nm, sp) if _kind_for(sp) == "photo" else ""
+                    if alt and (sp, alt) not in ls_exact:
+                        ls_exact[(sp, alt)] = (h, a, sp, url)
+            if need_exact <= set(ls_exact.keys()):
+                break
+
+        # Pick unique LiveSport URLs covering missing /totals competitors
+        url_jobs: Dict[str, Tuple[str, str, str, List[Tuple[str, str]]]] = {}
+        for name, sport, _league in missing:
+            fk = fold(name, sport)
+            hit = ls_exact.get((sport, fk))
+            if not hit and _kind_for(sport) == "photo":
+                alt = player_alternative(name, sport)
+                if alt:
+                    hit = ls_exact.get((sport, alt))
+                if not hit:
+                    parts = [p for p in fk.split() if p]
+                    if len(parts) >= 2:
+                        for cand in (f"{parts[-1]} {parts[0][0]}", f"{parts[0]} {parts[-1][0]}"):
+                            if (sport, cand) in ls_exact:
+                                hit = ls_exact[(sport, cand)]
+                                break
+            if not hit:
+                ntoks = frozenset(t for t in fk.split() if len(t) > 2)
+                if ntoks:
+                    cands = [v for toks, v in ls_toks.get(sport, []) if ntoks <= toks or toks <= ntoks]
+                    if len(cands) == 1:
+                        hit = cands[0]
+            if hit:
+                lh, la, lsp, lurl = hit
+                if lurl not in url_jobs:
+                    url_jobs[lurl] = (lh, la, lsp, [])
+                url_jobs[lurl][3].append((name, sport))
+
+        # Budget Phase 1 from *now* so disk scan time never starves network fetches
+        ls_deadline = max(time.time() + min(45.0, budget_sec * 0.65), started + budget_sec * 0.70)
+        job_list = list(url_jobs.items())
+        _throttle = False
+        rate_hit = False
+        batch_size = 4
+        with ThreadPoolExecutor(max_workers=batch_size) as pool:
+            for i in range(0, len(job_list), batch_size):
+                if rate_hit or time.time() > ls_deadline:
+                    break
+                chunk = job_list[i : i + batch_size]
+                futs = [(item, pool.submit(fetch_livesport_match_media, item[0])) for item in chunk]
+                now_ts = int(time.time())
+                for (_url, (lh, la, lsp, extras)), fut in futs:
+                    try:
+                        ls_media = fut.result()
+                        stats["livesport_matches"] += 1
+                        added = _store_livesport_pair(cache, lh, la, lsp, ls_media, now_ts)
+                        # Also alias under the exact /totals competitor spelling
+                        for extra_name, extra_sp in extras:
+                            if not resolve_media(extra_name, extra_sp, network="none"):
+                                added += _store_livesport_pair(
+                                    cache, extra_name, "", extra_sp,
+                                    _pick_matching_side(extra_name, extra_sp, ls_media),
+                                    now_ts,
+                                )
+                        stats["livesport_hits"] += added
+                        stats["hits"] += added
+                    except _RateLimited:
+                        rate_hit = True
+                    except Exception:
+                        continue
+                time.sleep(0.06)
+
+    # Phase 2: Wikidata + TheSportsDB for anything still unresolved
+    _throttle = True
+    for name, sport, league in missing:
+        kind = _kind_for(sport)
+        if resolve_media(name, sport, kind, league=league, network="none"):
+            continue
+        if time.time() - started > budget_sec:
+            stats["skipped_budget"] += 1
+            continue
+        rec = resolve_media(name, sport, kind, league=league, network="full", force=True)
+        stats["looked_up"] += 1
+        if rec:
+            stats["hits"] += 1
+    save_media_cache()
+    _throttle = False
+    return stats
+
+
+def _pick_matching_side(name: str, sport: str, ls_media: Dict[str, Dict[str, Any]]) -> Dict[str, Dict[str, Any]]:
+    """Select the single home/away LiveSport media record matching *name*."""
+    nf = fold(name, sport)
+    ntoks = {w for w in nf.split() if len(w) > 1}
+    best_rec = None
+    best_sc = 0
+    for rec in (ls_media.get("home"), ls_media.get("away")):
+        if not rec:
+            continue
+        rf = fold(rec.get("name", ""), sport)
+        sc = 0
+        if nf == rf or nf == player_alternative(rec.get("name", ""), sport):
+            sc = 10
+        else:
+            rtoks = {w for w in rf.split() if len(w) > 1}
+            sc = len(ntoks & rtoks)
+            if sc == 0 and ntoks and rtoks:
+                # Check surname match for tennis players
+                if (nf.split()[-1] in rtoks) or (nf.split()[0] in rtoks):
+                    sc = 1
+        if sc > best_sc:
+            best_sc = sc
+            best_rec = rec
+    return {"home": best_rec} if best_rec else {}
+
+
 def _main(argv: List[str]) -> int:
     import argparse
     from datetime import datetime, timedelta, timezone
     ap = argparse.ArgumentParser(description="Fill outputs/media_cache.json (logos/photos).")
-    ap.add_argument("--fill", action="store_true", required=True)
+    ap.add_argument("--fill", action="store_true")
+    ap.add_argument("--fill-totals", action="store_true", help="Fill logos/photos for outputs/totals_btts.json")
     ap.add_argument("--days", default="", help="comma-separated YYYY-MM-DD (default: today+tomorrow UTC)")
     ap.add_argument("--budget-sec", type=float, default=300.0)
     ap.add_argument("--results-dir", default=str(_ROOT / "results"))
     a = ap.parse_args(argv)
+    if not a.fill and not a.fill_totals:
+        ap.error("one of --fill or --fill-totals is required")
+    if a.fill_totals:
+        st = fill_totals_media(budget_sec=a.budget_sec, results_dir=Path(a.results_dir))
+        print("media cache totals: " + ", ".join(f"{k}={v}" for k, v in st.items()) + f", entries={len(_mem_cache)}")
+        if not a.fill:
+            return 0
     today = datetime.now(timezone.utc).date()
     days = [d.strip() for d in a.days.split(",") if d.strip()] or \
         [today.isoformat(), (today + timedelta(days=1)).isoformat()]

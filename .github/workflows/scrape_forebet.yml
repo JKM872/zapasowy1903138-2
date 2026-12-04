@@ -24,12 +24,9 @@ on:
   # 12 (refresh_qualified_noon), 14 (scrape_baseball), 19 i 22 (raporty).
   # Kolizja oznaczalaby wyscig o push na main miedzy workflow.
   schedule:
-    # 04:00 UTC = 06:00 PL latem / 05:00 zimą. O 00:00 UTC Forebet (zegar US)
-    # pokazuje jeszcze poprzedni dzień — piłka miała 1 mecz zamiast ~1400.
-    # GitHub starts scheduled runs late — 04:00 fired at ~09:00 UTC on 20-22.10,
-  # so morning TOP arrived after the first matches. 01:00 lands it before dawn
-  # even with that delay. Moved, not duplicated: a second run would resend mail.
-  - cron: '7 1 * * *'
+    # Start 03:00 CET (02:00 UTC) i automatyczne odświeżanie co 6 godzin
+    # (03:05, 09:05, 15:05, 21:05 CET; off-round minuta wg C10).
+    - cron: '5 2,8,14,20 * * *'
 
   workflow_dispatch:
     inputs:

@@ -1301,9 +1301,10 @@ def create_bet():
     if missing:
         return jsonify({'error': f'Missing required fields: {missing}'}), 400
     
-    # Validate bet_selection
-    if data['bet_selection'] not in ('1', 'X', '2'):
-        return jsonify({'error': 'bet_selection must be 1, X, or 2'}), 400
+    # Validate bet_selection (1/X/2, 1X/X2/12, BTTS YES/NO, OVER/UNDER <line>)
+    from tools.settle_user_bets import is_valid_bet_selection
+    if not is_valid_bet_selection(data['bet_selection']):
+        return jsonify({'error': 'bet_selection must be 1, X, 2, 1X, X2, 12, BTTS YES/NO, or OVER/UNDER <line>'}), 400
     
     # Save bet
     user_id = getattr(request, 'user_id', 'anonymous')
@@ -1370,24 +1371,32 @@ def create_bet():
 @app.route('/api/bets/<int:bet_id>', methods=['PUT'])
 @require_auth
 def update_bet(bet_id):
-    """Update bet result (settle bet). Requires auth."""
+    """Update bet result (settle bet manually by score or status). Requires auth."""
     if not SUPABASE_AVAILABLE:
         return jsonify({'error': 'Supabase not available'}), 503
     
-    data = request.get_json()
-    
-    # Validate required fields for settling
-    required = ['actual_result', 'home_score', 'away_score']
-    missing = [f for f in required if data.get(f) is None]
-    if missing:
-        return jsonify({'error': f'Missing required fields: {missing}'}), 400
-    
+    data = request.get_json(silent=True) or {}
+    status_override = data.get('status')
+    if status_override is not None and status_override not in ('won', 'lost', 'void'):
+        return jsonify({'error': 'status must be won, lost, or void'}), 400
+
+    has_score = data.get('home_score') is not None and data.get('away_score') is not None
+    if not status_override and not has_score:
+        return jsonify({'error': 'Provide either status (won/lost/void) or home_score and away_score'}), 400
+
+    home_score = int(data['home_score']) if data.get('home_score') is not None else None
+    away_score = int(data['away_score']) if data.get('away_score') is not None else None
+    actual_result = data.get('actual_result')
+    if actual_result is None and home_score is not None and away_score is not None:
+        actual_result = '1' if home_score > away_score else ('2' if away_score > home_score else 'X')
+
     success = supabase.update_bet_result(
         bet_id=bet_id,
-        actual_result=data['actual_result'],
-        home_score=int(data['home_score']),
-        away_score=int(data['away_score']),
+        actual_result=actual_result,
+        home_score=home_score,
+        away_score=away_score,
         user_id=getattr(request, 'user_id', 'anonymous'),
+        status_override=status_override,
     )
     
     if success:
@@ -1397,6 +1406,20 @@ def update_bet(bet_id):
         })
     else:
         return jsonify({'error': 'Bet not found'}), 404
+
+
+@app.route('/api/bets/auto-settle', methods=['POST'])
+@require_auth
+def auto_settle_user_bets():
+    """Auto-settle the current user's pending bets against finished scores."""
+    if not SUPABASE_AVAILABLE:
+        return jsonify({'error': 'Supabase not available'}), 503
+    user_id = getattr(request, 'user_id', 'anonymous')
+    if not user_id or user_id == 'anonymous':
+        return jsonify({'error': 'Authentication required'}), 401
+    from tools.settle_user_bets import auto_settle_bets
+    res = auto_settle_bets(supabase, user_id=user_id)
+    return jsonify(res)
 
 
 @app.route('/api/bets/<int:bet_id>', methods=['DELETE'])

@@ -1,10 +1,9 @@
 name: Sports Scraper Pipeline - AWAY FOCUS
 
 on:
-  # Run daily at 3:00 UTC (5:00 CEST summer / 4:00 CET winter)
+  # Start 03:00 CET (02:00 UTC) and refresh every 6 hours (03:17, 09:17, 15:17, 21:17 CET)
   schedule:
-    # 02:00 Europe/Warsaw latem (CEST), 01:00 zimą (CET) — wyniki gotowe rano.
-    - cron: '27 0 * * *'
+    - cron: '17 2,8,14,20 * * *'
   
   # Allow manual trigger
   workflow_dispatch:

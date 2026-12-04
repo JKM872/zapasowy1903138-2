@@ -1,10 +1,9 @@
 name: Sports Scraper Pipeline
 
 on:
-  # Run daily at 0:00 UTC (2:00 CEST summer / 1:00 CET winter = ~2:00 Polish time)
+  # Start 03:00 CET (02:00 UTC) and refresh every 6 hours (03:11, 09:11, 15:11, 21:11 CET)
   schedule:
-    # 02:00 Europe/Warsaw latem (CEST), 01:00 zimą (CET) — wyniki gotowe rano.
-    - cron: '7 0 * * *'
+    - cron: '11 2,8,14,20 * * *'
   
   # Allow manual trigger
   workflow_dispatch:

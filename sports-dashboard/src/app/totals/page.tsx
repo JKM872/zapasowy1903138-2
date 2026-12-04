@@ -1,6 +1,6 @@
 // ============================================================================
-// Over/Under, BTTS & Sets O/U – anchored to real Pinnacle / bookmaker lines
-// with 400-day scored team history, H2H, Statistical prediction & RotoWire lineups
+// Lines & Totals – Over/Under, BTTS & Sets O/U anchored to real Pinnacle /
+// sharp bookmaker lines with interactive match-by-match line-coverage tables
 // ============================================================================
 'use client'
 
@@ -8,8 +8,10 @@ import { useMemo, useState } from 'react'
 import Link from 'next/link'
 import { useQuery } from '@tanstack/react-query'
 import {
-  CheckCircle2, Crown, Layers, Loader2, Lock, ShieldAlert, Sparkles, TriangleAlert,
+  BookmarkPlus, Check, CheckCircle2, ChevronDown, ChevronUp, Crown, Layers,
+  Loader2, Lock, Minus, ShieldAlert, Sparkles, TriangleAlert, X,
 } from 'lucide-react'
+import { toast } from 'sonner'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -17,10 +19,13 @@ import { cn } from '@/lib/utils'
 import { getSportConfig } from '@/lib/constants'
 import { SportIcon } from '@/components/shared/SportIcon'
 import { EntityAvatar } from '@/components/match/SideAvatar'
+import { AuthDialog } from '@/components/auth/AuthDialog'
 import { formatOdds } from '@/lib/format'
+import { useAuthStore } from '@/store/authStore'
+import { useCreateBet } from '@/hooks/useMatches'
 import {
   getLineupsSummary, getTotalsBtts, teamHref,
-  type TotalsPick, type TotalsRecordRow,
+  type TotalsGameRow, type TotalsPick, type TotalsRecordRow,
 } from '@/lib/api'
 
 const MARKETS = [
@@ -125,49 +130,264 @@ function LockedCard({ p }: { p: TotalsPick }) {
   )
 }
 
-function LastTotalsPills({ totals, line }: { totals?: number[]; line?: number | null }) {
-  if (!totals || totals.length === 0) return <span className="text-muted-foreground">—</span>
+/** Visual hit-rate progress bar with hit/total counts */
+function HitBar({
+  label, hits, total, pct, highlight,
+}: { label: string; hits: number; total: number; pct: number | null; highlight?: boolean }) {
+  const safePct = pct ?? 0
+  const barCls =
+    safePct >= 65
+      ? 'bg-emerald-500'
+      : safePct >= 50
+        ? 'bg-sky-500'
+        : 'bg-amber-500'
   return (
-    <span className="inline-flex items-center gap-1">
-      {totals.map((t, i) => {
-        const over = line != null ? t > line : t >= 3
-        const push = line != null && Math.abs(t - line) < 1e-6
-        return (
-          <span
-            key={i}
-            className={cn(
-              'rounded px-1.5 py-0.5 font-mono text-[10px] font-semibold tabular-nums',
-              push
-                ? 'bg-zinc-500/15 text-zinc-500'
-                : over
-                  ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400'
-                  : 'bg-amber-500/15 text-amber-600 dark:text-amber-400',
-            )}
-          >
-            {t}
-          </span>
-        )
-      })}
-    </span>
+    <div className={cn('space-y-1 rounded-md border p-2', highlight ? 'border-primary/40 bg-primary/5' : 'bg-muted/20')}>
+      <div className="flex items-center justify-between gap-2 text-[11px]">
+        <span className="truncate text-muted-foreground">{label}</span>
+        <span className="shrink-0 font-mono font-semibold tabular-nums">
+          {total > 0 ? `${hits}/${total} (${safePct.toFixed(0)}%)` : 'No data'}
+        </span>
+      </div>
+      <div className="h-1.5 w-full overflow-hidden rounded-full bg-muted">
+        <div
+          className={cn('h-full rounded-full transition-all', total > 0 ? barCls : 'bg-transparent')}
+          style={{ width: `${Math.min(100, Math.max(0, safePct))}%` }}
+        />
+      </div>
+    </div>
   )
 }
 
-function TotalsPickCard({ p }: { p: TotalsPick }) {
+/** Fancy expandable match-by-match table showing exact cover/miss per game */
+function LineCoverageTable({ p }: { p: TotalsPick }) {
+  const homeRows = p.stats?.homeRecent ?? []
+  const awayRows = p.stats?.awayRecent ?? []
+  const h2hRows = p.stats?.h2hRecent ?? []
+  const cov = p.stats?.coverage
+  const [open, setOpen] = useState(false)
+  const [tab, setTab] = useState<'home' | 'away' | 'h2h'>(
+    h2hRows.length >= 3 ? 'h2h' : 'home',
+  )
+
+  const totalGames = homeRows.length + awayRows.length + h2hRows.length
+  if (totalGames === 0) return null
+
+  const activeRows: TotalsGameRow[] =
+    tab === 'home' ? homeRows : tab === 'away' ? awayRows : h2hRows
+  const isBtts = p.market === 'btts'
+  const hitsInTab = activeRows.filter((r) => r.status === 'hit').length
+  const decidedInTab = activeRows.filter((r) => r.status !== 'push').length
+  const avgTotalInTab = activeRows.length
+    ? activeRows.reduce((s, r) => s + r.total, 0) / activeRows.length
+    : null
+
+  return (
+    <div className="border-t pt-2">
+      <button
+        type="button"
+        onClick={() => setOpen((v) => !v)}
+        className="flex w-full items-center justify-between rounded-md bg-muted/30 px-2.5 py-1.5 text-xs font-medium text-foreground transition-colors hover:bg-muted/60"
+      >
+        <span className="flex flex-wrap items-center gap-2">
+          <span>Match-by-match line coverage table</span>
+          {cov && cov.combinedN > 0 && (
+            <Badge variant="secondary" className="h-5 px-1.5 font-mono text-[10px]">
+              Covered {cov.combinedHits}/{cov.combinedN} ({cov.combinedPct?.toFixed(0)}%)
+            </Badge>
+          )}
+          <span className="hidden text-[11px] font-normal text-muted-foreground sm:inline">
+            · Home ({homeRows.length}), Away ({awayRows.length}), H2H ({h2hRows.length})
+          </span>
+        </span>
+        {open ? <ChevronUp className="h-4 w-4 text-muted-foreground" /> : <ChevronDown className="h-4 w-4 text-muted-foreground" />}
+      </button>
+
+      {open && (
+        <div className="mt-2 space-y-2 rounded-lg border bg-background/80 p-2.5">
+          {/* Sub-tabs */}
+          <div className="flex flex-wrap items-center gap-1">
+            {([
+              { id: 'home', label: `${p.home ?? 'Home'} (${homeRows.length})`, pct: cov?.homePct },
+              { id: 'away', label: `${p.away ?? 'Away'} (${awayRows.length})`, pct: cov?.awayPct },
+              { id: 'h2h', label: `H2H (${h2hRows.length})`, pct: cov?.h2hPct },
+            ] as const).map((t) => (
+              <button
+                key={t.id}
+                type="button"
+                onClick={() => setTab(t.id)}
+                className={cn(
+                  'inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-medium transition-colors',
+                  tab === t.id
+                    ? 'bg-primary text-primary-foreground'
+                    : 'bg-muted/50 text-muted-foreground hover:text-foreground',
+                )}
+              >
+                <span>{t.label}</span>
+                {t.pct != null && (
+                  <span className={cn('font-mono text-[10px]', tab === t.id ? 'opacity-90' : 'text-foreground/80')}>
+                    {t.pct.toFixed(0)}%
+                  </span>
+                )}
+              </button>
+            ))}
+          </div>
+
+          {activeRows.length === 0 ? (
+            <p className="py-4 text-center text-xs text-muted-foreground">
+              No games in the 400-day store for this segment.
+            </p>
+          ) : (
+            <div className="overflow-x-auto">
+              <table className="w-full text-xs tabular-nums">
+                <thead>
+                  <tr className="border-b text-[11px] text-muted-foreground">
+                    <th className="py-1.5 pr-2 text-left font-medium">Date</th>
+                    {tab !== 'h2h' && <th className="px-2 py-1.5 text-center font-medium">Loc</th>}
+                    {tab !== 'h2h' && <th className="px-2 py-1.5 text-left font-medium">Opponent</th>}
+                    <th className="px-2 py-1.5 text-center font-medium">Score</th>
+                    <th className="px-2 py-1.5 text-right font-medium">{isBtts ? 'Both scored' : 'Total'}</th>
+                    {!isBtts && p.line != null && (
+                      <th className="px-2 py-1.5 text-right font-medium">vs {p.line}</th>
+                    )}
+                    <th className="py-1.5 pl-2 text-right font-medium">{p.pickLabel}</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-border/50">
+                  {activeRows.map((r, i) => {
+                    const diff = !isBtts && p.line != null ? r.total - p.line : null
+                    return (
+                      <tr
+                        key={`${r.date}-${i}`}
+                        className={cn(
+                          'transition-colors',
+                          r.status === 'hit' && 'bg-emerald-500/[0.04]',
+                          r.status === 'miss' && 'bg-rose-500/[0.03]',
+                        )}
+                      >
+                        <td className="py-1.5 pr-2 font-mono text-[11px] text-muted-foreground">{r.date}</td>
+                        {tab !== 'h2h' && (
+                          <td className="px-2 py-1.5 text-center">
+                            <span className="rounded bg-muted px-1.5 py-0.5 text-[10px] font-semibold">
+                              {r.venue ?? '—'}
+                            </span>
+                          </td>
+                        )}
+                        {tab !== 'h2h' && (
+                          <td className="max-w-[160px] truncate px-2 py-1.5 font-medium">{r.opponent || '—'}</td>
+                        )}
+                        <td className="px-2 py-1.5 text-center font-mono font-semibold">{r.score}</td>
+                        <td className="px-2 py-1.5 text-right font-mono font-semibold">
+                          {isBtts ? (r.btts ? 'Yes' : 'No') : r.total}
+                        </td>
+                        {!isBtts && p.line != null && (
+                          <td className={cn(
+                            'px-2 py-1.5 text-right font-mono',
+                            diff != null && diff > 0 && 'text-emerald-600 dark:text-emerald-400',
+                            diff != null && diff < 0 && 'text-amber-600 dark:text-amber-400',
+                          )}>
+                            {diff != null ? `${diff > 0 ? '+' : ''}${diff.toFixed(1)}` : '—'}
+                          </td>
+                        )}
+                        <td className="py-1.5 pl-2 text-right">
+                          {r.status === 'hit' ? (
+                            <span className="inline-flex items-center gap-0.5 rounded-full bg-emerald-500/15 px-2 py-0.5 text-[10px] font-bold text-emerald-600 dark:text-emerald-400">
+                              <Check className="h-3 w-3" /> HIT
+                            </span>
+                          ) : r.status === 'miss' ? (
+                            <span className="inline-flex items-center gap-0.5 rounded-full bg-rose-500/15 px-2 py-0.5 text-[10px] font-bold text-rose-600 dark:text-rose-400">
+                              <X className="h-3 w-3" /> MISS
+                            </span>
+                          ) : (
+                            <span className="inline-flex items-center gap-0.5 rounded-full bg-zinc-500/15 px-2 py-0.5 text-[10px] font-semibold text-zinc-500">
+                              <Minus className="h-3 w-3" /> PUSH
+                            </span>
+                          )}
+                        </td>
+                      </tr>
+                    )
+                  })}
+                </tbody>
+                <tfoot>
+                  <tr className="border-t-2 bg-muted/30 font-semibold">
+                    <td colSpan={tab !== 'h2h' ? 4 : 2} className="py-1.5 pr-2 text-left">
+                      Summary ({activeRows.length} matches)
+                    </td>
+                    <td className="px-2 py-1.5 text-right font-mono">
+                      {!isBtts && avgTotalInTab != null ? `avg ${avgTotalInTab.toFixed(1)}` : '—'}
+                    </td>
+                    {!isBtts && p.line != null && (
+                      <td className="px-2 py-1.5 text-right font-mono">
+                        {avgTotalInTab != null
+                          ? `${avgTotalInTab - p.line > 0 ? '+' : ''}${(avgTotalInTab - p.line).toFixed(1)}`
+                          : '—'}
+                      </td>
+                    )}
+                    <td className="py-1.5 pl-2 text-right font-mono text-emerald-600 dark:text-emerald-400">
+                      {decidedInTab > 0 ? `${hitsInTab}/${decidedInTab} (${Math.round((hitsInTab / decidedInTab) * 100)}%)` : '—'}
+                    </td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+          )}
+        </div>
+      )}
+    </div>
+  )
+}
+
+function TotalsPickCard({ p, onNeedAuth }: { p: TotalsPick; onNeedAuth: () => void }) {
+  const user = useAuthStore((s) => s.user)
+  const createBet = useCreateBet()
+  const [saved, setSaved] = useState(false)
+
   if (p.locked) return <LockedCard p={p} />
 
   const isBtts = p.market === 'btts'
   const isOverSide = p.side === 'OVER' || p.side === 'YES'
+  const cov = p.stats?.coverage
+
+  const handleTrackPick = () => {
+    if (!user) {
+      onNeedAuth()
+      return
+    }
+    if (!p.home || !p.away || !p.pickLabel) return
+    createBet.mutate(
+      {
+        home_team: p.home,
+        away_team: p.away,
+        match_date: p.date,
+        match_time: p.time || undefined,
+        sport: p.sport,
+        league: p.league || undefined,
+        bet_selection: p.pickLabel,
+        odds_at_bet: p.odds ?? 1.85,
+        stake: 10,
+      },
+      {
+        onSuccess: () => {
+          setSaved(true)
+          toast.success(`Saved "${p.pickLabel}" to My Picks`)
+        },
+        onError: (err) => {
+          toast.error(err instanceof Error ? err.message : 'Couldn’t save pick')
+        },
+      },
+    )
+  }
 
   return (
-    <div className="space-y-2.5 rounded-lg border bg-card p-3.5 text-sm shadow-2xs">
-      {/* Row 1: Match teams with avatars + Grade + Result */}
+    <div className="space-y-3 rounded-lg border bg-card p-3.5 text-sm shadow-2xs">
+      {/* Row 1: Match teams with avatars + Grade + Result + Save button */}
       <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
         <SportIcon sport={p.sport} colored className="h-4 w-4 shrink-0" />
         <span className="tabular-nums text-xs text-muted-foreground">{kickoffLabel(p)}</span>
         <span className="inline-flex min-w-0 flex-1 flex-wrap items-center gap-1.5 font-semibold">
           {p.home && (
-            <span className="inline-flex items-center gap-1">
-              <EntityAvatar name={p.home} sport={p.sport} media={p.homeMedia} size="xs" />
+            <span className="inline-flex items-center gap-1.5">
+              <EntityAvatar name={p.home} sport={p.sport} media={p.homeMedia} size="sm" />
               <Link href={teamHref(p.home, p.sport)} className="hover:text-primary hover:underline">
                 {p.home}
               </Link>
@@ -175,8 +395,8 @@ function TotalsPickCard({ p }: { p: TotalsPick }) {
           )}
           <span className="text-xs font-normal text-muted-foreground">vs</span>
           {p.away && (
-            <span className="inline-flex items-center gap-1">
-              <EntityAvatar name={p.away} sport={p.sport} media={p.awayMedia} size="xs" />
+            <span className="inline-flex items-center gap-1.5">
+              <EntityAvatar name={p.away} sport={p.sport} media={p.awayMedia} size="sm" />
               <Link href={teamHref(p.away, p.sport)} className="hover:text-primary hover:underline">
                 {p.away}
               </Link>
@@ -186,9 +406,23 @@ function TotalsPickCard({ p }: { p: TotalsPick }) {
         </span>
         <GradePill grade={p.grade} />
         <ResultPill p={p} />
+        {!p.result && (
+          <Button
+            type="button"
+            variant={saved ? 'secondary' : 'outline'}
+            size="sm"
+            className="h-7 gap-1 px-2 text-xs"
+            disabled={saved || createBet.isPending}
+            onClick={handleTrackPick}
+            title="Save this line to My Picks for auto-settlement"
+          >
+            {saved ? <Check className="h-3.5 w-3.5 text-emerald-500" /> : <BookmarkPlus className="h-3.5 w-3.5" />}
+            {saved ? 'Saved' : 'Save pick'}
+          </Button>
+        )}
       </div>
 
-      {/* Row 2: Pick + Bookmaker Odds + Model/Implied/Edge */}
+      {/* Row 2: Bookmaker Line + Odds + Model True Chance vs Implied */}
       <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 rounded-md bg-muted/40 px-3 py-2">
         <Badge
           className={cn(
@@ -210,7 +444,7 @@ function TotalsPickCard({ p }: { p: TotalsPick }) {
         </span>
         <span className="ml-auto flex flex-wrap items-center gap-3 text-xs tabular-nums">
           <span>
-            Model <b>{fmtPct(p.modelPct)}</b> vs implied {fmtPct(p.impliedPct)}
+            True chance <b>{fmtPct(p.modelPct)}</b> vs book {fmtPct(p.impliedPct)}
           </span>
           <span className="font-bold text-emerald-600 dark:text-emerald-400">
             Edge {fmtPct(p.edgePct, true)}
@@ -221,77 +455,44 @@ function TotalsPickCard({ p }: { p: TotalsPick }) {
         </span>
       </div>
 
-      {/* Row 3: Deep Stats Grid (Home form, Away form, H2H, Statistical Prediction) */}
-      <div className="grid gap-x-5 gap-y-2 text-xs sm:grid-cols-2 lg:grid-cols-4">
-        {p.stats?.home && (
-          <div className="space-y-0.5">
-            <div className="text-muted-foreground">{p.home} (last {p.stats.home.n})</div>
-            <div className="tabular-nums">
-              {isBtts ? (
-                <>BTTS <b>{fmtPct(p.stats.home.bttsPct)}</b> · avg {p.stats.home.avgScored}:{p.stats.home.avgConceded}</>
-              ) : (
-                <>Over <b>{fmtPct(p.stats.home.overPct)}</b> · avg total <b>{p.stats.home.avgTotal}</b></>
-              )}
-            </div>
-            <LastTotalsPills totals={p.stats.home.last5Totals} line={p.line} />
-          </div>
-        )}
-
-        {p.stats?.away && (
-          <div className="space-y-0.5">
-            <div className="text-muted-foreground">{p.away} (last {p.stats.away.n})</div>
-            <div className="tabular-nums">
-              {isBtts ? (
-                <>BTTS <b>{fmtPct(p.stats.away.bttsPct)}</b> · avg {p.stats.away.avgScored}:{p.stats.away.avgConceded}</>
-              ) : (
-                <>Over <b>{fmtPct(p.stats.away.overPct)}</b> · avg total <b>{p.stats.away.avgTotal}</b></>
-              )}
-            </div>
-            <LastTotalsPills totals={p.stats.away.last5Totals} line={p.line} />
-          </div>
-        )}
-
-        <div className="space-y-0.5">
-          <div className="text-muted-foreground">H2H history</div>
-          {p.stats?.h2h && p.stats.h2h.n > 0 ? (
-            <>
-              <div className="tabular-nums">
-                {p.stats.h2h.n} games ·{' '}
-                {isBtts
-                  ? <>BTTS <b>{fmtPct(p.stats.h2h.bttsPct)}</b></>
-                  : <>Over <b>{fmtPct(p.stats.h2h.overPct)}</b> (avg {p.stats.h2h.avgTotal})</>}
-              </div>
-              <div className="font-mono text-[11px] text-muted-foreground">
-                {p.stats.h2h.scores.join(', ')}
-              </div>
-            </>
-          ) : (
-            <div className="text-muted-foreground">No recent H2H in 400d store</div>
-          )}
+      {/* Row 3: Visual Hit-Rate Matrix (Home, Away, H2H, Combined Empirical Coverage) */}
+      {cov && (
+        <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+          <HitBar label={`${p.home ?? 'Home'} recent`} hits={cov.homeHits} total={cov.homeN} pct={cov.homePct} />
+          <HitBar label={`${p.away ?? 'Away'} recent`} hits={cov.awayHits} total={cov.awayN} pct={cov.awayPct} />
+          <HitBar label="H2H meetings" hits={cov.h2hHits} total={cov.h2hN} pct={cov.h2hPct} />
+          <HitBar
+            label="Combined line cover"
+            hits={cov.combinedHits}
+            total={cov.combinedN}
+            pct={cov.combinedPct}
+            highlight
+          />
         </div>
+      )}
 
-        <div className="space-y-0.5">
-          <div className="text-muted-foreground">Statistical prediction & model</div>
-          <div className="tabular-nums">
-            Expected total: <b>{p.expectedTotal ?? '—'}</b>
-            {p.forebet?.exactScore && <> · Est. <b>{p.forebet.exactScore}</b></>}
-          </div>
-          <div className="flex flex-wrap gap-1.5 pt-0.5">
-            {p.forebetAgrees === true && (
-              <span className="inline-flex items-center gap-1 rounded bg-emerald-500/15 px-1.5 py-0.5 text-[10px] font-medium text-emerald-600 dark:text-emerald-400">
-                <CheckCircle2 className="h-3 w-3" /> Statistical prediction agrees
-              </span>
-            )}
-            {p.h2hAgrees === true && (
-              <span className="inline-flex items-center gap-1 rounded bg-sky-500/15 px-1.5 py-0.5 text-[10px] font-medium text-sky-600 dark:text-sky-400">
-                <CheckCircle2 className="h-3 w-3" /> H2H confirms
-              </span>
-            )}
-          </div>
-        </div>
+      {/* Row 4: Statistical prediction + signals */}
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted-foreground">
+        <span className="tabular-nums">
+          Projected total: <b className="text-foreground">{p.expectedTotal ?? '—'}</b>
+          {p.forebet?.exactScore && <> · Statistical prediction est. <b className="text-foreground">{p.forebet.exactScore}</b></>}
+        </span>
+        {p.forebetAgrees === true && (
+          <span className="inline-flex items-center gap-1 rounded bg-emerald-500/15 px-1.5 py-0.5 text-[10px] font-medium text-emerald-600 dark:text-emerald-400">
+            <CheckCircle2 className="h-3 w-3" /> Statistical prediction agrees
+          </span>
+        )}
+        {p.h2hAgrees === true && (
+          <span className="inline-flex items-center gap-1 rounded bg-sky-500/15 px-1.5 py-0.5 text-[10px] font-medium text-sky-600 dark:text-sky-400">
+            <CheckCircle2 className="h-3 w-3" /> H2H confirms
+          </span>
+        )}
       </div>
 
-      {/* Row 4: RotoWire / Multi-Source Lineups & Injuries Strip */}
+      {/* Row 5: Fancy Expandable Match-by-Match Line Coverage Table */}
+      <LineCoverageTable p={p} />
+
+      {/* Row 6: RotoWire / Multi-Source Lineups & Injuries Strip */}
       {p.lineups && (p.lineups.homeOutCount > 0 || p.lineups.awayOutCount > 0 || p.lineups.homeConfirmed > 0 || p.lineups.awayConfirmed > 0) && (
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1 border-t pt-2 text-[11px] text-muted-foreground">
           <span className="inline-flex items-center gap-1 font-medium text-foreground">
@@ -363,6 +564,7 @@ export default function TotalsPage() {
   const [market, setMarket] = useState<string>('all')
   const [sport, setSport] = useState<string>('all')
   const [onlyAB, setOnlyAB] = useState<boolean>(false)
+  const [authOpen, setAuthOpen] = useState(false)
 
   const { data, isLoading, isError } = useQuery({
     queryKey: ['totals-btts', sport, market],
@@ -398,12 +600,12 @@ export default function TotalsPage() {
         <div>
           <h1 className="flex items-center gap-2 text-2xl font-bold tracking-tight sm:text-3xl">
             <Layers className="h-6 w-6 text-primary" />
-            Over/Under, BTTS & Sets O/U
+            Lines & Totals
           </h1>
           <p className="mt-1 max-w-3xl text-sm text-muted-foreground">
-            Every total, BTTS, and set-count pick is priced strictly against live Pinnacle (or sharpest available)
-            bookmaker lines, modeled from 400 days of scored team history, H2H meetings, statistical predictions,
-            and multi-source lineups.
+            Over/Under, BTTS, and Sets O/U anchored strictly to main balanced Pinnacle and sharp bookmaker
+            lines — with full match-by-match coverage tables for recent form, H2H, statistical predictions,
+            and RotoWire lineups.
           </p>
         </div>
 
@@ -488,12 +690,12 @@ export default function TotalsPage() {
         </div>
       )}
 
-      {/* Paywall banner if any Grade A picks are locked */}
+      {/* Paywall banner */}
       {!data?.isSubscriber && lockedCount > 0 && (
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-primary/35 bg-primary/5 p-3 text-sm">
           <span className="flex items-center gap-2">
             <Crown className="h-4 w-4 text-primary" />
-            <b>{lockedCount}</b> Grade A Over/Under & BTTS picks with the highest edge are ready for subscribers.
+            <b>{lockedCount}</b> Grade A lines with the strongest edge and H2H/model confirmation are unlocked in Premium.
           </span>
           <Button asChild size="sm">
             <Link href="/pricing">Unlock Grade A</Link>
@@ -503,19 +705,19 @@ export default function TotalsPage() {
 
       {isLoading && (
         <div className="flex items-center gap-2 text-sm text-muted-foreground">
-          <Loader2 className="h-4 w-4 animate-spin" /> Loading Over/Under & BTTS lines…
+          <Loader2 className="h-4 w-4 animate-spin" /> Loading bookmaker lines…
         </div>
       )}
       {isError && (
         <div className="flex items-center gap-2 rounded-md border border-rose-500/30 p-3 text-sm text-rose-600" role="alert">
-          <TriangleAlert className="h-4 w-4" /> Couldn’t load Over/Under & BTTS board.
+          <TriangleAlert className="h-4 w-4" /> Couldn’t load Lines & Totals board.
         </div>
       )}
 
       {!isLoading && !isError && visibleDays.length === 0 && (
         <Card>
           <CardContent className="py-10 text-center text-sm text-muted-foreground">
-            No Over/Under or BTTS picks match the current filters yet. The dedicated workflow refreshes
+            No value lines match the current filters yet. The dedicated workflow refreshes
             Pinnacle lines, BTTS odds, and Sets O/U three times daily.
           </CardContent>
         </Card>
@@ -532,9 +734,9 @@ export default function TotalsPage() {
               </span>
             </CardTitle>
           </CardHeader>
-          <CardContent className="space-y-2.5">
+          <CardContent className="space-y-3">
             {day.picks.map((p) => (
-              <TotalsPickCard key={p.id} p={p} />
+              <TotalsPickCard key={p.id} p={p} onNeedAuth={() => setAuthOpen(true)} />
             ))}
           </CardContent>
         </Card>
@@ -542,10 +744,13 @@ export default function TotalsPage() {
 
       {totalPicksToday > 0 && (
         <p className="text-center text-xs text-muted-foreground">
-          Bookmaker lines are snapshotted from Pinnacle and LiveSport sharp books at analysis time.
+          Only balanced main bookmaker lines above per-sport floors (e.g. football ≥ 2.0, hockey ≥ 4.5,
+          basketball ≥ 120.5, tennis ≥ 2.5 sets, volleyball ≥ 3.5 sets) are published.
           Settled results are graded automatically against final scores (integer pushes count as void).
         </p>
       )}
+
+      <AuthDialog open={authOpen} onOpenChange={setAuthOpen} />
     </div>
   )
 }

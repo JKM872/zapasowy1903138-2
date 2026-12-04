@@ -25,7 +25,7 @@ import { useSubscription } from '@/hooks/useSubscription'
 // linking to it would send every visitor to an error.
 const NAV_ITEMS = [
   { href: '/top',            label: 'Top Picks',      icon: Star         },
-  { href: '/totals',         label: 'O/U & BTTS',     icon: Layers       },
+  { href: '/totals',         label: 'Lines & Totals', icon: Layers       },
   { href: '/fan-favourites', label: 'Fan Favourites', icon: Users        },
   { href: '/weekend',        label: 'Weekend',        icon: CalendarDays },
   { href: '/dropping-odds',  label: 'Dropping Odds',  icon: TrendingDown },

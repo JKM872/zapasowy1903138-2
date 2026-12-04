@@ -8,9 +8,8 @@ name: Over/Under, BTTS & Sets O/U Pipeline (Pinnacle + LiveSport + Forebet)
 # Runs before the 07:37, 12:37, and 18:07 UTC Heroku deploys.
 on:
   schedule:
-    - cron: '23 7 * * *'
-    - cron: '23 12 * * *'
-    - cron: '47 16 * * *'
+    # Every 6 hours right after the 03:00 / 09:00 / 15:00 / 21:00 CET scrapers
+    - cron: '37 2,8,14,20 * * *'
   workflow_dispatch:
     inputs:
       date:
@@ -56,11 +55,14 @@ jobs:
         run: |
           MAX_LS="${{ github.event.inputs.max_ls_odds }}"; [ -z "$MAX_LS" ] && MAX_LS=160
           python tools/totals_btts.py --date "$DAY" --max-ls-odds "$MAX_LS"
+      - name: Fill missing logos & player photos for Lines & Totals
+        run: |
+          python team_logo_resolver.py --fill-totals --budget-sec 90 || true
       - name: Commit outputs/totals_btts.json
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add -f outputs/totals_btts.json outputs/lineups_latest.json 2>/dev/null || true
+          git add -f outputs/totals_btts.json outputs/lineups_latest.json outputs/media_cache.json 2>/dev/null || true
           if git diff --cached --quiet; then
             echo "No totals/BTTS changes to commit."
             exit 0

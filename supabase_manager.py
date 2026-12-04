@@ -607,22 +607,14 @@ class SupabaseManager:
     def update_bet_result(
         self,
         bet_id: int,
-        actual_result: str,
-        home_score: int,
-        away_score: int,
-        user_id: Optional[str] = None
+        actual_result: Optional[str] = None,
+        home_score: Optional[int] = None,
+        away_score: Optional[int] = None,
+        user_id: Optional[str] = None,
+        status_override: Optional[str] = None,
     ) -> bool:
         """
-        Aktualizuje wynik zakładu po zakończeniu meczu
-        
-        Args:
-            bet_id: ID zakładu
-            actual_result: '1' (home win), 'X' (draw), '2' (away win)
-            home_score: Bramki gospodarzy
-            away_score: Bramki gości
-        
-        Returns:
-            True jeśli sukces
+        Aktualizuje wynik zakładu po zakończeniu meczu (1X2, Double Chance, O/U, BTTS lub ręcznie).
         """
         if not user_id or user_id == 'anonymous':
             return False
@@ -639,22 +631,28 @@ class SupabaseManager:
             odds = float(bet['odds_at_bet'])
             stake = float(bet['stake'])
             
-            # Oblicz wynik
-            if bet_selection == actual_result:
-                status = 'won'
-                profit = stake * (odds - 1)  # Zysk = stawka * (kurs - 1)
-            else:
-                status = 'lost'
-                profit = -stake  # Strata = -stawka
+            from tools.settle_user_bets import evaluate_bet
+            status, derived_result, profit = evaluate_bet(
+                bet_selection,
+                stake=stake,
+                odds=odds,
+                home_score=home_score,
+                away_score=away_score,
+                actual_result=actual_result,
+                explicit_status=status_override,
+            )
             
             update_data: Dict[str, Any] = {
                 'status': status,
-                'actual_result': actual_result,
-                'home_score': home_score,
-                'away_score': away_score,
                 'profit': round(profit, 2),
                 'settled_at': datetime.now().isoformat(),
             }
+            if derived_result:
+                update_data['actual_result'] = derived_result
+            if home_score is not None:
+                update_data['home_score'] = int(home_score)
+            if away_score is not None:
+                update_data['away_score'] = int(away_score)
             
             self.client.table('user_bets').update(update_data).eq('id', bet_id).eq('user_id', user_id).execute()
             

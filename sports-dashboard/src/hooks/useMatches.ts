@@ -114,8 +114,27 @@ export function useCreateBet() {
 export function useSettleBet() {
   const qc = useQueryClient()
   return useMutation({
-    mutationFn: ({ betId, ...data }: { betId: number; actual_result: string; home_score: number; away_score: number }) =>
-      api.settleBet(betId, data),
+    mutationFn: ({
+      betId,
+      ...data
+    }: {
+      betId: number
+      actual_result?: string
+      home_score?: number
+      away_score?: number
+      status?: 'won' | 'lost' | 'void'
+    }) => api.settleBet(betId, data),
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ['bets'] })
+      qc.invalidateQueries({ queryKey: ['bet-stats'] })
+    },
+  })
+}
+
+export function useAutoSettleBets() {
+  const qc = useQueryClient()
+  return useMutation({
+    mutationFn: () => api.autoSettleBets(),
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ['bets'] })
       qc.invalidateQueries({ queryKey: ['bet-stats'] })

@@ -23,17 +23,8 @@ name: OddsSafari Dropping Odds Pipeline
 
 on:
   schedule:
-    # Nocny przebieg: 02:00 Europe/Warsaw (CEST) / 01:00 (CET)
-    - cron: '7 0 * * *'
-    # 12:00 Europe/Warsaw
-    - cron: '7 10 * * *'
-    - cron: '7 11 * * *'
-    # 15:00 Europe/Warsaw
-    - cron: '7 13 * * *'
-    - cron: '7 14 * * *'
-    # 18:00 Europe/Warsaw
-    - cron: '7 16 * * *'
-    - cron: '7 17 * * *'
+    # Live refresh every 3 hours (03:07, 06:07, 09:07, 12:07, 15:07, 18:07, 21:07, 00:07 CET)
+    - cron: '7 2,5,8,11,14,17,20,23 * * *'
   workflow_dispatch:
     inputs:
       date:
@@ -113,24 +104,7 @@ jobs:
         run: |
           SKIP=false
 
-          # Crons fire at both DST offsets for each target hour; keep only the
-          # fire that lands on 12:00, 15:00 or 18:00 in Europe/Warsaw. Manual
-          # runs always proceed.
-          if [ "${{ github.event_name }}" = "schedule" ] && [ "${{ github.event.schedule }}" = "7 0 * * *" ]; then
-            echo "Nocny przebieg (cron 0 0 UTC) — proceeding"
-          elif [ "${{ github.event_name }}" = "schedule" ]; then
-            LOCAL_HOUR=$(TZ='Europe/Warsaw' date +%H)
-            case "$LOCAL_HOUR" in
-              12|15|18)
-                echo "Local Europe/Warsaw hour is $LOCAL_HOUR — proceeding"
-                ;;
-              *)
-                echo "Skipping: local Europe/Warsaw hour is $LOCAL_HOUR, not 12/15/18"
-                SKIP=true
-                ;;
-            esac
-          fi
-
+          # Runs every 3 hours (24/7) so readers see live dropping-odds updates.
           REQUESTED="${{ github.event.inputs.sport || 'all' }}"
           if [ "$REQUESTED" != "all" ] && [ "$REQUESTED" != "${{ matrix.sport }}" ]; then
             echo "Skipping ${{ matrix.sport }} (user requested $REQUESTED)"

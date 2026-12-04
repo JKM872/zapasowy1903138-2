@@ -3,13 +3,10 @@ name: "Check Results & Accuracy Report"
 on:
   # Run daily at 22:00 UTC (late evening — most matches finished)
   schedule:
-    # Evening pass over today's card.
-    - cron: '7 22 * * *'
-    # Morning pass over yesterday's. Baseball starts 17:00-21:00 UTC and runs
-    # about three hours, so the late games are still in progress at 22:00 and
-    # every one of them was reported as pending — 7 of 7 on 2026-07-31. The
-    # store keeps finished results, so this only settles what was left open.
+    # Morning, afternoon & late-evening passes so finished matches and user coupons settle promptly
     - cron: '7 6 * * *'
+    - cron: '7 14 * * *'
+    - cron: '7 22 * * *'
 
   # Allow manual trigger for any date
   workflow_dispatch:
@@ -171,6 +168,13 @@ jobs:
         env:
           SOFASCORE_RELAY: ${{ secrets.SOFASCORE_RELAY }}
         run: python -u tools/settle_events.py --days 3
+      - name: Auto-settle user coupons (user_bets)
+        if: always()
+        continue-on-error: true
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: python -u tools/settle_user_bets.py
       # 7. Commit result summary + the accumulated result store.
       # The store is what makes backtesting possible: it is the only place
       # final scores survive between runs. Previously it lived only on the

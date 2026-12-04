@@ -85,9 +85,27 @@ LS_GRAPHQL_URL = 'https://global.ds.lsapp.eu/odds/pq_graphql'
 LINEUPS_SNAPSHOT_PATH = ROOT / 'outputs' / 'lineups_latest.json'
 
 SPORTS = ('football', 'basketball', 'hockey', 'handball', 'volleyball', 'tennis', 'baseball')
-MIN_ODDS = 1.45
+MIN_ODDS = 1.50
 MAX_ODDS = 4.50
+MIN_BALANCED_SIDE_ODDS = 1.45   # Both sides of the bookmaker main line must be playable (no lopsided alts)
 KEEP_DAYS = 45
+
+# Strict minimum bookmaker full-match lines per sport (rejects artificially low lines & half/quarter props)
+MIN_LINE_BY_SPORT: Dict[str, float] = {
+    'football': 2.0,
+    'hockey': 4.5,
+    'basketball': 120.5,
+    'handball': 45.5,
+    'baseball': 6.5,
+    'tennis': 2.5,      # sets O/U
+    'volleyball': 3.5,  # sets O/U
+}
+
+# Reject Pinnacle non-full-match / special prop matchups (corners, bookings, 7-inning doubleheaders, etc.)
+_PROP_MATCHUP_RE = re.compile(
+    r'\((?:corners?|bookings?|cards?|shots?|offsides?|throw[- ]?ins?|7\s*innings?|5\s*innings?|1st\s*half|2nd\s*half|aces?|double\s*faults?)\)',
+    re.IGNORECASE,
+)
 UA = (
     'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 '
     '(KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36'
@@ -265,18 +283,22 @@ class TeamScoreHistory:
         if not idx or not key:
             return []
         games = idx['games']
+        teams_map = idx.get('teams') or {}
         out: List[Dict[str, Any]] = []
         for gi in reversed(idx['byTeam'].get(key, ())):
             g = games[gi]
             if g[0] >= before_date:
                 continue
             is_home = (g[1] == key)
+            opp_key = g[2] if is_home else g[1]
+            opp_names = teams_map.get(opp_key) or []
+            opp_label = opp_names[0] if opp_names else opp_key.title()
             scored = int(g[3] if is_home else g[4])
             conceded = int(g[4] if is_home else g[3])
             out.append({
                 'date': g[0],
                 'venue': 'home' if is_home else 'away',
-                'opponent': g[2] if is_home else g[1],
+                'opponent': opp_label,
                 'scored': scored,
                 'conceded': conceded,
                 'total': scored + conceded,
@@ -393,6 +415,8 @@ def fetch_pinnacle_totals_board(sport: str) -> List[Dict[str, Any]]:
         home = next((p.get('name') for p in parts if p.get('alignment') == 'home'), None)
         away = next((p.get('name') for p in parts if p.get('alignment') == 'away'), None)
         if not home or not away:
+            continue
+        if _PROP_MATCHUP_RE.search(home) or _PROP_MATCHUP_RE.search(away):
             continue
         lines = by_mid[int(mid)]
         # Deduplicate by (kind, line), preferring non-alternate
@@ -558,14 +582,88 @@ def fetch_livesport_markets(
 # Statistical Modeling (Over/Under Totals, BTTS, Over/Under Sets)
 # ---------------------------------------------------------------------------
 
-def _pick_main_line(lines: List[Dict[str, Any]], kind: str) -> Optional[Dict[str, Any]]:
-    """Select the primary balanced bookmaker line (closest to 50/50 fair odds)."""
-    cands = [x for x in lines if x.get('kind') == kind]
+def _pick_main_line(lines: List[Dict[str, Any]], kind: str, sport: str = '') -> Optional[Dict[str, Any]]:
+    """Select the primary balanced bookmaker line (closest to 50/50 fair odds),
+    strictly enforcing per-sport minimum full-game line floors and playable odds
+    on both sides so artificially low alternate lines are never selected."""
+    min_line = MIN_LINE_BY_SPORT.get(sport, 0.0)
+    cands = [
+        x for x in lines
+        if x.get('kind') == kind
+        and float(x.get('line') or 0) >= min_line
+        and float(x.get('over') or 0) >= MIN_BALANCED_SIDE_ODDS
+        and float(x.get('under') or 0) >= MIN_BALANCED_SIDE_ODDS
+    ]
     if not cands:
         return None
     non_alt = [x for x in cands if not x.get('isAlternate')]
     pool = non_alt or cands
     return min(pool, key=lambda x: abs((x['over'] or 2.0) - (x['under'] or 2.0)))
+
+
+def _game_cover_status(total: int, btts: bool, *, market: str, side: str, line: Optional[float]) -> str:
+    if market == 'btts':
+        ok = btts if side == 'YES' else (not btts)
+        return 'hit' if ok else 'miss'
+    if line is None:
+        return 'push'
+    if abs(total - float(line)) < 1e-6:
+        return 'push'
+    ok = (total > float(line)) if side == 'OVER' else (total < float(line))
+    return 'hit' if ok else 'miss'
+
+
+def _build_coverage_tables(
+    home_games: List[Dict[str, Any]],
+    away_games: List[Dict[str, Any]],
+    h2h_games: List[Dict[str, Any]],
+    *,
+    market: str,
+    side: str,
+    line: Optional[float],
+    limit: int = 10,
+) -> Dict[str, Any]:
+    def _rows(games: List[Dict[str, Any]], include_opp: bool) -> Tuple[List[Dict[str, Any]], int, int]:
+        rows: List[Dict[str, Any]] = []
+        hits = 0
+        decided = 0
+        for g in games[:limit]:
+            st = _game_cover_status(g['total'], bool(g.get('btts')), market=market, side=side, line=line)
+            if st == 'hit':
+                hits += 1
+                decided += 1
+            elif st == 'miss':
+                decided += 1
+            row: Dict[str, Any] = {
+                'date': g['date'],
+                'score': g['score'],
+                'total': g['total'],
+                'btts': bool(g.get('btts')),
+                'status': st,
+            }
+            if include_opp:
+                row['venue'] = 'H' if g.get('venue') == 'home' else 'A'
+                row['opponent'] = g.get('opponent') or ''
+            rows.append(row)
+        return rows, hits, decided
+
+    h_rows, h_hits, h_dec = _rows(home_games, True)
+    a_rows, a_hits, a_dec = _rows(away_games, True)
+    x_rows, x_hits, x_dec = _rows(h2h_games, False)
+    comb_hits = h_hits + a_hits + x_hits
+    comb_dec = h_dec + a_dec + x_dec
+    return {
+        'homeRecent': h_rows,
+        'awayRecent': a_rows,
+        'h2hRecent': x_rows,
+        'coverage': {
+            'homeHits': h_hits, 'homeN': h_dec, 'homePct': round(h_hits * 100.0 / h_dec, 1) if h_dec else None,
+            'awayHits': a_hits, 'awayN': a_dec, 'awayPct': round(a_hits * 100.0 / a_dec, 1) if a_dec else None,
+            'h2hHits': x_hits, 'h2hN': x_dec, 'h2hPct': round(x_hits * 100.0 / x_dec, 1) if x_dec else None,
+            'combinedHits': comb_hits, 'combinedN': comb_dec,
+            'combinedPct': round(comb_hits * 100.0 / comb_dec, 1) if comb_dec else None,
+        },
+    }
 
 
 def _summarize_team_totals(games: List[Dict[str, Any]], line: float, venue: str) -> Dict[str, Any]:
@@ -654,6 +752,11 @@ def analyze_over_under(
     forebet: Optional[Dict[str, Any]],
 ) -> Optional[Dict[str, Any]]:
     """Compute probabilistic Over/Under recommendation vs the exact bookmaker line."""
+    min_line = MIN_LINE_BY_SPORT.get(sport)
+    if min_line is not None and line < min_line:
+        return None
+    if min(over_odds, under_odds) < MIN_BALANCED_SIDE_ODDS:
+        return None
     fair_over, fair_under, vig = remove_vig_two_way(over_odds, under_odds)
     if fair_over is None or fair_under is None:
         return None
@@ -749,6 +852,11 @@ def analyze_over_under(
     if not grade:
         return None
 
+    cov = _build_coverage_tables(
+        home_games, away_games, h2h_games,
+        market=market_type, side=side, line=line, limit=10,
+    )
+
     return {
         'market': market_type,
         'line': line,
@@ -786,6 +894,7 @@ def analyze_over_under(
                 'overPct': round(h2h_over * 100, 1) if h2h_over is not None else None,
                 'scores': [g['score'] for g in h2h_games[:5]],
             },
+            **cov,
         },
     }
 
@@ -847,6 +956,11 @@ def analyze_btts(
     if not grade:
         return None
 
+    cov = _build_coverage_tables(
+        home_games, away_games, h2h_games,
+        market='btts', side=side, line=None, limit=10,
+    )
+
     return {
         'market': 'btts',
         'line': None,
@@ -883,6 +997,7 @@ def analyze_btts(
                 'bttsPct': round(h2h_btts * 100, 1) if h2h_btts is not None else None,
                 'scores': [g['score'] for g in h2h_games[:5]],
             },
+            **cov,
         },
     }
 
@@ -1197,7 +1312,7 @@ def build_day(
         candidate_analyses: List[Dict[str, Any]] = []
 
         if sp in ('tennis', 'volleyball'):
-            sets_ln = _pick_main_line(totals_lines, 'sets')
+            sets_ln = _pick_main_line(totals_lines, 'sets', sp)
             if sets_ln:
                 an = analyze_over_under(
                     sport=sp, market_type='sets_ou',
@@ -1207,7 +1322,7 @@ def build_day(
                 if an:
                     candidate_analyses.append(an)
         else:
-            main_ln = _pick_main_line(totals_lines, 'totals')
+            main_ln = _pick_main_line(totals_lines, 'totals', sp)
             if main_ln:
                 an = analyze_over_under(
                     sport=sp, market_type='over_under',
