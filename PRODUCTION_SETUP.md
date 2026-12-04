@@ -1,8 +1,8 @@
 # Pickly — Production Launch Checklist (Firebase Auth + Stripe)
 
 All application code for Firebase Authentication, server-side RS256 ID token
-verification, Stripe Checkout (`$5/week`), Customer Portal, and Grade A paywall
-is ready in this repository.
+verification, Stripe Checkout (`$6.99/week` Weekly Pass + `$19.99/month` Pro Monthly),
+Customer Portal, and Grade A paywall is ready in this repository.
 
 Follow these 3 steps once to enable live authentication and payments in
 production.
@@ -28,9 +28,9 @@ Open **Firebase Console → Project `signalsniper-85bf0` → Authentication**:
 ## 2. Stripe Dashboard (Live or Test mode)
 
 1. **Products → Add product**:
-   - Name: `Pickly Premium (Grade A)`
-   - Price: `$5.00` (or `€5.00`), **Recurring → Weekly**
-   - Copy the **Price ID** (`price_...`).
+   - Name: `Pickly Pro (Grade A Analytics)`
+   - Add **Price 1**: `$6.99`, **Recurring → Weekly** → copy `price_...` as `STRIPE_PRICE_ID_WEEKLY` (and `STRIPE_PRICE_ID` fallback).
+   - Add **Price 2**: `$19.99`, **Recurring → Monthly** → copy `price_...` as `STRIPE_PRICE_ID_MONTHLY`.
 2. **Developers → API keys**:
    - Copy the **Secret key** (`sk_live_...` or `sk_test_...`).
 3. **Developers → Webhooks → Add endpoint**:
@@ -58,7 +58,9 @@ run `heroku config:set -a pickly ...`) and set:
 | `FIREBASE_PROJECT_ID` | `signalsniper-85bf0` |
 | `FRONTEND_URL` | `https://pickly-dashboard.vercel.app` |
 | `STRIPE_SECRET_KEY` | `sk_live_...` (or `sk_test_...`) |
-| `STRIPE_PRICE_ID` | `price_...` |
+| `STRIPE_PRICE_ID_WEEKLY` | `price_...` ($6.99/week) |
+| `STRIPE_PRICE_ID_MONTHLY` | `price_...` ($19.99/month) |
+| `STRIPE_PRICE_ID` | `price_...` (fallback, e.g. same as weekly) |
 | `STRIPE_WEBHOOK_SECRET` | `whsec_...` |
 
 > No Firebase service account JSON is needed: `auth_middleware.py` verifies

@@ -1,0 +1,82 @@
+name: AI Editorial Agent (Gemini 4 + Decision 1 + Nano Banana)
+
+on:
+  schedule:
+    # 04:23 & 12:23 CET (03:23 & 11:23 UTC) right after scrapers & Lines/Totals finish
+    - cron: '23 3,11 * * *'
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: 'Number of articles to generate (default 6)'
+        required: false
+        default: '6'
+      post_telegram:
+        description: 'Post article teasers to Telegram channel'
+        required: false
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: editorial-agent
+  cancel-in-progress: false
+
+jobs:
+  publish-articles:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      PYTHONUNBUFFERED: '1'
+      PYTHONIOENCODING: 'utf-8'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: pip install -q requests Pillow
+
+      - name: Generate editorial articles & covers (Gemini 4 + Decision 1 + Nano Banana 2.1)
+        env:
+          GEMINI_API_KEYS: ${{ secrets.GEMINI_API_KEYS }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          FRONTEND_URL: 'https://pickly-dashboard.vercel.app'
+        run: |
+          LIM="${{ github.event.inputs.limit }}"
+          [ -z "$LIM" ] && LIM="6"
+          TG=""
+          if [ "${{ github.event.inputs.post_telegram }}" != "false" ]; then
+            TG="--telegram"
+          fi
+          python -u tools/editorial_agent.py --limit "$LIM" $TG
+
+      - name: Commit published articles & covers
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -f outputs/articles.json outputs/articles_covers/ 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo "No new editorial articles to commit"
+            exit 0
+          fi
+          git commit -m "content: publish daily AI editorial articles [skip ci]"
+          for attempt in 1 2 3 4; do
+            if git push origin HEAD:main; then
+              echo "Published articles pushed (attempt $attempt)"
+              exit 0
+            fi
+            git fetch origin main || true
+            git rebase origin/main || git rebase --abort 2>/dev/null || true
+            sleep 4
+          done
+          exit 1

@@ -1,0 +1,180 @@
+"""Unit tests for Gemini Decision 1 Manager, Editorial Agent, Zero-Em-Dash Guard,
+Articles API, and Multi-Plan Stripe Checkout."""
+from __future__ import annotations
+
+import base64
+import json
+import os
+import sys
+
+import pytest
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if ROOT not in sys.path:
+    sys.path.insert(0, ROOT)
+
+from tools import gemini_manager as gm  # noqa: E402
+from tools import editorial_agent as ea  # noqa: E402
+import articles_feed as af  # noqa: E402
+
+
+class TestZeroEmDashSanitizer:
+    def test_strips_all_em_and_en_dashes(self):
+        raw = "Arsenal — unbeaten in five — beat Chelsea 2–1 in 2025–26 -- huge result!"
+        cleaned = ea.sanitize_editorial_text(raw)
+        assert '\u2014' not in cleaned
+        assert '\u2013' not in cleaned
+        assert '--' not in cleaned
+        assert '2-1' in cleaned
+        assert '2025-26' in cleaned
+
+    def test_strips_ai_cliches_and_sanitizes_nested_article(self):
+        art = {
+            'slug': '2026-12-04-arsenal-vs-chelsea',
+            'headline': "Arsenal — Chelsea Preview: 2–1 Trend",
+            'deck': "In today's exciting clash, it is worth noting that goals flow — fast.",
+            'sections': [
+                {'heading': 'Form — Last 5', 'paragraphs': ['In conclusion, Arsenal won 3–1.']},
+            ],
+        }
+        clean = ea.sanitize_article_obj(art)
+        blob = json.dumps(clean, ensure_ascii=False)
+        assert '\u2014' not in blob
+        assert '\u2013' not in blob
+        assert 'worth noting' not in clean['deck'].lower()
+        assert 'in conclusion' not in clean['sections'][0]['paragraphs'][0].lower()
+
+
+class TestGeminiDecisionManager:
+    def test_decide_rotates_on_403_and_returns_calibrated_answers(self, monkeypatch):
+        gm._cooldowns.clear()
+        monkeypatch.setenv('GEMINI_API_KEYS', 'free_key,pro_key')
+        monkeypatch.delenv('GEMINI_API_KEY', raising=False)
+        monkeypatch.delenv('GEMINI_API_KEY_2', raising=False)
+        monkeypatch.delenv('GEMINI_PRO_API_KEY', raising=False)
+
+        calls = []
+
+        class FakeResp:
+            def __init__(self, code, body):
+                self.status_code = code
+                self._body = body
+
+            def json(self):
+                return self._body
+
+        def fake_post(url, headers=None, json=None, timeout=30):
+            key = headers['x-goog-api-key']
+            calls.append((url, key))
+            if key == 'free_key':
+                return FakeResp(403, {'error': 'not enabled'})
+            return FakeResp(200, {
+                'answers': {
+                    'approve_pick': {'type': 'noul', 'noul': 0.84, 'confidence': 0.91},
+                    'action': {'type': 'choice', 'choice': 'PUBLISH_STRONG', 'confidence': 0.88},
+                    'trap_risk': {'type': 'score', 'score': 0, 'confidence': 0.85},
+                    'editorial_worthy': {'type': 'noul', 'noul': 0.92, 'confidence': 0.9},
+                }
+            })
+
+        monkeypatch.setattr(gm.requests, 'post', fake_post)
+        res = gm.evaluate_pick({'home': 'Arsenal', 'away': 'Chelsea', 'grade': 'A', 'edgePct': 9.2})
+        assert len(calls) == 2
+        assert calls[1][0] == gm.DECISIONS_URL
+        assert res['source'] == gm.DECISION_MODEL
+        assert res['action'] == 'PUBLISH_STRONG'
+        assert res['trapRisk'] == 'low'
+        assert res['approveProb'] == pytest.approx(0.84, abs=0.01)
+        assert res['editorialScore'] == pytest.approx(0.92, abs=0.01)
+
+    def test_evaluate_pick_falls_back_cleanly_without_keys(self, monkeypatch):
+        for var in ('GEMINI_PRO_API_KEY', 'GEMINI_API_KEYS', 'GEMINI_API_KEY', 'GEMINI_API_KEY_2'):
+            monkeypatch.delenv(var, raising=False)
+        res = gm.evaluate_pick({'home': 'Arsenal', 'away': 'Chelsea', 'league': 'Premier League', 'grade': 'A', 'edgePct': 8.5})
+        assert res['source'] == 'heuristic'
+        assert res['action'] in ('PUBLISH_STRONG', 'PUBLISH_STANDARD')
+        assert 0.0 < res['approveProb'] < 1.0
+
+    def test_generate_cover_image_extracts_interactions_image_bytes(self, tmp_path, monkeypatch):
+        gm._cooldowns.clear()
+        monkeypatch.setenv('GEMINI_API_KEY', 'k_img')
+        monkeypatch.delenv('GEMINI_API_KEYS', raising=False)
+        monkeypatch.delenv('GEMINI_PRO_API_KEY', raising=False)
+        fake_jpg = b'\xff\xd8\xff' + b'A' * 3000
+
+        class FakeResp:
+            status_code = 200
+
+            def json(self):
+                return {
+                    'steps': [{
+                        'type': 'model_output',
+                        'content': [{
+                            'type': 'image',
+                            'mime_type': 'image/jpeg',
+                            'data': base64.b64encode(fake_jpg).decode('ascii'),
+                        }],
+                    }],
+                }
+
+        monkeypatch.setattr(gm.requests, 'post', lambda *a, **k: FakeResp())
+        out_file = tmp_path / 'cover.jpg'
+        ok, model = gm.generate_cover_image('stadium floodlights', out_file)
+        assert ok is True
+        assert model == 'gemini-nano-banana-2.1'
+        assert out_file.read_bytes() == fake_jpg
+
+
+class TestArticlesFeedAndEndpoints:
+    def test_paywall_keeps_prose_free_and_locks_only_grade_a_model_box(self, tmp_path):
+        articles_file = tmp_path / 'articles.json'
+        sample = {
+            'updatedAt': '2026-12-04T08:00:00Z',
+            'count': 2,
+            'articles': [
+                {
+                    'id': '1', 'slug': 'a-match', 'date': '2026-12-04', 'publishedAt': '2026-12-04T08:00:00Z',
+                    'sport': 'football', 'league': 'Premier League', 'home': 'Arsenal', 'away': 'Chelsea',
+                    'headline': 'Arsenal vs Chelsea Preview', 'deck': 'Sharp stats.',
+                    'keyTakeaways': ['80% hit rate'], 'sections': [{'heading': 'Form', 'paragraphs': ['Free body.']}],
+                    'coverPath': 'outputs/articles_covers/a-match.jpg',
+                    'modelPick': {'grade': 'A', 'market': 'over_under', 'pickLabel': 'OVER 2.5', 'line': 2.5, 'odds': 1.95},
+                },
+                {
+                    'id': '2', 'slug': 'b-match', 'date': '2026-12-04', 'publishedAt': '2026-12-04T08:00:00Z',
+                    'sport': 'basketball', 'league': 'NBA', 'home': 'Boston Celtics', 'away': 'Miami Heat',
+                    'headline': 'Celtics vs Heat Preview', 'deck': 'Pace edge.',
+                    'keyTakeaways': ['70% hit rate'], 'sections': [{'heading': 'Pace', 'paragraphs': ['Free body.']}],
+                    'coverPath': '',
+                    'modelPick': {'grade': 'B', 'market': 'over_under', 'pickLabel': 'UNDER 218.5', 'line': 218.5, 'odds': 1.91},
+                },
+            ],
+        }
+        articles_file.write_text(json.dumps(sample), encoding='utf-8')
+
+        visitor = af.load_articles(is_subscriber=False, path=articles_file)
+        assert visitor['count'] == 2
+        a_vis = visitor['articles'][0]
+        assert a_vis['headline'] == 'Arsenal vs Chelsea Preview'
+        assert a_vis['sections'][0]['paragraphs'] == ['Free body.']
+        assert a_vis['modelPick']['locked'] is True
+        assert 'pickLabel' not in a_vis['modelPick']
+        assert visitor['articles'][1]['modelPick']['locked'] is False
+        assert visitor['articles'][1]['modelPick']['pickLabel'] == 'UNDER 218.5'
+
+        sub = af.load_articles(is_subscriber=True, path=articles_file)
+        assert sub['articles'][0]['modelPick']['locked'] is False
+        assert sub['articles'][0]['modelPick']['pickLabel'] == 'OVER 2.5'
+
+    def test_cover_path_traversal_blocked(self, tmp_path):
+        assert af.resolve_cover_file('../secret', covers_dir=tmp_path) is None
+        assert af.resolve_cover_file('a/b', covers_dir=tmp_path) is None
+        p = tmp_path / 'ok-slug.jpg'
+        p.write_bytes(b'\xff\xd8\xff')
+        assert af.resolve_cover_file('ok-slug', covers_dir=tmp_path) == p.resolve()
+
+    def test_api_articles_endpoint(self, client):
+        resp = client.get('/api/articles')
+        assert resp.status_code == 200
+        data = resp.get_json()
+        assert 'articles' in data and isinstance(data['articles'], list)

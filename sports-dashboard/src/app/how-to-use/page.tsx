@@ -130,10 +130,9 @@ export default function HowToUsePage() {
 
       <h2 id="credits">Image credits</h2>
       <p>
-        Logos via <a href="https://www.thesportsdb.com" target="_blank" rel="noopener noreferrer">TheSportsDB</a>;
-        photos via <a href="https://commons.wikimedia.org" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>{' '}
-        under their licenses. The info icon on a photo shows its author and license and links to the file page.
-        Trademarks belong to their owners. Where no free image exists we show the team&apos;s or player&apos;s initials.
+        Logos via TheSportsDB; photos via Wikimedia Commons under their licenses. The info badge on a photo shows
+        its author and license. Trademarks belong to their owners. Where no free image exists we show the team&apos;s
+        or player&apos;s initials.
       </p>
     </LegalPage>
   )

@@ -96,6 +96,8 @@ except Exception as e:
 # ---------------------------------------------------------------------------
 STRIPE_SECRET_KEY = os.environ.get('STRIPE_SECRET_KEY', '')
 STRIPE_PRICE_ID = os.environ.get('STRIPE_PRICE_ID', '')
+STRIPE_PRICE_ID_WEEKLY = os.environ.get('STRIPE_PRICE_ID_WEEKLY', '') or STRIPE_PRICE_ID
+STRIPE_PRICE_ID_MONTHLY = os.environ.get('STRIPE_PRICE_ID_MONTHLY', '') or STRIPE_PRICE_ID
 STRIPE_WEBHOOK_SECRET = os.environ.get('STRIPE_WEBHOOK_SECRET', '')
 FRONTEND_URL = (os.environ.get('FRONTEND_URL', '') or 'http://localhost:3000').rstrip('/')
 try:
@@ -1477,17 +1479,25 @@ def _get_or_create_stripe_customer(user_id: str, email: str | None) -> str:
 @app.route('/api/checkout', methods=['POST'])
 @require_auth
 def create_checkout_session():
-    """Create a Stripe Checkout session for the weekly $5 subscription."""
+    """Create a Stripe Checkout session for Pro Weekly ($6.99/wk) or Pro Monthly ($19.99/mo)."""
     if not STRIPE_AVAILABLE:
         return jsonify({'error': 'Payments not configured'}), 503
-    if not STRIPE_PRICE_ID:
+
+    body = request.get_json(silent=True) or {}
+    plan = str(body.get('plan') or 'weekly').strip().lower()
+    if plan == 'monthly':
+        price_id = STRIPE_PRICE_ID_MONTHLY or STRIPE_PRICE_ID
+    else:
+        plan = 'weekly'
+        price_id = STRIPE_PRICE_ID_WEEKLY or STRIPE_PRICE_ID
+
+    if not price_id:
         return jsonify({'error': 'STRIPE_PRICE_ID not configured'}), 503
 
     user_id = getattr(request, 'user_id', 'anonymous')
     if not user_id or user_id == 'anonymous':
         return jsonify({'error': 'Authentication required'}), 401
 
-    body = request.get_json(silent=True) or {}
     email = body.get('email') or getattr(request, 'user_email', None)
 
     try:
@@ -1497,12 +1507,12 @@ def create_checkout_session():
             mode='subscription',
             customer=customer_id,
             client_reference_id=user_id,
-            line_items=[{'price': STRIPE_PRICE_ID, 'quantity': 1}],
+            line_items=[{'price': price_id, 'quantity': 1}],
             # Ensure the user_id also rides on the subscription object so that
             # customer.subscription.* webhooks (which don't carry session
             # metadata) can be mapped back to the user.
-            subscription_data={'metadata': {'user_id': user_id}},
-            metadata={'user_id': user_id},
+            subscription_data={'metadata': {'user_id': user_id, 'plan': plan}},
+            metadata={'user_id': user_id, 'plan': plan},
             success_url=f'{FRONTEND_URL}/pricing?success=1',
             cancel_url=f'{FRONTEND_URL}/pricing?canceled=1',
             allow_promotion_codes=True,
@@ -1559,7 +1569,7 @@ def subscription_status():
     the short-lived cache and verify directly with Stripe.
     """
     user_id = getattr(request, 'user_id', 'anonymous')
-    payments_configured = bool(STRIPE_AVAILABLE and STRIPE_PRICE_ID)
+    payments_configured = bool(STRIPE_AVAILABLE and (STRIPE_PRICE_ID_WEEKLY or STRIPE_PRICE_ID_MONTHLY or STRIPE_PRICE_ID))
     if not user_id or user_id == 'anonymous':
         return jsonify({
             'active': False,
@@ -2580,6 +2590,50 @@ def put_preferences():
     if not ok:
         return jsonify({'error': 'Could not save preferences'}), 500
     return jsonify({'saved': True})
+
+
+# ============================================================================
+# Editorial Newsroom (/api/articles — Gemini 4 + Decision 1 + Nano Banana)
+# ============================================================================
+
+@app.route('/api/articles', methods=['GET'])
+@optional_auth
+def api_articles():
+    """Return daily editorial match previews with cached team media & Decision Manager ratings."""
+    import articles_feed
+    is_sub = _current_user_is_subscriber()
+    sport = request.args.get('sport', '').strip() or None
+    q = request.args.get('q', '').strip() or None
+    try:
+        limit = max(1, min(48, int(request.args.get('limit', '24'))))
+    except ValueError:
+        limit = 24
+    return jsonify(articles_feed.load_articles(
+        is_subscriber=is_sub, sport=sport, query=q, limit=limit,
+    ))
+
+
+@app.route('/api/articles/<slug>', methods=['GET'])
+@optional_auth
+def api_article_detail(slug):
+    """Return a single full editorial match preview by slug."""
+    import articles_feed
+    art = articles_feed.load_article_by_slug(slug, is_subscriber=_current_user_is_subscriber())
+    if not art:
+        return jsonify({'error': 'Article not found'}), 404
+    return jsonify(art)
+
+
+@app.route('/api/articles/<slug>/cover', methods=['GET'])
+def api_article_cover(slug):
+    """Serve the 16:9 editorial cover JPEG for an article."""
+    import articles_feed
+    fp = articles_feed.resolve_cover_file(slug)
+    if not fp:
+        return jsonify({'error': 'Cover image not found'}), 404
+    resp = send_from_directory(str(fp.parent), fp.name, mimetype='image/jpeg')
+    resp.headers['Cache-Control'] = 'public, max-age=86400'
+    return resp
 
 
 # ============================================================================

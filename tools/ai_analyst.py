@@ -243,6 +243,20 @@ def analyse(candidates: List[Dict[str, Any]], day: str) -> List[Dict[str, Any]]:
         if not results:
             return []
         results = _final_ranking(results, cands, day)
+        # Gemini Decision 1 Manager gate: calibrated approve probability & trap-risk rating
+        try:
+            from tools import gemini_manager as gm
+            if gm.all_gemini_keys():
+                for r in results:
+                    if r.get('verdict') == 'GRAJ':
+                        dm = gm.evaluate_pick({**cands[r['key']], 'analyst': r})
+                        if dm.get('source') != 'heuristic':
+                            r['decisionManager'] = dm
+                            if dm.get('action') == 'SKIP_TRAP' and float(dm.get('approveProb', 1.0)) < 0.35:
+                                r['verdict'] = 'OBSERWUJ'
+                                r['risks'] = (r.get('risks') or [])[:3] + ['Decision Manager: high trap risk']
+        except Exception:
+            pass
         for r in results:
             c = cands[r['key']]
             r.update({'match': c.get('match'), 'pick': c.get('pick'), 'odds': c.get('odds'),

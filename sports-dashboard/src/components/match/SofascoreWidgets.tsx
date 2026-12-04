@@ -6,7 +6,7 @@
 // Rizespor–Trabzonspor, live 16685244 Walsall–Salford).
 // ============================================================================
 'use client'
-import { CalendarClock, ExternalLink, Radio } from 'lucide-react'
+import { CalendarClock, Radio } from 'lucide-react'
 import type { Sport, LiveScore } from '@/lib/types'
 
 const WIDGET_HOST = 'https://widgets.sofascore.com/embed'
@@ -77,7 +77,6 @@ export function SofascoreWidgets({ eventId, sport, homeTeam, awayTeam, status, d
     )
   }
   const sportSlug = String(sport || 'football')
-  const matchUrl = `https://www.sofascore.com/${sportSlug}/match/${eventId}`
   const widgets = WIDGETS.filter((w) => w.sports.includes(sportSlug))
   const pre = widgets.filter((w) => w.phase === 'pre')
   const live = widgets.filter((w) => w.phase === 'live')
@@ -117,18 +116,6 @@ export function SofascoreWidgets({ eventId, sport, homeTeam, awayTeam, status, d
           )}
         </>
       )}
-      <p className="text-xs text-muted-foreground text-center">
-        Data by{' '}
-        <a
-          href={matchUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-0.5 underline underline-offset-2 hover:text-foreground"
-        >
-          Sofascore <ExternalLink className="h-3 w-3" />
-        </a>
-        {' '}· preview, H2H and form on Sofascore
-      </p>
     </div>
   )
 }

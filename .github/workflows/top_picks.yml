@@ -83,6 +83,7 @@ jobs:
           GEMINI_API_KEYS: ${{ secrets.GEMINI_API_KEYS }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          AI_ANALYST_FINAL_MODEL: gemini-4-argon
           TOP_BUILD_BUDGET_S: '1500'
           PYTHONIOENCODING: utf-8
         run: python -u tools/top_picks.py "$DAY" --fanvote

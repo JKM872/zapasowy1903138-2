@@ -1,5 +1,4 @@
 import Link from 'next/link'
-import { Github } from 'lucide-react'
 import { RiskDisclaimer } from '@/components/top/RiskDisclaimer'
 import { PicklyLogo } from '@/components/shared/PicklyLogo'
 
@@ -28,17 +27,13 @@ export function Footer() {
         </p>
         <RiskDisclaimer compact className="max-w-3xl" />
         <p className="max-w-3xl leading-relaxed" data-testid="media-credits">
-          Logos via{' '}
-          <a href="https://www.thesportsdb.com" target="_blank" rel="noopener noreferrer" className="underline hover:text-foreground">
-            TheSportsDB
-          </a>
-          ; photos via{' '}
-          <a href="https://commons.wikimedia.org" target="_blank" rel="noopener noreferrer" className="underline hover:text-foreground">
-            Wikimedia Commons
-          </a>{' '}
-          under their licenses (author and license on each photo&apos;s info icon); trademarks belong to their owners.
+          Logos via TheSportsDB; photos via Wikimedia Commons under their licenses
+          (author and license on each photo&apos;s info icon); trademarks belong to their owners.
         </p>
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2 pt-1">
+          <Link href="/analysis" className="transition-colors hover:text-foreground">
+            Analysis
+          </Link>
           <Link href="/how-to-use" className="transition-colors hover:text-foreground">
             How to use our picks
           </Link>
@@ -54,15 +49,6 @@ export function Footer() {
           <Link href="/responsible-gambling" className="transition-colors hover:text-foreground">
             Responsible gambling
           </Link>
-          <a
-            href="https://github.com/JKM872/zapasowy1903138-2"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-1 transition-colors hover:text-foreground"
-          >
-            <Github className="h-3.5 w-3.5" />
-            Source code
-          </a>
         </div>
       </div>
     </footer>

@@ -37,27 +37,23 @@ export function mediaCreditText(media?: MediaInfo | null): string | null {
   return `Photo: ${parts.join(', ')}`
 }
 
-/** Small info link to the Commons file page, overlaid on the avatar corner. */
+/** Small info badge with author & license tooltip, keeping users on Pickly. */
 export function MediaCredit({ media, large }: { media?: MediaInfo | null; large?: boolean }) {
   const text = mediaCreditText(media)
-  if (!text || !media?.attributionUrl) return null
+  if (!text) return null
   return (
-    <a
-      href={media.attributionUrl}
-      target="_blank"
-      rel="noopener noreferrer"
+    <span
       title={text}
-      aria-label={`${text} (opens Wikimedia Commons)`}
+      aria-label={text}
       onClick={e => e.stopPropagation()}
       className={cn(
-        'absolute -bottom-0.5 -right-0.5 z-10 flex items-center justify-center rounded-full',
-        'bg-background/90 text-muted-foreground ring-1 ring-border hover:text-foreground',
-        'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary',
+        'absolute -bottom-0.5 -right-0.5 z-10 flex items-center justify-center rounded-full cursor-help',
+        'bg-background/90 text-muted-foreground ring-1 ring-border',
         large ? 'h-4 w-4' : 'h-3 w-3',
       )}
     >
       <Info className={large ? 'h-3 w-3' : 'h-2.5 w-2.5'} aria-hidden="true" />
-    </a>
+    </span>
   )
 }
 

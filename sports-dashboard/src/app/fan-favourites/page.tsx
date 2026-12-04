@@ -9,7 +9,7 @@
 import { useMemo, useState } from 'react'
 import Link from 'next/link'
 import { useQuery } from '@tanstack/react-query'
-import { Crown, ExternalLink, Loader2, Lock, TriangleAlert, Users } from 'lucide-react'
+import { Crown, Loader2, Lock, TriangleAlert, Users } from 'lucide-react'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -166,11 +166,6 @@ function PickCard({ p }: { p: FanPick }) {
         <span>fans back <b>{p.team}</b></span>
         <Badge variant="secondary">{p.band}%</Badge>
         <span className="text-xs text-muted-foreground">{p.votes?.toLocaleString()} votes</span>
-        {p.sofascoreUrl && (
-          <a href={p.sofascoreUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-primary">
-            SofaScore <ExternalLink className="h-3 w-3" />
-          </a>
-        )}
       </div>
       <div className="grid gap-x-6 gap-y-1 text-xs sm:grid-cols-2 lg:grid-cols-4">
         <div>

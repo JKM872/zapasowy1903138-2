@@ -284,10 +284,13 @@ export async function getSubscriptionStatus(refresh = false): Promise<Subscripti
 }
 
 /** Create a Stripe Checkout session and return the redirect URL. */
-export async function createCheckoutSession(email?: string): Promise<{ url: string; id: string }> {
+export async function createCheckoutSession(
+  email?: string,
+  plan: 'weekly' | 'monthly' = 'weekly',
+): Promise<{ url: string; id: string }> {
   return fetchApi('/api/checkout', {
     method: 'POST',
-    body: JSON.stringify({ email }),
+    body: JSON.stringify({ email, plan }),
   })
 }
 
@@ -1013,4 +1016,102 @@ export interface LineupsSummary {
 
 export async function getLineupsSummary(): Promise<LineupsSummary> {
   return fetchApi<LineupsSummary>('/api/lineups')
+}
+
+// ---------------------------------------------------------------------------
+// Editorial Newsroom (/api/articles — Gemini 4 + Decision 1 + Nano Banana)
+// ---------------------------------------------------------------------------
+
+export interface ArticleDecisionManager {
+  source?: string
+  approveProb: number
+  action: 'PUBLISH_STRONG' | 'PUBLISH_STANDARD' | 'WATCHLIST' | 'SKIP_TRAP' | string
+  trapRisk: 'low' | 'medium' | 'high' | string
+  editorialScore?: number
+  confidence?: number
+}
+
+export interface ArticleSection {
+  heading: string
+  paragraphs: string[]
+}
+
+export interface ArticleModelPick {
+  grade: string
+  market?: string
+  pickLabel?: string
+  line?: number | null
+  odds?: number | null
+  bookmaker?: string | null
+  edgePct?: number | null
+  evPct?: number | null
+  modelProbPct?: number | null
+  locked?: boolean
+}
+
+export interface EditorialArticle {
+  id: string
+  slug: string
+  date: string
+  time?: string
+  publishedAt: string
+  sport: string
+  league: string
+  home: string
+  away: string
+  homeMedia?: MediaInfo | null
+  awayMedia?: MediaInfo | null
+  headline: string
+  deck: string
+  tacticalAngle?: string
+  keyTakeaways: string[]
+  sections: ArticleSection[]
+  verdictSummary?: string
+  keyMetrics?: { label: string; value: string }[]
+  availability?: {
+    home?: { player?: string; status?: string }[]
+    away?: { player?: string; status?: string }[]
+  } | null
+  droppingOdds?: {
+    dropPct?: number | null
+    side?: string | null
+    openOdds?: number | null
+    currentOdds?: number | null
+  } | null
+  coverUrl?: string | null
+  coverSource?: string
+  readingTimeMin?: number
+  writerModel?: string
+  decisionManager?: ArticleDecisionManager | null
+  modelPick?: ArticleModelPick | null
+}
+
+export interface ArticlesResponse {
+  updatedAt: string | null
+  isSubscriber: boolean
+  count: number
+  articles: EditorialArticle[]
+}
+
+export function articleCoverSrc(coverUrl?: string | null): string | null {
+  if (!coverUrl) return null
+  if (coverUrl.startsWith('http://') || coverUrl.startsWith('https://')) return coverUrl
+  return `${API_BASE_URL}${coverUrl}`
+}
+
+export async function getArticles(params?: {
+  sport?: string
+  q?: string
+  limit?: number
+}): Promise<ArticlesResponse> {
+  const sp = new URLSearchParams()
+  if (params?.sport && params.sport !== 'all') sp.set('sport', params.sport)
+  if (params?.q) sp.set('q', params.q)
+  if (params?.limit) sp.set('limit', String(params.limit))
+  const qs = sp.toString()
+  return fetchApi<ArticlesResponse>(`/api/articles${qs ? '?' + qs : ''}`)
+}
+
+export async function getArticleBySlug(slug: string): Promise<EditorialArticle> {
+  return fetchApi<EditorialArticle>(`/api/articles/${encodeURIComponent(slug)}`)
 }

@@ -8,7 +8,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import {
   BarChart3, Ticket, Users, Sun, Moon, Menu, LogIn, LogOut, Crown,
-  TrendingDown, Star, CalendarDays, LayoutGrid, Layers,
+  TrendingDown, Star, CalendarDays, LayoutGrid, Layers, Newspaper,
 } from 'lucide-react'
 import { useTheme } from 'next-themes'
 import { cn } from '@/lib/utils'
@@ -26,13 +26,12 @@ import { useSubscription } from '@/hooks/useSubscription'
 const NAV_ITEMS = [
   { href: '/top',            label: 'Top Picks',      icon: Star         },
   { href: '/totals',         label: 'Lines & Totals', icon: Layers       },
+  { href: '/analysis',       label: 'Analysis',       icon: Newspaper    },
   { href: '/fan-favourites', label: 'Fan Favourites', icon: Users        },
   { href: '/weekend',        label: 'Weekend',        icon: CalendarDays },
   { href: '/dropping-odds',  label: 'Dropping Odds',  icon: TrendingDown },
   { href: '/stats',          label: 'Stats',          icon: BarChart3    },
   { href: '/my-bets',        label: 'My Picks',       icon: Ticket       },
-  // The page ranks data sources by coverage, not users, so "Ranking" misled.
-  { href: '/leaderboard',    label: 'Sources',        icon: Users        },
 ]
 
 function NavLinks({ mobile, onNavigate }: { mobile?: boolean; onNavigate?: () => void }) {

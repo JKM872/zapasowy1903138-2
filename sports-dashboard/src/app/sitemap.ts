@@ -8,6 +8,8 @@ const BASE = 'https://pickly-dashboard.vercel.app'
 const ROUTES: { path: string; freq: 'hourly' | 'daily' | 'monthly'; priority: number }[] = [
   { path: '/', freq: 'hourly', priority: 1 },
   { path: '/top', freq: 'hourly', priority: 0.9 },
+  { path: '/totals', freq: 'hourly', priority: 0.9 },
+  { path: '/analysis', freq: 'hourly', priority: 0.9 },
   { path: '/pricing', freq: 'monthly', priority: 0.9 },
   { path: '/stats', freq: 'daily', priority: 0.7 },
   { path: '/leaderboard', freq: 'daily', priority: 0.6 },

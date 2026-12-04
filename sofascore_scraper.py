@@ -5774,14 +5774,11 @@ _GROQ_MODULE = None
 # zapamiętany w `_gemini_active_model` aby nie marnować quoty na sondaże.
 # Model można nadpisać env var `SOFASCORE_GEMINI_MODELS=model1,model2,...`.
 _GEMINI_MODEL_CHAIN_DEFAULT = [
+    'gemini-4-hydrogen',
     'gemini-3.8-flash',
-    'gemini-2.5-flash',         # Najnowszy production flash (maj 2025)
-    'gemini-2.0-flash-001',     # Stable production
-    'gemini-2.0-flash',          # Alias bieżącej generacji
-    # `gemini-1.5-flash-002` i `gemini-1.5-flash-8b` usunięte: w logu z
-    # 2026-08-02 zwracały 404 "not found / not supported for generateContent",
-    # więc rotacja marnowała na nie czas przy każdym meczu. Trzy pozostałe
-    # zwracały 429 — to wyczerpana quota konta, nie zła nazwa modelu.
+    'gemini-3.6-flash',
+    'gemini-3.5-flash-lite',
+    'gemini-3.1-flash-lite',
 ]
 _GEMINI_MODEL_CHAIN: List[str] = [
     m.strip() for m in (
