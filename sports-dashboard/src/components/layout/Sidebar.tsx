@@ -122,22 +122,24 @@ export function SidebarNavContent({
             </div>
           </Link>
         ) : (
-          <div className="rounded-xl border border-emerald-500/25 bg-gradient-to-br from-emerald-500/[0.08] via-background to-teal-500/[0.05] p-3 space-y-2">
-            <div className="flex items-center gap-1.5 text-xs font-semibold text-foreground">
-              <Sparkles className="h-3.5 w-3.5 text-emerald-500" />
+          <div className="relative overflow-hidden rounded-xl border border-emerald-500/35 bg-gradient-to-br from-emerald-500/[0.14] via-card to-teal-500/[0.06] p-3 space-y-2 shadow-[0_0_24px_-10px_rgba(16,185,129,0.45)]">
+            <div className="flex items-center gap-1.5 text-xs font-bold text-foreground">
+              <Sparkles className="h-3.5 w-3.5 text-emerald-400" />
               <span>Pickly Pro</span>
-              <span className="ml-auto font-mono text-[10px] text-emerald-500">$6.99/wk</span>
+              <span className="ml-auto rounded-full bg-emerald-500/20 px-1.5 py-0.5 font-mono text-[9px] font-bold text-emerald-400">
+                SAVE 50%
+              </span>
             </div>
             <p className="text-[11px] leading-snug text-muted-foreground">
-              Unlock Grade A picks, full 10-match O/U tables &amp; Smart Money alerts.
+              Grade A picks, 10-match O/U tables &amp; Smart Money from <strong className="text-foreground">$3.46/wk</strong>.
             </p>
             <Button
               asChild
               size="sm"
-              className="h-7 w-full gap-1.5 bg-gradient-to-r from-emerald-600 to-teal-500 text-xs text-white hover:from-emerald-500 hover:to-teal-400"
+              className="h-8 w-full gap-1.5 bg-gradient-to-r from-emerald-500 to-teal-400 text-xs font-bold text-slate-950 shadow-sm shadow-emerald-500/25 hover:from-emerald-400 hover:to-teal-300"
             >
               <Link href="/pricing" onClick={onNavigate}>
-                <Crown className="h-3.5 w-3.5" /> Upgrade now
+                <Crown className="h-3.5 w-3.5" /> Unlock Pro
               </Link>
             </Button>
           </div>
