@@ -4,6 +4,9 @@ on:
   schedule:
     # 05:13 & 13:13 CET (04:13 & 12:13 UTC) — cleanly staggered AFTER Forebet, Home & Totals commit
     - cron: '13 4,12 * * *'
+  workflow_run:
+    workflows: ['Over/Under, BTTS & Sets O/U Pipeline (Pinnacle + LiveSport + Forebet)']
+    types: [completed]
   workflow_dispatch:
     inputs:
       limit:

@@ -74,3 +74,21 @@ def test_a_stale_database_does_not_pin_the_board(tmp_path, monkeypatch):
     api_server.app.config['TESTING'] = True
     api_server.app.test_client().get('/api/matches')
     assert asked.get('date') != '2026-03-10', 'files on disk are newer than the database'
+
+
+def test_tomorrow_fanvote_file_does_not_hide_todays_matches(tmp_path, monkeypatch):
+    (tmp_path / 'matches_2026-12-04_football.json').write_text(
+        '{"matches": [{"home_team": "Arsenal", "away_team": "Chelsea", "time": "20:00"}]}',
+        encoding='utf-8',
+    )
+    (tmp_path / 'fanvote_2026-12-05.json').write_text('{}', encoding='utf-8')
+    (tmp_path / 'status_top_2026-12-05.json').write_text('{}', encoding='utf-8')
+    monkeypatch.setattr(api_server, 'RESULTS_DIR', str(tmp_path))
+    monkeypatch.setattr(api_server, 'SUPABASE_AVAILABLE', False)
+    assert api_server._latest_local_date() == '2026-12-04'
+
+    api_server.app.config['TESTING'] = True
+    resp = api_server.app.test_client().get('/api/matches')
+    body = resp.get_json()
+    assert body['date'] == '2026-12-04'
+    assert body['meta']['total'] == 1

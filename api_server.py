@@ -182,11 +182,17 @@ SPORT_INFO = {
 
 
 def _latest_local_date():
-    """Newest YYYY-MM-DD found in a results/ filename, or None."""
+    """Newest YYYY-MM-DD found in a real match file in results/, or None.
+
+    Ignores non-match files (fanvote_*, status_top_*, availability_*, top_*)
+    so tomorrow's fanvote file never hides today's scraped matches.
+    """
     import re
     pattern = re.compile(r'(\d{4}-\d{2}-\d{2})')
     dates = set()
     for f in glob.glob(os.path.join(RESULTS_DIR, '*.json')):
+        if _sport_from_filename(f) is None:
+            continue
         m = pattern.search(os.path.basename(f))
         if m:
             dates.add(m.group(1))
@@ -729,17 +735,11 @@ def get_matches():
     
     # ── Local JSON files first: they carry every sport the scrapers wrote ────────────────────────────────
     if True:
-        # Auto-detect latest date from files when user didn't specify one
+        # Auto-detect latest date with actual scraped matches when user didn't specify one
         if not user_date:
-            import re
-            date_pattern = re.compile(r'(\d{4}-\d{2}-\d{2})')
-            all_dates = set()
-            for f in glob.glob(os.path.join(RESULTS_DIR, '*.json')):
-                m = date_pattern.search(os.path.basename(f))
-                if m:
-                    all_dates.add(m.group(1))
-            if all_dates:
-                date_str = sorted(all_dates, reverse=True)[0]
+            latest_match_date = _latest_local_date()
+            if latest_match_date:
+                date_str = latest_match_date
             elif not date_str:
                 date_str = datetime.now().strftime('%Y-%m-%d')
         
@@ -1114,10 +1114,12 @@ def get_available_dates():
         except Exception as e:
             logger.warning('Supabase dates failed: %s', e)
     
-    # Also check local files
+    # Also check local match files only (ignore fanvote_*, status_top_*, availability_*)
     files = glob.glob(os.path.join(RESULTS_DIR, '*.json'))
     date_pattern = re.compile(r'(\d{4}-\d{2}-\d{2})')
     for f in files:
+        if _sport_from_filename(f) is None:
+            continue
         match = date_pattern.search(os.path.basename(f))
         if match:
             dates.add(match.group(1))
