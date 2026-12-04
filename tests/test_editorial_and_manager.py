@@ -178,3 +178,77 @@ class TestArticlesFeedAndEndpoints:
         assert resp.status_code == 200
         data = resp.get_json()
         assert 'articles' in data and isinstance(data['articles'], list)
+
+
+class TestNewsroomTokensRssAndVault:
+    def test_token_usage_recorded_and_confidence_capped(self, monkeypatch):
+        gm.reset_usage_stats()
+        gm._cooldowns.clear()
+        monkeypatch.setenv('GEMINI_EDITORIAL_API_KEY', 'ed_key_first')
+        monkeypatch.setenv('GEMINI_API_KEY', 'shared_key')
+        assert gm.all_gemini_keys()[0] == 'ed_key_first'
+
+        res = gm._heuristic_pick_decision({'home': 'A', 'away': 'B', 'league': 'NBA', 'grade': 'A', 'edgePct': 18.0})
+        assert res['confidence'] <= 0.95
+
+        class FakeResp:
+            status_code = 200
+
+            def json(self):
+                return {
+                    'candidates': [{'content': {'parts': [{'text': '{"headline":"OK","sections":[{"heading":"H","paragraphs":["P"]}]}'}]}}],
+                    'usageMetadata': {'promptTokenCount': 900, 'candidatesTokenCount': 650, 'totalTokenCount': 1550},
+                }
+
+        monkeypatch.setattr(gm.requests, 'post', lambda *a, **k: FakeResp())
+        txt, model, _ = gm.generate_text('test prompt', use_google_search=False)
+        assert txt and model == gm.EDITORIAL_MODELS[0]
+        st = gm.get_usage_stats()
+        assert st['inputTokens'] == 900 and st['outputTokens'] == 650 and st['totalTokens'] == 1550
+        assert st['textCalls'] == 1
+
+    def test_rss_matching_and_compact_brief_grade_a_gate(self):
+        rss = {
+            'football': [
+                {'source': 'BBC', 'title': 'Arsenal injury boost ahead of London derby', 'snippet': 'Saka returns to training'},
+                {'source': 'BBC', 'title': 'Unrelated rugby headline', 'snippet': 'Nothing about football'},
+            ],
+        }
+        hits = ea._match_rss_snippets('football', 'Arsenal', 'Chelsea', rss)
+        assert len(hits) == 1 and 'Arsenal' in hits[0]['title']
+
+        brief = ea._build_compact_prompt_brief({
+            'home': 'Arsenal', 'away': 'Chelsea', 'sport': 'football', 'league': 'Premier League',
+            'date': '2026-12-04', 'grade': 'A', 'market': 'over_under', 'line': 2.5,
+            'pickLabel': 'OVER 2.5', 'odds': 1.95, 'bookmaker': 'pinnacle', 'newsSnippets': hits,
+        })
+        assert 'pickLabel' not in brief
+        assert 'paywallNote' in brief
+        assert brief['breakingNewsRss'] == hits
+
+    def test_articles_vault_decrypts_for_pro_and_redacts_public_file(self, tmp_path, monkeypatch):
+        from tools import pro_vault
+        monkeypatch.setenv('PICKLY_DATA_KEY', 'articles-vault-secret')
+        full = {
+            'updatedAt': '2026-12-04T10:00:00Z',
+            'count': 1,
+            'articles': [{
+                'id': '1', 'slug': 'arsenal-vs-chelsea', 'date': '2026-12-04', 'publishedAt': '2026-12-04T10:00:00Z',
+                'sport': 'football', 'league': 'Premier League', 'home': 'Arsenal', 'away': 'Chelsea',
+                'headline': 'Arsenal vs Chelsea Preview', 'deck': 'Public SEO lead.',
+                'sections': [{'heading': 'Form', 'paragraphs': ['Public SEO text.']}],
+                'modelPick': {'grade': 'A', 'market': 'over_under', 'pickLabel': 'OVER 2.5', 'line': 2.5, 'odds': 1.95},
+            }],
+        }
+        pub_path = tmp_path / 'articles.json'
+        pro_vault.write_vault(tmp_path / 'vault' / 'articles.enc', full)
+        pub_path.write_text(json.dumps(ea._redact_articles_for_public(full)), encoding='utf-8')
+        assert 'OVER 2.5' not in pub_path.read_text(encoding='utf-8')
+        assert 'Public SEO text.' in pub_path.read_text(encoding='utf-8')
+
+        pro_view = af.load_articles(is_subscriber=True, path=pub_path)
+        assert pro_view['articles'][0]['modelPick']['pickLabel'] == 'OVER 2.5'
+        free_view = af.load_articles(is_subscriber=False, path=pub_path)
+        assert free_view['articles'][0]['modelPick']['locked'] is True
+        assert 'pickLabel' not in free_view['articles'][0]['modelPick']
+

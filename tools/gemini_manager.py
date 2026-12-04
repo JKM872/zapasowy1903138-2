@@ -41,7 +41,8 @@ GENERATE_URL = 'https://generativelanguage.googleapis.com/v1beta/models/{model}:
 EDITORIAL_MODELS = [
     m.strip() for m in os.getenv(
         'GEMINI_EDITORIAL_MODELS',
-        'gemini-4-neon,gemini-4-hydrogen,gemini-4-argon,gemini-3.8-flash,gemini-3.5-flash-lite',
+        # Prioritize Unlimited-RPD Gemini 4 models first so daily newsroom never exhausts RPD caps
+        'gemini-4-neon,gemini-4-carbon,gemini-4-argon,gemini-4-hydrogen,gemini-3.8-flash,gemini-3.5-flash-lite',
     ).split(',') if m.strip()
 ]
 IMAGE_MODELS = [
@@ -53,12 +54,75 @@ IMAGE_MODELS = [
 DECISION_MODEL = os.getenv('GEMINI_DECISION_MODEL', 'gemini-decision-1').strip() or 'gemini-decision-1'
 
 _cooldowns: Dict[Tuple[str, str], float] = {}
+_usage: Dict[str, Any] = {
+    'inputTokens': 0,
+    'outputTokens': 0,
+    'totalTokens': 0,
+    'textCalls': 0,
+    'decisionCalls': 0,
+    'imageCalls': 0,
+    'groundedCalls': 0,
+    'modelsUsed': {},
+}
+
+
+def reset_usage_stats() -> None:
+    _usage.update({
+        'inputTokens': 0,
+        'outputTokens': 0,
+        'totalTokens': 0,
+        'textCalls': 0,
+        'decisionCalls': 0,
+        'imageCalls': 0,
+        'groundedCalls': 0,
+        'modelsUsed': {},
+    })
+
+
+def get_usage_stats() -> Dict[str, Any]:
+    """Return cumulative token & call counters for the current process run."""
+    return {
+        'inputTokens': int(_usage['inputTokens']),
+        'outputTokens': int(_usage['outputTokens']),
+        'totalTokens': int(_usage['totalTokens']),
+        'textCalls': int(_usage['textCalls']),
+        'decisionCalls': int(_usage['decisionCalls']),
+        'imageCalls': int(_usage['imageCalls']),
+        'groundedCalls': int(_usage['groundedCalls']),
+        'modelsUsed': dict(_usage['modelsUsed']),
+    }
+
+
+def _record_usage(model: str, kind: str, body: Optional[Dict[str, Any]] = None, *, grounded: bool = False) -> None:
+    if kind == 'text':
+        _usage['textCalls'] += 1
+        if grounded:
+            _usage['groundedCalls'] += 1
+    elif kind == 'decision':
+        _usage['decisionCalls'] += 1
+    elif kind == 'image':
+        _usage['imageCalls'] += 1
+    mu = _usage['modelsUsed']
+    mu[model] = int(mu.get(model, 0)) + 1
+    meta = (body or {}).get('usageMetadata') or (body or {}).get('usage') or {}
+    if isinstance(meta, dict):
+        inp = int(meta.get('promptTokenCount') or meta.get('inputTokens') or 0)
+        out = int(meta.get('candidatesTokenCount') or meta.get('outputTokens') or 0)
+        tot = int(meta.get('totalTokenCount') or (inp + out))
+        _usage['inputTokens'] += inp
+        _usage['outputTokens'] += out
+        _usage['totalTokens'] += tot
 
 
 def all_gemini_keys() -> List[str]:
-    """Return deduplicated Gemini API keys across all configured env vars."""
+    """Return deduplicated Gemini API keys across all configured env vars.
+
+    Priority order: dedicated editorial key -> Pro key -> key pool -> primary/secondary.
+    Keeping ``GEMINI_EDITORIAL_API_KEY`` separate isolates the newsroom from scraper RPM bursts.
+    """
     found: List[str] = []
     for raw in (
+        os.getenv('GEMINI_EDITORIAL_API_KEY', ''),
         os.getenv('GEMINI_PRO_API_KEY', ''),
         os.getenv('GEMINI_API_KEYS', ''),
         os.getenv('GEMINI_API_KEY', ''),
@@ -120,6 +184,7 @@ def decide(
                 body = r.json()
                 answers = body.get('answers')
                 if isinstance(answers, dict) and answers:
+                    _record_usage(model, 'decision', body)
                     return answers
             except Exception:
                 continue
@@ -172,7 +237,7 @@ def _heuristic_pick_decision(candidate: Dict[str, Any]) -> Dict[str, Any]:
         'action': action,
         'trapRisk': trap,
         'editorialScore': ed_score,
-        'confidence': round(max(0.55, abs(p_app - 0.5) * 1.6 + 0.5), 2),
+        'confidence': round(min(0.95, max(0.55, abs(p_app - 0.5) * 1.4 + 0.5)), 2),
     }
 
 
@@ -381,6 +446,7 @@ def generate_text(
                             if web.get('title'):
                                 sources.append({'title': str(web['title'])[:120]})
                         if txt:
+                            _record_usage(model, 'text', data, grounded=grounded)
                             return txt, model, sources[:6]
                     except Exception:
                         continue
@@ -482,6 +548,7 @@ def generate_cover_image(
                     raw = _extract_image_bytes(r.json())
                     if raw and len(raw) > 2048:
                         out_path.write_bytes(raw)
+                        _record_usage(model, 'image', r.json())
                         return True, model
                 except Exception:
                     continue

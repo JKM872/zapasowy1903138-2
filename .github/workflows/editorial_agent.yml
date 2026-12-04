@@ -2,14 +2,18 @@ name: AI Editorial Agent (Gemini 4 + Decision 1 + Nano Banana)
 
 on:
   schedule:
-    # 04:23 & 12:23 CET (03:23 & 11:23 UTC) right after scrapers & Lines/Totals finish
-    - cron: '23 3,11 * * *'
+    # 05:13 & 13:13 CET (04:13 & 12:13 UTC) — cleanly staggered AFTER Forebet, Home & Totals commit
+    - cron: '13 4,12 * * *'
   workflow_dispatch:
     inputs:
       limit:
         description: 'Number of articles to generate (default 6)'
         required: false
         default: '6'
+      max_tokens_budget:
+        description: 'Hard per-run token budget ceiling (default 45000)'
+        required: false
+        default: '45000'
       post_telegram:
         description: 'Post article teasers to Telegram channel'
         required: false
@@ -29,7 +33,7 @@ jobs:
     timeout-minutes: 25
     env:
       PYTHONUNBUFFERED: '1'
-      PYTHONIOENCODING: 'utf-8'
+      PYTHONIOENCODING: utf-8
     steps:
       - uses: actions/checkout@v6
         with:
@@ -41,30 +45,60 @@ jobs:
           cache: 'pip'
 
       - name: Install dependencies
-        run: pip install -q requests Pillow
+        run: pip install -q requests Pillow cryptography
 
-      - name: Generate editorial articles & covers (Gemini 4 + Decision 1 + Nano Banana 2.1)
+      - name: Generate editorial articles & covers (Gemini 4 Unlimited-RPD + Decision 1 + Nano Banana 2.1)
         env:
+          GEMINI_EDITORIAL_API_KEY: ${{ secrets.GEMINI_EDITORIAL_API_KEY }}
+          GEMINI_PRO_API_KEY: ${{ secrets.GEMINI_PRO_API_KEY }}
           GEMINI_API_KEYS: ${{ secrets.GEMINI_API_KEYS }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          PICKLY_DATA_KEY: ${{ secrets.PICKLY_DATA_KEY }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           FRONTEND_URL: 'https://pickly-dashboard.vercel.app'
         run: |
           LIM="${{ github.event.inputs.limit }}"
           [ -z "$LIM" ] && LIM="6"
+          BUDGET="${{ github.event.inputs.max_tokens_budget }}"
+          [ -z "$BUDGET" ] && BUDGET="45000"
           TG=""
           if [ "${{ github.event.inputs.post_telegram }}" != "false" ]; then
             TG="--telegram"
           fi
-          python -u tools/editorial_agent.py --limit "$LIM" $TG
+          python -u tools/editorial_agent.py --limit "$LIM" --max-tokens-budget "$BUDGET" $TG
 
-      - name: Commit published articles & covers
+      - name: Newsroom Token & Publication Summary
+        if: always()
+        run: |
+          python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          from pathlib import Path
+          p = Path('outputs/articles.json')
+          if not p.exists():
+              print("### Pickly Newsroom\nNo outputs/articles.json found.")
+              raise SystemExit(0)
+          d = json.loads(p.read_text(encoding='utf-8'))
+          ts = d.get('lastRunTokenStats') or {}
+          print("### Pickly AI Newsroom Run Summary")
+          print(f"- Stored articles: **{d.get('count', 0)}** (updated `{d.get('updatedAt')}`)")
+          print(f"- Tokens used this run: **{ts.get('totalTokens', 0):,}** (input `{ts.get('inputTokens', 0):,}`, output `{ts.get('outputTokens', 0):,}`)")
+          print(f"- API calls: text `{ts.get('textCalls', 0)}` (grounded `{ts.get('groundedCalls', 0)}`), decisions `{ts.get('decisionCalls', 0)}`, covers `{ts.get('imageCalls', 0)}`")
+          if ts.get('modelsUsed'):
+              print(f"- Models used: `{ts['modelsUsed']}`")
+          print("\n#### Latest 6 Articles")
+          for a in (d.get('articles') or [])[:6]:
+              print(f"- **{a.get('date')}** [{a.get('sport')}] {a.get('headline')} (`{a.get('writerModel')}`, cover: `{a.get('coverSource')}`)")
+          PY
+
+      - name: Commit published articles, encrypted vault & covers
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add -f outputs/articles.json outputs/articles_covers/ 2>/dev/null || true
+          git add -f outputs/articles.json outputs/vault/articles.enc outputs/articles_covers/ 2>/dev/null || true
           if git diff --cached --quiet; then
             echo "No new editorial articles to commit"
             exit 0

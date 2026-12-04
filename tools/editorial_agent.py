@@ -44,17 +44,42 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from tools import gemini_manager as gm  # noqa: E402
+from tools import pro_vault  # noqa: E402
 from tools.team_names import fold  # noqa: E402
 import team_logo_resolver as tlr  # noqa: E402
 
 ARTICLES_PATH = ROOT / 'outputs' / 'articles.json'
+ARTICLES_VAULT_PATH = ROOT / 'outputs' / 'vault' / 'articles.enc'
 COVERS_DIR = ROOT / 'outputs' / 'articles_covers'
 TOTALS_PATH = ROOT / 'outputs' / 'totals_btts.json'
+TOTALS_VAULT_PATH = ROOT / 'outputs' / 'vault' / 'totals_btts.enc'
 DROPPING_PATH = ROOT / 'outputs' / 'dropping_odds.json'
 LINEUPS_PATH = ROOT / 'outputs' / 'lineups_latest.json'
 RESULTS_DIR = ROOT / 'results'
 SITE_URL = (os.getenv('FRONTEND_URL', '') or 'https://pickly-dashboard.vercel.app').rstrip('/')
 MAX_STORED_ARTICLES = 48
+
+# Free, 0-AI-token public sports RSS feeds for real breaking news & injury headlines
+_SPORTS_RSS_FEEDS: Dict[str, List[Tuple[str, str]]] = {
+    'football': [
+        ('BBC Sport', 'https://feeds.bbci.co.uk/sport/football/rss.xml'),
+        ('ESPN Soccer', 'https://www.espn.com/espn/rss/soccer/news'),
+        ('Sky Sports', 'https://www.skysports.com/rss/12040'),
+    ],
+    'basketball': [
+        ('ESPN NBA', 'https://www.espn.com/espn/rss/nba/news'),
+    ],
+    'hockey': [
+        ('ESPN NHL', 'https://www.espn.com/espn/rss/nhl/news'),
+    ],
+    'tennis': [
+        ('BBC Tennis', 'https://feeds.bbci.co.uk/sport/tennis/rss.xml'),
+        ('ESPN Tennis', 'https://www.espn.com/espn/rss/tennis/news'),
+    ],
+    'baseball': [
+        ('ESPN MLB', 'https://www.espn.com/espn/rss/mlb/news'),
+    ],
+}
 
 _SPORT_PALETTE: Dict[str, Tuple[Tuple[int, int, int], Tuple[int, int, int], Tuple[int, int, int]]] = {
     'football':   ((12, 32, 26), (16, 185, 129), (236, 253, 245)),
@@ -166,46 +191,223 @@ def _load_lineups_map() -> Dict[Tuple[str, str], List[Dict[str, Any]]]:
     return out
 
 
-def _load_dropping_map() -> Dict[Tuple[str, str, str], Dict[str, Any]]:
-    raw = _load_json(DROPPING_PATH) or {}
+def _load_dropping_map(target_date: Optional[str] = None) -> Dict[Tuple[str, str, str], Dict[str, Any]]:
+    """Load real OddsSafari dropping odds via dropping_odds_feed (plus legacy fallback)."""
     out: Dict[Tuple[str, str, str], Dict[str, Any]] = {}
-    for ev in raw.get('events') or raw.get('matches') or []:
-        if not isinstance(ev, dict):
-            continue
-        sp = str(ev.get('sport') or 'football').lower()
-        h = fold(ev.get('homeTeam') or ev.get('home') or '', sp)
-        a = fold(ev.get('awayTeam') or ev.get('away') or '', sp)
-        if h and a:
-            out[(sp, h, a)] = ev
+    try:
+        import dropping_odds_feed as dof
+        feed = dof.load_dropping_odds(date=target_date)
+        for ev in feed.get('events') or []:
+            if not isinstance(ev, dict):
+                continue
+            sp = str(ev.get('sport') or 'football').lower()
+            h = fold(ev.get('homeTeam') or '', sp)
+            a = fold(ev.get('awayTeam') or '', sp)
+            if h and a:
+                prev = out.get((sp, h, a))
+                if not prev or abs(float(ev.get('dropPct') or 0)) > abs(float(prev.get('dropPct') or 0)):
+                    out[(sp, h, a)] = ev
+    except Exception:
+        pass
+    if not out:
+        raw = _load_json(DROPPING_PATH) or {}
+        for ev in raw.get('events') or raw.get('matches') or []:
+            if not isinstance(ev, dict):
+                continue
+            sp = str(ev.get('sport') or 'football').lower()
+            h = fold(ev.get('homeTeam') or ev.get('home') or '', sp)
+            a = fold(ev.get('awayTeam') or ev.get('away') or '', sp)
+            if h and a:
+                out[(sp, h, a)] = ev
     return out
 
 
-def _latest_top_picks() -> List[Dict[str, Any]]:
-    files = sorted(glob.glob(str(RESULTS_DIR / 'top_*.json')), reverse=True)
-    for fp in files[:3]:
-        raw = _load_json(Path(fp))
-        if isinstance(raw, dict) and (raw.get('picks') or raw.get('matches')):
-            return raw.get('picks') or raw.get('matches') or []
+def _load_availability_map(day_str: str) -> Dict[Tuple[str, str, str], Dict[str, Any]]:
+    """Load confirmed lineups & star-absence flags from results/availability_<day>.json."""
+    out: Dict[Tuple[str, str, str], Dict[str, Any]] = {}
+    raw = _load_json(RESULTS_DIR / f'availability_{day_str}.json')
+    if not isinstance(raw, dict):
+        return out
+    for k, rec in raw.items():
+        if not isinstance(rec, dict):
+            continue
+        parts = str(k).split('|')
+        if len(parts) == 3:
+            sp = parts[0].lower()
+            out[(sp, fold(parts[1], sp), fold(parts[2], sp))] = rec
+    return out
+
+
+def _fetch_free_rss_news(sports_needed: List[str]) -> Dict[str, List[Dict[str, str]]]:
+    """Fetch fresh breaking-news headlines from public RSS feeds (0 AI tokens, ~2s total)."""
+    import xml.etree.ElementTree as ET
+    import requests as _req
+
+    out: Dict[str, List[Dict[str, str]]] = {}
+    for sp in sorted(set(sports_needed)):
+        feeds = _SPORTS_RSS_FEEDS.get(sp) or []
+        items: List[Dict[str, str]] = []
+        for src_name, url in feeds:
+            try:
+                r = _req.get(url, timeout=4, headers={'User-Agent': 'PicklyNewsDesk/1.0'})
+                if r.status_code != 200 or not r.text:
+                    continue
+                root = ET.fromstring(r.content)
+                for el in root.findall('.//item')[:20]:
+                    title = (el.findtext('title') or '').strip()
+                    desc = re.sub(r'<[^>]+>', ' ', (el.findtext('description') or '')).strip()
+                    if title:
+                        items.append({
+                            'source': src_name,
+                            'title': title[:160],
+                            'snippet': re.sub(r'\s+', ' ', desc)[:220],
+                        })
+            except Exception:
+                continue
+        if items:
+            out[sp] = items
+    return out
+
+
+def _match_rss_snippets(sport: str, home: str, away: str, rss_by_sport: Dict[str, List[Dict[str, str]]]) -> List[Dict[str, str]]:
+    """Return up to 3 RSS headlines mentioning either team in *home* vs *away*."""
+    pool = rss_by_sport.get(sport) or []
+    if not pool:
+        return []
+    tokens = []
+    for team in (home, away):
+        clean = re.sub(r'\b(fc|cf|sc|ac|as|bk|hc|hk|sk|fk|utd|united|city|real|club|de|la|el|the)\b', '', team.lower())
+        parts = [p for p in re.findall(r'[a-z0-9]{4,}', clean)]
+        if parts:
+            # Prefer full distinctive team word (e.g. "arsenal", "lakers", "nuggets")
+            tokens.append(max(parts, key=len))
+    if not tokens:
+        return []
+    hits: List[Dict[str, str]] = []
+    for item in pool:
+        hay = (item['title'] + ' ' + item['snippet']).lower()
+        if any(re.search(r'\b' + re.escape(tok) + r'\b', hay) for tok in tokens):
+            hits.append(item)
+            if len(hits) >= 3:
+                break
+    return hits
+
+
+def _latest_top_picks(target_date: Optional[str] = None) -> List[Dict[str, Any]]:
+    """Load TOP picks — decrypts Pro Vault first so Grade A stories are always visible to the editor."""
+    days_seen = sorted(
+        {
+            Path(fp).stem[4:]
+            for fp in glob.glob(str(RESULTS_DIR / 'top_*.json'))
+            if len(Path(fp).stem) == 14
+        }
+        | {
+            Path(fp).stem[4:]
+            for fp in glob.glob(str(RESULTS_DIR / 'vault' / 'top_*.enc'))
+            if len(Path(fp).stem) == 14
+        },
+        reverse=True,
+    )
+    for d_str in days_seen[:3]:
+        if target_date and d_str < target_date:
+            continue
+        dec = pro_vault.read_vault(RESULTS_DIR / 'vault' / f'top_{d_str}.enc')
+        if isinstance(dec, list) and dec:
+            return [dict(r, date=r.get('date') or d_str) for r in dec if isinstance(r, dict)]
+        raw = _load_json(RESULTS_DIR / f'top_{d_str}.json')
         if isinstance(raw, list) and raw:
-            return raw
+            usable = [dict(r, date=r.get('date') or d_str) for r in raw if isinstance(r, dict) and not r.get('vaultLocked')]
+            if usable:
+                return usable
     return []
 
 
-def collect_story_candidates(target_date: Optional[str] = None) -> List[Dict[str, Any]]:
-    """Fuse Lines & Totals, TOP picks, Dropping Odds, and Lineups into rich dossiers."""
+def _load_daily_scraped_matches(min_date: str) -> List[Dict[str, Any]]:
+    """Load rich daily scraped matches (Forebet + LiveSport + Fan Vote + H2H + Form) for upcoming dates."""
+    out: List[Dict[str, Any]] = []
+    files = sorted(glob.glob(str(RESULTS_DIR / 'matches_*.json')), reverse=True)
+    seen_files = 0
+    for fp in files:
+        bn = Path(fp).name
+        m = re.match(r'matches_(\d{4}-\d{2}-\d{2})_([a-z_]+?)(?:_forebet|_away)?\.json$', bn)
+        if not m:
+            continue
+        d_str, sp = m.group(1), m.group(2)
+        if d_str < min_date:
+            continue
+        seen_files += 1
+        if seen_files > 18:
+            break
+        raw = _load_json(Path(fp))
+        rows = raw.get('matches') if isinstance(raw, dict) else (raw if isinstance(raw, list) else [])
+        for row in rows or []:
+            if not isinstance(row, dict):
+                continue
+            home = str(row.get('home_team') or row.get('homeTeam') or '').strip()
+            away = str(row.get('away_team') or row.get('awayTeam') or '').strip()
+            if not home or not away:
+                continue
+            # Keep only matches with meaningful analytical signals (odds + form/forebet/fanvote)
+            odds = row.get('odds') if isinstance(row.get('odds'), dict) else {}
+            h_odd = row.get('home_odds') or odds.get('home')
+            a_odd = row.get('away_odds') or odds.get('away')
+            if not h_odd and not a_odd:
+                continue
+            out.append({
+                'date': d_str,
+                'sport': sp,
+                'time': str(row.get('match_time') or row.get('time') or ''),
+                'league': str(row.get('league') or sp.title()),
+                'home': home,
+                'away': away,
+                'homeOdds': h_odd,
+                'drawOdds': row.get('draw_odds') or odds.get('draw'),
+                'awayOdds': a_odd,
+                'grade': str(row.get('prediction_grade') or row.get('predictionGrade') or 'C').upper() or 'C',
+                'forebet': {
+                    'prediction': row.get('forebet_prediction'),
+                    'probability': row.get('forebet_probability'),
+                    'exactScore': row.get('forebet_exact_score'),
+                    'avgGoals': row.get('forebet_avg_goals'),
+                } if row.get('forebet_prediction') else None,
+                'fanVote': {
+                    'home': row.get('sofascore_home_win_prob'),
+                    'draw': row.get('sofascore_draw_prob'),
+                    'away': row.get('sofascore_away_win_prob'),
+                    'votes': row.get('sofascore_total_votes'),
+                } if row.get('sofascore_home_win_prob') else None,
+                'homeForm': row.get('home_form') or row.get('homeForm') or [],
+                'awayForm': row.get('away_form') or row.get('awayForm') or [],
+                'h2hSummary': row.get('h2h_summary') or row.get('h2h') or None,
+                'qualifies': bool(row.get('qualifies')),
+            })
+    return out
+
+
+def collect_story_candidates(
+    target_date: Optional[str] = None,
+    *,
+    include_past: bool = False,
+    fetch_rss: bool = True,
+) -> List[Dict[str, Any]]:
+    """Fuse all 6 Pickly sources (Totals, TOP, Daily Matches, Dropping Odds, Lineups/Availability, Free RSS)."""
+    today_utc = datetime.now(timezone.utc).strftime('%Y-%m-%d')
+    min_date = target_date or ('' if include_past else today_utc)
+
     lineups_map = _load_lineups_map()
-    dropping_map = _load_dropping_map()
+    dropping_map = _load_dropping_map(target_date=target_date)
+    avail_map = _load_availability_map(target_date or today_utc)
     dossiers: Dict[Tuple[str, str, str], Dict[str, Any]] = {}
 
-    # 1. Lines & Totals (richest source: Pinnacle lines + H2H/Last-10 coverage + Forebet)
-    totals_raw = _load_json(TOTALS_PATH) or {}
-    for day_block in (totals_raw.get('days') or [])[:2]:
+    # 1. Lines & Totals (reads decrypted Pro Vault first when PICKLY_DATA_KEY is active)
+    totals_raw = pro_vault.read_vault(TOTALS_VAULT_PATH) or _load_json(TOTALS_PATH) or {}
+    for day_block in (totals_raw.get('days') or [])[:3]:
         day_str = str(day_block.get('date') or '')[:10]
-        if target_date and day_str and day_str < target_date:
+        if min_date and day_str and day_str < min_date:
             continue
         for p in day_block.get('picks') or []:
-            if p.get('result') is not None:
-                continue  # focus editorial previews on upcoming fixtures
+            if p.get('result') is not None or p.get('vaultLocked'):
+                continue  # focus editorial previews on upcoming unredacted fixtures
             sp = str(p.get('sport') or 'football').lower()
             home = str(p.get('home') or '').strip()
             away = str(p.get('away') or '').strip()
@@ -215,7 +417,7 @@ def collect_story_candidates(target_date: Optional[str] = None) -> List[Dict[str
             st = p.get('stats') or {}
             cov = st.get('coverage') or {}
             entry = {
-                'date': day_str or datetime.now(timezone.utc).strftime('%Y-%m-%d'),
+                'date': day_str or today_utc,
                 'time': p.get('time') or '',
                 'sport': sp,
                 'league': p.get('league') or sp.title(),
@@ -243,7 +445,6 @@ def collect_story_candidates(target_date: Optional[str] = None) -> List[Dict[str
                 'reasons': p.get('reasons') or [],
                 'sourceFeed': 'totals',
             }
-            # Keep the highest-grade / highest-edge market per fixture
             prev = dossiers.get(key)
             if not prev or (
                 (0 if entry['grade'] == 'A' else (1 if entry['grade'] == 'B' else 2), -(float(entry.get('edgePct') or 0)))
@@ -251,8 +452,8 @@ def collect_story_candidates(target_date: Optional[str] = None) -> List[Dict[str
             ):
                 dossiers[key] = entry
 
-    # 2. Enrich or add from TOP picks
-    for tp in _latest_top_picks():
+    # 2. Enrich or add from TOP picks (vault-aware)
+    for tp in _latest_top_picks(target_date=min_date or None):
         if not isinstance(tp, dict):
             continue
         sp = str(tp.get('sport') or 'football').lower()
@@ -274,7 +475,7 @@ def collect_story_candidates(target_date: Optional[str] = None) -> List[Dict[str
             }
         else:
             dossiers[key] = {
-                'date': str(tp.get('date') or datetime.now(timezone.utc).strftime('%Y-%m-%d'))[:10],
+                'date': str(tp.get('date') or today_utc)[:10],
                 'time': tp.get('time') or '',
                 'sport': sp,
                 'league': tp.get('league') or sp.title(),
@@ -301,12 +502,69 @@ def collect_story_candidates(target_date: Optional[str] = None) -> List[Dict[str
                 'sourceFeed': 'top',
             }
 
-    # 3. Attach lineups/injuries + dropping odds + media to every candidate
+    # 3. Enrich existing dossiers AND add marquee daily scraped fixtures (guarantees newsroom never runs dry!)
+    for m in _load_daily_scraped_matches(min_date or today_utc):
+        sp = m['sport']
+        key = (sp, fold(m['home'], sp), fold(m['away'], sp))
+        if key in dossiers:
+            if m.get('fanVote') and not dossiers[key].get('fanVote'):
+                dossiers[key]['fanVote'] = m['fanVote']
+            if m.get('forebet') and not dossiers[key].get('forebet'):
+                dossiers[key]['forebet'] = m['forebet']
+            if m.get('homeForm') and not dossiers[key].get('homeForm'):
+                dossiers[key]['homeForm'] = m['homeForm']
+                dossiers[key]['awayForm'] = m['awayForm']
+        elif m.get('qualifies') or m.get('grade') in ('A', 'B') or any(
+            k in m['league'].lower() for k in (
+                'premier league', 'champions', 'europa', 'la liga', 'laliga', 'bundesliga',
+                'serie a', 'ligue 1', 'nba', 'nhl', 'euroleague', 'ekstraklasa', 'atp', 'wta',
+            )
+        ):
+            fb = m.get('forebet') or {}
+            fb_pred = str(fb.get('prediction') or '')
+            pick_lbl = m['home'] if fb_pred == '1' else (m['away'] if fb_pred == '2' else 'Match Preview')
+            pick_odd = m['homeOdds'] if fb_pred == '1' else (m['awayOdds'] if fb_pred == '2' else m['homeOdds'])
+            dossiers[key] = {
+                'date': m['date'],
+                'time': m['time'],
+                'sport': sp,
+                'league': m['league'],
+                'home': m['home'],
+                'away': m['away'],
+                'grade': m['grade'] if m['grade'] in ('A', 'B', 'C') else 'C',
+                'market': 'match_winner',
+                'pickLabel': pick_lbl,
+                'line': None,
+                'side': fb_pred,
+                'odds': pick_odd,
+                'bookmaker': 'market',
+                'edgePct': 3.5 if m.get('qualifies') else 1.5,
+                'evPct': None,
+                'modelProbPct': fb.get('probability'),
+                'impliedPct': None,
+                'expectedTotal': fb.get('avgGoals'),
+                'coverage': {},
+                'homeRecent': [],
+                'awayRecent': [],
+                'h2hRecent': [],
+                'homeForm': m.get('homeForm') or [],
+                'awayForm': m.get('awayForm') or [],
+                'fanVote': m.get('fanVote'),
+                'forebet': m.get('forebet'),
+                'reasons': [],
+                'sourceFeed': 'matches',
+            }
+
+    # Fetch free public sports RSS news once per run (0 AI tokens)
+    rss_by_sport = _fetch_free_rss_news([d['sport'] for d in dossiers.values()]) if (fetch_rss and dossiers) else {}
+
+    # 4. Attach lineups/injuries + confirmed availability + dropping odds + free RSS news
     out: List[Dict[str, Any]] = []
     for (sp, fh, fa), d in dossiers.items():
         h_inj = lineups_map.get((sp, fh), []) or lineups_map.get(('', fh), [])
         a_inj = lineups_map.get((sp, fa), []) or lineups_map.get(('', fa), [])
-        if h_inj or a_inj:
+        av_rec = avail_map.get((sp, fh, fa))
+        if h_inj or a_inj or av_rec:
             d['availability'] = {
                 'home': [
                     {'player': x.get('player') or x.get('name'), 'status': x.get('status') or x.get('reason')}
@@ -316,15 +574,19 @@ def collect_story_candidates(target_date: Optional[str] = None) -> List[Dict[str
                     {'player': x.get('player') or x.get('name'), 'status': x.get('status') or x.get('reason')}
                     for x in a_inj[:5] if isinstance(x, dict)
                 ],
+                **({'agentNote': str(av_rec.get('note') or av_rec.get('summary'))[:200]} if isinstance(av_rec, dict) and (av_rec.get('note') or av_rec.get('summary')) else {}),
             }
         drop = dropping_map.get((sp, fh, fa))
         if drop:
             d['droppingOdds'] = {
                 'dropPct': drop.get('dropPct') or drop.get('maxDropPct'),
-                'side': drop.get('dropSide') or drop.get('side'),
+                'side': drop.get('outcome') or drop.get('dropSide') or drop.get('side'),
                 'openOdds': drop.get('openOdds'),
                 'currentOdds': drop.get('currentOdds'),
             }
+        rss_hits = _match_rss_snippets(sp, d['home'], d['away'], rss_by_sport)
+        if rss_hits:
+            d['newsSnippets'] = rss_hits
         # Pre-score for editorial priority (diversity + major leagues + grade + data richness)
         league_l = str(d.get('league') or '').lower()
         major_bonus = 22 if any(k in league_l for k in (
@@ -336,6 +598,8 @@ def collect_story_candidates(target_date: Optional[str] = None) -> List[Dict[str
             (8 if (d.get('coverage') or {}).get('h2hN', 0) >= 2 else 0)
             + (8 if d.get('availability') else 0)
             + (10 if d.get('droppingOdds') else 0)
+            + (7 if rss_hits else 0)
+            + (5 if d.get('fanVote') else 0)
             + min(15.0, float(d.get('edgePct') or 0.0))
         )
         d['_preScore'] = round(major_bonus + grade_bonus + data_bonus, 2)
@@ -564,24 +828,78 @@ def _build_data_driven_article(d: Dict[str, Any]) -> Dict[str, Any]:
     }
 
 
-def write_article(d: Dict[str, Any]) -> Dict[str, Any]:
-    """Generate an editorial preview with Gemini 4 + Google Search Grounding (fallback if offline)."""
-    compact_dossier = {
-        k: v for k, v in d.items()
-        if k not in ('_preScore', '_finalScore')
+def _build_compact_prompt_brief(d: Dict[str, Any]) -> Dict[str, Any]:
+    """Compress dossier into a lean ~2,800-char high-signal brief (-60% input tokens!)."""
+    cov = d.get('coverage') or {}
+    brief: Dict[str, Any] = {
+        'fixture': f"{d['home']} vs {d['away']}",
+        'sport': d['sport'],
+        'league': d['league'],
+        'date': d['date'],
+        'timeUtc': d.get('time') or '',
+        'grade': d.get('grade'),
+        'market': d.get('market'),
+        'line': d.get('line'),
+        'bookmaker': d.get('bookmaker'),
+        'odds': d.get('odds'),
+        'expectedTotal': d.get('expectedTotal'),
+        'edgePct': d.get('edgePct'),
+        'evPct': d.get('evPct'),
+        'modelProbPct': d.get('modelProbPct'),
     }
     if d.get('grade') == 'A':
-        # Remind writer to keep Grade A side gated in prose
-        compact_dossier['paywallNote'] = (
-            'This is a Grade A Pro pick. Analyze the trends, H2H, form, line, and injuries thoroughly, '
+        brief['paywallNote'] = (
+            'Grade A Pro pick: analyze form, H2H, line, injuries, and sharp market context thoroughly, '
             'and direct readers to the Pickly Model Box below to unlock the exact Grade A call.'
         )
+    else:
+        brief['pickLabel'] = d.get('pickLabel')
+    if cov:
+        brief['coverage'] = {
+            k: cov[k] for k in ('homeHits', 'homeN', 'homePct', 'awayHits', 'awayN', 'awayPct',
+                                'h2hHits', 'h2hN', 'h2hPct', 'combinedHits', 'combinedN', 'combinedPct')
+            if k in cov and cov[k] is not None
+        }
+    for rk in ('homeRecent', 'awayRecent', 'h2hRecent'):
+        rows = d.get(rk) or []
+        if rows:
+            brief[rk] = [
+                f"{r.get('date', '')} vs {r.get('opponent', '')} {r.get('score', '')} ({r.get('status', '')})".strip()
+                for r in rows[:4] if isinstance(r, dict)
+            ]
+    if d.get('homeForm'):
+        brief['homeForm'] = ''.join(str(x) for x in d['homeForm'][:5])
+        brief['awayForm'] = ''.join(str(x) for x in (d.get('awayForm') or [])[:5])
+    if d.get('fanVote'):
+        brief['fanVote'] = d['fanVote']
+    if d.get('forebet'):
+        brief['statisticalPred'] = d['forebet']
+    if d.get('droppingOdds'):
+        brief['droppingOdds'] = d['droppingOdds']
+    if d.get('availability'):
+        brief['availability'] = d['availability']
+    if d.get('newsSnippets'):
+        brief['breakingNewsRss'] = d['newsSnippets']
+    if d.get('decisionManager'):
+        dm = d['decisionManager']
+        brief['decisionManager'] = {
+            'approveProb': dm.get('approveProb'),
+            'action': dm.get('action'),
+            'trapRisk': dm.get('trapRisk'),
+        }
+    return {k: v for k, v in brief.items() if v is not None and v != '' and v != []}
+
+
+def write_article(d: Dict[str, Any], *, use_google_search: bool = True) -> Dict[str, Any]:
+    """Generate an editorial preview with token-efficient Gemini 4 (fallback if offline)."""
+    compact_dossier = _build_compact_prompt_brief(d)
 
     prompt = (
-        "Write a crisp, high-authority pre-match sports analytics article (450-650 words total) "
-        "based on the verified Pickly match dossier below plus any up-to-date news from Google Search "
-        "(confirmed injuries, manager quotes, fixture congestion, standings stakes).\n\n"
-        "Remember: ZERO em-dashes and ZERO en-dashes anywhere.\n\n"
+        "Write a crisp, high-authority pre-match sports analytics article (450-620 words total) "
+        "based strictly on the verified Pickly match dossier below"
+        + (" plus any verified breaking news from Google Search (confirmed injuries, manager quotes, table stakes)."
+           if use_google_search else ".")
+        + "\nRemember: ZERO em-dashes and ZERO en-dashes anywhere.\n\n"
         "Return ONLY valid JSON with these exact keys:\n"
         "{\n"
         '  "headline": "sharp SEO headline (55-88 chars)",\n'
@@ -593,15 +911,15 @@ def write_article(d: Dict[str, Any]) -> Dict[str, Any]:
         "  ],\n"
         '  "verdictSummary": "2-sentence analytical conclusion"\n'
         "}\n\n"
-        f"VERIFIED DOSSIER JSON:\n{json.dumps(compact_dossier, ensure_ascii=False, default=str)[:9000]}"
+        f"VERIFIED DOSSIER JSON:\n{json.dumps(compact_dossier, ensure_ascii=False, default=str)[:4200]}"
     )
 
     txt, model_used, sources = gm.generate_text(
         prompt,
         system_instruction=EDITOR_SYSTEM_PROMPT,
-        use_google_search=True,
-        json_mode=False,
-        max_tokens=3600,
+        use_google_search=use_google_search,
+        json_mode=not use_google_search,
+        max_tokens=2600,
         temperature=0.35,
         timeout=95,
     )
@@ -827,34 +1145,85 @@ def post_telegram_teasers(new_articles: List[Dict[str, Any]]) -> int:
 # Main Pipeline
 # ---------------------------------------------------------------------------
 
+def _redact_articles_for_public(payload: Dict[str, Any]) -> Dict[str, Any]:
+    """Keep 100% of SEO prose plaintext on public GitHub, while stripping Grade A pick sides from modelPick."""
+    import copy
+    pub = copy.deepcopy(payload)
+    for art in pub.get('articles') or []:
+        if not isinstance(art, dict):
+            continue
+        mp = art.get('modelPick')
+        if isinstance(mp, dict) and str(mp.get('grade') or '').upper() == 'A':
+            art['modelPick'] = {
+                'grade': 'A',
+                'market': mp.get('market'),
+                'line': mp.get('line'),
+                'bookmaker': mp.get('bookmaker'),
+                'locked': True,
+                'vaultLocked': True,
+            }
+    return pub
+
+
 def run_editorial_pipeline(
     *,
     limit: int = 6,
     target_date: Optional[str] = None,
+    include_past: bool = False,
     allow_ai_image: bool = True,
+    fetch_rss: bool = True,
+    max_tokens_budget: int = 45000,
     post_telegram: bool = False,
 ) -> Dict[str, Any]:
-    existing_raw = _load_json(ARTICLES_PATH) or {}
+    gm.reset_usage_stats()
+    existing_raw = pro_vault.read_vault(ARTICLES_VAULT_PATH) or _load_json(ARTICLES_PATH) or {}
     existing_list: List[Dict[str, Any]] = existing_raw.get('articles') or []
     existing_by_slug = {a['slug']: a for a in existing_list if isinstance(a, dict) and a.get('slug')}
 
-    candidates = collect_story_candidates(target_date=target_date)
+    candidates = collect_story_candidates(
+        target_date=target_date,
+        include_past=include_past,
+        fetch_rss=fetch_rss,
+    )
     if not candidates:
-        return {'generated': 0, 'total': len(existing_list), 'telegram_sent': 0}
+        return {'generated': 0, 'total': len(existing_list), 'telegram_sent': 0, 'tokenStats': gm.get_usage_stats()}
 
-    chosen = select_stories_with_manager(candidates, limit=limit)
+    # Pre-filter fixtures already written by a real Gemini model BEFORE calling Decision 1 (saves tokens!)
+    fresh_candidates = []
+    for c in candidates:
+        c_slug = slugify(f"{c['date']}-{c['sport']}-{c['home']}-vs-{c['away']}")
+        prev = existing_by_slug.get(c_slug)
+        if prev and prev.get('writerModel') not in (None, '', 'pickly-data-desk'):
+            continue
+        fresh_candidates.append(c)
+
+    if not fresh_candidates:
+        return {'generated': 0, 'total': len(existing_list), 'telegram_sent': 0, 'tokenStats': gm.get_usage_stats()}
+
+    chosen = select_stories_with_manager(fresh_candidates, limit=limit)
     now_iso = datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
     new_articles: List[Dict[str, Any]] = []
 
-    for d in chosen:
+    for idx, d in enumerate(chosen):
         slug = slugify(f"{d['date']}-{d['sport']}-{d['home']}-vs-{d['away']}")
-        # Skip regenerating if already written by a real Gemini model today
         prev = existing_by_slug.get(slug)
         if prev and prev.get('writerModel') not in (None, '', 'pickly-data-desk'):
             continue
 
-        draft = write_article(d)
-        cover_rel, cover_source = create_article_cover(d, slug, allow_ai_image=allow_ai_image)
+        # Enforce hard per-run token budget ceiling so newsroom never burns runaway tokens
+        used_so_far = gm.get_usage_stats()['totalTokens']
+        within_budget = (max_tokens_budget <= 0) or (used_so_far < max_tokens_budget)
+        # Selective Google Search Grounding: top 3 headline stories or any fixture without free RSS news
+        want_search = (idx < 3) or not bool(d.get('newsSnippets'))
+
+        draft = (
+            write_article(d, use_google_search=want_search)
+            if within_budget
+            else _build_data_driven_article(d)
+        )
+        cover_rel, cover_source = create_article_cover(
+            d, slug, allow_ai_image=(allow_ai_image and within_budget),
+        )
 
         # Build clean article object and enforce strict zero-em-dash sanitization
         flat_text = draft.get('headline', '') + '\n' + draft.get('deck', '') + '\n' + '\n'.join(
@@ -881,9 +1250,12 @@ def run_editorial_pipeline(
             key_metrics.append({'label': 'H2H + Recent Cover', 'value': f"{cov.get('combinedHits', 0)}/{cov.get('combinedN', 0)} ({cov['combinedPct']:.0f}%)"})
         if cov.get('h2hN'):
             key_metrics.append({'label': 'H2H Cover', 'value': f"{cov.get('h2hHits', 0)}/{cov['h2hN']} ({cov.get('h2hPct', 0):.0f}%)"})
+        if d.get('droppingOdds') and d['droppingOdds'].get('dropPct') is not None:
+            key_metrics.append({'label': 'Market Move', 'value': f"-{abs(float(d['droppingOdds']['dropPct'])):.0f}% drop"})
         if d.get('availability'):
             cnt = len(d['availability'].get('home') or []) + len(d['availability'].get('away') or [])
-            key_metrics.append({'label': 'Lineup Alerts', 'value': f"{cnt} flagged"})
+            if cnt:
+                key_metrics.append({'label': 'Lineup Alerts', 'value': f"{cnt} flagged"})
 
         article = sanitize_article_obj({
             'id': hashlib.sha1(slug.encode('utf-8')).hexdigest()[:12],
@@ -932,35 +1304,61 @@ def run_editorial_pipeline(
         reverse=True,
     )[:MAX_STORED_ARTICLES]
 
+    token_stats = gm.get_usage_stats()
     ARTICLES_PATH.parent.mkdir(parents=True, exist_ok=True)
     payload = {
         'updatedAt': now_iso,
         'count': len(merged),
+        'lastRunTokenStats': token_stats,
         'articles': merged,
     }
+    if pro_vault.is_vault_active():
+        pro_vault.write_vault(ARTICLES_VAULT_PATH, payload)
+        public_payload = _redact_articles_for_public(payload)
+    else:
+        public_payload = payload
+
     tmp = ARTICLES_PATH.with_suffix('.tmp')
-    tmp.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding='utf-8')
+    tmp.write_text(json.dumps(public_payload, ensure_ascii=False, indent=2), encoding='utf-8')
     os.replace(tmp, ARTICLES_PATH)
 
     tg_sent = post_telegram_teasers(new_articles) if post_telegram else 0
-    return {'generated': len(new_articles), 'total': len(merged), 'telegram_sent': tg_sent}
+    return {
+        'generated': len(new_articles),
+        'total': len(merged),
+        'telegram_sent': tg_sent,
+        'tokenStats': token_stats,
+    }
 
 
 def main(argv: Optional[List[str]] = None) -> int:
     ap = argparse.ArgumentParser(description='Pickly AI Editorial Agent (Gemini 4 + Decision 1 + Nano Banana 2.1)')
     ap.add_argument('--limit', type=int, default=6, help='Number of daily articles to publish')
     ap.add_argument('--date', default='', help='Optional minimum date YYYY-MM-DD')
+    ap.add_argument('--include-past', action='store_true', help='Allow past dates when no upcoming fixtures exist')
     ap.add_argument('--no-ai-image', action='store_true', help='Use local Pillow Matchday covers only')
+    ap.add_argument('--no-rss', action='store_true', help='Skip live public sports RSS news fetch')
+    ap.add_argument('--max-tokens-budget', type=int, default=45000, help='Hard per-run token budget ceiling')
     ap.add_argument('--telegram', action='store_true', help='Post teasers linking to Pickly on Telegram')
     args = ap.parse_args(argv)
 
     st = run_editorial_pipeline(
         limit=max(1, min(12, args.limit)),
         target_date=args.date.strip() or None,
+        include_past=args.include_past,
         allow_ai_image=not args.no_ai_image,
+        fetch_rss=not args.no_rss,
+        max_tokens_budget=max(0, args.max_tokens_budget),
         post_telegram=args.telegram,
     )
-    print(f"editorial_agent: generated={st['generated']}, total={st['total']}, telegram_sent={st['telegram_sent']}")
+    ts = st.get('tokenStats') or {}
+    print(
+        f"editorial_agent: generated={st['generated']}, total={st['total']}, "
+        f"telegram_sent={st['telegram_sent']}, "
+        f"tokens={ts.get('totalTokens', 0)} (in={ts.get('inputTokens', 0)}, out={ts.get('outputTokens', 0)}), "
+        f"calls=text:{ts.get('textCalls', 0)}/dec:{ts.get('decisionCalls', 0)}/img:{ts.get('imageCalls', 0)}, "
+        f"models={ts.get('modelsUsed', {})}"
+    )
     return 0
 
 
