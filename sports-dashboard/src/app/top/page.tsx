@@ -7,7 +7,8 @@
 import { useMemo, useState } from 'react'
 import Link from 'next/link'
 import { useQuery } from '@tanstack/react-query'
-import { BookOpen, Crown, Layers, Loader2, Lock, Star, TriangleAlert } from 'lucide-react'
+import { Bookmark, BookOpen, Crown, Layers, Loader2, Lock, Star, TriangleAlert } from 'lucide-react'
+import { toast } from 'sonner'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -26,6 +27,7 @@ import { ClvTile } from '@/components/top/ClvTile'
 import { BankrollChart } from '@/components/top/BankrollChart'
 import { WithdrawnList } from '@/components/top/WithdrawnList'
 import { RiskDisclaimer } from '@/components/top/RiskDisclaimer'
+import { useWatchlistStore, watchlistKey } from '@/store/watchlistStore'
 
 type GradeView = 'A' | 'B' | 'C' | 'all'
 
@@ -316,6 +318,47 @@ function MatchTeams({
   )
 }
 
+function TopWatchButton({ pick, date }: { pick: TopPick; date: string }) {
+  const parts = pick.match.split(/\s+vs\.?\s+/)
+  const home = parts[0]?.trim() || ''
+  const away = parts[1]?.trim() || ''
+  const key = watchlistKey(pick.sport, date, home, away)
+  const isWatched = useWatchlistStore((s) => s.items.some((i) => i.key === key))
+  const toggleWatch = useWatchlistStore((s) => s.toggle)
+
+  if (!home || !away) return null
+
+  return (
+    <button
+      type="button"
+      onClick={() => {
+        const added = toggleWatch({
+          homeTeam: home,
+          awayTeam: away,
+          sport: pick.sport,
+          league: pick.league,
+          date,
+          time: topKickoff(pick),
+          pickLabel: !pick.selectionLocked && pick.pick ? pick.pick : undefined,
+          pickOdds: !pick.selectionLocked ? (pick.odds2 ?? pick.odds ?? undefined) : undefined,
+          grade: pick.grade,
+        })
+        toast(added ? `Saved ${home} vs ${away} to Saved Matches` : 'Removed from Saved Matches')
+      }}
+      aria-label={isWatched ? 'Remove from Saved Matches' : 'Save match to Watchlist'}
+      title={isWatched ? 'Remove from Saved Matches' : 'Save match to Watchlist'}
+      className={cn(
+        'inline-flex h-6 w-6 shrink-0 items-center justify-center rounded transition-colors',
+        isWatched
+          ? 'text-amber-500 hover:bg-amber-500/15'
+          : 'text-muted-foreground/50 hover:bg-muted hover:text-amber-500',
+      )}
+    >
+      <Bookmark className={cn('h-3.5 w-3.5', isWatched && 'fill-current')} />
+    </button>
+  )
+}
+
 export default function TopPage() {
   const { data, isLoading, isError } = useQuery({
     queryKey: ['top-picks'],
@@ -477,6 +520,7 @@ export default function TopPage() {
                   <ul className="divide-y">
                     {day.picks.map((p, i) => (
                       <li key={`${p.match}-${i}`} className="flex flex-wrap items-center gap-x-3 gap-y-1 py-2 text-sm">
+                        <TopWatchButton pick={p} date={day.date} />
                         <SportIcon sport={p.sport} className="h-4 w-4 shrink-0" />
                         <span className="w-12 tabular-nums text-muted-foreground">{topKickoff(p)}</span>
                         <span className="min-w-0 flex-1">

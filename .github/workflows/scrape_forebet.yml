@@ -81,10 +81,11 @@ env:
 jobs:
   scrape-forebet:
     runs-on: ubuntu-latest
+    timeout-minutes: 210
 
     strategy:
       fail-fast: false
-      max-parallel: 8
+      max-parallel: 6
       matrix:
         sport:
           - football
@@ -243,8 +244,10 @@ jobs:
           # Twardy termin zakonczenia petli wzbogacania liczony od startu joba.
           # JOB_START_TS ustawia krok "Record job start". Rezerwa 12 min na
           # zapis, scoring, mail i commit — te etapy sa PO petli.
+          # 11400s (190 min) daje bezpieczny margines 20 min przed timeout-minutes: 210
+          # i gwarantuje zakonczenie przed kolejnym cyklem co 6h.
           JOB_START_TS: ${{ env.JOB_START_TS }}
-          FOREBET_JOB_LIMIT_SECONDS: "21600"
+          FOREBET_JOB_LIMIT_SECONDS: "11400"
           FOREBET_OUTPUT_RESERVE_SECONDS: "720"
           # Rotacja kluczy Groq przy 429 — patrz komentarz w kroku sprawdzania
           # backendu AI. Puste sekrety nie szkodza.

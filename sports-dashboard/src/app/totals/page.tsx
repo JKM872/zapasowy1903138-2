@@ -8,7 +8,7 @@ import { useMemo, useState } from 'react'
 import Link from 'next/link'
 import { useQuery } from '@tanstack/react-query'
 import {
-  BookmarkPlus, Check, CheckCircle2, ChevronDown, ChevronUp, Crown, Layers,
+  Bookmark, BookmarkPlus, Check, CheckCircle2, ChevronDown, ChevronUp, Crown, Layers,
   Loader2, Lock, Minus, ShieldAlert, Sparkles, TriangleAlert, X,
 } from 'lucide-react'
 import { toast } from 'sonner'
@@ -22,6 +22,7 @@ import { EntityAvatar } from '@/components/match/SideAvatar'
 import { AuthDialog } from '@/components/auth/AuthDialog'
 import { formatOdds } from '@/lib/format'
 import { useAuthStore } from '@/store/authStore'
+import { useWatchlistStore, watchlistKey } from '@/store/watchlistStore'
 import { useCreateBet } from '@/hooks/useMatches'
 import {
   getLineupsSummary, getTotalsBtts, teamHref,
@@ -368,12 +369,31 @@ function TotalsPickCard({ p, onNeedAuth }: { p: TotalsPick; onNeedAuth: () => vo
   const user = useAuthStore((s) => s.user)
   const createBet = useCreateBet()
   const [saved, setSaved] = useState(false)
+  const watchKey = watchlistKey(p.sport, p.date, p.home || '', p.away || '')
+  const isWatched = useWatchlistStore((s) => s.items.some((i) => i.key === watchKey))
+  const toggleWatch = useWatchlistStore((s) => s.toggle)
 
   if (p.locked) return <LockedCard p={p} />
 
   const isBtts = p.market === 'btts'
   const isOverSide = p.side === 'OVER' || p.side === 'YES'
   const cov = p.stats?.coverage
+
+  const handleToggleWatch = () => {
+    if (!p.home || !p.away) return
+    const added = toggleWatch({
+      homeTeam: p.home,
+      awayTeam: p.away,
+      sport: p.sport,
+      league: p.league,
+      date: p.date,
+      time: p.time,
+      pickLabel: p.pickLabel,
+      pickOdds: p.odds,
+      grade: p.grade,
+    })
+    toast(added ? `Saved ${p.home} vs ${p.away} to Saved Matches` : `Removed from Saved Matches`)
+  }
 
   const handleTrackPick = () => {
     if (!user) {
@@ -433,6 +453,24 @@ function TotalsPickCard({ p, onNeedAuth }: { p: TotalsPick; onNeedAuth: () => vo
         </span>
         <GradePill grade={p.grade} />
         <ResultPill p={p} />
+        {p.home && p.away && (
+          <Button
+            type="button"
+            variant={isWatched ? 'secondary' : 'ghost'}
+            size="sm"
+            className={cn(
+              'h-7 w-7 p-0',
+              isWatched
+                ? 'border border-amber-500/40 bg-amber-500/15 text-amber-500 hover:bg-amber-500/20'
+                : 'text-muted-foreground hover:text-amber-500',
+            )}
+            onClick={handleToggleWatch}
+            title={isWatched ? 'Remove from Saved Matches' : 'Bookmark match to Saved Matches'}
+            aria-label={isWatched ? 'Remove from Saved Matches' : 'Bookmark match to Saved Matches'}
+          >
+            <Bookmark className={cn('h-3.5 w-3.5', isWatched && 'fill-current')} />
+          </Button>
+        )}
         {!p.result && (
           <Button
             type="button"
@@ -441,10 +479,10 @@ function TotalsPickCard({ p, onNeedAuth }: { p: TotalsPick; onNeedAuth: () => vo
             className="h-7 gap-1 px-2 text-xs"
             disabled={saved || createBet.isPending}
             onClick={handleTrackPick}
-            title="Save this line to My Picks for auto-settlement"
+            title="Track this line as a bet in My Picks for auto-settlement"
           >
             {saved ? <Check className="h-3.5 w-3.5 text-emerald-500" /> : <BookmarkPlus className="h-3.5 w-3.5" />}
-            {saved ? 'Saved' : 'Save pick'}
+            {saved ? 'Tracked' : 'Track pick'}
           </Button>
         )}
       </div>

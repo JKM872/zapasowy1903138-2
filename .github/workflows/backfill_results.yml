@@ -32,9 +32,8 @@ on:
         type: string
 
   schedule:
-    # Nightly, chipping away at whatever is left. Resumable, so repeated runs
-    # converge without any bookkeeping.
-    - cron: '7 2 * * *'
+    # Late-night slot (00:07 CET / 23:07 UTC) so backfill never competes with the 03:00 CET scrapers.
+    - cron: '7 23 * * *'
 
 env:
   PYTHONIOENCODING: utf-8
@@ -45,7 +44,7 @@ jobs:
     timeout-minutes: 330          # under the 6 h ceiling, above the 4.7 h budget
     strategy:
       fail-fast: false
-      max-parallel: 4             # polite to the source
+      max-parallel: 2             # polite to the source & preserves runner quota for live scrapers
       matrix:
         sport:
           - football

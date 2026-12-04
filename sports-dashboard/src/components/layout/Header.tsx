@@ -16,6 +16,7 @@ import { Button } from '@/components/ui/button'
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
 import { AuthDialog } from '@/components/auth/AuthDialog'
 import { PicklyLogo } from '@/components/shared/PicklyLogo'
+import { WatchlistDrawer } from '@/components/shared/WatchlistDrawer'
 import { useAuthStore } from '@/store/authStore'
 import { useSubscription } from '@/hooks/useSubscription'
 
@@ -114,6 +115,9 @@ export function Header() {
 
         {/* Spacer */}
         <div className="min-w-0 flex-1" />
+
+        {/* Watchlist (saved interesting matches) */}
+        <WatchlistDrawer />
 
         {/* Premium / Upgrade */}
         <Link href="/pricing" className="shrink-0">

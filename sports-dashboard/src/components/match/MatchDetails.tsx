@@ -12,8 +12,10 @@ import { Separator } from '@/components/ui/separator'
 import Link from 'next/link'
 import {
   Target, BarChart3, TrendingUp, History, Brain, Zap, CloudSun,
-  Thermometer, Wind, Droplets, Lock, Crown, Radio, Users,
+  Thermometer, Wind, Droplets, Lock, Crown, Radio, Users, Bookmark,
 } from 'lucide-react'
+import { toast } from 'sonner'
+import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import { PREDICTION_COLORS, PREDICTION_LABELS, SHOW_FAN_VOTE, getSportConfig } from '@/lib/constants'
 import { SportIcon } from '@/components/shared/SportIcon'
@@ -31,6 +33,7 @@ import { H2HBar } from '@/components/charts/H2HBar'
 import { useWeather } from '@/hooks/useMatches'
 import type { Match, LiveScore } from '@/lib/types'
 import { OddsMoveLine, TeamNewsLine, TeamNewsPanel } from './PickSignals'
+import { useWatchlistStore, watchlistKey } from '@/store/watchlistStore'
 
 const OUTDOOR_SPORTS = new Set(['football', 'baseball', 'rugby'])
 
@@ -57,6 +60,9 @@ export function MatchDetails({ match, open, onOpenChange, liveScore }: Props) {
   const isOutdoor = Boolean(match && OUTDOOR_SPORTS.has(match.sport))
   const weatherCity = open && isOutdoor ? guessOutdoorCity(match) : ''
   const { data: weather } = useWeather(weatherCity, match?.date)
+  const wKey = match ? watchlistKey(match.sport, match.date, match.homeTeam, match.awayTeam) : ''
+  const isSaved = useWatchlistStore((s) => Boolean(wKey) && s.items.some((i) => i.key === wKey))
+  const toggleWatchlist = useWatchlistStore((s) => s.toggle)
 
   if (!match) return null
 
@@ -84,10 +90,33 @@ export function MatchDetails({ match, open, onOpenChange, liveScore }: Props) {
         {/* ── Match header ── */}
         <div className="p-5 pb-0">
           <DialogHeader>
-            <div className="flex items-center gap-2 mb-2 pr-6">
+            <div className="flex items-center gap-2 mb-2 pr-8">
               <SportIcon sport={match.sport} colored className="h-[18px] w-[18px] shrink-0" />
               <span className="truncate text-xs text-muted-foreground">{leagueHeader}</span>
               <GradeBadge grade={match.predictionGrade} className="ml-1 shrink-0" />
+              <Button
+                type="button"
+                variant={isSaved ? 'secondary' : 'outline'}
+                size="sm"
+                className="ml-auto h-7 gap-1 px-2 text-xs shrink-0"
+                onClick={() => {
+                  const added = toggleWatchlist({
+                    homeTeam: match.homeTeam,
+                    awayTeam: match.awayTeam,
+                    sport: match.sport,
+                    league: match.league,
+                    date: match.date,
+                    time: match.time,
+                    odds: match.odds,
+                    pickLabel: scoringPickNorm,
+                    grade: match.predictionGrade,
+                  })
+                  toast(added ? 'Saved to Watchlist' : 'Removed from Watchlist')
+                }}
+              >
+                <Bookmark className={cn('h-3.5 w-3.5', isSaved && 'fill-amber-500 text-amber-500')} />
+                {isSaved ? 'Saved' : 'Watch'}
+              </Button>
             </div>
 
             {/* Teams face-off */}
@@ -107,7 +136,7 @@ export function MatchDetails({ match, open, onOpenChange, liveScore }: Props) {
             </div>
             <p className="mt-1.5 text-xs text-muted-foreground">
               This is one of our highest-conviction selections. Unlock the full AI
-              analysis, scoring-engine EV and the exact pick for $5/week.
+              analysis, scoring-engine EV and the exact pick for $6.99/week or $19.99/month.
             </p>
             <Link href="/pricing">
               <button className="mt-3 inline-flex items-center gap-1.5 rounded-lg bg-amber-500 px-3 py-1.5 text-xs font-semibold text-black hover:bg-amber-400 transition-colors">

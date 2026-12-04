@@ -4,7 +4,8 @@
 'use client'
 
 import Link from 'next/link'
-import { ChevronRight, Gem, Lock, UserX } from 'lucide-react'
+import { Bookmark, ChevronRight, Gem, Lock, UserX } from 'lucide-react'
+import { toast } from 'sonner'
 import { Badge } from '@/components/ui/badge'
 import { cn } from '@/lib/utils'
 import { PREDICTION_LABELS } from '@/lib/constants'
@@ -18,6 +19,7 @@ import { RadialProgress } from '@/components/charts/RadialProgress'
 import { FormTimeline } from '@/components/charts/FormTimeline'
 import type { Match, LiveScore } from '@/lib/types'
 import { OddsMoveBadge, TeamNewsBadge } from './PickSignals'
+import { useWatchlistStore, watchlistKey } from '@/store/watchlistStore'
 
 interface Props {
   match: Match
@@ -68,6 +70,26 @@ export function MatchRow({
   const pickDisplayName =
     pick === '1' ? match.homeTeam : pick === '2' ? match.awayTeam : pick ? (PREDICTION_LABELS[pick] ?? pick) : null
   const { gridClass, columns } = marketLayout(match.sport)
+  const wKey = watchlistKey(match.sport, match.date, match.homeTeam, match.awayTeam)
+  const isSaved = useWatchlistStore((s) => s.items.some((i) => i.key === wKey))
+  const toggleWatchlist = useWatchlistStore((s) => s.toggle)
+
+  const handleToggleWatch = (e: React.MouseEvent) => {
+    e.stopPropagation()
+    const added = toggleWatchlist({
+      homeTeam: match.homeTeam,
+      awayTeam: match.awayTeam,
+      sport: match.sport,
+      league: match.league,
+      date: match.date,
+      time: match.time,
+      odds: match.odds,
+      pickLabel: pick,
+      pickOdds: pick ? outcomeOdds(match, pick) : null,
+      grade: match.predictionGrade,
+    })
+    toast(added ? `Saved ${match.homeTeam} vs ${match.awayTeam}` : `Removed from Saved Matches`)
+  }
 
   return (
     /* The row itself is not a button: it contains odds buttons and a paywall
@@ -83,8 +105,8 @@ export function MatchRow({
         isLive && 'bg-red-500/5',
       )}
     >
-      {/* ─── Time ─── */}
-      <div className="flex flex-col items-center justify-center gap-0.5 border-r border-border/30 py-2 text-muted-foreground">
+      {/* ─── Time + Watchlist bookmark ─── */}
+      <div className="flex flex-col items-center justify-center gap-1 border-r border-border/30 py-2 text-muted-foreground">
         {isLive ? (
           <LiveScoreBadge liveScore={liveScore} className="px-1 py-0 text-[10px]" />
         ) : isFinished ? (
@@ -94,6 +116,18 @@ export function MatchRow({
             {formatMatchTime(match.time)}
           </span>
         )}
+        <button
+          type="button"
+          onClick={handleToggleWatch}
+          aria-label={isSaved ? 'Remove from saved matches' : 'Save interesting match'}
+          title={isSaved ? 'Saved in Watchlist (click to remove)' : 'Save match to Watchlist'}
+          className={cn(
+            'rounded p-0.5 transition-colors hover:bg-accent',
+            isSaved ? 'text-amber-500' : 'text-muted-foreground/40 hover:text-foreground',
+          )}
+        >
+          <Bookmark className={cn('h-3.5 w-3.5', isSaved && 'fill-amber-500')} />
+        </button>
       </div>
 
       {/* ─── Teams, form, model verdict ─── */}
