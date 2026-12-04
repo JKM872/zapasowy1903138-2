@@ -582,6 +582,12 @@ export interface TopDay {
   summary: TopSummary
   picks: TopPick[]
   locked: number
+  lockedByGrade?: Record<string, number>
+}
+
+export interface TopGradeBucket {
+  summary: TopSummary
+  bySport: Record<string, TopSummary>
 }
 
 /** Local kick-off time (24 h) from kickoffUtc, else the scraped time. */
@@ -611,6 +617,7 @@ export interface TopResponse {
   todayStatus?: TopTodayStatus | null
   summary: TopSummary
   bySport: Record<string, TopSummary>
+  byGrade?: Record<string, TopGradeBucket>
   days: TopDay[]
 }
 

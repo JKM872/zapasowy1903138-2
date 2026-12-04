@@ -74,3 +74,29 @@ def test_no_files_is_not_an_error(tmp_path):
     (tmp_path / 'r').mkdir()
     d = t.load_top(str(tmp_path / 'r'), str(tmp_path / 'none.json'))
     assert d['days'] == [] and d['summary']['settled'] == 0
+
+
+def test_by_grade_splits_bankroll_across_four_buckets(tmp_path):
+    picks = [
+        {**pick('A1 vs A2', 'A1', odds=2.0, sport='hockey'), 'grade': 'A'},
+        {**pick('B1 vs B2', 'B1', odds=2.0, sport='football'), 'grade': 'B'},
+        {**pick('C1 vs C2', 'C1', odds=2.0, sport='tennis'), 'grade': 'C'},
+        {**pick('P1 vs P2', 'P1', odds=2.0, sport='hockey'), 'grade': 'A'},  # pending
+    ]
+    settled = {
+        '2026-10-21|hockey|A1|A2': {'status': 'settled', 'winner': 'home', 'score': '3-1'},
+        '2026-10-21|football|B1|B2': {'status': 'settled', 'winner': 'away', 'score': '0-2'},
+        '2026-10-21|tennis|C1|C2': {'status': 'settled', 'winner': 'home', 'score': '2-0'},
+    }
+    res, sp = setup(tmp_path, picks, settled=settled)
+    d = t.load_top(res, sp, is_subscriber=False)
+    bg = d['byGrade']
+    assert set(bg.keys()) == {'A', 'B', 'C', 'all'}
+    assert bg['A']['summary']['roi'] == 100.0
+    assert bg['A']['summary']['bankroll']['final'] > 100.0
+    assert bg['B']['summary']['roi'] == -100.0
+    assert bg['B']['summary']['bankroll']['final'] < 100.0
+    assert bg['C']['summary']['roi'] == 100.0
+    assert bg['all']['summary']['settled'] == 3
+    assert d['days'][0]['lockedByGrade']['A'] == 1
+    assert d['days'][0]['lockedByGrade']['B'] == 0

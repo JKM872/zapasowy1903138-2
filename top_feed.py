@@ -590,10 +590,42 @@ def load_top(results_dir: str = RESULTS_DIR, store_path: str = STORE_PATH,
 
     summary = _summary(everything)
     summary['bankroll'] = _bankroll(everything)
+
+    # Split record & bankroll curves across 4 views (Grade A, B, C, All) so even
+    # Free visitors can transparently compare Pro (Grade A) vs Free (B/C) performance.
+    by_grade: Dict[str, Dict[str, Any]] = {}
+    for gk in ('A', 'B', 'C', 'all'):
+        g_picks = everything if gk == 'all' else [
+            p for p in everything if str(p.get('grade') or '').upper() == gk
+        ]
+        g_sum = _summary(g_picks)
+        g_sum['bankroll'] = _bankroll(g_picks)
+        g_sports: Dict[str, List[Dict[str, Any]]] = {}
+        for p in g_picks:
+            g_sports.setdefault(p['sport'], []).append(p)
+        by_grade[gk] = {
+            'summary': g_sum,
+            'bySport': {s: _summary(v) for s, v in sorted(g_sports.items(), key=lambda kv: -len(kv[1]))},
+        }
+
+    # Attach locked count per grade on each day so filtered Grade tabs show exact locked counts
+    for day_obj in days:
+        day_str = day_obj['date']
+        day_all = [p for p in everything if p.get('date') == day_str]
+        lbg: Dict[str, int] = {'A': 0, 'B': 0, 'C': 0, 'all': day_obj['locked']}
+        if not is_subscriber:
+            for p in day_all:
+                if _locked_view(p, now) is None:
+                    g = str(p.get('grade') or '').upper()
+                    if g in lbg:
+                        lbg[g] += 1
+        day_obj['lockedByGrade'] = lbg
+
     return {
         'days': days,
         'todayStatus': _today_status(results_dir, now.date().isoformat(), remote),
         'summary': summary,
         'bySport': {s: _summary(v) for s, v in sorted(by_sport.items(), key=lambda kv: -len(kv[1]))},
+        'byGrade': by_grade,
         'isSubscriber': is_subscriber,
     }

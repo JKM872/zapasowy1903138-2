@@ -1,14 +1,13 @@
 // ============================================================================
-// TOP – our best picks with a public, settled track record.
-// Settled and withdrawn picks are visible to everyone (the proof); today's open
-// picks are returned by the API only to subscribers, everyone else sees a
-// locked count. Withdrawn picks show their reason at once and their selection
-// after kick-off.
+// TOP – our best picks with a public, settled track record split across 4 grades
+// (Grade A Pro, Grade B Free, Grade C Free, All TOP) so every visitor can inspect
+// and compare each grade's verified bankroll, hit rate, ROI, and settled history.
 // ============================================================================
 'use client'
+import { useMemo, useState } from 'react'
 import Link from 'next/link'
 import { useQuery } from '@tanstack/react-query'
-import { BookOpen, Crown, Loader2, Lock, Star, TriangleAlert } from 'lucide-react'
+import { BookOpen, Crown, Layers, Loader2, Lock, Star, TriangleAlert } from 'lucide-react'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -16,7 +15,10 @@ import { cn } from '@/lib/utils'
 import { getSportConfig } from '@/lib/constants'
 import { SportIcon } from '@/components/shared/SportIcon'
 import { formatOdds } from '@/lib/format'
-import { getTopPicks, teamHref, topKickoff, topStatus, topTodayLine, topWithdrawn, type TopPick, type TopSummary } from '@/lib/api'
+import {
+  getTopPicks, teamHref, topKickoff, topStatus, topTodayLine, topWithdrawn,
+  type TopGradeBucket, type TopPick, type TopSummary,
+} from '@/lib/api'
 import { TopPickDetails } from '@/components/match/TopPicksSection'
 import { EntityAvatar } from '@/components/match/SideAvatar'
 import type { MediaInfo } from '@/lib/types'
@@ -24,6 +26,21 @@ import { ClvTile } from '@/components/top/ClvTile'
 import { BankrollChart } from '@/components/top/BankrollChart'
 import { WithdrawnList } from '@/components/top/WithdrawnList'
 import { RiskDisclaimer } from '@/components/top/RiskDisclaimer'
+
+type GradeView = 'A' | 'B' | 'C' | 'all'
+
+const GRADE_META: {
+  id: GradeView
+  title: string
+  badge: string
+  subtitle: string
+  pro?: boolean
+}[] = [
+  { id: 'A', title: 'Grade A', badge: 'Pro', subtitle: 'Highest model conviction', pro: true },
+  { id: 'B', title: 'Grade B', badge: 'Free', subtitle: 'Standard value plays' },
+  { id: 'C', title: 'Grade C', badge: 'Free', subtitle: 'Wider market coverage' },
+  { id: 'all', title: 'All TOP', badge: 'A+B+C', subtitle: 'Combined archive' },
+]
 
 function fmtPct(v: number | null | undefined, signed = false) {
   if (v === null || v === undefined) return '—'
@@ -55,6 +72,99 @@ function StatusBadge({ pick }: { pick: TopPick }) {
       title={st === 'withdrawn' ? (pick.withdrawReason ?? pick.result?.reason) : undefined}>
       {meta.label}
     </span>
+  )
+}
+
+/** 4-column interactive comparison strip so free visitors can audit every grade's bankroll & ROI */
+function GradeBankrollSelector({
+  byGrade,
+  active,
+  onSelect,
+}: {
+  byGrade: Record<string, TopGradeBucket>
+  active: GradeView
+  onSelect: (g: GradeView) => void
+}) {
+  return (
+    <div className="space-y-2">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <span className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+          <Layers className="h-3.5 w-3.5 text-primary" />
+          Compare verified bankroll &amp; ROI by Grade (click any tier to inspect all settled picks)
+        </span>
+      </div>
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {GRADE_META.map((g) => {
+          const bucket = byGrade[g.id]
+          const s = bucket?.summary
+          const br = s?.bankroll
+          const endVal = br?.final ?? (br?.points?.length ? br.points[br.points.length - 1].value : null)
+          const selected = active === g.id
+          return (
+            <button
+              key={g.id}
+              type="button"
+              onClick={() => onSelect(g.id)}
+              className={cn(
+                'text-left rounded-xl border p-4 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary',
+                selected
+                  ? 'border-primary bg-primary/[0.06] ring-1 ring-primary/30 shadow-xs'
+                  : 'border-border bg-card hover:border-primary/40 hover:bg-muted/30',
+              )}
+            >
+              <div className="flex items-center justify-between gap-2">
+                <span className="flex items-center gap-1.5 font-bold text-sm">
+                  {g.pro && <Crown className="h-3.5 w-3.5 text-amber-500" />}
+                  {g.title}
+                </span>
+                <Badge
+                  variant={g.pro ? 'default' : 'secondary'}
+                  className="text-[10px] px-1.5 py-0 h-5"
+                >
+                  {g.badge}
+                </Badge>
+              </div>
+              <p className="text-[11px] text-muted-foreground mt-0.5">{g.subtitle}</p>
+
+              <div className="mt-3 flex items-baseline justify-between gap-2 tabular-nums">
+                <span className={cn(
+                  'text-2xl font-bold',
+                  (s?.roi ?? 0) > 0 && 'text-emerald-600 dark:text-emerald-400',
+                  (s?.roi ?? 0) < 0 && 'text-red-600 dark:text-red-400',
+                )}>
+                  {fmtPct(s?.roi, true)}
+                </span>
+                <span className={cn(
+                  'text-xs font-mono font-semibold',
+                  (s?.profitUnits ?? 0) > 0 && 'text-emerald-600 dark:text-emerald-400',
+                  (s?.profitUnits ?? 0) < 0 && 'text-red-600 dark:text-red-400',
+                )}>
+                  {fmtUnits(s?.profitUnits)}
+                </span>
+              </div>
+
+              <div className="mt-2 grid grid-cols-2 gap-x-2 gap-y-1 border-t pt-2 text-[11px] text-muted-foreground tabular-nums">
+                <span>Hit: <b className="text-foreground">{fmtPct(s?.hitRate)}</b></span>
+                <span className="text-right">Settled: <b className="text-foreground">{s?.settled ?? 0}</b></span>
+                <span>
+                  Bankroll:{' '}
+                  <b className={cn(
+                    endVal != null && endVal > 100 && 'text-emerald-600 dark:text-emerald-400',
+                    endVal != null && endVal < 100 && 'text-red-600 dark:text-red-400',
+                    endVal == null && 'text-foreground',
+                  )}>
+                    {endVal != null ? `${endVal.toFixed(1)}u` : '—'}
+                  </b>
+                </span>
+                <span className="text-right">
+                  DD: <b className="text-foreground">{br?.maxDrawdownPct != null ? `${br.maxDrawdownPct.toFixed(1)}%` : '—'}</b>
+                </span>
+              </div>
+            </button>
+          )
+        })}
+      </div>
+    </div>
   )
 }
 
@@ -129,6 +239,45 @@ export default function TopPage() {
     staleTime: 60_000,
     refetchInterval: 300_000,
   })
+  const [gradeView, setGradeView] = useState<GradeView>('A')
+
+  const hasGradeSplit = Boolean(data?.byGrade && data.byGrade.A && data.byGrade.A.summary.settled > 0)
+  const effectiveGrade: GradeView = hasGradeSplit ? gradeView : 'all'
+
+  const activeSummary: TopSummary | undefined = data
+    ? (data.byGrade?.[effectiveGrade]?.summary ?? data.summary)
+    : undefined
+  const activeBySport: Record<string, TopSummary> = data
+    ? (data.byGrade?.[effectiveGrade]?.bySport ?? data.bySport)
+    : {}
+  const activeMeta = GRADE_META.find((g) => g.id === effectiveGrade)
+
+  const filteredDays = useMemo(() => {
+    if (!data) return []
+    return data.days
+      .map((day) => {
+        const picks = effectiveGrade === 'all'
+          ? day.picks
+          : day.picks.filter((p) => (p.grade || '').toUpperCase() === effectiveGrade)
+        const locked = effectiveGrade === 'all'
+          ? day.locked
+          : (day.lockedByGrade?.[effectiveGrade] ?? 0)
+        // Compute quick day summary over the filtered picks
+        const settled = picks.filter((p) => ['won', 'lost', 'draw'].includes(topStatus(p)))
+        const won = settled.filter((p) => topStatus(p) === 'won')
+        const profit = won.reduce((acc, p) => acc + (p.odds2 ?? p.odds ?? 0), 0) - settled.length
+        const dayRoi = settled.length ? (profit / settled.length) * 100 : null
+        return {
+          ...day,
+          picks,
+          locked,
+          filteredWon: won.length,
+          filteredSettled: settled.length,
+          filteredRoi: effectiveGrade === 'all' ? day.summary.roi : dayRoi,
+        }
+      })
+      .filter((day) => day.picks.length > 0 || day.locked > 0)
+  }, [data, effectiveGrade])
 
   return (
     <div className="mx-auto max-w-6xl space-y-5 px-3 py-6 sm:px-4">
@@ -139,8 +288,8 @@ export default function TopPage() {
             Top Picks
           </h1>
           <p className="mt-1 max-w-3xl text-sm text-muted-foreground">
-            Our strongest picks of the day. Every settled and withdrawn pick stays here for good,
-            with its result, odds and profit, so you can check the record yourself.
+            Compare all 4 verified grade bankrolls side by side. Every settled and withdrawn pick
+            stays public forever — inspect Grade A (Pro), Grade B, Grade C, or the full archive.
           </p>
         </div>
         <Button asChild variant="outline" size="sm">
@@ -161,20 +310,33 @@ export default function TopPage() {
         </div>
       )}
 
-      {data && (
+      {data && activeSummary && (
         <>
-          <SummaryTiles s={data.summary} />
-          <Methodology s={data.summary} />
+          {data.byGrade && (
+            <GradeBankrollSelector
+              byGrade={data.byGrade}
+              active={effectiveGrade}
+              onSelect={setGradeView}
+            />
+          )}
 
-          <BankrollChart bankroll={data.summary.bankroll} />
+          <SummaryTiles s={activeSummary} />
+          <Methodology s={activeSummary} />
 
-          {Object.keys(data.bySport).length > 0 && (
+          <BankrollChart
+            bankroll={activeSummary.bankroll}
+            label={activeMeta ? `${activeMeta.title} · ${activeMeta.badge}` : undefined}
+          />
+
+          {Object.keys(activeBySport).length > 0 && (
             <Card>
               <CardHeader className="pb-2">
-                <CardTitle className="text-base">By sport</CardTitle>
+                <CardTitle className="text-base">
+                  By sport {activeMeta ? `(${activeMeta.title})` : ''}
+                </CardTitle>
               </CardHeader>
               <CardContent className="flex flex-wrap gap-2">
-                {Object.entries(data.bySport)
+                {Object.entries(activeBySport)
                   .sort((a, b) => b[1].picks - a[1].picks)
                   .map(([sport, s]) => (
                     <Badge key={sport} variant="outline" className="gap-1.5 py-1">
@@ -187,7 +349,7 @@ export default function TopPage() {
                     </Badge>
                   ))}
               </CardContent>
-              {data.bySport.hockey && (
+              {activeBySport.hockey && (
                 <CardContent className="pt-0 text-xs text-muted-foreground">
                   Prices for hockey include overtime (2-way equivalent of the published 3-way price).
                 </CardContent>
@@ -200,18 +362,20 @@ export default function TopPage() {
               {topTodayLine(data.todayStatus)}
             </div>
           )}
-          <WithdrawnList days={data.days} totals={topWithdrawn(data.summary)} />
+          <WithdrawnList days={filteredDays} totals={topWithdrawn(activeSummary)} />
 
-          {data.days.map(day => (
+          {filteredDays.map(day => (
             <Card key={day.date}>
               <CardHeader className="pb-2">
                 <CardTitle className="flex flex-wrap items-baseline justify-between gap-2 text-base">
                   <span>{day.date}</span>
                   <span className="text-sm font-normal text-muted-foreground">
-                    {day.summary.won}/{day.summary.settled} won · ROI {fmtPct(day.summary.roi, true)}
+                    {effectiveGrade === 'all' ? day.summary.won : day.filteredWon}/
+                    {effectiveGrade === 'all' ? day.summary.settled : day.filteredSettled} won · ROI{' '}
+                    {fmtPct(day.filteredRoi, true)}
                   </span>
                 </CardTitle>
-                {day.summary.pending > 0 && (
+                {day.summary.pending > 0 && effectiveGrade === 'all' && (
                   <CardDescription>{day.summary.pending} picks awaiting settlement</CardDescription>
                 )}
               </CardHeader>
@@ -240,7 +404,7 @@ export default function TopPage() {
                             )}
                           </>
                         )}
-                        {p.grade && <Badge variant="secondary">{p.grade}</Badge>}
+                        {p.grade && <Badge variant={p.grade === 'A' ? 'default' : 'secondary'}>{p.grade}</Badge>}
                         {p.result?.score && <span className="tabular-nums text-muted-foreground">{p.result.score}</span>}
                         <StatusBadge pick={p} />
                         <TopPickDetails pick={p} />
@@ -249,13 +413,13 @@ export default function TopPage() {
                   </ul>
                 )}
                 {day.locked > 0 && (
-                  <div className="flex flex-wrap items-center justify-between gap-3 rounded-md border border-dashed p-3">
+                  <div className="flex flex-wrap items-center justify-between gap-3 rounded-md border border-dashed border-primary/40 bg-primary/[0.03] p-3">
                     <span className="flex items-center gap-2 text-sm">
-                      <Lock className="h-4 w-4 text-muted-foreground" />
-                      {day.locked} Top Picks before kick-off, available in Premium
+                      <Lock className="h-4 w-4 text-primary" />
+                      {day.locked} {effectiveGrade === 'all' ? 'Top' : `Grade ${effectiveGrade}`} pick{day.locked === 1 ? '' : 's'} before kick-off — unlock in Pickly Pro
                     </span>
                     <Button asChild size="sm">
-                      <Link href="/pricing"><Crown className="mr-1.5 h-4 w-4" /> Unlock</Link>
+                      <Link href="/pricing"><Crown className="mr-1.5 h-4 w-4" /> Unlock ($6.99/wk)</Link>
                     </Button>
                   </div>
                 )}

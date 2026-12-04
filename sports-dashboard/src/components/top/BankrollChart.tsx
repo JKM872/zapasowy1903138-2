@@ -20,7 +20,7 @@ function toPath(vals: number[], min: number, max: number) {
  * Simulated bankroll (start 100 units, suggested stake % of the current
  * bankroll) next to the flat 1-unit curve, as an inline SVG – no chart library.
  */
-export function BankrollChart({ bankroll }: { bankroll?: TopBankroll | null }) {
+export function BankrollChart({ bankroll, label }: { bankroll?: TopBankroll | null; label?: string }) {
   const points = bankroll?.points ?? []
   const start = bankroll?.start ?? 100
   const final = bankroll?.final ?? (points.length ? points[points.length - 1].value : null)
@@ -37,7 +37,7 @@ export function BankrollChart({ bankroll }: { bankroll?: TopBankroll | null }) {
     <Card>
       <CardHeader className="pb-2">
         <CardTitle className="flex flex-wrap items-baseline justify-between gap-2 text-base">
-          <span>Bankroll</span>
+          <span>{label ? `Bankroll (${label})` : 'Bankroll'}</span>
           <span className="text-sm font-normal text-muted-foreground tabular-nums">
             {final != null ? (
               <>

@@ -54,8 +54,12 @@ from tools import best_price, league_tier, pricing, staking, top_rules  # noqa: 
 # stale or invalid file logs "WARNING rules fallback" and gives the safe gate.
 RULES = top_rules.load()
 MIN_ODDS = {'football': float(os.getenv('TOP_MIN_ODDS_FOOTBALL', '2.0'))}
-# Hokej wraca do TOP: 17.10 trafił 9/12 przy kursach 1.65–2.30.
-EXCLUDED_SPORTS = {s for s in os.getenv('TOP_EXCLUDED_SPORTS', '').split(',') if s}
+# Wykluczenia sportów ze słabym bilansem historycznym (handball -17.9%, baseball -41.6%).
+EXCLUDED_SPORTS = {s.strip() for s in os.getenv('TOP_EXCLUDED_SPORTS', 'handball,baseball').split(',') if s.strip()}
+# Górny limit kursu 2-way: powyżej 2.20 historyczny bilans TOP to -17.8% (Grade A: -72.5%).
+MAX_ODDS2 = float(os.getenv('TOP_MAX_ODDS2', '2.20'))
+# Piłka nożna: Grade A na plusie (+5.4% ROI), Grade B traciło -11.9% (-19.94u).
+FOOTBALL_GRADES = tuple(g.strip().upper() for g in os.getenv('TOP_FOOTBALL_GRADES', 'A').split(',') if g.strip())
 # Backtest 2026-09-12..10-22 (1 714 settled qualified matches, split in halves):
 #   old rules  (A/B, 3 wins of 5): 131 picks, 3.9/day, ROI +24.9% (+18.6% at -5% odds)
 #   relaxed    (A/B/C, 2 of 5)   : 370 picks, 10/day,  ROI +22.9% (+16.7% at -5% odds)
@@ -95,6 +99,11 @@ def evaluate(m: Dict[str, Any], sport: str, day: Optional[str] = None,
     # sezonie, model daleko od rynku, albo forma ogólna sprzeczna z sezonową.
     if m.get('earlySeason') or m.get('staleModel') or m.get('seasonFormConflict'):
         return None
+    if apply_rules and sport in EXCLUDED_SPORTS:
+        return None
+    if apply_rules and sport == 'football' and FOOTBALL_GRADES:
+        if str(m.get('predictionGrade') or '').upper() not in FOOTBALL_GRADES:
+            return None
     strict = sport in STRICT_SPORTS
     if strict and (m.get('predictionGrade') or '') not in STRICT_GRADES:
         return None
@@ -222,6 +231,8 @@ def _apply_rules(out: Dict[str, Any], m: Dict[str, Any], sport: str, me: str,
     pick with odds2/oddsMarket/segment/floorOdds/pCal/stakePct/kickoffUtc."""
     o2, market = pricing.side_price(odds, sport, me)
     o2 = float(o2 or out['odds'])
+    if MAX_ODDS2 > 0 and o2 > MAX_ODDS2:
+        return None
     grade = m.get('predictionGrade') or ''
     # Learned rules decide only when outputs/top_rules.json says enforcement.enforce
     # (holdout >= 3 picks/day and ROI -5% > 0); else the safe gate decides and the

@@ -130,31 +130,58 @@ function LockedCard({ p }: { p: TotalsPick }) {
   )
 }
 
-/** Visual hit-rate progress bar with hit/total counts */
+/** Vertical column gauge showing hit/total coverage rate for one segment */
 function HitBar({
   label, hits, total, pct, highlight,
 }: { label: string; hits: number; total: number; pct: number | null; highlight?: boolean }) {
   const safePct = pct ?? 0
+  const hasData = total > 0
   const barCls =
     safePct >= 65
       ? 'bg-emerald-500'
       : safePct >= 50
         ? 'bg-sky-500'
         : 'bg-amber-500'
+  const textCls =
+    !hasData
+      ? 'text-muted-foreground'
+      : safePct >= 65
+        ? 'text-emerald-600 dark:text-emerald-400'
+        : safePct >= 50
+          ? 'text-sky-600 dark:text-sky-400'
+          : 'text-amber-600 dark:text-amber-400'
   return (
-    <div className={cn('space-y-1 rounded-md border p-2', highlight ? 'border-primary/40 bg-primary/5' : 'bg-muted/20')}>
-      <div className="flex items-center justify-between gap-2 text-[11px]">
-        <span className="truncate text-muted-foreground">{label}</span>
-        <span className="shrink-0 font-mono font-semibold tabular-nums">
-          {total > 0 ? `${hits}/${total} (${safePct.toFixed(0)}%)` : 'No data'}
-        </span>
-      </div>
-      <div className="h-1.5 w-full overflow-hidden rounded-full bg-muted">
+    <div
+      className={cn(
+        'flex flex-col items-center justify-between gap-1.5 rounded-lg border px-2 py-2.5 text-center',
+        highlight ? 'border-primary/40 bg-primary/5' : 'bg-muted/20',
+      )}
+    >
+      <span className={cn('font-mono text-sm font-bold tabular-nums leading-none', textCls)}>
+        {hasData ? `${safePct.toFixed(0)}%` : '—'}
+      </span>
+
+      {/* Vertical fill column */}
+      <div className="relative flex h-16 w-5 items-end overflow-hidden rounded-full bg-muted/80 p-0.5">
         <div
-          className={cn('h-full rounded-full transition-all', total > 0 ? barCls : 'bg-transparent')}
-          style={{ width: `${Math.min(100, Math.max(0, safePct))}%` }}
+          className="pointer-events-none absolute inset-x-0 top-1/2 border-t border-dashed border-muted-foreground/30"
+          aria-hidden="true"
+        />
+        <div
+          className={cn('w-full rounded-full transition-all', hasData ? barCls : 'bg-transparent')}
+          style={{ height: hasData ? `${Math.max(8, Math.min(100, safePct))}%` : '0%' }}
         />
       </div>
+
+      <span className="font-mono text-[11px] font-semibold tabular-nums text-foreground/90 leading-none">
+        {hasData ? `${hits}/${total}` : 'No data'}
+      </span>
+      <span
+        className="w-full truncate text-[10px] font-medium text-muted-foreground leading-tight"
+        title={label}
+      >
+        {label}
+      </span>
     </div>
   )
 }
@@ -455,14 +482,14 @@ function TotalsPickCard({ p, onNeedAuth }: { p: TotalsPick; onNeedAuth: () => vo
         </span>
       </div>
 
-      {/* Row 3: Visual Hit-Rate Matrix (Home, Away, H2H, Combined Empirical Coverage) */}
+      {/* Row 3: Vertical Hit-Rate Columns (Home, Away, H2H, Combined Empirical Coverage) */}
       {cov && (
-        <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
-          <HitBar label={`${p.home ?? 'Home'} recent`} hits={cov.homeHits} total={cov.homeN} pct={cov.homePct} />
-          <HitBar label={`${p.away ?? 'Away'} recent`} hits={cov.awayHits} total={cov.awayN} pct={cov.awayPct} />
-          <HitBar label="H2H meetings" hits={cov.h2hHits} total={cov.h2hN} pct={cov.h2hPct} />
+        <div className="grid grid-cols-4 gap-2">
+          <HitBar label={p.home ?? 'Home'} hits={cov.homeHits} total={cov.homeN} pct={cov.homePct} />
+          <HitBar label={p.away ?? 'Away'} hits={cov.awayHits} total={cov.awayN} pct={cov.awayPct} />
+          <HitBar label="H2H" hits={cov.h2hHits} total={cov.h2hN} pct={cov.h2hPct} />
           <HitBar
-            label="Combined line cover"
+            label="Combined"
             hits={cov.combinedHits}
             total={cov.combinedN}
             pct={cov.combinedPct}
