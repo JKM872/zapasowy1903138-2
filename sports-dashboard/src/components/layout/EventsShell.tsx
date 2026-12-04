@@ -37,12 +37,11 @@ export function EventsShell({
 
   return (
     <div className="mx-auto w-full max-w-[1700px] px-2 pt-2 sm:px-4">
-      {/* Mobile panel triggers – Sports are already shown in SportTabs above, so
-          the left button opens the Leagues tree and the right opens the Slip. */}
-      <div className="flex items-center gap-2 pb-2 lg:hidden">
+      {/* Mobile / compact panel triggers */}
+      <div className={aside ? 'flex items-center gap-2 pb-2 2xl:hidden' : 'flex items-center gap-2 pb-2 lg:hidden'}>
         <Sheet open={sportsOpen} onOpenChange={setSportsOpen}>
           <SheetTrigger asChild>
-            <Button variant="outline" size="sm" className="h-8 gap-1.5 text-xs">
+            <Button variant="outline" size="sm" className="h-8 gap-1.5 text-xs lg:hidden">
               <PanelLeft className="h-3.5 w-3.5" />
               Leagues
             </Button>
@@ -91,7 +90,7 @@ export function EventsShell({
       <div
         className={
           aside
-            ? 'grid gap-3 lg:grid-cols-[232px_minmax(0,1fr)] xl:grid-cols-[232px_minmax(0,1fr)_324px]'
+            ? 'grid gap-3 lg:grid-cols-[232px_minmax(0,1fr)] 2xl:grid-cols-[232px_minmax(0,1fr)_310px]'
             : 'grid gap-3 lg:grid-cols-[232px_minmax(0,1fr)]'
         }
       >
@@ -107,7 +106,7 @@ export function EventsShell({
 
         {/* Basket */}
         {aside && (
-          <aside className="hidden xl:block">
+          <aside className="hidden 2xl:block">
             <div className="sticky top-[7.25rem] max-h-[calc(100vh-8rem)] overflow-y-auto rounded-md border border-border bg-panel scrollbar-thin">
               {aside}
             </div>

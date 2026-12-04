@@ -1,5 +1,5 @@
 // ============================================================================
-// Header – top bar with navigation, auth, and theme toggle
+// Header – clean top utility bar paired with the persistent left Sidebar
 // ============================================================================
 'use client'
 
@@ -7,8 +7,7 @@ import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import {
-  BarChart3, Ticket, Users, Sun, Moon, Menu, LogIn, LogOut, Crown,
-  TrendingDown, Star, CalendarDays, LayoutGrid, Layers, Newspaper,
+  Sun, Moon, Menu, LogIn, LogOut, Crown, PanelLeft,
 } from 'lucide-react'
 import { useTheme } from 'next-themes'
 import { cn } from '@/lib/utils'
@@ -19,59 +18,17 @@ import { PicklyLogo } from '@/components/shared/PicklyLogo'
 import { WatchlistDrawer } from '@/components/shared/WatchlistDrawer'
 import { useAuthStore } from '@/store/authStore'
 import { useSubscription } from '@/hooks/useSubscription'
+import { SidebarNavContent } from './Sidebar'
+import { getPageTitle } from './navConfig'
 
-// Standings are deliberately absent. They need Football-Data.org, and our own
-// data cannot stand in: of 72 119 scraped football rows only 21 carry a league
-// name, and tennis and basketball carry none. The route still exists, but
-// linking to it would send every visitor to an error.
-const NAV_ITEMS = [
-  { href: '/top',            label: 'Top Picks',      icon: Star         },
-  { href: '/totals',         label: 'Lines & Totals', icon: Layers       },
-  { href: '/analysis',       label: 'Analysis',       icon: Newspaper    },
-  { href: '/fan-favourites', label: 'Fan Favourites', icon: Users        },
-  { href: '/weekend',        label: 'Weekend',        icon: CalendarDays },
-  { href: '/dropping-odds',  label: 'Dropping Odds',  icon: TrendingDown },
-  { href: '/stats',          label: 'Stats',          icon: BarChart3    },
-  { href: '/my-bets',        label: 'My Picks',       icon: Ticket       },
-]
-
-function NavLinks({ mobile, onNavigate }: { mobile?: boolean; onNavigate?: () => void }) {
+export function Header({
+  collapsed = false,
+  onToggleSidebar,
+}: {
+  collapsed?: boolean
+  onToggleSidebar?: () => void
+}) {
   const pathname = usePathname()
-  const items = mobile
-    ? [{ href: '/', label: 'Matches', icon: LayoutGrid }, ...NAV_ITEMS]
-    : NAV_ITEMS
-
-  return (
-    <>
-      {items.map(({ href, label, icon: Icon }) => {
-        const active = pathname === href
-        return (
-          <Link
-            key={href}
-            href={href}
-            onClick={onNavigate}
-            title={label}
-            className={cn(
-              'flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md px-2 py-1.5 text-[13px] font-medium transition-colors xl:px-2.5',
-              mobile ? 'w-full px-3 py-2.5 text-sm' : '',
-              active
-                ? 'bg-primary text-primary-foreground shadow-xs'
-                : 'text-muted-foreground hover:bg-accent hover:text-accent-foreground',
-            )}
-          >
-            <Icon className="h-4 w-4 shrink-0" />
-            {/* Show full text labels on xl+ (1280px+) where all 7 links fit
-                comfortably without clipping auth/theme controls; on md–lg show
-                crisp icon pills with tooltips. */}
-            <span className={mobile ? '' : 'hidden xl:inline'}>{label}</span>
-          </Link>
-        )
-      })}
-    </>
-  )
-}
-
-export function Header() {
   const { theme, setTheme } = useTheme()
   const { user, init, signOut } = useAuthStore()
   const { isSubscriber } = useSubscription()
@@ -80,45 +37,61 @@ export function Header() {
 
   useEffect(() => { init() }, [init])
 
+  const pageTitle = getPageTitle(pathname || '/')
+
   return (
-    <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/70">
-      <div className="mx-auto flex h-14 max-w-[1700px] items-center gap-1.5 px-2 sm:gap-2 sm:px-4">
-        {/* Mobile menu */}
+    <header className="sticky top-0 z-30 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/75">
+      <div className="flex h-14 items-center gap-2 px-3 sm:px-5">
+        {/* Mobile navigation drawer trigger */}
         <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
           <SheetTrigger asChild>
-            <Button variant="ghost" size="icon" className="md:hidden">
+            <Button variant="ghost" size="icon" className="md:hidden shrink-0">
               <Menu className="h-5 w-5" />
-              <span className="sr-only">Menu</span>
+              <span className="sr-only">Open navigation menu</span>
             </Button>
           </SheetTrigger>
-          <SheetContent side="left" className="w-64">
-            <SheetHeader className="pb-2">
+          <SheetContent side="left" className="w-[264px] p-0 flex flex-col">
+            <SheetHeader className="h-14 justify-center border-b px-4">
               <SheetTitle className="flex items-center text-left">
-                <PicklyLogo />
+                <PicklyLogo showTagline />
               </SheetTitle>
             </SheetHeader>
-            <nav className="mt-2 flex flex-col gap-1">
-              <NavLinks mobile onNavigate={() => setMobileMenuOpen(false)} />
-            </nav>
+            <div className="min-h-0 flex-1">
+              <SidebarNavContent onNavigate={() => setMobileMenuOpen(false)} />
+            </div>
           </SheetContent>
         </Sheet>
 
-        {/* Logo */}
-        <Link href="/" className="flex shrink-0 items-center" aria-label="Pickly — home">
-          <PicklyLogo showTagline compactMobile />
+        {/* Mobile logo (desktop logo lives in the left Sidebar) */}
+        <Link href="/" className="flex shrink-0 items-center md:hidden" aria-label="Pickly — home">
+          <PicklyLogo compactMobile />
         </Link>
 
-        {/* Desktop nav */}
-        <nav className="ml-1 hidden items-center gap-0.5 md:flex xl:ml-3">
-          <NavLinks />
-        </nav>
+        {/* Desktop sidebar quick-toggle + clean current-section indicator */}
+        <div className="hidden md:flex items-center gap-2.5 min-w-0">
+          {onToggleSidebar && (
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={onToggleSidebar}
+              className="h-8 w-8 shrink-0 text-muted-foreground hover:text-foreground"
+              title={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+              aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+            >
+              <PanelLeft className="h-4 w-4" />
+            </Button>
+          )}
+          <span className="truncate text-sm font-semibold tracking-tight text-foreground/90">
+            {pageTitle}
+          </span>
+        </div>
 
         {/* Spacer */}
         <div className="min-w-0 flex-1" />
 
-        {/* Live status pulse (dynamic SaaS feel on desktop) */}
+        {/* Live status pulse */}
         <div
-          className="hidden 2xl:flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 text-[11px] font-medium text-emerald-500"
+          className="hidden lg:flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 text-[11px] font-medium text-emerald-500"
           title="Automated pipelines refresh matches, odds & line-ups every 3–6 hours"
         >
           <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-500" />
@@ -148,8 +121,8 @@ export function Header() {
 
         {/* Auth controls */}
         {user ? (
-          <div className="flex items-center gap-2">
-            <span className="hidden sm:inline text-xs text-muted-foreground truncate max-w-[120px]">
+          <div className="flex items-center gap-1.5">
+            <span className="hidden sm:inline text-xs text-muted-foreground truncate max-w-[140px]">
               {user.email}
             </span>
             <Button variant="ghost" size="icon" onClick={() => signOut()} title="Sign out">
@@ -176,7 +149,6 @@ export function Header() {
         </Button>
       </div>
 
-      {/* Auth dialog */}
       <AuthDialog open={authOpen} onOpenChange={setAuthOpen} />
     </header>
   )

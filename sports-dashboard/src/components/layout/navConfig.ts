@@ -1,0 +1,77 @@
+// ============================================================================
+// Shared navigation groups for Left Sidebar, Mobile Drawer & Top Header title
+// ============================================================================
+import {
+  BarChart3,
+  BookOpen,
+  CalendarDays,
+  Layers,
+  LayoutGrid,
+  Newspaper,
+  Star,
+  Ticket,
+  TrendingDown,
+  Users,
+  type LucideIcon,
+} from 'lucide-react'
+
+export interface NavItem {
+  href: string
+  label: string
+  pageTitle: string
+  icon: LucideIcon
+  badge?: string
+  liveDot?: boolean
+}
+
+export interface NavGroup {
+  title: string
+  items: NavItem[]
+}
+
+export const NAV_GROUPS: NavGroup[] = [
+  {
+    title: 'Core',
+    items: [
+      { href: '/',         label: 'Matches',        pageTitle: 'Daily Matches & Odds',     icon: LayoutGrid },
+      { href: '/top',      label: 'Top Picks',      pageTitle: 'Top Picks',                icon: Star,      badge: 'PRO' },
+      { href: '/totals',   label: 'Lines & Totals', pageTitle: 'Lines & Totals',           icon: Layers },
+      { href: '/analysis', label: 'Analysis',       pageTitle: 'Match Analysis & Previews',icon: Newspaper, badge: 'AI' },
+    ],
+  },
+  {
+    title: 'Markets',
+    items: [
+      { href: '/dropping-odds',  label: 'Dropping Odds',  pageTitle: 'Dropping Odds & Smart Money', icon: TrendingDown, liveDot: true },
+      { href: '/fan-favourites', label: 'Fan Favourites', pageTitle: 'Fan Favourites',              icon: Users },
+      { href: '/weekend',        label: 'Weekend Slip',   pageTitle: 'Weekend Slip',                icon: CalendarDays },
+    ],
+  },
+  {
+    title: 'Personal',
+    items: [
+      { href: '/my-bets',    label: 'My Picks',       pageTitle: 'My Picks & Coupon Tracker', icon: Ticket },
+      { href: '/stats',      label: 'Stats',          pageTitle: 'Performance & Statistics',  icon: BarChart3 },
+      { href: '/how-to-use', label: 'How to use',     pageTitle: 'How to Use Pickly',         icon: BookOpen },
+    ],
+  },
+]
+
+export const ALL_NAV_ITEMS: NavItem[] = NAV_GROUPS.flatMap((g) => g.items)
+
+const EXTRA_TITLES: Record<string, string> = {
+  '/pricing': 'Pickly Pro Plans',
+  '/team': 'Team History & Form',
+  '/leaderboard': 'Leaderboard',
+  '/responsible-gambling': 'Responsible Gambling',
+  '/privacy': 'Privacy Policy',
+  '/terms': 'Terms of Service',
+}
+
+export function getPageTitle(pathname: string): string {
+  const exact = ALL_NAV_ITEMS.find((i) => i.href === pathname)
+  if (exact) return exact.pageTitle
+  if (EXTRA_TITLES[pathname]) return EXTRA_TITLES[pathname]
+  const prefix = ALL_NAV_ITEMS.find((i) => i.href !== '/' && pathname.startsWith(i.href))
+  return prefix?.pageTitle ?? 'Pickly Analytics'
+}
