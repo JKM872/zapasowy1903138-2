@@ -1,6 +1,6 @@
 {
   "date": "2026-12-05",
-  "generated_at": "2026-12-05T18:22:40.041868+00:00",
+  "generated_at": "2026-12-05T22:27:39.172438+00:00",
   "issues": [
     {
       "level": "WARN",
@@ -31,26 +31,6 @@
       "meaning": "Run was cancelled or timed out after running for a while.",
       "action": "Open the log; raise timeout or fix the hang; re-run.",
       "url": "https://github.com/JKM872/zapasowy1903138-2/actions/runs/47523693910"
-    },
-    {
-      "level": "ALERT",
-      "workflow": "daily_digest.yml",
-      "sport": "",
-      "code": "no_run",
-      "problem": "Brak runu mimo harmonogramu",
-      "meaning": "Workflow zaplanowany na dziś, a nie ma żadnego runu.",
-      "action": "Sprawdź, czy workflow nie jest wyłączony; uruchom ręcznie.",
-      "url": ""
-    },
-    {
-      "level": "ALERT",
-      "workflow": "coupons.yml",
-      "sport": "",
-      "code": "no_run",
-      "problem": "Brak runu mimo harmonogramu",
-      "meaning": "Workflow zaplanowany na dziś, a nie ma żadnego runu.",
-      "action": "Sprawdź, czy workflow nie jest wyłączony; uruchom ręcznie.",
-      "url": ""
     },
     {
       "level": "ALERT",
@@ -113,8 +93,8 @@
       "issues": [],
       "run": {
         "databaseId": 47535757771,
-        "status": "in_progress",
-        "conclusion": "",
+        "status": "completed",
+        "conclusion": "success",
         "url": "https://github.com/JKM872/zapasowy1903138-2/actions/runs/47535757771"
       }
     },
@@ -142,40 +122,35 @@
     },
     {
       "workflow": "top_picks.yml",
-      "runs_today": 4,
+      "runs_today": 5,
       "issues": [],
       "run": {
-        "databaseId": 47529785802,
+        "databaseId": 47574338016,
         "status": "completed",
         "conclusion": "success",
-        "url": "https://github.com/JKM872/zapasowy1903138-2/actions/runs/47529785802"
+        "url": "https://github.com/JKM872/zapasowy1903138-2/actions/runs/47574338016"
       }
     },
     {
       "workflow": "daily_digest.yml",
-      "runs_today": 0,
-      "issues": [
-        {
-          "level": "ALERT",
-          "workflow": "daily_digest.yml",
-          "sport": "",
-          "code": "no_run",
-          "problem": "Brak runu mimo harmonogramu",
-          "meaning": "Workflow zaplanowany na dziś, a nie ma żadnego runu.",
-          "action": "Sprawdź, czy workflow nie jest wyłączony; uruchom ręcznie.",
-          "url": ""
-        }
-      ]
+      "runs_today": 1,
+      "issues": [],
+      "run": {
+        "databaseId": 47567765701,
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/JKM872/zapasowy1903138-2/actions/runs/47567765701"
+      }
     },
     {
       "workflow": "fan_favourites.yml",
-      "runs_today": 5,
+      "runs_today": 6,
       "issues": [],
       "run": {
-        "databaseId": 47535757913,
+        "databaseId": 47565105755,
         "status": "completed",
         "conclusion": "success",
-        "url": "https://github.com/JKM872/zapasowy1903138-2/actions/runs/47535757913"
+        "url": "https://github.com/JKM872/zapasowy1903138-2/actions/runs/47565105755"
       }
     },
     {
@@ -202,40 +177,35 @@
     },
     {
       "workflow": "coupons.yml",
-      "runs_today": 0,
-      "issues": [
-        {
-          "level": "ALERT",
-          "workflow": "coupons.yml",
-          "sport": "",
-          "code": "no_run",
-          "problem": "Brak runu mimo harmonogramu",
-          "meaning": "Workflow zaplanowany na dziś, a nie ma żadnego runu.",
-          "action": "Sprawdź, czy workflow nie jest wyłączony; uruchom ręcznie.",
-          "url": ""
-        }
-      ]
+      "runs_today": 1,
+      "issues": [],
+      "run": {
+        "databaseId": 47556642234,
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/JKM872/zapasowy1903138-2/actions/runs/47556642234"
+      }
     },
     {
       "workflow": "check_results.yml",
-      "runs_today": 2,
+      "runs_today": 3,
       "issues": [],
       "run": {
-        "databaseId": 47536485269,
-        "status": "completed",
-        "conclusion": "success",
-        "url": "https://github.com/JKM872/zapasowy1903138-2/actions/runs/47536485269"
+        "databaseId": 47573408499,
+        "status": "in_progress",
+        "conclusion": "",
+        "url": "https://github.com/JKM872/zapasowy1903138-2/actions/runs/47573408499"
       }
     },
     {
       "workflow": "top_live.yml",
-      "runs_today": 6,
+      "runs_today": 8,
       "issues": [],
       "run": {
-        "databaseId": 47531910479,
+        "databaseId": 47574687534,
         "status": "completed",
         "conclusion": "success",
-        "url": "https://github.com/JKM872/zapasowy1903138-2/actions/runs/47531910479"
+        "url": "https://github.com/JKM872/zapasowy1903138-2/actions/runs/47574687534"
       }
     }
   ],
@@ -278,7 +248,7 @@
     }
   ],
   "counts": {
-    "ALERT": 5,
+    "ALERT": 3,
     "WARN": 1
   }
 }
