@@ -3,17 +3,27 @@
 No network access: works on lists like
 ``[{'date': '12.04.26', 'home': 'Arsenal', 'away': 'Chelsea', 'score': '2 - 1'}]``.
 """
+from functools import lru_cache
 import re
 from datetime import datetime
 from typing import Any, Dict, List, Optional
 
 NO_H2H = 'No previous meetings'
 _SCORE = re.compile(r'(\d+)\s*[:\-]\s*(\d+)')
+_NON_ALNUM = re.compile(r'[^a-z0-9 ]')
+_STOP_WORDS = frozenset(('fc', 'cf', 'sc', 'ac', 'afc', 'fk'))
+
+
+@lru_cache(maxsize=16384)
+def _norm_str(raw: str) -> str:
+    s = _NON_ALNUM.sub(' ', raw.lower())
+    return ' '.join(w for w in s.split() if w not in _STOP_WORDS)
 
 
 def _norm(name: Any) -> str:
-    s = re.sub(r'[^a-z0-9 ]', ' ', str(name or '').lower())
-    return ' '.join(w for w in s.split() if w not in ('fc', 'cf', 'sc', 'ac', 'afc', 'fk'))
+    if not name:
+        return ''
+    return _norm_str(str(name))
 
 
 def same_team(a: Any, b: Any) -> bool:

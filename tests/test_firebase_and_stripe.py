@@ -358,3 +358,42 @@ class TestStripeWithFirebaseUid:
         st3 = client.get('/api/subscription/status', headers=auth_headers).get_json()
         assert st3['active'] is False
         assert st3['status'] == 'canceled'
+
+
+def test_heroku_dyno_defaults_firebase_project_id_without_breaking_local_no_secret(monkeypatch, rsa_keys):
+    import auth_middleware
+
+    for var in ('FIREBASE_PROJECT_ID', 'SUPABASE_JWT_SECRET', 'SUPABASE_URL',
+                'SUPABASE_KEY', 'SUPABASE_ANON_KEY', 'SUPABASE_SERVICE_ROLE_KEY',
+                'ALLOW_INSECURE_AUTH', 'DYNO'):
+        monkeypatch.delenv(var, raising=False)
+    monkeypatch.setenv('PORT', '8000')
+    importlib.reload(auth_middleware)
+
+    # Local/non-dyno without secrets stays disabled
+    assert auth_middleware.firebase_auth_configured() is False
+
+    # Heroku dyno defaults to signalsniper-85bf0 when FIREBASE_PROJECT_ID is unset
+    monkeypatch.setenv('DYNO', 'web.1')
+    assert auth_middleware.firebase_auth_configured() is True
+    assert auth_middleware._firebase_project_id() == 'signalsniper-85bf0'
+
+    monkeypatch.setattr(
+        auth_middleware,
+        '_fetch_firebase_certs',
+        lambda: ({'key-1': rsa_keys['c1']}, 3600),
+    )
+    app = Flask(__name__)
+
+    @app.route('/checkout-check')
+    @auth_middleware.require_auth
+    def checkout_check():
+        return jsonify({'uid': request.user_id})
+
+    tok = _sign_firebase_token(rsa_keys['k1'], project_id='signalsniper-85bf0')
+    resp = app.test_client().get('/checkout-check', headers={'Authorization': f'Bearer {tok}'})
+    assert resp.status_code == 200
+    assert resp.get_json()['uid'] == 'fbUid_abc123XYZ789'
+
+    monkeypatch.delenv('DYNO', raising=False)
+    importlib.reload(auth_middleware)

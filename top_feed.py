@@ -29,6 +29,7 @@ import logging
 import os
 import re
 import sys
+import threading
 import time
 import unicodedata
 import urllib.request
@@ -68,6 +69,10 @@ _LOCKED_FIELDS = ('pick', 'odds', 'odds2', 'oddsMarket', 'form', 'h2h', 'signals
                   'closingMarket', 'clvPct', 'oddsMove', 'teamNews')
 
 _store_cache: Dict[str, Any] = {'mtime': None, 'index': {}}
+_store_lock = threading.Lock()
+_store_warming = False
+_forebet_cache: Dict[str, Tuple[Optional[float], Dict[Any, Any]]] = {}
+_event_cache: Dict[str, Tuple[Optional[float], Dict[Any, Any]]] = {}
 _odds_cache: Dict[str, Tuple[Optional[float], Dict[Tuple[str, str], Dict[str, Any]]]] = {}
 
 
@@ -95,7 +100,7 @@ def _store_index(path: str = STORE_PATH) -> Dict[Tuple[str, str, str], Dict[str,
     since = _first_top_day() if os.path.getsize(path) > STORE_STREAM_BYTES else ''
     index = {}
     try:
-        for v in _iter_store_values(path):
+        for v in _iter_store_values(path, min_date=since or ''):
             if (isinstance(v, dict) and v.get('status') == 'finished' and v.get('winner')
                     and str(v.get('date') or '') >= (since or '')):
                 index[(v.get('date'), _norm(v.get('home_team')), _norm(v.get('away_team')))] = {
@@ -105,6 +110,38 @@ def _store_index(path: str = STORE_PATH) -> Dict[Tuple[str, str, str], Dict[str,
         return {}
     _store_cache.update(mtime=mtime, index=index, path=path)
     return index
+
+
+def warm_store_async(path: str = STORE_PATH) -> None:
+    """Warm the ~100MB result_store index on a background thread on cold dyno boot."""
+    global _store_warming
+    if not os.path.isfile(path):
+        return
+    try:
+        if os.path.getsize(path) <= STORE_STREAM_BYTES:
+            return
+    except OSError:
+        return
+    if _store_cache.get('path') == path:
+        return
+    with _store_lock:
+        if _store_warming:
+            return
+        _store_warming = True
+
+    def _run() -> None:
+        global _store_warming
+        try:
+            time.sleep(1.0)
+            _store_index(path)
+        except Exception as exc:
+            logger.debug('Background store warm failed: %s', exc)
+        finally:
+            with _store_lock:
+                _store_warming = False
+
+    t = threading.Thread(target=_run, daemon=True, name='warm-result-store')
+    t.start()
 
 
 # The store is ~80 MB of JSON. json.load of it took ~300 MB (more in a child
@@ -121,7 +158,7 @@ def _first_top_day() -> Optional[str]:
     return min(days) if days else None
 
 
-def _iter_store_values(path: str):
+def _iter_store_values(path: str, min_date: str = ''):
     """Values of the top-level store object, one entry in memory at a time.
 
     result_store.py writes ``json.dump(indent=1)``: each entry starts with
@@ -149,8 +186,17 @@ def _iter_store_values(path: str):
                 continue
             buf.append(line)
             if line.startswith(' }'):
-                yield json.loads(''.join(buf).rstrip().rstrip(','))
+                chunk = ''.join(buf).rstrip().rstrip(',')
                 buf = []
+                if '"finished"' not in chunk:
+                    continue
+                if min_date:
+                    dpos = chunk.find('"date": "')
+                    if dpos != -1:
+                        ds = chunk[dpos + 9 : dpos + 19]
+                        if len(ds) == 10 and ds < min_date:
+                            continue
+                yield json.loads(chunk)
 
 
 def _split_match(match: str) -> Tuple[str, str]:
@@ -281,8 +327,16 @@ def _bankroll(picks: List[Dict[str, Any]], start: float = BANKROLL_START) -> Dic
 def _forebet_settled(results_dir: str) -> Dict[Tuple[str, str, str], Dict[str, Any]]:
     """The audit's own settlement of Forebet picks — same names as TOP, so it
     matches where the Livesport-named result store does not."""
+    fpath = os.path.join(results_dir, 'forebet_settled.json')
     try:
-        with open(os.path.join(results_dir, 'forebet_settled.json'), encoding='utf-8-sig') as fh:
+        mtime = os.path.getmtime(fpath)
+    except OSError:
+        return {}
+    hit = _forebet_cache.get(fpath)
+    if hit and hit[0] == mtime:
+        return hit[1]
+    try:
+        with open(fpath, encoding='utf-8-sig') as fh:
             raw = json.load(fh)
     except (OSError, json.JSONDecodeError):
         return {}
@@ -294,12 +348,21 @@ def _forebet_settled(results_dir: str) -> Dict[Tuple[str, str, str], Dict[str, A
             sh, _, sa = score.partition('-')
             out[(parts[0], _norm(parts[2]), _norm(parts[3]))] = {
                 'winner': v.get('winner'), 'score_home': sh, 'score_away': sa}
+    _forebet_cache[fpath] = (mtime, out)
     return out
 
 
 def _event_settled(results_dir: str) -> Dict[Tuple[str, str, str], Dict[str, Any]]:
     """Settlement from the SofaScore event (tools/settle_events.py); void kept."""
-    raw = _read_json(os.path.join(results_dir, 'event_settled.json'))
+    epath = os.path.join(results_dir, 'event_settled.json')
+    try:
+        mtime = os.path.getmtime(epath)
+    except OSError:
+        return {}
+    hit = _event_cache.get(epath)
+    if hit and hit[0] == mtime:
+        return hit[1]
+    raw = _read_json(epath)
     out = {}
     for key, v in (raw.items() if isinstance(raw, dict) else ()):
         parts = key.split('|')
@@ -311,9 +374,20 @@ def _event_settled(results_dir: str) -> Dict[Tuple[str, str, str], Dict[str, Any
         elif v.get('status') == 'settled':
             sh, _, sa = str(v.get('score') or '').partition('-')
             out[k] = {'winner': v.get('winner'), 'score_home': sh, 'score_away': sa}
+    _event_cache[epath] = (mtime, out)
     return out
-def settle_index(results_dir: str = RESULTS_DIR, store_path: str = STORE_PATH):
+
+
+def settle_index(results_dir: str = RESULTS_DIR, store_path: str = STORE_PATH, fast_if_cold: bool = False):
     """Result store, then the audit's Forebet settlement, then the SofaScore event (wins)."""
+    if (fast_if_cold and os.path.isfile(store_path)
+            and _store_cache.get('path') != store_path):
+        try:
+            if os.path.getsize(store_path) > STORE_STREAM_BYTES:
+                warm_store_async(store_path)
+                return {**_forebet_settled(results_dir), **_event_settled(results_dir)}
+        except OSError:
+            pass
     return {**_store_index(store_path), **_forebet_settled(results_dir), **_event_settled(results_dir)}
 # ---------------------------------------------------------------------------
 # Inputs: slug files + raw GitHub for the newest days
@@ -548,7 +622,9 @@ def load_top(results_dir: str = RESULTS_DIR, store_path: str = STORE_PATH,
     if remote is None:
         remote = _remote_auto(results_dir)
     # Audit settlement first (Forebet names), result store as fallback.
-    index = settle_index(results_dir, store_path)
+    fast_if_cold = bool(os.environ.get('DYNO')) and (os.path.abspath(store_path) == os.path.abspath(STORE_PATH))
+    index = settle_index(results_dir, store_path, fast_if_cold=fast_if_cold)
+    enrich_cutoff = (now.date() - timedelta(days=2)).isoformat()
 
     day_paths = {}
     for path in glob.glob(os.path.join(results_dir, 'top_*.json')):
@@ -600,14 +676,15 @@ def load_top(results_dir: str = RESULTS_DIR, store_path: str = STORE_PATH,
             entry = _entry(day, r, live if isinstance(live, dict) else {}, index, results_dir)
             if r.get('vaultLocked'):
                 entry['vaultLocked'] = True
-            try:
-                import odds_movement as om
-                h, a = _split_match(entry['match'])
-                om.enrich(entry, day, entry['sport'], h, a, om.side_of_pick(entry['pick'], h, a),
-                          live if isinstance(live, dict) else None,
-                          root=os.path.dirname(os.path.abspath(results_dir)))
-            except Exception:
-                pass
+            if day >= enrich_cutoff:
+                try:
+                    import odds_movement as om
+                    h, a = _split_match(entry['match'])
+                    om.enrich(entry, day, entry['sport'], h, a, om.side_of_pick(entry['pick'], h, a),
+                              live if isinstance(live, dict) else None,
+                              root=os.path.dirname(os.path.abspath(results_dir)))
+                except Exception:
+                    pass
             picks.append(entry)
             everything.append(entry)
             by_sport.setdefault(entry['sport'], []).append(entry)

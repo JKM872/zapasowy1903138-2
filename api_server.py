@@ -34,7 +34,7 @@ logging.basicConfig(
 logger = logging.getLogger('api_server')
 
 # Auth middleware, security shield & subscription store
-from auth_middleware import require_auth, optional_auth, auth_is_configured
+from auth_middleware import require_auth, optional_auth, auth_is_configured, firebase_auth_configured
 import api_security
 import subscription_store
 from tools import pro_vault
@@ -1171,7 +1171,7 @@ def health_check():
         'resultsExist': os.path.exists(RESULTS_DIR),
         'supabaseAvailable': SUPABASE_AVAILABLE,
         'authConfigured': auth_is_configured(),
-        'firebaseAuthConfigured': bool(os.environ.get('FIREBASE_PROJECT_ID', '').strip()),
+        'firebaseAuthConfigured': firebase_auth_configured(),
         'stripeConfigured': bool(STRIPE_AVAILABLE and STRIPE_PRICE_ID),
         'stripeWebhookConfigured': bool(STRIPE_WEBHOOK_SECRET),
         'vaultActive': pro_vault.is_vault_active(),
@@ -1181,6 +1181,9 @@ def health_check():
 
 _heartbeat_cache: dict = {'ts': 0.0, 'data': None}
 _proof_bar_cache: dict = {'ts': 0.0, 'data': None}
+_top_feed_cache: dict = {}
+_fan_feed_cache: dict = {}
+_FEED_CACHE_TTL_S = 60.0
 
 
 def _parse_iso_utc_safe(val):
@@ -2485,13 +2488,21 @@ def get_dropping_odds():
 @app.route('/api/top', methods=['GET'])
 @optional_auth
 def get_top():
+    import time as _time
+    is_sub = _current_user_is_subscriber()
+    cache_key = (is_sub, 3)
+    use_cache = not app.config.get('TESTING')
+    if use_cache:
+        hit = _top_feed_cache.get(cache_key)
+        if hit and (_time.monotonic() - hit[0]) < _FEED_CACHE_TTL_S:
+            return jsonify(hit[1])
     try:
         from top_feed import load_top
     except Exception as e:
         logger.warning('top_feed unavailable: %s', e)
         return jsonify({'days': [], 'summary': {'picks': 0}, 'bySport': {},
                         'isSubscriber': False, 'freePreviewCount': 0, 'totalLockedCount': 0})
-    data = load_top(is_subscriber=_current_user_is_subscriber(), free_preview=3)
+    data = load_top(is_subscriber=is_sub, free_preview=3)
     try:
         from team_logo_resolver import attach_cached_media
         for day in data.get('days') or []:
@@ -2499,6 +2510,10 @@ def get_top():
                 attach_cached_media(pick)
     except Exception as e:
         logger.debug('top media attach skipped: %s', e)
+    if use_cache:
+        if len(_top_feed_cache) >= 32:
+            _top_feed_cache.clear()
+        _top_feed_cache[cache_key] = (_time.monotonic(), data)
     return jsonify(data)
 
 
@@ -2513,18 +2528,26 @@ _FAN_SPORTS = {'football', 'basketball', 'hockey', 'tennis', 'volleyball', 'hand
 @optional_auth
 def get_fan_favourites():
     import re
+    import time as _time
     sport = request.args.get('sport') or None
     day = request.args.get('date') or None
     if sport is not None and sport not in _FAN_SPORTS:
         return jsonify({'error': 'unknown sport'}), 400
     if day is not None and not re.fullmatch(r'\d{4}-\d{2}-\d{2}', day):
         return jsonify({'error': 'date must be YYYY-MM-DD'}), 400
+    is_sub = _current_user_is_subscriber()
+    cache_key = (is_sub, sport, day)
+    use_cache = not app.config.get('TESTING')
+    if use_cache:
+        hit = _fan_feed_cache.get(cache_key)
+        if hit and (_time.monotonic() - hit[0]) < _FEED_CACHE_TTL_S:
+            return jsonify(hit[1])
     try:
         from fan_feed import load_fan
     except Exception as e:
         logger.warning('fan_feed unavailable: %s', e)
         return jsonify({'days': [], 'record': {}, 'isSubscriber': False})
-    data = load_fan(is_subscriber=_current_user_is_subscriber(), sport=sport, date=day, public_open=True)
+    data = load_fan(is_subscriber=is_sub, sport=sport, date=day, public_open=True)
     try:
         from team_logo_resolver import attach_cached_media
         for day_obj in data.get('days') or []:
@@ -2533,6 +2556,10 @@ def get_fan_favourites():
                     attach_cached_media(pick, sport=sp_key)
     except Exception as e:
         logger.debug('fan media attach skipped: %s', e)
+    if use_cache:
+        if len(_fan_feed_cache) >= 32:
+            _fan_feed_cache.clear()
+        _fan_feed_cache[cache_key] = (_time.monotonic(), data)
     return jsonify(data)
 
 
@@ -2918,6 +2945,14 @@ def serve_frontend_pages(path):
         return send_from_directory(FRONTEND_DIR, 'index.html')
 
     return jsonify({'error': 'Not found'}), 404
+
+
+if os.environ.get('DYNO'):
+    try:
+        import top_feed as _top_feed_warm
+        _top_feed_warm.warm_store_async()
+    except Exception as _warm_exc:
+        logger.debug('Background result_store warm skipped: %s', _warm_exc)
 
 
 if __name__ == '__main__':

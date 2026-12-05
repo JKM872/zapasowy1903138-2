@@ -17,62 +17,114 @@ index is kept per day (max 3 days); raw files are dropped after parsing.
                 opponent: {...} | None, line: str}
 Odds dropping on our pick means the market agrees; rising means it is against us.
 """
+import concurrent.futures
 import glob
 import json
 import os
 import threading
 import time
 import urllib.request
+from datetime import datetime, timedelta, timezone
 from typing import Any, Dict, List, Optional
 
-from h2h_summary import same_team
+from h2h_summary import same_team, _norm as _h2h_norm
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 FLAT_PCT = 2.0
 RAW_BASE = 'https://raw.githubusercontent.com/JKM872/zapasowy1903138-2/main/'
 TTL_S = 600.0
-REMOTE_TIMEOUT_S = 4.0
+REMOTE_HIT_TTL_S = 60.0
+REMOTE_TIMEOUT_S = 2.0
 SPORTS = ('football', 'basketball', 'tennis', 'hockey', 'handball', 'volleyball',
           'rugby', 'baseball', 'esports')
 SNAP_SOURCES = ('top', 'fan', 'live', 'weekend')
 SNAP_MAX = 60  # per match key
 _MISS = object()
 _remote_cache: Dict[str, Any] = {}
+_REMOTE_LOCK = threading.Lock()
 
 
-def _remote_on(root: str) -> bool:
+def _remote_on(root: str, day: Optional[str] = None) -> bool:
     if os.path.abspath(root) != ROOT:
         return False
     flag = os.environ.get('ODDS_MOVE_REMOTE')
     if flag is None:
         flag = '1' if os.environ.get('DYNO') else '0'
-    return flag == '1'
+    if flag != '1':
+        return False
+    if day is not None:
+        cutoff = (datetime.now(timezone.utc).date() - timedelta(days=1)).isoformat()
+        if day < cutoff:
+            return False
+    return True
 
 
 def _remote(rel: str) -> Any:
-    """Parsed raw-GitHub file or _MISS. Files are fetched only when the per-day
-    context is rebuilt (once per TTL); a miss is cached for TTL so an outage
-    costs one timeout per file per TTL. Raw files are never kept in memory."""
+    """Parsed raw-GitHub file or _MISS.
+
+    Misses are cached for TTL_S (600s); successful hits are cached briefly
+    (REMOTE_HIT_TTL_S = 60s, bounded to 64 entries) so adjacent-day rebuilds
+    never re-fetch the same file over HTTP.
+    """
     now = time.monotonic()
-    hit = _remote_cache.get(rel)
-    if hit and now - hit[0] < TTL_S and hit[1] is not None:
-        return hit[1]
+    with _REMOTE_LOCK:
+        hit = _remote_cache.get(rel)
+    if hit:
+        ts, val = hit[0], hit[1]
+        if val is _MISS and (now - ts) < TTL_S:
+            return _MISS
+        if val is not _MISS and val is not None and (now - ts) < REMOTE_HIT_TTL_S:
+            return val
     try:
         req = urllib.request.Request(RAW_BASE + rel, headers={'User-Agent': 'pickly-odds-move'})
         with urllib.request.urlopen(req, timeout=REMOTE_TIMEOUT_S) as resp:  # noqa: S310
             data = json.loads(resp.read().decode('utf-8-sig'))
     except Exception:
         data = _MISS
-    if len(_remote_cache) > 500:
-        _remote_cache.clear()
-    # Only misses are remembered; parsed data lives in the per-day context.
-    _remote_cache[rel] = (now, None if data is not _MISS else data)
+    with _REMOTE_LOCK:
+        if len(_remote_cache) > 64:
+            _remote_cache.clear()
+        _remote_cache[rel] = (now, data)
     return data
 
 
-def _load(rel: str, root: str) -> Any:
+def _prefetch_remote(rels: List[str], root: str, day: Optional[str] = None) -> Dict[str, Any]:
+    """Concurrently fetch uncached remote rels so day rebuild takes 1 RTT instead of 24."""
+    if not rels or not _remote_on(root, day=day):
+        return {}
+    unique = list(dict.fromkeys(rels))
+    out: Dict[str, Any] = {}
+    missing: List[str] = []
+    now = time.monotonic()
+    with _REMOTE_LOCK:
+        for rel in unique:
+            hit = _remote_cache.get(rel)
+            if hit:
+                ts, val = hit[0], hit[1]
+                if (val is _MISS and (now - ts) < TTL_S) or (
+                    val is not _MISS and val is not None and (now - ts) < REMOTE_HIT_TTL_S
+                ):
+                    out[rel] = val
+                    continue
+            missing.append(rel)
+    if missing:
+        with concurrent.futures.ThreadPoolExecutor(max_workers=min(10, len(missing))) as pool:
+            futs = {pool.submit(_remote, rel): rel for rel in missing}
+            for fut, rel in futs.items():
+                try:
+                    out[rel] = fut.result()
+                except Exception:
+                    out[rel] = _MISS
+    return out
+
+
+def _load(rel: str, root: str, day: Optional[str] = None, prefetched: Optional[Dict[str, Any]] = None) -> Any:
     """results/... or outputs/... : raw GitHub when enabled, else/fallback local."""
-    if _remote_on(root):
+    if prefetched and rel in prefetched:
+        data = prefetched[rel]
+        if data is not _MISS:
+            return data
+    elif _remote_on(root, day=day):
         data = _remote(rel)
         if data is not _MISS:
             return data
@@ -135,7 +187,23 @@ def _read(path: str) -> Any:
         return None
 
 
-def build_index(day: str, root: str = ROOT) -> Dict[str, Any]:
+def _day_rels(days: List[str], root: str, remote_on: bool) -> List[str]:
+    if remote_on:
+        return [f'outputs/oddssafari_dropping_{x}_{sp}.json' for x in days for sp in SPORTS]
+    rels: List[str] = []
+    out_dir = os.path.join(root, 'outputs')
+    for x in days:
+        for sp in SPORTS:
+            fname = f'oddssafari_dropping_{x}_{sp}.json'
+            if os.path.isfile(os.path.join(out_dir, fname)):
+                rels.append('outputs/' + fname)
+        plain = f'oddssafari_dropping_{x}.json'
+        if os.path.isfile(os.path.join(out_dir, plain)):
+            rels.append('outputs/' + plain)
+    return rels
+
+
+def build_index(day: str, root: str = ROOT, prefetched: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
     """{'drop': {sport: [ {home, away, outcomes{1|X|2: move}} ]}, 'live': {...}}"""
     drop: Dict[str, Dict[tuple, Dict[str, Any]]] = {}
     from datetime import date as _date, timedelta as _td
@@ -145,15 +213,14 @@ def build_index(day: str, root: str = ROOT) -> Dict[str, Any]:
     except ValueError:
         prev_day, ddmm = None, None
     days = [x for x in (prev_day, day) if x]
-    if _remote_on(root):
-        rels = [f'outputs/oddssafari_dropping_{x}_{sp}.json' for x in days for sp in SPORTS]
-    else:
-        rels = []
-        for x in days:
-            rels += ['outputs/' + os.path.basename(p) for p in
-                     sorted(glob.glob(os.path.join(root, 'outputs', f'oddssafari_dropping_{x}_*.json')))]
+    remote_on = _remote_on(root, day=day)
+    rels = _day_rels(days, root, remote_on)
+    live_rel = f'results/top_live_{day}.json'
+    if prefetched is None and remote_on:
+        snap_rels = [f'results/odds_snapshots_{day}_{src}.json' for src in SNAP_SOURCES]
+        prefetched = _prefetch_remote(rels + [live_rel] + snap_rels, root, day=day)
     for rel in rels:
-        d = _load(rel, root)
+        d = _load(rel, root, day=day, prefetched=prefetched)
         if not isinstance(d, dict):
             continue
         since = (d.get('meta') or {}).get('generated_at')
@@ -170,10 +237,43 @@ def build_index(day: str, root: str = ROOT) -> Dict[str, Any]:
             mv = compute(opening, e.get('current_odds'), (prev or {}).get('since') or since, 'oddssafari')
             if mv:
                 rec['outcomes'][e['outcome']] = mv
-    live = _load(f'results/top_live_{day}.json', root) or {}
-    return {'drop': {s: list(v.values()) for s, v in drop.items()},
-            'live': live if isinstance(live, dict) else {},
-            'snaps': load_snapshots(day, root)}
+    live = _load(live_rel, root, day=day, prefetched=prefetched) or {}
+    drop_list = {s: list(v.values()) for s, v in drop.items()}
+    drop_norm: Dict[str, List[Any]] = {}
+    drop_exact: Dict[str, Dict[tuple, Any]] = {}
+    for sp, rows in drop_list.items():
+        nl: List[Any] = []
+        ex: Dict[tuple, Any] = {}
+        for r in rows:
+            nh, na = _h2h_norm(r['home']), _h2h_norm(r['away'])
+            outs = r['outcomes']
+            nl.append((nh, na, outs))
+            if nh and na:
+                ex.setdefault((nh, na), (outs, False))
+                ex.setdefault((na, nh), (outs, True))
+        drop_norm[sp] = nl
+        drop_exact[sp] = ex
+    snaps = load_snapshots(day, root, prefetched=prefetched)
+    snaps_norm: Dict[str, List[Any]] = {}
+    snaps_exact: Dict[str, Dict[tuple, Any]] = {}
+    for k, v in snaps.items():
+        sp, _, m = k.partition('|')
+        h, _, a = m.partition(' vs ')
+        nh, na = _h2h_norm(h), _h2h_norm(a)
+        snaps_norm.setdefault(sp, []).append((nh, na, v))
+        if nh and na:
+            ex = snaps_exact.setdefault(sp, {})
+            ex.setdefault((nh, na), (v, False))
+            ex.setdefault((na, nh), (v, True))
+    return {
+        'drop': drop_list,
+        'drop_norm': drop_norm,
+        'drop_exact': drop_exact,
+        'live': live if isinstance(live, dict) else {},
+        'snaps': snaps,
+        'snaps_norm': snaps_norm,
+        'snaps_exact': snaps_exact,
+    }
 
 
 # ---------------------------------------------------------------------------
@@ -182,11 +282,11 @@ def snap_key(sport: str, home: str, away: str) -> str:
     return f'{sport}|{home} vs {away}'
 
 
-def load_snapshots(day: str, root: str = ROOT) -> Dict[str, List[Dict[str, Any]]]:
+def load_snapshots(day: str, root: str = ROOT, prefetched: Optional[Dict[str, Any]] = None) -> Dict[str, List[Dict[str, Any]]]:
     """All writers merged: key -> snapshots sorted by ts."""
     out: Dict[str, List[Dict[str, Any]]] = {}
     for src in SNAP_SOURCES:
-        d = _load(f'results/odds_snapshots_{day}_{src}.json', root)
+        d = _load(f'results/odds_snapshots_{day}_{src}.json', root, day=day, prefetched=prefetched)
         for k, rows in (d.items() if isinstance(d, dict) else ()):
             if isinstance(rows, list):
                 out.setdefault(k, []).extend(r for r in rows if isinstance(r, dict))
@@ -235,17 +335,34 @@ def _snap_move(index: Dict[str, Any], sport: str, home: str, away: str, col: str
     rows = snaps.get(snap_key(sport, home, away))
     swapped = False
     if rows is None:
-        for k, v in snaps.items():
-            sp, _, m = k.partition('|')
-            h, _, a = m.partition(' vs ')
-            if sp != sport:
-                continue
-            if same_team(h, home) and same_team(a, away):
-                rows = v
-                break
-            if same_team(h, away) and same_team(a, home):
-                rows, swapped = v, True
-                break
+        if 'snaps_norm' in index:
+            nh, na = _h2h_norm(home), _h2h_norm(away)
+            if nh and na:
+                hit = (index.get('snaps_exact') or {}).get(sport, {}).get((nh, na))
+                if hit is not None:
+                    rows, swapped = hit
+                else:
+                    for rh, ra, v in (index.get('snaps_norm') or {}).get(sport) or ():
+                        if not rh or not ra:
+                            continue
+                        if (rh == nh or rh in nh or nh in rh) and (ra == na or ra in na or na in ra):
+                            rows = v
+                            break
+                        if (rh == na or rh in na or na in rh) and (ra == nh or ra in nh or nh in ra):
+                            rows, swapped = v, True
+                            break
+        else:
+            for k, v in snaps.items():
+                sp, _, m = k.partition('|')
+                h, _, a = m.partition(' vs ')
+                if sp != sport:
+                    continue
+                if same_team(h, home) and same_team(a, away):
+                    rows = v
+                    break
+                if same_team(h, away) and same_team(a, home):
+                    rows, swapped = v, True
+                    break
     if not rows:
         return None
     if swapped and col != 'draw':
@@ -257,6 +374,21 @@ def _snap_move(index: Dict[str, Any], sport: str, home: str, away: str, col: str
 
 
 def _find_drop(index: Dict[str, Any], sport: str, home: str, away: str):
+    if 'drop_norm' in index:
+        nh, na = _h2h_norm(home), _h2h_norm(away)
+        if not nh or not na:
+            return None, False
+        hit = (index.get('drop_exact') or {}).get(sport, {}).get((nh, na))
+        if hit is not None:
+            return hit
+        for rh, ra, outs in (index.get('drop_norm') or {}).get(sport) or ():
+            if not rh or not ra:
+                continue
+            if (rh == nh or rh in nh or nh in rh) and (ra == na or ra in na or na in ra):
+                return outs, False
+            if (rh == na or rh in na or na in rh) and (ra == nh or ra in nh or nh in ra):
+                return outs, True
+        return None, False
     for r in (index.get('drop') or {}).get(sport) or []:
         if same_team(r['home'], home) and same_team(r['away'], away):
             return r['outcomes'], False
@@ -315,14 +447,29 @@ def context(day: str, root: str = ROOT, ttl: float = TTL_S) -> Dict[str, Any]:
 
 
 def _rebuild(key, day: str, root: str) -> Dict[str, Any]:
+    avail_rel = f'results/availability_{day}.json'
+    prefetched: Optional[Dict[str, Any]] = None
+    if _remote_on(root, day=day):
+        from datetime import date as _date, timedelta as _td
+        try:
+            prev_day = (_date.fromisoformat(day) - _td(days=1)).isoformat()
+        except ValueError:
+            prev_day = None
+        days = [x for x in (prev_day, day) if x]
+        batch_rels = (
+            [avail_rel, f'results/top_live_{day}.json']
+            + _day_rels(days, root, True)
+            + [f'results/odds_snapshots_{day}_{src}.json' for src in SNAP_SOURCES]
+        )
+        prefetched = _prefetch_remote(batch_rels, root, day=day)
     try:
-        avail = _load(f'results/availability_{day}.json', root)
+        avail = _load(avail_rel, root, day=day, prefetched=prefetched)
         avail = avail if isinstance(avail, dict) else {}
     except Exception:
         avail = {}
-    hit = {'t': time.time(), 'root': root, 'index': build_index(day, root), 'avail': avail}
+    hit = {'t': time.time(), 'root': root, 'index': build_index(day, root, prefetched=prefetched), 'avail': avail}
     _CTX[key] = hit
-    while len(_CTX) > 3:  # memory: keep only the newest few days
+    while len(_CTX) > 16:  # memory: keep only the newest few days
         _CTX.pop(min(_CTX, key=lambda k: _CTX[k]['t']))
     return hit
 

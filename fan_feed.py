@@ -95,7 +95,8 @@ def load_fan(results_dir: str = RESULTS_DIR, is_subscriber: bool = False,
             paths[m.group(1)] = p
     recent = {(now.date() - timedelta(days=i)).isoformat() for i in range(-1, top_feed.REMOTE_DAYS)}
     all_days = set(paths) | (recent if remote else set())
-    index = top_feed.settle_index(results_dir)
+    enrich_cutoff = (now.date() - timedelta(days=2)).isoformat()
+    index = None
     everything: List[Dict[str, Any]] = []
     days = []
     for day in sorted(all_days, reverse=True):
@@ -107,6 +108,7 @@ def load_fan(results_dir: str = RESULTS_DIR, is_subscriber: bool = False,
             raw = _read_json(paths[day])
         if not isinstance(raw, dict):
             continue
+        include_day = (date == day) if date else (len(days) < MAX_DAYS)
         sports_out = {}
         for sp, blk in sorted((raw.get('sports') or {}).items()):
             picks = []
@@ -114,15 +116,19 @@ def load_fan(results_dir: str = RESULTS_DIR, is_subscriber: bool = False,
                 if not isinstance(p, dict):
                     continue
                 if not p.get('result'):
+                    if index is None:
+                        index = top_feed.settle_index(results_dir, fast_if_cold=bool(os.environ.get('DYNO')))
                     res = top_feed.settle(day, {'match': p.get('match'), 'pick': p.get('team')}, index)
                     if res['status'] == 'void':
                         p = {**p, 'result': {'status': 'void'}}
                     elif res['status'] in ('won', 'lost', 'draw'):
                         p = {**p, 'result': {'status': 'won' if res['status'] == 'won' else 'lost',
                                              'score': res.get('score'), 'draw': res['status'] == 'draw'}}
-                p = _enrich(dict(p), day, results_dir)
-                picks.append(p)
-                everything.append(p)
+                p_obj = dict(p)
+                if include_day and (not sport or sp == sport) and day >= enrich_cutoff:
+                    p_obj = _enrich(p_obj, day, results_dir)
+                picks.append(p_obj)
+                everything.append(p_obj)
             if sport and sp != sport:
                 continue
             picks = sorted(picks, key=_order)
