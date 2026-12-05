@@ -90,9 +90,9 @@
      "grade": "D",
      "availability": "unknown",
      "availabilityNote": "",
-     "status": "pending",
+     "status": "won",
      "withdrawnReason": null,
-     "score": null,
+     "score": "3-4",
      "eventId": 16664991
     }
    ],
@@ -102,6 +102,109 @@
    "status": "lost",
    "adjusted": false,
    "slot": "S1"
+  },
+  {
+   "id": "S2",
+   "legs": [
+    {
+     "id": "football|2026-12-05|Motor Lublin|Lech Poznan",
+     "source": "fan",
+     "sport": "football",
+     "date": "2026-12-05",
+     "league": "Poland – Ekstraklasa",
+     "match": "Motor Lublin vs Lech Poznan",
+     "home": "Motor Lublin",
+     "away": "Lech Poznan",
+     "kickoff": "2026-12-05T16:30:00Z",
+     "side": "away",
+     "pick": "Lech Poznan",
+     "price": 2.31,
+     "bookmaker": "pinnacle",
+     "modelProb": 0.58,
+     "fanPct": 76.0,
+     "impliedPct": 43.3,
+     "edgePct": 14.7,
+     "limit": {
+      "min": 1.5,
+      "source": "standard"
+     },
+     "grade": "B",
+     "availability": "ok",
+     "availabilityNote": "Key absences: W. Mońka* (Cruciate Ligament Injury)",
+     "status": "pending",
+     "withdrawnReason": null,
+     "score": null,
+     "eventId": 16317080,
+     "checkedAt": "2026-12-05T16:18:15Z"
+    },
+    {
+     "id": "football|2026-12-05|Team Altamura|FC Crotone",
+     "source": "fan",
+     "sport": "football",
+     "date": "2026-12-05",
+     "league": "Italy – Serie C",
+     "match": "Team Altamura vs FC Crotone",
+     "home": "Team Altamura",
+     "away": "FC Crotone",
+     "kickoff": "2026-12-05T16:30:00Z",
+     "side": "home",
+     "pick": "Team Altamura",
+     "price": 2.5,
+     "bookmaker": "pinnacle",
+     "modelProb": 0.547,
+     "fanPct": 75.0,
+     "impliedPct": 40.0,
+     "edgePct": 14.7,
+     "limit": {
+      "min": 1.5,
+      "source": "standard"
+     },
+     "grade": "B",
+     "availability": "unknown",
+     "availabilityNote": "",
+     "status": "pending",
+     "withdrawnReason": null,
+     "score": null,
+     "eventId": 16675550,
+     "checkedAt": "2026-12-05T16:18:15Z"
+    },
+    {
+     "id": "football|2026-12-05|Deportivo Tachira|Carabobo",
+     "source": "fan",
+     "sport": "football",
+     "date": "2026-12-05",
+     "league": "Venezuela – Primera Division",
+     "match": "Deportivo Tachira vs Carabobo",
+     "home": "Deportivo Tachira",
+     "away": "Carabobo",
+     "kickoff": "2026-12-05T22:00:00Z",
+     "side": "home",
+     "pick": "Deportivo Tachira",
+     "price": 2.3,
+     "bookmaker": "oddssafari",
+     "modelProb": 0.592,
+     "fanPct": 78.0,
+     "impliedPct": 43.5,
+     "edgePct": 15.7,
+     "limit": {
+      "min": 1.5,
+      "source": "standard"
+     },
+     "grade": "B",
+     "availability": "unknown",
+     "availabilityNote": "",
+     "status": "pending",
+     "withdrawnReason": null,
+     "score": null,
+     "eventId": 17679901
+    }
+   ],
+   "combinedOdds": 13.28,
+   "combinedModelProb": 0.188,
+   "combinedImpliedPct": 7.5,
+   "status": "pending",
+   "adjusted": false,
+   "slot": "S2"
   }
  ],
  "days": [
@@ -110,7 +213,7 @@
   "2026-12-06"
  ],
  "generatedAt": "2026-12-04T15:50:51Z",
- "updatedAt": "2026-12-05T15:54:44Z",
+ "updatedAt": "2026-12-05T16:18:15Z",
  "note": "Accumulators multiply the bookmaker margin with every leg and lose more often than singles: three legs at ~60% each land about one time in five. Backtest on two past weekends: 0 of 3 settled slips won with the odds limits, 1 of 6 without (ROI -100% / -41%). Stake small (0.5% of bankroll) or skip.",
  "stakePct": 0.5,
  "maxLegs": 3
