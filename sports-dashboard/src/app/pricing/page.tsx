@@ -16,6 +16,7 @@ import {
   ChevronDown,
   Crown,
   Flame,
+  Globe,
   Layers,
   Loader2,
   Lock,
@@ -35,6 +36,34 @@ import { useAuthStore } from '@/store/authStore'
 import { useSubscription } from '@/hooks/useSubscription'
 import * as api from '@/lib/api'
 
+type DisplayCurrency = 'USD' | 'EUR' | 'GBP' | 'PLN' | 'JPY' | 'SGD' | 'HKD'
+
+const CURRENCIES: Record<
+  DisplayCurrency,
+  { symbol: string; rate: number; decimals: number; region: string }
+> = {
+  USD: { symbol: '$', rate: 1, decimals: 2, region: 'US / Global' },
+  EUR: { symbol: '€', rate: 0.92, decimals: 2, region: 'Europe' },
+  GBP: { symbol: '£', rate: 0.79, decimals: 2, region: 'UK' },
+  PLN: { symbol: 'zł ', rate: 3.95, decimals: 2, region: 'Poland' },
+  JPY: { symbol: '¥', rate: 152, decimals: 0, region: 'Japan' },
+  SGD: { symbol: 'S$', rate: 1.34, decimals: 2, region: 'Singapore' },
+  HKD: { symbol: 'HK$', rate: 7.78, decimals: 0, region: 'Hong Kong' },
+}
+
+const CURRENCY_KEYS: DisplayCurrency[] = ['USD', 'EUR', 'GBP', 'PLN', 'JPY', 'SGD', 'HKD']
+
+function formatLocalApprox(usd: number, curr: DisplayCurrency): string | null {
+  if (curr === 'USD') return null
+  const cfg = CURRENCIES[curr]
+  const raw = usd * cfg.rate
+  const formatted =
+    cfg.decimals === 0
+      ? Math.round(raw).toLocaleString('en-US')
+      : raw.toFixed(cfg.decimals)
+  return `≈ ${cfg.symbol}${formatted}`
+}
+
 const WEEKLY_FEATURES = [
   'All Grade A picks before kick-off (TOP + Totals)',
   'Full 10-match & H2H line-coverage tables',
@@ -48,7 +77,7 @@ const QUARTERLY_FEATURES = [
   'Everything in Pro Weekly & Monthly for 90 days',
   'Only $15.00/mo ($3.46/wk — 50% off weekly)',
   'Save $45+ every quarter vs weekly billing',
-  'Full Champions League, NBA, NHL & Slam runs',
+  'Full Europe, Asia & Americas coverage (UCL, EPL, J1/K-League, NBA, NHL, Slams)',
   'Priority access to new markets & Pro alerts',
   'Zero 12-month lock-in — cancel anytime in 1 click',
 ]
@@ -57,12 +86,12 @@ const MONTHLY_FEATURES = [
   'Everything in Pro Weekly, billed once a month',
   'Pay 34% less than weekly ($4.61/wk vs $6.99/wk)',
   'Save over $10 every month vs weekly billing',
-  'Full coverage across all 8 tracked sports',
+  'Full coverage across all 9 tracked sports (Europe, Asia & Americas)',
   'Switch plans or cancel anytime in Stripe Portal',
 ]
 
 const COMPARISON_ROWS: { feature: string; free: string; pro: string; proHighlight?: boolean }[] = [
-  { feature: 'Daily schedule, odds & 8 sports coverage', free: 'Included', pro: 'Included' },
+  { feature: 'Daily schedule, odds & 9 sports coverage (EU, Asia & US)', free: 'Included', pro: 'Included' },
   { feature: 'Top Picks — Grade A before kick-off', free: 'Settled history only', pro: 'Live before kick-off + stake % & floor odds', proHighlight: true },
   { feature: 'Lines & Totals (O/U, BTTS, Sets O/U)', free: 'Grade B/C + 3-row preview', pro: 'Grade A + full 10-match & H2H hit tables', proHighlight: true },
   { feature: 'Dropping Odds & Smart Money (≥10% drops)', free: 'Standard drops & history', pro: 'Live 3h Smart Money alerts + Pickly overlap', proHighlight: true },
@@ -89,6 +118,10 @@ const FAQ_ITEMS = [
     q: 'Why a 3-Month Season Pass instead of a 12-month lock-in?',
     a: 'Sports seasons run in sharp 90-day bursts (Champions League knockouts, NBA/NHL playoffs, Grand Slam swings). A 3-month pass gives you 50% off weekly pricing ($0.50/day) without locking you into a full year.',
   },
+  {
+    q: 'Is Pickly available in Europe and Asia?',
+    a: 'Yes — Pickly covers 9 sports across Europe, Asia, the UK, and the Americas, automatically converts all kickoff times into your local browser timezone, supports all 5 global odds formats (DEC, HK, MY, UK, US), and Stripe Checkout accepts cards, Apple Pay, Google Pay, and local payment methods from 135+ currencies.',
+  },
 ]
 
 export default function PricingPage() {
@@ -108,6 +141,7 @@ function PricingContent() {
   const [authOpen, setAuthOpen] = useState(false)
   const [loadingPlan, setLoadingPlan] = useState<'weekly' | 'monthly' | 'quarterly' | 'portal' | null>(null)
   const [openFaq, setOpenFaq] = useState<number | null>(0)
+  const [currency, setCurrency] = useState<DisplayCurrency>('USD')
 
   // Live verified stats from /api/top to anchor trust with real numbers
   const { data: topData } = useQuery({
@@ -272,6 +306,38 @@ function PricingContent() {
           </div>
         </div>
 
+        {/* Global currency reference selector (visual estimator only — Stripe handles local conversion) */}
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border/70 bg-card/60 px-4 py-2.5 text-xs">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="inline-flex items-center gap-1.5 font-medium text-muted-foreground">
+              <Globe className="h-3.5 w-3.5 text-emerald-500" />
+              View approx. local price:
+            </span>
+            <div className="flex flex-wrap gap-1" role="group" aria-label="Reference display currency">
+              {CURRENCY_KEYS.map((c) => (
+                <button
+                  key={c}
+                  type="button"
+                  onClick={() => setCurrency(c)}
+                  aria-pressed={currency === c}
+                  title={CURRENCIES[c].region}
+                  className={cn(
+                    'rounded-md border px-2 py-0.5 font-mono text-[11px] font-semibold transition-colors',
+                    currency === c
+                      ? 'border-emerald-500 bg-emerald-500/15 text-emerald-400'
+                      : 'border-border/60 bg-background/50 text-muted-foreground hover:text-foreground',
+                  )}
+                >
+                  {c}
+                </button>
+              ))}
+            </div>
+          </div>
+          <span className="text-[11px] text-muted-foreground">
+            Europe, Asia, UK &amp; Americas · 135+ currencies accepted via Stripe, Apple Pay &amp; Google Pay
+          </span>
+        </div>
+
         {/* ── 2. 3-Column Pro Spotlight (Season Pass Hero Centerpiece) ── */}
         <div className="grid gap-6 lg:grid-cols-3 lg:items-stretch pt-2">
           {/* LEFT: Pro Weekly ($6.99/wk) */}
@@ -294,6 +360,11 @@ function PricingContent() {
                   <span className="text-4xl font-extrabold tracking-tight tabular-nums">$6.99</span>
                   <span className="text-sm text-muted-foreground">/week</span>
                 </div>
+                {formatLocalApprox(6.99, currency) && (
+                  <p className="mt-1 text-xs font-mono font-medium text-emerald-400">
+                    {formatLocalApprox(6.99, currency)}/wk · billed in USD via Stripe
+                  </p>
+                )}
                 <p className="mt-1.5 text-xs text-muted-foreground">
                   Equals ~$30.29/mo billed weekly · cancel in 1 click
                 </p>
@@ -392,6 +463,11 @@ function PricingContent() {
                 <p className="mt-2 text-xs font-semibold text-emerald-400">
                   Billed $44.99 every 3 months ($3.46/wk · save $45+ vs weekly)
                 </p>
+                {formatLocalApprox(44.99, currency) && (
+                  <p className="mt-1 text-xs font-mono font-medium text-foreground/85">
+                    {formatLocalApprox(44.99, currency)} / 3 months · billed in USD via Stripe
+                  </p>
+                )}
               </div>
 
               <ul className="space-y-2.5">
@@ -462,6 +538,11 @@ function PricingContent() {
                   <span className="text-sm text-muted-foreground">/month</span>
                   <span className="text-xs line-through text-muted-foreground/65 tabular-nums">$30.29</span>
                 </div>
+                {formatLocalApprox(19.99, currency) && (
+                  <p className="mt-1 text-xs font-mono font-medium text-emerald-400">
+                    {formatLocalApprox(19.99, currency)}/mo · billed in USD via Stripe
+                  </p>
+                )}
                 <p className="mt-1.5 text-xs font-medium text-emerald-400">
                   $4.61/week vs $6.99/wk · save $10+/month
                 </p>
@@ -510,7 +591,7 @@ function PricingContent() {
               Want to check the data first? <span className="text-emerald-400">Free plan is $0 forever.</span>
             </p>
             <p className="text-xs text-muted-foreground">
-              Includes Grade B &amp; C picks across 8 sports, daily AI Newsroom previews, Saved Matches watchlist, and 100% of our settled Grade A archive.
+              Includes Grade B &amp; C picks across 9 sports, daily AI Newsroom previews, Saved Matches watchlist, and 100% of our settled Grade A archive.
             </p>
           </div>
           <Button asChild variant="outline" size="sm" className="shrink-0 gap-1.5">
@@ -543,7 +624,7 @@ function PricingContent() {
               <div>
                 <h3 className="font-bold text-base">Pre-Match Grade A Selections</h3>
                 <p className="mt-1 text-xs text-muted-foreground leading-relaxed">
-                  Our tightest statistical filter across 8 sports — complete with quarter-Kelly stake %,
+                  Our tightest statistical filter across 9 sports — complete with quarter-Kelly stake %,
                   best available bookmaker price, and exact &ldquo;Don&apos;t bet below&rdquo; floor odds.
                 </p>
               </div>

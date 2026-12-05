@@ -7,17 +7,20 @@ import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import {
-  Sun, Moon, Menu, LogIn, LogOut, Crown, PanelLeft,
+  Sun, Moon, Menu, LogIn, LogOut, Crown, PanelLeft, Globe,
 } from 'lucide-react'
 import { useTheme } from 'next-themes'
 import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
+import {
+  Select, SelectContent, SelectItem, SelectTrigger, SelectValue,
+} from '@/components/ui/select'
 import { AuthDialog } from '@/components/auth/AuthDialog'
 import { PicklyLogo } from '@/components/shared/PicklyLogo'
 import { WatchlistDrawer } from '@/components/shared/WatchlistDrawer'
 import { useAuthStore } from '@/store/authStore'
-import { useOddsFormat } from '@/store/oddsFormatStore'
+import { ODDS_FORMAT_OPTIONS, useOddsFormat, type OddsFormat } from '@/store/oddsFormatStore'
 import { useSubscription } from '@/hooks/useSubscription'
 import { SidebarNavContent } from './Sidebar'
 import { getPageTitle } from './navConfig'
@@ -100,40 +103,35 @@ export function Header({
           Live Feed
         </div>
 
-        {/* Odds format toggle: Decimal (EU) ↔ American (US) */}
-        <div
-          className="inline-flex shrink-0 items-center rounded-md border bg-muted/40 p-0.5 text-[11px] font-semibold"
-          role="group"
-          aria-label="Odds format"
-          title="Switch between Decimal (2.10) and American (+110) odds"
-        >
-          <button
-            type="button"
-            onClick={() => setOddsFormat('dec')}
-            aria-pressed={oddsFormat === 'dec'}
-            className={cn(
-              'rounded px-1.5 py-0.5 transition-colors',
-              oddsFormat === 'dec'
-                ? 'bg-background text-foreground shadow-2xs'
-                : 'text-muted-foreground hover:text-foreground',
-            )}
+        {/* Global odds format selector: DEC (EU) · HK (Asia) · MY (SE Asia) · UK · US */}
+        <Select value={oddsFormat} onValueChange={(v) => setOddsFormat(v as OddsFormat)}>
+          <SelectTrigger
+            size="sm"
+            aria-label="Odds format"
+            title="Switch odds format: Decimal (EU), Hong Kong (Asia), Malay (SE Asia), Fractional (UK), American (US)"
+            className="h-8 w-[84px] shrink-0 gap-1 border-border/80 bg-muted/40 px-2 text-xs font-semibold"
           >
-            DEC
-          </button>
-          <button
-            type="button"
-            onClick={() => setOddsFormat('us')}
-            aria-pressed={oddsFormat === 'us'}
-            className={cn(
-              'rounded px-1.5 py-0.5 transition-colors',
-              oddsFormat === 'us'
-                ? 'bg-background text-foreground shadow-2xs'
-                : 'text-muted-foreground hover:text-foreground',
-            )}
-          >
-            US
-          </button>
-        </div>
+            <Globe className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
+            <SelectValue placeholder="DEC">{oddsFormat.toUpperCase()}</SelectValue>
+          </SelectTrigger>
+          <SelectContent align="end" className="min-w-[235px]">
+            {ODDS_FORMAT_OPTIONS.map((opt) => (
+              <SelectItem key={opt.id} value={opt.id}>
+                <div className="flex w-full items-center justify-between gap-3 text-xs">
+                  <span className="flex items-center gap-2">
+                    <span className="inline-block w-7 font-mono font-bold text-primary">
+                      {opt.short}
+                    </span>
+                    <span className="text-foreground">{opt.label}</span>
+                  </span>
+                  <span className="font-mono text-[11px] text-muted-foreground">
+                    {opt.example}
+                  </span>
+                </div>
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
 
         {/* Watchlist (saved interesting matches) */}
         <WatchlistDrawer />

@@ -6,8 +6,9 @@
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { useQuery } from '@tanstack/react-query'
-import { Activity } from 'lucide-react'
+import { Activity, Clock } from 'lucide-react'
 import { getHeartbeat } from '@/lib/api'
+import { getLocalTimezoneLabel } from '@/lib/format'
 import { useIsClient } from '@/components/shared/LocalTime'
 
 function formatRelativeAgo(iso: string | undefined, nowMs: number): string {
@@ -41,6 +42,7 @@ export function LiveHeartbeatBar() {
   if (!data) return null
 
   const ago = isClient ? formatRelativeAgo(data.updatedAt, nowMs) : 'recently'
+  const tz = isClient ? getLocalTimezoneLabel() : null
 
   return (
     <div
@@ -70,6 +72,15 @@ export function LiveHeartbeatBar() {
         >
           <span>{data.droppingOddsCount.toLocaleString('en-US')} active odds drops</span>
         </Link>
+        {tz && (
+          <span
+            className="inline-flex items-center gap-1 sm:ml-auto text-muted-foreground"
+            title={`All kickoff times automatically match your local browser timezone (${tz})`}
+          >
+            <Clock className="h-3 w-3 text-emerald-500/80" />
+            Local time (<b className="text-foreground">{tz}</b>)
+          </span>
+        )}
       </div>
     </div>
   )
