@@ -482,6 +482,25 @@ def _entry(day: str, r: Dict[str, Any], live: Dict[str, Any], index, results_dir
     }
 
 
+def _masked_top_preview(day: str, idx: int, p: Dict[str, Any]) -> Dict[str, Any]:
+    """Server-side Glass Wall teaser for a locked TOP pick (no teams/picks/notes)."""
+    return {
+        'id': f'locked-top-{day}-{idx}',
+        'locked': True,
+        'date': day,
+        'sport': p.get('sport'),
+        'league': p.get('league'),
+        'grade': p.get('grade'),
+        'time': p.get('time'),
+        'kickoffUtc': p.get('kickoffUtc'),
+        'kickoff_utc': p.get('kickoffUtc'),
+        'publishedAt': p.get('publishedAt'),
+        'odds': p.get('odds2') or p.get('odds'),
+        'closingOdds': p.get('closingOdds'),
+        'clvPct': p.get('clvPct'),
+    }
+
+
 def _locked_view(p: Dict[str, Any], now: datetime) -> Optional[Dict[str, Any]]:
     """What a non-subscriber sees: None = hidden (pending); withdrawn before
     kick-off = status + reason without selection or prices."""
@@ -519,7 +538,8 @@ def _today_status(results_dir: str, day: str, remote: bool) -> Optional[Dict[str
             'updatedAt': raw.get('updatedAt')}
 def load_top(results_dir: str = RESULTS_DIR, store_path: str = STORE_PATH,
              is_subscriber: bool = False, remote: Optional[bool] = None,
-             now: Optional[datetime] = None) -> Dict[str, Any]:
+             now: Optional[datetime] = None,
+             free_preview: int = 0) -> Dict[str, Any]:
     """Every published TOP day, newest first, settled and paywalled.
 
     ``remote`` (default: only for the deployed results dir) reads the last
@@ -546,6 +566,7 @@ def load_top(results_dir: str = RESULTS_DIR, store_path: str = STORE_PATH,
     days: List[Dict[str, Any]] = []
     everything: List[Dict[str, Any]] = []
     by_sport: Dict[str, List[Dict[str, Any]]] = {}
+    remaining_free = max(0, int(free_preview)) if not is_subscriber else 0
 
     for day in sorted(days_all, reverse=True):
         raw = None
@@ -577,6 +598,8 @@ def load_top(results_dir: str = RESULTS_DIR, store_path: str = STORE_PATH,
                 continue
             live = live_raw.get(f"{r.get('sport')}|{r.get('match')}")
             entry = _entry(day, r, live if isinstance(live, dict) else {}, index, results_dir)
+            if r.get('vaultLocked'):
+                entry['vaultLocked'] = True
             try:
                 import odds_movement as om
                 h, a = _split_match(entry['match'])
@@ -590,16 +613,34 @@ def load_top(results_dir: str = RESULTS_DIR, store_path: str = STORE_PATH,
             by_sport.setdefault(entry['sport'], []).append(entry)
 
         # Paywall: an unsettled pick is the thing being sold.
+        # In free_preview mode, top N pending picks (with real match/pick) stay open
+        # across the newest days; remaining pending picks are masked server-side.
         visible = []
-        locked = 0
-        for p in picks:
-            v = p if is_subscriber else _locked_view(p, now)
-            if v is None:
-                locked += 1
-            else:
+        locked_previews: List[Dict[str, Any]] = []
+        locked_by_grade: Dict[str, int] = {'A': 0, 'B': 0, 'C': 0, 'all': 0}
+        for idx_p, p in enumerate(picks):
+            if is_subscriber:
+                v = dict(p, locked=False)
                 visible.append(v)
+                continue
+            v = _locked_view(p, now)
+            if v is not None:
+                visible.append(dict(v, locked=False))
+                continue
+            if remaining_free > 0 and not p.get('vaultLocked') and p.get('match') and p.get('pick'):
+                remaining_free -= 1
+                visible.append(dict(p, locked=False))
+                continue
+            locked_previews.append(_masked_top_preview(day, idx_p, p))
+            locked_by_grade['all'] += 1
+            gk = str(p.get('grade') or '').upper()
+            if gk in locked_by_grade:
+                locked_by_grade[gk] += 1
+
         days.append({'date': day, 'summary': _summary(picks),
-                     'picks': visible, 'locked': locked})
+                     'picks': visible, 'locked': locked_by_grade['all'],
+                     'lockedPreviews': locked_previews,
+                     'lockedByGrade': locked_by_grade})
 
     summary = _summary(everything)
     summary['bankroll'] = _bankroll(everything)
@@ -621,19 +662,6 @@ def load_top(results_dir: str = RESULTS_DIR, store_path: str = STORE_PATH,
             'bySport': {s: _summary(v) for s, v in sorted(g_sports.items(), key=lambda kv: -len(kv[1]))},
         }
 
-    # Attach locked count per grade on each day so filtered Grade tabs show exact locked counts
-    for day_obj in days:
-        day_str = day_obj['date']
-        day_all = [p for p in everything if p.get('date') == day_str]
-        lbg: Dict[str, int] = {'A': 0, 'B': 0, 'C': 0, 'all': day_obj['locked']}
-        if not is_subscriber:
-            for p in day_all:
-                if _locked_view(p, now) is None:
-                    g = str(p.get('grade') or '').upper()
-                    if g in lbg:
-                        lbg[g] += 1
-        day_obj['lockedByGrade'] = lbg
-
     # Also compute direct 2-tier Pro (Grade A) vs Free (Grade B+C) bankroll comparison
     pro_picks = [p for p in everything if str(p.get('grade') or '').upper() == 'A']
     free_picks = [p for p in everything if str(p.get('grade') or '').upper() in ('B', 'C')]
@@ -646,6 +674,7 @@ def load_top(results_dir: str = RESULTS_DIR, store_path: str = STORE_PATH,
         'free': {'summary': free_sum},
     }
 
+    used_free = (max(0, int(free_preview)) - remaining_free) if not is_subscriber else 0
     return {
         'days': days,
         'todayStatus': _today_status(results_dir, now.date().isoformat(), remote),
@@ -654,4 +683,6 @@ def load_top(results_dir: str = RESULTS_DIR, store_path: str = STORE_PATH,
         'byGrade': by_grade,
         'byPlan': by_plan,
         'isSubscriber': is_subscriber,
+        'freePreviewCount': used_free,
+        'totalLockedCount': sum(int(d.get('locked') or 0) for d in days),
     }

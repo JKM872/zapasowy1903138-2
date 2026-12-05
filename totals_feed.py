@@ -43,10 +43,12 @@ def _mask_pick(p: Dict[str, Any]) -> Dict[str, Any]:
         'league': p.get('league'),
         'time': p.get('time'),
         'kickoff': p.get('kickoff'),
+        'kickoff_utc': p.get('kickoff'),
         'market': p.get('market'),
         'line': p.get('line'),
         'grade': p.get('grade'),
         'bookmaker': p.get('bookmaker'),
+        'edgePct': p.get('edgePct'),
         'edgeBand': band,
         'locked': True,
     }
@@ -125,11 +127,14 @@ def load_totals(
     market: Optional[str] = None,
     date: Optional[str] = None,
     path: Path = DATA_PATH,
+    free_preview: Optional[int] = None,
 ) -> Dict[str, Any]:
     empty = {
         'isSubscriber': is_subscriber,
         'updatedAt': None,
         'days': [],
+        'freePreviewCount': 0,
+        'totalLockedCount': 0,
         'record': {
             'all': {'n': 0, 'won': 0, 'void': 0, 'hitPct': None, 'roiPct': None, 'profitUnits': None, 'avgOdds': None},
             'bySport': {}, 'byMarket': {}, 'byGrade': {},
@@ -139,6 +144,7 @@ def load_totals(
     if not raw:
         return empty
 
+    remaining_free = max(0, int(free_preview)) if free_preview is not None else None
     out_days: List[Dict[str, Any]] = []
     for d in raw.get('days') or []:
         if date and d.get('date') != date:
@@ -152,13 +158,31 @@ def load_totals(
             if market and market != 'all' and p.get('market') != market:
                 continue
             is_settled = bool((p.get('result') or {}).get('status'))
-            if not is_subscriber and not is_settled and str(p.get('grade') or '').upper() == 'A':
+            if is_subscriber or is_settled:
+                out_picks.append(dict(p, locked=False))
+                continue
+
+            if remaining_free is not None:
+                # Server-side Glass Wall mode: top N pending picks (with real team names)
+                # stay unlocked for guests; all remaining pending picks become masked
+                # teaser objects containing zero team names, picks, or odds.
+                can_unlock = (
+                    remaining_free > 0
+                    and not p.get('vaultLocked')
+                    and bool(p.get('home'))
+                    and bool(p.get('away'))
+                )
+                if can_unlock:
+                    remaining_free -= 1
+                    out_picks.append(dict(_apply_free_coverage_preview(p), locked=False))
+                else:
+                    out_picks.append(_mask_pick(p))
+                    locked_n += 1
+            elif str(p.get('grade') or '').upper() == 'A':
                 out_picks.append(_mask_pick(p))
                 locked_n += 1
-            elif not is_subscriber and not is_settled:
-                out_picks.append(dict(_apply_free_coverage_preview(p), locked=False))
             else:
-                out_picks.append(dict(p, locked=False))
+                out_picks.append(dict(_apply_free_coverage_preview(p), locked=False))
         out_days.append({
             'date': d.get('date'),
             'generatedAt': d.get('generatedAt'),
@@ -167,9 +191,12 @@ def load_totals(
             'picks': out_picks,
         })
 
+    used_free = (max(0, int(free_preview)) - (remaining_free or 0)) if free_preview is not None and not is_subscriber else 0
     return {
         'isSubscriber': is_subscriber,
         'updatedAt': raw.get('updatedAt'),
         'days': out_days,
+        'freePreviewCount': used_free,
+        'totalLockedCount': sum(int(d.get('locked') or 0) for d in out_days),
         'record': raw.get('record') or empty['record'],
     }

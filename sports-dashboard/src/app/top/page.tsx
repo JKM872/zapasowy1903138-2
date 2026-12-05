@@ -15,7 +15,10 @@ import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import { getSportConfig } from '@/lib/constants'
 import { SportIcon } from '@/components/shared/SportIcon'
-import { formatOdds } from '@/lib/format'
+import { LocalTime } from '@/components/shared/LocalTime'
+import { GlassWall } from '@/components/shared/GlassWall'
+import { ProofBar } from '@/components/shared/ProofBar'
+import { useOddsFormat } from '@/store/oddsFormatStore'
 import {
   getTopPicks, teamHref, topKickoff, topStatus, topTodayLine, topWithdrawn,
   type TopGradeBucket, type TopPick, type TopSummary,
@@ -360,6 +363,7 @@ function TopWatchButton({ pick, date }: { pick: TopPick; date: string }) {
 }
 
 export default function TopPage() {
+  const { fmtOdds } = useOddsFormat()
   const { data, isLoading, isError } = useQuery({
     queryKey: ['top-picks'],
     queryFn: getTopPicks,
@@ -500,69 +504,86 @@ export default function TopPage() {
           )}
           <WithdrawnList days={filteredDays} totals={topWithdrawn(activeSummary)} />
 
-          {filteredDays.map(day => (
-            <Card key={day.date}>
-              <CardHeader className="pb-2">
-                <CardTitle className="flex flex-wrap items-baseline justify-between gap-2 text-base">
-                  <span>{day.date}</span>
-                  <span className="text-sm font-normal text-muted-foreground">
-                    {effectiveGrade === 'all' ? day.summary.won : day.filteredWon}/
-                    {effectiveGrade === 'all' ? day.summary.settled : day.filteredSettled} won · ROI{' '}
-                    {fmtPct(day.filteredRoi, true)}
-                  </span>
-                </CardTitle>
-                {day.summary.pending > 0 && effectiveGrade === 'all' && (
-                  <CardDescription>{day.summary.pending} picks awaiting settlement</CardDescription>
-                )}
-              </CardHeader>
-              <CardContent className="space-y-2">
-                {day.picks.length > 0 && (
-                  <ul className="divide-y">
-                    {day.picks.map((p, i) => (
-                      <li key={`${p.match}-${i}`} className="flex flex-wrap items-center gap-x-3 gap-y-1 py-2 text-sm">
-                        <TopWatchButton pick={p} date={day.date} />
-                        <SportIcon sport={p.sport} className="h-4 w-4 shrink-0" />
-                        <span className="w-12 tabular-nums text-muted-foreground">{topKickoff(p)}</span>
-                        <span className="min-w-0 flex-1">
-                          <MatchTeams match={p.match} sport={p.sport} homeMedia={p.homeMedia} awayMedia={p.awayMedia} />
-                          {p.league && <span className="ml-2 text-xs text-muted-foreground">{p.league}</span>}
-                        </span>
-                        {p.selectionLocked || !p.pick ? (
-                          <span className="flex items-center gap-1 text-muted-foreground">
-                            <Lock className="h-3.5 w-3.5" /> Selection hidden until kick-off
-                          </span>
-                        ) : (
-                          <>
-                            <span>Pick: <b>{p.pick}</b></span>
-                            {p.oddsMarket === '2way_equiv' && p.odds2 ? (
-                              <span className="tabular-nums">@ {formatOdds(p.odds2)} <span className="text-xs text-muted-foreground">incl. OT ({p.odds ? formatOdds(p.odds) : '—'} 3-way)</span></span>
-                            ) : (
-                              <span className="tabular-nums">@ {p.odds ? formatOdds(p.odds) : '—'}</span>
-                            )}
-                          </>
-                        )}
-                        {p.grade && <Badge variant={p.grade === 'A' ? 'default' : 'secondary'}>{p.grade}</Badge>}
-                        {p.result?.score && <span className="tabular-nums text-muted-foreground">{p.result.score}</span>}
-                        <StatusBadge pick={p} />
-                        <TopPickDetails pick={p} />
-                      </li>
-                    ))}
-                  </ul>
-                )}
-                {day.locked > 0 && (
-                  <div className="flex flex-wrap items-center justify-between gap-3 rounded-md border border-dashed border-primary/40 bg-primary/[0.03] p-3">
-                    <span className="flex items-center gap-2 text-sm">
-                      <Lock className="h-4 w-4 text-primary" />
-                      {day.locked} {effectiveGrade === 'all' ? 'Top' : `Grade ${effectiveGrade}`} pick{day.locked === 1 ? '' : 's'} before kick-off — unlock in Pickly Pro
+          <ProofBar />
+
+          {filteredDays.map(day => {
+            const lockedList = (day.lockedPreviews ?? []).filter(
+              lp => effectiveGrade === 'all' || (lp.grade || '').toUpperCase() === effectiveGrade,
+            )
+            return (
+              <Card key={day.date}>
+                <CardHeader className="pb-2">
+                  <CardTitle className="flex flex-wrap items-baseline justify-between gap-2 text-base">
+                    <span>{day.date}</span>
+                    <span className="text-sm font-normal text-muted-foreground">
+                      {effectiveGrade === 'all' ? day.summary.won : day.filteredWon}/
+                      {effectiveGrade === 'all' ? day.summary.settled : day.filteredSettled} won · ROI{' '}
+                      {fmtPct(day.filteredRoi, true)}
                     </span>
-                    <Button asChild size="sm">
-                      <Link href="/pricing"><Crown className="mr-1.5 h-4 w-4" /> Unlock ($6.99/wk)</Link>
-                    </Button>
-                  </div>
-                )}
-              </CardContent>
-            </Card>
-          ))}
+                  </CardTitle>
+                  {day.summary.pending > 0 && effectiveGrade === 'all' && (
+                    <CardDescription>{day.summary.pending} picks awaiting settlement</CardDescription>
+                  )}
+                </CardHeader>
+                <CardContent className="space-y-3">
+                  {day.picks.length > 0 && (
+                    <ul className="divide-y">
+                      {day.picks.map((p, i) => (
+                        <li key={`${p.match}-${i}`} className="flex flex-wrap items-center gap-x-3 gap-y-1 py-2 text-sm">
+                          <TopWatchButton pick={p} date={day.date} />
+                          <SportIcon sport={p.sport} className="h-4 w-4 shrink-0" />
+                          <LocalTime date={day.date} time={p.time} iso={p.kickoffUtc} className="w-12 text-muted-foreground" />
+                          <span className="min-w-0 flex-1">
+                            <MatchTeams match={p.match} sport={p.sport} homeMedia={p.homeMedia} awayMedia={p.awayMedia} />
+                            {p.league && <span className="ml-2 text-xs text-muted-foreground">{p.league}</span>}
+                          </span>
+                          {p.selectionLocked || !p.pick ? (
+                            <span className="flex items-center gap-1 text-muted-foreground">
+                              <Lock className="h-3.5 w-3.5" /> Selection hidden until kick-off
+                            </span>
+                          ) : (
+                            <>
+                              <span>Pick: <b>{p.pick}</b></span>
+                              {p.oddsMarket === '2way_equiv' && p.odds2 ? (
+                                <span className="tabular-nums">@ {fmtOdds(p.odds2)} <span className="text-xs text-muted-foreground">incl. OT ({p.odds ? fmtOdds(p.odds) : '—'} 3-way)</span></span>
+                              ) : (
+                                <span className="tabular-nums">@ {p.odds ? fmtOdds(p.odds) : '—'}</span>
+                              )}
+                            </>
+                          )}
+                          {(p.publishedAt || p.closingOdds) && !p.selectionLocked && (
+                            <span className="font-mono text-[11px] tabular-nums text-muted-foreground">
+                              Detected at <LocalTime date={day.date} iso={p.publishedAt} /> @ {fmtOdds(p.odds2 ?? p.odds)} → {fmtOdds(p.closingOdds ?? p.bestOdds ?? p.odds2 ?? p.odds)}
+                            </span>
+                          )}
+                          {p.grade && <Badge variant={p.grade === 'A' ? 'default' : 'secondary'}>{p.grade}</Badge>}
+                          {p.result?.score && <span className="tabular-nums text-muted-foreground">{p.result.score}</span>}
+                          <StatusBadge pick={p} />
+                          <TopPickDetails pick={p} />
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                  {day.locked > 0 && (
+                    <GlassWall
+                      items={lockedList.map((lp, idx) => ({
+                        id: lp.id || `top-locked-${day.date}-${idx}`,
+                        sport: lp.sport,
+                        league: lp.league,
+                        date: lp.date,
+                        time: lp.time,
+                        kickoffUtc: lp.kickoffUtc ?? lp.kickoff_utc,
+                        grade: lp.grade,
+                        odds: lp.odds,
+                      }))}
+                      totalLockedCount={day.locked}
+                      freeShownCount={data.freePreviewCount ?? 3}
+                    />
+                  )}
+                </CardContent>
+              </Card>
+            )
+          })}
         </>
       )}
     </div>

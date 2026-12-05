@@ -14,7 +14,8 @@ import {
   Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger,
 } from '@/components/ui/sheet'
 import { SportIcon } from '@/components/shared/SportIcon'
-import { formatOdds } from '@/lib/format'
+import { LocalTime } from '@/components/shared/LocalTime'
+import { useOddsFormat } from '@/store/oddsFormatStore'
 import { teamHref } from '@/lib/api'
 import { useWatchlistStore, type WatchlistItem } from '@/store/watchlistStore'
 import { useAuthStore } from '@/store/authStore'
@@ -23,6 +24,7 @@ import { AuthDialog } from '@/components/auth/AuthDialog'
 
 export function WatchlistDrawer() {
   const { items, remove, updateNote, clear } = useWatchlistStore()
+  const { fmtOdds } = useOddsFormat()
   const user = useAuthStore((s) => s.user)
   const createBet = useCreateBet()
   const [open, setOpen] = useState(false)
@@ -118,7 +120,9 @@ export function WatchlistDrawer() {
                       <SportIcon sport={item.sport} colored className="h-3.5 w-3.5 shrink-0" />
                       <span className="truncate">{item.league || item.sport}</span>
                       <span>·</span>
-                      <span className="shrink-0 tabular-nums">{item.date}{item.time ? ` ${item.time}` : ''}</span>
+                      <span className="shrink-0 tabular-nums">
+                        {item.date}{item.time ? <> <LocalTime date={item.date} time={item.time} /></> : ''}
+                      </span>
                     </div>
                     <Button
                       variant="ghost"
@@ -159,13 +163,13 @@ export function WatchlistDrawer() {
                     <div className="flex flex-wrap items-center gap-1.5 tabular-nums text-[11px] text-muted-foreground">
                       {item.pickLabel ? (
                         <Badge variant="outline" className="font-mono text-[10px] h-5">
-                          {item.pickLabel}{item.pickOdds ? ` @ ${formatOdds(item.pickOdds)}` : ''}
+                          {item.pickLabel}{item.pickOdds ? ` @ ${fmtOdds(item.pickOdds)}` : ''}
                         </Badge>
                       ) : item.odds && (item.odds.home || item.odds.away) ? (
                         <span>
-                          1: <b className="text-foreground">{item.odds.home ? formatOdds(item.odds.home) : '—'}</b>
-                          {item.odds.draw != null && <> · X: <b className="text-foreground">{formatOdds(item.odds.draw)}</b></>}
-                          {' '}· 2: <b className="text-foreground">{item.odds.away ? formatOdds(item.odds.away) : '—'}</b>
+                          1: <b className="text-foreground">{item.odds.home ? fmtOdds(item.odds.home) : '—'}</b>
+                          {item.odds.draw != null && <> · X: <b className="text-foreground">{fmtOdds(item.odds.draw)}</b></>}
+                          {' '}· 2: <b className="text-foreground">{item.odds.away ? fmtOdds(item.odds.away) : '—'}</b>
                         </span>
                       ) : null}
                     </div>

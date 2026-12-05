@@ -6,6 +6,7 @@
 import { useSyncExternalStore, type ReactNode } from 'react'
 import { Sidebar } from './Sidebar'
 import { Header } from './Header'
+import { LiveHeartbeatBar } from './LiveHeartbeatBar'
 import { Footer } from './Footer'
 
 const STORAGE_KEY = 'pickly-sidebar-collapsed'
@@ -54,6 +55,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       <Sidebar collapsed={collapsed} onToggle={toggleSidebar} />
       <div className="flex min-w-0 flex-1 flex-col">
         <Header collapsed={collapsed} onToggleSidebar={toggleSidebar} />
+        <LiveHeartbeatBar />
         <main className="min-w-0 flex-1">{children}</main>
         <Footer />
       </div>

@@ -403,6 +403,12 @@ export interface DroppingOddsEvent {
   forebetProbability: number | null
   enrichmentStatus: string
   scrapedAt: string
+  detectedAt?: string | null
+  kickoffUtc?: string | null
+  kickoff_utc?: string | null
+  /** True for server-masked Glass Wall teaser rows (#4..N on live dates). */
+  locked?: boolean
+  drop_pct?: number | null
   /** True for sharp moves (>=10% drop or historically profitable segment). */
   smartMoney?: boolean
   /** True when live Smart Money event details are reserved for Pro subscribers. */
@@ -430,6 +436,8 @@ export interface DropVerdict {
 
 export interface DroppingOddsResponse {
   isSubscriber?: boolean
+  freePreviewCount?: number
+  lockedCount?: number
   smartMoneyLockedCount?: number
   comparison?: { with: number; against: number; no_pick: number }
   date: string | null
@@ -585,11 +593,28 @@ export function topStatus(p: TopPick): string {
   return p.status ?? p.result?.status ?? 'pending'
 }
 
+export interface TopLockedPreview {
+  id: string
+  locked: true
+  date: string
+  sport: string
+  league?: string
+  grade?: string
+  time?: string
+  kickoffUtc?: string | null
+  kickoff_utc?: string | null
+  publishedAt?: string | null
+  odds?: number | null
+  closingOdds?: number | null
+  clvPct?: number | null
+}
+
 export interface TopDay {
   date: string
   summary: TopSummary
   picks: TopPick[]
   locked: number
+  lockedPreviews?: TopLockedPreview[]
   lockedByGrade?: Record<string, number>
 }
 
@@ -622,6 +647,8 @@ export function topTodayLine(t?: TopTodayStatus | null): string | null {
 }
 export interface TopResponse {
   isSubscriber: boolean
+  freePreviewCount?: number
+  totalLockedCount?: number
   todayStatus?: TopTodayStatus | null
   summary: TopSummary
   bySport: Record<string, TopSummary>
@@ -805,6 +832,8 @@ export interface WeekendResponse {
   stakePct: number
   maxLegs: number
   isSubscriber: boolean
+  freePreviewCount?: number
+  totalLockedCount?: number
 }
 
 export async function getWeekendSlip(): Promise<WeekendResponse> {
@@ -1004,6 +1033,8 @@ export interface TotalsDay {
 
 export interface TotalsResponse {
   isSubscriber: boolean
+  freePreviewCount?: number
+  totalLockedCount?: number
   updatedAt: string | null
   days: TotalsDay[]
   record: {
@@ -1136,4 +1167,74 @@ export async function getArticles(params?: {
 
 export async function getArticleBySlug(slug: string): Promise<EditorialArticle> {
   return fetchApi<EditorialArticle>(`/api/articles/${encodeURIComponent(slug)}`)
+}
+
+// ---------------------------------------------------------------------------
+// Global Live Heartbeat + 7-Day Automated Proof Bar
+// ---------------------------------------------------------------------------
+
+export interface HeartbeatResponse {
+  status: string
+  updatedAt: string
+  latestDate: string | null
+  matchCount: number
+  sportCount: number
+  sports?: string[]
+  droppingOddsCount: number
+}
+
+export async function getHeartbeat(): Promise<HeartbeatResponse> {
+  return fetchApi<HeartbeatResponse>('/api/heartbeat', { auth: false })
+}
+
+export interface ProofLogEntry {
+  id: string
+  date: string
+  sport: string
+  league: string
+  match: string
+  side: string
+  detectedAt: string
+  detectedOdds: number | null
+  currentOrCloseOdds: number | null
+  dropPct: number | null
+  clvPct: number | null
+  status: string
+  score?: string | null
+  source: string
+}
+
+export interface BiggestCatch {
+  openOdds: number
+  currentOdds: number
+  dropPct: number
+  sport: string
+  league: string
+  match: string
+  side: string
+  detectedAt: string
+  kickoffUtc?: string | null
+  hoursBeforeKickoff?: number | null
+}
+
+export interface ProofBarResponse {
+  windowDays: number
+  since?: string
+  until?: string
+  generatedAt?: string
+  avgClvBeatPct: number | null
+  clvBasis: 'pinnacle_close' | 'market_move' | 'none'
+  biggestCatch: BiggestCatch | null
+  totalSignalsLogged: number
+  topSignalsCount?: number
+  droppingSignalsCount?: number
+  totalsSignalsCount?: number
+  settledCount?: number
+  wonCount?: number
+  lostCount?: number
+  log: ProofLogEntry[]
+}
+
+export async function getProofBar(): Promise<ProofBarResponse> {
+  return fetchApi<ProofBarResponse>('/api/proof-bar', { auth: false })
 }

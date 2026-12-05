@@ -11,6 +11,7 @@ import { History, Loader2, TriangleAlert } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { FormTimeline } from '@/components/charts/FormTimeline'
 import { EntityAvatar } from '@/components/match/SideAvatar'
+import { useOddsFormat } from '@/store/oddsFormatStore'
 import { getTeamHistory, teamHref, type TeamHistory, type TeamRecord } from '@/lib/api'
 
 const RESULT_CLS: Record<string, string> = {
@@ -39,6 +40,7 @@ function RecordLine({ label, r }: { label: string; r: TeamRecord }) {
 }
 
 function HistoryBody({ data, compact }: { data: TeamHistory; compact?: boolean }) {
+  const { fmtOdds } = useOddsFormat()
   const op = data.ourPicks
   return (
     <div className="space-y-3">
@@ -104,7 +106,7 @@ function HistoryBody({ data, compact }: { data: TeamHistory; compact?: boolean }
                   <li key={`${p.date}-${i}`} className="flex flex-wrap gap-x-2">
                     <span className="tabular-nums text-muted-foreground">{p.date}</span>
                     <span>{p.match}</span>
-                    {p.pick ? <span>Pick: <b>{p.pick}</b>{p.odds ? ` @ ${p.odds.toFixed(2)}` : ''}</span>
+                    {p.pick ? <span>Pick: <b>{p.pick}</b>{p.odds ? ` @ ${fmtOdds(p.odds)}` : ''}</span>
                       : <span className="text-muted-foreground">Selection hidden until kick-off</span>}
                     <span className="text-muted-foreground">{STATUS_LABEL[p.status] ?? p.status}</span>
                   </li>

@@ -6,7 +6,7 @@
 import { useState } from 'react'
 import Link from 'next/link'
 import { useQuery } from '@tanstack/react-query'
-import { Crown, Flame, Loader2, Lock, TrendingDown, TriangleAlert } from 'lucide-react'
+import { Crown, Flame, Loader2, TrendingDown, TriangleAlert } from 'lucide-react'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -16,9 +16,12 @@ import {
 import { cn } from '@/lib/utils'
 import { getSportConfig, PREDICTION_LABELS } from '@/lib/constants'
 import { SportIcon } from '@/components/shared/SportIcon'
+import { LocalTime } from '@/components/shared/LocalTime'
+import { GlassWall } from '@/components/shared/GlassWall'
+import { ProofBar } from '@/components/shared/ProofBar'
 import { FormTimeline } from '@/components/charts/FormTimeline'
 import { EntityAvatar } from '@/components/match/SideAvatar'
-import { formatOdds } from '@/lib/format'
+import { useOddsFormat } from '@/store/oddsFormatStore'
 import { getDroppingOdds, type DroppingOddsEvent, type DropVerdict } from '@/lib/api'
 
 export default function DroppingOddsPage() {
@@ -50,7 +53,9 @@ export default function DroppingOddsPage() {
         ? allEvents.filter(e => e.verdict?.verdict === 'warto')
         : allEvents
   const summary = data?.summary
-  const smartLockedCount = data?.smartMoneyLockedCount ?? 0
+  const smartLockedCount = data?.lockedCount ?? data?.smartMoneyLockedCount ?? 0
+  const unlockedEvents = events.filter(e => !e.locked && !e.smartMoneyLocked)
+  const lockedEvents = events.filter(e => e.locked || e.smartMoneyLocked)
   const sportEntries = Object.entries(data?.sportCounts ?? {})
     .sort((a, b) => b[1] - a[1])
 
@@ -270,23 +275,43 @@ export default function DroppingOddsPage() {
       )}
 
       {events.length > 0 && (
-        <Card>
-          <CardHeader>
-            <CardTitle>
-              {compare ? 'Drops on matches we picked' : onlyWorth ? 'Drops in profitable segments' : 'All drops'}
-            </CardTitle>
-            <CardDescription>
-              {onlyWorth
-                ? 'History, not a guarantee. Each event shows how many moves the rating is based on.'
-                : 'Largest move first. Data from three runs a day; we show the latest reading for each event.'}
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-2">
-            {events.map(e => (
-              <DropRow key={`${e.matchId}-${e.outcome}`} event={e} />
-            ))}
-          </CardContent>
-        </Card>
+        <div className="space-y-4">
+          <ProofBar />
+          <Card>
+            <CardHeader>
+              <CardTitle>
+                {compare ? 'Drops on matches we picked' : onlyWorth ? 'Drops in profitable segments' : 'All drops'}
+              </CardTitle>
+              <CardDescription>
+                {onlyWorth
+                  ? 'History, not a guarantee. Each event shows how many moves the rating is based on.'
+                  : 'Largest move first. Top 3 daily moves open free; full live scanner updates automatically before kick-off.'}
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-2">
+              {unlockedEvents.map(e => (
+                <DropRow key={`${e.matchId}-${e.outcome}`} event={e} />
+              ))}
+              {lockedEvents.length > 0 && !data?.isSubscriber && (
+                <GlassWall
+                  items={lockedEvents.map((e, i) => ({
+                    id: String(e.matchId || `drop-locked-${i}`),
+                    sport: e.sport,
+                    league: e.league,
+                    date: data?.date ?? e.eventDate,
+                    time: e.eventTime,
+                    kickoffUtc: e.kickoffUtc ?? e.kickoff_utc,
+                    dropPct: e.dropPct,
+                    openOdds: e.openOdds,
+                    currentOdds: e.currentOdds,
+                  }))}
+                  totalLockedCount={smartLockedCount || lockedEvents.length}
+                  freeShownCount={data?.freePreviewCount ?? Math.min(3, unlockedEvents.length)}
+                />
+              )}
+            </CardContent>
+          </Card>
+        </div>
       )}
     </div>
   )
@@ -373,47 +398,17 @@ function OurPickLine({ event: e }: { event: DroppingOddsEvent }) {
 
 
 function DropRow({ event: e }: { event: DroppingOddsEvent }) {
+  const { fmtOdds } = useOddsFormat()
   const drop = e.dropPct ?? 0
   // 20% is where the archive thins out, so it is the line worth marking.
   const severe = drop >= 20
   const hasAnalysis = (e.homeForm?.length ?? 0) > 0 || e.h2hCount != null
 
-  if (e.smartMoneyLocked) {
-    return (
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-md border border-dashed border-amber-500/40 bg-amber-500/[0.04] p-3">
-        <div className="flex min-w-0 flex-wrap items-center gap-2">
-          <SportIcon sport={e.sport} colored className="h-4 w-4 shrink-0" />
-          <span className="text-[11px] tabular-nums text-muted-foreground">{e.eventTime}</span>
-          <Badge variant="outline" className="gap-1 border-amber-500/40 bg-amber-500/10 text-[10px] font-semibold text-amber-500">
-            <Flame className="h-3 w-3" /> Smart Money Alert
-          </Badge>
-          {e.league && (
-            <span className="truncate text-xs text-muted-foreground">{e.league}</span>
-          )}
-          <span className="font-mono text-xs tabular-nums text-muted-foreground">
-            {formatOdds(e.openOdds)} → <b className="text-foreground">{formatOdds(e.currentOdds)}</b>
-          </span>
-          <Badge className={cn('gap-0.5 text-[10px] font-bold tabular-nums', severe ? 'bg-rose-500 text-white' : 'bg-amber-500 text-black')}>
-            <TrendingDown className="h-2.5 w-2.5" />
-            {drop.toFixed(0)}%
-          </Badge>
-        </div>
-        <Button asChild size="sm" variant="outline" className="h-7 gap-1 border-amber-500/40 px-2.5 text-xs text-amber-500 hover:bg-amber-500/10">
-          <Link href="/pricing">
-            <Lock className="h-3 w-3" /> Unlock in Pro
-          </Link>
-        </Button>
-      </div>
-    )
-  }
-
   return (
     <div className={cn('rounded-md border bg-panel p-3 transition-colors', e.smartMoney ? 'border-amber-500/35' : 'border-border')}>
       <div className="flex flex-wrap items-center gap-2">
         <SportIcon sport={e.sport} colored className="h-4 w-4" />
-        <span className="text-[11px] tabular-nums text-muted-foreground">
-          {e.eventTime}
-        </span>
+        <LocalTime date={e.eventDate} time={e.eventTime} iso={e.kickoffUtc ?? e.kickoff_utc} className="text-[11px] text-muted-foreground" />
         {e.smartMoney && (
           <Badge variant="outline" className="gap-0.5 border-amber-500/40 bg-amber-500/10 px-1.5 py-0 text-[9px] font-semibold text-amber-500">
             <Flame className="h-2.5 w-2.5" /> Smart Money
@@ -439,8 +434,8 @@ function DropRow({ event: e }: { event: DroppingOddsEvent }) {
         </Badge>
 
         <span className="shrink-0 font-mono text-xs tabular-nums text-muted-foreground">
-          {formatOdds(e.openOdds)} → <span className="font-bold text-foreground">
-            {formatOdds(e.currentOdds)}
+          {fmtOdds(e.openOdds)} → <span className="font-bold text-foreground">
+            {fmtOdds(e.currentOdds)}
           </span>
         </span>
 
@@ -451,13 +446,18 @@ function DropRow({ event: e }: { event: DroppingOddsEvent }) {
           )}
         >
           <TrendingDown className="h-2.5 w-2.5" />
-          {drop.toFixed(0)}%
+          -{Math.abs(drop).toFixed(1)}%
         </Badge>
       </div>
 
-      {e.league && (
-        <p className="mt-1 truncate text-[10px] text-muted-foreground">{e.league}</p>
-      )}
+      <div className="mt-1 flex flex-wrap items-center justify-between gap-2 text-[10px] text-muted-foreground">
+        <span className="truncate">{e.league}</span>
+        {(e.detectedAt || e.scrapedAt) && (
+          <span className="font-mono tabular-nums">
+            Detected at <LocalTime date={e.eventDate} iso={e.detectedAt || e.scrapedAt} /> @ {fmtOdds(e.openOdds)} → Current / Close <b className="text-foreground">{fmtOdds(e.currentOdds)}</b>
+          </span>
+        )}
+      </div>
 
       {e.verdict && <VerdictLine verdict={e.verdict} />}
       <OurPickLine event={e} />

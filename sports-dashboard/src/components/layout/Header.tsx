@@ -17,6 +17,7 @@ import { AuthDialog } from '@/components/auth/AuthDialog'
 import { PicklyLogo } from '@/components/shared/PicklyLogo'
 import { WatchlistDrawer } from '@/components/shared/WatchlistDrawer'
 import { useAuthStore } from '@/store/authStore'
+import { useOddsFormat } from '@/store/oddsFormatStore'
 import { useSubscription } from '@/hooks/useSubscription'
 import { SidebarNavContent } from './Sidebar'
 import { getPageTitle } from './navConfig'
@@ -32,6 +33,7 @@ export function Header({
   const { theme, setTheme } = useTheme()
   const { user, init, signOut } = useAuthStore()
   const { isSubscriber } = useSubscription()
+  const { format: oddsFormat, setFormat: setOddsFormat } = useOddsFormat()
   const [authOpen, setAuthOpen] = useState(false)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
 
@@ -96,6 +98,41 @@ export function Header({
         >
           <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-500" />
           Live Feed
+        </div>
+
+        {/* Odds format toggle: Decimal (EU) ↔ American (US) */}
+        <div
+          className="inline-flex shrink-0 items-center rounded-md border bg-muted/40 p-0.5 text-[11px] font-semibold"
+          role="group"
+          aria-label="Odds format"
+          title="Switch between Decimal (2.10) and American (+110) odds"
+        >
+          <button
+            type="button"
+            onClick={() => setOddsFormat('dec')}
+            aria-pressed={oddsFormat === 'dec'}
+            className={cn(
+              'rounded px-1.5 py-0.5 transition-colors',
+              oddsFormat === 'dec'
+                ? 'bg-background text-foreground shadow-2xs'
+                : 'text-muted-foreground hover:text-foreground',
+            )}
+          >
+            DEC
+          </button>
+          <button
+            type="button"
+            onClick={() => setOddsFormat('us')}
+            aria-pressed={oddsFormat === 'us'}
+            className={cn(
+              'rounded px-1.5 py-0.5 transition-colors',
+              oddsFormat === 'us'
+                ? 'bg-background text-foreground shadow-2xs'
+                : 'text-muted-foreground hover:text-foreground',
+            )}
+          >
+            US
+          </button>
         </div>
 
         {/* Watchlist (saved interesting matches) */}

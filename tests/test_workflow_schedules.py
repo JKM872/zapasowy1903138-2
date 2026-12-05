@@ -48,3 +48,17 @@ def test_no_secrets_in_if_expressions():
             assert not re.search(r'^\s*if:.*\bsecrets\.', line), (
                 f'{os.path.basename(path)}:{i} uses secrets.* inside if: (causes GitHub startup failure)'
             )
+
+
+def test_git_add_does_not_mix_vault_with_non_vault_outputs():
+    """Missing vault/ pathspec makes `git add a vault/b` exit 128 and stage nothing."""
+    for path in FILES:
+        text, _ = _load(path)
+        for i, line in enumerate(text.splitlines(), 1):
+            stripped = line.strip()
+            if stripped.startswith('git add ') and 'vault/' in stripped:
+                tokens = stripped.split()
+                non_vault = [t for t in tokens[2:] if not t.startswith('-') and 'vault/' not in t and not t.startswith('2>') and t not in ('||', 'true')]
+                assert not non_vault, (
+                    f'{os.path.basename(path)}:{i} mixes vault/ pathspec with {non_vault} in single git add'
+                )

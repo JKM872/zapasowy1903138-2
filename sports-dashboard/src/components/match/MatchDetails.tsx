@@ -20,7 +20,8 @@ import { cn } from '@/lib/utils'
 import { PREDICTION_COLORS, PREDICTION_LABELS, SHOW_FAN_VOTE, getSportConfig } from '@/lib/constants'
 import { SportIcon } from '@/components/shared/SportIcon'
 import { MatchComments } from './MatchComments'
-import { formatOdds, formatPct, formatVotes } from '@/lib/format'
+import { formatPct, formatVotes } from '@/lib/format'
+import { useOddsFormat } from '@/store/oddsFormatStore'
 import { normalizeOutcome } from '@/lib/probability'
 import { RecommendationBadge } from './RecommendationBadge'
 import { MatchHeaderHero } from './MatchHeaderHero'
@@ -592,13 +593,14 @@ function StatBox({ label, value }: { label: string; value: React.ReactNode }) {
 }
 
 function OddsBox({ label, value, highlighted }: { label: string; value: number | null; highlighted?: boolean }) {
+  const { fmtOdds } = useOddsFormat()
   return (
     <div className={cn(
       'text-center rounded-lg border p-3 transition-colors',
       highlighted && 'border-primary/40 bg-primary/5',
     )}>
       <p className="text-[10px] text-muted-foreground mb-1">{label}</p>
-      <p className="text-xl font-bold tabular-nums">{formatOdds(value)}</p>
+      <p className="text-xl font-bold tabular-nums">{fmtOdds(value)}</p>
     </div>
   )
 }

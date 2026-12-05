@@ -73,7 +73,9 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add -f outputs/totals_btts.json outputs/vault/totals_btts.enc outputs/lineups_latest.json outputs/media_cache.json 2>/dev/null || true
+          for p in outputs/totals_btts.json outputs/vault/totals_btts.enc outputs/lineups_latest.json outputs/media_cache.json; do
+            [ -e "$p" ] && git add -f "$p"
+          done
           if git diff --cached --quiet; then
             echo "No totals/BTTS changes to commit."
             exit 0

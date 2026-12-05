@@ -9,7 +9,9 @@ import { Badge } from '@/components/ui/badge'
 import { cn } from '@/lib/utils'
 import { PREDICTION_COLORS } from '@/lib/constants'
 import { SportIcon } from '@/components/shared/SportIcon'
-import { formatMatchTime, formatOdds, formatPct } from '@/lib/format'
+import { formatPct } from '@/lib/format'
+import { LocalTime } from '@/components/shared/LocalTime'
+import { useOddsFormat } from '@/store/oddsFormatStore'
 import { RecommendationBadge } from './RecommendationBadge'
 import { LiveScoreBadge } from './LiveScoreBadge'
 import { SideAvatar } from './SideAvatar'
@@ -25,6 +27,7 @@ interface Props {
 }
 
 export function MatchCard({ match, liveScore, onSelect }: Props) {
+  const { fmtOdds } = useOddsFormat()
   const conf = match.aiPrediction?.compositeConfidence ?? match.gemini?.confidence ?? match.scoring?.confidence ?? match.confidence ?? match.forebet?.probability ?? 0
   const recommendation = match.gemini?.recommendation
   const isHighPick = recommendation === 'HIGH'
@@ -61,7 +64,7 @@ export function MatchCard({ match, liveScore, onSelect }: Props) {
           {!liveScore && (
             <span className="flex items-center gap-0.5 text-[11px] text-muted-foreground tabular-nums">
               <Clock className="h-3 w-3" />
-              {formatMatchTime(match.time)}
+              <LocalTime date={match.date} time={match.time} />
             </span>
           )}
         </div>
@@ -129,7 +132,7 @@ export function MatchCard({ match, liveScore, onSelect }: Props) {
               'bg-muted text-[10px] font-mono font-medium tabular-nums',
               forebetPred === '1' && 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-400',
             )}>
-              {formatOdds(match.odds.home)}
+              {fmtOdds(match.odds.home)}
             </span>
             {match.odds.draw != null && (
               <span className={cn(
@@ -137,7 +140,7 @@ export function MatchCard({ match, liveScore, onSelect }: Props) {
                 'bg-muted text-[10px] font-mono font-medium tabular-nums',
                 forebetPred === 'X' && 'bg-amber-500/15 text-amber-700 dark:text-amber-400',
               )}>
-                {formatOdds(match.odds.draw)}
+                {fmtOdds(match.odds.draw)}
               </span>
             )}
             <span className={cn(
@@ -145,7 +148,7 @@ export function MatchCard({ match, liveScore, onSelect }: Props) {
               'bg-muted text-[10px] font-mono font-medium tabular-nums',
               forebetPred === '2' && 'bg-rose-500/15 text-rose-700 dark:text-rose-400',
             )}>
-              {formatOdds(match.odds.away)}
+              {fmtOdds(match.odds.away)}
             </span>
           </div>
         ) : (

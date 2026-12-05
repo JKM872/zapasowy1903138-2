@@ -24,6 +24,7 @@ import {
 import { EntityAvatar } from '@/components/match/SideAvatar'
 import { SportIcon } from '@/components/shared/SportIcon'
 import { useAuthStore } from '@/store/authStore'
+import { useOddsFormat } from '@/store/oddsFormatStore'
 import { useCreateBet } from '@/hooks/useMatches'
 import { AuthDialog } from '@/components/auth/AuthDialog'
 import { RiskDisclaimer } from '@/components/top/RiskDisclaimer'
@@ -119,6 +120,7 @@ function ArticleReader({
   onBack: () => void
 }) {
   const user = useAuthStore((s) => s.user)
+  const { fmtOdds } = useOddsFormat()
   const createBet = useCreateBet()
   const [authOpen, setAuthOpen] = useState(false)
   const [copied, setCopied] = useState(false)
@@ -401,7 +403,7 @@ function ArticleReader({
                 <div className="flex items-baseline justify-between gap-2">
                   <span className="text-lg font-bold font-mono text-primary">{mp.pickLabel}</span>
                   {mp.odds != null && (
-                    <span className="text-sm font-mono font-semibold">@ {Number(mp.odds).toFixed(2)}</span>
+                    <span className="text-sm font-mono font-semibold">@ {fmtOdds(Number(mp.odds))}</span>
                   )}
                 </div>
                 <div className="flex flex-wrap gap-3 text-xs text-muted-foreground">

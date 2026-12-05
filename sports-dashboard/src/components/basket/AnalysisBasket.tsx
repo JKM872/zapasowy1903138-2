@@ -7,9 +7,11 @@ import { Trash2, X, TriangleAlert } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import { PREDICTION_LABELS } from '@/lib/constants'
-import { formatOdds, formatFractionPct } from '@/lib/format'
+import { formatFractionPct } from '@/lib/format'
 import { expectedValue, impliedProbability } from '@/lib/probability'
 import { SportIcon } from '@/components/shared/SportIcon'
+import { LocalTime } from '@/components/shared/LocalTime'
+import { useOddsFormat } from '@/store/oddsFormatStore'
 import { useBasketStore } from '@/store/basketStore'
 
 /**
@@ -19,6 +21,7 @@ import { useBasketStore } from '@/store/basketStore'
  */
 export function AnalysisBasket() {
   const { items, remove, clear } = useBasketStore()
+  const { fmtOdds } = useOddsFormat()
 
   const totalOdds = items.reduce((acc, i) => acc * i.odds, 1)
   const known = items.filter(i => i.probability != null)
@@ -76,7 +79,7 @@ export function AnalysisBasket() {
                     {item.label}
                   </p>
                   <p className="truncate text-[10px] text-muted-foreground">
-                    {item.time}
+                    <LocalTime time={item.time} />
                     {item.league ? ` · ${item.league}` : ''}
                   </p>
                 </div>
@@ -94,7 +97,7 @@ export function AnalysisBasket() {
                   {PREDICTION_LABELS[item.outcome] ?? item.outcome}
                 </span>
                 <span className="font-mono font-semibold tabular-nums">
-                  {formatOdds(item.odds)}
+                  {fmtOdds(item.odds)}
                 </span>
                 <span className="ml-auto text-muted-foreground tabular-nums">
                   {item.probability != null ? (
@@ -129,7 +132,7 @@ export function AnalysisBasket() {
         <div className="flex items-center justify-between">
           <span className="text-muted-foreground">Combined odds</span>
           <span className="font-mono text-sm font-bold tabular-nums">
-            {totalOdds.toFixed(2)}
+            {fmtOdds(totalOdds)}
           </span>
         </div>
 

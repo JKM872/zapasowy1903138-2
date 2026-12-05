@@ -9,7 +9,8 @@ import { Badge } from '@/components/ui/badge'
 import { cn } from '@/lib/utils'
 import { PREDICTION_COLORS } from '@/lib/constants'
 import { SportIcon } from '@/components/shared/SportIcon'
-import { formatMatchTime, formatOdds } from '@/lib/format'
+import { LocalTime } from '@/components/shared/LocalTime'
+import { useOddsFormat } from '@/store/oddsFormatStore'
 import { SideAvatar } from '@/components/match/SideAvatar'
 import { RadialProgress } from '@/components/charts/RadialProgress'
 import { StakeChip } from '@/components/top/StakeChip'
@@ -43,6 +44,7 @@ function lineupsLabel(p: TopPick): string | null {
  * show fewer items.
  */
 export function TopPickDetails({ pick: p }: { pick: TopPick }) {
+  const { fmtOdds } = useOddsFormat()
   const status = topStatus(p)
   if (status === 'withdrawn') {
     return (
@@ -59,20 +61,20 @@ export function TopPickDetails({ pick: p }: { pick: TopPick }) {
       <OddsMoveBadge move={p.oddsMove} />
       <TeamNewsBadge news={p.teamNews} />
       {p.teamNews?.summary && <span className="basis-full">🩹 {p.teamNews.summary}</span>}
-      {showTwoWay && <span className="tabular-nums">2-way price {formatOdds(p.odds2)}</span>}
+      {showTwoWay && <span className="tabular-nums">2-way price {fmtOdds(p.odds2)}</span>}
       {p.h2h && <span className="tabular-nums">{p.h2h.replace(/^brak$/, 'No previous meetings')}</span>}
       {typeof p.bestOdds === 'number' && (
         <span className="tabular-nums">
-          Best price <b className="text-foreground">{formatOdds(p.bestOdds)}</b> ({sourceName(p.bestOddsSource)}
+          Best price <b className="text-foreground">{fmtOdds(p.bestOdds)}</b> ({sourceName(p.bestOddsSource)}
           {p.booksCount && p.booksCount > 1 ? `, ${p.booksCount} books` : ''})
         </span>
       )}
       {typeof p.floorOdds === 'number' && p.floorOdds > 1 && (
-        <span className="tabular-nums">Don&apos;t bet below <b className="text-foreground">{formatOdds(p.floorOdds)}</b></span>
+        <span className="tabular-nums">Don&apos;t bet below <b className="text-foreground">{fmtOdds(p.floorOdds)}</b></span>
       )}
       {typeof p.closingOdds === 'number' && (
         <span className="tabular-nums">
-          Closing {formatOdds(p.closingOdds)} ({sourceName(p.closingSource)}{p.closingApprox ? ', approx.' : ''})
+          Closing {fmtOdds(p.closingOdds)} ({sourceName(p.closingSource)}{p.closingApprox ? ', approx.' : ''})
           {typeof p.clvPct === 'number' && (
             <> · CLV <b className={cn(
               p.clvPct > 0 && 'text-emerald-600 dark:text-emerald-400',
@@ -94,6 +96,7 @@ interface Props {
 }
 
 function TopPickCard({ match, onSelect }: { match: Match; onSelect?: (m: Match) => void }) {
+  const { fmtOdds } = useOddsFormat()
   const geminiConf = match.gemini?.confidence ?? match.forebet?.probability ?? 0
 
   return (
@@ -118,9 +121,7 @@ function TopPickCard({ match, onSelect }: { match: Match; onSelect?: (m: Match) 
               {match.league ?? match.sport}
             </span>
           </div>
-          <span className="text-[10px] text-muted-foreground tabular-nums">
-            {formatMatchTime(match.time)}
-          </span>
+          <LocalTime date={match.date} time={match.time} className="text-[10px] text-muted-foreground" />
         </div>
 
         {/* Teams vs layout */}
@@ -152,7 +153,7 @@ function TopPickCard({ match, onSelect }: { match: Match; onSelect?: (m: Match) 
           </div>
           {match.odds && (
             <span className="text-[10px] font-mono text-muted-foreground tabular-nums">
-              {formatOdds(match.odds.home)} / {match.odds.draw != null ? `${formatOdds(match.odds.draw)} / ` : ''}{formatOdds(match.odds.away)}
+              {fmtOdds(match.odds.home)} / {match.odds.draw != null ? `${fmtOdds(match.odds.draw)} / ` : ''}{fmtOdds(match.odds.away)}
             </span>
           )}
         </div>

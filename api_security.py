@@ -66,6 +66,7 @@ _NO_STORE_PREFIXES = (
 # Always open for SEO bots (Googlebot/Bingbot), Stripe webhooks, and uptime checks
 _EXEMPT_PREFIXES = (
     '/api/health',
+    '/api/heartbeat',
     '/api/articles',
     '/api/stripe/webhook',
     '/api/dates',

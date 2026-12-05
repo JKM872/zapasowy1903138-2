@@ -860,9 +860,10 @@ def get_matches():
     start = (page - 1) * per_page
     end = start + per_page
 
-    # Freemium paywall — mask Grade A for non-subscribers (server-side enforcement)
+    # Main / Matches board stays 100% open (server-side Glass Wall applies only
+    # to premium signal feeds: /dropping-odds, /top, /totals, /weekend-slip).
     is_subscriber = _current_user_is_subscriber()
-    page_matches = [apply_paywall(m, is_subscriber) for m in all_matches[start:end]]
+    page_matches = list(all_matches[start:end])
     resolve_logos_for_page(page_matches)
 
     return jsonify({
@@ -890,7 +891,6 @@ def get_matches():
 @optional_auth
 def get_match(match_id):
     """Get a single match by ID."""
-    is_subscriber = _current_user_is_subscriber()
     path = _match_index().get(str(match_id))
     if path is None:
         return jsonify({'error': 'Match not found'}), 404
@@ -900,7 +900,7 @@ def get_match(match_id):
         normalized = normalize_match(m)
         if str(normalized['id']) == str(match_id):
             resolve_logos_for_page([normalized])
-            return jsonify(apply_paywall(normalized, is_subscriber))
+            return jsonify(normalized)
     return jsonify({'error': 'Match not found'}), 404
 
 
@@ -1177,6 +1177,142 @@ def health_check():
         'vaultActive': pro_vault.is_vault_active(),
         'securityShieldActive': True,
     })
+
+
+_heartbeat_cache: dict = {'ts': 0.0, 'data': None}
+_proof_bar_cache: dict = {'ts': 0.0, 'data': None}
+
+
+def _parse_iso_utc_safe(val):
+    from datetime import timezone as _tz
+    if not val or not isinstance(val, str):
+        return None
+    try:
+        dt = datetime.fromisoformat(val.replace('Z', '+00:00'))
+        return dt if dt.tzinfo else dt.replace(tzinfo=_tz.utc)
+    except ValueError:
+        return None
+
+
+def _build_heartbeat() -> dict:
+    """Fast 60s-cached live pipeline telemetry for the global Heartbeat bar."""
+    import time as _time
+    from datetime import timezone as _tz
+
+    now_mono = _time.monotonic()
+    if not app.config.get('TESTING') and _heartbeat_cache['data'] is not None and now_mono - _heartbeat_cache['ts'] < 60.0:
+        return _heartbeat_cache['data']
+
+    latest_date = _latest_local_date()
+    timestamps = []
+    seen_matches = set()
+    sports_set = set()
+
+    if latest_date:
+        for f in find_result_files(latest_date, None):
+            sp = _sport_from_filename(f)
+            if sp is None:
+                continue
+            try:
+                mt = os.path.getmtime(f)
+                timestamps.append(datetime.fromtimestamp(mt, tz=_tz.utc))
+            except OSError:
+                pass
+            for m in load_matches_from_file(f):
+                if not isinstance(m, dict):
+                    continue
+                home = (m.get('home_team') or m.get('homeTeam') or '').strip()
+                away = (m.get('away_team') or m.get('awayTeam') or '').strip()
+                if not (home and away):
+                    continue
+                row_sp = m.get('sport') or sp
+                sports_set.add(row_sp)
+                seen_matches.add((row_sp, home.lower(), away.lower()))
+
+    dropping_count = 0
+    try:
+        from dropping_odds_feed import load_dropping_odds
+        drop_payload = load_dropping_odds(date=latest_date) if latest_date else load_dropping_odds()
+        events = drop_payload.get('events') or []
+        dropping_count = len(events)
+        for ev in events:
+            if ev.get('sport'):
+                sports_set.add(ev['sport'])
+            dt = _parse_iso_utc_safe(ev.get('scrapedAt'))
+            if dt is not None:
+                timestamps.append(dt)
+    except Exception as e:
+        logger.debug('heartbeat dropping scan skipped: %s', e)
+
+    totals_path = os.path.join(os.path.dirname(__file__), 'outputs', 'totals_btts.json')
+    if os.path.isfile(totals_path):
+        try:
+            with open(totals_path, 'r', encoding='utf-8') as fh:
+                t_raw = json.load(fh)
+            dt = _parse_iso_utc_safe(t_raw.get('updatedAt'))
+            if dt is not None:
+                timestamps.append(dt)
+        except Exception:
+            pass
+
+    if latest_date:
+        status_path = os.path.join(RESULTS_DIR, f'status_top_{latest_date}.json')
+        if os.path.isfile(status_path):
+            try:
+                with open(status_path, 'r', encoding='utf-8') as fh:
+                    s_raw = json.load(fh)
+                dt = _parse_iso_utc_safe(s_raw.get('updatedAt'))
+                if dt is not None:
+                    timestamps.append(dt)
+            except Exception:
+                pass
+
+    latest_ts = max(timestamps) if timestamps else datetime.now(_tz.utc)
+    result = {
+        'status': 'live',
+        'updatedAt': latest_ts.astimezone(_tz.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
+        'latestDate': latest_date,
+        'matchCount': len(seen_matches),
+        'sportCount': len(sports_set),
+        'sports': sorted(sports_set),
+        'droppingOddsCount': dropping_count,
+    }
+    _heartbeat_cache['ts'] = now_mono
+    _heartbeat_cache['data'] = result
+    return result
+
+
+@app.route('/api/heartbeat', methods=['GET'])
+def get_heartbeat():
+    """Global live heartbeat metadata (match count, sports count, dropping odds count, updatedAt)."""
+    resp = jsonify(_build_heartbeat())
+    resp.headers['Cache-Control'] = 'public, max-age=30'
+    return resp
+
+
+@app.route('/api/proof-bar', methods=['GET'])
+def get_proof_bar():
+    """Automated 7-day Market Edge proof metrics and public unedited log."""
+    import time as _time
+    now_mono = _time.monotonic()
+    if not app.config.get('TESTING') and _proof_bar_cache['data'] is not None and now_mono - _proof_bar_cache['ts'] < 60.0:
+        return jsonify(_proof_bar_cache['data'])
+    try:
+        from proof_feed import load_proof_bar
+        data = load_proof_bar()
+    except Exception as e:
+        logger.warning('proof_feed unavailable: %s', e)
+        data = {
+            'windowDays': 7,
+            'avgClvBeatPct': None,
+            'clvBasis': 'none',
+            'biggestCatch': None,
+            'totalSignalsLogged': 0,
+            'log': [],
+        }
+    _proof_bar_cache['ts'] = now_mono
+    _proof_bar_cache['data'] = data
+    return jsonify(data)
 
 
 # =============================================================================
@@ -2270,43 +2406,72 @@ def get_dropping_odds():
     except Exception as e:
         logger.warning('dropping comparison failed: %s', e)
 
-    # Smart Money Pro gating: live sharp moves (>=10% drop or historically
-    # profitable 'warto' segment) on today/future dates are reserved for Pro;
-    # past/historical dates stay 100% open for public verification.
+    # Attach normalized kickoff_utc / detectedAt and apply server-side Glass Wall
+    # on today/future dates: guests receive top 3 events unmasked, and rows #4..N
+    # as strictly allowlisted teaser objects (NO teams, picks, URLs, or form/H2H).
     from datetime import timezone as _tz
+    try:
+        from tools import pricing as _pricing
+    except Exception:
+        _pricing = None
+
+    import re as _re_date
+    for ev in payload.get('events') or []:
+        ev_d = str(ev.get('eventDate') or '')
+        if not _re_date.fullmatch(r'\d{4}-\d{2}-\d{2}', ev_d) and payload.get('date'):
+            ev_d = str(payload['date'])
+        if not ev.get('kickoffUtc') and _pricing is not None:
+            ko = _pricing.parse_kickoff(ev_d, ev.get('eventTime'), sport=ev.get('sport') or '')
+            if ko:
+                ev['kickoffUtc'] = ko
+        ev['kickoff_utc'] = ev.get('kickoffUtc')
+        ev['detectedAt'] = ev.get('scrapedAt')
+
     today_utc = datetime.now(_tz.utc).date().isoformat()
     is_live_date = bool(payload.get('date') and str(payload['date']) >= today_utc)
-    smart_locked = 0
-    for ev in payload.get('events') or []:
+    free_preview_limit = 3
+    locked_count = 0
+    out_events = []
+    for idx, ev in enumerate(payload.get('events') or []):
         drop_pct = abs(float(ev.get('dropPct') or 0))
         is_worth = isinstance(ev.get('verdict'), dict) and ev['verdict'].get('verdict') == 'warto'
         is_smart = drop_pct >= 10.0 or is_worth
         ev['smartMoney'] = is_smart
-        if is_smart and is_live_date and not subscriber:
-            ev['smartMoneyLocked'] = True
-            ev['homeTeam'] = 'Pro Smart Money Alert'
-            ev['awayTeam'] = f"{ev.get('league') or ev.get('sport') or 'Sharp Move'}"
-            ev['droppedTeam'] = None
-            ev['matchUrl'] = None
-            ev['homeForm'] = None
-            ev['awayForm'] = None
-            ev['h2h'] = None
-            ev['ourPick'] = None
-            ev['ourRelation'] = 'locked'
-            ev['ourPickLocked'] = True
-            if isinstance(ev.get('verdict'), dict):
-                ev['verdict'] = {
-                    'verdict': ev['verdict'].get('verdict'),
-                    'label': 'Smart Money (Pro)',
-                    'locked': True,
-                }
-            smart_locked += 1
-    payload['smartMoneyLockedCount'] = smart_locked
+        if is_live_date and not subscriber and idx >= free_preview_limit:
+            locked_count += 1
+            raw_drop = ev.get('dropPct')
+            out_events.append({
+                'matchId': f'locked-{idx}',
+                'locked': True,
+                'smartMoney': is_smart,
+                'smartMoneyLocked': True,
+                'sport': ev.get('sport'),
+                'league': ev.get('league'),
+                'dropPct': raw_drop,
+                'drop_pct': -abs(float(raw_drop)) if raw_drop is not None else None,
+                'openOdds': ev.get('openOdds'),
+                'currentOdds': ev.get('currentOdds'),
+                'eventDate': ev.get('eventDate'),
+                'eventTime': ev.get('eventTime'),
+                'kickoffUtc': ev.get('kickoffUtc'),
+                'kickoff_utc': ev.get('kickoffUtc'),
+                'scrapedAt': ev.get('scrapedAt'),
+                'detectedAt': ev.get('detectedAt'),
+            })
+        else:
+            ev['locked'] = False
+            ev['smartMoneyLocked'] = False
+            out_events.append(ev)
+
+    payload['events'] = out_events
+    payload['freePreviewCount'] = min(free_preview_limit, len(out_events)) if (is_live_date and not subscriber) else len(out_events)
+    payload['lockedCount'] = locked_count
+    payload['smartMoneyLockedCount'] = locked_count
 
     try:
         from team_logo_resolver import attach_cached_media
         for ev in payload.get('events') or []:
-            if not ev.get('smartMoneyLocked'):
+            if not ev.get('locked'):
                 attach_cached_media(ev)
     except Exception as e:
         logger.debug('dropping media attach skipped: %s', e)
@@ -2314,7 +2479,7 @@ def get_dropping_odds():
 
 
 # =============================================================================
-# TOP PICKS — published record, settled; unsettled picks only for subscribers
+# TOP PICKS — published record, settled; top 3 pending free, rest masked
 # =============================================================================
 
 @app.route('/api/top', methods=['GET'])
@@ -2325,8 +2490,8 @@ def get_top():
     except Exception as e:
         logger.warning('top_feed unavailable: %s', e)
         return jsonify({'days': [], 'summary': {'picks': 0}, 'bySport': {},
-                        'isSubscriber': False})
-    data = load_top(is_subscriber=_current_user_is_subscriber())
+                        'isSubscriber': False, 'freePreviewCount': 0, 'totalLockedCount': 0})
+    data = load_top(is_subscriber=_current_user_is_subscriber(), free_preview=3)
     try:
         from team_logo_resolver import attach_cached_media
         for day in data.get('days') or []:
@@ -2338,7 +2503,7 @@ def get_top():
 
 
 # =============================================================================
-# FAN FAVOURITES — Fan Vote board; pending picks only for subscribers
+# FAN FAVOURITES — 100% open Fan Vote board
 # =============================================================================
 _FAN_SPORTS = {'football', 'basketball', 'hockey', 'tennis', 'volleyball', 'handball',
                'baseball', 'rugby', 'table_tennis'}
@@ -2359,7 +2524,7 @@ def get_fan_favourites():
     except Exception as e:
         logger.warning('fan_feed unavailable: %s', e)
         return jsonify({'days': [], 'record': {}, 'isSubscriber': False})
-    data = load_fan(is_subscriber=_current_user_is_subscriber(), sport=sport, date=day)
+    data = load_fan(is_subscriber=_current_user_is_subscriber(), sport=sport, date=day, public_open=True)
     try:
         from team_logo_resolver import attach_cached_media
         for day_obj in data.get('days') or []:
@@ -2383,13 +2548,14 @@ def get_weekend_slip():
     except Exception as e:
         logger.warning('weekend_feed unavailable: %s', e)
         return jsonify({'weekends': [], 'record': {}, 'isSubscriber': False})
-    data = load_weekend(is_subscriber=_current_user_is_subscriber(), friday=friday)
+    data = load_weekend(is_subscriber=_current_user_is_subscriber(), friday=friday, free_preview=3)
     try:
         from team_logo_resolver import attach_cached_media
         for wk in data.get('weekends') or []:
             for slip in wk.get('slips') or []:
                 for leg in slip.get('legs') or []:
-                    attach_cached_media(leg)
+                    if not leg.get('locked'):
+                        attach_cached_media(leg)
     except Exception as e:
         logger.debug('weekend media attach skipped: %s', e)
     return jsonify(data)
@@ -2403,7 +2569,7 @@ def get_weekend_slip():
 @optional_auth
 def get_totals_btts():
     """Over/Under totals, Football BTTS, and Tennis/Volleyball Sets O/U picks
-    anchored to Pinnacle / bookmaker lines, with public settled track record."""
+    anchored to Pinnacle / bookmaker lines, with top-3 free preview + Glass Wall."""
     import re
     sport = request.args.get('sport') or None
     market = request.args.get('market') or None
@@ -2424,12 +2590,14 @@ def get_totals_btts():
         sport=sport,
         market=market,
         date=day,
+        free_preview=3,
     )
     try:
         from team_logo_resolver import attach_cached_media
         for day_obj in data.get('days') or []:
             for pick in day_obj.get('picks') or []:
-                attach_cached_media(pick)
+                if not pick.get('locked'):
+                    attach_cached_media(pick)
     except Exception as e:
         logger.debug('totals media attach skipped: %s', e)
     return jsonify(data)

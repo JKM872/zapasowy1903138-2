@@ -26,6 +26,7 @@ import {
   useBets, useBetStats, useCreateBet, useDeleteBet, useSettleBet, useAutoSettleBets,
 } from '@/hooks/useMatches'
 import { useAuthStore } from '@/store/authStore'
+import { useOddsFormat } from '@/store/oddsFormatStore'
 import { AuthDialog } from '@/components/auth/AuthDialog'
 import type { ApiBet } from '@/lib/api'
 
@@ -52,6 +53,7 @@ type PickPreset =
 
 export default function MyBetsPage() {
   const { user } = useAuthStore()
+  const { fmtOdds } = useOddsFormat()
   const { data, isLoading, isError, error } = useBets({ limit: 200 })
   const { data: betStats } = useBetStats()
   const createBet = useCreateBet()
@@ -537,7 +539,7 @@ export default function MyBetsPage() {
                         )}
                         {bet.odds_at_bet != null && (
                           <span className="text-[10px] text-muted-foreground">
-                            @ <span className="font-mono">{Number(bet.odds_at_bet).toFixed(2)}</span>
+                            @ <span className="font-mono">{fmtOdds(Number(bet.odds_at_bet))}</span>
                           </span>
                         )}
                         {bet.stake != null && (

@@ -15,7 +15,9 @@ import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import { getSportConfig } from '@/lib/constants'
 import { SportIcon } from '@/components/shared/SportIcon'
-import { formatOdds } from '@/lib/format'
+import { LocalTime } from '@/components/shared/LocalTime'
+import { GlassWall } from '@/components/shared/GlassWall'
+import { useOddsFormat } from '@/store/oddsFormatStore'
 import { getWeekendSlip, type WeekendLeg, type WeekendSlip } from '@/lib/api'
 import { OddsMoveBadge, TeamNewsBadge } from '@/components/match/PickSignals'
 import { EntityAvatar } from '@/components/match/SideAvatar'
@@ -23,11 +25,6 @@ import { EntityAvatar } from '@/components/match/SideAvatar'
 function pct(v: number | null | undefined, signed = false) {
   if (v === null || v === undefined) return '—'
   return `${signed && v > 0 ? '+' : ''}${v.toFixed(1)}%`
-}
-
-function kickoff(l: WeekendLeg) {
-  if (!l.kickoff) return l.date
-  return new Date(l.kickoff).toLocaleString('en-GB', { weekday: 'short', hour: '2-digit', minute: '2-digit' })
 }
 
 const LEG_STATUS = {
@@ -58,16 +55,17 @@ function formatBookmaker(name?: string | null): string {
 }
 
 function LegRow({ l }: { l: WeekendLeg }) {
+  const { fmtOdds } = useOddsFormat()
   const st = LEG_STATUS[l.status] ?? LEG_STATUS.pending
   const Icon = st.icon
   return (
     <div className={cn('flex flex-wrap items-center gap-x-3 gap-y-1.5 rounded-md border p-3 text-sm', l.status === 'withdrawn' && 'opacity-70')}>
       <Icon className={cn('h-4 w-4 shrink-0', st.cls)} aria-label={st.label} />
       <SportIcon sport={l.sport} className="h-4 w-4 shrink-0" />
-      <span className="w-24 shrink-0 tabular-nums text-muted-foreground">{kickoff(l)}</span>
+      <LocalTime date={l.date} iso={l.kickoff} includeWeekday className="w-24 shrink-0 text-muted-foreground" />
       {l.locked ? (
         <span className="flex flex-1 items-center gap-1 text-muted-foreground">
-          <Lock className="h-3.5 w-3.5" /> {getSportConfig(l.sport).name} leg · Premium
+          <Lock className="h-3.5 w-3.5" /> {getSportConfig(l.sport).name} leg{l.league ? ` · ${l.league}` : ''} · Server-gated
           {l.status === 'withdrawn' && l.withdrawnReason && <span className="ml-2 text-amber-600">withdrawn: {l.withdrawnReason}</span>}
         </span>
       ) : (
@@ -105,12 +103,12 @@ function LegRow({ l }: { l: WeekendLeg }) {
             </span>
           </span>
           <div className="flex flex-col items-end gap-0.5 text-right tabular-nums">
-            <span className="font-bold">{l.price ? formatOdds(l.price) : '—'}</span>
+            <span className="font-bold">{l.price ? fmtOdds(l.price) : '—'}</span>
             {(l.bookmaker || l.limit) && (
               <span className="text-[11px] text-muted-foreground">
                 {l.bookmaker ? formatBookmaker(l.bookmaker) : ''}
                 {l.bookmaker && l.limit ? ' · ' : ''}
-                {l.limit ? `min ${l.limit.min.toFixed(2)}` : ''}
+                {l.limit ? `min ${fmtOdds(l.limit.min)}` : ''}
               </span>
             )}
           </div>
@@ -122,8 +120,11 @@ function LegRow({ l }: { l: WeekendLeg }) {
 }
 
 function SlipCard({ s, stakePct }: { s: WeekendSlip; stakePct: number }) {
+  const { fmtOdds } = useOddsFormat()
   const st = SLIP_STATUS[s.status] ?? SLIP_STATUS.pending
   const live = s.legs.filter(l => l.status !== 'withdrawn').length
+  const unlockedLegs = s.legs.filter(l => !l.locked)
+  const lockedCount = s.legs.length - unlockedLegs.length
   return (
     <Card>
       <CardHeader className="pb-2">
@@ -134,7 +135,7 @@ function SlipCard({ s, stakePct }: { s: WeekendSlip; stakePct: number }) {
             <span className="text-sm font-normal text-muted-foreground">{live} legs{s.adjusted ? ' (after withdrawal)' : ''}</span>
           </span>
           <span className="flex flex-wrap items-center gap-3 text-sm font-normal tabular-nums">
-            <span>Combined odds <b>{s.combinedOdds ? formatOdds(s.combinedOdds) : '—'}</b></span>
+            <span>Combined odds <b>{s.combinedOdds ? fmtOdds(s.combinedOdds) : '—'}</b></span>
             <span className="text-muted-foreground">implied {pct(s.combinedImpliedPct)}</span>
             {s.combinedModelProb != null && (
               <span className="text-muted-foreground" title="Product of leg model probabilities; the model is not calibrated and overstates confidence">
@@ -146,13 +147,22 @@ function SlipCard({ s, stakePct }: { s: WeekendSlip; stakePct: number }) {
         </CardTitle>
       </CardHeader>
       <CardContent className="space-y-2">
-        {s.legs.map(l => <LegRow key={l.id} l={l} />)}
+        {unlockedLegs.map(l => <LegRow key={l.id} l={l} />)}
+        {lockedCount > 0 && (
+          <div className="flex items-center justify-between rounded-md border border-dashed border-amber-500/35 bg-amber-500/[0.04] px-3 py-2 text-xs text-muted-foreground">
+            <span className="flex items-center gap-1.5">
+              <Lock className="h-3.5 w-3.5 text-amber-500" />
+              +{lockedCount} remaining slip leg{lockedCount === 1 ? '' : 's'} gated in Glass Wall below
+            </span>
+          </div>
+        )}
       </CardContent>
     </Card>
   )
 }
 
 export default function WeekendPage() {
+  const { fmtOdds } = useOddsFormat()
   const { data, isLoading, isError } = useQuery({
     queryKey: ['weekend-slip'],
     queryFn: getWeekendSlip,
@@ -162,6 +172,7 @@ export default function WeekendPage() {
   const current = data?.weekends.find(w => w.friday === data.current)
   const past = data?.weekends.filter(w => w.friday !== data.current) ?? []
   const locked = current?.slips.reduce((n, s) => n + (s.locked ?? 0), 0) ?? 0
+  const lockedLegs = current?.slips.flatMap(s => s.legs.filter(l => l.locked)) ?? []
   const r = data?.record
 
   return (
@@ -204,7 +215,7 @@ export default function WeekendPage() {
                   {' · '}{current.slips.reduce((n, s) => n + s.legs.length, 0)} legs
                   {(() => {
                     const odds = current.slips.map(s => s.combinedOdds).filter((o): o is number => !!o)
-                    return odds.length ? ` · combined odds ${formatOdds(Math.min(...odds))}–${formatOdds(Math.max(...odds))}` : ''
+                    return odds.length ? ` · combined odds ${fmtOdds(Math.min(...odds))}–${fmtOdds(Math.max(...odds))}` : ''
                   })()}
                   {!data.isSubscriber && locked > 0 && <span> · <b>{locked}</b> legs locked until settled</span>}
                 </span>
@@ -235,11 +246,20 @@ export default function WeekendPage() {
           {current && current.slips.length > 0 ? (
             <>
               {current.slips.map(s => <SlipCard key={s.id} s={s} stakePct={data.stakePct} />)}
-              {locked > 0 && (
-                <div className="flex flex-wrap items-center justify-between gap-3 rounded-md bg-muted/50 p-3 text-sm">
-                  <span>{locked} pending legs are available in Premium; settled legs are public.</span>
-                  <Button asChild size="sm"><Link href="/pricing"><Crown className="mr-1.5 h-4 w-4" /> Unlock</Link></Button>
-                </div>
+              {lockedLegs.length > 0 && !data.isSubscriber && (
+                <GlassWall
+                  items={lockedLegs.map(l => ({
+                    id: l.id,
+                    sport: l.sport,
+                    league: l.league,
+                    date: l.date,
+                    kickoffUtc: l.kickoff,
+                    edgePct: l.edgePct,
+                    grade: l.grade,
+                  }))}
+                  totalLockedCount={locked || lockedLegs.length}
+                  freeShownCount={data.freePreviewCount ?? 3}
+                />
               )}
             </>
           ) : (

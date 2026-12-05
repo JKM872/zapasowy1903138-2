@@ -83,7 +83,8 @@ def _enrich(x, day, results_dir):
 
 def load_fan(results_dir: str = RESULTS_DIR, is_subscriber: bool = False,
              sport: Optional[str] = None, date: Optional[str] = None,
-             remote: Optional[bool] = None, now: Optional[datetime] = None) -> Dict[str, Any]:
+             remote: Optional[bool] = None, now: Optional[datetime] = None,
+             public_open: bool = False) -> Dict[str, Any]:
     now = now or datetime.now(timezone.utc)
     if remote is None:
         remote = top_feed._remote_auto(results_dir)
@@ -125,7 +126,9 @@ def load_fan(results_dir: str = RESULTS_DIR, is_subscriber: bool = False,
             if sport and sp != sport:
                 continue
             picks = sorted(picks, key=_order)
-            visible = [{**(p if is_subscriber or _settled(p) else _locked(p)), 'started': _started(p, now)}
+            visible = [{**(p if is_subscriber or public_open or _settled(p) else _locked(p)),
+                        'locked': False if (is_subscriber or public_open or _settled(p)) else True,
+                        'started': _started(p, now)}
                        for p in picks]
             sports_out[sp] = {'generatedAt': (blk or {}).get('generatedAt'),
                               'watch': bool((blk or {}).get('watch')), 'picks': visible,

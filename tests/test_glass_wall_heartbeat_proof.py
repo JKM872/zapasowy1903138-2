@@ -1,0 +1,306 @@
+"""Tests for EN/USD sprint: server-side Glass Wall gating, Live Heartbeat, and 7-Day Proof Bar."""
+from __future__ import annotations
+
+import json
+import os
+import sys
+from datetime import datetime, timedelta, timezone
+
+import pytest
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if ROOT not in sys.path:
+    sys.path.insert(0, ROOT)
+
+import api_security  # noqa: E402
+import api_server  # noqa: E402
+import fan_feed  # noqa: E402
+import proof_feed  # noqa: E402
+import top_feed  # noqa: E402
+import totals_feed  # noqa: E402
+import weekend_feed  # noqa: E402
+
+
+class TestServerSideGlassWall:
+    def test_top_feed_free_preview_3_masks_remainder_server_side(self, tmp_path):
+        res = tmp_path / 'results'
+        res.mkdir()
+        picks = [
+            {'match': f'Home{i} vs Away{i}', 'pick': f'Home{i}', 'odds': 2.0 + i * 0.1,
+             'sport': 'football', 'time': '18:00', 'grade': 'A', 'league': f'League {i}'}
+            for i in range(6)
+        ]
+        (res / 'top_2026-12-05.json').write_text(json.dumps(picks), encoding='utf-8')
+        sp = tmp_path / 'store.json'
+        sp.write_text('{}', encoding='utf-8')
+        top_feed._store_cache.update(mtime=None, index={}, path=None)
+
+        guest = top_feed.load_top(str(res), str(sp), is_subscriber=False, remote=False, free_preview=3)
+        day = guest['days'][0]
+        assert len(day['picks']) == 3
+        assert day['locked'] == 3
+        assert guest['freePreviewCount'] == 3
+        assert guest['totalLockedCount'] == 3
+        previews = day['lockedPreviews']
+        assert len(previews) == 3
+        raw_preview_str = json.dumps(previews)
+        for i in range(3, 6):
+            assert f'Home{i}' not in raw_preview_str
+            assert f'Away{i}' not in raw_preview_str
+        for lp in previews:
+            assert lp['locked'] is True
+            assert lp['sport'] == 'football'
+            assert lp['grade'] == 'A'
+            assert 'match' not in lp and 'pick' not in lp
+
+    def test_totals_feed_free_preview_3_unlocks_top3_and_masks_rest(self, tmp_path, monkeypatch):
+        monkeypatch.delenv('PICKLY_DATA_KEY', raising=False)
+        out = tmp_path / 'outputs'
+        out.mkdir()
+        picks = [
+            {
+                'id': f'tot-{i}', 'date': '2026-12-05', 'sport': 'football', 'league': f'PL {i}',
+                'time': '19:00', 'kickoff': '2026-12-05T18:00:00Z',
+                'home': f'SecretHome{i}', 'away': f'SecretAway{i}',
+                'market': 'over_under', 'line': 2.5, 'side': 'OVER',
+                'pickLabel': 'Over 2.5', 'odds': 1.95, 'edgePct': 9.0 - i, 'grade': 'A',
+                'bookmaker': 'pinnacle', 'result': None,
+            }
+            for i in range(5)
+        ]
+        p = out / 'totals_btts.json'
+        p.write_text(json.dumps({
+            'updatedAt': '2026-12-05T10:00:00Z',
+            'record': {'all': {'n': 0, 'won': 0, 'void': 0, 'hitPct': None, 'roiPct': None, 'profitUnits': None, 'avgOdds': None}},
+            'days': [{'date': '2026-12-05', 'picks': picks}],
+        }), encoding='utf-8')
+
+        guest = totals_feed.load_totals(is_subscriber=False, path=p, free_preview=3)
+        res_picks = guest['days'][0]['picks']
+        assert sum(1 for x in res_picks if not x['locked']) == 3
+        assert sum(1 for x in res_picks if x['locked']) == 2
+        assert guest['freePreviewCount'] == 3
+        assert guest['totalLockedCount'] == 2
+        for masked in res_picks[3:]:
+            assert masked['locked'] is True
+            assert masked['kickoff_utc'] == '2026-12-05T18:00:00Z'
+            for forbidden in ('home', 'away', 'match', 'pickLabel', 'side', 'odds', 'stats'):
+                assert forbidden not in masked
+        blob = json.dumps(res_picks[3:])
+        assert 'SecretHome3' not in blob and 'SecretAway4' not in blob
+
+    def test_weekend_feed_free_preview_3_unlocks_3_legs_and_masks_rest(self, tmp_path):
+        res = tmp_path / 'results'
+        res.mkdir()
+        now = datetime(2026, 12, 5, 10, 0, tzinfo=timezone.utc)
+        slips = [{
+            'id': 'S1', 'status': 'pending', 'combinedOdds': 6.0,
+            'legs': [
+                {
+                    'id': f'L{i}', 'sport': 'football', 'league': 'PL', 'date': '2026-12-06',
+                    'kickoff': '2026-12-06T16:00:00Z', 'status': 'pending',
+                    'match': f'WkHome{i} vs WkAway{i}',
+                    'home': f'WkHome{i}', 'away': f'WkAway{i}', 'pick': f'WkHome{i}',
+                    'price': 1.85, 'edgePct': 6.2, 'grade': 'A',
+                }
+                for i in range(5)
+            ],
+        }]
+        (res / 'weekend_2026-12-04.json').write_text(json.dumps({
+            'friday': '2026-12-04', 'slips': slips,
+        }), encoding='utf-8')
+
+        guest = weekend_feed.load_weekend(str(res), is_subscriber=False, remote=False, now=now, free_preview=3)
+        legs = guest['weekends'][0]['slips'][0]['legs']
+        assert sum(1 for l in legs if not l['locked']) == 3
+        assert sum(1 for l in legs if l['locked']) == 2
+        assert guest['freePreviewCount'] == 3
+        assert guest['totalLockedCount'] == 2
+        for masked in legs[3:]:
+            assert masked['locked'] is True
+            assert masked['kickoff_utc'] == '2026-12-06T16:00:00Z'
+            for forbidden in ('home', 'away', 'match', 'pick', 'price'):
+                assert forbidden not in masked
+
+    def test_dropping_odds_api_top3_free_and_no_leak_and_past_open(self, monkeypatch):
+        today = datetime.now(timezone.utc).date().isoformat()
+        past = (datetime.now(timezone.utc).date() - timedelta(days=2)).isoformat()
+
+        def fake_load(date=None, sport=None):
+            d = date or today
+            return {
+                'date': d,
+                'sportCounts': {'football': 5},
+                'availableDates': [today, past],
+                'events': [
+                    {
+                        'matchId': 100 + i, 'sport': 'football', 'league': 'Premier League',
+                        'homeTeam': f'DropHome{i}', 'awayTeam': f'DropAway{i}',
+                        'eventDate': d, 'eventTime': '20:00',
+                        'matchUrl': f'https://example.com/{i}', 'livesportUrl': '',
+                        'outcome': '1', 'focusTeam': 'home',
+                        'openOdds': 2.5, 'currentOdds': 1.85, 'maxOdds': 2.5,
+                        'dropPct': 26.0 - i, 'homeForm': ['W'], 'awayForm': ['L'],
+                        'h2hCount': 3, 'h2hHomeWins': 2, 'h2hAwayWins': 1, 'h2hWinRate': 0.67,
+                        'lastH2hDate': '', 'lastH2hScore': '', 'formAdvantage': True,
+                        'favorite': 'home', 'advancedScore': 80,
+                        'forebetPrediction': '1', 'forebetProbability': 65,
+                        'enrichmentStatus': 'enriched', 'scrapedAt': f'{d}T09:00:00Z',
+                    }
+                    for i in range(5)
+                ],
+            }
+
+        monkeypatch.setattr('dropping_odds_feed.load_dropping_odds', fake_load)
+        monkeypatch.setattr('dropping_odds_feed.summarise', lambda evs: {'count': len(evs)})
+        monkeypatch.setattr(api_server, '_current_user_is_subscriber', lambda: False)
+
+        api_server.app.config['TESTING'] = True
+        c = api_server.app.test_client()
+
+        r = c.get(f'/api/dropping-odds?date={today}')
+        assert r.status_code == 200
+        body = r.get_json()
+        evs = body['events']
+        assert len(evs) == 5
+        assert body['freePreviewCount'] == 3
+        assert body['lockedCount'] == 2
+        assert [e['locked'] for e in evs] == [False, False, False, True, True]
+        assert evs[0]['homeTeam'] == 'DropHome0'
+        for masked in evs[3:]:
+            assert masked['locked'] is True
+            assert masked['drop_pct'] < 0
+            assert masked['kickoff_utc'] is not None
+            for forbidden in ('homeTeam', 'awayTeam', 'outcome', 'matchUrl', 'ourPick', 'homeForm', 'h2hCount'):
+                assert forbidden not in masked
+        assert 'DropHome3' not in json.dumps(evs[3:])
+
+        # Subscriber gets all 5 unlocked
+        monkeypatch.setattr(api_server, '_current_user_is_subscriber', lambda: True)
+        r_sub = c.get(f'/api/dropping-odds?date={today}')
+        assert all(not e['locked'] for e in r_sub.get_json()['events'])
+
+        # Past date stays 100% open for guests
+        monkeypatch.setattr(api_server, '_current_user_is_subscriber', lambda: False)
+        r_past = c.get(f'/api/dropping-odds?date={past}')
+        assert all(not e['locked'] for e in r_past.get_json()['events'])
+
+    def test_home_matches_and_fan_favourites_stay_100pct_open(self, tmp_path, monkeypatch):
+        res = tmp_path / 'results'
+        res.mkdir()
+        (res / 'fanvote_2026-12-06.json').write_text(json.dumps({
+            'generatedAt': '2026-12-05T10:00:00Z',
+            'sports': {'football': {'picks': [{
+                'id': 'f1', 'sport': 'football', 'league': 'PL', 'date': '2026-12-06',
+                'kickoff': '2026-12-06T15:00:00Z', 'home': 'OpenH', 'away': 'OpenA',
+                'team': 'OpenH', 'side': 'home', 'fanPct': 80, 'votes': 500,
+                'band': '80-90', 'status': 'pick', 'odds': {'home': 1.7, 'draw': 3.5, 'away': 4.8},
+                'bestPrice': {'price': 1.75},
+            }]}},
+        }), encoding='utf-8')
+        d = fan_feed.load_fan(str(res), is_subscriber=False, remote=False,
+                               now=datetime(2026, 12, 5, 10, 0, tzinfo=timezone.utc),
+                               public_open=True)
+        pk = d['days'][0]['sports']['football']['picks'][0]
+        assert pk['locked'] is False and pk['home'] == 'OpenH'
+
+        # Verify /api/matches does not apply paywall lock to Grade A for guests
+        monkeypatch.setattr(api_server, '_current_user_is_subscriber', lambda: False)
+        monkeypatch.setattr(api_server, '_latest_local_date', lambda: '2026-12-05')
+        monkeypatch.setattr(api_server, 'find_result_files', lambda d, s=None: ['matches_2026-12-05_football.json'])
+        monkeypatch.setattr(api_server, '_sport_from_filename', lambda p: 'football')
+        monkeypatch.setattr(api_server, 'load_matches_from_file', lambda p: [{
+            'homeTeam': 'OpenBoardH', 'awayTeam': 'OpenBoardA', 'sport': 'football',
+            'date': '2026-12-05', 'time': '19:00', 'predictionGrade': 'A', 'qualifies': True,
+            'scoring': {'pick': '1', 'prob': 66.0, 'ev': 8.0, 'edge': 6.0, 'kelly': 2.0, 'confidence': 80, 'dataQuality': 0.9},
+        }])
+        monkeypatch.setattr(api_server, '_apply_availability', lambda *a, **k: None)
+        monkeypatch.setattr(api_server, '_apply_odds_and_news', lambda *a, **k: None)
+        monkeypatch.setattr(api_server, 'resolve_logos_for_page', lambda m: m)
+        api_server.app.config['TESTING'] = True
+        r = api_server.app.test_client().get('/api/matches')
+        assert r.status_code == 200
+        row = r.get_json()['data'][0]
+        assert not row.get('locked') and row['scoring']['pick'] == '1'
+
+
+class TestHeartbeatAndProofBar:
+    def test_heartbeat_endpoint_and_exempt_under_security(self):
+        api_security.limiter.reset()
+        api_server.app.config['TESTING'] = True
+        api_server.app.config['ENABLE_SECURITY_IN_TESTS'] = True
+        try:
+            r = api_server.app.test_client().get('/api/heartbeat', headers={'User-Agent': 'curl/8.4.0'})
+            assert r.status_code == 200
+            d = r.get_json()
+            assert d['status'] == 'live'
+            assert isinstance(d['matchCount'], int) and d['matchCount'] >= 0
+            assert isinstance(d['sportCount'], int) and d['sportCount'] >= 0
+            assert isinstance(d['droppingOddsCount'], int)
+            assert d['updatedAt'].endswith('Z')
+        finally:
+            api_server.app.config['ENABLE_SECURITY_IN_TESTS'] = False
+            api_security.limiter.reset()
+
+    def test_proof_bar_computes_metrics_and_never_leaks_future_pending(self, tmp_path):
+        now = datetime(2026, 12, 5, 12, 0, tzinfo=timezone.utc)
+        res = tmp_path / 'results'
+        res.mkdir()
+        out = tmp_path / 'outputs'
+        out.mkdir()
+        sp = tmp_path / 'store.json'
+        sp.write_text('{}', encoding='utf-8')
+        top_feed._store_cache.update(mtime=None, index={}, path=None)
+
+        # Past settled TOP pick + future pending TOP pick (MUST NEVER appear in log)
+        (res / 'top_2026-12-03.json').write_text(json.dumps([{
+            'match': 'SettledH vs SettledA', 'pick': 'SettledH', 'odds': 2.15,
+            'sport': 'football', 'league': 'PL', 'time': '18:00',
+            'publishedAt': '2026-12-03T09:00:00Z', 'kickoffUtc': '2026-12-03T18:00:00Z',
+        }]), encoding='utf-8')
+        (res / 'top_live_2026-12-03.json').write_text(json.dumps({
+            'football|SettledH vs SettledA': {'closingOdds': 1.90, 'clvPct': 8.4},
+        }), encoding='utf-8')
+        (res / 'top_2026-12-05.json').write_text(json.dumps([{
+            'match': 'SecretFutureH vs SecretFutureA', 'pick': 'SecretFutureH', 'odds': 2.20,
+            'sport': 'football', 'league': 'SecretLeague', 'time': '22:00',
+            'publishedAt': '2026-12-05T09:00:00Z', 'kickoffUtc': '2026-12-05T22:00:00Z',
+        }]), encoding='utf-8')
+        (res / 'forebet_settled.json').write_text(json.dumps({
+            '2026-12-03|football|SettledH|SettledA': {'status': 'settled', 'winner': 'home', 'score': '2-0'},
+        }), encoding='utf-8')
+
+        # Future dropping-odds signal (22:00 kickoff) -> must NOT leak into log/biggestCatch
+        # Past dropping-odds signal (2026-12-04) -> enters log & biggestCatch cleanly
+        (out / 'oddssafari_dropping_2026-12-04_football.json').write_text(json.dumps({
+            'meta': {'generated_at': '2026-12-04T09:00:00Z'},
+            'qualified': [{
+                'match_id': 'd1', 'sport': 'football', 'league': 'Serie A',
+                'home_team': 'CatchHome', 'away_team': 'CatchAway',
+                'event_date': '2026-12-04', 'event_time': '15:00',
+                'dropped_outcome': '1', 'open_odds': 2.50, 'current_odds': 1.80, 'drop_pct': 28.0,
+            }],
+        }), encoding='utf-8')
+        (out / 'oddssafari_dropping_2026-12-05_football.json').write_text(json.dumps({
+            'meta': {'generated_at': '2026-12-05T09:00:00Z'},
+            'qualified': [{
+                'match_id': 'd2', 'sport': 'football', 'league': 'LaLiga',
+                'home_team': 'SecretFutureDropH', 'away_team': 'SecretFutureDropA',
+                'event_date': '2026-12-05', 'event_time': '22:00',
+                'dropped_outcome': '1', 'open_odds': 3.00, 'current_odds': 1.50, 'drop_pct': 50.0,
+            }],
+        }), encoding='utf-8')
+
+        proof = proof_feed.load_proof_bar(
+            results_dir=str(res), outputs_dir=str(out), store_path=str(sp),
+            totals_path=str(out / 'totals_btts.json'), window_days=7, now=now,
+        )
+        assert proof['avgClvBeatPct'] == 8.4
+        assert proof['clvBasis'] == 'pinnacle_close'
+        assert proof['totalSignalsLogged'] == 4
+        assert proof['settledCount'] == 1 and proof['wonCount'] == 1
+        assert proof['biggestCatch']['match'] == 'CatchHome vs CatchAway'
+        assert proof['biggestCatch']['dropPct'] == 28.0
+        blob = json.dumps(proof)
+        assert 'SecretFutureH' not in blob
+        assert 'SecretFutureDropH' not in blob

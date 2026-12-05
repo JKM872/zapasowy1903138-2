@@ -20,7 +20,9 @@ import { getSportConfig } from '@/lib/constants'
 import { SportIcon } from '@/components/shared/SportIcon'
 import { EntityAvatar } from '@/components/match/SideAvatar'
 import { AuthDialog } from '@/components/auth/AuthDialog'
-import { formatOdds } from '@/lib/format'
+import { LocalTime } from '@/components/shared/LocalTime'
+import { GlassWall } from '@/components/shared/GlassWall'
+import { useOddsFormat } from '@/store/oddsFormatStore'
 import { useAuthStore } from '@/store/authStore'
 import { useWatchlistStore, watchlistKey } from '@/store/watchlistStore'
 import { useCreateBet } from '@/hooks/useMatches'
@@ -38,25 +40,9 @@ const MARKETS = [
 
 const SPORTS = ['all', 'football', 'basketball', 'hockey', 'handball', 'volleyball', 'tennis', 'baseball'] as const
 
-const MARKET_LABEL: Record<string, string> = {
-  over_under: 'Over / Under',
-  btts: 'BTTS',
-  sets_ou: 'Sets O/U',
-}
-
 function fmtPct(v: number | null | undefined, signed = false) {
   if (v === null || v === undefined) return '—'
   return `${signed && v > 0 ? '+' : ''}${v.toFixed(1)}%`
-}
-
-function kickoffLabel(p: TotalsPick): string {
-  if (p.kickoff) {
-    const d = new Date(p.kickoff)
-    if (!isNaN(d.getTime())) {
-      return d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })
-    }
-  }
-  return p.time || '—'
 }
 
 function bookmakerLabel(b?: string): string {
@@ -101,33 +87,6 @@ function ResultPill({ p }: { p: TotalsPick }) {
       {st === 'won' ? 'Won' : st === 'lost' ? 'Lost' : 'Push (Void)'}
       {p.result?.score ? ` · ${p.result.score}` : ''}
     </span>
-  )
-}
-
-function LockedCard({ p }: { p: TotalsPick }) {
-  return (
-    <div className="flex flex-wrap items-center gap-3 rounded-lg border border-dashed border-primary/35 bg-card/60 p-3 text-sm">
-      <SportIcon sport={p.sport} colored className="h-4 w-4 shrink-0" />
-      <span className="tabular-nums text-xs text-muted-foreground">{kickoffLabel(p)}</span>
-      <Badge variant="secondary" className="text-[11px]">{MARKET_LABEL[p.market] ?? p.market}</Badge>
-      {p.line != null && (
-        <span className="font-mono text-xs text-muted-foreground">Line {p.line}</span>
-      )}
-      <span className="min-w-0 flex-1 truncate text-xs text-muted-foreground">
-        {p.league || getSportConfig(p.sport).name} · {bookmakerLabel(p.bookmaker)}
-      </span>
-      <GradePill grade="A" />
-      {p.edgeBand && (
-        <Badge variant="outline" className="text-[11px] text-emerald-600 dark:text-emerald-400">
-          Edge {p.edgeBand}
-        </Badge>
-      )}
-      <Button asChild size="sm" variant="outline" className="h-7 gap-1 text-xs">
-        <Link href="/pricing">
-          <Lock className="h-3 w-3" /> Unlock Grade A
-        </Link>
-      </Button>
-    </div>
   )
 }
 
@@ -382,6 +341,7 @@ function LineCoverageTable({ p }: { p: TotalsPick }) {
 }
 
 function TotalsPickCard({ p, onNeedAuth }: { p: TotalsPick; onNeedAuth: () => void }) {
+  const { fmtOdds } = useOddsFormat()
   const user = useAuthStore((s) => s.user)
   const createBet = useCreateBet()
   const [saved, setSaved] = useState(false)
@@ -389,7 +349,7 @@ function TotalsPickCard({ p, onNeedAuth }: { p: TotalsPick; onNeedAuth: () => vo
   const isWatched = useWatchlistStore((s) => s.items.some((i) => i.key === watchKey))
   const toggleWatch = useWatchlistStore((s) => s.toggle)
 
-  if (p.locked) return <LockedCard p={p} />
+  if (p.locked) return null
 
   const isBtts = p.market === 'btts'
   const isOverSide = p.side === 'OVER' || p.side === 'YES'
@@ -446,7 +406,7 @@ function TotalsPickCard({ p, onNeedAuth }: { p: TotalsPick; onNeedAuth: () => vo
       {/* Row 1: Match teams with avatars + Grade + Result + Save button */}
       <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
         <SportIcon sport={p.sport} colored className="h-4 w-4 shrink-0" />
-        <span className="tabular-nums text-xs text-muted-foreground">{kickoffLabel(p)}</span>
+        <LocalTime date={p.date} time={p.time} iso={p.kickoff} className="text-xs text-muted-foreground" />
         <span className="inline-flex min-w-0 flex-1 flex-wrap items-center gap-1.5 font-semibold">
           {p.home && (
             <span className="inline-flex items-center gap-1.5">
@@ -516,12 +476,12 @@ function TotalsPickCard({ p, onNeedAuth }: { p: TotalsPick; onNeedAuth: () => vo
           {p.pickLabel}
         </Badge>
         <span className="font-mono text-base font-bold tabular-nums">
-          @ {p.odds ? formatOdds(p.odds) : '—'}
+          @ {p.odds ? fmtOdds(p.odds) : '—'}
         </span>
         <span className="text-xs text-muted-foreground">
           {bookmakerLabel(p.bookmaker)}
-          {isBtts && p.yesOdds && p.noOdds && ` (Y ${formatOdds(p.yesOdds)} / N ${formatOdds(p.noOdds)})`}
-          {!isBtts && p.overOdds && p.underOdds && ` (O ${formatOdds(p.overOdds)} / U ${formatOdds(p.underOdds)})`}
+          {isBtts && p.yesOdds && p.noOdds && ` (Y ${fmtOdds(p.yesOdds)} / N ${fmtOdds(p.noOdds)})`}
+          {!isBtts && p.overOdds && p.underOdds && ` (O ${fmtOdds(p.overOdds)} / U ${fmtOdds(p.underOdds)})`}
         </span>
         <span className="ml-auto flex flex-wrap items-center gap-3 text-xs tabular-nums">
           <span>
@@ -804,24 +764,47 @@ export default function TotalsPage() {
         </Card>
       )}
 
-      {visibleDays.map((day) => (
-        <Card key={day.date}>
-          <CardHeader className="pb-2">
-            <CardTitle className="flex flex-wrap items-baseline justify-between gap-2 text-base">
-              <span>{day.date}</span>
-              <span className="text-xs font-normal text-muted-foreground">
-                {day.picks.length} value lines
-                {day.stats && ` · scanned ${day.stats.matchesScanned} matches (${day.stats.withPinnacleLines} Pinnacle + ${day.stats.withLivesportLines} LiveSport)`}
-              </span>
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-3">
-            {day.picks.map((p) => (
-              <TotalsPickCard key={p.id} p={p} onNeedAuth={() => setAuthOpen(true)} />
-            ))}
-          </CardContent>
-        </Card>
-      ))}
+      {visibleDays.map((day) => {
+        const unlocked = day.picks.filter((p) => !p.locked)
+        const locked = day.picks.filter((p) => p.locked)
+        return (
+          <Card key={day.date}>
+            <CardHeader className="pb-2">
+              <CardTitle className="flex flex-wrap items-baseline justify-between gap-2 text-base">
+                <span>{day.date}</span>
+                <span className="text-xs font-normal text-muted-foreground">
+                  {day.picks.length} value lines
+                  {day.stats && ` · scanned ${day.stats.matchesScanned} matches (${day.stats.withPinnacleLines} Pinnacle + ${day.stats.withLivesportLines} LiveSport)`}
+                </span>
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-3">
+              {unlocked.map((p) => (
+                <TotalsPickCard key={p.id} p={p} onNeedAuth={() => setAuthOpen(true)} />
+              ))}
+              {locked.length > 0 && !data?.isSubscriber && (
+                <GlassWall
+                  items={locked.map((p) => ({
+                    id: p.id,
+                    sport: p.sport,
+                    league: p.league,
+                    date: p.date,
+                    time: p.time,
+                    kickoffUtc: p.kickoff,
+                    grade: p.grade,
+                    market: p.market,
+                    line: p.line,
+                    edgePct: p.edgePct,
+                    edgeBand: p.edgeBand,
+                  }))}
+                  totalLockedCount={locked.length}
+                  freeShownCount={data?.freePreviewCount ?? Math.min(3, unlocked.length)}
+                />
+              )}
+            </CardContent>
+          </Card>
+        )
+      })}
 
       {totalPicksToday > 0 && (
         <p className="text-center text-xs text-muted-foreground">

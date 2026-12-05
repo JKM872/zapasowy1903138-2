@@ -9,14 +9,15 @@
 import { useMemo, useState } from 'react'
 import Link from 'next/link'
 import { useQuery } from '@tanstack/react-query'
-import { Crown, Loader2, Lock, TriangleAlert, Users } from 'lucide-react'
+import { Loader2, Lock, TriangleAlert, Users } from 'lucide-react'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import { getSportConfig } from '@/lib/constants'
 import { SportIcon } from '@/components/shared/SportIcon'
-import { formatOdds } from '@/lib/format'
+import { LocalTime } from '@/components/shared/LocalTime'
+import { useOddsFormat } from '@/store/oddsFormatStore'
 import { getFanFavourites, teamHref, type FanLastMatch, type FanPick, type FanRecentMatch, type FanRecord } from '@/lib/api'
 import { RiskDisclaimer } from '@/components/top/RiskDisclaimer'
 import { OddsMoveBadge, OddsMoveLine, TeamNewsBadge, TeamNewsLine } from '@/components/match/PickSignals'
@@ -33,12 +34,6 @@ function pct(v: number | null | undefined, signed = false) {
 
 function tone(v: number | null | undefined) {
   return cn((v ?? 0) > 0 && 'text-emerald-600 dark:text-emerald-400', (v ?? 0) < 0 && 'text-red-600 dark:text-red-400')
-}
-
-function kickoff(p: FanPick) {
-  if (!p.kickoff) return p.time ?? ''
-  const d = new Date(p.kickoff)
-  return d.toLocaleString('en-GB', { weekday: 'short', hour: '2-digit', minute: '2-digit' })
 }
 
 function Form({ s }: { s?: string }) {
@@ -129,7 +124,7 @@ function LockedCard({ p }: { p: FanPick }) {
   return (
     <div className="flex flex-wrap items-center gap-3 rounded-md border border-dashed p-3 text-sm">
       <SportIcon sport={p.sport} className="h-4 w-4" />
-      <span className="tabular-nums text-muted-foreground">{kickoff(p)}</span>
+      <LocalTime date={p.date} time={p.time} iso={p.kickoff} includeWeekday className="text-muted-foreground" />
       <span className="min-w-0 flex-1 truncate text-muted-foreground">{p.league}</span>
       <Badge variant="outline">Fans {p.band}%</Badge>
       <span className="flex items-center gap-1 text-muted-foreground"><Lock className="h-3.5 w-3.5" /> Premium</span>
@@ -138,13 +133,14 @@ function LockedCard({ p }: { p: FanPick }) {
 }
 
 function PickCard({ p }: { p: FanPick }) {
+  const { fmtOdds } = useOddsFormat()
   const av = AVAIL[p.availability?.verdict ?? 'unknown'] ?? AVAIL.unknown
   const sideOdds = p.side ? p.odds?.[p.side] : null
   return (
     <div className="space-y-2 rounded-md border p-3 text-sm">
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
         <SportIcon sport={p.sport} className="h-4 w-4 shrink-0" />
-        <span className="tabular-nums text-muted-foreground">{kickoff(p)}</span>
+        <LocalTime date={p.date} time={p.time} iso={p.kickoff} includeWeekday className="text-muted-foreground" />
         <span className="inline-flex min-w-0 flex-1 flex-wrap items-center gap-1.5 font-medium">
           {[
             { name: p.home, media: p.homeMedia },
@@ -171,15 +167,15 @@ function PickCard({ p }: { p: FanPick }) {
         <div>
           <div className="text-muted-foreground">1 / X / 2</div>
           <div className="tabular-nums">
-            {p.odds?.home ? formatOdds(p.odds.home) : '—'} / {p.odds?.draw ? formatOdds(p.odds.draw) : '—'} / {p.odds?.away ? formatOdds(p.odds.away) : '—'}
+            {p.odds?.home ? fmtOdds(p.odds.home) : '—'} / {p.odds?.draw ? fmtOdds(p.odds.draw) : '—'} / {p.odds?.away ? fmtOdds(p.odds.away) : '—'}
           </div>
         </div>
         <div>
           <div className="text-muted-foreground">Best price ({p.team})</div>
           <div className="tabular-nums">
-            <b>{p.bestPrice?.price ? formatOdds(p.bestPrice.price) : '—'}</b>
+            <b>{p.bestPrice?.price ? fmtOdds(p.bestPrice.price) : '—'}</b>
             {p.bestPrice?.bookmaker && <span className="text-muted-foreground"> · {p.bestPrice.bookmaker}</span>}
-            {p.bestPrice?.pinnacle && p.bestPrice.bookmaker !== 'pinnacle' && <span className="text-muted-foreground"> · Pinnacle {formatOdds(p.bestPrice.pinnacle)}</span>}
+            {p.bestPrice?.pinnacle && p.bestPrice.bookmaker !== 'pinnacle' && <span className="text-muted-foreground"> · Pinnacle {fmtOdds(p.bestPrice.pinnacle)}</span>}
             {p.oddsMarket === '2way_equiv' && sideOdds && <span className="text-muted-foreground"> (incl. OT)</span>}
           </div>
         </div>
@@ -189,7 +185,7 @@ function PickCard({ p }: { p: FanPick }) {
         </div>
         <div>
           <div className="text-muted-foreground">Standard odds limit</div>
-          <div className="tabular-nums">≥ {p.limit?.min.toFixed(2)} (both sides)</div>
+          <div className="tabular-nums">≥ {p.limit?.min ? fmtOdds(p.limit.min) : '—'} (both sides)</div>
         </div>
         <div>
           <div className="text-muted-foreground">Form {p.team} (all / venue)</div>
@@ -236,6 +232,7 @@ function PickCard({ p }: { p: FanPick }) {
 }
 
 function RecordTable({ title, rows }: { title: string; rows: [string, FanRecord | undefined][] }) {
+  const { fmtOdds } = useOddsFormat()
   return (
     <Card>
       <CardHeader className="pb-2"><CardTitle className="text-base">{title}</CardTitle></CardHeader>
@@ -251,7 +248,7 @@ function RecordTable({ title, rows }: { title: string; rows: [string, FanRecord 
                 <td className="text-right">{r ? `${r.won}/${r.n}` : '0'}</td>
                 <td className="text-right">{pct(r?.hitPct)}</td>
                 <td className={cn('text-right', tone(r?.roiPct))}>{pct(r?.roiPct, true)}</td>
-                <td className="text-right">{r?.avgOdds ? formatOdds(r.avgOdds) : '—'}</td>
+                <td className="text-right">{r?.avgOdds ? fmtOdds(r.avgOdds) : '—'}</td>
               </tr>
             ))}
           </tbody>
@@ -349,11 +346,10 @@ export default function FanFavouritesPage() {
                       {' '}({Object.entries(teaser.bySport).map(([s, n]) => `${getSportConfig(s).name} ${n}`).join(' · ')})
                     </span>
                   )}
-                  {!data.isSubscriber && teaser.locked > 0 && <span> · <b>{teaser.locked}</b> locked before kick-off</span>}
+                  <Badge variant="outline" className="ml-2 border-emerald-500/40 bg-emerald-500/10 text-[10px] text-emerald-500">
+                    100% Open Public Board
+                  </Badge>
                 </span>
-                {!data.isSubscriber && teaser.locked > 0 && (
-                  <Button asChild size="sm"><Link href="/pricing"><Crown className="mr-1.5 h-4 w-4" /> Get Premium</Link></Button>
-                )}
               </div>
               {data.historySince && (
                 <p className="text-xs text-muted-foreground">
@@ -422,12 +418,6 @@ export default function FanFavouritesPage() {
                       {up.map(p => p.locked ? <LockedCard key={p.id} p={p} /> : <PickCard key={p.id} p={p} />)}
                     </section>
                   ))}
-                  {!data.isSubscriber && groups.some(([, up]) => up.some(p => p.locked)) && (
-                    <div className="flex flex-wrap items-center justify-between gap-3 rounded-md bg-muted/50 p-3 text-sm">
-                      <span>Locked Fan Favourites before kick-off are available in Premium</span>
-                      <Button asChild size="sm"><Link href="/pricing"><Crown className="mr-1.5 h-4 w-4" /> Unlock</Link></Button>
-                    </div>
-                  )}
                 </CardContent>
               </Card>
             )
@@ -457,7 +447,6 @@ export default function FanFavouritesPage() {
             // leave the main list and go to a collapsed history sub-list.
             const upcoming = blk.picks.filter(p => !p.started)
             const history = blk.picks.filter(p => p.started)
-            const locked = upcoming.filter(p => p.locked)
             const st = blk.stats
             const others = Object.entries(day.sports)
               .filter(([s]) => s !== sport)
@@ -465,7 +454,6 @@ export default function FanFavouritesPage() {
             const why = st && [
               `${st.rows} matches, ${st.withVote} with Fan Vote, ${st.fanOk} above the fan threshold, ${st.belowLimit} below the odds limit, ${st.noOdds} without odds`,
               others > 0 ? `+${others} in other sports` : '',
-              !data.isSubscriber && locked.length > 0 ? `${locked.length} locked (Premium)` : '',
             ].filter(Boolean).join(' · ')
             return (
               <Card key={day.date}>
@@ -479,12 +467,6 @@ export default function FanFavouritesPage() {
                 </CardHeader>
                 <CardContent className="space-y-2">
                   {upcoming.map(p => p.locked ? <LockedCard key={p.id} p={p} /> : <PickCard key={p.id} p={p} />)}
-                  {locked.length > 0 && (
-                    <div className="flex flex-wrap items-center justify-between gap-3 rounded-md bg-muted/50 p-3 text-sm">
-                      <span>{locked.length} Fan Favourites before kick-off, available in Premium</span>
-                      <Button asChild size="sm"><Link href="/pricing"><Crown className="mr-1.5 h-4 w-4" /> Unlock</Link></Button>
-                    </div>
-                  )}
                   {why && <p className="text-xs text-muted-foreground">{why}</p>}
                   {history.length > 0 && (
                     <details className="space-y-2">

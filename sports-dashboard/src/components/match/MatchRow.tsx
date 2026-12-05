@@ -9,7 +9,9 @@ import { toast } from 'sonner'
 import { Badge } from '@/components/ui/badge'
 import { cn } from '@/lib/utils'
 import { PREDICTION_LABELS } from '@/lib/constants'
-import { formatMatchTime, formatOdds, formatPct } from '@/lib/format'
+import { formatPct } from '@/lib/format'
+import { LocalTime } from '@/components/shared/LocalTime'
+import { useOddsFormat } from '@/store/oddsFormatStore'
 import { normalizeOutcome } from '@/lib/probability'
 import { LiveScoreBadge } from './LiveScoreBadge'
 import { SideAvatar } from './SideAvatar'
@@ -112,9 +114,7 @@ export function MatchRow({
         ) : isFinished ? (
           <span className="text-[11px] font-medium">FT</span>
         ) : (
-          <span className="text-[11px] font-medium tabular-nums">
-            {formatMatchTime(match.time)}
-          </span>
+          <LocalTime date={match.date} time={match.time} className="text-[11px] font-medium" />
         )}
         <button
           type="button"
@@ -329,12 +329,13 @@ function OddsButton({
 }) {
   const label = PREDICTION_LABELS[outcome] ?? outcome
   const disabled = odds == null || !onPick
+  const { fmtOdds } = useOddsFormat()
 
   return (
     <button
       type="button"
       disabled={odds == null}
-      aria-label={`${label}: ${odds != null ? formatOdds(odds) : 'no odds'}`}
+      aria-label={`${label}: ${odds != null ? fmtOdds(odds) : 'no odds'}`}
       aria-pressed={isSelected}
       onClick={e => {
         e.stopPropagation()
@@ -357,7 +358,7 @@ function OddsButton({
       <span className="text-[8px] font-sans uppercase leading-none opacity-60 lg:hidden">
         {outcome}
       </span>
-      <span className="leading-none">{odds != null ? formatOdds(odds) : '—'}</span>
+      <span className="leading-none">{odds != null ? fmtOdds(odds) : '—'}</span>
     </button>
   )
 }

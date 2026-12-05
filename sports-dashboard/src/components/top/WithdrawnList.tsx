@@ -1,7 +1,9 @@
+'use client'
+
 import { Ban } from 'lucide-react'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { SportIcon } from '@/components/shared/SportIcon'
-import { formatOdds } from '@/lib/format'
+import { useOddsFormat } from '@/store/oddsFormatStore'
 import { topStatus, type TopDay, type TopWithdrawn } from '@/lib/api'
 
 const KIND: Record<string, string> = {
@@ -14,6 +16,7 @@ const KIND: Record<string, string> = {
  * record or the bankroll; their selection stays hidden until kick-off.
  */
 export function WithdrawnList({ days, totals }: { days: TopDay[]; totals: TopWithdrawn }) {
+  const { fmtOdds } = useOddsFormat()
   const rows = days.flatMap(d => d.picks.filter(p => topStatus(p) === 'withdrawn'))
   return (
     <Card>
@@ -39,7 +42,7 @@ export function WithdrawnList({ days, totals }: { days: TopDay[]; totals: TopWit
                 <span className="text-muted-foreground">
                   {p.selectionLocked || !p.pick
                     ? 'Selection hidden until kick-off'
-                    : <>Pick: <b className="text-foreground">{p.pick}</b>{p.odds ? ` @ ${formatOdds(p.odds)}` : ''}</>}
+                    : <>Pick: <b className="text-foreground">{p.pick}</b>{p.odds ? ` @ ${fmtOdds(p.odds)}` : ''}</>}
                 </span>
                 <span className="rounded bg-muted px-2 py-0.5 text-xs">{KIND[p.withdrawKind ?? 'availability'] ?? 'Line-up'}</span>
                 <span className="basis-full pl-7 text-xs text-muted-foreground">

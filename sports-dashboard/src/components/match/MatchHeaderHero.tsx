@@ -5,7 +5,9 @@
 import Link from 'next/link'
 import { Lock } from 'lucide-react'
 import { PREDICTION_LABELS } from '@/lib/constants'
-import { formatMatchDate, formatMatchTime, formatOdds } from '@/lib/format'
+import { formatMatchDate } from '@/lib/format'
+import { LocalTime } from '@/components/shared/LocalTime'
+import { useOddsFormat } from '@/store/oddsFormatStore'
 import { normalizeOutcome } from '@/lib/probability'
 import { SideAvatar } from './SideAvatar'
 import { RecommendationBadge } from './RecommendationBadge'
@@ -33,6 +35,7 @@ function pickOdds(match: Match, pick: string | null): number | null {
 }
 
 export function MatchHeaderHero({ match, conf }: { match: Match; conf: number }) {
+  const { fmtOdds } = useOddsFormat()
   const pick = match.locked ? null : ourPick(match)
   const odds = pickOdds(match, pick)
   const pickName =
@@ -62,7 +65,7 @@ export function MatchHeaderHero({ match, conf }: { match: Match; conf: number })
         {side('home')}
         <div className="flex shrink-0 flex-col items-center gap-1 px-2">
           <span className="text-2xl font-bold tabular-nums leading-none">
-            {formatMatchTime(match.time)}
+            <LocalTime date={match.date} time={match.time} />
           </span>
           {match.date && (
             <span className="text-[11px] text-muted-foreground">{formatMatchDate(match.date)}</span>
@@ -88,7 +91,7 @@ export function MatchHeaderHero({ match, conf }: { match: Match; conf: number })
               {pickName ?? (PREDICTION_LABELS[pick] ?? pick)}
             </span>
             {odds != null && (
-              <span className="font-bold tabular-nums text-primary">@ {formatOdds(odds)}</span>
+              <span className="font-bold tabular-nums text-primary">@ {fmtOdds(odds)}</span>
             )}
           </span>
         ) : null}

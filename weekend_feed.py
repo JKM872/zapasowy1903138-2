@@ -25,11 +25,12 @@ from tools import weekend_slip
 RESULTS_DIR = top_feed.RESULTS_DIR
 _RE = re.compile(r'weekend_(\d{4}-\d{2}-\d{2})\.json$')
 MAX_WEEKENDS = 8
-_LOCKED_KEEP = ('id', 'sport', 'date', 'kickoff', 'status', 'withdrawnReason')
+_LOCKED_KEEP = ('id', 'sport', 'league', 'date', 'kickoff', 'edgePct', 'grade', 'status', 'withdrawnReason')
 
 
 def _locked(leg: Dict[str, Any]) -> Dict[str, Any]:
     v = {k: leg.get(k) for k in _LOCKED_KEEP}
+    v['kickoff_utc'] = leg.get('kickoff')
     v['locked'] = True
     return v
 
@@ -69,7 +70,8 @@ def _enrich(x, day, results_dir):
 
 def load_weekend(results_dir: str = RESULTS_DIR, is_subscriber: bool = False,
                  friday: Optional[str] = None, remote: Optional[bool] = None,
-                 now: Optional[datetime] = None) -> Dict[str, Any]:
+                 now: Optional[datetime] = None,
+                 free_preview: int = 0) -> Dict[str, Any]:
     now = now or datetime.now(timezone.utc)
     if remote is None:
         remote = top_feed._remote_auto(results_dir)
@@ -104,11 +106,24 @@ def load_weekend(results_dir: str = RESULTS_DIR, is_subscriber: bool = False,
     if friday:
         weekends = [w for w in weekends if w.get('friday') == friday]
     weekends = weekends[:MAX_WEEKENDS]
+    remaining_free = max(0, int(free_preview))
     if not is_subscriber:
         for w in weekends:
             for s in w['slips']:
-                s['legs'] = [l if _public(l, now) else _locked(l) for l in s['legs']]
+                out_legs = []
+                for l in s['legs']:
+                    if _public(l, now):
+                        out_legs.append(dict(l, locked=False))
+                    elif remaining_free > 0:
+                        remaining_free -= 1
+                        out_legs.append(dict(l, locked=False))
+                    else:
+                        out_legs.append(_locked(l))
+                s['legs'] = out_legs
                 s['locked'] = sum(1 for l in s['legs'] if l.get('locked'))
+    used_free = max(0, int(free_preview)) - remaining_free if not is_subscriber else 0
+    total_locked = sum(int(s.get('locked') or 0) for w in weekends for s in w['slips'])
     return {'current': current, 'weekends': weekends, 'record': record,
             'note': weekend_slip.NOTE, 'stakePct': weekend_slip.STAKE_PCT,
-            'maxLegs': weekend_slip.MAX_LEGS, 'isSubscriber': is_subscriber}
+            'maxLegs': weekend_slip.MAX_LEGS, 'isSubscriber': is_subscriber,
+            'freePreviewCount': used_free, 'totalLockedCount': total_locked}

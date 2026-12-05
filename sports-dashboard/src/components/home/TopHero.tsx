@@ -12,10 +12,11 @@ import {
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
-import { formatOdds } from '@/lib/format'
 import { getSportConfig } from '@/lib/constants'
 import { SportIcon } from '@/components/shared/SportIcon'
-import { getTopPicks, topKickoff, topTodayLine, type TopPick } from '@/lib/api'
+import { LocalTime } from '@/components/shared/LocalTime'
+import { useOddsFormat } from '@/store/oddsFormatStore'
+import { getTopPicks, topTodayLine, type TopPick } from '@/lib/api'
 
 function splitMatch(match: string): [string, string] {
   const [h, a] = match.split(/\s+vs\.?\s+/i)
@@ -23,6 +24,7 @@ function splitMatch(match: string): [string, string] {
 }
 
 function PickCard({ p }: { p: TopPick }) {
+  const { fmtOdds } = useOddsFormat()
   const [home, away] = splitMatch(p.match)
   const st = p.result?.status
   return (
@@ -35,7 +37,7 @@ function PickCard({ p }: { p: TopPick }) {
             {p.league ? ` · ${p.league}` : ''}
           </span>
         </span>
-        <span className="shrink-0 tabular-nums">{topKickoff(p)}</span>
+        <LocalTime date={p.date} time={p.time} iso={p.kickoffUtc} className="shrink-0" />
       </div>
       <div className="truncate text-sm font-semibold leading-snug" title={`${home} – ${away}`}>
         {home} <span className="font-normal text-muted-foreground">–</span> {away}
@@ -45,7 +47,7 @@ function PickCard({ p }: { p: TopPick }) {
           Pick: <b className="text-foreground">{p.pick}</b>
         </span>
         <span className="shrink-0 rounded-md bg-primary/15 px-2 py-0.5 text-xs font-bold tabular-nums text-primary">
-          {p.oddsMarket === '2way_equiv' && p.odds2 ? formatOdds(p.odds2) : p.odds ? formatOdds(p.odds) : '—'}
+          {p.oddsMarket === '2way_equiv' && p.odds2 ? fmtOdds(p.odds2) : p.odds ? fmtOdds(p.odds) : '—'}
           {p.oddsMarket === '2way_equiv' && p.odds2 && <span className="ml-1 text-[10px] font-normal">OT</span>}
         </span>
       </div>
