@@ -62,3 +62,28 @@ def test_git_add_does_not_mix_vault_with_non_vault_outputs():
                 assert not non_vault, (
                     f'{os.path.basename(path)}:{i} mixes vault/ pathspec with {non_vault} in single git add'
                 )
+
+
+def test_scraper_chain_order_forebet_then_home_then_away():
+    """Forebet starts at 03:01 CET (02:01 UTC), triggers Home, which triggers Away."""
+    wf_docs = {}
+    for name in ('scrape_forebet.yml', 'scrape.yml', 'scrape_away.yml', 'editorial_agent.yml'):
+        p = os.path.join(WF, name)
+        with open(p, encoding='utf-8') as fh:
+            doc = yaml.safe_load(fh.read())
+        wf_docs[name] = (doc, doc.get('on', doc.get(True)) or {})
+
+    _, f_on = wf_docs['scrape_forebet.yml']
+    assert [c['cron'] for c in (f_on.get('schedule') or [])] == ['1 2,8,14,20 * * *']
+
+    f_name = wf_docs['scrape_forebet.yml'][0]['name']
+    h_doc, h_on = wf_docs['scrape.yml']
+    assert not h_on.get('schedule'), 'Home scraper must wait for Forebet via workflow_run, not run on separate cron'
+    assert h_on.get('workflow_run', {}).get('workflows') == [f_name]
+
+    _, a_on = wf_docs['scrape_away.yml']
+    assert not a_on.get('schedule'), 'Away scraper must wait for Home via workflow_run, not run on separate cron'
+    assert a_on.get('workflow_run', {}).get('workflows') == [h_doc['name']]
+
+    _, e_on = wf_docs['editorial_agent.yml']
+    assert f_name in (e_on.get('workflow_run', {}).get('workflows') or [])

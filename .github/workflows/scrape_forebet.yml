@@ -24,9 +24,9 @@ on:
   # 12 (refresh_qualified_noon), 14 (scrape_baseball), 19 i 22 (raporty).
   # Kolizja oznaczalaby wyscig o push na main miedzy workflow.
   schedule:
-    # Start 03:00 CET (02:00 UTC) i automatyczne odświeżanie co 6 godzin
-    # (03:05, 09:05, 15:05, 21:05 CET; off-round minuta wg C10).
-    - cron: '5 2,8,14,20 * * *'
+    # Start 03:01 CET (02:01 UTC) i automatyczne odświeżanie co 6 godzin
+    # (03:01, 09:01, 15:01, 21:01 CET; off-round minuta wg C10).
+    - cron: '1 2,8,14,20 * * *'
 
   workflow_dispatch:
     inputs:

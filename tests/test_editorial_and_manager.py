@@ -252,3 +252,55 @@ class TestNewsroomTokensRssAndVault:
         assert free_view['articles'][0]['modelPick']['locked'] is True
         assert 'pickLabel' not in free_view['articles'][0]['modelPick']
 
+
+class TestGeminiResilienceAndTimeouts:
+    def test_generate_text_cools_down_network_exceptions_and_5xx(self, monkeypatch):
+        from tools import gemini_manager as gm
+        gm._cooldowns.clear()
+        for var in ('GEMINI_EDITORIAL_API_KEY', 'GEMINI_PRO_API_KEY', 'GEMINI_API_KEY', 'GEMINI_API_KEY_2'):
+            monkeypatch.delenv(var, raising=False)
+        monkeypatch.setenv('GEMINI_API_KEYS', 'keyA')
+
+        calls = []
+
+        def fake_post(url, headers=None, json=None, timeout=None):
+            calls.append((url, timeout))
+            raise RuntimeError('simulated connection stall')
+
+        monkeypatch.setattr(gm.requests, 'post', fake_post)
+        txt, model, sources = gm.generate_text(
+            'test prompt',
+            models=['m1'],
+            use_google_search=False,
+            timeout=15,
+            max_total_s=10.0,
+        )
+        assert (txt, model, sources) == (None, None, [])
+        assert len(calls) == 1
+        assert calls[0][1] == 15
+        assert gm._on_cooldown('keyA', 'm1:std')
+
+        # Second call while cooled down makes zero HTTP calls
+        txt2, _, _ = gm.generate_text('test prompt', models=['m1'], use_google_search=False)
+        assert txt2 is None
+        assert len(calls) == 1
+
+    def test_select_stories_short_circuits_when_decisions_offline(self, monkeypatch):
+        from tools import editorial_agent as ea
+        from tools import gemini_manager as gm
+
+        calls = []
+
+        def fake_eval(candidate):
+            calls.append(candidate.get('home'))
+            return gm._heuristic_pick_decision(candidate)
+
+        monkeypatch.setattr(gm, 'evaluate_pick', fake_eval)
+        cands = [
+            {'date': '2026-12-05', 'sport': 'football', 'league': 'Premier League', 'home': f'Team{i}', 'away': f'Opp{i}', '_preScore': 50.0 - i}
+            for i in range(12)
+        ]
+        chosen = ea.select_stories_with_manager(cands, limit=6)
+        assert len(chosen) == 6
+        assert len(calls) == 1, 'Should short-circuit after first heuristic fallback'
+

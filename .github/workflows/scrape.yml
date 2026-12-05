@@ -1,9 +1,10 @@
 name: Sports Scraper Pipeline
 
 on:
-  # Staggered 70 min after Forebet (04:15, 10:15, 16:15, 22:15 CET) — every 6 hours, zero runner contention
-  schedule:
-    - cron: '15 3,9,15,21 * * *'
+  # Stage 2 of 3: runs strictly after Forebet Scraper Pipeline finishes
+  workflow_run:
+    workflows: ['Forebet Scraper Pipeline (Forebet-first)']
+    types: [completed]
   
   # Allow manual trigger
   workflow_dispatch:

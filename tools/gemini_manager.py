@@ -42,7 +42,7 @@ EDITORIAL_MODELS = [
     m.strip() for m in os.getenv(
         'GEMINI_EDITORIAL_MODELS',
         # Prioritize Unlimited-RPD Gemini 4 models first so daily newsroom never exhausts RPD caps
-        'gemini-4-neon,gemini-4-carbon,gemini-4-argon,gemini-4-hydrogen,gemini-3.8-flash,gemini-3.5-flash-lite',
+        'gemini-4-neon,gemini-4-carbon,gemini-4-argon,gemini-4-hydrogen,gemini-3.8-flash,gemini-3.5-flash-lite,gemini-2.5-flash,gemini-2.5-flash-lite',
     ).split(',') if m.strip()
 ]
 IMAGE_MODELS = [
@@ -152,7 +152,7 @@ def decide(
     questions: Dict[str, Dict[str, Any]],
     *,
     model: str = DECISION_MODEL,
-    timeout: int = 30,
+    timeout: int = 12,
 ) -> Optional[Dict[str, Any]]:
     """Run calibrated typed decisions on *input_text* via ``gemini-decision-1``.
 
@@ -178,6 +178,7 @@ def decide(
                 timeout=timeout,
             )
         except Exception:
+            _set_cooldown(key, model, 300)
             continue
         if r.status_code == 200:
             try:
@@ -190,6 +191,8 @@ def decide(
                 continue
         elif r.status_code in (429, 503):
             _set_cooldown(key, model, 60 if r.status_code == 503 else 600)
+        elif r.status_code >= 500:
+            _set_cooldown(key, model, 120)
         elif r.status_code in (400, 403, 404):
             # Model not enabled on this key (e.g. free vs pro) -> try next key
             _set_cooldown(key, model, 3600)
@@ -389,7 +392,8 @@ def generate_text(
     json_mode: bool = False,
     max_tokens: int = 4500,
     temperature: float = 0.35,
-    timeout: int = 90,
+    timeout: int = 35,
+    max_total_s: float = 60.0,
 ) -> Tuple[Optional[str], Optional[str], List[Dict[str, str]]]:
     """Generate text with key x model rotation.
 
@@ -402,10 +406,13 @@ def generate_text(
     chain = models or EDITORIAL_MODELS
     # If Google Search Grounding is requested, try grounded pass first, then non-grounded fallback
     tool_modes = ([True, False] if use_google_search else [False])
+    deadline = time.monotonic() + max_total_s if max_total_s > 0 else None
 
     for grounded in tool_modes:
         for model in chain:
             for key in keys:
+                if deadline is not None and time.monotonic() >= deadline:
+                    return None, None, []
                 bucket = f'{model}:{"gs" if grounded else "std"}'
                 if _on_cooldown(key, bucket):
                     continue
@@ -431,6 +438,7 @@ def generate_text(
                         timeout=timeout,
                     )
                 except Exception:
+                    _set_cooldown(key, bucket, 300)
                     continue
 
                 if r.status_code == 200:
@@ -452,6 +460,8 @@ def generate_text(
                         continue
                 elif r.status_code in (429, 503):
                     _set_cooldown(key, bucket, 60 if r.status_code == 503 else 600)
+                elif r.status_code >= 500:
+                    _set_cooldown(key, bucket, 120)
                 elif r.status_code in (400, 403, 404):
                     _set_cooldown(key, bucket, 3600)
     return None, None, []
@@ -499,7 +509,8 @@ def generate_cover_image(
     aspect_ratio: str = '16:9',
     image_size: str = '1K',
     models: Optional[List[str]] = None,
-    timeout: int = 75,
+    timeout: int = 35,
+    max_total_s: float = 45.0,
 ) -> Tuple[bool, Optional[str]]:
     """Generate an original editorial cover image using ``gemini-nano-banana-2.1``.
 
@@ -512,9 +523,12 @@ def generate_cover_image(
     chain = models or IMAGE_MODELS
     out_path = Path(out_path)
     out_path.parent.mkdir(parents=True, exist_ok=True)
+    deadline = time.monotonic() + max_total_s if max_total_s > 0 else None
 
     for model in chain:
         for key in keys:
+            if deadline is not None and time.monotonic() >= deadline:
+                return False, None
             bucket = f'img:{model}'
             if _on_cooldown(key, bucket):
                 continue
@@ -541,6 +555,7 @@ def generate_cover_image(
                     timeout=timeout,
                 )
             except Exception:
+                _set_cooldown(key, bucket, 300)
                 continue
 
             if r.status_code == 200:
@@ -554,6 +569,8 @@ def generate_cover_image(
                     continue
             elif r.status_code in (429, 503):
                 _set_cooldown(key, bucket, 60 if r.status_code == 503 else 600)
+            elif r.status_code >= 500:
+                _set_cooldown(key, bucket, 120)
             elif r.status_code in (400, 403, 404):
                 _set_cooldown(key, bucket, 3600)
     return False, None

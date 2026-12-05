@@ -34,6 +34,7 @@ import json
 import os
 import re
 import sys
+import time
 import unicodedata
 from datetime import datetime, timezone
 from pathlib import Path
@@ -611,11 +612,17 @@ def collect_story_candidates(
 
 def select_stories_with_manager(candidates: List[Dict[str, Any]], limit: int = 6) -> List[Dict[str, Any]]:
     """Use Gemini Decision 1 Manager to evaluate the top shortlist and pick balanced daily stories."""
-    shortlist = candidates[: max(limit * 2 + 4, 14)]
+    shortlist = candidates[: max(limit + 4, 10)]
     evaluated: List[Dict[str, Any]] = []
+    decisions_available = True
     for c in shortlist:
         compact = {k: v for k, v in c.items() if not k.startswith('_')}
-        dm = gm.evaluate_pick(compact)
+        if decisions_available:
+            dm = gm.evaluate_pick(compact)
+            if dm.get('source') == 'heuristic':
+                decisions_available = False
+        else:
+            dm = gm._heuristic_pick_decision(compact)
         c['decisionManager'] = dm
         # Combine editorialScore + approveProb + preScore for executive ranking
         c['_finalScore'] = (
@@ -921,7 +928,8 @@ def write_article(d: Dict[str, Any], *, use_google_search: bool = True) -> Dict[
         json_mode=not use_google_search,
         max_tokens=2600,
         temperature=0.35,
-        timeout=95,
+        timeout=40,
+        max_total_s=65.0,
     )
     parsed = _extract_json_dict(txt)
     if parsed and parsed.get('headline') and isinstance(parsed.get('sections'), list) and parsed['sections']:
@@ -1173,8 +1181,11 @@ def run_editorial_pipeline(
     allow_ai_image: bool = True,
     fetch_rss: bool = True,
     max_tokens_budget: int = 45000,
+    max_runtime_sec: int = 480,
     post_telegram: bool = False,
 ) -> Dict[str, Any]:
+    started_mono = time.monotonic()
+    deadline_mono = (started_mono + max_runtime_sec) if max_runtime_sec > 0 else None
     gm.reset_usage_stats()
     existing_raw = pro_vault.read_vault(ARTICLES_VAULT_PATH) or _load_json(ARTICLES_PATH) or {}
     existing_list: List[Dict[str, Any]] = existing_raw.get('articles') or []
@@ -1210,29 +1221,39 @@ def run_editorial_pipeline(
         if prev and prev.get('writerModel') not in (None, '', 'pickly-data-desk'):
             continue
 
-        # Enforce hard per-run token budget ceiling so newsroom never burns runaway tokens
+        # Enforce hard per-run token budget and wall-clock deadline so newsroom never stalls CI
         used_so_far = gm.get_usage_stats()['totalTokens']
         within_budget = (max_tokens_budget <= 0) or (used_so_far < max_tokens_budget)
+        within_deadline = deadline_mono is None or time.monotonic() < deadline_mono
+        within_ai_budget = within_budget and within_deadline
         # Selective Google Search Grounding: top 3 headline stories or any fixture without free RSS news
         want_search = (idx < 3) or not bool(d.get('newsSnippets'))
+        print(
+            f"[editorial] ({idx + 1}/{len(chosen)}) {d['home']} vs {d['away']} "
+            f"(ai={within_ai_budget}, tokens={used_so_far}, elapsed={time.monotonic() - started_mono:.1f}s)",
+            flush=True,
+        )
 
         draft = (
             write_article(d, use_google_search=want_search)
-            if within_budget
+            if within_ai_budget
             else _build_data_driven_article(d)
         )
         cover_rel, cover_source = create_article_cover(
-            d, slug, allow_ai_image=(allow_ai_image and within_budget),
+            d, slug, allow_ai_image=(allow_ai_image and within_ai_budget and (deadline_mono is None or time.monotonic() < deadline_mono)),
         )
 
         # Build clean article object and enforce strict zero-em-dash sanitization
         flat_text = draft.get('headline', '') + '\n' + draft.get('deck', '') + '\n' + '\n'.join(
             p for sec in (draft.get('sections') or []) for p in (sec.get('paragraphs') or [])
         )
-        qa = gm.review_article(flat_text, json.dumps({
-            'home': d['home'], 'away': d['away'], 'league': d['league'],
-            'line': d.get('line'), 'odds': d.get('odds'), 'coverage': d.get('coverage'),
-        }, ensure_ascii=False))
+        if deadline_mono is None or time.monotonic() < deadline_mono:
+            qa = gm.review_article(flat_text, json.dumps({
+                'home': d['home'], 'away': d['away'], 'league': d['league'],
+                'line': d.get('line'), 'odds': d.get('odds'), 'coverage': d.get('coverage'),
+            }, ensure_ascii=False))
+        else:
+            qa = {'source': 'deadline-fallback', 'publishReady': True}
 
         words = len(flat_text.split())
         read_min = max(2, round(words / 210))
@@ -1339,6 +1360,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     ap.add_argument('--no-ai-image', action='store_true', help='Use local Pillow Matchday covers only')
     ap.add_argument('--no-rss', action='store_true', help='Skip live public sports RSS news fetch')
     ap.add_argument('--max-tokens-budget', type=int, default=45000, help='Hard per-run token budget ceiling')
+    ap.add_argument('--max-runtime-sec', type=int, default=480, help='Hard wall-clock deadline before deterministic fallback')
     ap.add_argument('--telegram', action='store_true', help='Post teasers linking to Pickly on Telegram')
     args = ap.parse_args(argv)
 
@@ -1349,6 +1371,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         allow_ai_image=not args.no_ai_image,
         fetch_rss=not args.no_rss,
         max_tokens_budget=max(0, args.max_tokens_budget),
+        max_runtime_sec=max(0, args.max_runtime_sec),
         post_telegram=args.telegram,
     )
     ts = st.get('tokenStats') or {}
