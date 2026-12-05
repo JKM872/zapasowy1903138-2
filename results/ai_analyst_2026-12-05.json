@@ -2,19 +2,19 @@
  {
   "key": "hockey|Charlotte Checkers vs Colorado Eagles|Charlotte Checkers",
   "verdict": "GRAJ",
-  "confidence": 3,
-  "reason": "Checkers prezentują solidną dyspozycję u siebie, podczas gdy Eagles przegrali 3 z ostatnich 5 spotkań i zawodzą na wyjazdach. Kurs 2.05 oferuje korzystne value przy wyraźnej przewadze gospodarzy.",
+  "confidence": 4,
+  "reason": "Gospodarze w stabilnej formie, podczas gdy Colorado Eagles notują fatalną serię porażek na wyjazdach (LDLLL). Checkers pokonali już tego rywala bezpośrednio i posiadają przewagę psychologiczną.",
   "risks": [
-   "Nieregularna forma Checkers (przeplatane wygrane z porażkami)",
-   "Zmęczenie meczem dzień po dniu"
+   "Specyfika ligi AHL i rotacje składem",
+   "Możliwość zaciętego meczu rewanżowego dzień po dniu"
   ],
   "decisionManager": {
    "source": "gemini-decision-1",
-   "approveProb": 0.518,
+   "approveProb": 0.434,
    "action": "PUBLISH_STANDARD",
    "trapRisk": "medium",
-   "editorialScore": 0.137,
-   "confidence": 0.379
+   "editorialScore": 0.181,
+   "confidence": 0.373
   },
   "match": "Charlotte Checkers vs Colorado Eagles",
   "pick": "Charlotte Checkers",
@@ -27,18 +27,18 @@
   "key": "hockey|Vancouver Canucks vs Buffalo Sabres|Buffalo Sabres",
   "verdict": "GRAJ",
   "confidence": 4,
-  "reason": "Buffalo dominuje w bezpośrednich starciach (4-0-1) i jest w świetnej dyspozycji, podczas gdy Vancouver notuje serię porażek. Wszystkie wskaźniki modelu oraz wysokie poparcie fanów przemawiają za gośćmi.",
+  "reason": "Buffalo Sabres imponują formą i regularnością na wyjazdach, podczas gdy Vancouver Canucks pogrążeni są w kryzysie domowym (LLDLL). Bilans H2H również wyraźnie premiuje gości.",
   "risks": [
-   "Mecz wyjazdowy w NHL",
-   "Ryzyko sportowej złości i rewanżu gospodarzy po wczorajszej porażce"
+   "Gra na wyjeździe w NHL zawsze niesie ryzyko niespodzianki",
+   "Canucks zdeterminowani do przełamania serii"
   ],
   "decisionManager": {
    "source": "gemini-decision-1",
-   "approveProb": 0.508,
-   "action": "PUBLISH_STANDARD",
+   "approveProb": 0.544,
+   "action": "PUBLISH_STRONG",
    "trapRisk": "medium",
-   "editorialScore": 0.56,
-   "confidence": 0.379
+   "editorialScore": 0.541,
+   "confidence": 0.398
   },
   "match": "Vancouver Canucks vs Buffalo Sabres",
   "pick": "Buffalo Sabres",
@@ -51,18 +51,18 @@
   "key": "volleyball|Gunma Greenwings W vs Hisamitsu Springs W|Hisamitsu Springs W",
   "verdict": "GRAJ",
   "confidence": 4,
-  "reason": "Hisamitsu Springs ma perfekcyjną serię 5 zwycięstw i pełną kontrolę w bilansie bezpośrednim z rywalkami. Różnica klas w lidze japońskiej wskazuje na pewny sukces faworytek.",
+  "reason": "Hisamitsu Springs prezentują perfekcyjną formę z serią zwycięstw (WWWWW) i dominują Gunmę w bezpośrednich starciach H2H (5-0). Różnica w jakości sportowej obu zespołów jest wyraźna.",
   "risks": [
-   "Niski kurs",
-   "Mecz rewanżowy dzień po dniu"
+   "Mecz wyjazdowy",
+   "Gunma u siebie potrafi urywać pojedyncze sety"
   ],
   "decisionManager": {
    "source": "gemini-decision-1",
-   "approveProb": 0.384,
+   "approveProb": 0.522,
    "action": "PUBLISH_STANDARD",
    "trapRisk": "medium",
-   "editorialScore": 0.243,
-   "confidence": 0.338
+   "editorialScore": 0.285,
+   "confidence": 0.422
   },
   "match": "Gunma Greenwings W vs Hisamitsu Springs W",
   "pick": "Hisamitsu Springs W",
@@ -75,11 +75,10 @@
   "key": "rugby|Fiji 7s vs New Zealand 7s|Fiji 7s",
   "verdict": "ODPUŚĆ",
   "confidence": 2,
-  "reason": "Mimo dobrej bieżącej serii Fidżi, mecze bezpośrednie jednoznacznie wskazują na dominację Nowej Zelandii (5 kolejnych zwycięstw NZ). Zakład wykazuje ujemne EV, a format rugby 7 cechuje duża zmienność.",
+  "reason": "Nowa Zelandia 7s wygrała wszystkie ostatnie pojedynki bezpośrednie z Fidżi, w tym starcie z końca listopada. Kurs na Fidżi jest zaniżony i nie odzwierciedla trudności tego zestawienia.",
   "risks": [
-   "Ujemne EV (-1.1%)",
-   "Jednostronny H2H na korzyść Nowej Zelandii",
-   "Wysoka losowość rugby 7"
+   "Całkowita dominacja Nowej Zelandii w H2H (5-0)",
+   "Wysoka losowość i zmienność w formacie Rugby 7s"
   ],
   "match": "Fiji 7s vs New Zealand 7s",
   "pick": "Fiji 7s",
@@ -92,17 +91,18 @@
   "key": "hockey|Kulager vs Kokshetau|Kulager",
   "verdict": "GRAJ",
   "confidence": 4,
-  "reason": "Kulager notuje imponującą serię 5 zwycięstw z rzędu i wczoraj rozbił Kokshetau aż 5:1. Kurs 1.95 w starciu z pogrążonym w kryzysie rywalem stanowi znakomitą okazję.",
+  "reason": "Kulager notuje passę 5 kolejnych zwycięstw, rozbijając dzień wcześniej Kokshetau aż 5:1. Goście są w głębokim dołku i słabo radzą sobie na wyjazdach.",
   "risks": [
-   "Częsta zmiana układu sił w seriach dzień po dniu w lidze kazachskiej"
+   "Mecz back-to-back z tym samym rywalem",
+   "Ryzyko zlekceważenia przeciwnika po wysokiej wygranej"
   ],
   "decisionManager": {
    "source": "gemini-decision-1",
-   "approveProb": 0.438,
+   "approveProb": 0.442,
    "action": "PUBLISH_STANDARD",
    "trapRisk": "medium",
-   "editorialScore": 0.173,
-   "confidence": 0.319
+   "editorialScore": 0.17,
+   "confidence": 0.382
   },
   "match": "Kulager vs Kokshetau",
   "pick": "Kulager",
@@ -115,18 +115,18 @@
   "key": "volleyball|Alanya Bld vs Galatasaray|Galatasaray",
   "verdict": "GRAJ",
   "confidence": 4,
-  "reason": "Galatasaray to znacznie bardziej kompletny zespół, który wygrał 4 z 5 ostatnich meczów H2H. Alanya przeżywa dołek formy, przegrywając 4 z ostatnich 5 spotkań ligowych.",
+  "reason": "Galatasaray dysponuje znacznie lepszym składem i regularnością, wygrywając 4 z 5 ostatnich meczów H2H. Alanya uległa w 4 z ostatnich 5 spotkań ligowych i pucharowych.",
   "risks": [
-   "Spotkanie na parkiecie rywala",
-   "Niski kurs"
+   "Alanya gra u siebie nieco odważniej",
+   "Wahania formy Galatasaray w setach wyjazdowych"
   ],
   "decisionManager": {
    "source": "gemini-decision-1",
-   "approveProb": 0.472,
+   "approveProb": 0.498,
    "action": "PUBLISH_STANDARD",
    "trapRisk": "medium",
-   "editorialScore": 0.238,
-   "confidence": 0.391
+   "editorialScore": 0.244,
+   "confidence": 0.378
   },
   "match": "Alanya Bld vs Galatasaray",
   "pick": "Galatasaray",
@@ -139,10 +139,10 @@
   "key": "hockey|JHT vs Urho|JHT",
   "verdict": "ODPUŚĆ",
   "confidence": 1,
-  "reason": "Dane do meczu są skażone – w statystykach i H2H widnieją wyniki szwedzkiej ligi SHL (Orebro/Malmo) zamiast fińskiej Suomi-sarja. Typowanie przy błędnym feedzie danych niesie za sobą nieakceptowalne ryzyko.",
+  "reason": "Brak wiarygodnych kursów bukmacherskich oraz brak danych ze strony SofaScore dyskwalifikują ten mecz analitycznie. Model ocenia to spotkanie na najniższą klasę wiarygodności (Grade D).",
   "risks": [
-   "Błędne i zanieczyszczone dane w bazie",
-   "Brak rzetelnej weryfikacji formy obu ekip"
+   "Brak notowań rynkowych",
+   "Niepełne dane statystyczne"
   ],
   "match": "JHT vs Urho",
   "pick": "JHT",
@@ -154,11 +154,11 @@
  {
   "key": "hockey|Orebro vs Malmo|Orebro",
   "verdict": "OBSERWUJ",
-  "confidence": 2,
-  "reason": "Orebro znakomicie punktuje na własnym lodzie, jednak w ostatnim starciu bezpośrednim uległo Malmo aż 0:6. Kurs 2.35 odzwierciedla wyrównany potencjał i spore ryzyko w lidze SHL.",
+  "confidence": 3,
+  "reason": "Orebro jest bezbłędne u siebie (5 zwycięstw), jednak w ostatnim meczu H2H uległo Malmo aż 0:6. Kurs 2.35 na 3-way w zaciętej lidze szwedzkiej wiąże się ze sporym ryzykiem dogrywki.",
   "risks": [
-   "Wysoka porażka 0:6 w ostatnim H2H",
-   "Niestabilność wyników w lidze szwedzkiej"
+   "Malmo często doprowadza do dogrywek",
+   "Bolesna porażka 0:6 w ostatnim H2H"
   ],
   "match": "Orebro vs Malmo",
   "pick": "Orebro",
@@ -170,12 +170,11 @@
  {
   "key": "football|Renate U19 vs Cremonese U19|Cremonese U19",
   "verdict": "OBSERWUJ",
-  "confidence": 2,
-  "reason": "Cremonese jest faworytem modelu, jednak brak historii meczów bezpośrednich i specyfika rozgrywek młodzieżowych nakazują ostrożność. Kurs 2.01 nie w pełni rekompensuje nieprzewidywalność Primavera 2.",
+  "confidence": 3,
+  "reason": "Cremonese U19 prezentuje dobrą formę, a Renate przegrało większość ostatnich meczów. Brak historii H2H oraz specyfika ligi młodzieżowej nakazują jednak ostrożność.",
   "risks": [
-   "Duża loteryjność piłki młodzieżowej U19",
-   "Całkowity brak historii H2H",
-   "Brak dokładnych danych o grze dom/wyjazd"
+   "Brak danych H2H",
+   "Nieprzewidywalność rozgrywek młodzieżowych Primavera 2"
   ],
   "match": "Renate U19 vs Cremonese U19",
   "pick": "Cremonese U19",
@@ -188,18 +187,18 @@
   "key": "volleyball|Reggio Emilia vs Reggio Calabria|Reggio Emilia",
   "verdict": "GRAJ",
   "confidence": 4,
-  "reason": "Gospodarze wygrali 4 z 5 ostatnich spotkań i regularnie punktują u siebie. Reggio Calabria notuje gorszy bilans wyjazdowy i ustępuje rywalom organizacją gry.",
+  "reason": "Reggio Emilia wygrała wszystkie 4 bezpośrednie pojedynki z rywalem i jest bezbłędna na własnym parkiecie w tym sezonie. Calabria ma duże problemy ze stabilnością poza domem.",
   "risks": [
-   "Wyrównana specyfika włoskiej Serie A2",
-   "Utrata setów w poprzednich meczach domowych"
+   "Calabria potrafi sprawiać niespodzianki w pojedynczych partiach",
+   "Presja roli faworyta"
   ],
   "decisionManager": {
    "source": "gemini-decision-1",
-   "approveProb": 0.542,
+   "approveProb": 0.658,
    "action": "PUBLISH_STRONG",
    "trapRisk": "medium",
-   "editorialScore": 0.238,
-   "confidence": 0.395
+   "editorialScore": 0.366,
+   "confidence": 0.467
   },
   "match": "Reggio Emilia vs Reggio Calabria",
   "pick": "Reggio Emilia",
@@ -211,19 +210,18 @@
  {
   "key": "volleyball|Mladost Ribola Kastela vs Marsonia|Mladost Ribola Kastela",
   "verdict": "GRAJ",
-  "confidence": 4,
-  "reason": "Kastela notuje komplet zwycięstw w tym sezonie oraz perfekcyjny bilans H2H (5-0) przeciwko Marsonii. Goście bardzo słabo radzą sobie na wyjazdach (4 porażki w 5 meczach).",
+  "confidence": 5,
+  "reason": "Gospodarze wygrali 5 na 5 ostatnich meczów w sezonie i mają bilans H2H 5-0 przeciwko Marsonii. Marsonia na wyjazdach gra bardzo słabo (WLLLL), co czyni ten typ bardzo pewnym.",
   "risks": [
-   "Dobra seria ogólna Marsonii w lidze",
-   "Możliwe zmęczenie Kasteli grą w europejskich pucharach"
+   "Ewentualne zmęczenie grą na frontach europejskich (Challenge Cup)"
   ],
   "decisionManager": {
    "source": "gemini-decision-1",
-   "approveProb": 0.661,
-   "action": "PUBLISH_STANDARD",
+   "approveProb": 0.716,
+   "action": "PUBLISH_STRONG",
    "trapRisk": "medium",
-   "editorialScore": 0.232,
-   "confidence": 0.395
+   "editorialScore": 0.204,
+   "confidence": 0.463
   },
   "match": "Mladost Ribola Kastela vs Marsonia",
   "pick": "Mladost Ribola Kastela",
@@ -236,18 +234,18 @@
   "key": "volleyball|Siedlce vs Jaworzno|Siedlce",
   "verdict": "GRAJ",
   "confidence": 4,
-  "reason": "Siedlce dominują w bezpośrednich starciach z Jaworznem (4-0-1), a rywale przegrali 4 z ostatnich 5 meczów wyjazdowych. Kurs 1.78 w połączeniu z atutem własnej hali zapewnia wyraźne value.",
+  "reason": "Siedlce dominują w bezpośrednich starciach (4-0-1), a Jaworzno poniosło aż 4 porażki w 5 ostatnich delegacjach. Przewaga własnej hali oraz bilans H2H przemawiają za gospodarzami.",
   "risks": [
-   "Chwiejna forma Siedlec w bieżących kolejkach",
-   "Jaworzno potrafi urwać punkty w tie-breaku"
+   "Zacięty charakter meczów w Tauron 1. Lidze",
+   "Chwiejna forma Siedlec w końcówkach setów"
   ],
   "decisionManager": {
    "source": "gemini-decision-1",
-   "approveProb": 0.52,
+   "approveProb": 0.433,
    "action": "PUBLISH_STANDARD",
    "trapRisk": "medium",
-   "editorialScore": 0.296,
-   "confidence": 0.4
+   "editorialScore": 0.286,
+   "confidence": 0.38
   },
   "match": "Siedlce vs Jaworzno",
   "pick": "Siedlce",
@@ -260,11 +258,10 @@
   "key": "hockey|Stavanger vs Valerenga|Valerenga",
   "verdict": "ODPUŚĆ",
   "confidence": 2,
-  "reason": "Mimo świetnej formy Valerengi, Stavanger na własnym lodzie jest niezwykle groźne, a zakład generuje ujemne EV. Kurs 1.63 na wyjeździe przeciwko czołowej ekipie Norwegii jest nieopłacalny.",
+  "reason": "Mecz na szczycie ligi norweskiej, gdzie Stavanger jest bardzo mocne u siebie (WDWWL). Kurs 1.63 na wyjazdowe zwycięstwo Valerengi oferuje zerowe value przy 47% poparcia kibiców.",
   "risks": [
-   "Ujemne EV (-0.9%)",
-   "Bardzo mocna twierdza domowa Stavanger",
-   "Zaledwie 45% głosów społeczności na gości"
+   "Stavanger w znakomitej dyspozycji domowej",
+   "Kurs nieadekwatny do skali trudności wyjazdu"
   ],
   "match": "Stavanger vs Valerenga",
   "pick": "Valerenga",
@@ -277,11 +274,10 @@
   "key": "volleyball|La Laguna W vs Heidelberg W|Heidelberg W",
   "verdict": "ODPUŚĆ",
   "confidence": 2,
-  "reason": "Zakład wykazuje ujemną wartość oczekiwaną, a system odnotował błąd dopasowania danych meczowych. Przy niskim kursie 1.38 na wyjeździe nie warto ryzykować.",
+  "reason": "Niski kurs (1.38) przy minimalnym EV (0.005) oraz błąd dopasowania danych w serwisie analitycznym. Heidelberg w pucharach na wyjeździe przegrywa, a mecze z La Laguną bywają bardzo wyrównane.",
   "risks": [
-   "Ujemne EV (-0.5%)",
-   "Brak zweryfikowanych danych SofaScore",
-   "Gra na trudnym terenie wyspiarskim"
+   "Brak danych SofaScore (mismatch)",
+   "Bardzo niski kurs przy zaciętych bojach 5-setowych w H2H"
   ],
   "match": "La Laguna W vs Heidelberg W",
   "pick": "Heidelberg W",
@@ -293,19 +289,19 @@
  {
   "key": "hockey|Zurich vs Langnau Tigers|Zurich",
   "verdict": "GRAJ",
-  "confidence": 4,
-  "reason": "Zurich jest jednym z głównych faworytów ligi, podczas gdy Langnau Tigers ponieśli 5 wyjazdowych porażek z rzędu. Bilans H2H (4-0-1) i 94% poparcia kibiców dopełniają obrazu dominacji gospodarzy.",
+  "confidence": 5,
+  "reason": "Zurich jest w znakomitej formie (WDWWW), a Langnau Tigers ponieśli 5 kolejnych porażek wyjazdowych (LLLLL). Zurich wygrał 4 z 5 ostatnich meczów bezpośrednich i dominuje rywala.",
   "risks": [
-   "Niski kurs",
-   "Ryzyko straty punktu po dogrywce w lidze szwajcarskiej"
+   "Niski kurs w okolicach 1.50 na 3-way",
+   "Ewentualny opór defensywny Langnau"
   ],
   "decisionManager": {
    "source": "gemini-decision-1",
-   "approveProb": 0.302,
+   "approveProb": 0.361,
    "action": "PUBLISH_STANDARD",
    "trapRisk": "medium",
-   "editorialScore": 0.418,
-   "confidence": 0.365
+   "editorialScore": 0.42,
+   "confidence": 0.348
   },
   "match": "Zurich vs Langnau Tigers",
   "pick": "Zurich",
@@ -318,82 +314,41 @@
   "key": "basketball|Buffalo vs Miami (Ohio)|Miami (Ohio)",
   "verdict": "GRAJ",
   "confidence": 4,
-  "reason": "Miami (Ohio) znajduje się w znakomitej dyspozycji (5 wygranych z rzędu) i regularnie ogrywa Buffalo, mając bilans 5-0 w H2H. Różnica jakości obu zespołów w obecnej formie jest bardzo wyraźna.",
+  "reason": "Miami (Ohio) notuje serię WWWWW i wygrało wszystkie 5 ostatnich starć z Buffalo. Gospodarze grają w kratkę i tracą dużo punktów w obronie.",
   "risks": [
-   "Mecz wyjazdowy w NCAA",
-   "Niski kurs bazowy"
+   "Specyfika meczów wyjazdowych w NCAA",
+   "Buffalo u siebie potrafi zagrać skutecznie w ataku"
   ],
   "decisionManager": {
    "source": "gemini-decision-1",
-   "approveProb": 0.8,
-   "action": "PUBLISH_STANDARD",
+   "approveProb": 0.836,
+   "action": "PUBLISH_STRONG",
    "trapRisk": "medium",
-   "editorialScore": 0.293,
-   "confidence": 0.464
+   "editorialScore": 0.298,
+   "confidence": 0.58
   },
   "match": "Buffalo vs Miami (Ohio)",
   "pick": "Miami (Ohio)",
-  "odds": 1.4,
+  "odds": 1.38,
   "sport": "basketball",
   "source": "Forebet",
-  "injuryLine": ""
- },
- {
-  "key": "hockey|Canisius Golden Griffins vs Robert Morris|Robert Morris",
-  "verdict": "ODPUŚĆ",
-  "confidence": 1,
-  "reason": "Typ na gości stoi w sprzeczności z predykcją modelu Forebet, który faworyzuje gospodarzy (53%). Braki w szczegółowych danych historycznych i formy wykluczają ten zakład.",
-  "risks": [
-   "Konflikt predykcji (Forebet typuje gospodarzy)",
-   "Brak danych H2H i statystyk w feedzie"
-  ],
-  "match": "Canisius Golden Griffins vs Robert Morris",
-  "pick": "Robert Morris",
-  "odds": 2.25,
-  "sport": "hockey",
-  "source": "Sports",
-  "injuryLine": ""
- },
- {
-  "key": "hockey|Union Dutchmen vs Dartmouth Big Green|Dartmouth Big Green",
-  "verdict": "GRAJ",
-  "confidence": 4,
-  "reason": "Dartmouth ma perfekcyjny bilans wyjazdowy (5 zwycięstw) oraz komplet 5 wygranych w starciach bezpośrednich z Union. Przy 18% przewadze nad rynkiem kurs 1.78 to znakomita propozycja.",
-  "risks": [
-   "Nieprzewidywalność akademickiego hokeja NCAA",
-   "Union zmotywowane przerwaniem passy"
-  ],
-  "decisionManager": {
-   "source": "gemini-decision-1",
-   "approveProb": 0.864,
-   "action": "PUBLISH_STRONG",
-   "trapRisk": "medium",
-   "editorialScore": 0.231,
-   "confidence": 0.664
-  },
-  "match": "Union Dutchmen vs Dartmouth Big Green",
-  "pick": "Dartmouth Big Green",
-  "odds": 1.78,
-  "sport": "hockey",
-  "source": "Sports",
   "injuryLine": ""
  },
  {
   "key": "volleyball|Gunma Greenwings K vs Hisamitsu Springs K|Hisamitsu Springs K",
   "verdict": "GRAJ",
   "confidence": 4,
-  "reason": "Hisamitsu Springs nie przegrało meczu w ostatnich 5 kolejkach i deklasuje Gunmę w bilansie bezpośrednim (5-0). Przewaga sportowa gości nie podlega dyskusji.",
+  "reason": "Powtórzona pozycja potwierdza przewagę Hisamitsu Springs, które notuje serię WWWWW i 100% wygranych w historii przeciwko Gunmie.",
   "risks": [
-   "Niski kurs",
-   "Specyfika spotkań rewanżowych w lidze japońskiej"
+   "Format back-to-back w lidze japońskiej"
   ],
   "decisionManager": {
    "source": "gemini-decision-1",
-   "approveProb": 0.717,
-   "action": "PUBLISH_STANDARD",
+   "approveProb": 0.852,
+   "action": "PUBLISH_STRONG",
    "trapRisk": "medium",
-   "editorialScore": 0.324,
-   "confidence": 0.488
+   "editorialScore": 0.396,
+   "confidence": 0.471
   },
   "match": "Gunma Greenwings K vs Hisamitsu Springs K",
   "pick": "Hisamitsu Springs K",
@@ -406,11 +361,10 @@
   "key": "volleyball|Hiroshima Thunders vs Suntory Sunbirds|Suntory Sunbirds",
   "verdict": "ODPUŚĆ",
   "confidence": 1,
-  "reason": "Kurs 1.18 niesie skrajnie niekorzystną relację zysku do ryzyka, generując głęboko ujemne EV (-8.5%). Dodatkowo zestaw danych nie zawiera szczegółowych statystyk formy.",
+  "reason": "Brak jakichkolwiek danych statystycznych formy i H2H w systemie, a kurs 1.15-1.18 generuje ujemną wartość oczekiwaną (-0.085 EV). Granie faworyta po takim kursie bez danych jest nieopłacalne.",
   "risks": [
-   "Głęboko ujemne EV (-8.5%)",
-   "Głodowy, nieopłacalny kurs (1.18)",
-   "Niepełne dane statystyczne"
+   "Ujemne EV",
+   "Całkowity brak danych o formie i absencjach"
   ],
   "match": "Hiroshima Thunders vs Suntory Sunbirds",
   "pick": "Suntory Sunbirds",
@@ -423,10 +377,10 @@
   "key": "basketball|Toyota Antelopes W vs Fujitsu W|Toyota Antelopes W",
   "verdict": "ODPUŚĆ",
   "confidence": 2,
-  "reason": "Fujitsu pokonało Toyotę zaledwie dzień wcześniej na jej własnym parkiecie aż 72:60. Stawianie na gospodynie po kursie 1.55 przy znikomej krawędzi (1.5%) jest zbyt ryzykowne.",
+  "reason": "Zespoły grały ze sobą bezpośrednio wczoraj i Fujitsu pewnie wygrało 72:60 na parkiecie Toyoty. Ponowne stawianie na gospodynie po kursie 1.55 dzień po wyraźnej porażce jest zbyt ryzykowne.",
   "risks": [
-   "Porażka Toyoty z tym samym rywalem wczoraj różnicą 12 pkt",
-   "Minimalne value (edge 1.5%)"
+   "Świeża porażka 60:72 z tym samym rywalem",
+   "Przewaga psychologiczna Fujitsu"
   ],
   "match": "Toyota Antelopes W vs Fujitsu W",
   "pick": "Toyota Antelopes W",
@@ -436,14 +390,37 @@
   "injuryLine": ""
  },
  {
+  "key": "hockey|Red Eagles Hokkaido vs HL Anyang|Red Eagles Hokkaido",
+  "verdict": "GRAJ",
+  "confidence": 3,
+  "reason": "Red Eagles wygrali wczorajsze starcie i utrzymują bardzo mocną postawę u siebie (DWWWW). HL Anyang na wyjazdach regularnie gubi punkty (DLDLW).",
+  "risks": [
+   "Wczorajszy mecz był niezwykle zacięty (6:5)",
+   "Męczący terminarz meczów dzień po dniu"
+  ],
+  "decisionManager": {
+   "source": "gemini-decision-1",
+   "approveProb": 0.779,
+   "action": "PUBLISH_STRONG",
+   "trapRisk": "medium",
+   "editorialScore": 0.233,
+   "confidence": 0.44
+  },
+  "match": "Red Eagles Hokkaido vs HL Anyang",
+  "pick": "Red Eagles Hokkaido",
+  "odds": 1.63,
+  "sport": "hockey",
+  "source": "Forebet",
+  "injuryLine": ""
+ },
+ {
   "key": "volleyball|Jiangsu ECE W vs Shanghai W|Jiangsu ECE W",
   "verdict": "ODPUŚĆ",
   "confidence": 2,
-  "reason": "Zakład cechuje wyraźnie ujemne EV (-7.5%), a Forebet ocenia szanse Jiangsu zaledwie na 53% przy mocno zaniżonym kursie 1.33. Shanghai to zbyt mocna ekipa, by grać gospodynie po tej cenie.",
+  "reason": "Kurs 1.33 jest skrajnie zaniżony na tle szacunków Forebet (zaledwie 53% szans), generując ujemne EV (-0.077). Shanghai W to czołowy zespół ligi w świetnej formie (WWWWL).",
   "risks": [
-   "Ujemne EV (-7.5%)",
-   "Niska predykcja modelu Forebet (53%)",
-   "Wysoki potencjał gości z Szanghaju"
+   "Ujemna wartość oczekiwana (EV -7.7%)",
+   "Wysoka forma i jakość sportowa Shanghai W"
   ],
   "match": "Jiangsu ECE W vs Shanghai W",
   "pick": "Jiangsu ECE W",
@@ -453,14 +430,37 @@
   "injuryLine": ""
  },
  {
+  "key": "hockey|Trinec U20 vs Ceske Budejovice U20|Trinec U20",
+  "verdict": "GRAJ",
+  "confidence": 4,
+  "reason": "Trzyniec U20 wygrał wczorajszy mecz i jest niemal bezbłędny na własnym lodzie (WWWWD). Czeskie Budziejowice w delegacjach prezentują niestabilną formę.",
+  "risks": [
+   "Możliwość twardszej gry gości w rewanżu",
+   "Młodzieżowe wahania koncentracji"
+  ],
+  "decisionManager": {
+   "source": "gemini-decision-1",
+   "approveProb": 0.702,
+   "action": "PUBLISH_STANDARD",
+   "trapRisk": "medium",
+   "editorialScore": 0.187,
+   "confidence": 0.45
+  },
+  "match": "Trinec U20 vs Ceske Budejovice U20",
+  "pick": "Trinec U20",
+  "odds": 1.73,
+  "sport": "hockey",
+  "source": "Forebet",
+  "injuryLine": ""
+ },
+ {
   "key": "volleyball|Brondby W vs Gentofte W|Brondby W",
   "verdict": "ODPUŚĆ",
   "confidence": 1,
-  "reason": "Kardynalnie ujemna wartość oczekiwana (EV -21.5%) oraz fakt, że Gentofte wygrało z Brondby 4 dni temu gładko 3:0. Gentofte zdominowało ostatnie mecze H2H, czyniąc kurs 1.41 pułapką.",
+  "reason": "Gentofte rozbiło Brondby 3:0 zaledwie 4 dni temu (01.12.26) i wygrało 4 z ostatnich 5 spotkań H2H. Kurs 1.41 na Brondby to ewidentna pułapka ze skrajnie ujemnym EV (-0.221).",
   "risks": [
-   "Drastycznie ujemne EV (-21.5%)",
-   "Porażka 0:3 w meczu bezpośrednim 4 dni temu",
-   "Przewaga psychologiczna rywalek"
+   "Gentofte dominuje bezpośrednio rywala",
+   "Bardzo głębokie ujemne EV (-22.1%)"
   ],
   "match": "Brondby W vs Gentofte W",
   "pick": "Brondby W",
@@ -470,38 +470,21 @@
   "injuryLine": ""
  },
  {
-  "key": "volleyball|Istanbul BB vs Gebze|Istanbul BB",
-  "verdict": "ODPUŚĆ",
-  "confidence": 2,
-  "reason": "Typ generuje ujemne EV (-7.4%), a Forebet szacuje wygraną Istanbul BB jedynie na 57% przy kursie 1.50. Ostatnie spotkanie bezpośrednie padło łupem Gebze 3:0.",
-  "risks": [
-   "Ujemne EV (-7.4%)",
-   "Zawyżony kurs względem prawdopodobieństwa modelu",
-   "Gebze wygrało ostatni mecz 3:0"
-  ],
-  "match": "Istanbul BB vs Gebze",
-  "pick": "Istanbul BB",
-  "odds": 1.5,
-  "sport": "volleyball",
-  "source": "Forebet",
-  "injuryLine": ""
- },
- {
   "key": "football|Würzburger Kickers vs Viktoria Köln|Viktoria Köln",
   "verdict": "GRAJ",
   "confidence": 4,
-  "reason": "Viktoria Köln notuje imponującą serię 5 wygranych z rzędu i świetnie radzi sobie w delegacjach. Kickers zawodzą w 3. Lidze, a kurs 1.68 daje solidne EV (+18.4%) przy 81% poparcia kibiców.",
+  "reason": "Viktoria Köln znajduje się w wybitnej formie (5 zwycięstw z rzędu, w tym świetny bilans na wyjazdach WWDWW). Gospodarze notują słaby sezon (WLLW) i mają problemy w defensywie.",
   "risks": [
-   "Specyfika 3. Ligi niemieckiej z częstymi remisami",
-   "Przełamania gospodarzy na własnym stadionie"
+   "Mecze 3. Ligi bywają fizyczne i nieprzewidywalne",
+   "Rola gościa w spotkaniu ligowym"
   ],
   "decisionManager": {
    "source": "gemini-decision-1",
-   "approveProb": 0.829,
+   "approveProb": 0.904,
    "action": "PUBLISH_STRONG",
    "trapRisk": "medium",
-   "editorialScore": 0.291,
-   "confidence": 0.567
+   "editorialScore": 0.149,
+   "confidence": 0.652
   },
   "match": "Würzburger Kickers vs Viktoria Köln",
   "pick": "Viktoria Köln",
@@ -514,52 +497,68 @@
   "key": "football|Amedspor vs Alanyaspor|Amedspor",
   "verdict": "OBSERWUJ",
   "confidence": 3,
-  "reason": "Amedspor ma lepszą formę w sezonie i atut własnego boiska przeciwko słabo grającemu na wyjazdach Alanyasporowi. Jednak kontuzja kluczowego obrońcy Dellovy, trzech kolejnych wątpliwych graczy oraz niekorzystne H2H nakazują ostrożność przy kursie 1.55.",
+  "reason": "Amedspor jest mocny u siebie, a Alanyaspor notuje serię porażek w delegacjach (WLLL). Mimo to różnica poziomów z przeszłości i ryzyko podziału punktów w Süper Lig nakazują zachować ostrożność.",
   "risks": [
-   "absencja kluczowego obrońcy i 3 wątpliwych",
-   "niekorzystne H2H (1-0-4)",
-   "niski margines błędu przy prognozie 3-2"
+   "Ryzyko remisu w wyrównanej lidze tureckiej",
+   "Alanyaspor zdeterminowany, by przełamać passę porażek"
   ],
   "match": "Amedspor vs Alanyaspor",
   "pick": "Amedspor",
-  "odds": 1.55,
+  "odds": 1.6,
   "sport": "football",
   "source": "Forebet",
-  "injuryLine": "🩺 Absencje: Amedspor: L. Dellova* (kontuzja), A. T. Bülbül (wątpliwy), D. Bates* (wątpliwy), F. Soyalp (wątpliwy)"
+  "injuryLine": "🩺 Absencje: Amedspor: A. T. Bülbül (wątpliwy)"
  },
  {
   "key": "football|Nacional vs Benfica|Benfica",
-  "verdict": "OBSERWUJ",
-  "confidence": 3,
-  "reason": "Benfica dominuje w H2H (5-0-0), świetnie gra na wyjazdach (LWWWW) i ma poparcie 86% głosów, jednak kurs 1.14 nie oferuje wartości przy zaledwie 52% prawdopodobieństwa wg Forebet. Dodatkowo u gości wypada trzech zawodników z pola z powodu kontuzji.",
+  "verdict": "ODPUŚĆ",
+  "confidence": 2,
+  "reason": "Kurs 1.14 jest całkowicie nieopłacalny w stosunku do ryzyka, a Benfica gra na wyjeździe bez dwóch kluczowych graczy (Durán, Barreiro). Forebet szacuje prawdopodobieństwo na zaledwie 52%.",
   "risks": [
-   "bardzo niski kurs (1.14)",
-   "rozbieżność z Forebet (52%)",
-   "3 kontuzjowanych graczy Benfiki"
+   "brak value przy kursie 1.14",
+   "absencje kluczowych zawodników",
+   "niska predykcja Forebet"
   ],
   "match": "Nacional vs Benfica",
   "pick": "Benfica",
   "odds": 1.14,
   "sport": "football",
   "source": "Sports",
-  "injuryLine": "🩺 Absencje: Nacional: F. Soares (kontuzja); Benfica: E. Barrenechea (kontuzja), J. Durán (kontuzja), L. Barreiro (kontuzja)"
+  "injuryLine": "🩺 Absencje: Nacional: F. Soares (kontuzja); Benfica: E. Barrenechea (kontuzja), J. Durán* (kontuzja), L. Barreiro* (kontuzja)"
+ },
+ {
+  "key": "basketball|Paulistano vs Pinheiros|Pinheiros",
+  "verdict": "OBSERWUJ",
+  "confidence": 2,
+  "reason": "Mimo dominacji w H2H (5-0) i dobrej serii wyjazdowej Pinheiros, model wykazuje ujemne EV. Forebet daje im zaledwie 52% szans na zwycięstwo.",
+  "risks": [
+   "ujemne EV",
+   "ciasna predykcja punktowa",
+   "Paulistano u siebie wygrało ostatni mecz"
+  ],
+  "match": "Paulistano vs Pinheiros",
+  "pick": "Pinheiros",
+  "odds": 1.35,
+  "sport": "basketball",
+  "source": "Forebet",
+  "injuryLine": ""
  },
  {
   "key": "football|Rathfriland Rangers vs Newington YC|Newington YC",
   "verdict": "GRAJ",
   "confidence": 4,
-  "reason": "Newington YC wygrał wszystkie 4 wyjazdowe mecze w bieżącym sezonie i rozbił rywala 4-0 w sierpniowym H2H. Spójność wysokiego Forebet (68%), formy rywala (DLLLW) oraz dodatniego EV (+8.2%) czyni kurs 1.53 atrakcyjnym.",
+  "reason": "Newington jest w znakomitej dyspozycji wyjazdowej (komplet ligowych zwycięstw na wyjazdach w sezonie), podczas gdy gospodarze notują serię porażek. Predykcja Forebet (68%) oraz dodatnie EV potwierdzają przewagę gości.",
   "risks": [
-   "brak danych o absencjach",
-   "niższa liga (NIFL Championship)"
+   "Rathfriland potrafi urywać punkty u siebie",
+   "specyfika niższej ligi północnoirlandzkiej"
   ],
   "decisionManager": {
    "source": "gemini-decision-1",
-   "approveProb": 0.83,
+   "approveProb": 0.716,
    "action": "PUBLISH_STANDARD",
    "trapRisk": "medium",
-   "editorialScore": 0.129,
-   "confidence": 0.456
+   "editorialScore": 0.134,
+   "confidence": 0.506
   },
   "match": "Rathfriland Rangers vs Newington YC",
   "pick": "Newington YC",
@@ -572,11 +571,11 @@
   "key": "volleyball|Unirea Dej vs Craiova|Craiova",
   "verdict": "ODPUŚĆ",
   "confidence": 1,
-  "reason": "Kurs 1.20 na Craiovę jest całkowicie nieopłacalny przy wyrównanym typie Forebet (53%, wynik 2-3) i ogromnym ujemnym EV (-30.5%). Co więcej, w ostatnim meczu H2H w październiku Unirea Dej wygrała na wyjeździe aż 3-0.",
+  "reason": "Dramatycznie ujemne EV (-0.305) przy niskim kursie 1.20 czyni ten zakład nieopłacalnym. Dodatkowo w ostatnim bezpośrednim meczu Unirea Dej gładko pokonała Craiovę 3:0.",
   "risks": [
-   "bardzo wysokie ujemne EV (-30.5%)",
-   "porażka 0-3 w ostatnim H2H",
-   "niski kurs przy wyrównanej formie"
+   "skrajnie niekorzystne EV",
+   "ostatnia porażka H2H 0:3",
+   "niepewna forma wyjazdowa"
   ],
   "match": "Unirea Dej vs Craiova",
   "pick": "Craiova",
@@ -588,19 +587,19 @@
  {
   "key": "basketball|Telsiai vs Jurbarkas|Telsiai",
   "verdict": "GRAJ",
-  "confidence": 4,
-  "reason": "Telsiai ma komplet 5 zwycięstw u siebie i prowadzi w bezpośrednich starciach (3-0-2), co dobrze koresponduje z typem Forebet (67%) oraz 92% głosów fanów. Jedyne ostrzeżenie to niedawna minimalna porażka na wyjeździe 101-102.",
+  "confidence": 3,
+  "reason": "Telsiai to twierdza na własnym parkiecie z perfekcyjnym bilansem domowym (5-0 w sezonie). Mimo wyrównanej historii spotkań, stabilność u siebie daje gospodarzom wyraźny atut.",
   "risks": [
-   "niedawna porażka w H2H (101-102)",
-   "niewielkie EV (+1.6%)"
+   "ostatni mecz bezpośredni wygrał Jurbarkas jednym punktem",
+   "rywal potrafi grać na wyjazdach"
   ],
   "decisionManager": {
    "source": "gemini-decision-1",
-   "approveProb": 0.606,
+   "approveProb": 0.577,
    "action": "PUBLISH_STANDARD",
    "trapRisk": "medium",
-   "editorialScore": 0.244,
-   "confidence": 0.517
+   "editorialScore": 0.204,
+   "confidence": 0.467
   },
   "match": "Telsiai vs Jurbarkas",
   "pick": "Telsiai",
@@ -611,22 +610,14 @@
  },
  {
   "key": "football|CE Mercadal vs Platges de Calvià|Platges de Calvià",
-  "verdict": "GRAJ",
-  "confidence": 4,
-  "reason": "Platges de Calvià ma serię 4 wyjazdowych zwycięstw z rzędu i wyraźnie wyższe prawdopodobieństwo Forebet (60%) niż wynika z kursu 1.93, co daje solidne EV (+22.4%). Gospodarze wygrali wprawdzie ostatnie H2H, ale w ostatnich 5 meczach u siebie zanotowali aż 3 porażki.",
+  "verdict": "OBSERWUJ",
+  "confidence": 3,
+  "reason": "Wysokie dodatnie EV (+0.21) zachęca do gry na gości, jednak Mercadal u siebie wygrał ostatnie bezpośrednie starcie i poprawił formę w lidze. Kurs jest atrakcyjny, ale bilans bezpośredni nakazuje ostrożność.",
   "risks": [
-   "wyrównane H2H (2-1-2)",
-   "brak danych o absencjach",
-   "niska próba głosów SofaScore (18)"
+   "wyrównane H2H",
+   "Mercadal wygrał dwa ostatnie mecze ligowe",
+   "trudny teren na Balearach"
   ],
-  "decisionManager": {
-   "source": "gemini-decision-1",
-   "approveProb": 0.694,
-   "action": "PUBLISH_STANDARD",
-   "trapRisk": "medium",
-   "editorialScore": 0.146,
-   "confidence": 0.539
-  },
   "match": "CE Mercadal vs Platges de Calvià",
   "pick": "Platges de Calvià",
   "odds": 1.93,
@@ -638,22 +629,22 @@
   "key": "basketball|Peristeri vs AS Karditsas|Peristeri",
   "verdict": "GRAJ",
   "confidence": 4,
-  "reason": "Peristeri jest bardzo mocne we własnej hali (WWWDW) i wygrało dwa ostatnie mecze H2H z Karditsasem w 2026 roku. Zbieżność wysokiego Forebet (77%), słabej gry wyjazdowej gości (WLLLL) i poparcia fanów (86%) uzasadnia grę po kursie 1.40.",
+  "reason": "Peristeri znajduje się w znakomitej formie (3 kolejne wygrane) i regularnie dominuje na własnym parkiecie. Karditsas gra fatalnie w delegacjach, notując serię wyjazdowych porażek.",
   "risks": [
-   "niskie EV (+1.2%)",
-   "3 porażki w starszych meczach H2H"
+   "obciążenie Peristeri meczami pucharowymi",
+   "Karditsas potrafiło w przeszłości zaskakiwać w H2H"
   ],
   "decisionManager": {
    "source": "gemini-decision-1",
-   "approveProb": 0.566,
+   "approveProb": 0.601,
    "action": "PUBLISH_STANDARD",
    "trapRisk": "medium",
-   "editorialScore": 0.232,
-   "confidence": 0.56
+   "editorialScore": 0.224,
+   "confidence": 0.423
   },
   "match": "Peristeri vs AS Karditsas",
   "pick": "Peristeri",
-  "odds": 1.4,
+  "odds": 1.45,
   "sport": "basketball",
   "source": "Forebet",
   "injuryLine": ""
@@ -661,12 +652,12 @@
  {
   "key": "football|Extension Gunners vs Gaborone Utd|Gaborone Utd",
   "verdict": "ODPUŚĆ",
-  "confidence": 2,
-  "reason": "Mimo świetnego H2H (5-0-0) i lepszej formy Gaborone Utd, w danych występuje poważna sprzeczność — szczegółowy model Forebet oraz moduł scoringowy wskazują na wygraną gospodarzy 2-0 (40%). Tak duży konflikt sygnałów przy klasie C wyklucza bezpieczny zakład.",
+  "confidence": 1,
+  "reason": "Model Forebet prognozuje sensacyjną wygraną gospodarzy (2:0), co stoi w całkowitej sprzeczności z kursem faworyzującym gości. Występuje rażący konflikt danych algorytmicznych.",
   "risks": [
-   "sprzeczność modelu Forebet i scoringu (wskazują na gospodarzy)",
-   "niska jakość typu (Grade C)",
-   "brak danych o absencjach"
+   "sprzeczność predykcji Forebet z kursem rynkowym",
+   "anomalia w wyliczeniach modelu",
+   "niska płynność ligi"
   ],
   "match": "Extension Gunners vs Gaborone Utd",
   "pick": "Gaborone Utd",
@@ -676,25 +667,49 @@
   "injuryLine": ""
  },
  {
-  "key": "basketball|UU-Korihait Uusikaupunki vs Lahti Basketball|UU-Korihait Uusikaupunki",
+  "key": "hockey|Vimmerby vs Sodertalje|Sodertalje",
   "verdict": "GRAJ",
   "confidence": 4,
-  "reason": "Korihait ma wyraźną przewagę w H2H (4-0-1, w tym listopadową wygraną 97-88 na wyjeździe) i solidny bilans domowy (WWWLW) przeciwko słabemu na wyjazdach Lahti. Wszystkie źródła są zgodne i generują dodatnie EV (+3.3%).",
+  "reason": "Sodertalje jest w uderzeniu, notując serię pięciu kolejnych zwycięstw i dominując w bilansie H2H (4-1). Kurs 1.85 oferuje wysokie value (+11.7% edge) przeciwko przeciętnemu beniaminkowi/rywalowi.",
   "risks": [
-   "niski kurs (1.33)",
-   "niedawna pucharowa porażka gospodarzy"
+   "Vimmerby u siebie potrafi doprowadzać do dogrywek",
+   "możliwe zmęczenie serią meczów"
   ],
   "decisionManager": {
    "source": "gemini-decision-1",
-   "approveProb": 0.724,
-   "action": "PUBLISH_STANDARD",
+   "approveProb": 0.901,
+   "action": "PUBLISH_STRONG",
    "trapRisk": "medium",
-   "editorialScore": 0.164,
-   "confidence": 0.529
+   "editorialScore": 0.415,
+   "confidence": 0.684
+  },
+  "match": "Vimmerby vs Sodertalje",
+  "pick": "Sodertalje",
+  "odds": 1.85,
+  "sport": "hockey",
+  "source": "Sports",
+  "injuryLine": ""
+ },
+ {
+  "key": "basketball|UU-Korihait Uusikaupunki vs Lahti Basketball|UU-Korihait Uusikaupunki",
+  "verdict": "GRAJ",
+  "confidence": 4,
+  "reason": "Korihait świetnie radzi sobie u siebie (4 wygrane w 5 meczach) i dominuje w historii bezpośredniej z Lahti, wygrywając z nimi niedawno na wyjeździe. Solidne parametry modelu (EV +0.167) i słaba postawa Lahti w delegacjach czynią ten typ bardzo pewnym.",
+  "risks": [
+   "potknięcia gospodarzy w krajowym pucharze",
+   "Lahti potrafi zaskoczyć pojedynczym zrywem"
+  ],
+  "decisionManager": {
+   "source": "gemini-decision-1",
+   "approveProb": 0.913,
+   "action": "PUBLISH_STRONG",
+   "trapRisk": "low",
+   "editorialScore": 0.264,
+   "confidence": 0.632
   },
   "match": "UU-Korihait Uusikaupunki vs Lahti Basketball",
   "pick": "UU-Korihait Uusikaupunki",
-  "odds": 1.33,
+  "odds": 1.53,
   "sport": "basketball",
   "source": "Forebet",
   "injuryLine": ""
@@ -702,19 +717,19 @@
  {
   "key": "basketball|Paralimni vs Keravnos|Keravnos",
   "verdict": "GRAJ",
-  "confidence": 4,
-  "reason": "Keravnos zdominował H2H (5-0-0) i świetnie prezentuje się na wyjazdach (WWLWW), łącząc ligę z udanymi występami w FIBA Europe Cup. Wysoki wskaźnik Forebet (73%) i dodatnie EV (+2.5%) potwierdzają zasadność typu po kursie 1.32.",
+  "confidence": 3,
+  "reason": "Keravnos to absolutny hegemon w tej parze z bilansem H2H 5-0 i wysoką formą w FIBA Europe Cup. Kurs 1.32 jest niski, lecz odzwierciedla ogromną dysproporcję poziomu sportowego obu ekip.",
   "risks": [
-   "niski kurs (1.32)",
-   "dobra domowa forma Paralimni w ostatnich meczach"
+   "niski kurs i mały margines błędu",
+   "zmęczenie Keravnos europejskimi pucharami"
   ],
   "decisionManager": {
    "source": "gemini-decision-1",
-   "approveProb": 0.606,
+   "approveProb": 0.473,
    "action": "PUBLISH_STANDARD",
    "trapRisk": "medium",
-   "editorialScore": 0.176,
-   "confidence": 0.553
+   "editorialScore": 0.135,
+   "confidence": 0.466
   },
   "match": "Paralimni vs Keravnos",
   "pick": "Keravnos",
@@ -726,11 +741,11 @@
  {
   "key": "football|Santa Clara vs FC Porto|FC Porto",
   "verdict": "OBSERWUJ",
-  "confidence": 3,
-  "reason": "FC Porto ma komplet zwycięstw w sezonie (4/4), świetne wyjazdy (WWWLW) oraz 80% wygranych w H2H bez żadnych braków kadrowych. Jednak szczegółowy model Forebet przewiduje niespodziankę i wygraną Santa Clary 2-1 (50%), co tworzy wyraźny konflikt sygnałów.",
+  "confidence": 2,
+  "reason": "Chociaż Porto wygrało wszystkie mecze w bieżącym sezonie ligowym, algorytm Forebet faworyzuje gospodarzy (50% na 2:1 dla Santa Clara). Wobec takiego konfliktu modeli lepiej poczekać na rozwój sytuacji na żywo.",
   "risks": [
-   "konflikt z modelem Forebet (typ 2-1 dla Santa Clary)",
-   "wyraźne ryzyko przy kursie 1.43 mimo przewagi klasy"
+   "jawna sprzeczność predykcji Forebet z rynkiem",
+   "Santa Clara na Azorach bywa niewygodnym rywalem"
   ],
   "match": "Santa Clara vs FC Porto",
   "pick": "FC Porto",
@@ -743,11 +758,11 @@
   "key": "volleyball|Karlovarsko vs Kladno|Karlovarsko",
   "verdict": "ODPUŚĆ",
   "confidence": 2,
-  "reason": "Kladno wygrało 4 z ostatnich 5 meczów na wyjeździe i jest w świetnej formie ligowej, a Forebet przewiduje zacięty tie-break (3-2, tylko 64% szans dla gospodarzy). Przy kursie 1.30 daje to wyraźnie ujemne EV (-9.1%).",
+  "reason": "Wyraźnie ujemne EV (-0.091) przy niskim kursie 1.30. Kladno prezentuje świetną formę (4 wygrane w 5 meczach) i może postawić znacznie twardsze warunki, niż wskazują na to kursy.",
   "risks": [
-   "ujemne EV (-9.1%)",
-   "bardzo dobra forma wyjazdowa Kladna",
-   "prognozowany pięciosetowy mecz"
+   "ujemne EV",
+   "wysoka dyspozycja Kladna",
+   "zaniżony kurs na faworyta"
   ],
   "match": "Karlovarsko vs Kladno",
   "pick": "Karlovarsko",
@@ -760,19 +775,18 @@
   "key": "handball|Quabit Guadalajara vs Oviedo|Quabit Guadalajara",
   "verdict": "GRAJ",
   "confidence": 3,
-  "reason": "Guadalajara dobrze punktuje u siebie (WLWW w sezonie) i ma wysokie EV (+12.8%) przy kursie 1.70 oraz najwyższą ocenę modelu (Grade A). Ryzykiem pozostaje dobra forma wyjazdowa Oviedo (WLWW w sezonie) oraz brak świeżego H2H.",
+  "reason": "Guadalajara bardzo dobrze spisuje się przed własną publicznością, a model wskazuje solidną przewagę z dodatnim EV (+0.128). Oviedo na wyjazdach traci sporo ze swojej jakości ofensywnej.",
   "risks": [
-   "zbliżona forma obu ekip w sezonie",
-   "przestarzałe H2H (2023-2024)",
-   "niska próba FanVote (5 głosów)"
+   "wyrównany historyczny bilans spotkań",
+   "tendencja obu ekip do zaciętych końcówek"
   ],
   "decisionManager": {
    "source": "gemini-decision-1",
-   "approveProb": 0.696,
+   "approveProb": 0.804,
    "action": "PUBLISH_STANDARD",
    "trapRisk": "medium",
-   "editorialScore": 0.2,
-   "confidence": 0.484
+   "editorialScore": 0.257,
+   "confidence": 0.514
   },
   "match": "Quabit Guadalajara vs Oviedo",
   "pick": "Quabit Guadalajara",
@@ -785,11 +799,11 @@
   "key": "basketball|Derthona Basket W vs Libertas Livorno W|Derthona Basket W",
   "verdict": "ODPUŚĆ",
   "confidence": 2,
-  "reason": "Forebet daje gospodyniom zaledwie 53% szans przy prognozie wyrównanego meczu (69-65), co czyni kurs 1.38 nieopłacalnym (EV -2.7%). Co więcej, dane H2H w systemie zawierają mecze z innymi rywalkami i sztucznie zawyżają ocenę typu.",
+  "reason": "Predykcja Forebet daje gospodyniom jedynie 53% szans na wygraną przy mało atrakcyjnym kursie 1.38, co generuje ujemne EV. Ponadto historia spotkań w danych wykazuje błędy mapowania rywali.",
   "risks": [
-   "minimalna przewaga wg Forebet (53%, gap 7)",
-   "błędne dane H2H w scoringu",
-   "ujemne EV (-2.7%)"
+   "ujemne EV",
+   "niska pewność modelu",
+   "nieścisłości w danych historycznych"
   ],
   "match": "Derthona Basket W vs Libertas Livorno W",
   "pick": "Derthona Basket W",
@@ -799,38 +813,14 @@
   "injuryLine": ""
  },
  {
-  "key": "football|FC Vaduz vs Young Boys|Young Boys",
-  "verdict": "GRAJ",
-  "confidence": 4,
-  "reason": "Young Boys wygrało wszystkie 4 mecze ligowe i pucharowe w tym sezonie, dominuje w H2H (3-2-0) i ma silne wsparcie zarówno Forebet (65%), jak i rynku (EV +5.1%). Oba zespoły tracą po jednym kluczowym zawodniku za kartki, co nie zmienia wyraźnej różnicy potencjałów.",
-  "risks": [
-   "zawieszenie kluczowego obrońcy M. Jenza",
-   "wątpliwy występ I. Schmidta"
-  ],
-  "decisionManager": {
-   "source": "gemini-decision-1",
-   "approveProb": 0.838,
-   "action": "PUBLISH_STANDARD",
-   "trapRisk": "medium",
-   "editorialScore": 0.494,
-   "confidence": 0.5
-  },
-  "match": "FC Vaduz vs Young Boys",
-  "pick": "Young Boys",
-  "odds": 1.5,
-  "sport": "football",
-  "source": "Forebet",
-  "injuryLine": "🩺 Absencje: FC Vaduz: M. Monsberger* (zawieszenie); Young Boys: M. Jenz* (zawieszenie), I. Schmidt (wątpliwy)"
- },
- {
   "key": "hockey|Lyon vs Epinal|Lyon",
   "verdict": "ODPUŚĆ",
   "confidence": 2,
-  "reason": "Forebet ocenia ten mecz niemal 50 na 50 (51% dla Lyonu, wynik 3-2), co przy kursie 1.60 generuje ujemne EV (-6.5%) i klasę C. Epinal wygrało również ostatni wyjazdowy mecz w Lyonie w H2H.",
+  "reason": "Spotkanie ma profil typowego meczu 50/50 (Forebet daje Lyonowi zaledwie 51%), podczas gdy kurs 1.60 jest zaniżony. Ujemne EV wyklucza opłacalność gry na gospodarzy.",
   "risks": [
-   "prognoza Forebet na granicy remisu (51%)",
-   "ujemne EV (-6.5%)",
-   "Grade C"
+   "ujemne EV",
+   "brak wyraźnej przewagi w statystykach",
+   "Epinal wygrało 3 z ostatnich 5 meczów bezpośrednich"
   ],
   "match": "Lyon vs Epinal",
   "pick": "Lyon",
@@ -842,19 +832,19 @@
  {
   "key": "basketball|Zabok vs Split|Split",
   "verdict": "GRAJ",
-  "confidence": 5,
-  "reason": "Split ma perfekcyjny bilans H2H (5-0-0), świetną formę wyjazdową (WLWWW) i wyraźną przewagę nad znajdującym się w kryzysie Zabokiem (4 porażki w 5 meczach). Wszystkie wskaźniki są spójne (Grade A, Forebet 74%, EV +11.7%).",
+  "confidence": 4,
+  "reason": "Split deklasuje Zabok w meczach bezpośrednich (5-0), a gospodarze są w fatalnej dyspozycji, notując serię ligowych porażek. Wyjazdowa forma gości oraz parametry modelu dają bardzo pewny bet.",
   "risks": [
-   "brak danych o absencjach",
-   "obciążenie grą w FIBA Europe Cup"
+   "gra Splitu na dwóch frontach (liga i FIBA)",
+   "potencjalna rotacja składem"
   ],
   "decisionManager": {
    "source": "gemini-decision-1",
-   "approveProb": 0.887,
+   "approveProb": 0.882,
    "action": "PUBLISH_STRONG",
    "trapRisk": "medium",
-   "editorialScore": 0.235,
-   "confidence": 0.623
+   "editorialScore": 0.266,
+   "confidence": 0.606
   },
   "match": "Zabok vs Split",
   "pick": "Split",
@@ -867,15 +857,15 @@
   "key": "basketball|Dinamo Zagreb vs Virtus Zagreb|Dinamo Zagreb",
   "verdict": "ODPUŚĆ",
   "confidence": 2,
-  "reason": "Kurs 1.50 na Dinamo nie rekompensuje ryzyka przy umiarkowanym wskazaniu Forebet (62%) i ujemnym EV (-8.4%). Virtus wygrał dwa ostatnie bezpośrednie mecze, w tym wyjazdowy w kwietniu 2026 roku.",
+  "reason": "Kurs 1.45 jest zdecydowanie za niski, co skutkuje ujemnym EV (-0.108). Dinamo przegrało 2 z 3 ostatnich meczów bezpośrednich z Virtusem, więc ryzyko potknięcia jest znaczne.",
   "risks": [
-   "2 porażki z rzędu w H2H z tym rywalem",
-   "ujemne EV (-8.4%)",
-   "Grade C"
+   "ujemne EV",
+   "niekorzystny bilans ostatnich H2H",
+   "dobra postawa Virtusu w pucharach"
   ],
   "match": "Dinamo Zagreb vs Virtus Zagreb",
   "pick": "Dinamo Zagreb",
-  "odds": 1.5,
+  "odds": 1.45,
   "sport": "basketball",
   "source": "Forebet",
   "injuryLine": ""
@@ -884,11 +874,11 @@
   "key": "volleyball|Partizan vs Subotica|Partizan",
   "verdict": "ODPUŚĆ",
   "confidence": 1,
-  "reason": "Typ na Partizana ma silnie ujemne EV (-20.9%) przy zaledwie 56% szans wg Forebet (prognoza 3-2). Ponadto Subotica wygrała dwa ostatnie bezpośrednie starcia i znajduje się w bardzo dobrej formie (WWWLW).",
+  "reason": "Bardzo słaby wskaźnik opłacalności z EV na poziomie -0.207. Subotica wygrała dwa ostatnie mecze bezpośrednie z Partizanem i jest w równej, wysokiej dyspozycji.",
   "risks": [
-   "bardzo wysokie ujemne EV (-20.9%)",
-   "dwie ostatnie porażki w H2H",
-   "wyrównana forma obu zespołów"
+   "skrajnie ujemne EV",
+   "Subotica wygrała 2 ostatnie starcia H2H",
+   "zaniżony kurs rynkowy"
   ],
   "match": "Partizan vs Subotica",
   "pick": "Partizan",
@@ -898,18 +888,66 @@
   "injuryLine": ""
  },
  {
+  "key": "basketball|Leszno vs lKS Lodz|Leszno",
+  "verdict": "GRAJ",
+  "confidence": 4,
+  "reason": "Leszno jest w wybornej formie, krocząc od zwycięstwa do zwycięstwa (komplet wygranych u siebie i seria 5-0 ogółem). ŁKS ma problemy ze stabilnością poza własną halą.",
+  "risks": [
+   "ŁKS wygrał ostatnie spotkanie bezpośrednie w kwietniu",
+   "presja podtrzymania serii"
+  ],
+  "decisionManager": {
+   "source": "gemini-decision-1",
+   "approveProb": 0.698,
+   "action": "PUBLISH_STANDARD",
+   "trapRisk": "medium",
+   "editorialScore": 0.276,
+   "confidence": 0.494
+  },
+  "match": "Leszno vs lKS Lodz",
+  "pick": "Leszno",
+  "odds": 1.5,
+  "sport": "basketball",
+  "source": "Forebet",
+  "injuryLine": ""
+ },
+ {
+  "key": "hockey|Rensselaer Engineers vs Dartmouth Big Green|Dartmouth Big Green",
+  "verdict": "GRAJ",
+  "confidence": 4,
+  "reason": "Dartmouth dominuje w bieżących rozgrywkach i notuje perfekcyjną serię wyjazdową, w przeciwieństwie do gospodarzy pogrążonych w kryzysie (DLLLW). Statystyki H2H (4-1 dla Dartmouth) dopełniają obraz zdecydowanego faworyta.",
+  "risks": [
+   "specyfika rozgrywek akademickich NCAA",
+   "niski kurs bazowy"
+  ],
+  "decisionManager": {
+   "source": "gemini-decision-1",
+   "approveProb": 0.626,
+   "action": "PUBLISH_STANDARD",
+   "trapRisk": "medium",
+   "editorialScore": 0.198,
+   "confidence": 0.459
+  },
+  "match": "Rensselaer Engineers vs Dartmouth Big Green",
+  "pick": "Dartmouth Big Green",
+  "odds": 1.35,
+  "sport": "hockey",
+  "source": "Sports",
+  "injuryLine": ""
+ },
+ {
   "key": "basketball|Basket Zaragoza vs Breogan|Basket Zaragoza",
   "verdict": "ODPUŚĆ",
   "confidence": 2,
-  "reason": "Choć Zaragoza dobrze gra u siebie (WWW w sezonie), to Forebet daje jej tylko 58% szans przy kursie 1.48, co daje wyraźne ujemne EV (-8.9%). Breogan bywał niewygodnym rywalem w H2H i potrafił wygrywać w Saragossie.",
+  "reason": "Kolejny przypadek przeszacowanego faworyta z ujemnym EV (-0.081) i predykcją poniżej 60%. Breogan regularnie stawia Zaragozie twarde warunki i wygrywał ostatnie starcia w ACB.",
   "risks": [
-   "ujemne EV (-8.9%)",
-   "niska przewaga wg Forebet (58%)",
-   "Grade C"
+   "ujemne EV",
+   "niestabilna dyspozycja Zaragozy",
+   "wyrównana historia H2H w lidze"
   ],
   "match": "Basket Zaragoza vs Breogan",
   "pick": "Basket Zaragoza",
-  "odds": 1.48,
+  "odds": 1.5,
   "sport": "basketball",
   "source": "Forebet",
   "injuryLine": ""
@@ -917,25 +955,91 @@
  {
   "key": "basketball|South Alabama vs UTSA Roadrunners|South Alabama",
   "verdict": "GRAJ",
-  "confidence": 4,
-  "reason": "South Alabama wygrała 4 ostatnie mecze u siebie i rozbiła UTSA w poprzednim H2H aż 82-58. Przy słabej formie wyjazdowej gości (LWLLL) wysoki typ Forebet (73%) i EV (+7.4%) czynią kurs 1.48 bardzo solidnym wyborem.",
+  "confidence": 3,
+  "reason": "South Alabama jest bardzo groźna u siebie, podczas gdy UTSA notuje serię wyjazdowych porażek. Przewaga parkietu, wygrana w ostatnim bezpośrednim meczu oraz wysoka predykcja Forebet (73%) dają solidny fundament.",
   "risks": [
-   "wahania formy w meczach wyjazdowych",
-   "niska próba głosów SofaScore (25)"
+   "wahania formy na początku sezonu NCAA",
+   "UTSA potrafi rzucać dużą liczbę punktów"
   ],
   "decisionManager": {
    "source": "gemini-decision-1",
-   "approveProb": 0.8,
+   "approveProb": 0.713,
    "action": "PUBLISH_STANDARD",
    "trapRisk": "medium",
-   "editorialScore": 0.242,
-   "confidence": 0.519
+   "editorialScore": 0.179,
+   "confidence": 0.563
   },
   "match": "South Alabama vs UTSA Roadrunners",
   "pick": "South Alabama",
   "odds": 1.48,
   "sport": "basketball",
   "source": "Forebet",
+  "injuryLine": ""
+ },
+ {
+  "key": "hockey|Vermont Catamounts vs Providence Friars|Providence Friars",
+  "verdict": "GRAJ",
+  "confidence": 5,
+  "reason": "Znakomity układ wskaźników: Providence w serii 5 kolejnych zwycięstw, 100% wygranych w H2H (5-0) oraz rywal bez ani jednego zwycięstwa domowego w ostatnich 5 meczach. Bardzo wysokie value przy kursie 1.55 (EV +0.248).",
+  "risks": [
+   "nagły opór rywala w meczu dywizyjnym",
+   "możliwość dogrywki"
+  ],
+  "decisionManager": {
+   "source": "gemini-decision-1",
+   "approveProb": 0.881,
+   "action": "PUBLISH_STRONG",
+   "trapRisk": "medium",
+   "editorialScore": 0.192,
+   "confidence": 0.736
+  },
+  "match": "Vermont Catamounts vs Providence Friars",
+  "pick": "Providence Friars",
+  "odds": 1.55,
+  "sport": "hockey",
+  "source": "Sports",
+  "injuryLine": ""
+ },
+ {
+  "key": "hockey|Massachusetts Lowell vs Boston College Eagles|Boston College Eagles",
+  "verdict": "OBSERWUJ",
+  "confidence": 2,
+  "reason": "Brak kompletnych danych formy ligowej i brak historii H2H w systemie uniemożliwiają pełną ocenę ryzyka. Mimo że Boston College to uznana marka z poparciem Forebet, brak danych nakazuje powściągliwość.",
+  "risks": [
+   "poważne braki w danych statystycznych meczu",
+   "ryzyko gry w ciemno na niepełnym modelu"
+  ],
+  "match": "Massachusetts Lowell vs Boston College Eagles",
+  "pick": "Boston College Eagles",
+  "odds": 1.5,
+  "sport": "hockey",
+  "source": "Sports",
+  "injuryLine": ""
+ },
+ {
+  "key": "hockey|Worcester Railers vs Maine Mariners|Maine Mariners",
+  "verdict": "GRAJ",
+  "confidence": 4,
+  "reason": "Maine Mariners są w znakomitej formie (WDWWW, 5 wyjazdowych zwycięstw z rzędu) i wygrali 4 z 5 ostatnich bezpośrednich spotkań z Worcester w tym sezonie, a model wycenia wysokie EV (+0.391) przy 61% prawdopodobieństwa Forebet. Rywale z Worcester słabo prezentują się na własnym lodowisku (WLLWL), co dodatkowo wspiera typ na gości.",
+  "risks": [
+   "Mecz back-to-back po wczorajszym starciu obu ekip",
+   "Jedyna porażka w tegorocznym H2H padła właśnie w Worcester",
+   "Zakład 3-drogowy z ryzykiem remisu w regulaminowym czasie",
+   "Brak danych o absencjach i mała próba głosów SofaScore (13)"
+  ],
+  "decisionManager": {
+   "source": "gemini-decision-1",
+   "approveProb": 0.717,
+   "action": "PUBLISH_STANDARD",
+   "trapRisk": "medium",
+   "editorialScore": 0.11,
+   "confidence": 0.456
+  },
+  "match": "Worcester Railers vs Maine Mariners",
+  "pick": "Maine Mariners",
+  "odds": 2.05,
+  "sport": "hockey",
+  "source": "Sports",
   "injuryLine": ""
  }
 ]
