@@ -160,6 +160,42 @@ def cache_key(name: str, sport: Optional[str], kind: Optional[str] = None) -> st
 _mem_cache: Dict[str, Dict[str, Any]] = {}
 _loaded = False
 _aliases_cache: Optional[Dict[str, str]] = None
+_cache_ver = 0
+_token_idx_sig: Optional[Tuple[int, int, int]] = None
+_token_idx: Dict[str, Tuple[List[Tuple[frozenset, Dict[str, Any]]], Dict[str, List[int]]]] = {}
+_readonly_memo_sig: Optional[Tuple[int, int, int]] = None
+_readonly_memo: Dict[str, Optional[Dict[str, Any]]] = {}
+
+
+def _get_sport_token_index(
+    cache: Dict[str, Dict[str, Any]], sp_k: str
+) -> Tuple[List[Tuple[frozenset, Dict[str, Any]]], Dict[str, List[int]]]:
+    """Inverted token index per sport for O(1) candidate lookup instead of O(N) full-cache scan."""
+    global _token_idx_sig, _token_idx
+    sig = (id(cache), len(cache), _cache_ver)
+    if _token_idx_sig != sig:
+        _token_idx = {}
+        _token_idx_sig = sig
+    built = _token_idx.get(sp_k)
+    if built is not None:
+        return built
+    prefix = f"{sp_k}|logo|"
+    plen = len(prefix)
+    entries: List[Tuple[frozenset, Dict[str, Any]]] = []
+    inv: Dict[str, List[int]] = {}
+    for ck, cv in cache.items():
+        if not ck.startswith(prefix) or not cv.get("url"):
+            continue
+        ctoks = frozenset(t for t in ck[plen:].split() if len(t) > 2)
+        if not ctoks:
+            continue
+        idx = len(entries)
+        entries.append((ctoks, cv))
+        for tok in ctoks:
+            inv.setdefault(tok, []).append(idx)
+    built = (entries, inv)
+    _token_idx[sp_k] = built
+    return built
 
 
 def _load_aliases() -> Dict[str, str]:
@@ -840,8 +876,19 @@ def resolve_media(name: str, sport: Optional[str] = None, kind: Optional[str] = 
     kind = kind or _kind_for(sport)
     if kind == "photo" and "/" in name:
         return None                                   # doubles: no single photo
+    global _cache_ver, _readonly_memo_sig, _readonly_memo
     cache = _load_file_cache()
     key = cache_key(name, sport, kind)
+    sig = (id(cache), len(cache), _cache_ver)
+    memo_k: Optional[str] = None
+    if network == "none" and not force and len(cache) >= 50:
+        if _readonly_memo_sig != sig or len(_readonly_memo) > 8192:
+            _readonly_memo = {}
+            _readonly_memo_sig = sig
+        memo_k = f"{key}|{sport or ''}"
+        if memo_k in _readonly_memo:
+            hit = _readonly_memo[memo_k]
+            return dict(hit) if hit is not None else None
     now = time.time()
     cached = cache.get(key)
     # Also check player_alternative / abbreviated-to-full player key in cache
@@ -886,30 +933,50 @@ def resolve_media(name: str, sport: Optional[str] = None, kind: Optional[str] = 
                     break
         # Unambiguous token-subset fallback inside the same sport (e.g. "Wolverhampton Wanderers" -> "wolverhampton")
         if not variant_hit:
-            prefix = f"{sp_k}|logo|"
             ntoks = frozenset(t for t in fold(name, sp_k).split() if len(t) > 2)
             if ntoks:
                 hits = []
-                for ck, cv in cache.items():
-                    if not ck.startswith(prefix) or not cv.get("url"):
-                        continue
-                    ctoks = frozenset(t for t in ck[len(prefix):].split() if len(t) > 2)
-                    if ctoks and (ntoks <= ctoks or ctoks <= ntoks):
-                        hits.append(cv)
-                        if len(hits) > 1:
-                            break
+                if len(cache) < 50:
+                    prefix = f"{sp_k}|logo|"
+                    for ck, cv in cache.items():
+                        if not ck.startswith(prefix) or not cv.get("url"):
+                            continue
+                        ctoks = frozenset(t for t in ck[len(prefix):].split() if len(t) > 2)
+                        if ctoks and (ntoks <= ctoks or ctoks <= ntoks):
+                            hits.append(cv)
+                            if len(hits) > 1:
+                                break
+                else:
+                    entries, inv = _get_sport_token_index(cache, sp_k)
+                    cand_ids: set = set()
+                    for tok in ntoks:
+                        ids = inv.get(tok)
+                        if ids:
+                            cand_ids.update(ids)
+                    for idx in cand_ids:
+                        ctoks, cv = entries[idx]
+                        if ntoks <= ctoks or ctoks <= ntoks:
+                            hits.append(cv)
+                            if len(hits) > 1:
+                                break
                 if len(hits) == 1:
                     variant_hit = hits[0]
     # Migrated team_logos_cache.json hit (sport unknown): fallback for teams only.
     legacy = cache.get(f"any|logo|{fold(name, 'any')}") if kind == "logo" else None
     if cached and _fresh(cached, now) and not force:
-        return _public(cached) or _public(variant_hit) or _public(legacy)
+        res = _public(cached) or _public(variant_hit) or _public(legacy)
+        if memo_k is not None:
+            _readonly_memo[memo_k] = dict(res) if res is not None else None
+        return res
     if network == "none":
-        return (
+        res = (
             (_public(cached) if cached and cached.get("url") else None)
             or _public(variant_hit)
             or _public(legacy)
         )
+        if memo_k is not None:
+            _readonly_memo[memo_k] = dict(res) if res is not None else None
+        return res
 
     try:
         rec = _lookup(name, sport, kind, league, network, full_name=full_name)
@@ -922,6 +989,7 @@ def resolve_media(name: str, sport: Optional[str] = None, kind: Optional[str] = 
         # A failed refresh keeps the stale hit (retried on the next run).
         entry = cached
     cache[key] = entry
+    _cache_ver += 1
     return _public(entry) or _public(variant_hit) or _public(legacy)
 
 

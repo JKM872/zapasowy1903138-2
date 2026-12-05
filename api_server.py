@@ -15,6 +15,7 @@ Server: http://localhost:5000
 """
 
 import os
+import gzip
 import json
 import glob
 import math
@@ -165,6 +166,29 @@ def internal_error(e):
 def log_request(response):
     if request.path.startswith('/api/'):
         logger.info('%s %s %s', request.method, request.path, response.status_code)
+    return response
+
+
+@app.after_request
+def gzip_json_response(response):
+    if (
+        response.status_code != 200
+        or response.direct_passthrough
+        or 'Content-Encoding' in response.headers
+        or response.mimetype != 'application/json'
+        or 'gzip' not in (request.headers.get('Accept-Encoding') or '').lower()
+    ):
+        return response
+    body = response.get_data()
+    if len(body) < 1024:
+        return response
+    gz = gzip.compress(body, compresslevel=5)
+    response.set_data(gz)
+    response.headers['Content-Encoding'] = 'gzip'
+    response.headers['Content-Length'] = str(len(gz))
+    vary = response.headers.get('Vary') or ''
+    if 'accept-encoding' not in vary.lower():
+        response.headers['Vary'] = f'{vary}, Accept-Encoding' if vary else 'Accept-Encoding'
     return response
 
 # Directory with scraper results
@@ -1184,6 +1208,20 @@ _proof_bar_cache: dict = {'ts': 0.0, 'data': None}
 _top_feed_cache: dict = {}
 _fan_feed_cache: dict = {}
 _FEED_CACHE_TTL_S = 60.0
+
+
+def _json_bytes_response(raw_bytes: bytes, gz_bytes: bytes):
+    ae = (request.headers.get('Accept-Encoding') or '').lower()
+    if 'gzip' in ae and gz_bytes is not None:
+        resp = app.response_class(gz_bytes, status=200, mimetype='application/json')
+        resp.headers['Content-Encoding'] = 'gzip'
+        resp.headers['Content-Length'] = str(len(gz_bytes))
+        resp.headers['Vary'] = 'Accept-Encoding'
+        return resp
+    resp = app.response_class(raw_bytes, status=200, mimetype='application/json')
+    resp.headers['Content-Length'] = str(len(raw_bytes))
+    resp.headers['Vary'] = 'Accept-Encoding'
+    return resp
 
 
 def _parse_iso_utc_safe(val):
@@ -2495,7 +2533,7 @@ def get_top():
     if use_cache:
         hit = _top_feed_cache.get(cache_key)
         if hit and (_time.monotonic() - hit[0]) < _FEED_CACHE_TTL_S:
-            return jsonify(hit[1])
+            return _json_bytes_response(hit[1], hit[2])
     try:
         from top_feed import load_top
     except Exception as e:
@@ -2511,9 +2549,12 @@ def get_top():
     except Exception as e:
         logger.debug('top media attach skipped: %s', e)
     if use_cache:
+        raw_bytes = json.dumps(data, separators=(',', ':'), ensure_ascii=False).encode('utf-8')
+        gz_bytes = gzip.compress(raw_bytes, compresslevel=5)
         if len(_top_feed_cache) >= 32:
             _top_feed_cache.clear()
-        _top_feed_cache[cache_key] = (_time.monotonic(), data)
+        _top_feed_cache[cache_key] = (_time.monotonic(), raw_bytes, gz_bytes)
+        return _json_bytes_response(raw_bytes, gz_bytes)
     return jsonify(data)
 
 
@@ -2541,7 +2582,7 @@ def get_fan_favourites():
     if use_cache:
         hit = _fan_feed_cache.get(cache_key)
         if hit and (_time.monotonic() - hit[0]) < _FEED_CACHE_TTL_S:
-            return jsonify(hit[1])
+            return _json_bytes_response(hit[1], hit[2])
     try:
         from fan_feed import load_fan
     except Exception as e:
@@ -2557,9 +2598,12 @@ def get_fan_favourites():
     except Exception as e:
         logger.debug('fan media attach skipped: %s', e)
     if use_cache:
+        raw_bytes = json.dumps(data, separators=(',', ':'), ensure_ascii=False).encode('utf-8')
+        gz_bytes = gzip.compress(raw_bytes, compresslevel=5)
         if len(_fan_feed_cache) >= 32:
             _fan_feed_cache.clear()
-        _fan_feed_cache[cache_key] = (_time.monotonic(), data)
+        _fan_feed_cache[cache_key] = (_time.monotonic(), raw_bytes, gz_bytes)
+        return _json_bytes_response(raw_bytes, gz_bytes)
     return jsonify(data)
 
 
