@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { LegalPage } from '@/components/layout/LegalPage'
 
 export const metadata: Metadata = {
-  title: 'Privacy Policy | Pickly',
+  title: 'Privacy Policy',
   description: 'How Pickly processes personal data under the GDPR: account, payments, storage in your browser.',
   alternates: { canonical: '/privacy' },
   openGraph: { url: '/privacy', title: 'Privacy Policy | Pickly', description: 'How Pickly processes personal data under the GDPR: account, payments, storage in your browser.', siteName: 'Pickly', type: 'website' },

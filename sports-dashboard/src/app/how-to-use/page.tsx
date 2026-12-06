@@ -4,7 +4,7 @@ import { LegalPage } from '@/components/layout/LegalPage'
 import { RiskDisclaimer } from '@/components/top/RiskDisclaimer'
 import { DrawdownNote } from '@/components/top/BankrollChart'
 
-const TITLE = 'How to use our picks & responsible gambling | Pickly'
+const TITLE = 'How to Use Our Picks & Responsible Gambling'
 const DESCRIPTION =
   'What a Pickly pick is, how to size stakes (1-2% of bankroll), best price and the minimum price, withdrawn picks, closing line value, losing streaks and where to get help.'
 
@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: '/how-to-use' },
-  openGraph: { url: '/how-to-use', title: TITLE, description: DESCRIPTION, siteName: 'Pickly', type: 'website' },
+  openGraph: { url: '/how-to-use', title: `${TITLE} | Pickly`, description: DESCRIPTION, siteName: 'Pickly', type: 'website' },
 }
 
 export default function HowToUsePage() {

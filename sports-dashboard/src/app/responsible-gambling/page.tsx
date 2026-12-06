@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { LegalPage } from '@/components/layout/LegalPage'
 
 export const metadata: Metadata = {
-  title: 'Responsible Gambling | Pickly',
+  title: 'Responsible Gambling',
   description: 'Pickly is for adults 18+. Our picks are analyses, not guarantees. Where to get help with gambling.',
   alternates: { canonical: '/responsible-gambling' },
   openGraph: { url: '/responsible-gambling', title: 'Responsible Gambling | Pickly', description: 'Pickly is for adults 18+. Our picks are analyses, not guarantees. Where to get help with gambling.', siteName: 'Pickly', type: 'website' },

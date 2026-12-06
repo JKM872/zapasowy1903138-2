@@ -4,6 +4,7 @@
 'use client'
 
 import { useState } from 'react'
+import Link from 'next/link'
 import { MatchList, applyLocalFilters } from '@/components/match/MatchList'
 import { useFilterStore } from '@/store/filterStore'
 import { MatchDetails } from '@/components/match/MatchDetails'
@@ -79,6 +80,28 @@ export default function HomePage() {
           </div>
         )}
       </EventsShell>
+
+      <section aria-label="About Pickly sports analytics" className="mx-auto max-w-[1700px] px-3 pt-8 pb-2 sm:px-4">
+        <div className="rounded-xl border border-border/70 bg-card/60 p-4 sm:p-5 space-y-3">
+          <h1 className="text-base font-bold text-foreground">
+            Pickly: Verified Sports Picks, Dropping Odds & Public Results
+          </h1>
+          <p className="max-w-4xl text-xs leading-relaxed text-muted-foreground">
+            Pickly (Pickly Pro) tracks daily odds, model probabilities, Over/Under hit-rate tables, and line movements across 9 sports: Football, Basketball, Tennis, Ice Hockey, Baseball, Volleyball, Handball, Rugby, and MMA. Every pick is timestamped before kick-off with its full public settlement, closing line value (CLV), and flat-stake ROI. Analytics and statistics only, not a bookmaker.
+          </p>
+          <div className="flex flex-wrap gap-2 text-xs">
+            <Link href="/top" className="rounded-md border border-border px-2.5 py-1 text-muted-foreground hover:text-foreground hover:bg-accent transition-colors">Top Picks</Link>
+            <Link href="/totals" className="rounded-md border border-border px-2.5 py-1 text-muted-foreground hover:text-foreground hover:bg-accent transition-colors">Lines & Totals</Link>
+            <Link href="/dropping-odds" className="rounded-md border border-border px-2.5 py-1 text-muted-foreground hover:text-foreground hover:bg-accent transition-colors">Dropping Odds</Link>
+            <Link href="/fan-favourites" className="rounded-md border border-border px-2.5 py-1 text-muted-foreground hover:text-foreground hover:bg-accent transition-colors">Fan Favourites</Link>
+            <Link href="/weekend" className="rounded-md border border-border px-2.5 py-1 text-muted-foreground hover:text-foreground hover:bg-accent transition-colors">Weekend Slip</Link>
+            <Link href="/analysis" className="rounded-md border border-border px-2.5 py-1 text-muted-foreground hover:text-foreground hover:bg-accent transition-colors">Match Analysis</Link>
+            <Link href="/stats" className="rounded-md border border-border px-2.5 py-1 text-muted-foreground hover:text-foreground hover:bg-accent transition-colors">Public Stats</Link>
+            <Link href="/standings" className="rounded-md border border-border px-2.5 py-1 text-muted-foreground hover:text-foreground hover:bg-accent transition-colors">Standings</Link>
+            <Link href="/pricing" className="rounded-md border border-emerald-500/40 bg-emerald-500/10 px-2.5 py-1 font-medium text-emerald-500 hover:bg-emerald-500/20 transition-colors">Pickly Pro</Link>
+          </div>
+        </div>
+      </section>
 
       <MatchDetails
         match={selectedMatch}

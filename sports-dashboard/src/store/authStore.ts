@@ -48,6 +48,7 @@ interface AuthState {
   signIn: (email: string, password: string) => Promise<AuthResult>
   signUp: (email: string, password: string) => Promise<AuthResult>
   signInWithGoogle: () => Promise<AuthResult>
+  signInWithGoogleIdToken: (credential: string, nonce: string) => Promise<AuthResult>
   signOut: () => Promise<void>
 
   /** Convenience: returns Bearer token or empty string */
@@ -336,6 +337,27 @@ export const useAuthStore = create<AuthState>((set, get) => ({
     }
     window.location.assign(data.url)
     return { error: null }
+  },
+
+  signInWithGoogleIdToken: async (credential: string, nonce: string) => {
+    if (!supabase) return { error: 'Sign-in is not available right now. Please try again later.' }
+    set({ loading: true })
+    const { data, error } = await supabase.auth.signInWithIdToken({
+      provider: 'google',
+      token: credential,
+      nonce,
+    })
+    if (data.session?.user) {
+      set({
+        user: mapSupabaseUser(data.session.user),
+        token: data.session.access_token ?? '',
+        session: data.session,
+        loading: false,
+      })
+    } else {
+      set({ loading: false })
+    }
+    return { error: error ? friendlyOAuthError(error.message) : null }
   },
 
   signOut: async () => {

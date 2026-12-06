@@ -3,7 +3,7 @@
 // ============================================================================
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { toast } from 'sonner'
 import {
@@ -17,6 +17,46 @@ import { PicklyLogo } from '@/components/shared/PicklyLogo'
 import { useAuthStore } from '@/store/authStore'
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+const GOOGLE_CLIENT_ID = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID ?? ''
+
+interface GoogleIdConfiguration {
+  client_id: string
+  nonce?: string
+  ux_mode?: 'popup' | 'redirect'
+  context?: 'signin' | 'signup' | 'use'
+  callback: (response: { credential?: string }) => void
+}
+
+interface GoogleButtonOptions {
+  theme?: 'outline' | 'filled_blue' | 'filled_black'
+  size?: 'large' | 'medium' | 'small'
+  shape?: 'rectangular' | 'pill' | 'circle' | 'square'
+  text?: 'signin_with' | 'signup_with' | 'continue_with' | 'signin'
+  logo_alignment?: 'left' | 'center'
+  width?: number
+}
+
+declare global {
+  interface Window {
+    google?: {
+      accounts?: {
+        id?: {
+          initialize: (config: GoogleIdConfiguration) => void
+          renderButton: (parent: HTMLElement, options: GoogleButtonOptions) => void
+        }
+      }
+    }
+  }
+}
+
+async function generateNoncePair(): Promise<{ raw: string; hashed: string }> {
+  const bytes = new Uint8Array(32)
+  crypto.getRandomValues(bytes)
+  const raw = Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('')
+  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(raw))
+  const hashed = Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, '0')).join('')
+  return { raw, hashed }
+}
 
 function GoogleLogo() {
   return (
@@ -40,7 +80,88 @@ export function AuthDialog({ open, onOpenChange }: Props) {
   const [password, setPassword] = useState('')
   const [error, setError] = useState<string | null>(null)
   const [success, setSuccess] = useState<string | null>(null)
-  const { signIn, signUp, signInWithGoogle, loading } = useAuthStore()
+  const [gsiReady, setGsiReady] = useState(false)
+  const [gsiFailed, setGsiFailed] = useState(false)
+  const [scriptLoaded, setScriptLoaded] = useState(false)
+  const [googleBtnContainer, setGoogleBtnContainer] = useState<HTMLDivElement | null>(null)
+  const { signIn, signUp, signInWithGoogle, signInWithGoogleIdToken, loading } = useAuthStore()
+
+  useEffect(() => {
+    if (!open || !GOOGLE_CLIENT_ID) return
+    if (window.google?.accounts?.id) {
+      setScriptLoaded(true)
+      return
+    }
+    const existing = document.getElementById('google-gsi-client') as HTMLScriptElement | null
+    if (existing) {
+      const onLoad = () => setScriptLoaded(true)
+      const onError = () => setGsiFailed(true)
+      existing.addEventListener('load', onLoad)
+      existing.addEventListener('error', onError)
+      return () => {
+        existing.removeEventListener('load', onLoad)
+        existing.removeEventListener('error', onError)
+      }
+    }
+    const script = document.createElement('script')
+    script.id = 'google-gsi-client'
+    script.src = 'https://accounts.google.com/gsi/client'
+    script.async = true
+    script.defer = true
+    script.onload = () => setScriptLoaded(true)
+    script.onerror = () => setGsiFailed(true)
+    document.head.appendChild(script)
+  }, [open])
+
+  useEffect(() => {
+    if (!open || !GOOGLE_CLIENT_ID || gsiFailed || !scriptLoaded || !googleBtnContainer) return
+    const gsi = window.google?.accounts?.id
+    if (!gsi) return
+    let cancelled = false
+
+    generateNoncePair()
+      .then(({ raw, hashed }) => {
+        if (cancelled || !googleBtnContainer) return
+        googleBtnContainer.innerHTML = ''
+        gsi.initialize({
+          client_id: GOOGLE_CLIENT_ID,
+          nonce: hashed,
+          ux_mode: 'popup',
+          context: mode === 'register' ? 'signup' : 'signin',
+          callback: async (resp) => {
+            if (!resp?.credential) {
+              setError('Google sign-in did not return a credential. Please try again.')
+              return
+            }
+            setError(null)
+            setSuccess(null)
+            const { error: err } = await signInWithGoogleIdToken(resp.credential, raw)
+            if (err) {
+              setError(err)
+            } else {
+              onOpenChange(false)
+            }
+          },
+        })
+        const width = Math.max(260, Math.min(368, googleBtnContainer.clientWidth || 340))
+        gsi.renderButton(googleBtnContainer, {
+          theme: 'outline',
+          size: 'large',
+          shape: 'rectangular',
+          text: mode === 'register' ? 'signup_with' : 'continue_with',
+          logo_alignment: 'center',
+          width,
+        })
+        setGsiReady(true)
+      })
+      .catch(() => {
+        if (!cancelled) setGsiFailed(true)
+      })
+
+    return () => {
+      cancelled = true
+    }
+  }, [open, mode, scriptLoaded, gsiFailed, googleBtnContainer, signInWithGoogleIdToken, onOpenChange])
 
   const handleOpenChange = (next: boolean) => {
     if (!next) {
@@ -108,17 +229,25 @@ export function AuthDialog({ open, onOpenChange }: Props) {
         </DialogHeader>
 
         <div className="grid gap-4 py-2">
-          <Button
-            type="button"
-            variant="outline"
-            onClick={handleGoogle}
-            disabled={loading}
-            className="w-full"
-            aria-label={mode === 'login' ? 'Sign in with Google' : 'Sign up with Google'}
-          >
-            <GoogleLogo />
-            <span className="ml-2">Continue with Google</span>
-          </Button>
+          {GOOGLE_CLIENT_ID && !gsiFailed && (
+            <div
+              ref={setGoogleBtnContainer}
+              className={gsiReady ? 'flex min-h-[44px] w-full justify-center' : 'hidden'}
+            />
+          )}
+          {(!gsiReady || gsiFailed || !GOOGLE_CLIENT_ID) && (
+            <Button
+              type="button"
+              variant="outline"
+              onClick={handleGoogle}
+              disabled={loading}
+              className="w-full"
+              aria-label={mode === 'login' ? 'Sign in with Google' : 'Sign up with Google'}
+            >
+              <GoogleLogo />
+              <span className="ml-2">Continue with Google</span>
+            </Button>
+          )}
 
           <div className="flex items-center gap-2 text-xs text-muted-foreground" aria-hidden="true">
             <span className="h-px flex-1 bg-border" />

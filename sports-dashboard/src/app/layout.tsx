@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from 'next'
 import { Geist, Geist_Mono } from 'next/font/google'
 import './globals.css'
-import { Analytics } from '@vercel/analytics/next'
 import { Providers } from '@/components/providers'
 import { AppShell } from '@/components/layout/AppShell'
 import { Toaster } from '@/components/ui/sonner'
@@ -19,9 +18,62 @@ const geistMono = Geist_Mono({
 
 
 const SITE_URL = 'https://picklypro.com'
-const SITE_TITLE = 'Pickly: sports picks with public results'
+const SITE_TITLE = 'Pickly: Verified Sports Picks, Odds & Public Results'
 const SITE_DESCRIPTION =
-  'Analytics for sports events: odds, probabilities, expected value and team form. We do not accept bets.'
+  'Pickly (Pickly Pro) delivers data-driven sports picks, live dropping odds, Over/Under hit-rate tables, and a public verified ROI and CLV record across 9 sports. Analytics only, not a bookmaker.'
+
+const STRUCTURED_DATA = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': `${SITE_URL}/#organization`,
+      name: 'Pickly',
+      alternateName: ['Pickly Pro', 'Pickly Sports'],
+      url: SITE_URL,
+      logo: {
+        '@type': 'ImageObject',
+        url: `${SITE_URL}/pickly-icon-512.png`,
+        width: 512,
+        height: 512,
+      },
+      email: 'support@picklypro.com',
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${SITE_URL}/#website`,
+      name: 'Pickly',
+      alternateName: 'Pickly Pro',
+      url: SITE_URL,
+      publisher: { '@id': `${SITE_URL}/#organization` },
+      inLanguage: 'en',
+    },
+    {
+      '@type': 'WebApplication',
+      '@id': `${SITE_URL}/#app`,
+      name: 'Pickly Pro',
+      applicationCategory: 'SportsApplication',
+      operatingSystem: 'Web',
+      url: SITE_URL,
+      description: SITE_DESCRIPTION,
+      publisher: { '@id': `${SITE_URL}/#organization` },
+      offers: [
+        {
+          '@type': 'Offer',
+          name: 'Free Plan',
+          price: '0',
+          priceCurrency: 'USD',
+        },
+        {
+          '@type': 'Offer',
+          name: 'Pickly Pro Weekly Pass',
+          price: '6.99',
+          priceCurrency: 'USD',
+        },
+      ],
+    },
+  ],
+}
 
 export const viewport: Viewport = {
   themeColor: '#10b981',
@@ -29,9 +81,13 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: SITE_TITLE,
+  title: {
+    default: SITE_TITLE,
+    template: '%s | Pickly',
+  },
   description: SITE_DESCRIPTION,
   applicationName: 'Pickly',
+  alternates: { canonical: '/' },
   manifest: '/manifest.webmanifest',
   icons: {
     icon: [
@@ -41,7 +97,22 @@ export const metadata: Metadata = {
     ],
     apple: [{ url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }],
   },
-  keywords: ['analytics', 'sports', 'odds', 'probability', 'expected value', 'stats'],
+  keywords: [
+    'Pickly',
+    'Pickly Pro',
+    'sports picks with public results',
+    'verified sports picks',
+    'sports analytics',
+    'dropping odds scanner',
+    'smart money odds',
+    'over under lines stats',
+    'BTTS predictions',
+    'closing line value CLV',
+    'football predictions',
+    'NBA picks',
+    'tennis picks',
+    'NHL picks',
+  ],
   openGraph: {
     type: 'website',
     siteName: 'Pickly',
@@ -57,7 +128,17 @@ export const metadata: Metadata = {
     description: SITE_DESCRIPTION,
     images: ['/og-image.png'],
   },
-  robots: { index: true, follow: true },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+      'max-video-preview': -1,
+    },
+  },
 }
 
 export default function RootLayout({
@@ -73,7 +154,10 @@ export default function RootLayout({
           <AppShell>{children}</AppShell>
           <Toaster richColors position="bottom-right" />
         </Providers>
-        <Analytics />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(STRUCTURED_DATA) }}
+        />
       </body>
     </html>
   )

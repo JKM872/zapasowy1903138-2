@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { LegalPage } from '@/components/layout/LegalPage'
 
 export const metadata: Metadata = {
-  title: 'Terms of Service | Pickly',
+  title: 'Terms of Service',
   description: 'Terms of Service for Pickly, a sports analytics subscription. 18+ only. Analyses, not guarantees.',
   alternates: { canonical: '/terms' },
   openGraph: { url: '/terms', title: 'Terms of Service | Pickly', description: 'Terms of Service for Pickly, a sports analytics subscription. 18+ only. Analyses, not guarantees.', siteName: 'Pickly', type: 'website' },
