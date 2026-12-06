@@ -145,11 +145,11 @@ export function SupportFeedbackDialog({
 
           <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
             <a
-              href="mailto:pickly.support@gmail.com"
+              href="mailto:support@picklypro.com"
               className="inline-flex items-center gap-1 text-[11px] text-muted-foreground hover:text-foreground hover:underline"
             >
               <Mail className="h-3 w-3" />
-              pickly.support@gmail.com
+              support@picklypro.com
             </a>
             <Button type="submit" size="sm" disabled={!canSubmit} className="gap-1.5">
               {submitting ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Send className="h-3.5 w-3.5" />}

@@ -22,7 +22,7 @@ export default function TermsPage() {
       <h2>2. Who we are</h2>
       <p>
         Pickly (&quot;we&quot;, &quot;us&quot;) is operated from Poland. Contact for support, billing and
-        legal inquiries: <a href="mailto:pickly.support@gmail.com">pickly.support@gmail.com</a>.
+        legal inquiries: <a href="mailto:support@picklypro.com">support@picklypro.com</a>.
       </p>
 
       <h2>3. What Pickly is – and is not</h2>
@@ -97,7 +97,7 @@ export default function TermsPage() {
       </p>
 
       <h2>11. Contact</h2>
-      <p>Questions about these terms: <a href="mailto:pickly.support@gmail.com">pickly.support@gmail.com</a>.</p>
+      <p>Questions about these terms: <a href="mailto:support@picklypro.com">support@picklypro.com</a>.</p>
     </LegalPage>
   )
 }

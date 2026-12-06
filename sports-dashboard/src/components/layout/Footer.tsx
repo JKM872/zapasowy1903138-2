@@ -50,7 +50,7 @@ export function Footer() {
           <Link href="/responsible-gambling" className="transition-colors hover:text-foreground">
             Responsible gambling
           </Link>
-          <a href="mailto:pickly.support@gmail.com" className="transition-colors hover:text-foreground">
+          <a href="mailto:support@picklypro.com" className="transition-colors hover:text-foreground">
             Support
           </a>
         </div>

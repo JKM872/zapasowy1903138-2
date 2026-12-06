@@ -15,7 +15,7 @@ export default function PrivacyPage() {
       <p>
         The controller of your personal data is Pickly (Poland). By accessing or using Pickly, you automatically accept
         this Privacy Policy and our Terms of Service. Contact for all privacy matters:{' '}
-        <a href="mailto:pickly.support@gmail.com">pickly.support@gmail.com</a>.
+        <a href="mailto:support@picklypro.com">support@picklypro.com</a>.
       </p>
 
       <h2>2. What data we process and why</h2>
@@ -82,7 +82,7 @@ export default function PrivacyPage() {
       <h2>6. Your rights (GDPR)</h2>
       <p>
         You have the right to access, rectify, erase and port your data, to restrict or object to processing, and
-        to withdraw consent at any time. To use them, e-mail <a href="mailto:pickly.support@gmail.com">pickly.support@gmail.com</a> from the address on your account.
+        to withdraw consent at any time. To use them, e-mail <a href="mailto:support@picklypro.com">support@picklypro.com</a> from the address on your account.
         We reply within one month. You may also complain to your data protection authority – in Poland the
         President of the Personal Data Protection Office (UODO, uodo.gov.pl).
       </p>
