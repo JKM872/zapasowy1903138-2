@@ -173,7 +173,7 @@ export function Sidebar({
       >
         <Link
           href="/"
-          aria-label="Pickly — home"
+          aria-label="Pickly home"
           className="flex min-w-0 items-center overflow-hidden"
         >
           {collapsed ? (

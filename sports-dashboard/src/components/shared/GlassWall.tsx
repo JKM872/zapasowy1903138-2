@@ -160,7 +160,7 @@ export function GlassWall({
 
           <p className="text-sm text-muted-foreground">
             You&apos;re viewing {freeShownCount} free daily signals. Unlock full access to Dropping Odds,
-            Top Picks, Totals &amp; Weekend Slips — updated automatically before kick-off.
+            Top Picks, Totals &amp; Weekend Slips, updated automatically before kick-off.
           </p>
 
           <div className="pt-1">

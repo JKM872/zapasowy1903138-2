@@ -82,7 +82,7 @@ export function MatchHeaderHero({ match, conf }: { match: Match; conf: number })
             href="/pricing"
             className="inline-flex items-center gap-1 rounded border border-amber-500/40 bg-amber-500/10 px-2 py-0.5 font-semibold text-amber-400 hover:bg-amber-500/20"
           >
-            <Lock className="h-3 w-3" /> Pick locked – Premium
+            <Lock className="h-3 w-3" /> Pick locked (Premium)
           </Link>
         ) : pick ? (
           <span className="inline-flex items-center gap-1.5 rounded border border-primary/40 bg-primary/10 px-2.5 py-0.5">

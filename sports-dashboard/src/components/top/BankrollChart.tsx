@@ -48,7 +48,7 @@ export function BankrollChart({ bankroll, label }: { bankroll?: TopBankroll | nu
                   change != null && change < 0 && 'text-red-600 dark:text-red-400',
                 )}>{final.toFixed(2)}</b> units
               </>
-            ) : '—'}
+            ) : '-'}
             {bankroll?.maxDrawdownPct != null && <> · max drawdown {bankroll.maxDrawdownPct.toFixed(1)}%</>}
           </span>
         </CardTitle>
@@ -107,7 +107,7 @@ export function DrawdownNote() {
   return (
     <p>
       Our own public record so far: largest drop from a peak <strong>{b.maxDrawdownPct.toFixed(1)}%</strong> of the
-      bankroll, over {b.points.length} settled picks (now {b.final?.toFixed(2) ?? '—'} units from a start of {b.start}).
+      bankroll, over {b.points.length} settled picks (now {b.final?.toFixed(2) ?? '-'} units from a start of {b.start}).
     </p>
   )
 }

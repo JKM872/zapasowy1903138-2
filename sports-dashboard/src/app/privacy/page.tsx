@@ -2,10 +2,10 @@ import type { Metadata } from 'next'
 import { LegalPage } from '@/components/layout/LegalPage'
 
 export const metadata: Metadata = {
-  title: 'Privacy Policy — Pickly',
+  title: 'Privacy Policy | Pickly',
   description: 'How Pickly processes personal data under the GDPR: account, payments, storage in your browser.',
   alternates: { canonical: '/privacy' },
-  openGraph: { url: '/privacy', title: 'Privacy Policy — Pickly', description: 'How Pickly processes personal data under the GDPR: account, payments, storage in your browser.', siteName: 'Pickly', type: 'website' },
+  openGraph: { url: '/privacy', title: 'Privacy Policy | Pickly', description: 'How Pickly processes personal data under the GDPR: account, payments, storage in your browser.', siteName: 'Pickly', type: 'website' },
 }
 
 export default function PrivacyPage() {
@@ -21,23 +21,23 @@ export default function PrivacyPage() {
       <h2>2. What data we process and why</h2>
       <ul>
         <li>
-          <strong>Account &amp; authentication</strong> – e-mail address, hashed password or third-party single sign-on
+          <strong>Account &amp; authentication</strong>: e-mail address, hashed password or third-party single sign-on
           identifier, display name and profile avatar provided by your sign-in provider if you choose social login,
           plus account creation and login timestamps. Purpose: creating and running your account. Legal basis:
           performance of a contract (Art. 6(1)(b) GDPR).
         </li>
         <li>
-          <strong>Your saved picks and settings</strong> – picks you save in &quot;My Picks&quot; and your preferences.
+          <strong>Your saved picks and settings</strong>: picks you save in &quot;My Picks&quot; and your preferences.
           Purpose: providing the feature. Basis: contract.
         </li>
         <li>
-          <strong>Payments &amp; billing</strong> – payment customer identifier, subscription status and billing period,
+          <strong>Payments &amp; billing</strong>: payment customer identifier, subscription status and billing period,
           and checkout e-mail. Card or wallet details are entered directly on our payment processor&apos;s hosted
-          checkout and handled solely by that processor; we never receive your full card number. Purpose: billing and
+          checkout and handled solely by that processor, and we never receive your full card number. Purpose: billing and
           access to Premium. Basis: contract and legal obligations for accounting (Art. 6(1)(c)).
         </li>
         <li>
-          <strong>Technical logs</strong> – our hosting infrastructure records IP address, browser and request data in
+          <strong>Technical logs</strong>: our hosting infrastructure records IP address, browser and request data in
           server logs for security and troubleshooting. Basis: legitimate interest (Art. 6(1)(f)).
         </li>
       </ul>
@@ -65,7 +65,7 @@ export default function PrivacyPage() {
       </ul>
       <p>
         Some service providers process data outside the EU/EEA, e.g. in the United States. Such transfers rely on
-        the EU–US Data Privacy Framework or the European Commission&apos;s Standard Contractual Clauses.
+        the EU-US Data Privacy Framework or the European Commission&apos;s Standard Contractual Clauses.
       </p>
       <p>
         Match pages may embed live statistics widgets from third-party sports data providers. When those widgets
@@ -75,7 +75,7 @@ export default function PrivacyPage() {
       <h2>5. How long we keep data</h2>
       <p>
         Account data: while your account exists, and deleted within 30 days after you ask us to delete it. Payment
-        records: as long as tax and accounting law requires (typically 5–10 years). Server logs: a short period
+        records: as long as tax and accounting law requires (typically 5-10 years). Server logs: a short period
         set by the hosting providers.
       </p>
 
@@ -83,7 +83,7 @@ export default function PrivacyPage() {
       <p>
         You have the right to access, rectify, erase and port your data, to restrict or object to processing, and
         to withdraw consent at any time. To use them, e-mail <a href="mailto:support@picklypro.com">support@picklypro.com</a> from the address on your account.
-        We reply within one month. You may also complain to your data protection authority – in Poland the
+        We reply within one month. You may also complain to your data protection authority. In Poland, this is the
         President of the Personal Data Protection Office (UODO, uodo.gov.pl).
       </p>
 
@@ -91,7 +91,7 @@ export default function PrivacyPage() {
       <p>Pickly is for adults aged 18+. We do not knowingly process data of minors.</p>
 
       <h2>8. Changes</h2>
-      <p>We will update this page if our processing changes; the date above shows the latest version.</p>
+      <p>We will update this page if our processing changes. The date above shows the latest version.</p>
     </LegalPage>
   )
 }

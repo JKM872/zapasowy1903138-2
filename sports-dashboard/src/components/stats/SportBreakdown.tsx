@@ -50,7 +50,7 @@ export function SportBreakdown({ sportStats }: SportBreakdownProps) {
                     </Badge>
                     <span className="text-[10px] text-muted-foreground">TOP hit rate</span>
                     <span className="text-sm font-mono font-semibold tabular-nums">
-                      {hasAccuracy ? `${pct}%` : '—'}
+                      {hasAccuracy ? `${pct}%` : '-'}
                     </span>
                   </div>
                 </div>

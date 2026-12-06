@@ -35,13 +35,13 @@ export function ClvTile({ clv }: { clv?: TopClv | null }) {
           </>
         ) : (
           <>
-            <div className="mt-1 text-xl font-bold tabular-nums text-muted-foreground">—</div>
+            <div className="mt-1 text-xl font-bold tabular-nums text-muted-foreground">-</div>
             <div className="text-[11px] text-muted-foreground">No Pinnacle closing prices yet (n=0)</div>
           </>
         )}
         {nOs > 0 && (
           <div className="text-[11px] text-muted-foreground">
-            OddsSafari close: {typeof clv?.avgPctOddsSafari === 'number' ? signed(clv.avgPctOddsSafari) : '—'} (n={nOs})
+            OddsSafari close: {typeof clv?.avgPctOddsSafari === 'number' ? signed(clv.avgPctOddsSafari) : '-'} (n={nOs})
           </div>
         )}
         {(clv?.nApprox ?? 0) > 0 && (

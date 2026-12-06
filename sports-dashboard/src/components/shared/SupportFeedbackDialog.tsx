@@ -171,7 +171,7 @@ export function SupportButton({ className }: { className?: string }) {
         variant="ghost"
         size="sm"
         onClick={() => setOpen(true)}
-        title="Support & Feedback — report a bug or send feedback"
+        title="Support & Feedback: report a bug or send feedback"
         aria-label="Support & Feedback"
         className={cn('h-8 shrink-0 gap-1.5 px-2 text-xs text-muted-foreground hover:text-foreground', className)}
       >

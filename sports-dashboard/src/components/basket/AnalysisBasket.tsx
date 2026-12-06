@@ -191,7 +191,7 @@ export function AnalysisBasket() {
         <div className="flex items-center justify-between">
           <span className="text-muted-foreground">Combined probability</span>
           <span className="font-mono tabular-nums">
-            {totalProbability != null ? formatFractionPct(totalProbability, 1) : '—'}
+            {totalProbability != null ? formatFractionPct(totalProbability, 1) : '-'}
           </span>
         </div>
 
@@ -203,7 +203,7 @@ export function AnalysisBasket() {
               ev == null ? '' : ev > 0 ? 'text-primary' : 'text-destructive',
             )}
           >
-            {ev == null ? '—' : `${ev > 0 ? '+' : ''}${(ev * 100).toFixed(1)}%`}
+            {ev == null ? '-' : `${ev > 0 ? '+' : ''}${(ev * 100).toFixed(1)}%`}
           </span>
         </div>
 

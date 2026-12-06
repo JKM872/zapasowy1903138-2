@@ -75,7 +75,7 @@ export function StatsOverview({ data }: StatsOverviewProps) {
       <StatCard
         icon={Percent}
         label="Accuracy (30 days)"
-        value={data.accuracy_30d != null ? `${data.accuracy_30d.toFixed(1)}%` : '—'}
+        value={data.accuracy_30d != null ? `${data.accuracy_30d.toFixed(1)}%` : '-'}
         subtitle={data.accuracy_30d != null ? 'picks won' : 'not calculated yet'}
         trend={
           data.accuracy_30d != null
@@ -86,7 +86,7 @@ export function StatsOverview({ data }: StatsOverviewProps) {
       <StatCard
         icon={Trophy}
         label="Best sport"
-        value={bestSport ? getSportConfig(bestSport.sport).name : '—'}
+        value={bestSport ? getSportConfig(bestSport.sport).name : '-'}
         subtitle={bestSport ? 'highest accuracy' : 'no accuracy data'}
       />
       <StatCard
@@ -98,7 +98,7 @@ export function StatsOverview({ data }: StatsOverviewProps) {
       <StatCard
         icon={Clock}
         label="ROI (30 days)"
-        value={data.roi_30d != null ? `${data.roi_30d.toFixed(1)}%` : '—'}
+        value={data.roi_30d != null ? `${data.roi_30d.toFixed(1)}%` : '-'}
         subtitle={data.roi_30d != null ? 'return on investment' : 'not calculated yet'}
       />
     </div>

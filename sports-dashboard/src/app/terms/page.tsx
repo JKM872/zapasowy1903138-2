@@ -3,10 +3,10 @@ import Link from 'next/link'
 import { LegalPage } from '@/components/layout/LegalPage'
 
 export const metadata: Metadata = {
-  title: 'Terms of Service — Pickly',
+  title: 'Terms of Service | Pickly',
   description: 'Terms of Service for Pickly, a sports analytics subscription. 18+ only. Analyses, not guarantees.',
   alternates: { canonical: '/terms' },
-  openGraph: { url: '/terms', title: 'Terms of Service — Pickly', description: 'Terms of Service for Pickly, a sports analytics subscription. 18+ only. Analyses, not guarantees.', siteName: 'Pickly', type: 'website' },
+  openGraph: { url: '/terms', title: 'Terms of Service | Pickly', description: 'Terms of Service for Pickly, a sports analytics subscription. 18+ only. Analyses, not guarantees.', siteName: 'Pickly', type: 'website' },
 }
 
 export default function TermsPage() {
@@ -25,7 +25,7 @@ export default function TermsPage() {
         legal inquiries: <a href="mailto:support@picklypro.com">support@picklypro.com</a>.
       </p>
 
-      <h2>3. What Pickly is – and is not</h2>
+      <h2>3. What Pickly is and is not</h2>
       <p>
         Pickly is an <strong>analytics and information service</strong> about sports events. We publish
         statistics, model probabilities, expected value estimates and our own picks.
@@ -46,7 +46,7 @@ export default function TermsPage() {
 
       <h2>5. Account</h2>
       <p>
-        You can sign up with e-mail and password or via third-party single sign-on. Keep your login details secret; you are
+        You can sign up with e-mail and password or via third-party single sign-on. Keep your login details secret. You are
         responsible for activity on your account. We may suspend accounts used for abuse, scraping, sharing paid
         content or breaking these terms.
       </p>
@@ -60,14 +60,14 @@ export default function TermsPage() {
           automatically at the selected interval until you cancel.
         </li>
         <li>Payments are handled securely by our third-party payment processor. We never see or store your full card number.</li>
-        <li>You can <strong>cancel at any time</strong> in 1 click via the Billing Portal (Pricing page → Manage subscription). Cancellation stops the next renewal; you keep access until the end of the current paid period.</li>
+        <li>You can <strong>cancel at any time</strong> in 1 click via the Billing Portal (Pricing page → Manage subscription). Cancellation stops the next renewal, and you keep access until the end of the current paid period.</li>
         <li>
           Premium is digital content supplied immediately. If you are an EU/EEA consumer, by starting the
           subscription you request immediate access and acknowledge that you lose the 14-day right of
           withdrawal for the period already started, to the extent permitted by law. This does not affect your
           other statutory rights.
         </li>
-        <li>We may change the price for future periods; we will tell you before the change takes effect and you can cancel.</li>
+        <li>We may change the price for future periods. We will tell you before the change takes effect and you can cancel.</li>
       </ul>
 
       <h2>7. Acceptable use</h2>
@@ -90,7 +90,7 @@ export default function TermsPage() {
 
       <h2>10. Changes and law</h2>
       <p>
-        We may update these terms; continuing to use Pickly after updates takes effect constitutes automatic acceptance
+        We may update these terms. Continuing to use Pickly after updates takes effect constitutes automatic acceptance
         of the updated version. These terms are governed by the law of Poland, without removing the protection given
         to consumers by the law of their country of residence. EU consumers may also use the EU Online Dispute
         Resolution platform.

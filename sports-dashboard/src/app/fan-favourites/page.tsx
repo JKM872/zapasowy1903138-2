@@ -31,7 +31,7 @@ const ALL = 'all'
 const BANDS = ['60-70', '70-80', '80-90', '90+']
 
 function pct(v: number | null | undefined, signed = false) {
-  if (v === null || v === undefined) return '—'
+  if (v === null || v === undefined) return '-'
   return `${signed && v > 0 ? '+' : ''}${v.toFixed(1)}%`
 }
 
@@ -40,7 +40,7 @@ function tone(v: number | null | undefined) {
 }
 
 function Form({ s }: { s?: string }) {
-  if (!s) return <span className="text-muted-foreground">—</span>
+  if (!s) return <span className="text-muted-foreground">-</span>
   return (
     <span className="inline-flex gap-0.5">
       {s.split('').slice(0, 6).map((c, i) => (
@@ -54,11 +54,11 @@ function Form({ s }: { s?: string }) {
 function lastH2h(p: FanPick) {
   const last = p.h2h?.last
   if (last && last !== 'No previous meetings') return last
-  return [p.h2h?.lastDate, p.h2h?.lastScore].filter(Boolean).join(' ') || '—'
+  return [p.h2h?.lastDate, p.h2h?.lastScore].filter(Boolean).join(' ') || '-'
 }
 
 function LastMatch({ m }: { m?: FanLastMatch | null }) {
-  if (!m || !(m.date || m.result || m.score)) return <div className="text-muted-foreground">—</div>
+  if (!m || !(m.date || m.result || m.score)) return <div className="text-muted-foreground">-</div>
   return (
     <div className="flex items-center gap-2 tabular-nums">
       {m.date && <span>{m.date}</span>}
@@ -114,7 +114,7 @@ const AVAIL: Record<string, { label: string; cls: string }> = {
 function ResultBadge({ p }: { p: FanPick }) {
   const st = p.result?.status
   if (!st) return <span className="rounded bg-muted px-2 py-0.5 text-xs text-muted-foreground">Pending</span>
-  if (st === 'void') return <span className="rounded bg-muted px-2 py-0.5 text-xs text-muted-foreground">Void – not counted</span>
+  if (st === 'void') return <span className="rounded bg-muted px-2 py-0.5 text-xs text-muted-foreground">Void (not counted)</span>
   return (
     <span className={cn('rounded px-2 py-0.5 text-xs font-medium', st === 'won'
       ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400' : 'bg-red-500/15 text-red-600 dark:text-red-400')}>
@@ -157,7 +157,7 @@ function PickCard({ p }: { p: FanPick }) {
           ))}
           {p.league && <span className="ml-1 text-xs font-normal text-muted-foreground">{p.league}</span>}
         </span>
-        {p.status === 'watch' && <Badge variant="outline" title="No settled record for this sport yet – not staked">Watch only</Badge>}
+        {p.status === 'watch' && <Badge variant="outline" title="No settled record for this sport yet (not staked)">Watch only</Badge>}
         <ResultBadge p={p} />
       </div>
       <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
@@ -170,13 +170,13 @@ function PickCard({ p }: { p: FanPick }) {
         <div>
           <div className="text-muted-foreground">1 / X / 2</div>
           <div className="tabular-nums">
-            {p.odds?.home ? fmtOdds(p.odds.home) : '—'} / {p.odds?.draw ? fmtOdds(p.odds.draw) : '—'} / {p.odds?.away ? fmtOdds(p.odds.away) : '—'}
+            {p.odds?.home ? fmtOdds(p.odds.home) : '-'} / {p.odds?.draw ? fmtOdds(p.odds.draw) : '-'} / {p.odds?.away ? fmtOdds(p.odds.away) : '-'}
           </div>
         </div>
         <div>
           <div className="text-muted-foreground">Best price ({p.team})</div>
           <div className="tabular-nums">
-            <b>{p.bestPrice?.price ? fmtOdds(p.bestPrice.price) : '—'}</b>
+            <b>{p.bestPrice?.price ? fmtOdds(p.bestPrice.price) : '-'}</b>
             {p.bestPrice?.bookmaker && <span className="text-muted-foreground"> · {p.bestPrice.bookmaker}</span>}
             {p.bestPrice?.pinnacle && p.bestPrice.bookmaker !== 'pinnacle' && <span className="text-muted-foreground"> · Pinnacle {fmtOdds(p.bestPrice.pinnacle)}</span>}
             {p.oddsMarket === '2way_equiv' && sideOdds && <span className="text-muted-foreground"> (incl. OT)</span>}
@@ -188,7 +188,7 @@ function PickCard({ p }: { p: FanPick }) {
         </div>
         <div>
           <div className="text-muted-foreground">Standard odds limit</div>
-          <div className="tabular-nums">≥ {p.limit?.min ? fmtOdds(p.limit.min) : '—'} (both sides)</div>
+          <div className="tabular-nums">≥ {p.limit?.min ? fmtOdds(p.limit.min) : '-'} (both sides)</div>
         </div>
         <div>
           <div className="text-muted-foreground">Form {p.team} (all / venue)</div>
@@ -217,7 +217,7 @@ function PickCard({ p }: { p: FanPick }) {
         <div>
           <div className="text-muted-foreground">Statistical prediction · model · grade</div>
           <div className="tabular-nums">
-            {pct(p.forebet?.prob)} · {p.modelProb != null ? pct(p.modelProb * 100) : '—'} · {p.grade ?? '—'}
+            {pct(p.forebet?.prob)} · {p.modelProb != null ? pct(p.modelProb * 100) : '-'} · {p.grade ?? '-'}
           </div>
         </div>
       </div>
@@ -266,7 +266,7 @@ function RecordTable({ title, rows }: { title: string; rows: [string, FanRecord 
                 <td className="text-right">{r ? `${r.won}/${r.n}` : '0'}</td>
                 <td className="text-right">{pct(r?.hitPct)}</td>
                 <td className={cn('text-right', tone(r?.roiPct))}>{pct(r?.roiPct, true)}</td>
-                <td className="text-right">{r?.avgOdds ? fmtOdds(r.avgOdds) : '—'}</td>
+                <td className="text-right">{r?.avgOdds ? fmtOdds(r.avgOdds) : '-'}</td>
               </tr>
             ))}
           </tbody>
@@ -326,7 +326,7 @@ export default function FanFavouritesPage() {
           <Users className="h-6 w-6 text-primary" /> Fan Favourites
         </h1>
         <p className="mt-1 max-w-3xl text-sm text-muted-foreground">
-          Matches where Fan Vote clearly backs one side (≥ {data?.thresholds?.fanPct?.default ?? 70}%; sports with a draw (1X2, e.g. football, handball) ≥ {data?.thresholds?.fanPct?.drawWithForm ?? 60}% when both teams&apos; form is available, at least {data?.thresholds?.minVotes ?? 100} votes),
+          Matches where Fan Vote clearly backs one side (≥ {data?.thresholds?.fanPct?.default ?? 70}%, or for sports with a draw (1X2, e.g. football, handball) ≥ {data?.thresholds?.fanPct?.drawWithForm ?? 60}% when both teams&apos; form is available, at least {data?.thresholds?.minVotes ?? 100} votes),
           listed only when the price passes our standard odds limit, sorted by kick-off time, then Fan Vote. A strong crowd favourite is
           often a short price, so judge the record by ROI, not only by hit rate.
         </p>
@@ -459,7 +459,7 @@ export default function FanFavouritesPage() {
                   <CardHeader className="pb-2"><CardTitle className="text-base">{day.date}</CardTitle></CardHeader>
                   <CardContent className="text-sm text-muted-foreground">
                     {st.rows === 0
-                      ? 'No match data for this day yet. Fan Favourites appear after the morning scrape (about 05:00–07:00 UTC).'
+                      ? 'No match data for this day yet. Fan Favourites appear after the morning scrape (about 05:00-07:00 UTC).'
                       : `No pick passed the filters: ${st.rows} matches, ${st.withVote} with Fan Vote, ${st.fanOk} above the fan threshold, ${st.belowLimit} below the odds limit, ${st.noOdds} without odds.`}
                   </CardContent>
                 </Card>

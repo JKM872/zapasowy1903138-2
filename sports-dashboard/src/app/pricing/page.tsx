@@ -72,16 +72,16 @@ const WEEKLY_FEATURES = [
   'Live 3h Smart Money Dropping Odds (≥10%)',
   'Full AI Decision Manager reasoning & trap risk',
   'Weekend Slip & quarter-Kelly stake sizing',
-  'Flexible weekend trial — cancel in 1 click',
+  'Flexible weekend trial, cancel in 1 click',
 ]
 
 const QUARTERLY_FEATURES = [
   'Everything in Pro Weekly & Monthly for 90 days',
-  'Only $15.00/mo ($3.46/wk — 50% off weekly)',
+  'Only $15.00/mo ($3.46/wk, 50% off weekly)',
   'Save $45+ every quarter vs weekly billing',
   'Full Europe, Asia & Americas coverage (UCL, EPL, J1/K-League, NBA, NHL, Slams)',
   'Priority access to new markets & Pro alerts',
-  'Zero 12-month lock-in — cancel anytime in 1 click',
+  'Zero 12-month lock-in, cancel anytime in 1 click',
 ]
 
 const MONTHLY_FEATURES = [
@@ -94,7 +94,7 @@ const MONTHLY_FEATURES = [
 
 const COMPARISON_ROWS: { feature: string; free: string; pro: string; proHighlight?: boolean }[] = [
   { feature: 'Daily schedule, odds & 9 sports coverage (EU, Asia & US)', free: 'Included', pro: 'Included' },
-  { feature: 'Top Picks — Grade A before kick-off', free: 'Settled history only', pro: 'Live before kick-off + stake % & floor odds', proHighlight: true },
+  { feature: 'Top Picks (Grade A before kick-off)', free: 'Settled history only', pro: 'Live before kick-off + stake % & floor odds', proHighlight: true },
   { feature: 'Lines & Totals (O/U, BTTS, Sets O/U)', free: 'Grade B/C + 3-row preview', pro: 'Grade A + full 10-match & H2H hit tables', proHighlight: true },
   { feature: 'Dropping Odds & Smart Money (≥10% drops)', free: 'Standard drops & history', pro: 'Live 3h Smart Money alerts + Pickly overlap', proHighlight: true },
   { feature: 'AI Decision Manager (Deep Analysis)', free: 'Headline verdict preview', pro: 'Full reasoning, trap-risk & conviction score', proHighlight: true },
@@ -110,7 +110,7 @@ const FAQ_ITEMS = [
   },
   {
     q: 'How do I know the Grade A record is real before paying?',
-    a: 'Every single Grade A pick is timestamped before kick-off and stays permanently on our public Top Picks page with its opening odds, sharp closing line (CLV), and official settlement — wins, losses, and withdrawals alike.',
+    a: 'Every single Grade A pick is timestamped before kick-off and stays permanently on our public Top Picks page with its opening odds, sharp closing line (CLV), and official settlement, including wins, losses, and withdrawals.',
   },
   {
     q: 'What unlocks immediately after payment?',
@@ -122,7 +122,7 @@ const FAQ_ITEMS = [
   },
   {
     q: 'Is Pickly available in Europe and Asia?',
-    a: 'Yes — Pickly covers 9 sports across Europe, Asia, the UK, and the Americas, automatically converts all kickoff times into your local browser timezone, supports all 5 global odds formats (DEC, HK, MY, UK, US), and checkout accepts cards, Apple Pay, Google Pay, Link, Revolut Pay, Klarna, BLIK and local payment methods across 135+ currencies.',
+    a: 'Yes. Pickly covers 9 sports across Europe, Asia, the UK, and the Americas, automatically converts all kickoff times into your local browser timezone, supports all 5 global odds formats (DEC, HK, MY, UK, US), and checkout accepts cards, Apple Pay, Google Pay, Link, Revolut Pay, Klarna, BLIK and local payment methods across 135+ currencies.',
   },
 ]
 
@@ -451,7 +451,7 @@ function PricingContent() {
                   ) : (
                     <Lock className="h-4 w-4" />
                   )}
-                  {user ? 'Try 1 Week — $6.99' : 'Sign in for Weekly Pass'}
+                  {user ? 'Try 1 Week ($6.99)' : 'Sign in for Weekly Pass'}
                 </Button>
               )}
             </div>
@@ -487,7 +487,7 @@ function PricingContent() {
 
               <h2 className="text-2xl font-extrabold tracking-tight">Pro Quarterly</h2>
               <p className="mt-1 text-xs text-muted-foreground">
-                Best value for serious bettors — full 90-day edge with zero 1-year lock-in.
+                Best value for serious bettors: full 90-day edge with zero 1-year lock-in.
               </p>
 
               <div className="my-6 pb-5 border-b border-emerald-500/20">
@@ -546,7 +546,7 @@ function PricingContent() {
                     ) : (
                       <Crown className="h-4 w-4" />
                     )}
-                    <span>{user ? 'Unlock 3-Month Pass — $44.99' : 'Unlock Pickly Pro — $44.99'}</span>
+                    <span>{user ? 'Unlock 3-Month Pass ($44.99)' : 'Unlock Pickly Pro ($44.99)'}</span>
                     <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
                   </Button>
                   <p className="text-center text-[11px] text-muted-foreground">
@@ -619,7 +619,7 @@ function PricingContent() {
                   ) : (
                     <Sparkles className="h-4 w-4" />
                   )}
-                  {user ? 'Start Monthly — $19.99/mo' : 'Sign in for Monthly'}
+                  {user ? 'Start Monthly ($19.99/mo)' : 'Sign in for Monthly'}
                 </Button>
               )}
             </div>
@@ -666,7 +666,7 @@ function PricingContent() {
               <div>
                 <h3 className="font-bold text-base">Pre-Match Grade A Selections</h3>
                 <p className="mt-1 text-xs text-muted-foreground leading-relaxed">
-                  Our tightest statistical filter across 9 sports — complete with quarter-Kelly stake %,
+                  Our tightest statistical filter across 9 sports, complete with quarter-Kelly stake %,
                   best available bookmaker price, and exact &ldquo;Don&apos;t bet below&rdquo; floor odds.
                 </p>
               </div>
@@ -728,7 +728,7 @@ function PricingContent() {
 
         {/* ── 5. Free vs Pro Side-by-Side Matrix ── */}
         <div className="space-y-3">
-          <h2 className="text-xl font-bold tracking-tight">Free vs Pickly Pro — full comparison</h2>
+          <h2 className="text-xl font-bold tracking-tight">Free vs Pickly Pro: full comparison</h2>
           <div className="overflow-x-auto rounded-xl border border-border/80 bg-card">
             <table className="w-full text-sm">
               <thead>
@@ -805,7 +805,7 @@ function PricingContent() {
           <p className="leading-relaxed">
             <strong className="text-foreground">100% transparent record:</strong> Every Grade A selection
             is archived publicly after kick-off with its opening odds, closing market line (CLV), and official
-            settlement. Encrypted checkout with instant cancellation from your account; subscribing automatically
+            settlement. Encrypted checkout with instant cancellation from your account. Subscribing automatically
             accepts our <Link href="/terms" className="underline hover:text-foreground">Terms</Link> and{' '}
             <Link href="/privacy" className="underline hover:text-foreground">Privacy Policy</Link>. Pickly provides
             statistical analysis only and does not accept bets. 18+ only.

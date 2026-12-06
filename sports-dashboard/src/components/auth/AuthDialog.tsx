@@ -86,7 +86,7 @@ export function AuthDialog({ open, onOpenChange }: Props) {
       if (err) {
         setError(err)
       } else if (immediateSignIn) {
-        toast.success(`Account created — signed in as ${email.trim()}`)
+        toast.success(`Account created. Signed in as ${email.trim()}`)
         handleOpenChange(false)
       } else {
         setSuccess(`Account created. Check your inbox (${email.trim()}) to confirm your email, then sign in.`)

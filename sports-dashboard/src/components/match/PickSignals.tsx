@@ -48,7 +48,7 @@ export function TeamNewsBadge({ news, className }: { news?: TeamNews | null; cla
 
 export function TeamNewsLine({ news, className }: { news?: TeamNews | null; className?: string }) {
   const text = news?.summary || (news ? [news.badgePick && `our pick ${news.badgePick}`,
-    news.badgeOpponent && `opponent ${news.badgeOpponent}`].filter(Boolean).join('; ') : '')
+    news.badgeOpponent && `opponent ${news.badgeOpponent}`].filter(Boolean).join(', ') : '')
   return <p className={cn('text-xs text-muted-foreground', className)}>🩹 Team news: {text || 'No confirmed team news yet'}</p>
 }
 
@@ -61,7 +61,7 @@ function PlayerList({ title, players }: { title: string; players: TeamNewsPlayer
         {players.map((p, i) => (
           <li key={`${p.name}-${i}`} className={cn(p.importance === 'star' && 'font-semibold text-amber-400')}>
             {p.importance === 'star' ? '★ ' : p.importance === 'key' ? '• ' : ''}{p.name}
-            {p.reason && <span className="text-xs text-muted-foreground"> — {p.reason}</span>}
+            {p.reason && <span className="text-xs text-muted-foreground">: {p.reason}</span>}
           </li>
         ))}
       </ul>

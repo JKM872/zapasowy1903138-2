@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { Suspense } from 'react'
 import { TeamView } from './TeamView'
 
-const TITLE = 'Team history — Pickly'
+const TITLE = 'Team history | Pickly'
 const DESCRIPTION =
   'Last results, form, home and away record and our Top Picks record for any team or player, from our stored match results.'
 

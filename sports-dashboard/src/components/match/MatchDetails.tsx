@@ -153,7 +153,7 @@ export function MatchDetails({ match, open, onOpenChange, liveScore }: Props) {
           <div className="mx-5 mt-4 rounded-xl border border-amber-500/40 bg-gradient-to-br from-amber-500/10 to-yellow-500/5 p-4">
             <div className="flex items-center gap-2 text-sm font-semibold">
               <Crown className="h-4 w-4 text-amber-500" />
-              Grade A — Premium pick
+              Grade A: Premium pick
             </div>
             <p className="mt-1.5 text-xs text-muted-foreground">
               This is one of our highest-conviction selections. Unlock the full AI
@@ -296,7 +296,7 @@ export function MatchDetails({ match, open, onOpenChange, liveScore }: Props) {
                           {num(match.scoring.ev) > 0 ? '+' : ''}{num(match.scoring.ev).toFixed(3)}
                         </span>
                       ) : (
-                        <span className="font-bold text-muted-foreground">—</span>
+                        <span className="font-bold text-muted-foreground">-</span>
                       )
                     } />
                     <StatBox label="Edge" value={
@@ -305,7 +305,7 @@ export function MatchDetails({ match, open, onOpenChange, liveScore }: Props) {
                           {num(match.scoring.edge) > 0 ? '+' : ''}{num(match.scoring.edge).toFixed(1)}%
                         </span>
                       ) : (
-                        <span className="font-bold text-muted-foreground">—</span>
+                        <span className="font-bold text-muted-foreground">-</span>
                       )
                     } />
                   </div>
@@ -360,7 +360,7 @@ export function MatchDetails({ match, open, onOpenChange, liveScore }: Props) {
                   {match.value_bet && (
                     <div className="flex items-center gap-2 rounded-lg bg-amber-500/10 border border-amber-500/20 p-2.5">
                       <Zap className="h-4 w-4 text-amber-500" />
-                      <span className="text-xs font-medium text-amber-700 dark:text-amber-400">Value bet detected — odds may offer positive expected value</span>
+                      <span className="text-xs font-medium text-amber-700 dark:text-amber-400">Value bet detected: odds may offer positive expected value</span>
                     </div>
                   )}
                 </div>
@@ -492,13 +492,13 @@ export function MatchDetails({ match, open, onOpenChange, liveScore }: Props) {
                     <div className="rounded-lg bg-muted/40 p-2.5">
                       <p className="text-[10px] text-muted-foreground mb-1">EV</p>
                       <p className={cn('text-lg font-bold tabular-nums', !hasRealEv ? 'text-muted-foreground' : num(match.scoring.ev) > 0 ? 'text-emerald-600' : 'text-rose-600')}>
-                        {hasRealEv ? `${num(match.scoring.ev) > 0 ? '+' : ''}${num(match.scoring.ev).toFixed(3)}` : '—'}
+                        {hasRealEv ? `${num(match.scoring.ev) > 0 ? '+' : ''}${num(match.scoring.ev).toFixed(3)}` : '-'}
                       </p>
                     </div>
                     <div className="rounded-lg bg-muted/40 p-2.5">
                       <p className="text-[10px] text-muted-foreground mb-1">Edge</p>
                       <p className="text-lg font-bold tabular-nums">
-                        {hasRealEv ? `${num(match.scoring.edge) > 0 ? '+' : ''}${num(match.scoring.edge).toFixed(1)}%` : '—'}
+                        {hasRealEv ? `${num(match.scoring.edge) > 0 ? '+' : ''}${num(match.scoring.edge).toFixed(1)}%` : '-'}
                       </p>
                     </div>
                     <div className="rounded-lg bg-muted/40 p-2.5">
@@ -526,28 +526,28 @@ export function MatchDetails({ match, open, onOpenChange, liveScore }: Props) {
                     <div className="rounded-lg bg-muted/40 p-3 text-center">
                       <Thermometer className="h-4 w-4 mx-auto mb-1 text-orange-500" />
                       <p className="text-lg font-bold tabular-nums">
-                        {weather.tempMax != null ? `${weather.tempMax}°` : '—'}
+                        {weather.tempMax != null ? `${weather.tempMax}°` : '-'}
                       </p>
                       <p className="text-[10px] text-muted-foreground">Max temp</p>
                     </div>
                     <div className="rounded-lg bg-muted/40 p-3 text-center">
                       <Thermometer className="h-4 w-4 mx-auto mb-1 text-blue-500" />
                       <p className="text-lg font-bold tabular-nums">
-                        {weather.tempMin != null ? `${weather.tempMin}°` : '—'}
+                        {weather.tempMin != null ? `${weather.tempMin}°` : '-'}
                       </p>
                       <p className="text-[10px] text-muted-foreground">Min temp</p>
                     </div>
                     <div className="rounded-lg bg-muted/40 p-3 text-center">
                       <Wind className="h-4 w-4 mx-auto mb-1 text-teal-500" />
                       <p className="text-lg font-bold tabular-nums">
-                        {weather.windSpeed != null ? `${weather.windSpeed}` : '—'}
+                        {weather.windSpeed != null ? `${weather.windSpeed}` : '-'}
                       </p>
                       <p className="text-[10px] text-muted-foreground">Wind km/h</p>
                     </div>
                     <div className="rounded-lg bg-muted/40 p-3 text-center">
                       <Droplets className="h-4 w-4 mx-auto mb-1 text-blue-400" />
                       <p className="text-lg font-bold tabular-nums">
-                        {weather.precipitation != null ? `${weather.precipitation}mm` : '—'}
+                        {weather.precipitation != null ? `${weather.precipitation}mm` : '-'}
                       </p>
                       <p className="text-[10px] text-muted-foreground">Rain</p>
                     </div>
@@ -556,7 +556,7 @@ export function MatchDetails({ match, open, onOpenChange, liveScore }: Props) {
                     <div className="flex items-center gap-2 rounded-lg bg-blue-500/10 border border-blue-500/20 p-2.5">
                       <Droplets className="h-4 w-4 text-blue-500" />
                       <span className="text-xs font-medium text-blue-700 dark:text-blue-400">
-                        Significant rain expected — may affect match conditions
+                        Significant rain expected, may affect match conditions
                       </span>
                     </div>
                   )}
@@ -564,7 +564,7 @@ export function MatchDetails({ match, open, onOpenChange, liveScore }: Props) {
                     <div className="flex items-center gap-2 rounded-lg bg-amber-500/10 border border-amber-500/20 p-2.5">
                       <Wind className="h-4 w-4 text-amber-500" />
                       <span className="text-xs font-medium text-amber-700 dark:text-amber-400">
-                        Strong winds — may influence long balls and set pieces
+                        Strong winds may influence long balls and set pieces
                       </span>
                     </div>
                   )}

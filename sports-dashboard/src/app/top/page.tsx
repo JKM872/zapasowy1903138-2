@@ -51,13 +51,13 @@ const GRADE_META: {
 ]
 
 function fmtPct(v: number | null | undefined, signed = false) {
-  if (v === null || v === undefined) return '—'
+  if (v === null || v === undefined) return '-'
   const s = v.toFixed(1)
   return `${signed && v > 0 ? '+' : ''}${s}%`
 }
 
 function fmtUnits(v: number | null | undefined) {
-  if (v === null || v === undefined) return '—'
+  if (v === null || v === undefined) return '-'
   return `${v > 0 ? '+' : ''}${v.toFixed(2)} u`
 }
 
@@ -65,8 +65,8 @@ const STATUS: Record<string, { label: string; cls: string }> = {
   won: { label: 'Won', cls: 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400' },
   lost: { label: 'Lost', cls: 'bg-red-500/15 text-red-600 dark:text-red-400' },
   draw: { label: 'Draw (lost)', cls: 'bg-red-500/15 text-red-600 dark:text-red-400' },
-  void: { label: 'Void – not counted', cls: 'bg-zinc-500/15 text-zinc-500' },
-  withdrawn: { label: 'Withdrawn – not counted', cls: 'bg-zinc-500/15 text-zinc-500' },
+  void: { label: 'Void (not counted)', cls: 'bg-zinc-500/15 text-zinc-500' },
+  withdrawn: { label: 'Withdrawn (not counted)', cls: 'bg-zinc-500/15 text-zinc-500' },
 }
 
 function StatusBadge({ pick }: { pick: TopPick }) {
@@ -129,7 +129,7 @@ function PlanComparisonBanner({
             </span>
           </div>
           <p className="text-xs text-muted-foreground tabular-nums">
-            100u bankroll → <b className="text-foreground">{proFinal != null ? `${proFinal.toFixed(2)}u` : '—'}</b>
+            100u bankroll → <b className="text-foreground">{proFinal != null ? `${proFinal.toFixed(2)}u` : '-'}</b>
             {pro.bankroll?.maxDrawdownPct != null && <> · max drawdown <b className="text-foreground">{pro.bankroll.maxDrawdownPct.toFixed(1)}%</b></>}
           </p>
         </CardContent>
@@ -158,7 +158,7 @@ function PlanComparisonBanner({
             </span>
           </div>
           <p className="text-xs text-muted-foreground tabular-nums">
-            100u bankroll → <b className="text-foreground">{freeFinal != null ? `${freeFinal.toFixed(2)}u` : '—'}</b>
+            100u bankroll → <b className="text-foreground">{freeFinal != null ? `${freeFinal.toFixed(2)}u` : '-'}</b>
             {free.bankroll?.maxDrawdownPct != null && <> · max drawdown <b className="text-foreground">{free.bankroll.maxDrawdownPct.toFixed(1)}%</b></>}
           </p>
         </CardContent>
@@ -245,11 +245,11 @@ function GradeBankrollSelector({
                     endVal != null && endVal < 100 && 'text-red-600 dark:text-red-400',
                     endVal == null && 'text-foreground',
                   )}>
-                    {endVal != null ? `${endVal.toFixed(1)}u` : '—'}
+                    {endVal != null ? `${endVal.toFixed(1)}u` : '-'}
                   </b>
                 </span>
                 <span className="text-right">
-                  DD: <b className="text-foreground">{br?.maxDrawdownPct != null ? `${br.maxDrawdownPct.toFixed(1)}%` : '—'}</b>
+                  DD: <b className="text-foreground">{br?.maxDrawdownPct != null ? `${br.maxDrawdownPct.toFixed(1)}%` : '-'}</b>
                 </span>
               </div>
             </button>
@@ -291,7 +291,7 @@ function Methodology({ s }: { s: TopSummary }) {
   const w = topWithdrawn(s)
   return (
     <p className="text-xs text-muted-foreground">
-      Flat 1-unit record; withdrawn picks excluded; hockey priced 2-way incl. OT.
+      Flat 1-unit record, withdrawn picks excluded, hockey priced 2-way incl. OT.
       {s.roiAsStored != null && (
         <> At the prices as published the record is ROI {fmtPct(s.roiAsStored, true)} ({fmtUnits(s.profitUnitsAsStored)}).</>
       )}
@@ -428,7 +428,7 @@ export default function TopPage() {
           </h1>
           <p className="mt-1 max-w-3xl text-sm text-muted-foreground">
             Compare all 4 verified grade bankrolls side by side. Every settled and withdrawn pick
-            stays public forever — inspect Grade A (Pro), Grade B, Grade C, or the full archive.
+            stays public forever. Inspect Grade A (Pro), Grade B, Grade C, or the full archive.
           </p>
         </div>
         <Button asChild variant="outline" size="sm">
@@ -553,9 +553,9 @@ export default function TopPage() {
                             <>
                               <span>Pick: <b>{p.pick}</b></span>
                               {p.oddsMarket === '2way_equiv' && p.odds2 ? (
-                                <span className="tabular-nums">@ {fmtOdds(p.odds2)} <span className="text-xs text-muted-foreground">incl. OT ({p.odds ? fmtOdds(p.odds) : '—'} 3-way)</span></span>
+                                <span className="tabular-nums">@ {fmtOdds(p.odds2)} <span className="text-xs text-muted-foreground">incl. OT ({p.odds ? fmtOdds(p.odds) : '-'} 3-way)</span></span>
                               ) : (
-                                <span className="tabular-nums">@ {p.odds ? fmtOdds(p.odds) : '—'}</span>
+                                <span className="tabular-nums">@ {p.odds ? fmtOdds(p.odds) : '-'}</span>
                               )}
                             </>
                           )}

@@ -44,10 +44,10 @@ function PickCard({ p }: { p: TopPick }) {
         </span>
         <LocalTime date={p.date} time={p.time} iso={p.kickoffUtc} className="shrink-0" />
       </div>
-      <div className="flex items-center gap-1.5 truncate text-sm font-semibold leading-snug" title={`${home} – ${away}`}>
+      <div className="flex items-center gap-1.5 truncate text-sm font-semibold leading-snug" title={`${home} - ${away}`}>
         <EntityAvatar name={home} sport={p.sport} media={p.homeMedia} size="xs" />
         <span className="truncate">{home}</span>
-        <span className="font-normal text-muted-foreground">–</span>
+        <span className="font-normal text-muted-foreground">-</span>
         {away && <EntityAvatar name={away} sport={p.sport} media={p.awayMedia} size="xs" />}
         <span className="truncate">{away}</span>
       </div>
@@ -56,7 +56,7 @@ function PickCard({ p }: { p: TopPick }) {
           Pick: <b className="text-foreground">{p.pick}</b>
         </span>
         <span className="shrink-0 rounded-md bg-primary/15 px-2 py-0.5 text-xs font-bold tabular-nums text-primary">
-          {pickOdds ? fmtOdds(pickOdds) : '—'}
+          {pickOdds ? fmtOdds(pickOdds) : '-'}
           {p.oddsMarket === '2way_equiv' && p.odds2 && <span className="ml-1 text-[10px] font-normal">OT</span>}
         </span>
       </div>
@@ -161,7 +161,7 @@ export function TopHero() {
             >
               <span className="text-muted-foreground">Public record:</span>
               <span className="font-bold tabular-nums text-foreground">
-                {s.hitRate != null ? `${s.hitRate.toFixed(0)}%` : '—'} hit rate
+                {s.hitRate != null ? `${s.hitRate.toFixed(0)}%` : '-'} hit rate
               </span>
               <span className="hidden text-muted-foreground tabular-nums sm:inline">
                 ({s.won}/{s.settled})

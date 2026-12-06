@@ -1,5 +1,5 @@
 // ============================================================================
-// ProofBar – Verified Market Edge (Last 7 Days — Unedited Automated Log)
+// ProofBar – Verified Market Edge (Last 7 Days, Unedited Automated Log)
 // Displayed directly above main tables on /dropping-odds and /top.
 // ============================================================================
 'use client'
@@ -37,7 +37,7 @@ export function ProofBar() {
         <div className="flex flex-wrap items-center justify-between gap-2">
           <CardTitle className="flex items-center gap-2 text-sm font-bold sm:text-base">
             <ShieldCheck className="h-4 w-4 text-emerald-500" />
-            Verified Market Edge (Last 7 Days — Unedited Automated Log)
+            Verified Market Edge (Last 7 Days, Unedited Automated Log)
           </CardTitle>
           <Badge variant="outline" className="border-emerald-500/40 bg-emerald-500/10 text-[10px] font-semibold text-emerald-500">
             <TrendingUp className="mr-1 h-3 w-3" />
@@ -57,7 +57,7 @@ export function ProofBar() {
               'mt-0.5 text-xl font-bold tabular-nums',
               avgClv != null && avgClv > 0 ? 'text-emerald-500' : 'text-foreground',
             )}>
-              {avgClv != null ? `${avgClv > 0 ? '+' : ''}${avgClv.toFixed(1)}%` : '—'}
+              {avgClv != null ? `${avgClv > 0 ? '+' : ''}${avgClv.toFixed(1)}%` : '-'}
             </p>
             <p className="text-[11px] text-muted-foreground">
               {data.clvBasis === 'pinnacle_close'
@@ -86,7 +86,7 @@ export function ProofBar() {
               </>
             ) : (
               <>
-                <p className="mt-0.5 text-xl font-bold tabular-nums">—</p>
+                <p className="mt-0.5 text-xl font-bold tabular-nums">-</p>
                 <p className="text-[11px] text-muted-foreground">Waiting for completed moves</p>
               </>
             )}
@@ -152,7 +152,7 @@ export function ProofBar() {
                           )}
                         </td>
                         <td className="px-2.5 py-1.5 text-right font-mono font-semibold">
-                          {row.currentOrCloseOdds != null ? fmtOdds(row.currentOrCloseOdds) : '—'}
+                          {row.currentOrCloseOdds != null ? fmtOdds(row.currentOrCloseOdds) : '-'}
                         </td>
                         <td className="px-2.5 py-1.5 text-right font-mono">
                           {row.clvPct != null ? (
@@ -161,7 +161,7 @@ export function ProofBar() {
                             </span>
                           ) : row.dropPct != null ? (
                             <span className="text-amber-500">-{Math.abs(row.dropPct).toFixed(1)}%</span>
-                          ) : '—'}
+                          ) : '-'}
                         </td>
                         <td className="px-2.5 py-1.5 text-right">
                           {row.status === 'won' ? (

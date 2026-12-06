@@ -19,7 +19,7 @@ const geistMono = Geist_Mono({
 
 
 const SITE_URL = 'https://picklypro.com'
-const SITE_TITLE = 'Pickly — sports picks with public results'
+const SITE_TITLE = 'Pickly: sports picks with public results'
 const SITE_DESCRIPTION =
   'Analytics for sports events: odds, probabilities, expected value and team form. We do not accept bets.'
 

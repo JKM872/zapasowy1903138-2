@@ -171,7 +171,7 @@ export default function LeaderboardPage() {
                       <div className="hidden sm:flex items-center gap-2 w-32">
                         <Progress value={entry.coverage ?? 0} className="h-1.5 flex-1" />
                         <span className="w-14 text-right font-mono text-sm">
-                          {entry.coverage != null ? `${entry.coverage}%` : '—'}
+                          {entry.coverage != null ? `${entry.coverage}%` : '-'}
                         </span>
                       </div>
                       <div className="w-24 text-right">
@@ -236,7 +236,7 @@ export default function LeaderboardPage() {
                   </div>
                   <div className="text-center">
                     <p className="text-2xl font-bold text-emerald-500">
-                      {betStats.win_rate != null ? `${betStats.win_rate.toFixed(1)}%` : '—'}
+                      {betStats.win_rate != null ? `${betStats.win_rate.toFixed(1)}%` : '-'}
                     </p>
                     <p className="text-xs text-muted-foreground">Hit rate</p>
                   </div>
@@ -248,7 +248,7 @@ export default function LeaderboardPage() {
                   </div>
                   <div className="text-center">
                     <p className={cn('text-2xl font-bold tabular-nums', (betStats.roi ?? 0) >= 0 ? 'text-emerald-500' : 'text-red-500')}>
-                      {betStats.roi != null ? `${betStats.roi.toFixed(1)}%` : '—'}
+                      {betStats.roi != null ? `${betStats.roi.toFixed(1)}%` : '-'}
                     </p>
                     <p className="text-xs text-muted-foreground">ROI</p>
                   </div>

@@ -34,7 +34,7 @@ async function fetchApi<T>(endpoint: string, options?: RequestInit & { auth?: bo
   const res = await fetch(url, { ...options, headers })
   if (!res.ok) {
     const body = await res.text().catch(() => '')
-    throw new Error(`API Error ${res.status}: ${res.statusText}${body ? ` — ${body}` : ''}`)
+    throw new Error(`API Error ${res.status}: ${res.statusText}${body ? ` - ${body}` : ''}`)
   }
   return res.json()
 }

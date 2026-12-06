@@ -82,7 +82,7 @@ export default function DroppingOddsPage() {
           </div>
           <p className="mt-1 max-w-3xl text-sm text-muted-foreground">
             Events where the odds have dropped sharply since opening. Sharp Smart Money moves
-            (≥10% drop) are tracked live for Pickly Pro; all past days remain public to verify.
+            (≥10% drop) are tracked live for Pickly Pro. All past days remain public to verify.
           </p>
         </div>
         {smartLockedCount > 0 && !data?.isSubscriber && (
@@ -112,7 +112,7 @@ export default function DroppingOddsPage() {
           For each event we show how similar moves (same sport and side) have performed
           historically, based on {data.model.settled.toLocaleString('en-GB')}{' '}
           settled drops
-          {data.model.dateRange && <> from {data.model.dateRange.from} – {data.model.dateRange.to}</>}.
+          {data.model.dateRange && <> from {data.model.dateRange.from} - {data.model.dateRange.to}</>}.
           A “profitable” rating requires a profit in both halves of the period, even with odds
           cut by 5%, because in practice you get a worse price than at the time of reading.
           Overall, backing the side whose odds dropped has lost money.
@@ -174,11 +174,11 @@ export default function DroppingOddsPage() {
           <Stat label="Events" value={String(summary.count)} />
           <Stat
             label="Median drop"
-            value={summary.medianDrop != null ? `${summary.medianDrop}%` : '—'}
+            value={summary.medianDrop != null ? `${summary.medianDrop}%` : '-'}
           />
           <Stat
             label="Largest drop"
-            value={summary.maxDrop != null ? `${summary.maxDrop}%` : '—'}
+            value={summary.maxDrop != null ? `${summary.maxDrop}%` : '-'}
           />
           <Stat
             label="Drops ≥ 20%"
@@ -292,7 +292,7 @@ export default function DroppingOddsPage() {
               <CardDescription>
                 {onlyWorth
                   ? 'History, not a guarantee. Each event shows how many moves the rating is based on.'
-                  : 'Largest move first. Top 3 daily moves open free; full live scanner updates automatically before kick-off.'}
+                  : 'Largest move first. Top 3 daily moves open free. Full live scanner updates automatically before kick-off.'}
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-2">
@@ -498,7 +498,7 @@ function DropRow({ event: e }: { event: DroppingOddsEvent }) {
             <span className="text-muted-foreground">
               H2H{' '}
               <span className="font-semibold text-foreground tabular-nums">
-                {e.h2hHomeWins ?? 0}–{e.h2hAwayWins ?? 0}
+                {e.h2hHomeWins ?? 0}-{e.h2hAwayWins ?? 0}
               </span>
               {e.h2hCount > 0 && <span className="opacity-70"> of {e.h2hCount}</span>}
               {e.h2hWinRate != null && (

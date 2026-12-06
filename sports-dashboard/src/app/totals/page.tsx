@@ -42,7 +42,7 @@ const MARKETS = [
 const SPORTS = ['all', 'football', 'basketball', 'hockey', 'handball', 'volleyball', 'tennis', 'baseball'] as const
 
 function fmtPct(v: number | null | undefined, signed = false) {
-  if (v === null || v === undefined) return '—'
+  if (v === null || v === undefined) return '-'
   return `${signed && v > 0 ? '+' : ''}${v.toFixed(1)}%`
 }
 
@@ -119,7 +119,7 @@ function HitBar({
       )}
     >
       <span className={cn('font-mono text-sm font-bold tabular-nums leading-none', textCls)}>
-        {hasData ? `${safePct.toFixed(0)}%` : '—'}
+        {hasData ? `${safePct.toFixed(0)}%` : '-'}
       </span>
 
       {/* Vertical fill column */}
@@ -257,12 +257,12 @@ function LineCoverageTable({ p }: { p: TotalsPick }) {
                         {tab !== 'h2h' && (
                           <td className="px-2 py-1.5 text-center">
                             <span className="rounded bg-muted px-1.5 py-0.5 text-[10px] font-semibold">
-                              {r.venue ?? '—'}
+                              {r.venue ?? '-'}
                             </span>
                           </td>
                         )}
                         {tab !== 'h2h' && (
-                          <td className="max-w-[160px] truncate px-2 py-1.5 font-medium">{r.opponent || '—'}</td>
+                          <td className="max-w-[160px] truncate px-2 py-1.5 font-medium">{r.opponent || '-'}</td>
                         )}
                         <td className="px-2 py-1.5 text-center font-mono font-semibold">{r.score}</td>
                         <td className="px-2 py-1.5 text-right font-mono font-semibold">
@@ -274,7 +274,7 @@ function LineCoverageTable({ p }: { p: TotalsPick }) {
                             diff != null && diff > 0 && 'text-emerald-600 dark:text-emerald-400',
                             diff != null && diff < 0 && 'text-amber-600 dark:text-amber-400',
                           )}>
-                            {diff != null ? `${diff > 0 ? '+' : ''}${diff.toFixed(1)}` : '—'}
+                            {diff != null ? `${diff > 0 ? '+' : ''}${diff.toFixed(1)}` : '-'}
                           </td>
                         )}
                         <td className="py-1.5 pl-2 text-right">
@@ -302,17 +302,17 @@ function LineCoverageTable({ p }: { p: TotalsPick }) {
                       Summary ({activeRows.length} matches)
                     </td>
                     <td className="px-2 py-1.5 text-right font-mono">
-                      {!isBtts && avgTotalInTab != null ? `avg ${avgTotalInTab.toFixed(1)}` : '—'}
+                      {!isBtts && avgTotalInTab != null ? `avg ${avgTotalInTab.toFixed(1)}` : '-'}
                     </td>
                     {!isBtts && p.line != null && (
                       <td className="px-2 py-1.5 text-right font-mono">
                         {avgTotalInTab != null
                           ? `${avgTotalInTab - p.line > 0 ? '+' : ''}${(avgTotalInTab - p.line).toFixed(1)}`
-                          : '—'}
+                          : '-'}
                       </td>
                     )}
                     <td className="py-1.5 pl-2 text-right font-mono text-emerald-600 dark:text-emerald-400">
-                      {decidedInTab > 0 ? `${hitsInTab}/${decidedInTab} (${Math.round((hitsInTab / decidedInTab) * 100)}%)` : '—'}
+                      {decidedInTab > 0 ? `${hitsInTab}/${decidedInTab} (${Math.round((hitsInTab / decidedInTab) * 100)}%)` : '-'}
                     </td>
                   </tr>
                 </tfoot>
@@ -323,7 +323,7 @@ function LineCoverageTable({ p }: { p: TotalsPick }) {
                     <Lock className="h-3.5 w-3.5 text-primary shrink-0" />
                     <span>
                       Free preview shows <strong>3 recent rows</strong>
-                      {cov.hiddenRowsCount ? ` (+${cov.hiddenRowsCount} more historical matches in Pro)` : ' — full 10-match & H2H coverage in Pro'}.
+                      {cov.hiddenRowsCount ? ` (+${cov.hiddenRowsCount} more historical matches in Pro)` : ', with full 10-match & H2H coverage in Pro'}.
                     </span>
                   </span>
                   <Button asChild size="sm" variant="default" className="h-7 gap-1 px-2.5 text-[11px]">
@@ -477,7 +477,7 @@ function TotalsPickCard({ p, onNeedAuth }: { p: TotalsPick; onNeedAuth: () => vo
           {p.pickLabel}
         </Badge>
         <span className="font-mono text-base font-bold tabular-nums">
-          @ {p.odds ? fmtOdds(p.odds) : '—'}
+          @ {p.odds ? fmtOdds(p.odds) : '-'}
         </span>
         <span className="text-xs text-muted-foreground">
           {bookmakerLabel(p.bookmaker)}
@@ -516,7 +516,7 @@ function TotalsPickCard({ p, onNeedAuth }: { p: TotalsPick; onNeedAuth: () => vo
       {/* Row 4: Statistical prediction + signals */}
       <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted-foreground">
         <span className="tabular-nums">
-          Projected total: <b className="text-foreground">{p.expectedTotal ?? '—'}</b>
+          Projected total: <b className="text-foreground">{p.expectedTotal ?? '-'}</b>
           {p.forebet?.exactScore && <> · Statistical prediction est. <b className="text-foreground">{p.forebet.exactScore}</b></>}
         </span>
         {p.forebetAgrees === true && (
@@ -650,7 +650,7 @@ export default function TotalsPage() {
           </h1>
           <p className="mt-1 max-w-3xl text-sm text-muted-foreground">
             Over/Under, BTTS, and Sets O/U anchored strictly to main balanced Pinnacle and sharp bookmaker
-            lines — with full match-by-match coverage tables for recent form, H2H, statistical predictions,
+            lines, with full match-by-match coverage tables for recent form, H2H, statistical predictions,
             and RotoWire lineups.
           </p>
         </div>
@@ -717,7 +717,7 @@ export default function TotalsPage() {
       {recAll && recAll.n > 0 && (
         <div className="grid gap-3 md:grid-cols-2">
           <RecordMini
-            title="Public Settled Record — by Market"
+            title="Public Settled Record by Market"
             rows={[
               ['All Markets', recAll],
               ['Over / Under', data?.record?.byMarket?.over_under],
@@ -726,7 +726,7 @@ export default function TotalsPage() {
             ]}
           />
           <RecordMini
-            title="Public Settled Record — by Grade"
+            title="Public Settled Record by Grade"
             rows={[
               ['Grade A', data?.record?.byGrade?.A],
               ['Grade B', data?.record?.byGrade?.B],

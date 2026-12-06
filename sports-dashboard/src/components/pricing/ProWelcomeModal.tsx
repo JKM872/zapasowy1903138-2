@@ -148,7 +148,7 @@ export function ProWelcomeModal({ open, onOpenChange, isActive, currentPeriodEnd
                 ) : (
                   <span className="inline-flex items-center gap-1.5 text-amber-400">
                     <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                    Payment confirmed — finalizing instant access on your account…
+                    Payment confirmed. Finalizing instant access on your account...
                   </span>
                 )}
               </DialogDescription>

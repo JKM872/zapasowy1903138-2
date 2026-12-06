@@ -167,9 +167,9 @@ export function WatchlistDrawer() {
                         </Badge>
                       ) : item.odds && (item.odds.home || item.odds.away) ? (
                         <span>
-                          1: <b className="text-foreground">{item.odds.home ? fmtOdds(item.odds.home) : '—'}</b>
+                          1: <b className="text-foreground">{item.odds.home ? fmtOdds(item.odds.home) : '-'}</b>
                           {item.odds.draw != null && <> · X: <b className="text-foreground">{fmtOdds(item.odds.draw)}</b></>}
-                          {' '}· 2: <b className="text-foreground">{item.odds.away ? fmtOdds(item.odds.away) : '—'}</b>
+                          {' '}· 2: <b className="text-foreground">{item.odds.away ? fmtOdds(item.odds.away) : '-'}</b>
                         </span>
                       ) : null}
                     </div>

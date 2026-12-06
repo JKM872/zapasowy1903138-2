@@ -26,7 +26,7 @@ export function WithdrawnList({ days, totals }: { days: TopDay[]; totals: TopWit
           Withdrawn picks
         </CardTitle>
         <CardDescription>
-          {totals.n} withdrawn ({totals.availability} line-up, {totals.price} price) – not counted in the record or the bankroll.
+          {totals.n} withdrawn ({totals.availability} line-up, {totals.price} price), not counted in the record or the bankroll.
         </CardDescription>
       </CardHeader>
       <CardContent>

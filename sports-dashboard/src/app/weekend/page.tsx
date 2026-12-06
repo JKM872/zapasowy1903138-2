@@ -30,7 +30,7 @@ import { useCreateBet } from '@/hooks/useMatches'
 import { AuthDialog } from '@/components/auth/AuthDialog'
 
 function pct(v: number | null | undefined, signed = false) {
-  if (v === null || v === undefined) return '—'
+  if (v === null || v === undefined) return '-'
   return `${signed && v > 0 ? '+' : ''}${v.toFixed(1)}%`
 }
 
@@ -110,7 +110,7 @@ function LegRow({ l }: { l: WeekendLeg }) {
             </span>
           </span>
           <div className="flex flex-col items-end gap-0.5 text-right tabular-nums">
-            <span className="font-bold">{l.price ? fmtOdds(l.price) : '—'}</span>
+            <span className="font-bold">{l.price ? fmtOdds(l.price) : '-'}</span>
             {(l.bookmaker || l.limit) && (
               <span className="text-[11px] text-muted-foreground">
                 {l.bookmaker ? formatBookmaker(l.bookmaker) : ''}
@@ -208,10 +208,10 @@ function SlipCard({ s, stakePct }: { s: WeekendSlip; stakePct: number }) {
             <span className="text-sm font-normal text-muted-foreground">{live} legs{s.adjusted ? ' (after withdrawal)' : ''}</span>
           </span>
           <span className="flex flex-wrap items-center gap-3 text-sm font-normal tabular-nums">
-            <span>Combined odds <b>{s.combinedOdds ? fmtOdds(s.combinedOdds) : '—'}</b></span>
+            <span>Combined odds <b>{s.combinedOdds ? fmtOdds(s.combinedOdds) : '-'}</b></span>
             <span className="text-muted-foreground">implied {pct(s.combinedImpliedPct)}</span>
             {s.combinedModelProb != null && (
-              <span className="text-muted-foreground" title="Product of leg model probabilities; the model is not calibrated and overstates confidence">
+              <span className="text-muted-foreground" title="Product of leg model probabilities. The model is not calibrated and overstates confidence.">
                 model {pct(s.combinedModelProb * 100)} (uncalibrated)
               </span>
             )}
@@ -273,7 +273,7 @@ export default function WeekendPage() {
           <CalendarDays className="h-6 w-6 text-primary" /> Weekend Slip
         </h1>
         <p className="mt-1 max-w-3xl text-sm text-muted-foreground">
-          Up to three Friday–Sunday accumulators of at most {data?.maxLegs ?? 3} legs, combining the weekend’s strongest TOP picks
+          Up to three Friday-Sunday accumulators of at most {data?.maxLegs ?? 3} legs, combining the weekend’s strongest TOP picks
           and Fan Favourites. Every leg passes our standard odds limit, comes from a different match and league, and is
           re-checked before kick-off: a leg whose key players are out is withdrawn and the slip is shown as adjusted.
         </p>
@@ -306,7 +306,7 @@ export default function WeekendPage() {
                   {' · '}{current.slips.reduce((n, s) => n + s.legs.length, 0)} legs
                   {(() => {
                     const odds = current.slips.map(s => s.combinedOdds).filter((o): o is number => !!o)
-                    return odds.length ? ` · combined odds ${fmtOdds(Math.min(...odds))}–${fmtOdds(Math.max(...odds))}` : ''
+                    return odds.length ? ` · combined odds ${fmtOdds(Math.min(...odds))}-${fmtOdds(Math.max(...odds))}` : ''
                   })()}
                   {!data.isSubscriber && locked > 0 && <span> · <b>{locked}</b> legs locked until settled</span>}
                 </span>

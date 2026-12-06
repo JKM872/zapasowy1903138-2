@@ -358,7 +358,7 @@ function OddsButton({
       <span className="text-[8px] font-sans uppercase leading-none opacity-60 lg:hidden">
         {outcome}
       </span>
-      <span className="leading-none">{odds != null ? fmtOdds(odds) : '—'}</span>
+      <span className="leading-none">{odds != null ? fmtOdds(odds) : '-'}</span>
     </button>
   )
 }

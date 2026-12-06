@@ -172,7 +172,7 @@ export default function MyBetsPage() {
           const p = typeof res.profit === 'number'
             ? ` (${res.profit >= 0 ? '+' : ''}${res.profit.toFixed(2)})`
             : ''
-          toast.success(`Settled ${hs}–${as_} → ${st}${p}`)
+          toast.success(`Settled ${hs}-${as_} → ${st}${p}`)
           setScoreOpenId(null)
           setHomeScoreInput('')
           setAwayScoreInput('')
@@ -193,7 +193,7 @@ export default function MyBetsPage() {
         } else if (res.checked === 0) {
           toast.info('No pending picks to check')
         } else {
-          toast.info(`Checked ${res.checked} pending pick${res.checked === 1 ? '' : 's'} — no matching final scores yet`)
+          toast.info(`Checked ${res.checked} pending pick${res.checked === 1 ? '' : 's'}, no matching final scores yet`)
         }
       },
       onError: (err) => {
@@ -254,7 +254,7 @@ export default function MyBetsPage() {
         <div>
           <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">My Picks</h1>
           <p className="text-muted-foreground mt-1 text-sm">
-            Track your coupons — settle manually with 1 click or auto-settle from official scores.
+            Track your coupons. Settle manually with 1 click or auto-settle from official scores.
           </p>
         </div>
 
@@ -332,16 +332,16 @@ export default function MyBetsPage() {
                         <SelectValue placeholder="Select outcome or total" />
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem value="1">1 — Home win</SelectItem>
-                        <SelectItem value="X">X — Draw</SelectItem>
-                        <SelectItem value="2">2 — Away win</SelectItem>
-                        <SelectItem value="1X">1X — Home or Draw</SelectItem>
-                        <SelectItem value="X2">X2 — Draw or Away</SelectItem>
-                        <SelectItem value="12">12 — Home or Away</SelectItem>
-                        <SelectItem value="OVER">OVER — Total goals/points/sets</SelectItem>
-                        <SelectItem value="UNDER">UNDER — Total goals/points/sets</SelectItem>
-                        <SelectItem value="BTTS YES">BTTS YES — Both teams score</SelectItem>
-                        <SelectItem value="BTTS NO">BTTS NO — Not both score</SelectItem>
+                        <SelectItem value="1">1 - Home win</SelectItem>
+                        <SelectItem value="X">X - Draw</SelectItem>
+                        <SelectItem value="2">2 - Away win</SelectItem>
+                        <SelectItem value="1X">1X - Home or Draw</SelectItem>
+                        <SelectItem value="X2">X2 - Draw or Away</SelectItem>
+                        <SelectItem value="12">12 - Home or Away</SelectItem>
+                        <SelectItem value="OVER">OVER - Total goals/points/sets</SelectItem>
+                        <SelectItem value="UNDER">UNDER - Total goals/points/sets</SelectItem>
+                        <SelectItem value="BTTS YES">BTTS YES - Both teams score</SelectItem>
+                        <SelectItem value="BTTS NO">BTTS NO - Not both score</SelectItem>
                       </SelectContent>
                     </Select>
                   </div>
@@ -421,7 +421,7 @@ export default function MyBetsPage() {
           <CardHeader className="pb-2"><CardTitle className="text-sm text-muted-foreground">Hit rate</CardTitle></CardHeader>
           <CardContent className="space-y-1">
             <span className={cn('text-2xl font-bold tabular-nums', winRate >= 50 ? 'text-emerald-500' : 'text-red-500')}>
-              {winRate > 0 ? `${winRate.toFixed(0)}%` : '—'}
+              {winRate > 0 ? `${winRate.toFixed(0)}%` : '-'}
             </span>
             <Progress value={winRate} className="h-1.5" />
           </CardContent>
@@ -541,7 +541,7 @@ export default function MyBetsPage() {
                         <EntityAvatar name={bet.away_team} sport={bet.sport} media={bet.awayMedia} size="xs" />
                         {hasScore && (
                           <Badge variant="secondary" className="text-[10px] py-0 h-5 font-mono">
-                            FT {bet.home_score}–{bet.away_score}
+                            FT {bet.home_score}-{bet.away_score}
                           </Badge>
                         )}
                       </div>
@@ -673,7 +673,7 @@ export default function MyBetsPage() {
                       onChange={(e) => setHomeScoreInput(e.target.value)}
                       className="h-7 w-24 text-xs"
                     />
-                    <span className="font-bold text-muted-foreground">–</span>
+                    <span className="font-bold text-muted-foreground">-</span>
                     <Input
                       type="number"
                       min={0}
