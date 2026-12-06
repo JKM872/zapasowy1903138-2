@@ -1,0 +1,50 @@
+name: Deploy Frontend (Cloudflare Workers)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'sports-dashboard/**'
+      - '.github/workflows/deploy_cloudflare.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: cloudflare-frontend-deploy
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: sports-dashboard
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          ref: main
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: sports-dashboard/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build static export
+        run: npm run build
+
+      - name: Deploy to Cloudflare Workers Static Assets
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: 6fa243f4ec78a7dbd5b6e63c9b35f7c2
+        run: |
+          if [ -z "${CLOUDFLARE_API_TOKEN:-}" ]; then
+            echo "::warning title=Brak CLOUDFLARE_API_TOKEN::Dodaj sekret CLOUDFLARE_API_TOKEN w ustawieniach GitHub lub podepnij repozytorium bezposrednio w panelu Cloudflare Workers & Pages."
+            exit 0
+          fi
+          npx wrangler@latest deploy
