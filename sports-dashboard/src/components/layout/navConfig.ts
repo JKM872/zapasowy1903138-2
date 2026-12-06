@@ -52,7 +52,7 @@ export const NAV_GROUPS: NavGroup[] = [
     items: [
       { href: '/my-bets',    label: 'My Picks',       pageTitle: 'My Picks & Coupon Tracker', icon: Ticket },
       { href: '/stats',      label: 'Stats',          pageTitle: 'Performance & Statistics',  icon: BarChart3 },
-      { href: '/how-to-use', label: 'How to use',     pageTitle: 'How to Use Pickly',         icon: BookOpen },
+      { href: '/how-to-use', label: 'How to use',     pageTitle: 'How to Use PicklyPro',         icon: BookOpen },
     ],
   },
 ]
@@ -60,7 +60,7 @@ export const NAV_GROUPS: NavGroup[] = [
 export const ALL_NAV_ITEMS: NavItem[] = NAV_GROUPS.flatMap((g) => g.items)
 
 const EXTRA_TITLES: Record<string, string> = {
-  '/pricing': 'Pickly Pro Plans',
+  '/pricing': 'PicklyPro Plans',
   '/team': 'Team History & Form',
   '/leaderboard': 'Leaderboard',
   '/responsible-gambling': 'Responsible Gambling',
@@ -73,5 +73,5 @@ export function getPageTitle(pathname: string): string {
   if (exact) return exact.pageTitle
   if (EXTRA_TITLES[pathname]) return EXTRA_TITLES[pathname]
   const prefix = ALL_NAV_ITEMS.find((i) => i.href !== '/' && pathname.startsWith(i.href))
-  return prefix?.pageTitle ?? 'Pickly Analytics'
+  return prefix?.pageTitle ?? 'PicklyPro Analytics'
 }

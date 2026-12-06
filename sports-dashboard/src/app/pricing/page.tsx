@@ -96,7 +96,7 @@ const COMPARISON_ROWS: { feature: string; free: string; pro: string; proHighligh
   { feature: 'Daily schedule, odds & 9 sports coverage (EU, Asia & US)', free: 'Included', pro: 'Included' },
   { feature: 'Top Picks (Grade A before kick-off)', free: 'Settled history only', pro: 'Live before kick-off + stake % & floor odds', proHighlight: true },
   { feature: 'Lines & Totals (O/U, BTTS, Sets O/U)', free: 'Grade B/C + 3-row preview', pro: 'Grade A + full 10-match & H2H hit tables', proHighlight: true },
-  { feature: 'Dropping Odds & Smart Money (≥10% drops)', free: 'Standard drops & history', pro: 'Live 3h Smart Money alerts + Pickly overlap', proHighlight: true },
+  { feature: 'Dropping Odds & Smart Money (≥10% drops)', free: 'Standard drops & history', pro: 'Live 3h Smart Money alerts + PicklyPro overlap', proHighlight: true },
   { feature: 'AI Decision Manager (Deep Analysis)', free: 'Headline verdict preview', pro: 'Full reasoning, trap-risk & conviction score', proHighlight: true },
   { feature: 'Saved Matches (Watchlist) & My Picks', free: 'Included + auto-settlement', pro: 'Unlimited + full coupon ROI analytics' },
   { feature: 'Weekend Slip & Fan Favourites', free: 'Public settled archive', pro: 'Live weekend coupon before kick-off', proHighlight: true },
@@ -121,8 +121,8 @@ const FAQ_ITEMS = [
     a: 'Sports seasons run in sharp 90-day bursts (Champions League knockouts, NBA/NHL playoffs, Grand Slam swings). A 3-month pass gives you 50% off weekly pricing ($0.50/day) without locking you into a full year.',
   },
   {
-    q: 'Is Pickly available in Europe and Asia?',
-    a: 'Yes. Pickly covers 9 sports across Europe, Asia, the UK, and the Americas, automatically converts all kickoff times into your local browser timezone, supports all 5 global odds formats (DEC, HK, MY, UK, US), and checkout accepts cards, Apple Pay, Google Pay, Link, Revolut Pay, Klarna, BLIK and local payment methods across 135+ currencies.',
+    q: 'Is PicklyPro available in Europe and Asia?',
+    a: 'Yes. PicklyPro covers 9 sports across Europe, Asia, the UK, and the Americas, automatically converts all kickoff times into your local browser timezone, supports all 5 global odds formats (DEC, HK, MY, UK, US), and checkout accepts cards, Apple Pay, Google Pay, Link, Revolut Pay, Klarna, BLIK and local payment methods across 135+ currencies.',
   },
 ]
 
@@ -255,7 +255,7 @@ function PricingContent() {
         <div className="text-center space-y-5">
           <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/35 bg-emerald-500/10 px-3.5 py-1 text-xs font-medium text-emerald-500 shadow-xs">
             <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-500" />
-            <span>Pickly Pro · Live Publicly Audited Model</span>
+            <span>PicklyPro · Live Publicly Audited Model</span>
           </div>
 
           <h1 className="mx-auto max-w-3xl text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.08]">
@@ -313,7 +313,7 @@ function PricingContent() {
                 <div className="flex items-center gap-2">
                   <Crown className="h-5 w-5 text-amber-400" />
                   <span className="text-base font-extrabold tracking-tight text-foreground">
-                    Pickly Pro is Active on Your Account
+                    PicklyPro Pass is Active on Your Account
                   </span>
                 </div>
                 <p className="text-xs text-muted-foreground">
@@ -392,7 +392,7 @@ function PricingContent() {
 
               <h2 className="text-xl font-bold">Pro Weekly</h2>
               <p className="mt-1 text-xs text-muted-foreground">
-                Test Pickly Pro over a live weekend slate before committing longer.
+                Test PicklyPro Pass over a live weekend slate before committing longer.
               </p>
 
               <div className="my-6 pb-5 border-b border-border/60">
@@ -526,7 +526,7 @@ function PricingContent() {
               {isSubscriber ? (
                 <div className="space-y-2">
                   <Button className="h-12 w-full gap-2 text-sm font-bold" disabled>
-                    <Crown className="h-4 w-4" /> Pickly Pro Active
+                    <Crown className="h-4 w-4" /> PicklyPro Pass Active
                   </Button>
                   {currentPeriodEnd && (
                     <p className="text-center text-xs text-muted-foreground">
@@ -546,7 +546,7 @@ function PricingContent() {
                     ) : (
                       <Crown className="h-4 w-4" />
                     )}
-                    <span>{user ? 'Unlock 3-Month Pass ($44.99)' : 'Unlock Pickly Pro ($44.99)'}</span>
+                    <span>{user ? 'Unlock 3-Month Pass ($44.99)' : 'Unlock PicklyPro Pass ($44.99)'}</span>
                     <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
                   </Button>
                   <p className="text-center text-[11px] text-muted-foreground">
@@ -643,13 +643,13 @@ function PricingContent() {
           </Button>
         </div>
 
-        {/* ── 4. Visual "What Unlocks Inside Pickly Pro" Showcase ── */}
+        {/* ── 4. Visual "What Unlocks Inside PicklyPro Pass" Showcase ── */}
         <div className="space-y-4">
           <div className="text-center space-y-1">
             <p className="text-xs font-semibold uppercase tracking-wider text-emerald-400">
               Instant Access After Checkout
             </p>
-            <h2 className="text-2xl font-bold tracking-tight">Everything you unlock in Pickly Pro</h2>
+            <h2 className="text-2xl font-bold tracking-tight">Everything you unlock in PicklyPro Pass</h2>
           </div>
 
           <div className="grid gap-4 md:grid-cols-3">
@@ -728,7 +728,7 @@ function PricingContent() {
 
         {/* ── 5. Free vs Pro Side-by-Side Matrix ── */}
         <div className="space-y-3">
-          <h2 className="text-xl font-bold tracking-tight">Free vs Pickly Pro: full comparison</h2>
+          <h2 className="text-xl font-bold tracking-tight">Free vs PicklyPro Pass: full comparison</h2>
           <div className="overflow-x-auto rounded-xl border border-border/80 bg-card">
             <table className="w-full text-sm">
               <thead>
@@ -736,7 +736,7 @@ function PricingContent() {
                   <th className="px-4 py-3.5 font-semibold">Feature</th>
                   <th className="px-4 py-3.5 font-semibold">Free ($0)</th>
                   <th className="px-4 py-3.5 font-semibold text-emerald-400">
-                    Pickly Pro (from $3.46/wk)
+                    PicklyPro Pass (from $3.46/wk)
                   </th>
                 </tr>
               </thead>
@@ -807,7 +807,7 @@ function PricingContent() {
             is archived publicly after kick-off with its opening odds, closing market line (CLV), and official
             settlement. Encrypted checkout with instant cancellation from your account. Subscribing automatically
             accepts our <Link href="/terms" className="underline hover:text-foreground">Terms</Link> and{' '}
-            <Link href="/privacy" className="underline hover:text-foreground">Privacy Policy</Link>. Pickly provides
+            <Link href="/privacy" className="underline hover:text-foreground">Privacy Policy</Link>. PicklyPro provides
             statistical analysis only and does not accept bets. 18+ only.
           </p>
         </div>

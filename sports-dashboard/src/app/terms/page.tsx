@@ -4,9 +4,9 @@ import { LegalPage } from '@/components/layout/LegalPage'
 
 export const metadata: Metadata = {
   title: 'Terms of Service',
-  description: 'Terms of Service for Pickly, a sports analytics subscription. 18+ only. Analyses, not guarantees.',
+  description: 'Terms of Service for PicklyPro, a sports analytics subscription. 18+ only. Analyses, not guarantees.',
   alternates: { canonical: '/terms' },
-  openGraph: { url: '/terms', title: 'Terms of Service | Pickly', description: 'Terms of Service for Pickly, a sports analytics subscription. 18+ only. Analyses, not guarantees.', siteName: 'Pickly', type: 'website' },
+  openGraph: { url: '/terms', title: 'Terms of Service | PicklyPro', description: 'Terms of Service for PicklyPro, a sports analytics subscription. 18+ only. Analyses, not guarantees.', siteName: 'Pickly', type: 'website' },
 }
 
 export default function TermsPage() {
@@ -14,27 +14,27 @@ export default function TermsPage() {
     <LegalPage title="Terms of Service" updated="6 December 2026">
       <h2>1. Acceptance of these terms</h2>
       <p>
-        By accessing, browsing, creating an account, or subscribing to Pickly, you <strong>automatically
+        By accessing, browsing, creating an account, or subscribing to PicklyPro, you <strong>automatically
         accept and agree</strong> to these Terms of Service and our <Link href="/privacy">Privacy Policy</Link>.
         If you do not agree, do not use the service.
       </p>
 
       <h2>2. Who we are</h2>
       <p>
-        Pickly (&quot;we&quot;, &quot;us&quot;) is operated from Poland. Contact for support, billing and
+        PicklyPro (&quot;we&quot;, &quot;us&quot;) is operated from Poland. Contact for support, billing and
         legal inquiries: <a href="mailto:support@picklypro.com">support@picklypro.com</a>.
       </p>
 
-      <h2>3. What Pickly is and is not</h2>
+      <h2>3. What PicklyPro is and is not</h2>
       <p>
-        Pickly is an <strong>analytics and information service</strong> about sports events. We publish
+        PicklyPro is an <strong>analytics and information service</strong> about sports events. We publish
         statistics, model probabilities, expected value estimates and our own picks.
       </p>
       <ul>
         <li>We are <strong>not a bookmaker</strong>. We do not accept bets, hold stakes, settle wagers or pay out winnings.</li>
         <li>Everything we publish is an <strong>analysis, not a guarantee</strong>. Past results do not predict future results and you can lose money by following any pick.</li>
         <li>Odds shown come from third parties, may be delayed or wrong and are for information only.</li>
-        <li>Nothing on Pickly is financial, investment or betting advice. You alone decide whether to place a bet, where and for how much.</li>
+        <li>Nothing on PicklyPro is financial, investment or betting advice. You alone decide whether to place a bet, where and for how much.</li>
       </ul>
 
       <h2>4. Age and eligibility</h2>
@@ -90,7 +90,7 @@ export default function TermsPage() {
 
       <h2>10. Changes and law</h2>
       <p>
-        We may update these terms. Continuing to use Pickly after updates takes effect constitutes automatic acceptance
+        We may update these terms. Continuing to use PicklyPro after updates takes effect constitutes automatic acceptance
         of the updated version. These terms are governed by the law of Poland, without removing the protection given
         to consumers by the law of their country of residence. EU consumers may also use the EU Online Dispute
         Resolution platform.

@@ -15,7 +15,7 @@ export function Footer() {
           <PicklyLogo />
         </div>
         <p className="max-w-3xl leading-relaxed">
-          <strong className="text-foreground">Pickly</strong> is an analytics
+          <strong className="text-foreground">PicklyPro</strong> is an analytics
           tool. We are not a bookmaker: we do not accept bets, settle wagers or pay
           out winnings. Odds shown come from third parties and are for information
           only. Probabilities and expected value are model estimates, not a
@@ -29,7 +29,7 @@ export function Footer() {
         <p className="max-w-3xl leading-relaxed" data-testid="media-credits">
           Team badges and athlete photos are sourced from public sports media libraries under their respective
           licenses (author and license shown on each photo&apos;s info icon). Trademarks belong to their owners.
-          By accessing or using Pickly, you automatically accept our Terms of Service and Privacy Policy.
+          By accessing or using PicklyPro, you automatically accept our Terms of Service and Privacy Policy.
         </p>
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2 pt-1">
           <Link href="/analysis" className="transition-colors hover:text-foreground">

@@ -6,13 +6,13 @@ import { DrawdownNote } from '@/components/top/BankrollChart'
 
 const TITLE = 'How to Use Our Picks & Responsible Gambling'
 const DESCRIPTION =
-  'What a Pickly pick is, how to size stakes (1-2% of bankroll), best price and the minimum price, withdrawn picks, closing line value, losing streaks and where to get help.'
+  'What a PicklyPro pick is, how to size stakes (1-2% of bankroll), best price and the minimum price, withdrawn picks, closing line value, losing streaks and where to get help.'
 
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: '/how-to-use' },
-  openGraph: { url: '/how-to-use', title: `${TITLE} | Pickly`, description: DESCRIPTION, siteName: 'Pickly', type: 'website' },
+  openGraph: { url: '/how-to-use', title: `${TITLE} | PicklyPro`, description: DESCRIPTION, siteName: 'PicklyPro', type: 'website' },
 }
 
 export default function HowToUsePage() {
@@ -120,7 +120,7 @@ export default function HowToUsePage() {
 
       <h2 id="disclaimer">Disclaimer</h2>
       <p>
-        Pickly is an analytics service, not a bookmaker. We do not accept bets or pay out winnings. Odds come from
+        PicklyPro is an analytics service, not a bookmaker. We do not accept bets or pay out winnings. Odds come from
         third parties and may change. Past results do not predict future results. You alone decide whether and how
         much to bet.
       </p>

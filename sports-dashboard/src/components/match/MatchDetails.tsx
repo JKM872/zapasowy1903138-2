@@ -466,7 +466,7 @@ export function MatchDetails({ match, open, onOpenChange, liveScore }: Props) {
                         <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-dashed border-primary/40 bg-primary/[0.04] px-3 py-2 text-xs">
                           <span className="flex items-center gap-1.5 text-muted-foreground">
                             <Lock className="h-3.5 w-3.5 text-primary shrink-0" />
-                            Full AI Decision Manager reasoning &amp; trap-risk analysis is available in Pickly Pro.
+                            Full AI Decision Manager reasoning &amp; trap-risk analysis is available in PicklyPro Pass.
                           </span>
                           <Button asChild size="sm" className="h-7 gap-1 px-2.5 text-[11px]">
                             <Link href="/pricing">

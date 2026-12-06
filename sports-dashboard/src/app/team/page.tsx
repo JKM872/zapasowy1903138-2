@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: '/team' },
-  openGraph: { url: '/team', title: `${TITLE} | Pickly`, description: DESCRIPTION, siteName: 'Pickly', type: 'website' },
+  openGraph: { url: '/team', title: `${TITLE} | PicklyPro`, description: DESCRIPTION, siteName: 'PicklyPro', type: 'website' },
 }
 
 // Static export cannot pre-render every team name, so ?sport=&name= is read in the browser.

@@ -220,7 +220,7 @@ export function AuthDialog({ open, onOpenChange }: Props) {
       <DialogContent className="max-w-sm">
         <DialogHeader className="space-y-2">
           <PicklyLogo />
-          <DialogTitle>{mode === 'login' ? 'Sign in to Pickly' : 'Create your account'}</DialogTitle>
+          <DialogTitle>{mode === 'login' ? 'Sign in to PicklyPro' : 'Create your account'}</DialogTitle>
           <DialogDescription className="text-xs">
             {mode === 'login'
               ? 'Save picks, sync preferences, and unlock Grade A analysis.'

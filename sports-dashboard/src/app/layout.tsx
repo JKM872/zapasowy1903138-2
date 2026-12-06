@@ -18,9 +18,9 @@ const geistMono = Geist_Mono({
 
 
 const SITE_URL = 'https://picklypro.com'
-const SITE_TITLE = 'Pickly: Verified Sports Picks, Odds & Public Results'
+const SITE_TITLE = 'PicklyPro: Verified Sports Picks, Odds & Public Results'
 const SITE_DESCRIPTION =
-  'Pickly (Pickly Pro) delivers data-driven sports picks, live dropping odds, Over/Under hit-rate tables, and a public verified ROI and CLV record across 9 sports. Analytics only, not a bookmaker.'
+  'PicklyPro delivers data-driven sports picks, live dropping odds, Over/Under hit-rate tables, and a public verified ROI and CLV record across 9 sports. Analytics only, not a bookmaker.'
 
 const STRUCTURED_DATA = {
   '@context': 'https://schema.org',
@@ -28,8 +28,8 @@ const STRUCTURED_DATA = {
     {
       '@type': 'Organization',
       '@id': `${SITE_URL}/#organization`,
-      name: 'Pickly',
-      alternateName: ['Pickly Pro', 'Pickly Sports'],
+      name: 'PicklyPro',
+      alternateName: ['PicklyPro Sports', 'Pickly Pro'],
       url: SITE_URL,
       logo: {
         '@type': 'ImageObject',
@@ -42,8 +42,8 @@ const STRUCTURED_DATA = {
     {
       '@type': 'WebSite',
       '@id': `${SITE_URL}/#website`,
-      name: 'Pickly',
-      alternateName: 'Pickly Pro',
+      name: 'PicklyPro',
+      alternateName: 'PicklyPro Sports Analytics',
       url: SITE_URL,
       publisher: { '@id': `${SITE_URL}/#organization` },
       inLanguage: 'en',
@@ -51,7 +51,7 @@ const STRUCTURED_DATA = {
     {
       '@type': 'WebApplication',
       '@id': `${SITE_URL}/#app`,
-      name: 'Pickly Pro',
+      name: 'PicklyPro',
       applicationCategory: 'SportsApplication',
       operatingSystem: 'Web',
       url: SITE_URL,
@@ -66,7 +66,7 @@ const STRUCTURED_DATA = {
         },
         {
           '@type': 'Offer',
-          name: 'Pickly Pro Weekly Pass',
+          name: 'PicklyPro Weekly Pass',
           price: '6.99',
           priceCurrency: 'USD',
         },
@@ -83,10 +83,10 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     default: SITE_TITLE,
-    template: '%s | Pickly',
+    template: '%s | PicklyPro',
   },
   description: SITE_DESCRIPTION,
-  applicationName: 'Pickly',
+  applicationName: 'PicklyPro',
   alternates: {
     canonical: '/',
     types: {
@@ -103,8 +103,9 @@ export const metadata: Metadata = {
     apple: [{ url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }],
   },
   keywords: [
-    'Pickly',
-    'Pickly Pro',
+    'PicklyPro',
+    'PicklyPro Pass',
+    'picklypro.com',
     'sports picks with public results',
     'verified sports picks',
     'sports analytics',
@@ -120,7 +121,7 @@ export const metadata: Metadata = {
   ],
   openGraph: {
     type: 'website',
-    siteName: 'Pickly',
+    siteName: 'PicklyPro',
     url: SITE_URL,
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,

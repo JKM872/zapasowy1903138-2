@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 
 const TITLE = 'Top Picks: Verified Grade A Sports Picks & Public ROI'
 const DESCRIPTION =
-  'Inspect Pickly Top Picks across Grade A, B, and C with pre-match timestamps, closing line value (CLV), flat-stake bankroll history, and full settled results.'
+  'Inspect PicklyPro Top Picks across Grade A, B, and C with pre-match timestamps, closing line value (CLV), flat-stake bankroll history, and full settled results.'
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -10,14 +10,14 @@ export const metadata: Metadata = {
   alternates: { canonical: '/top' },
   openGraph: {
     url: '/top',
-    title: `${TITLE} | Pickly`,
+    title: `${TITLE} | PicklyPro`,
     description: DESCRIPTION,
-    siteName: 'Pickly',
+    siteName: 'PicklyPro',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: `${TITLE} | Pickly`,
+    title: `${TITLE} | PicklyPro`,
     description: DESCRIPTION,
   },
 }

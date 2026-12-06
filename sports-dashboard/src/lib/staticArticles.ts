@@ -88,15 +88,15 @@ export const SEO_SPORTS: SeoSportInfo[] = [
     headline: 'Football Picks, Over/Under Stats & Dropping Odds',
     metaTitle: 'Football Picks, Over/Under Stats & Dropping Odds',
     metaDescription:
-      'Daily football match previews, Over/Under 2.5 goal hit-rate tables, BTTS splits, sharp dropping odds, and timestamped public ROI on Pickly.',
+      'Daily football match previews, Over/Under 2.5 goal hit-rate tables, BTTS splits, sharp dropping odds, and timestamped public ROI on PicklyPro.',
     intro:
-      'Pickly tracks European and global football leagues across 1X2, Over/Under goal totals, Both Teams to Score, and Asian Handicap lines. Every selection is timestamped before kick-off and graded publicly against closing odds.',
+      'PicklyPro tracks European and global football leagues across 1X2, Over/Under goal totals, Both Teams to Score, and Asian Handicap lines. Every selection is timestamped before kick-off and graded publicly against closing odds.',
     markets: ['Match Result (1X2)', 'Over/Under 2.5 Goals', 'Both Teams to Score (BTTS)', 'Asian Handicap'],
     faqs: [
       {
-        question: 'Which football leagues and markets does Pickly cover?',
+        question: 'Which football leagues and markets does PicklyPro cover?',
         answer:
-          'Pickly covers major European domestic leagues, international competitions, and top global divisions across 1X2, Over/Under totals, BTTS, and Asian Handicap markets.',
+          'PicklyPro covers major European domestic leagues, international competitions, and top global divisions across 1X2, Over/Under totals, BTTS, and Asian Handicap markets.',
       },
       {
         question: 'How are football Over/Under hit rates calculated?',
@@ -117,18 +117,18 @@ export const SEO_SPORTS: SeoSportInfo[] = [
     headline: 'Basketball Picks, Point Totals & Line Movement',
     metaTitle: 'Basketball Picks, Point Totals & Line Movement',
     metaDescription:
-      'NBA and global basketball analytics featuring point spread projections, team total hit rates, sharp odds drops, and verified public settlement on Pickly.',
+      'NBA and global basketball analytics featuring point spread projections, team total hit rates, sharp odds drops, and verified public settlement on PicklyPro.',
     intro:
-      'Pickly analyzes NBA, EuroLeague, and domestic basketball slates using pace-adjusted scoring projections, team total coverage trends, and Pinnacle benchmark pricing. All signals are logged pre-tipoff.',
+      'PicklyPro analyzes NBA, EuroLeague, and domestic basketball slates using pace-adjusted scoring projections, team total coverage trends, and Pinnacle benchmark pricing. All signals are logged pre-tipoff.',
     markets: ['Moneyline', 'Point Spreads', 'Game Totals (Over/Under)', 'Team Totals'],
     faqs: [
       {
-        question: 'Does Pickly track NBA and European basketball lines?',
+        question: 'Does PicklyPro track NBA and European basketball lines?',
         answer:
           'Yes. Daily cards include NBA, EuroLeague, and major national basketball leagues with automated pace and scoring projection comparisons.',
       },
       {
-        question: 'How does Pickly evaluate basketball Over/Under totals?',
+        question: 'How does PicklyPro evaluate basketball Over/Under totals?',
         answer:
           'Each matchup pairs recent 10-game and H2H scoring splits with model expected point totals to measure line discrepancies before tip-off.',
       },
@@ -146,25 +146,25 @@ export const SEO_SPORTS: SeoSportInfo[] = [
     headline: 'Tennis Picks, Matchups & Sharp Odds Drops',
     metaTitle: 'Tennis Picks, Matchups & Sharp Odds Drops',
     metaDescription:
-      'ATP and WTA tennis previews, surface-aware form checks, total games hit rates, sharp line movements, and verified public results on Pickly.',
+      'ATP and WTA tennis previews, surface-aware form checks, total games hit rates, sharp line movements, and verified public results on PicklyPro.',
     intro:
-      'Pickly monitors ATP, WTA, and Challenger schedules across match winner, total games, and set spread markets. Steam moves and opening-to-closing line shifts are recorded transparently.',
+      'PicklyPro monitors ATP, WTA, and Challenger schedules across match winner, total games, and set spread markets. Steam moves and opening-to-closing line shifts are recorded transparently.',
     markets: ['Match Winner', 'Total Games Over/Under', 'Game Handicap', 'Set Spreads'],
     faqs: [
       {
-        question: 'Which tennis tours are covered on Pickly?',
+        question: 'Which tennis tours are covered on PicklyPro?',
         answer:
-          'Pickly tracks ATP, WTA, Grand Slam, and selected Challenger fixtures with opening and live market odds comparison.',
+          'PicklyPro tracks ATP, WTA, Grand Slam, and selected Challenger fixtures with opening and live market odds comparison.',
       },
       {
-        question: 'Does Pickly track sharp odds drops in tennis?',
+        question: 'Does PicklyPro track sharp odds drops in tennis?',
         answer:
           'Yes. Significant pre-match price contractions on key markets appear on the Dropping Odds feed alongside bookmaker spread history.',
       },
       {
         question: 'How are tennis Grade A selections handled?',
         answer:
-          'High-conviction Grade A selections stay locked behind Pickly Pro prior to the first serve and reveal in public proof logs once settled.',
+          'High-conviction Grade A selections stay locked behind PicklyPro Pass prior to the first serve and reveal in public proof logs once settled.',
       },
     ],
   },
@@ -175,18 +175,18 @@ export const SEO_SPORTS: SeoSportInfo[] = [
     headline: 'Ice Hockey Picks, NHL Goal Totals & Line Trends',
     metaTitle: 'Ice Hockey Picks, NHL Goal Totals & Line Trends',
     metaDescription:
-      'NHL and European ice hockey analytics featuring 5.5 and 6.0 total trends, moneyline prices, sharp steam alerts, and public ROI on Pickly.',
+      'NHL and European ice hockey analytics featuring 5.5 and 6.0 total trends, moneyline prices, sharp steam alerts, and public ROI on PicklyPro.',
     intro:
-      'Pickly covers NHL and leading European hockey competitions across Moneyline, Regulation Time, Puck Line, and Over/Under goal totals. Every call is recorded before puck drop.',
+      'PicklyPro covers NHL and leading European hockey competitions across Moneyline, Regulation Time, Puck Line, and Over/Under goal totals. Every call is recorded before puck drop.',
     markets: ['Moneyline (OT Included)', 'Regulation 3-Way (1X2)', 'Goal Totals (5.5 / 6.0)', 'Puck Line (-1.5 / +1.5)'],
     faqs: [
       {
-        question: 'What hockey markets does Pickly analyze daily?',
+        question: 'What hockey markets does PicklyPro analyze daily?',
         answer:
           'Daily coverage spans Moneyline, 60-minute regulation 1X2, goal totals such as Over/Under 5.5 and 6.0, and puck line handicaps.',
       },
       {
-        question: 'Does Pickly calculate hockey Over/Under line hit rates?',
+        question: 'Does PicklyPro calculate hockey Over/Under line hit rates?',
         answer:
           'Yes. Recent club scoring trends and head-to-head results are evaluated directly against the active bookmaker goal line.',
       },
@@ -204,18 +204,18 @@ export const SEO_SPORTS: SeoSportInfo[] = [
     headline: 'Baseball Picks, Run Totals & Market Pricing',
     metaTitle: 'Baseball Picks, Run Totals & Market Pricing',
     metaDescription:
-      'MLB and international baseball match coverage with run-line trends, Over/Under run totals, sharp odds tracking, and verified results on Pickly.',
+      'MLB and international baseball match coverage with run-line trends, Over/Under run totals, sharp odds tracking, and verified results on PicklyPro.',
     intro:
-      'Pickly follows MLB and major international baseball slates with moneyline, run line, and total runs pricing. Line efficiency is benchmarked against sharp opening and closing numbers.',
+      'PicklyPro follows MLB and major international baseball slates with moneyline, run line, and total runs pricing. Line efficiency is benchmarked against sharp opening and closing numbers.',
     markets: ['Moneyline', 'Run Line (-1.5 / +1.5)', 'Total Runs Over/Under', 'First 5 Innings'],
     faqs: [
       {
-        question: 'Which baseball markets are supported on Pickly?',
+        question: 'Which baseball markets are supported on PicklyPro?',
         answer:
-          'Pickly tracks Moneyline, Run Line spreads, and full-game Total Runs Over/Under prices across active schedules.',
+          'PicklyPro tracks Moneyline, Run Line spreads, and full-game Total Runs Over/Under prices across active schedules.',
       },
       {
-        question: 'How does Pickly measure value in baseball odds?',
+        question: 'How does PicklyPro measure value in baseball odds?',
         answer:
           'Value is evaluated by comparing calibrated win and total-run projections against sharp market benchmarks before first pitch.',
       },
@@ -233,9 +233,9 @@ export const SEO_SPORTS: SeoSportInfo[] = [
     headline: 'Volleyball Picks, Set Spreads & Total Points',
     metaTitle: 'Volleyball Picks, Set Spreads & Total Points',
     metaDescription:
-      'Club and international volleyball odds comparison, total points trends, set handicaps, and verified pre-match results on Pickly.',
+      'Club and international volleyball odds comparison, total points trends, set handicaps, and verified pre-match results on PicklyPro.',
     intro:
-      'Pickly tracks leading European and international volleyball competitions across match winner, set spreads, and total match points. Every preview and signal carries a pre-match timestamp.',
+      'PicklyPro tracks leading European and international volleyball competitions across match winner, set spreads, and total match points. Every preview and signal carries a pre-match timestamp.',
     markets: ['Match Winner', 'Set Handicap', 'Total Points Over/Under', 'First Set Winner'],
     faqs: [
       {
@@ -251,7 +251,7 @@ export const SEO_SPORTS: SeoSportInfo[] = [
       {
         question: 'Are volleyball results verified publicly?',
         answer:
-          'Yes. Every graded selection feeds directly into Pickly public accuracy and flat-stake ROI reporting.',
+          'Yes. Every graded selection feeds directly into PicklyPro public accuracy and flat-stake ROI reporting.',
       },
     ],
   },
@@ -262,13 +262,13 @@ export const SEO_SPORTS: SeoSportInfo[] = [
     headline: 'Handball Picks, Goal Lines & Odds Movement',
     metaTitle: 'Handball Picks, Goal Lines & Odds Movement',
     metaDescription:
-      'European handball analytics covering 1X2 odds, Over/Under team and match goal totals, sharp market drops, and verified public settlement on Pickly.',
+      'European handball analytics covering 1X2 odds, Over/Under team and match goal totals, sharp market drops, and verified public settlement on PicklyPro.',
     intro:
-      'Pickly analyzes top European handball divisions and continental tournaments across 1X2, Asian Handicap, and high-scoring goal total lines with transparent historical grading.',
+      'PicklyPro analyzes top European handball divisions and continental tournaments across 1X2, Asian Handicap, and high-scoring goal total lines with transparent historical grading.',
     markets: ['Match Result (1X2)', 'Goal Totals Over/Under', 'Handicap Spreads', 'Draw No Bet'],
     faqs: [
       {
-        question: 'What makes handball analytics useful on Pickly?',
+        question: 'What makes handball analytics useful on PicklyPro?',
         answer:
           'Handball markets often show crisp Over/Under goal-line gaps across domestic leagues that benefit from recent scoring sample comparisons.',
       },
@@ -280,7 +280,7 @@ export const SEO_SPORTS: SeoSportInfo[] = [
       {
         question: 'Can free users browse handball odds and statistics?',
         answer:
-          'Yes. Free accounts can view market odds, match schedules, public stats, and Grade B/C picks while Grade A unlocks with Pickly Pro.',
+          'Yes. Free accounts can view market odds, match schedules, public stats, and Grade B/C picks while Grade A unlocks with PicklyPro Pass.',
       },
     ],
   },
@@ -291,9 +291,9 @@ export const SEO_SPORTS: SeoSportInfo[] = [
     headline: 'Rugby Picks, Handicap Lines & Point Totals',
     metaTitle: 'Rugby Picks, Handicap Lines & Point Totals',
     metaDescription:
-      'Rugby Union and Rugby League match odds, handicap trends, total points markets, sharp price drops, and verified results on Pickly.',
+      'Rugby Union and Rugby League match odds, handicap trends, total points markets, sharp price drops, and verified results on PicklyPro.',
     intro:
-      'Pickly monitors international and club Rugby Union and Rugby League fixtures across match result, point handicaps, and Over/Under scoring totals with pre-kickoff logging.',
+      'PicklyPro monitors international and club Rugby Union and Rugby League fixtures across match result, point handicaps, and Over/Under scoring totals with pre-kickoff logging.',
     markets: ['Match Result (1X2)', 'Point Handicap', 'Total Points Over/Under', 'Winning Margin'],
     faqs: [
       {
@@ -302,14 +302,14 @@ export const SEO_SPORTS: SeoSportInfo[] = [
           'Yes. Active club competitions and international test matches appear in the rugby schedule feed with odds and line tracking.',
       },
       {
-        question: 'How does Pickly track line value in rugby?',
+        question: 'How does PicklyPro track line value in rugby?',
         answer:
           'Market movements and historical scoring ranges are compared against sharp opening numbers to flag notable pricing shifts.',
       },
       {
         question: 'Where are settled rugby results stored?',
         answer:
-          'Every settled signal joins the public Pickly Stats database with flat-stake ROI and closing line value tracking.',
+          'Every settled signal joins the public PicklyPro Stats database with flat-stake ROI and closing line value tracking.',
       },
     ],
   },
@@ -320,23 +320,23 @@ export const SEO_SPORTS: SeoSportInfo[] = [
     headline: 'MMA Picks, Bout Odds & Sharp Market Drops',
     metaTitle: 'MMA Picks, Bout Odds & Sharp Market Drops',
     metaDescription:
-      'UFC and major MMA fight card analytics, moneyline odds movements, round totals, sharp steam tracking, and public settlement on Pickly.',
+      'UFC and major MMA fight card analytics, moneyline odds movements, round totals, sharp steam tracking, and public settlement on PicklyPro.',
     intro:
-      'Pickly follows UFC and global MMA cards with fight-winner moneyline odds, total rounds pricing, and pre-fight steam detection logged cleanly prior to walkouts.',
+      'PicklyPro follows UFC and global MMA cards with fight-winner moneyline odds, total rounds pricing, and pre-fight steam detection logged cleanly prior to walkouts.',
     markets: ['Fight Winner (Moneyline)', 'Total Rounds Over/Under', 'Fight Goes the Distance', 'Method of Victory'],
     faqs: [
       {
-        question: 'Which MMA promotions are tracked on Pickly?',
+        question: 'Which MMA promotions are tracked on PicklyPro?',
         answer:
-          'Pickly focuses on UFC and major international MMA cards where sharp moneyline and total rounds markets are actively priced.',
+          'PicklyPro focuses on UFC and major international MMA cards where sharp moneyline and total rounds markets are actively priced.',
       },
       {
         question: 'How does Dropping Odds help with MMA betting markets?',
         answer:
-          'MMA moneylines often move sharply during fight week. Pickly records percentage drops and opening-to-current pricing shifts in real time.',
+          'MMA moneylines often move sharply during fight week. PicklyPro records percentage drops and opening-to-current pricing shifts in real time.',
       },
       {
-        question: 'Are MMA picks included in Pickly public stats?',
+        question: 'Are MMA picks included in PicklyPro public stats?',
         answer:
           'Yes. All pre-fight logged MMA signals are graded publicly once official bout results are finalized.',
       },

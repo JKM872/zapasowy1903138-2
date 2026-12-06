@@ -1,8 +1,8 @@
 import type { Metadata } from 'next'
 
-const TITLE = 'Pickly Pro Pricing: Grade A Sports Analytics Plans'
+const TITLE = 'PicklyPro Pass Pricing: Grade A Sports Analytics Plans'
 const DESCRIPTION =
-  'Unlock Pickly Pro with Grade A picks, 10-match Over/Under hit tables, live Smart Money dropping odds, and full AI reasoning from $6.99/week.'
+  'Unlock PicklyPro Pass with Grade A picks, 10-match Over/Under hit tables, live Smart Money dropping odds, and full AI reasoning from $6.99/week.'
 
 const PRICING_FAQ_JSONLD = {
   '@context': 'https://schema.org',
@@ -42,10 +42,10 @@ const PRICING_FAQ_JSONLD = {
     },
     {
       '@type': 'Question',
-      name: 'Is Pickly available in Europe and Asia?',
+      name: 'Is PicklyPro available in Europe and Asia?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Yes. Pickly covers 9 sports across Europe, Asia, the UK, and the Americas, automatically converts all kickoff times into your local browser timezone, supports all 5 global odds formats (DEC, HK, MY, UK, US), and checkout accepts cards, Apple Pay, Google Pay, Link, Revolut Pay, Klarna, BLIK and local payment methods across 135+ currencies.',
+        text: 'Yes. PicklyPro covers 9 sports across Europe, Asia, the UK, and the Americas, automatically converts all kickoff times into your local browser timezone, supports all 5 global odds formats (DEC, HK, MY, UK, US), and checkout accepts cards, Apple Pay, Google Pay, Link, Revolut Pay, Klarna, BLIK and local payment methods across 135+ currencies.',
       },
     },
   ],
@@ -57,14 +57,14 @@ export const metadata: Metadata = {
   alternates: { canonical: '/pricing' },
   openGraph: {
     url: '/pricing',
-    title: `${TITLE} | Pickly`,
+    title: `${TITLE} | PicklyPro`,
     description: DESCRIPTION,
-    siteName: 'Pickly',
+    siteName: 'PicklyPro',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: `${TITLE} | Pickly`,
+    title: `${TITLE} | PicklyPro`,
     description: DESCRIPTION,
   },
 }

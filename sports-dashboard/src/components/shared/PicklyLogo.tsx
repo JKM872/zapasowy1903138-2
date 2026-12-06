@@ -52,14 +52,14 @@ interface LogoProps {
   className?: string
 }
 
-/** Pickly emblem + wordmark lockup. */
+/** PicklyPro emblem + wordmark lockup. */
 export function PicklyLogo({ showTagline = false, compactMobile = false, className }: LogoProps) {
   return (
     <span className={cn('inline-flex items-center gap-2 whitespace-nowrap font-bold', className)}>
       <PicklyMark className="h-7 w-7" />
       <span className="flex flex-col leading-none">
         <span className="text-[17px] font-extrabold tracking-tight text-foreground">
-          Pick<span className="text-primary">ly</span>
+          Pickly<span className="text-primary">Pro</span>
         </span>
         {showTagline && (
           <span

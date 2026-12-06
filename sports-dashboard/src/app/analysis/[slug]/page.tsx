@@ -63,7 +63,7 @@ export async function generateMetadata({ params }: ArticlePageProps): Promise<Me
       `${article.home} ${article.away} prediction`,
       `${article.league} match preview`,
       `${sportLabel} analytics`,
-      'Pickly match analysis',
+      'PicklyPro match analysis',
     ],
     alternates: { canonical: canonicalPath },
     openGraph: {
@@ -117,12 +117,12 @@ function buildArticleSchemaGraph(article: StaticArticle) {
     articleSection: `${sportLabel} / ${article.league}`,
     author: {
       '@type': 'Organization',
-      name: 'Pickly Analytics Desk',
+      name: 'PicklyPro Analytics Desk',
       url: SITE_ORIGIN,
     },
     publisher: {
       '@type': 'Organization',
-      name: 'Pickly',
+      name: 'PicklyPro',
       url: SITE_ORIGIN,
       logo: {
         '@type': 'ImageObject',
@@ -385,7 +385,7 @@ export default async function StaticAnalysisArticlePage({ params }: ArticlePageP
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 rounded-lg border border-amber-500/30 bg-amber-500/10 p-4">
               <div className="space-y-1">
                 <p className="text-sm font-semibold text-foreground">
-                  This Grade A pick direction, exact price, and edge are reserved for Pickly Pro members before kick-off.
+                  This Grade A pick direction, exact price, and edge are reserved for PicklyPro Pass members before kick-off.
                 </p>
                 <p className="text-xs text-muted-foreground">
                   Market tracked: {article.modelPick.market || 'Main market'}
@@ -396,7 +396,7 @@ export default async function StaticAnalysisArticlePage({ params }: ArticlePageP
                 href="/pricing"
                 className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg bg-emerald-500 px-4 py-2 text-xs font-semibold text-slate-950 hover:bg-emerald-400 transition-colors"
               >
-                <Crown className="h-3.5 w-3.5" /> Unlock Pickly Pro
+                <Crown className="h-3.5 w-3.5" /> Unlock PicklyPro Pass
               </Link>
             </div>
           ) : (
@@ -442,7 +442,7 @@ export default async function StaticAnalysisArticlePage({ params }: ArticlePageP
 
         {article.verdictSummary && (
           <section className="rounded-xl border border-emerald-500/25 bg-emerald-500/5 p-5 space-y-2">
-            <h2 className="text-base font-bold text-foreground">Pickly Verdict Summary</h2>
+            <h2 className="text-base font-bold text-foreground">PicklyPro Verdict Summary</h2>
             <p className="text-sm leading-relaxed text-muted-foreground">
               {article.verdictSummary}
             </p>
@@ -514,7 +514,7 @@ export default async function StaticAnalysisArticlePage({ params }: ArticlePageP
       )}
 
       <p className="text-[11px] text-muted-foreground pt-2 border-t border-border/60">
-        Analytics and statistical benchmarks only. Pickly is not a bookmaker and does not accept wagers.
+        Analytics and statistical benchmarks only. PicklyPro is not a bookmaker and does not accept wagers.
       </p>
     </div>
   )

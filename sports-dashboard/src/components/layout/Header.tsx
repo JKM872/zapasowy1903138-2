@@ -69,7 +69,7 @@ export function Header({
         </Sheet>
 
         {/* Mobile logo (desktop logo lives in the left Sidebar) */}
-        <Link href="/" className="flex shrink-0 items-center md:hidden" aria-label="Pickly home">
+        <Link href="/" className="flex shrink-0 items-center md:hidden" aria-label="PicklyPro home">
           <PicklyLogo compactMobile />
         </Link>
 
@@ -151,10 +151,10 @@ export function Header({
                 ? 'border-amber-400/60 bg-gradient-to-r from-amber-500/20 via-emerald-500/15 to-amber-500/20 font-semibold text-amber-300 shadow-[0_0_16px_-4px_rgba(245,158,11,0.45)] hover:from-amber-500/30 hover:to-emerald-500/25'
                 : 'bg-gradient-to-r from-emerald-600 to-teal-500 text-white shadow-xs hover:from-emerald-500 hover:to-teal-400',
             )}
-            title={isSubscriber ? 'Pickly Pro active, manage plan' : 'Unlock Grade A, Smart Money & Full Tables'}
+            title={isSubscriber ? 'PicklyPro Pass active, manage plan' : 'Unlock Grade A, Smart Money & Full Tables'}
           >
             <Crown className="h-3.5 w-3.5 text-amber-400" />
-            <span className="hidden sm:inline">{isSubscriber ? 'Pickly Pro' : 'Go Pro'}</span>
+            <span className="hidden sm:inline">{isSubscriber ? 'Pro Pass' : 'Go Pro'}</span>
           </Button>
         </Link>
 

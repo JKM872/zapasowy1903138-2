@@ -109,7 +109,7 @@ function PlanComparisonBanner({
           <div className="flex items-center justify-between gap-2">
             <span className="flex items-center gap-1.5 font-bold text-sm">
               <Crown className="h-4 w-4 text-amber-500" />
-              Pickly Pro Bankroll (Grade A)
+              PicklyPro Bankroll (Grade A)
             </span>
             {!isSubscriber && (
               <Button asChild size="sm" className="h-7 px-2.5 text-xs" onClick={(e) => e.stopPropagation()}>

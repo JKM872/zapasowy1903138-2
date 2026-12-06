@@ -99,7 +99,7 @@ export function SidebarNavContent({
           <Link
             href="/pricing"
             onClick={onNavigate}
-            title={isSubscriber ? 'Pickly Pro Active' : 'Upgrade to Pickly Pro'}
+            title={isSubscriber ? 'PicklyPro Pass Active' : 'Upgrade to PicklyPro Pass'}
             className={cn(
               'flex h-10 w-full items-center justify-center rounded-lg transition-colors',
               isSubscriber
@@ -117,7 +117,7 @@ export function SidebarNavContent({
           >
             <Crown className="h-4 w-4 shrink-0 text-amber-500" />
             <div className="min-w-0 flex-1">
-              <p className="font-semibold text-amber-500">Pickly Pro Active</p>
+              <p className="font-semibold text-amber-500">PicklyPro Pass Active</p>
               <p className="truncate text-[11px] text-muted-foreground">Grade A &amp; Smart Money unlocked</p>
             </div>
           </Link>
@@ -125,7 +125,7 @@ export function SidebarNavContent({
           <div className="relative overflow-hidden rounded-xl border border-emerald-500/35 bg-gradient-to-br from-emerald-500/[0.14] via-card to-teal-500/[0.06] p-3 space-y-2 shadow-[0_0_24px_-10px_rgba(16,185,129,0.45)]">
             <div className="flex items-center gap-1.5 text-xs font-bold text-foreground">
               <Sparkles className="h-3.5 w-3.5 text-emerald-400" />
-              <span>Pickly Pro</span>
+              <span>PicklyPro Pass</span>
               <span className="ml-auto rounded-full bg-emerald-500/20 px-1.5 py-0.5 font-mono text-[9px] font-bold text-emerald-400">
                 SAVE 50%
               </span>
@@ -173,7 +173,7 @@ export function Sidebar({
       >
         <Link
           href="/"
-          aria-label="Pickly home"
+          aria-label="PicklyPro home"
           className="flex min-w-0 items-center overflow-hidden"
         >
           {collapsed ? (

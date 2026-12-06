@@ -663,7 +663,7 @@ def select_stories_with_manager(candidates: List[Dict[str, Any]], limit: int = 6
 # ---------------------------------------------------------------------------
 
 EDITOR_SYSTEM_PROMPT = (
-    "You are the lead sports betting journalist and data editor at Pickly, writing crisp, "
+    "You are the lead sports betting journalist and data editor at PicklyPro, writing crisp, "
     "authoritative pre-match analysis in the style of The Athletic and Action Network.\n"
     "STRICT STYLE RULES:\n"
     "1. NEVER use em-dashes or en-dashes anywhere in your text. Use commas, periods, colons, "
@@ -674,9 +674,9 @@ EDITOR_SYSTEM_PROMPT = (
     "expected total, injuries) strictly in the provided JSON dossier or verified search results. "
     "Never invent injuries, lineups, or historical scores.\n"
     "4. Do NOT mention competitor websites or external tipster sites.\n"
-    "5. If the pick grade is 'A' (Pickly Pro exclusive), discuss the matchup, form, H2H trends, "
+    "5. If the pick grade is 'A' (PicklyPro Pass exclusive), discuss the matchup, form, H2H trends, "
     "lineup news, and bookmaker line transparently, but keep the final betting recommendation "
-    "teaser-oriented so readers unlock the exact Grade A call inside the Pickly Model Box.\n"
+    "teaser-oriented so readers unlock the exact Grade A call inside the PicklyPro Model Box.\n"
     "6. Return ONLY valid JSON matching the exact schema requested."
 )
 
@@ -733,7 +733,7 @@ def _build_data_driven_article(d: Dict[str, Any]) -> Dict[str, Any]:
     )
     deck = (
         f"{home} host {away} in {league} ({d['date']}), with the {d.get('bookmaker', 'sharp').title()} "
-        f"{market_phrase} drawing sharp analytical interest. Pickly breaks down recent scoring form, "
+        f"{market_phrase} drawing sharp analytical interest. PicklyPro breaks down recent scoring form, "
         f"head-to-head coverage, and team availability before kick-off."
     )
 
@@ -744,7 +744,7 @@ def _build_data_driven_article(d: Dict[str, Any]) -> Dict[str, Any]:
         )
     if d.get('expectedTotal') is not None and line is not None:
         takeaways.append(
-            f"Pickly model projects {d['expectedTotal']} total versus the {d.get('bookmaker', 'bookmaker')} line of {line}."
+            f"PicklyPro model projects {d['expectedTotal']} total versus the {d.get('bookmaker', 'bookmaker')} line of {line}."
         )
     if h2h_n >= 2 and h2h_pct is not None:
         takeaways.append(f"Head-to-head meetings covered the target threshold in {cov.get('h2hHits', 0)}/{h2h_n} ({h2h_pct:.0f}%) clashes.")
@@ -765,7 +765,7 @@ def _build_data_driven_article(d: Dict[str, Any]) -> Dict[str, Any]:
         + (f" at {d['time']} UTC" if d.get('time') else '')
         + f". Bookmakers currently center the {market_phrase} around {line_stat}. "
         + (
-            f"Over the combined recent sample tracked by Pickly, the target side has landed in "
+            f"Over the combined recent sample tracked by PicklyPro, the target side has landed in "
             f"{comb_hits} of {comb_n} matches ({comb_pct:.0f}%), creating a measurable gap against implied market pricing."
             if comb_n and comb_pct is not None
             else f"Model pricing indicates a {d.get('edgePct', 0)}% edge over the raw market probability."
@@ -808,11 +808,11 @@ def _build_data_driven_article(d: Dict[str, Any]) -> Dict[str, Any]:
     dm = d.get('decisionManager') or {}
     dm_pct = round(float(dm.get('approveProb', 0.65)) * 100)
     p4 = (
-        f"Pickly's calibrated Decision Manager rates this setup at {dm_pct}% approval with "
+        f"PicklyPro's calibrated Decision Manager rates this setup at {dm_pct}% approval with "
         f"{dm.get('trapRisk', 'low')} trap risk. "
         + (
             "Because this matchup qualifies as a high-conviction Grade A selection, the exact side, "
-            "expected value, and stake size are unlocked for Pickly Pro members in the model box below."
+            "expected value, and stake size are unlocked for PicklyPro Pass members in the model box below."
             if is_grade_a
             else f"Current model pricing favors {d['pickLabel']} at {d.get('odds')}, backed by a {d.get('edgePct', 0)}% modeled edge."
         )
@@ -827,7 +827,7 @@ def _build_data_driven_article(d: Dict[str, Any]) -> Dict[str, Any]:
             {'heading': 'Matchup Overview and Market Line', 'paragraphs': [p1]},
             {'heading': 'Recent Form and H2H Line Coverage', 'paragraphs': [p2]},
             {'heading': 'Lineups, Injuries and Tactical Context', 'paragraphs': [p3]},
-            {'heading': 'Pickly Model Outlook', 'paragraphs': [p4]},
+            {'heading': 'PicklyPro Model Outlook', 'paragraphs': [p4]},
         ],
         'verdictSummary': p4,
         'writerModel': 'pickly-data-desk',
@@ -857,7 +857,7 @@ def _build_compact_prompt_brief(d: Dict[str, Any]) -> Dict[str, Any]:
     if d.get('grade') == 'A':
         brief['paywallNote'] = (
             'Grade A Pro pick: analyze form, H2H, line, injuries, and sharp market context thoroughly, '
-            'and direct readers to the Pickly Model Box below to unlock the exact Grade A call.'
+            'and direct readers to the PicklyPro Model Box below to unlock the exact Grade A call.'
         )
     else:
         brief['pickLabel'] = d.get('pickLabel')
@@ -903,7 +903,7 @@ def write_article(d: Dict[str, Any], *, use_google_search: bool = True) -> Dict[
 
     prompt = (
         "Write a crisp, high-authority pre-match sports analytics article (450-620 words total) "
-        "based strictly on the verified Pickly match dossier below"
+        "based strictly on the verified PicklyPro match dossier below"
         + (" plus any verified breaking news from Google Search (confirmed injuries, manager quotes, table stakes)."
            if use_google_search else ".")
         + "\nRemember: ZERO em-dashes and ZERO en-dashes anywhere.\n\n"
@@ -1020,11 +1020,11 @@ def _render_pillow_cover(d: Dict[str, Any], out_path: Path) -> bool:
     f_stat = _font(24, bold=True)
     f_sub = _font(20, bold=False)
 
-    # Header: PICKLY ANALYSIS + League
-    draw.rounded_rectangle([72, 68, 326, 114], radius=22, fill=accent_rgb)
-    draw.text((96, 78), 'PICKLY ANALYSIS', fill=(10, 15, 20), font=f_brand)
+    # Header: PICKLYPRO ANALYSIS + League
+    draw.rounded_rectangle([72, 68, 386, 114], radius=22, fill=accent_rgb)
+    draw.text((92, 78), 'PICKLYPRO ANALYSIS', fill=(10, 15, 20), font=f_brand)
     league_txt = f"{d['sport'].replace('_', ' ').upper()}  |  {str(d['league'])[:44].upper()}"
-    draw.text((352, 80), league_txt, fill=(203, 213, 225), font=f_league)
+    draw.text((406, 80), league_txt, fill=(203, 213, 225), font=f_league)
 
     # Try fetching team logos from media_cache (best-effort, fast 3s timeout)
     def _paste_badge(team_name: str, cx: int, cy: int):

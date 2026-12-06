@@ -4,7 +4,7 @@ import { cn } from '@/lib/utils'
 
 /** The one wording of the risk disclaimer (design K8), shared by /top, /how-to-use and the footer. */
 export const RISK_DISCLAIMER =
-  'Pickly provides statistical analysis, not guarantees. Past results do not predict future results. ' +
+  'PicklyPro provides statistical analysis, not guarantees. Past results do not predict future results. ' +
   'Bet only what you can afford to lose. 18+.'
 
 /**

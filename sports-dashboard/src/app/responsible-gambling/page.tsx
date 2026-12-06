@@ -3,16 +3,16 @@ import { LegalPage } from '@/components/layout/LegalPage'
 
 export const metadata: Metadata = {
   title: 'Responsible Gambling',
-  description: 'Pickly is for adults 18+. Our picks are analyses, not guarantees. Where to get help with gambling.',
+  description: 'PicklyPro is for adults 18+. Our picks are analyses, not guarantees. Where to get help with gambling.',
   alternates: { canonical: '/responsible-gambling' },
-  openGraph: { url: '/responsible-gambling', title: 'Responsible Gambling | Pickly', description: 'Pickly is for adults 18+. Our picks are analyses, not guarantees. Where to get help with gambling.', siteName: 'Pickly', type: 'website' },
+  openGraph: { url: '/responsible-gambling', title: 'Responsible Gambling | PicklyPro', description: 'PicklyPro is for adults 18+. Our picks are analyses, not guarantees. Where to get help with gambling.', siteName: 'PicklyPro', type: 'website' },
 }
 
 export default function ResponsibleGamblingPage() {
   return (
     <LegalPage title="Responsible Gambling" updated="26 October 2026">
       <p className="mt-4">
-        <strong>18+ only.</strong> Pickly publishes analyses, not guarantees. Even well-researched picks lose,
+        <strong>18+ only.</strong> PicklyPro publishes analyses, not guarantees. Even well-researched picks lose,
         sometimes many in a row. Never bet money you cannot afford to lose.
       </p>
 
@@ -59,7 +59,7 @@ export default function ResponsibleGamblingPage() {
         </li>
       </ul>
 
-      <h2>Taking a break from Pickly</h2>
+      <h2>Taking a break from PicklyPro</h2>
       <p>
         You can cancel Premium at any time from the Pricing page (Manage or cancel subscription). To have your account
         closed, e-mail [contact e-mail].

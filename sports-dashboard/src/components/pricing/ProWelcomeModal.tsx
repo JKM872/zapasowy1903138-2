@@ -130,11 +130,11 @@ export function ProWelcomeModal({ open, onOpenChange, isActive, currentPeriodEnd
             <div className="space-y-1.5">
               <div className="flex items-center justify-center gap-2">
                 <Badge className="gap-1 bg-gradient-to-r from-emerald-500 to-teal-400 text-slate-950 font-bold">
-                  <Sparkles className="h-3 w-3" /> PICKLY PRO UNLOCKED
+                  <Sparkles className="h-3 w-3" /> PICKLYPRO PASS UNLOCKED
                 </Badge>
               </div>
               <DialogTitle className="text-2xl font-extrabold tracking-tight">
-                Welcome to Pickly Pro!
+                Welcome to PicklyPro Pass!
               </DialogTitle>
               <DialogDescription className="text-sm">
                 {isActive ? (

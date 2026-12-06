@@ -58,7 +58,7 @@ export function SupportFeedbackDialog({
         email: email.trim() || undefined,
         pagePath: pathname,
       })
-      toast.success('Thanks! Your message was sent to Pickly Support.')
+      toast.success('Thanks! Your message was sent to PicklyPro Support.')
       setMessage('')
       onOpenChange(false)
     } catch (err) {
@@ -77,7 +77,7 @@ export function SupportFeedbackDialog({
             Support &amp; Feedback
           </DialogTitle>
           <DialogDescription className="text-xs">
-            Spotted an issue, missing pick, or idea to improve Pickly? Send it directly to our team.
+            Spotted an issue, missing pick, or idea to improve PicklyPro? Send it directly to our team.
           </DialogDescription>
         </DialogHeader>
 

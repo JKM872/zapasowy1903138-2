@@ -329,7 +329,7 @@ function ArticleReader({
         </Card>
       )}
 
-      {/* AI Decision Manager + Pickly Model Box */}
+      {/* AI Decision Manager + PicklyPro Model Box */}
       <div className="grid gap-4 md:grid-cols-2">
         {dm && (
           <Card className="p-5 space-y-3">
@@ -374,7 +374,7 @@ function ArticleReader({
           <Card className={cn('p-5 space-y-3', mp.locked && 'border-primary/40 bg-primary/[0.03]')}>
             <div className="flex items-center justify-between gap-2">
               <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                Pickly Model Box
+                PicklyPro Model Box
               </p>
               <Badge variant={mp.grade === 'A' ? 'default' : 'secondary'}>
                 Grade {mp.grade}
@@ -388,7 +388,7 @@ function ArticleReader({
                   <div className="text-sm">
                     <p className="font-semibold">Grade A Pro Selection</p>
                     <p className="text-xs text-muted-foreground mt-0.5">
-                      Unlock the exact side, model probability, expected value, and H2H cover matrix with Pickly Pro.
+                      Unlock the exact side, model probability, expected value, and H2H cover matrix with PicklyPro Pass.
                     </p>
                   </div>
                 </div>
@@ -480,7 +480,7 @@ function AnalysisContent() {
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <Badge variant="secondary" className="mb-2 gap-1">
-            <Newspaper className="h-3.5 w-3.5" /> Pickly Newsroom
+            <Newspaper className="h-3.5 w-3.5" /> PicklyPro Newsroom
           </Badge>
           <h1 className="text-2xl sm:text-3xl font-bold tracking-tight">
             Match Analysis &amp; Previews

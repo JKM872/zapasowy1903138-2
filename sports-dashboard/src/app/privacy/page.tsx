@@ -3,9 +3,9 @@ import { LegalPage } from '@/components/layout/LegalPage'
 
 export const metadata: Metadata = {
   title: 'Privacy Policy',
-  description: 'How Pickly processes personal data under the GDPR: account, payments, storage in your browser.',
+  description: 'How PicklyPro processes personal data under the GDPR: account, payments, storage in your browser.',
   alternates: { canonical: '/privacy' },
-  openGraph: { url: '/privacy', title: 'Privacy Policy | Pickly', description: 'How Pickly processes personal data under the GDPR: account, payments, storage in your browser.', siteName: 'Pickly', type: 'website' },
+  openGraph: { url: '/privacy', title: 'Privacy Policy | PicklyPro', description: 'How PicklyPro processes personal data under the GDPR: account, payments, storage in your browser.', siteName: 'Pickly', type: 'website' },
 }
 
 export default function PrivacyPage() {
@@ -13,7 +13,7 @@ export default function PrivacyPage() {
     <LegalPage title="Privacy Policy" updated="6 December 2026">
       <h2>1. Controller</h2>
       <p>
-        The controller of your personal data is Pickly (Poland). By accessing or using Pickly, you automatically accept
+        The controller of your personal data is PicklyPro (Poland). By accessing or using PicklyPro, you automatically accept
         this Privacy Policy and our Terms of Service. Contact for all privacy matters:{' '}
         <a href="mailto:support@picklypro.com">support@picklypro.com</a>.
       </p>
@@ -88,7 +88,7 @@ export default function PrivacyPage() {
       </p>
 
       <h2>7. Children</h2>
-      <p>Pickly is for adults aged 18+. We do not knowingly process data of minors.</p>
+      <p>PicklyPro is for adults aged 18+. We do not knowingly process data of minors.</p>
 
       <h2>8. Changes</h2>
       <p>We will update this page if our processing changes. The date above shows the latest version.</p>

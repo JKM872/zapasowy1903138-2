@@ -10,14 +10,14 @@ export const metadata: Metadata = {
   alternates: { canonical: '/dropping-odds' },
   openGraph: {
     url: '/dropping-odds',
-    title: `${TITLE} | Pickly`,
+    title: `${TITLE} | PicklyPro`,
     description: DESCRIPTION,
-    siteName: 'Pickly',
+    siteName: 'PicklyPro',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: `${TITLE} | Pickly`,
+    title: `${TITLE} | PicklyPro`,
     description: DESCRIPTION,
   },
 }

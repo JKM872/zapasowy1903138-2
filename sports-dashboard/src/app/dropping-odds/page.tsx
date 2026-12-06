@@ -82,7 +82,7 @@ export default function DroppingOddsPage() {
           </div>
           <p className="mt-1 max-w-3xl text-sm text-muted-foreground">
             Events where the odds have dropped sharply since opening. Sharp Smart Money moves
-            (≥10% drop) are tracked live for Pickly Pro. All past days remain public to verify.
+            (≥10% drop) are tracked live for PicklyPro Pass. All past days remain public to verify.
           </p>
         </div>
         {smartLockedCount > 0 && !data?.isSubscriber && (

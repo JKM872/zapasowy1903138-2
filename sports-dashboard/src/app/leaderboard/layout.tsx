@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 
 const TITLE = 'Sports Prediction Models & Accuracy Leaderboard'
 const DESCRIPTION =
-  'Compare historical hit rates, coverage, and ROI across statistical prediction sources tracked by Pickly.'
+  'Compare historical hit rates, coverage, and ROI across statistical prediction sources tracked by PicklyPro.'
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -10,14 +10,14 @@ export const metadata: Metadata = {
   alternates: { canonical: '/leaderboard' },
   openGraph: {
     url: '/leaderboard',
-    title: `${TITLE} | Pickly`,
+    title: `${TITLE} | PicklyPro`,
     description: DESCRIPTION,
-    siteName: 'Pickly',
+    siteName: 'PicklyPro',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: `${TITLE} | Pickly`,
+    title: `${TITLE} | PicklyPro`,
     description: DESCRIPTION,
   },
 }

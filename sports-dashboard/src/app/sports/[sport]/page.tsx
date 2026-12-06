@@ -54,19 +54,19 @@ export async function generateMetadata({ params }: SportPageProps): Promise<Meta
       `${info.name} odds`,
       `${info.name} Over Under stats`,
       `${info.name} dropping odds`,
-      'Pickly',
+      'PicklyPro',
     ],
     alternates: { canonical: canonicalPath },
     openGraph: {
       type: 'website',
       url: canonicalUrl,
-      title: `${info.metaTitle} | Pickly`,
+      title: `${info.metaTitle} | PicklyPro`,
       description: info.metaDescription,
       images: [{ url: `${SITE_ORIGIN}/og-image.png`, width: 1200, height: 630, alt: info.headline }],
     },
     twitter: {
       card: 'summary_large_image',
-      title: `${info.metaTitle} | Pickly`,
+      title: `${info.metaTitle} | PicklyPro`,
       description: info.metaDescription,
       images: [`${SITE_ORIGIN}/og-image.png`],
     },
@@ -226,7 +226,7 @@ export default async function SportLandingPage({ params }: SportPageProps) {
             href="/pricing"
             className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-3.5 py-2 text-xs font-medium text-emerald-500 hover:bg-emerald-500/20 transition-colors"
           >
-            <Crown className="h-3.5 w-3.5" /> Pickly Pro
+            <Crown className="h-3.5 w-3.5" /> PicklyPro Pass
           </Link>
         </div>
       </header>
@@ -317,7 +317,7 @@ export default async function SportLandingPage({ params }: SportPageProps) {
 
       {/* Cross-links to all 9 Sports */}
       <section className="rounded-xl border border-border bg-card/70 p-5 space-y-3">
-        <h2 className="text-sm font-bold text-foreground">Explore All 9 Sports on Pickly</h2>
+        <h2 className="text-sm font-bold text-foreground">Explore All 9 Sports on PicklyPro</h2>
         <div className="flex flex-wrap gap-2">
           {SEO_SPORTS.map((item) => (
             <Link
