@@ -20,7 +20,7 @@ export default function PrivacyPage() {
       <h2>2. What data we process and why</h2>
       <ul>
         <li>
-          <strong>Account (Firebase Auth &amp; Supabase)</strong> – e-mail address, hashed password or Google account identifier,
+          <strong>Account (Supabase)</strong> – e-mail address, hashed password or Google account identifier,
           name and profile picture provided by Google if you sign in with Google, account creation and login
           times. Purpose: creating and running your account. Legal basis: performance of a contract (Art. 6(1)(b)
           GDPR).
@@ -56,7 +56,7 @@ export default function PrivacyPage() {
 
       <h2>4. Processors and transfers</h2>
       <ul>
-        <li>Firebase / Google (authentication) and Supabase (authentication &amp; database)</li>
+        <li>Supabase (authentication and database)</li>
         <li>Stripe (payments)</li>
         <li>Vercel (website hosting and cookieless analytics) and Heroku / Salesforce (API hosting)</li>
         <li>Google (only if you choose &quot;Continue with Google&quot;)</li>

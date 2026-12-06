@@ -17,7 +17,7 @@ import {
 } from 'firebase/auth'
 import { firebaseAuth, googleProvider } from '@/lib/firebase'
 import { supabase } from '@/lib/supabase'
-import type { Session } from '@supabase/supabase-js'
+import type { Session, User as SupabaseUser } from '@supabase/supabase-js'
 
 export interface AuthUser {
   id: string
@@ -62,6 +62,26 @@ function mapFirebaseUser(u: FirebaseUser): AuthUser {
     photoURL: u.photoURL ?? null,
     emailVerified: u.emailVerified,
     provider: 'firebase',
+  }
+}
+
+function mapSupabaseUser(u: SupabaseUser): AuthUser {
+  const meta = (u.user_metadata ?? {}) as Record<string, unknown>
+  const displayName =
+    (typeof meta.full_name === 'string' && meta.full_name) ||
+    (typeof meta.name === 'string' && meta.name) ||
+    null
+  const photoURL =
+    (typeof meta.avatar_url === 'string' && meta.avatar_url) ||
+    (typeof meta.picture === 'string' && meta.picture) ||
+    null
+  return {
+    id: u.id,
+    email: u.email ?? null,
+    displayName,
+    photoURL,
+    emailVerified: Boolean(u.email_confirmed_at),
+    provider: 'supabase',
   }
 }
 
@@ -158,9 +178,7 @@ export const useAuthStore = create<AuthState>((set, get) => ({
     const { data } = await supabase.auth.getSession()
     const supaUser = data.session?.user
     set({
-      user: supaUser
-        ? { id: supaUser.id, email: supaUser.email ?? null, provider: 'supabase' }
-        : null,
+      user: supaUser ? mapSupabaseUser(supaUser) : null,
       token: data.session?.access_token ?? '',
       session: data.session ?? null,
       loading: false,
@@ -171,9 +189,10 @@ export const useAuthStore = create<AuthState>((set, get) => ({
     supabase.auth.onAuthStateChange((_event, session) => {
       const u = session?.user
       set({
-        user: u ? { id: u.id, email: u.email ?? null, provider: 'supabase' } : null,
+        user: u ? mapSupabaseUser(u) : null,
         token: session?.access_token ?? '',
         session,
+        loading: false,
       })
     })
   },
@@ -198,8 +217,17 @@ export const useAuthStore = create<AuthState>((set, get) => ({
 
     if (!supabase) return { error: 'Authentication is not configured' }
     set({ loading: true })
-    const { error } = await supabase.auth.signInWithPassword({ email, password })
-    set({ loading: false })
+    const { data, error } = await supabase.auth.signInWithPassword({ email, password })
+    if (data.session?.user) {
+      set({
+        user: mapSupabaseUser(data.session.user),
+        token: data.session.access_token ?? '',
+        session: data.session,
+        loading: false,
+      })
+    } else {
+      set({ loading: false })
+    }
     return { error: error?.message ?? null }
   },
 
@@ -225,13 +253,22 @@ export const useAuthStore = create<AuthState>((set, get) => ({
 
     if (!supabase) return { error: 'Authentication is not configured' }
     set({ loading: true })
-    const { error } = await supabase.auth.signUp({
+    const { data, error } = await supabase.auth.signUp({
       email,
       password,
       options: { emailRedirectTo: window.location.origin },
     })
-    set({ loading: false })
-    return { error: error?.message ?? null, immediateSignIn: false }
+    if (data.session?.user) {
+      set({
+        user: mapSupabaseUser(data.session.user),
+        token: data.session.access_token ?? '',
+        session: data.session,
+        loading: false,
+      })
+    } else {
+      set({ loading: false })
+    }
+    return { error: error?.message ?? null, immediateSignIn: Boolean(data.session) }
   },
 
   signInWithGoogle: async () => {
@@ -269,7 +306,7 @@ export const useAuthStore = create<AuthState>((set, get) => ({
     set({ loading: true })
     const { data, error } = await supabase.auth.signInWithOAuth({
       provider: 'google',
-      options: { redirectTo: window.location.origin, skipBrowserRedirect: true },
+      options: { redirectTo: `${window.location.origin}${window.location.pathname}`, skipBrowserRedirect: true },
     })
     if (error || !data?.url) {
       set({ loading: false })

@@ -362,7 +362,7 @@ class TestStripeWithFirebaseUid:
         assert st3['status'] == 'canceled'
 
 
-def test_heroku_dyno_defaults_firebase_project_id_without_breaking_local_no_secret(monkeypatch, rsa_keys):
+def test_heroku_dyno_requires_explicit_firebase_project_id(monkeypatch, rsa_keys):
     import auth_middleware
 
     for var in ('FIREBASE_PROJECT_ID', 'SUPABASE_JWT_SECRET', 'SUPABASE_URL',
@@ -370,15 +370,16 @@ def test_heroku_dyno_defaults_firebase_project_id_without_breaking_local_no_secr
                 'ALLOW_INSECURE_AUTH', 'DYNO'):
         monkeypatch.delenv(var, raising=False)
     monkeypatch.setenv('PORT', '8000')
+    monkeypatch.setenv('DYNO', 'web.1')
     importlib.reload(auth_middleware)
 
-    # Local/non-dyno without secrets stays disabled
+    # Even on a Heroku dyno, foreign Firebase tokens stay rejected unless FIREBASE_PROJECT_ID is explicitly set
     assert auth_middleware.firebase_auth_configured() is False
+    assert auth_middleware._firebase_project_id() == ''
 
-    # Heroku dyno defaults to signalsniper-85bf0 when FIREBASE_PROJECT_ID is unset
-    monkeypatch.setenv('DYNO', 'web.1')
+    # Explicit FIREBASE_PROJECT_ID still enables RS256 verification when configured
+    monkeypatch.setenv('FIREBASE_PROJECT_ID', 'signalsniper-85bf0')
     assert auth_middleware.firebase_auth_configured() is True
-    assert auth_middleware._firebase_project_id() == 'signalsniper-85bf0'
 
     monkeypatch.setattr(
         auth_middleware,
@@ -397,6 +398,7 @@ def test_heroku_dyno_defaults_firebase_project_id_without_breaking_local_no_secr
     assert resp.status_code == 200
     assert resp.get_json()['uid'] == 'fbUid_abc123XYZ789'
 
+    monkeypatch.delenv('FIREBASE_PROJECT_ID', raising=False)
     monkeypatch.delenv('DYNO', raising=False)
     importlib.reload(auth_middleware)
 

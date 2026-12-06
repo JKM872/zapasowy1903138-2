@@ -47,9 +47,8 @@ logger = logging.getLogger(__name__)
 # Supabase Dashboard → Settings → API → JWT Secret. Optional; see above.
 SUPABASE_JWT_SECRET = os.environ.get('SUPABASE_JWT_SECRET', '')
 
-# Firebase Console → Project Settings → Project ID (public identifier, e.g. signalsniper-85bf0).
+# Firebase Console → Project Settings → Project ID (optional; unset by default).
 FIREBASE_PROJECT_ID = os.environ.get('FIREBASE_PROJECT_ID', '')
-DEFAULT_HEROKU_FIREBASE_PROJECT_ID = 'signalsniper-85bf0'
 
 _FIREBASE_CERTS_URL = (
     'https://www.googleapis.com/robot/v1/metadata/x509/'
@@ -71,11 +70,7 @@ _MAX_AGE_RE = re.compile(r'max-age=(\d+)')
 def _firebase_project_id() -> str:
     if 'FIREBASE_PROJECT_ID' in os.environ:
         return (os.environ.get('FIREBASE_PROJECT_ID') or '').strip()
-    if FIREBASE_PROJECT_ID:
-        return FIREBASE_PROJECT_ID.strip()
-    if os.environ.get('DYNO'):
-        return DEFAULT_HEROKU_FIREBASE_PROJECT_ID
-    return ''
+    return (FIREBASE_PROJECT_ID or '').strip()
 
 
 def firebase_auth_configured() -> bool:
