@@ -139,6 +139,8 @@ _cors_origins: list = [
     'https://pickly-dashboard.vercel.app',
     _re.compile(r'^https://pickly-dashboard(-[a-z0-9-]+)?\.vercel\.app$'),
     'https://pickly-67e87ed00f70.herokuapp.com',
+    'https://picklypro.com',
+    'https://www.picklypro.com',
 ]
 for _extra_origin in (os.environ.get('CORS_ALLOWED_ORIGINS') or '').split(','):
     _extra_origin = _extra_origin.strip().rstrip('/')

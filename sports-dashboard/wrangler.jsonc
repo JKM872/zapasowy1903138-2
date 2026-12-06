@@ -1,6 +1,10 @@
 {
   "name": "pickly-dashboard",
   "compatibility_date": "2026-12-06",
+  "routes": [
+    { "pattern": "picklypro.com", "custom_domain": true },
+    { "pattern": "www.picklypro.com", "custom_domain": true }
+  ],
   "observability": {
     "enabled": true,
     "traces": {

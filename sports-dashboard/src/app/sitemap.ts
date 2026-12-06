@@ -1,9 +1,9 @@
-﻿import type { MetadataRoute } from 'next'
+import type { MetadataRoute } from 'next'
 
 // Required for `output: 'export'`: generated once at build time as out/sitemap.xml
 export const dynamic = 'force-static'
 
-const BASE = 'https://pickly-dashboard.vercel.app'
+const BASE = 'https://picklypro.com'
 
 const ROUTES: { path: string; freq: 'hourly' | 'daily' | 'monthly'; priority: number }[] = [
   { path: '/', freq: 'hourly', priority: 1 },

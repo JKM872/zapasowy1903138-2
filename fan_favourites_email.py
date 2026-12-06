@@ -26,7 +26,7 @@ OUTPUTS_DIR = os.path.join(ROOT, 'outputs')
 SPORT_PL = {'football': 'Piłka nożna', 'basketball': 'Koszykówka', 'hockey': 'Hokej',
             'volleyball': 'Siatkówka', 'handball': 'Piłka ręczna', 'tennis': 'Tenis',
             'baseball': 'Baseball', 'rugby': 'Rugby', 'table_tennis': 'Tenis stołowy'}
-SITE = 'https://pickly-dashboard.vercel.app/fan-favourites'
+SITE = 'https://picklypro.com/fan-favourites'
 
 
 def ledger_path(day: str, outputs_dir: str = OUTPUTS_DIR) -> str:

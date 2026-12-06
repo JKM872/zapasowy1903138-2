@@ -32,7 +32,7 @@ from email.mime.text import MIMEText
 from typing import Any, Dict, Iterable, List, Optional, Set
 
 OUTPUTS_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "outputs")
-SITE_URL = "https://pickly-dashboard.vercel.app/dropping-odds"
+SITE_URL = "https://picklypro.com/dropping-odds"
 
 SPORT_PL = {
     "football": "Piłka nożna", "tennis": "Tenis", "basketball": "Koszykówka",

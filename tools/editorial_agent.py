@@ -19,7 +19,7 @@ Autonomous sports newsroom pipeline designed for GitHub Actions:
      Pillow 1200x630 Pickly Matchday Card fallback.
   6. Persists ``outputs/articles.json`` + ``outputs/articles_covers/<slug>.jpg``
      and optionally posts concise teasers to Telegram linking strictly back to
-     ``https://pickly-dashboard.vercel.app/analysis?article=<slug>``.
+     ``https://picklypro.com/analysis?article=<slug>``.
 
 Usage:
     python tools/editorial_agent.py --limit 6
@@ -57,7 +57,7 @@ TOTALS_VAULT_PATH = ROOT / 'outputs' / 'vault' / 'totals_btts.enc'
 DROPPING_PATH = ROOT / 'outputs' / 'dropping_odds.json'
 LINEUPS_PATH = ROOT / 'outputs' / 'lineups_latest.json'
 RESULTS_DIR = ROOT / 'results'
-SITE_URL = (os.getenv('FRONTEND_URL', '') or 'https://pickly-dashboard.vercel.app').rstrip('/')
+SITE_URL = (os.getenv('FRONTEND_URL', '') or 'https://picklypro.com').rstrip('/')
 MAX_STORED_ARTICLES = 48
 
 # Free, 0-AI-token public sports RSS feeds for real breaking news & injury headlines

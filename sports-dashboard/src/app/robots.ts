@@ -6,6 +6,6 @@ export const dynamic = 'force-static'
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: { userAgent: '*', allow: '/', disallow: ['/my-bets'] },
-    sitemap: 'https://pickly-dashboard.vercel.app/sitemap.xml',
+    sitemap: 'https://picklypro.com/sitemap.xml',
   }
 }
