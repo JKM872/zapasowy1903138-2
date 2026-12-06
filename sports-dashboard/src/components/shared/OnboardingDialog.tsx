@@ -12,6 +12,7 @@ import {
 import { cn } from '@/lib/utils'
 import { sportsFromCounts } from '@/lib/constants'
 import { SportIcon } from '@/components/shared/SportIcon'
+import { PicklyMark } from '@/components/shared/PicklyLogo'
 import { usePreferences } from '@/hooks/usePreferences'
 import type { Match } from '@/lib/types'
 
@@ -70,7 +71,10 @@ export function OnboardingDialog({ sportCounts = {}, matches = [] }: Props) {
     <Dialog open={open} onOpenChange={o => !o && finish([], [])}>
       <DialogContent className="max-w-lg">
         <DialogHeader>
-          <DialogTitle>What are you into?</DialogTitle>
+          <DialogTitle className="flex items-center gap-2.5">
+            <PicklyMark className="h-6 w-6" />
+            <span>What are you into?</span>
+          </DialogTitle>
           <DialogDescription>
             Pick the sports and leagues you follow and we’ll show them first.
             You can change this anytime.
