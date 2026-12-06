@@ -7,6 +7,7 @@
 
 import { Suspense, useEffect, useState } from 'react'
 import Link from 'next/link'
+import { track } from '@vercel/analytics'
 import { useSearchParams, useRouter } from 'next/navigation'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import {
@@ -203,6 +204,7 @@ function PricingContent() {
   }, [searchParams, queryClient, refetch, router, user?.id])
 
   const handleSubscribe = async (plan: 'weekly' | 'monthly' | 'quarterly') => {
+    track('checkout_click', { plan, signedIn: Boolean(user) })
     if (!user) {
       setAuthOpen(true)
       return
@@ -231,6 +233,7 @@ function PricingContent() {
   }
 
   const handleManage = async () => {
+    track('billing_portal_click')
     setLoadingPlan('portal')
     try {
       const { url } = await api.openBillingPortal()

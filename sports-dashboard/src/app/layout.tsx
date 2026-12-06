@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { Geist, Geist_Mono } from 'next/font/google'
 import './globals.css'
+import { Analytics } from '@vercel/analytics/next'
 import { Providers } from '@/components/providers'
 import { AppShell } from '@/components/layout/AppShell'
 import { Toaster } from '@/components/ui/sonner'
@@ -53,6 +54,7 @@ export default function RootLayout({
           <AppShell>{children}</AppShell>
           <Toaster richColors position="bottom-right" />
         </Providers>
+        <Analytics />
       </body>
     </html>
   )

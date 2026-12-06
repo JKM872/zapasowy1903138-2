@@ -10,17 +10,17 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <LegalPage title="Privacy Policy" updated="26 October 2026">
+    <LegalPage title="Privacy Policy" updated="6 December 2026">
       <h2>1. Controller</h2>
       <p>
-        The controller of your personal data is [Company name / legal form], [registered address]. Contact for
-        all privacy matters: [contact e-mail].
+        The controller of your personal data is Pickly (Poland). Contact for all privacy matters:{' '}
+        <a href="mailto:pickly.support@gmail.com">pickly.support@gmail.com</a>.
       </p>
 
       <h2>2. What data we process and why</h2>
       <ul>
         <li>
-          <strong>Account (Supabase)</strong> – e-mail address, hashed password or Google account identifier,
+          <strong>Account (Firebase Auth &amp; Supabase)</strong> – e-mail address, hashed password or Google account identifier,
           name and profile picture provided by Google if you sign in with Google, account creation and login
           times. Purpose: creating and running your account. Legal basis: performance of a contract (Art. 6(1)(b)
           GDPR).
@@ -41,6 +41,7 @@ export default function PrivacyPage() {
         </li>
       </ul>
       <p>
+        We use privacy-friendly, cookieless Vercel Web Analytics to measure aggregate page views and plan clicks.
         We do <strong>not</strong> use advertising trackers, analytics cookies or profiling for marketing, and we
         do not sell your data.
       </p>
@@ -55,9 +56,9 @@ export default function PrivacyPage() {
 
       <h2>4. Processors and transfers</h2>
       <ul>
-        <li>Supabase (authentication and database)</li>
+        <li>Firebase / Google (authentication) and Supabase (authentication &amp; database)</li>
         <li>Stripe (payments)</li>
-        <li>Vercel (website hosting) and Heroku / Salesforce (API hosting)</li>
+        <li>Vercel (website hosting and cookieless analytics) and Heroku / Salesforce (API hosting)</li>
         <li>Google (only if you choose &quot;Continue with Google&quot;)</li>
       </ul>
       <p>
@@ -79,7 +80,7 @@ export default function PrivacyPage() {
       <h2>6. Your rights (GDPR)</h2>
       <p>
         You have the right to access, rectify, erase and port your data, to restrict or object to processing, and
-        to withdraw consent at any time. To use them, e-mail [contact e-mail] from the address on your account.
+        to withdraw consent at any time. To use them, e-mail <a href="mailto:pickly.support@gmail.com">pickly.support@gmail.com</a> from the address on your account.
         We reply within one month. You may also complain to your data protection authority – in Poland the
         President of the Personal Data Protection Office (UODO, uodo.gov.pl).
       </p>

@@ -11,11 +11,11 @@ export const metadata: Metadata = {
 
 export default function TermsPage() {
   return (
-    <LegalPage title="Terms of Service" updated="26 October 2026">
+    <LegalPage title="Terms of Service" updated="6 December 2026">
       <h2>1. Who we are</h2>
       <p>
-        Pickly (&quot;we&quot;, &quot;us&quot;) is operated by [Company name / legal form], [registered
-        address], [company registration / VAT number]. Contact: [contact e-mail].
+        Pickly (&quot;we&quot;, &quot;us&quot;) is operated from Poland. Contact for support, billing and
+        legal inquiries: <a href="mailto:pickly.support@gmail.com">pickly.support@gmail.com</a>.
       </p>
 
       <h2>2. What Pickly is – and is not</h2>
@@ -46,9 +46,14 @@ export default function TermsPage() {
 
       <h2>5. Premium subscription</h2>
       <ul>
-        <li>Premium is a <strong>weekly subscription</strong> at the price shown on the <Link href="/pricing">Pricing</Link> page at checkout. It renews automatically every week until you cancel.</li>
+        <li>
+          Premium offers recurring USD plans shown on the <Link href="/pricing">Pricing</Link> page at checkout:
+          <strong>Pro Weekly ($6.99/week)</strong>, <strong>Pro Monthly ($19.99/month)</strong>, and{' '}
+          <strong>Pro Quarterly / 3-Month Season Pass ($44.99 every 3 months)</strong>. Each plan renews
+          automatically at the selected interval until you cancel.
+        </li>
         <li>Payments are processed by <strong>Stripe</strong>. We never see or store your full card number.</li>
-        <li>You can <strong>cancel at any time</strong> in the billing portal (Pricing page → Manage or cancel subscription). Cancellation stops the next renewal; you keep access until the end of the paid week.</li>
+        <li>You can <strong>cancel at any time</strong> in 1 click via the Stripe Customer Portal (Pricing page → Manage subscription). Cancellation stops the next renewal; you keep access until the end of the current paid period.</li>
         <li>
           Premium is digital content supplied immediately. If you are an EU/EEA consumer, by starting the
           subscription you request immediate access and acknowledge that you lose the 14-day right of
@@ -79,12 +84,12 @@ export default function TermsPage() {
       <h2>9. Changes and law</h2>
       <p>
         We may update these terms; the date above shows the latest version. These terms are governed by the law
-        of [country of the operator], without removing the protection given to consumers by the law of their
+        of Poland, without removing the protection given to consumers by the law of their
         country of residence. EU consumers may also use the EU Online Dispute Resolution platform.
       </p>
 
       <h2>10. Contact</h2>
-      <p>Questions about these terms: [contact e-mail].</p>
+      <p>Questions about these terms: <a href="mailto:pickly.support@gmail.com">pickly.support@gmail.com</a>.</p>
     </LegalPage>
   )
 }
