@@ -1484,6 +1484,16 @@ def get_bets():
     user_id = getattr(request, 'user_id', 'anonymous')
     
     bets = supabase.get_user_bets(status=status, days=days, limit=limit, user_id=user_id)
+    try:
+        from team_logo_resolver import resolve_media
+        for b in bets:
+            sp = b.get('sport')
+            if b.get('home_team') and not b.get('homeMedia'):
+                b['homeMedia'] = resolve_media(b['home_team'], sp, network='none')
+            if b.get('away_team') and not b.get('awayMedia'):
+                b['awayMedia'] = resolve_media(b['away_team'], sp, network='none')
+    except Exception:
+        pass
     
     return jsonify({
         'bets': bets,
@@ -1503,15 +1513,34 @@ def create_bet():
     data = request.get_json()
     
     # Validate required fields
-    required = ['home_team', 'away_team', 'match_date', 'bet_selection', 'odds_at_bet']
+    required = ['home_team', 'away_team', 'match_date', 'bet_selection']
     missing = [f for f in required if not data.get(f)]
     if missing:
         return jsonify({'error': f'Missing required fields: {missing}'}), 400
     
     # Validate bet_selection (1/X/2, 1X/X2/12, BTTS YES/NO, OVER/UNDER <line>)
-    from tools.settle_user_bets import is_valid_bet_selection
-    if not is_valid_bet_selection(data['bet_selection']):
+    from tools.settle_user_bets import is_valid_bet_selection, normalize_bet_selection
+    normalized_sel = normalize_bet_selection(
+        data['bet_selection'],
+        home_team=str(data.get('home_team') or ''),
+        away_team=str(data.get('away_team') or ''),
+    )
+    if not is_valid_bet_selection(normalized_sel):
         return jsonify({'error': 'bet_selection must be 1, X, 2, 1X, X2, 12, BTTS YES/NO, or OVER/UNDER <line>'}), 400
+
+    try:
+        parsed_odds = float(data.get('odds_at_bet') or 1.85)
+    except (TypeError, ValueError):
+        return jsonify({'error': 'Invalid odds_at_bet'}), 400
+    if parsed_odds < 1.01:
+        parsed_odds = 1.85
+
+    try:
+        parsed_stake = float(data.get('stake') or 10.00)
+    except (TypeError, ValueError):
+        parsed_stake = 10.00
+    if parsed_stake <= 0:
+        parsed_stake = 10.00
     
     # Save bet
     user_id = getattr(request, 'user_id', 'anonymous')
@@ -1524,23 +1553,26 @@ def create_bet():
         'away_team': data['away_team'],
         'sport': data.get('sport', 'football'),
         'league': data.get('league'),
-        'bet_selection': data['bet_selection'],
-        'odds_at_bet': float(data['odds_at_bet']),
-        'stake': float(data.get('stake', 10.00)),
+        'bet_selection': normalized_sel,
+        'odds_at_bet': parsed_odds,
+        'stake': parsed_stake,
         'notes': data.get('notes'),
     }
     
     bet_id = None
     
-    # Try Supabase first
+    # Try Supabase first — do NOT fall back silently to ephemeral local JSON
+    # when Supabase is configured, because GET /api/bets reads Supabase only.
     if SUPABASE_AVAILABLE:
         try:
             bet_id = supabase.save_user_bet(bet_data)
         except Exception as e:
-            logger.warning('Supabase error, falling back to local: %s', e)
-    
-    # Fallback to local JSON storage
-    if not bet_id:
+            logger.error('Supabase save_user_bet failed: %s', e)
+            return jsonify({'error': 'Could not save pick to database'}), 500
+        if not bet_id:
+            logger.error('Supabase save_user_bet returned None for user_id=%s', user_id)
+            return jsonify({'error': 'Could not save pick to database'}), 500
+    else:
         import time
         bets_file = os.path.join(RESULTS_DIR, 'user_bets.json')
         try:

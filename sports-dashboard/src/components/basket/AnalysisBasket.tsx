@@ -3,7 +3,9 @@
 // ============================================================================
 'use client'
 
-import { Trash2, X, TriangleAlert } from 'lucide-react'
+import { useState } from 'react'
+import { Trash2, X, TriangleAlert, TicketPlus, Loader2, Check } from 'lucide-react'
+import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import { PREDICTION_LABELS } from '@/lib/constants'
@@ -13,6 +15,10 @@ import { SportIcon } from '@/components/shared/SportIcon'
 import { LocalTime } from '@/components/shared/LocalTime'
 import { useOddsFormat } from '@/store/oddsFormatStore'
 import { useBasketStore } from '@/store/basketStore'
+import { useAuthStore } from '@/store/authStore'
+import { useCreateBet } from '@/hooks/useMatches'
+import { AuthDialog } from '@/components/auth/AuthDialog'
+import { normalizePickSelection } from '@/components/shared/AddToPicksButton'
 
 /**
  * The bookmaker equivalent of a bet slip, except nothing is staked here: it adds
@@ -22,6 +28,52 @@ import { useBasketStore } from '@/store/basketStore'
 export function AnalysisBasket() {
   const { items, remove, clear } = useBasketStore()
   const { fmtOdds } = useOddsFormat()
+  const user = useAuthStore(s => s.user)
+  const createBet = useCreateBet()
+  const [authOpen, setAuthOpen] = useState(false)
+  const [savingAll, setSavingAll] = useState(false)
+  const [savedAll, setSavedAll] = useState(false)
+
+  const handleSaveAll = async () => {
+    if (!user) {
+      setAuthOpen(true)
+      return
+    }
+    if (items.length === 0 || savingAll) return
+    setSavingAll(true)
+    let okCount = 0
+    const today = new Date().toISOString().slice(0, 10)
+    for (const item of items) {
+      const [hRaw, aRaw] = item.label.split(/\s+vs\.?\s+|\s+[–-]\s+/i)
+      const home = (item.homeTeam || hRaw || item.label).trim()
+      const away = (item.awayTeam || aRaw || 'Opponent').trim()
+      try {
+        await createBet.mutateAsync({
+          home_team: home,
+          away_team: away,
+          match_date: item.date || today,
+          match_time: item.time || undefined,
+          sport: item.sport || 'football',
+          league: item.league || undefined,
+          bet_selection: normalizePickSelection(item.outcome, home, away),
+          odds_at_bet: item.odds >= 1.01 ? item.odds : 1.85,
+          stake: 10,
+          notes: 'Analysis slip',
+        })
+        okCount += 1
+      } catch {
+        // continue saving remaining items
+      }
+    }
+    setSavingAll(false)
+    if (okCount > 0) {
+      setSavedAll(true)
+      toast.success(`Saved ${okCount} ${okCount === 1 ? 'pick' : 'picks'} to My Picks`)
+      setTimeout(() => setSavedAll(false), 3000)
+    } else {
+      toast.error('Could not save slip picks')
+    }
+  }
 
   const totalOdds = items.reduce((acc, i) => acc * i.odds, 1)
   const known = items.filter(i => i.probability != null)
@@ -174,10 +226,28 @@ export function AnalysisBasket() {
           </p>
         )}
 
+        <Button
+          type="button"
+          size="sm"
+          className="mt-2 h-8 w-full gap-1.5 text-xs"
+          disabled={savingAll}
+          onClick={handleSaveAll}
+        >
+          {savingAll ? (
+            <Loader2 className="h-3.5 w-3.5 animate-spin" />
+          ) : savedAll ? (
+            <Check className="h-3.5 w-3.5" />
+          ) : (
+            <TicketPlus className="h-3.5 w-3.5" />
+          )}
+          {savedAll ? 'Saved to My Picks' : `Save ${items.length === 1 ? 'pick' : `all ${items.length}`} to My Picks`}
+        </Button>
+
         <p className="pt-1 text-[10px] leading-relaxed text-muted-foreground/80">
           Analysis only. We do not accept bets or pay out winnings.
         </p>
       </div>
+      <AuthDialog open={authOpen} onOpenChange={setAuthOpen} />
     </div>
   )
 }

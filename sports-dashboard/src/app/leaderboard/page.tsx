@@ -58,15 +58,15 @@ export default function LeaderboardPage() {
     },
     {
       rank: 3,
-      name: 'Gemini AI',
+      name: 'AI Match Engine',
       icon: Brain,
       color: 'text-violet-500',
-      // The stats endpoint reports no Gemini coverage. This used to reuse the
-      // Forebet count, so both sources always showed an identical figure that was
+      // The stats endpoint reports no AI coverage. This used to reuse the
+      // statistical count, so both sources always showed an identical figure that was
       // never measured. Unknown is reported as unknown.
       coverage: null,
       matchesTracked: null,
-      description: 'In-depth Google Gemini analysis with reasoning',
+      description: 'In-depth AI match analysis with reasoning',
     },
     {
       rank: 4,
@@ -75,7 +75,7 @@ export default function LeaderboardPage() {
       color: 'text-emerald-500',
       coverage: totalMatches > 0 ? Math.round(((stats?.matches_with_odds ?? 0) / totalMatches) * 100) : 0,
       matchesTracked: stats?.matches_with_odds ?? 0,
-      description: 'Pre-match bookmaker odds via FlashScore',
+      description: 'Pre-match bookmaker odds consensus feed',
     },
     // Sources without a measured coverage sort last rather than as zero.
   ].sort((a, b) => (b.coverage ?? -1) - (a.coverage ?? -1))

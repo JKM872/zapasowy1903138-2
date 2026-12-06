@@ -23,6 +23,7 @@ import { FormTimeline } from '@/components/charts/FormTimeline'
 import { EntityAvatar } from '@/components/match/SideAvatar'
 import { useOddsFormat } from '@/store/oddsFormatStore'
 import { getDroppingOdds, type DroppingOddsEvent, type DropVerdict } from '@/lib/api'
+import { AddToPicksButton } from '@/components/shared/AddToPicksButton'
 
 export default function DroppingOddsPage() {
   const [date, setDate] = useState<string | undefined>()
@@ -448,6 +449,18 @@ function DropRow({ event: e }: { event: DroppingOddsEvent }) {
           <TrendingDown className="h-2.5 w-2.5" />
           -{Math.abs(drop).toFixed(1)}%
         </Badge>
+        <AddToPicksButton
+          homeTeam={e.homeTeam}
+          awayTeam={e.awayTeam}
+          matchDate={e.eventDate}
+          matchTime={e.eventTime}
+          sport={e.sport}
+          league={e.league}
+          selection={e.outcome || '1'}
+          odds={e.currentOdds ?? e.openOdds ?? 1.85}
+          notes="Dropping Odds"
+          compact
+        />
       </div>
 
       <div className="mt-1 flex flex-wrap items-center justify-between gap-2 text-[10px] text-muted-foreground">

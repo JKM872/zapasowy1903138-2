@@ -35,6 +35,7 @@ import { useWeather } from '@/hooks/useMatches'
 import type { Match, LiveScore } from '@/lib/types'
 import { OddsMoveLine, TeamNewsLine, TeamNewsPanel } from './PickSignals'
 import { useWatchlistStore, watchlistKey } from '@/store/watchlistStore'
+import { AddToPicksButton } from '@/components/shared/AddToPicksButton'
 
 const OUTDOOR_SPORTS = new Set(['football', 'baseball', 'rugby'])
 
@@ -95,29 +96,48 @@ export function MatchDetails({ match, open, onOpenChange, liveScore }: Props) {
               <SportIcon sport={match.sport} colored className="h-[18px] w-[18px] shrink-0" />
               <span className="truncate text-xs text-muted-foreground">{leagueHeader}</span>
               <GradeBadge grade={match.predictionGrade} className="ml-1 shrink-0" />
-              <Button
-                type="button"
-                variant={isSaved ? 'secondary' : 'outline'}
-                size="sm"
-                className="ml-auto h-7 gap-1 px-2 text-xs shrink-0"
-                onClick={() => {
-                  const added = toggleWatchlist({
-                    homeTeam: match.homeTeam,
-                    awayTeam: match.awayTeam,
-                    sport: match.sport,
-                    league: match.league,
-                    date: match.date,
-                    time: match.time,
-                    odds: match.odds,
-                    pickLabel: scoringPickNorm,
-                    grade: match.predictionGrade,
-                  })
-                  toast(added ? 'Saved to Watchlist' : 'Removed from Watchlist')
-                }}
-              >
-                <Bookmark className={cn('h-3.5 w-3.5', isSaved && 'fill-amber-500 text-amber-500')} />
-                {isSaved ? 'Saved' : 'Watch'}
-              </Button>
+              <div className="ml-auto flex items-center gap-1.5 shrink-0">
+                <AddToPicksButton
+                  homeTeam={match.homeTeam}
+                  awayTeam={match.awayTeam}
+                  matchDate={match.date}
+                  matchTime={match.time}
+                  sport={match.sport}
+                  league={match.league}
+                  selection={scoringPickNorm || '1'}
+                  odds={
+                    scoringPickNorm === '2'
+                      ? (match.odds?.away ?? 1.85)
+                      : scoringPickNorm === 'X'
+                        ? (match.odds?.draw ?? 3.1)
+                        : (match.odds?.home ?? 1.85)
+                  }
+                  compact
+                />
+                <Button
+                  type="button"
+                  variant={isSaved ? 'secondary' : 'outline'}
+                  size="sm"
+                  className="h-7 gap-1 px-2 text-xs shrink-0"
+                  onClick={() => {
+                    const added = toggleWatchlist({
+                      homeTeam: match.homeTeam,
+                      awayTeam: match.awayTeam,
+                      sport: match.sport,
+                      league: match.league,
+                      date: match.date,
+                      time: match.time,
+                      odds: match.odds,
+                      pickLabel: scoringPickNorm,
+                      grade: match.predictionGrade,
+                    })
+                    toast(added ? 'Saved to Watchlist' : 'Removed from Watchlist')
+                  }}
+                >
+                  <Bookmark className={cn('h-3.5 w-3.5', isSaved && 'fill-amber-500 text-amber-500')} />
+                  {isSaved ? 'Saved' : 'Watch'}
+                </Button>
+              </div>
             </div>
 
             {/* Teams face-off */}

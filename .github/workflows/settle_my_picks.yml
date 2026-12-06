@@ -1,0 +1,42 @@
+name: Auto-Settle User My Picks
+
+on:
+  schedule:
+    # Check and settle finished user picks every 2 hours
+    - cron: '23 */2 * * *'
+  workflow_run:
+    workflows: ['Check Results & Accuracy Report']
+    types: [completed]
+  workflow_dispatch:
+
+env:
+  PYTHONIOENCODING: utf-8
+  PYTHONUNBUFFERED: '1'
+
+jobs:
+  settle-picks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          ref: main
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install Supabase client
+        run: |
+          python -m pip install --upgrade pip
+          pip install supabase
+
+      - name: Run My Picks auto-settlement agent
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
+        run: python tools/settle_user_bets.py

@@ -31,6 +31,7 @@ import { BankrollChart } from '@/components/top/BankrollChart'
 import { WithdrawnList } from '@/components/top/WithdrawnList'
 import { RiskDisclaimer } from '@/components/top/RiskDisclaimer'
 import { useWatchlistStore, watchlistKey } from '@/store/watchlistStore'
+import { AddToPicksButton } from '@/components/shared/AddToPicksButton'
 
 type GradeView = 'A' | 'B' | 'C' | 'all'
 
@@ -559,6 +560,26 @@ export default function TopPage() {
                           {p.grade && <Badge variant={p.grade === 'A' ? 'default' : 'secondary'}>{p.grade}</Badge>}
                           {p.result?.score && <span className="tabular-nums text-muted-foreground">{p.result.score}</span>}
                           <StatusBadge pick={p} />
+                          {!p.selectionLocked && p.pick && (() => {
+                            const [h, a] = p.match.split(/\s+vs\.?\s+|\s+[–-]\s+/i)
+                            const home = (h || '').trim()
+                            const away = (a || '').trim()
+                            if (!home || !away) return null
+                            return (
+                              <AddToPicksButton
+                                homeTeam={home}
+                                awayTeam={away}
+                                matchDate={day.date}
+                                matchTime={p.time}
+                                sport={p.sport}
+                                league={p.league}
+                                selection={p.pick}
+                                odds={p.odds2 ?? p.odds ?? 1.85}
+                                notes={`Top Pick${p.grade ? ` Grade ${p.grade}` : ''}`}
+                                compact
+                              />
+                            )
+                          })()}
                           <TopPickDetails pick={p} />
                         </li>
                       ))}

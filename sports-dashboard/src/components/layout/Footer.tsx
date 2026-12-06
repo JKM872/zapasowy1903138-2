@@ -27,8 +27,9 @@ export function Footer() {
         </p>
         <RiskDisclaimer compact className="max-w-3xl" />
         <p className="max-w-3xl leading-relaxed" data-testid="media-credits">
-          Logos via TheSportsDB; photos via Wikimedia Commons under their licenses
-          (author and license on each photo&apos;s info icon); trademarks belong to their owners.
+          Team badges and athlete photos are sourced from public sports media libraries under their respective
+          licenses (author and license shown on each photo&apos;s info icon); trademarks belong to their owners.
+          By accessing or using Pickly, you automatically accept our Terms of Service and Privacy Policy.
         </p>
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2 pt-1">
           <Link href="/analysis" className="transition-colors hover:text-foreground">

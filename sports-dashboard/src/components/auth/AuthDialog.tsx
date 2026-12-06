@@ -4,6 +4,7 @@
 'use client'
 
 import { useState } from 'react'
+import Link from 'next/link'
 import { toast } from 'sonner'
 import {
   Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription,
@@ -160,6 +161,12 @@ export function AuthDialog({ open, onOpenChange }: Props) {
             {loading && <Loader2 className="h-4 w-4 animate-spin mr-2" />}
             {mode === 'login' ? 'Sign in' : 'Sign up'}
           </Button>
+
+          <p className="text-[11px] text-center text-muted-foreground leading-relaxed">
+            By continuing, you automatically accept our{' '}
+            <Link href="/terms" className="underline hover:text-foreground">Terms</Link> and{' '}
+            <Link href="/privacy" className="underline hover:text-foreground">Privacy Policy</Link>.
+          </p>
 
           <p className="text-xs text-center text-muted-foreground">
             {mode === 'login' ? (

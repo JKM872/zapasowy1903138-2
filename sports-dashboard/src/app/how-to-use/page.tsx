@@ -130,9 +130,9 @@ export default function HowToUsePage() {
 
       <h2 id="credits">Image credits</h2>
       <p>
-        Logos via TheSportsDB; photos via Wikimedia Commons under their licenses. The info badge on a photo shows
-        its author and license. Trademarks belong to their owners. Where no free image exists we show the team&apos;s
-        or player&apos;s initials.
+        Team badges and athlete photos are sourced from public sports media libraries under their respective
+        licenses. The info badge on a photo shows its author and license. Trademarks belong to their owners.
+        Where no free image exists we show the team&apos;s or player&apos;s initials.
       </p>
     </LegalPage>
   )

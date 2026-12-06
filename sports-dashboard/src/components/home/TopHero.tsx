@@ -17,6 +17,8 @@ import { SportIcon } from '@/components/shared/SportIcon'
 import { LocalTime } from '@/components/shared/LocalTime'
 import { useOddsFormat } from '@/store/oddsFormatStore'
 import { getTopPicks, topTodayLine, type TopPick } from '@/lib/api'
+import { EntityAvatar } from '@/components/match/SideAvatar'
+import { AddToPicksButton } from '@/components/shared/AddToPicksButton'
 
 function splitMatch(match: string): [string, string] {
   const [h, a] = match.split(/\s+vs\.?\s+/i)
@@ -27,6 +29,7 @@ function PickCard({ p }: { p: TopPick }) {
   const { fmtOdds } = useOddsFormat()
   const [home, away] = splitMatch(p.match)
   const st = p.result?.status
+  const pickOdds = p.oddsMarket === '2way_equiv' && p.odds2 ? p.odds2 : p.odds
   return (
     <div className="flex min-w-[240px] max-w-[290px] flex-1 flex-col gap-2 rounded-lg border border-border bg-card p-3">
       <div className="flex items-center justify-between gap-2 text-[11px] text-muted-foreground">
@@ -39,28 +42,49 @@ function PickCard({ p }: { p: TopPick }) {
         </span>
         <LocalTime date={p.date} time={p.time} iso={p.kickoffUtc} className="shrink-0" />
       </div>
-      <div className="truncate text-sm font-semibold leading-snug" title={`${home} – ${away}`}>
-        {home} <span className="font-normal text-muted-foreground">–</span> {away}
+      <div className="flex items-center gap-1.5 truncate text-sm font-semibold leading-snug" title={`${home} – ${away}`}>
+        <EntityAvatar name={home} sport={p.sport} media={p.homeMedia} size="xs" />
+        <span className="truncate">{home}</span>
+        <span className="font-normal text-muted-foreground">–</span>
+        {away && <EntityAvatar name={away} sport={p.sport} media={p.awayMedia} size="xs" />}
+        <span className="truncate">{away}</span>
       </div>
       <div className="mt-auto flex items-center justify-between gap-2">
         <span className="min-w-0 truncate text-xs text-muted-foreground" title={p.pick}>
           Pick: <b className="text-foreground">{p.pick}</b>
         </span>
         <span className="shrink-0 rounded-md bg-primary/15 px-2 py-0.5 text-xs font-bold tabular-nums text-primary">
-          {p.oddsMarket === '2way_equiv' && p.odds2 ? fmtOdds(p.odds2) : p.odds ? fmtOdds(p.odds) : '—'}
+          {pickOdds ? fmtOdds(pickOdds) : '—'}
           {p.oddsMarket === '2way_equiv' && p.odds2 && <span className="ml-1 text-[10px] font-normal">OT</span>}
         </span>
       </div>
-      {st === 'won' && (
-        <span className="flex items-center gap-1 text-xs font-medium text-emerald-500">
-          <CheckCircle2 className="h-3.5 w-3.5 shrink-0" /> Won {p.result?.score}
-        </span>
-      )}
-      {(st === 'lost' || st === 'draw') && (
-        <span className="flex items-center gap-1 text-xs font-medium text-rose-500">
-          <XCircle className="h-3.5 w-3.5 shrink-0" /> Lost {p.result?.score}
-        </span>
-      )}
+      <div className="flex items-center justify-between gap-2">
+        {st === 'won' && (
+          <span className="flex items-center gap-1 text-xs font-medium text-emerald-500">
+            <CheckCircle2 className="h-3.5 w-3.5 shrink-0" /> Won {p.result?.score}
+          </span>
+        )}
+        {(st === 'lost' || st === 'draw') && (
+          <span className="flex items-center gap-1 text-xs font-medium text-rose-500">
+            <XCircle className="h-3.5 w-3.5 shrink-0" /> Lost {p.result?.score}
+          </span>
+        )}
+        {!st && away && p.pick && (
+          <AddToPicksButton
+            homeTeam={home}
+            awayTeam={away}
+            matchDate={p.date}
+            matchTime={p.time}
+            sport={p.sport}
+            league={p.league}
+            selection={p.pick}
+            odds={pickOdds ?? 1.85}
+            notes="Top Pick"
+            compact
+            className="ml-auto"
+          />
+        )}
+      </div>
     </div>
   )
 }
@@ -99,10 +123,14 @@ export function TopHero() {
                     {lockedToday} today
                   </span>
                 )}
-                {data.isSubscriber && openToday.length > 0 && (
-                  <span className="inline-flex items-center gap-1 rounded-full bg-primary/15 px-2 py-0.5 text-[11px] font-semibold text-primary">
-                    {openToday.length} live today
-                  </span>
+                {data.isSubscriber && (
+                  <Link
+                    href="/pricing"
+                    className="inline-flex items-center gap-1 rounded-full border border-amber-400/50 bg-gradient-to-r from-amber-500/20 to-emerald-500/20 px-2.5 py-0.5 text-[11px] font-bold text-amber-300 shadow-2xs"
+                  >
+                    <Crown className="h-3 w-3 text-amber-400" />
+                    Pro Unlocked{openToday.length > 0 ? ` · ${openToday.length} live today` : ''}
+                  </Link>
                 )}
               </div>
               <p className="hidden text-xs text-muted-foreground md:block">

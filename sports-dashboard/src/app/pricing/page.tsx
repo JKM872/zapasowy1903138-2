@@ -35,6 +35,7 @@ import { cn } from '@/lib/utils'
 import { AuthDialog } from '@/components/auth/AuthDialog'
 import { useAuthStore } from '@/store/authStore'
 import { useSubscription } from '@/hooks/useSubscription'
+import { ProWelcomeModal } from '@/components/pricing/ProWelcomeModal'
 import * as api from '@/lib/api'
 
 type DisplayCurrency = 'USD' | 'EUR' | 'GBP' | 'PLN' | 'JPY' | 'SGD' | 'HKD'
@@ -88,7 +89,7 @@ const MONTHLY_FEATURES = [
   'Pay 34% less than weekly ($4.61/wk vs $6.99/wk)',
   'Save over $10 every month vs weekly billing',
   'Full coverage across all 9 tracked sports (Europe, Asia & Americas)',
-  'Switch plans or cancel anytime in Stripe Portal',
+  'Switch plans or cancel anytime in Billing Portal',
 ]
 
 const COMPARISON_ROWS: { feature: string; free: string; pro: string; proHighlight?: boolean }[] = [
@@ -96,7 +97,7 @@ const COMPARISON_ROWS: { feature: string; free: string; pro: string; proHighligh
   { feature: 'Top Picks — Grade A before kick-off', free: 'Settled history only', pro: 'Live before kick-off + stake % & floor odds', proHighlight: true },
   { feature: 'Lines & Totals (O/U, BTTS, Sets O/U)', free: 'Grade B/C + 3-row preview', pro: 'Grade A + full 10-match & H2H hit tables', proHighlight: true },
   { feature: 'Dropping Odds & Smart Money (≥10% drops)', free: 'Standard drops & history', pro: 'Live 3h Smart Money alerts + Pickly overlap', proHighlight: true },
-  { feature: 'AI Decision Manager (Gemini 4 / Decision 1)', free: 'Headline verdict preview', pro: 'Full reasoning, trap-risk & conviction score', proHighlight: true },
+  { feature: 'AI Decision Manager (Deep Analysis)', free: 'Headline verdict preview', pro: 'Full reasoning, trap-risk & conviction score', proHighlight: true },
   { feature: 'Saved Matches (Watchlist) & My Picks', free: 'Included + auto-settlement', pro: 'Unlimited + full coupon ROI analytics' },
   { feature: 'Weekend Slip & Fan Favourites', free: 'Public settled archive', pro: 'Live weekend coupon before kick-off', proHighlight: true },
   { feature: 'AI Newsroom match previews (/analysis)', free: '100% Free', pro: '100% Free + unlocked Grade A boxes' },
@@ -105,15 +106,15 @@ const COMPARISON_ROWS: { feature: string; free: string; pro: string; proHighligh
 const FAQ_ITEMS = [
   {
     q: 'Can I cancel right after trying it for a week or month?',
-    a: 'Yes. Every subscription includes 1-click self-service cancellation inside the Stripe Customer Portal right from this page. No emails, no retention hoops, and you keep full Pro access until the end of your paid period.',
+    a: 'Yes. Every subscription includes 1-click self-service cancellation inside the Billing Portal right from this page. No emails, no retention hoops, and you keep full Pro access until the end of your paid period.',
   },
   {
     q: 'How do I know the Grade A record is real before paying?',
-    a: 'Every single Grade A pick is timestamped before kick-off and stays permanently on our public Top Picks page with its opening odds, Pinnacle closing line (CLV), and official settlement — wins, losses, and withdrawals alike.',
+    a: 'Every single Grade A pick is timestamped before kick-off and stays permanently on our public Top Picks page with its opening odds, sharp closing line (CLV), and official settlement — wins, losses, and withdrawals alike.',
   },
   {
     q: 'What unlocks immediately after payment?',
-    a: 'Within seconds of Stripe checkout, your account unlocks all live Grade A picks on Top Picks and Lines & Totals, full 10-match + H2H line-coverage tables, live Smart Money Dropping Odds alerts, full AI Decision Manager reasoning, and the Weekend Slip.',
+    a: 'Within seconds of completing checkout, your account unlocks all live Grade A picks on Top Picks and Lines & Totals, full 10-match + H2H line-coverage tables, live Smart Money Dropping Odds alerts, full AI Decision Manager reasoning, and the Weekend Slip.',
   },
   {
     q: 'Why a 3-Month Season Pass instead of a 12-month lock-in?',
@@ -121,7 +122,7 @@ const FAQ_ITEMS = [
   },
   {
     q: 'Is Pickly available in Europe and Asia?',
-    a: 'Yes — Pickly covers 9 sports across Europe, Asia, the UK, and the Americas, automatically converts all kickoff times into your local browser timezone, supports all 5 global odds formats (DEC, HK, MY, UK, US), and Stripe Checkout accepts cards, Apple Pay, Google Pay, and local payment methods from 135+ currencies.',
+    a: 'Yes — Pickly covers 9 sports across Europe, Asia, the UK, and the Americas, automatically converts all kickoff times into your local browser timezone, supports all 5 global odds formats (DEC, HK, MY, UK, US), and checkout accepts cards, Apple Pay, Google Pay, Link, Revolut Pay, Klarna, BLIK and local payment methods across 135+ currencies.',
   },
 ]
 
@@ -140,6 +141,7 @@ function PricingContent() {
   const user = useAuthStore((s) => s.user)
   const { isSubscriber, currentPeriodEnd, refetch } = useSubscription()
   const [authOpen, setAuthOpen] = useState(false)
+  const [welcomeOpen, setWelcomeOpen] = useState(false)
   const [loadingPlan, setLoadingPlan] = useState<'weekly' | 'monthly' | 'quarterly' | 'portal' | null>(null)
   const [openFaq, setOpenFaq] = useState<number | null>(0)
   const [currency, setCurrency] = useState<DisplayCurrency>('USD')
@@ -158,25 +160,19 @@ function PricingContent() {
   const gradeAHit = gradeA?.hitRate != null ? `${gradeA.hitRate.toFixed(1)}%` : '62%+'
   const settledTotal = allTop?.settled ? `${allTop.settled.toLocaleString('en-GB')}+` : '700+'
 
-  // Handle Stripe redirect result
+  // Handle checkout redirect result
   useEffect(() => {
     if (searchParams.get('success')) {
+      setWelcomeOpen(true)
       let cancelled = false
       const syncNow = async () => {
         try {
           const fresh = await api.getSubscriptionStatus(true)
           if (!cancelled) {
             queryClient.setQueryData(['subscription', user?.id ?? 'anon'], fresh)
-            toast.success(
-              fresh.active
-                ? 'Welcome to Pickly Pro! All Grade A picks & Smart Money alerts are unlocked.'
-                : 'Payment received. Activating Pickly Pro access…',
-            )
           }
         } catch {
-          if (!cancelled) {
-            toast.success('Payment completed. Refreshing your subscription…')
-          }
+          // ProWelcomeModal stays visible while status refreshes
         }
         if (!cancelled) {
           queryClient.invalidateQueries({ queryKey: ['subscription'] })
@@ -220,7 +216,7 @@ function PricingContent() {
     } catch (err) {
       const raw = err instanceof Error ? err.message : ''
       if (raw.includes('503') || raw.toLowerCase().includes('not configured')) {
-        toast.error('Stripe checkout is being finalized on the server. Please try again shortly.')
+        toast.error('Checkout is being finalized on the server. Please try again shortly.')
       } else if (raw.includes('401')) {
         toast.error('Your session expired. Please sign in again.')
         setAuthOpen(true)
@@ -309,7 +305,47 @@ function PricingContent() {
           </div>
         </div>
 
-        {/* Global currency reference selector (visual estimator only — Stripe handles local conversion) */}
+        {isSubscriber && (
+          <div className="rounded-2xl border border-emerald-500/45 bg-gradient-to-r from-emerald-500/15 via-card to-amber-500/10 p-5 shadow-lg shadow-emerald-500/10">
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <div className="space-y-1">
+                <div className="flex items-center gap-2">
+                  <Crown className="h-5 w-5 text-amber-400" />
+                  <span className="text-base font-extrabold tracking-tight text-foreground">
+                    Pickly Pro is Active on Your Account
+                  </span>
+                </div>
+                <p className="text-xs text-muted-foreground">
+                  All Grade A picks, Smart Money alerts, full 10-match tables, and Weekend Slips are unlocked
+                  {currentPeriodEnd ? ` · renews ${new Date(currentPeriodEnd).toLocaleDateString('en-GB')}` : ''}.
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center gap-2">
+                <Button asChild size="sm" className="h-8 text-xs font-semibold">
+                  <Link href="/top">Grade A Picks</Link>
+                </Button>
+                <Button asChild size="sm" variant="outline" className="h-8 text-xs">
+                  <Link href="/dropping-odds">Smart Money</Link>
+                </Button>
+                <Button asChild size="sm" variant="outline" className="h-8 text-xs">
+                  <Link href="/totals">Lines &amp; Totals</Link>
+                </Button>
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="ghost"
+                  className="h-8 text-xs"
+                  onClick={handleManage}
+                  disabled={loadingPlan !== null}
+                >
+                  Manage Plan
+                </Button>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Global currency reference selector (visual estimator only — checkout handles local conversion) */}
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border/70 bg-card/60 px-4 py-2.5 text-xs">
           <div className="flex flex-wrap items-center gap-2">
             <span className="inline-flex items-center gap-1.5 font-medium text-muted-foreground">
@@ -337,7 +373,7 @@ function PricingContent() {
             </div>
           </div>
           <span className="text-[11px] text-muted-foreground">
-            Europe, Asia, UK &amp; Americas · 135+ currencies accepted via Stripe, Apple Pay &amp; Google Pay
+            Europe, Asia, UK &amp; Americas · 135+ currencies accepted via Card, Apple Pay, Google Pay &amp; Link
           </span>
         </div>
 
@@ -365,7 +401,7 @@ function PricingContent() {
                 </div>
                 {formatLocalApprox(6.99, currency) && (
                   <p className="mt-1 text-xs font-mono font-medium text-emerald-400">
-                    {formatLocalApprox(6.99, currency)}/wk · billed in USD via Stripe
+                    {formatLocalApprox(6.99, currency)}/wk · billed in USD
                   </p>
                 )}
                 <p className="mt-1.5 text-xs text-muted-foreground">
@@ -399,7 +435,7 @@ function PricingContent() {
                     disabled={loadingPlan !== null}
                   >
                     {loadingPlan === 'portal' && <Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" />}
-                    Manage or cancel in Stripe
+                    Manage or cancel subscription
                   </Button>
                 </div>
               ) : (
@@ -468,7 +504,7 @@ function PricingContent() {
                 </p>
                 {formatLocalApprox(44.99, currency) && (
                   <p className="mt-1 text-xs font-mono font-medium text-foreground/85">
-                    {formatLocalApprox(44.99, currency)} / 3 months · billed in USD via Stripe
+                    {formatLocalApprox(44.99, currency)} / 3 months · billed in USD
                   </p>
                 )}
               </div>
@@ -513,7 +549,9 @@ function PricingContent() {
                     <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
                   </Button>
                   <p className="text-center text-[11px] text-muted-foreground">
-                    Instant unlock via Stripe · Cancel anytime in 1 click
+                    Instant unlock · Cancel anytime in 1 click ·{' '}
+                    <Link href="/terms" className="underline hover:text-foreground">Terms</Link> &amp;{' '}
+                    <Link href="/privacy" className="underline hover:text-foreground">Privacy</Link> auto-accepted
                   </p>
                 </>
               )}
@@ -543,7 +581,7 @@ function PricingContent() {
                 </div>
                 {formatLocalApprox(19.99, currency) && (
                   <p className="mt-1 text-xs font-mono font-medium text-emerald-400">
-                    {formatLocalApprox(19.99, currency)}/mo · billed in USD via Stripe
+                    {formatLocalApprox(19.99, currency)}/mo · billed in USD
                   </p>
                 )}
                 <p className="mt-1.5 text-xs font-medium text-emerald-400">
@@ -643,14 +681,14 @@ function PricingContent() {
                 <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-sky-500/15 text-sky-400">
                   <Layers className="h-4 w-4" />
                 </span>
-                <Badge variant="outline" className="border-sky-500/30 bg-sky-500/10 text-sky-400 text-[10px]">
-                  Pinnacle Lines
+                  <Badge variant="outline" className="border-sky-500/30 bg-sky-500/10 text-sky-400 text-[10px]">
+                  Sharp Market Lines
                 </Badge>
               </div>
               <div>
                 <h3 className="font-bold text-base">Full 10-Match &amp; H2H Hit Tables</h3>
                 <p className="mt-1 text-xs text-muted-foreground leading-relaxed">
-                  Inspect every Over/Under, BTTS, and Sets O/U line anchored to real Pinnacle prices,
+                  Inspect every Over/Under, BTTS, and Sets O/U line anchored to benchmark market prices,
                   with complete 10-game home, away, and head-to-head HIT/MISS breakdowns.
                 </p>
               </div>
@@ -674,7 +712,7 @@ function PricingContent() {
                 <h3 className="font-bold text-base">Smart Money &amp; AI Decision Manager</h3>
                 <p className="mt-1 text-xs text-muted-foreground leading-relaxed">
                   Catch sharp ≥10% market drops as money comes in, see when our model agrees with the move,
-                  and read full Gemini 4 / Decision 1 trap-risk breakdowns.
+                  and read full AI Decision Manager trap-risk breakdowns.
                 </p>
               </div>
               <div className="rounded-lg border border-amber-500/20 bg-amber-500/[0.05] px-3 py-2 font-mono text-[11px] flex items-center justify-between">
@@ -765,13 +803,21 @@ function PricingContent() {
           <ShieldCheck className="h-5 w-5 text-emerald-500 shrink-0" />
           <p className="leading-relaxed">
             <strong className="text-foreground">100% transparent record:</strong> Every Grade A selection
-            is archived publicly after kick-off with its opening odds, Pinnacle closing line (CLV), and official
-            settlement. Secure payments via Stripe; cancel anytime from your account. Pickly provides statistical
-            analysis only and does not accept bets. 18+ only.
+            is archived publicly after kick-off with its opening odds, closing market line (CLV), and official
+            settlement. Encrypted checkout with instant cancellation from your account; subscribing automatically
+            accepts our <Link href="/terms" className="underline hover:text-foreground">Terms</Link> and{' '}
+            <Link href="/privacy" className="underline hover:text-foreground">Privacy Policy</Link>. Pickly provides
+            statistical analysis only and does not accept bets. 18+ only.
           </p>
         </div>
 
         <AuthDialog open={authOpen} onOpenChange={setAuthOpen} />
+        <ProWelcomeModal
+          open={welcomeOpen}
+          onOpenChange={setWelcomeOpen}
+          isActive={isSubscriber}
+          currentPeriodEnd={currentPeriodEnd}
+        />
       </div>
     </div>
   )

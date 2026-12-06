@@ -10,6 +10,7 @@ import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import { addComment, deleteComment, getComments, type MatchComment } from '@/lib/api'
 import { useAuthStore } from '@/store/authStore'
+import { AuthDialog } from '@/components/auth/AuthDialog'
 
 const MAX_LEN = 1000
 
@@ -26,6 +27,7 @@ export function MatchComments({ matchId }: Props) {
   const user = useAuthStore(s => s.user)
   const queryClient = useQueryClient()
   const [draft, setDraft] = useState('')
+  const [authOpen, setAuthOpen] = useState(false)
 
   const key = ['comments', String(matchId)]
   const { data, isLoading, isError } = useQuery({
@@ -130,11 +132,17 @@ export function MatchComments({ matchId }: Props) {
             )}
           </div>
         ) : (
-          <p className="text-xs text-muted-foreground">
-            Sign in to comment.
-          </p>
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-dashed border-border/80 bg-muted/20 px-3 py-2">
+            <span className="text-xs text-muted-foreground">
+              Sign in to share team news, injuries, or your view on this match.
+            </span>
+            <Button type="button" size="sm" variant="outline" className="h-7 px-2.5 text-xs" onClick={() => setAuthOpen(true)}>
+              Sign in to comment
+            </Button>
+          </div>
         )
       )}
+      <AuthDialog open={authOpen} onOpenChange={setAuthOpen} />
 
       {/* Thread */}
       {!isLoading && comments.length === 0 && data?.available && (

@@ -3,7 +3,7 @@
 // ============================================================================
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import {
   Plus, Trash2, TrendingUp, TrendingDown, Minus, Loader2, AlertCircle,
   LogIn, Target, Check, X, Ban, RefreshCw, Calculator, CheckCircle2,
@@ -28,6 +28,7 @@ import {
 import { useAuthStore } from '@/store/authStore'
 import { useOddsFormat } from '@/store/oddsFormatStore'
 import { AuthDialog } from '@/components/auth/AuthDialog'
+import { EntityAvatar } from '@/components/match/SideAvatar'
 import type { ApiBet } from '@/lib/api'
 
 const BET_STATUS_LABELS: Record<string, string> = {
@@ -70,6 +71,20 @@ export default function MyBetsPage() {
   const [settlingId, setSettlingId] = useState<number | null>(null)
 
   const bets = data?.bets ?? []
+  const autoSettledOnce = useRef(false)
+  useEffect(() => {
+    if (!user || autoSettledOnce.current || autoSettleMut.isPending) return
+    if (bets.some((b) => b.status === 'pending')) {
+      autoSettledOnce.current = true
+      autoSettleMut.mutate(undefined, {
+        onSuccess: (res) => {
+          if (res.settled > 0) {
+            toast.success(`Auto-settled ${res.settled} pick${res.settled === 1 ? '' : 's'} from final scores`)
+          }
+        },
+      })
+    }
+  }, [user, bets, autoSettleMut])
   const filteredBets = statusFilter === 'all'
     ? bets
     : bets.filter((b) => b.status === statusFilter)
@@ -519,9 +534,11 @@ export default function MyBetsPage() {
                     {/* Details */}
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-2 flex-wrap">
+                        <EntityAvatar name={bet.home_team} sport={bet.sport} media={bet.homeMedia} size="xs" />
                         <p className="font-medium text-sm truncate">
                           {bet.home_team} vs {bet.away_team}
                         </p>
+                        <EntityAvatar name={bet.away_team} sport={bet.sport} media={bet.awayMedia} size="xs" />
                         {hasScore && (
                           <Badge variant="secondary" className="text-[10px] py-0 h-5 font-mono">
                             FT {bet.home_score}–{bet.away_score}

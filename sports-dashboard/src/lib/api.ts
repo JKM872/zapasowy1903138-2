@@ -122,6 +122,8 @@ export interface ApiBet {
   profit?: number | null
   notes?: string
   created_at: string
+  homeMedia?: MediaInfo | null
+  awayMedia?: MediaInfo | null
 }
 
 export interface ApiBetStats {

@@ -13,61 +13,63 @@ export default function PrivacyPage() {
     <LegalPage title="Privacy Policy" updated="6 December 2026">
       <h2>1. Controller</h2>
       <p>
-        The controller of your personal data is Pickly (Poland). Contact for all privacy matters:{' '}
+        The controller of your personal data is Pickly (Poland). By accessing or using Pickly, you automatically accept
+        this Privacy Policy and our Terms of Service. Contact for all privacy matters:{' '}
         <a href="mailto:pickly.support@gmail.com">pickly.support@gmail.com</a>.
       </p>
 
       <h2>2. What data we process and why</h2>
       <ul>
         <li>
-          <strong>Account (Supabase)</strong> – e-mail address, hashed password or Google account identifier,
-          name and profile picture provided by Google if you sign in with Google, account creation and login
-          times. Purpose: creating and running your account. Legal basis: performance of a contract (Art. 6(1)(b)
-          GDPR).
+          <strong>Account &amp; authentication</strong> – e-mail address, hashed password or third-party single sign-on
+          identifier, display name and profile avatar provided by your sign-in provider if you choose social login,
+          plus account creation and login timestamps. Purpose: creating and running your account. Legal basis:
+          performance of a contract (Art. 6(1)(b) GDPR).
         </li>
         <li>
-          <strong>Your saved picks and settings</strong> – picks you save in &quot;My bets&quot; and your preferences.
+          <strong>Your saved picks and settings</strong> – picks you save in &quot;My Picks&quot; and your preferences.
           Purpose: providing the feature. Basis: contract.
         </li>
         <li>
-          <strong>Payments (Stripe)</strong> – Stripe customer ID, subscription status and period, and the e-mail
-          used at checkout. Card details are entered on Stripe&apos;s page and handled by Stripe; we never receive
-          your full card number. Purpose: billing and access to Premium. Basis: contract and legal obligations
-          for accounting (Art. 6(1)(c)).
+          <strong>Payments &amp; billing</strong> – payment customer identifier, subscription status and billing period,
+          and checkout e-mail. Card or wallet details are entered directly on our payment processor&apos;s hosted
+          checkout and handled solely by that processor; we never receive your full card number. Purpose: billing and
+          access to Premium. Basis: contract and legal obligations for accounting (Art. 6(1)(c)).
         </li>
         <li>
-          <strong>Technical logs</strong> – our hosting providers record IP address, browser and request data in
+          <strong>Technical logs</strong> – our hosting infrastructure records IP address, browser and request data in
           server logs for security and troubleshooting. Basis: legitimate interest (Art. 6(1)(f)).
         </li>
       </ul>
       <p>
-        We use privacy-friendly, cookieless Vercel Web Analytics to measure aggregate page views and plan clicks.
+        We use privacy-friendly, cookieless web analytics to measure aggregate page views and plan clicks.
         We do <strong>not</strong> use advertising trackers, analytics cookies or profiling for marketing, and we
         do not sell your data.
       </p>
 
       <h2>3. Cookies and browser storage</h2>
       <p>
-        We only use storage that is strictly necessary for the service: the login session kept by Supabase in your
-        browser&apos;s local storage, and a local cache of team logos. Stripe sets its own cookies on its checkout
-        page for fraud prevention. Because no non-essential cookies are used, we do not show a consent banner. If
-        we ever add analytics or marketing tools we will ask for your consent first.
+        We only use storage that is strictly necessary for the service: the active login session kept in your
+        browser&apos;s local storage, and a local cache of team logos. Our payment processor sets its own strictly
+        necessary security cookies on its checkout page for fraud prevention. Because no non-essential cookies are
+        used, we do not show a consent banner. If we ever add optional analytics or marketing tools we will ask for
+        your consent first.
       </p>
 
       <h2>4. Processors and transfers</h2>
       <ul>
-        <li>Supabase (authentication and database)</li>
-        <li>Stripe (payments)</li>
-        <li>Vercel (website hosting and cookieless analytics) and Heroku / Salesforce (API hosting)</li>
-        <li>Google (only if you choose &quot;Continue with Google&quot;)</li>
+        <li>Authentication and cloud database infrastructure providers</li>
+        <li>Payment processing and billing infrastructure providers</li>
+        <li>Cloud web and API hosting infrastructure providers</li>
+        <li>Third-party single sign-on identity providers (only if you choose social sign-in)</li>
       </ul>
       <p>
-        Some of these providers process data outside the EU/EEA, e.g. in the United States. Such transfers rely on
+        Some service providers process data outside the EU/EEA, e.g. in the United States. Such transfers rely on
         the EU–US Data Privacy Framework or the European Commission&apos;s Standard Contractual Clauses.
       </p>
       <p>
-        Match pages may embed widgets from SofaScore. When those widgets load, SofaScore receives your IP address
-        and browser data under its own privacy policy.
+        Match pages may embed live statistics widgets from third-party sports data providers. When those widgets
+        load, the external widget provider receives your IP address and browser headers under its own privacy policy.
       </p>
 
       <h2>5. How long we keep data</h2>

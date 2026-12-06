@@ -8,6 +8,9 @@ import { outcomeProbability } from '@/lib/probability'
 export interface BasketItem {
   matchId: string
   label: string
+  homeTeam?: string
+  awayTeam?: string
+  date?: string
   league: string | null
   sport: string
   time: string
@@ -46,6 +49,9 @@ export const useBasketStore = create<BasketState>((set, get) => ({
     const item: BasketItem = {
       matchId: id,
       label: `${match.homeTeam} - ${match.awayTeam}`,
+      homeTeam: match.homeTeam,
+      awayTeam: match.awayTeam,
+      date: match.date,
       league: match.league,
       sport: match.sport,
       time: match.time,

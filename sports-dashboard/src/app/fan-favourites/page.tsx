@@ -22,6 +22,7 @@ import { getFanFavourites, teamHref, type FanLastMatch, type FanPick, type FanRe
 import { RiskDisclaimer } from '@/components/top/RiskDisclaimer'
 import { OddsMoveBadge, OddsMoveLine, TeamNewsBadge, TeamNewsLine } from '@/components/match/PickSignals'
 import { EntityAvatar } from '@/components/match/SideAvatar'
+import { AddToPicksButton } from '@/components/shared/AddToPicksButton'
 
 const SPORTS = ['football', 'basketball', 'hockey', 'tennis', 'volleyball', 'handball', 'baseball', 'rugby', 'table_tennis']
 const ALL = 'all'
@@ -224,6 +225,21 @@ function PickCard({ p }: { p: FanPick }) {
         {p.availability?.note && <span className="text-muted-foreground">{p.availability.note}</span>}
         <OddsMoveBadge move={p.oddsMove} />
         <TeamNewsBadge news={p.teamNews} />
+        {p.home && p.away && (
+          <AddToPicksButton
+            homeTeam={p.home}
+            awayTeam={p.away}
+            matchDate={p.date}
+            matchTime={p.time}
+            sport={p.sport}
+            league={p.league}
+            selection={p.side === 'home' ? '1' : p.side === 'away' ? '2' : (p.team || '1')}
+            odds={p.bestPrice?.price ?? sideOdds ?? 1.85}
+            notes="Fan Favourite"
+            compact
+            className="ml-auto"
+          />
+        )}
       </div>
       <OddsMoveLine move={p.oddsMove} />
       {p.teamNews && <TeamNewsLine news={p.teamNews} />}

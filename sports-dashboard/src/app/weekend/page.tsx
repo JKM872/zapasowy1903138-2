@@ -6,9 +6,11 @@
 // ============================================================================
 'use client'
 
+import { useState } from 'react'
 import Link from 'next/link'
 import { useQuery } from '@tanstack/react-query'
-import { CalendarDays, CheckCircle2, Circle, Crown, Loader2, Lock, MinusCircle, TriangleAlert, XCircle } from 'lucide-react'
+import { CalendarDays, Check, CheckCircle2, Circle, Crown, Loader2, Lock, MinusCircle, TicketPlus, TriangleAlert, XCircle } from 'lucide-react'
+import { toast } from 'sonner'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -21,6 +23,10 @@ import { useOddsFormat } from '@/store/oddsFormatStore'
 import { getWeekendSlip, type WeekendLeg, type WeekendSlip } from '@/lib/api'
 import { OddsMoveBadge, TeamNewsBadge } from '@/components/match/PickSignals'
 import { EntityAvatar } from '@/components/match/SideAvatar'
+import { AddToPicksButton, normalizePickSelection } from '@/components/shared/AddToPicksButton'
+import { useAuthStore } from '@/store/authStore'
+import { useCreateBet } from '@/hooks/useMatches'
+import { AuthDialog } from '@/components/auth/AuthDialog'
 
 function pct(v: number | null | undefined, signed = false) {
   if (v === null || v === undefined) return '—'
@@ -44,8 +50,8 @@ const SLIP_STATUS: Record<WeekendSlip['status'], { label: string; cls: string }>
 
 const BOOKMAKER_NAMES: Record<string, string> = {
   pinnacle: 'Pinnacle',
-  oddssafari: 'OddsSafari',
-  livesport: 'Livesport',
+  oddssafari: 'Market Feed',
+  livesport: 'Market Consensus',
   superbet: 'Superbet',
 }
 
@@ -113,6 +119,25 @@ function LegRow({ l }: { l: WeekendLeg }) {
             )}
           </div>
           <span className={cn('w-20 text-right text-xs font-medium', st.cls)}>{st.label}{l.score ? ` ${l.score}` : ''}</span>
+          {!l.locked && l.status !== 'withdrawn' && l.pick && (() => {
+            const [splitH, splitA] = (l.match || '').split(/\s+vs\.?\s+|\s+[–-]\s+/i)
+            const home = l.home || splitH || l.match
+            const away = l.away || splitA || ''
+            if (!home || !away) return null
+            return (
+              <AddToPicksButton
+                homeTeam={home}
+                awayTeam={away}
+                matchDate={l.date}
+                sport={l.sport}
+                league={l.league}
+                selection={l.pick}
+                odds={l.price ?? 1.85}
+                notes="Weekend Slip"
+                compact
+              />
+            )
+          })()}
         </>
       )}
     </div>
@@ -121,10 +146,57 @@ function LegRow({ l }: { l: WeekendLeg }) {
 
 function SlipCard({ s, stakePct }: { s: WeekendSlip; stakePct: number }) {
   const { fmtOdds } = useOddsFormat()
+  const user = useAuthStore((st) => st.user)
+  const createBet = useCreateBet()
+  const [authOpen, setAuthOpen] = useState(false)
+  const [addingAll, setAddingAll] = useState(false)
+  const [addedAll, setAddedAll] = useState(false)
+
   const st = SLIP_STATUS[s.status] ?? SLIP_STATUS.pending
   const live = s.legs.filter(l => l.status !== 'withdrawn').length
   const unlockedLegs = s.legs.filter(l => !l.locked)
   const lockedCount = s.legs.length - unlockedLegs.length
+  const pendingSaveable = unlockedLegs.filter(l => l.status === 'pending' && l.pick)
+
+  const handleAddAllLegs = async () => {
+    if (!user) {
+      setAuthOpen(true)
+      return
+    }
+    if (addingAll || pendingSaveable.length === 0) return
+    setAddingAll(true)
+    let okCount = 0
+    for (const l of pendingSaveable) {
+      const [splitH, splitA] = (l.match || '').split(/\s+vs\.?\s+|\s+[–-]\s+/i)
+      const home = (l.home || splitH || l.match || '').trim()
+      const away = (l.away || splitA || '').trim()
+      if (!home || !away || !l.pick) continue
+      try {
+        await createBet.mutateAsync({
+          home_team: home,
+          away_team: away,
+          match_date: l.date,
+          sport: l.sport,
+          league: l.league || undefined,
+          bet_selection: normalizePickSelection(l.pick, home, away),
+          odds_at_bet: l.price && l.price >= 1.01 ? l.price : 1.85,
+          stake: 10,
+          notes: `Weekend Slip ${s.id}`,
+        })
+        okCount += 1
+      } catch {
+        // continue remaining legs
+      }
+    }
+    setAddingAll(false)
+    if (okCount > 0) {
+      setAddedAll(true)
+      toast.success(`Added ${okCount} ${okCount === 1 ? 'leg' : 'legs'} to My Picks`)
+    } else {
+      toast.error('Could not add slip legs to My Picks')
+    }
+  }
+
   return (
     <Card>
       <CardHeader className="pb-2">
@@ -143,11 +215,25 @@ function SlipCard({ s, stakePct }: { s: WeekendSlip; stakePct: number }) {
               </span>
             )}
             <Badge variant="outline">Stake {stakePct}% bankroll</Badge>
+            {pendingSaveable.length > 0 && (
+              <Button
+                type="button"
+                size="sm"
+                variant={addedAll ? 'secondary' : 'outline'}
+                className="h-7 gap-1 px-2 text-xs"
+                disabled={addingAll}
+                onClick={handleAddAllLegs}
+              >
+                {addingAll ? <Loader2 className="h-3 w-3 animate-spin" /> : addedAll ? <Check className="h-3 w-3 text-emerald-500" /> : <TicketPlus className="h-3 w-3" />}
+                {addedAll ? 'All legs added' : 'Add all legs to My Picks'}
+              </Button>
+            )}
           </span>
         </CardTitle>
       </CardHeader>
       <CardContent className="space-y-2">
         {unlockedLegs.map(l => <LegRow key={l.id} l={l} />)}
+        <AuthDialog open={authOpen} onOpenChange={setAuthOpen} />
         {lockedCount > 0 && (
           <div className="flex items-center justify-between rounded-md border border-dashed border-amber-500/35 bg-amber-500/[0.04] px-3 py-2 text-xs text-muted-foreground">
             <span className="flex items-center gap-1.5">

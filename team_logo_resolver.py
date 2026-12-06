@@ -260,12 +260,22 @@ def _fresh(entry: Optional[Dict[str, Any]], now: float) -> bool:
     return bool(entry) and now - float(entry.get("ts") or 0) < _ttl(entry)
 
 
+def _normalize_media_url(url: Any) -> Any:
+    """Upgrade retired www.thesportsdb.com/images/... URLs to r2.thesportsdb.com."""
+    if isinstance(url, str) and url.startswith("https://www.thesportsdb.com/images/"):
+        return "https://r2.thesportsdb.com/images/" + url[len("https://www.thesportsdb.com/images/"):]
+    return url
+
+
 def _public(entry: Optional[Dict[str, Any]]) -> Optional[Dict[str, Any]]:
     """API shape of a cached hit, or None (miss, or host no longer allowed)."""
-    if not entry or not allowed_media_url(entry.get("url")):
+    if not entry:
+        return None
+    norm_url = _normalize_media_url(entry.get("url"))
+    if not allowed_media_url(norm_url):
         return None
     return {
-        "url": entry["url"],
+        "url": norm_url,
         "source": entry.get("source"),
         "license": entry.get("license"),
         "author": entry.get("author"),

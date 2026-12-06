@@ -33,7 +33,51 @@ RESULT_STORE_PATH = ROOT / 'outputs' / 'result_store.json'
 ALIASES_PATH = ROOT / 'outputs' / 'team_aliases.json'
 
 _OU_RE = re.compile(r'^(OVER|UNDER)\s+(\d+(?:\.\d+)?)(?:\s+sets?)?$', re.IGNORECASE)
+_OU_LOOSE_RE = re.compile(r'^(O|U|OVER|UNDER)\s*(\d+(?:\.\d+)?)(?:\s+(GOALS?|POINTS?|PTS|SETS?))?$', re.IGNORECASE)
 _FIXED_SELECTIONS = frozenset({'1', 'X', '2', '1X', 'X2', '12', 'BTTS YES', 'BTTS NO'})
+
+
+def normalize_bet_selection(
+    selection: Any,
+    home_team: str = '',
+    away_team: str = '',
+) -> str:
+    """Normalize UI / pick labels into canonical market selections."""
+    if not isinstance(selection, str):
+        return ''
+    raw = ' '.join(selection.strip().split())
+    if not raw:
+        return ''
+    up = raw.upper()
+
+    if home_team and up == ' '.join(home_team.strip().upper().split()):
+        return '1'
+    if away_team and up == ' '.join(away_team.strip().upper().split()):
+        return '2'
+
+    if up in ('1', 'HOME', 'H', 'HOME WIN'):
+        return '1'
+    if up in ('2', 'AWAY', 'A', 'AWAY WIN'):
+        return '2'
+    if up in ('X', 'DRAW', 'D'):
+        return 'X'
+    if up in ('1X', 'X2', '12'):
+        return up
+    if up in ('BTTS YES', 'BTTS', 'GG', 'YES'):
+        return 'BTTS YES'
+    if up in ('BTTS NO', 'NG', 'NO'):
+        return 'BTTS NO'
+
+    m = _OU_LOOSE_RE.match(up)
+    if m:
+        side = 'OVER' if m.group(1) in ('O', 'OVER') else 'UNDER'
+        line = m.group(2)
+        unit = (m.group(3) or '').upper()
+        if unit.startswith('SET'):
+            return f'{side} {line} SETS'
+        return f'{side} {line}'
+
+    return up
 
 
 def is_valid_bet_selection(selection: Any) -> bool:
