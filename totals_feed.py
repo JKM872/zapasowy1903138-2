@@ -168,6 +168,7 @@ def load_totals(
                 # teaser objects containing zero team names, picks, or odds.
                 can_unlock = (
                     remaining_free > 0
+                    and str(p.get('grade') or '').upper() != 'A'
                     and not p.get('vaultLocked')
                     and bool(p.get('home'))
                     and bool(p.get('away'))

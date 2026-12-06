@@ -15,7 +15,6 @@ const ROUTES: { path: string; freq: 'hourly' | 'daily' | 'monthly'; priority: nu
   { path: '/analysis', freq: 'hourly', priority: 0.9 },
   { path: '/pricing', freq: 'monthly', priority: 0.9 },
   { path: '/stats', freq: 'daily', priority: 0.7 },
-  { path: '/standings', freq: 'daily', priority: 0.7 },
   { path: '/leaderboard', freq: 'daily', priority: 0.6 },
   { path: '/team', freq: 'daily', priority: 0.4 },
   { path: '/how-to-use', freq: 'monthly', priority: 0.4 },

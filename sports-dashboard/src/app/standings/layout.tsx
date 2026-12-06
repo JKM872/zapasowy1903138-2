@@ -7,6 +7,7 @@ const DESCRIPTION =
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
+  robots: { index: false, follow: false },
   alternates: { canonical: '/standings' },
   openGraph: {
     url: '/standings',

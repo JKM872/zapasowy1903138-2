@@ -117,7 +117,7 @@ export function Header({
           </SelectTrigger>
           <SelectContent align="end" className="min-w-[235px]">
             {ODDS_FORMAT_OPTIONS.map((opt) => (
-              <SelectItem key={opt.id} value={opt.id}>
+              <SelectItem key={opt.id} value={opt.id} textValue={opt.short}>
                 <div className="flex w-full items-center justify-between gap-3 text-xs">
                   <span className="flex items-center gap-2">
                     <span className="inline-block w-7 font-mono font-bold text-primary">

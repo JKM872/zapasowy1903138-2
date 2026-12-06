@@ -22,13 +22,17 @@ import weekend_feed  # noqa: E402
 
 
 class TestServerSideGlassWall:
-    def test_top_feed_free_preview_3_masks_remainder_server_side(self, tmp_path):
+    def test_top_feed_free_preview_3_masks_all_grade_a_and_excess_bc(self, tmp_path):
         res = tmp_path / 'results'
         res.mkdir()
         picks = [
+            {'match': f'GradeAHome{i} vs GradeAAway{i}', 'pick': f'GradeAHome{i}', 'odds': 2.0 + i * 0.1,
+             'sport': 'football', 'time': '18:00', 'grade': 'A', 'league': f'League A{i}'}
+            for i in range(2)
+        ] + [
             {'match': f'Home{i} vs Away{i}', 'pick': f'Home{i}', 'odds': 2.0 + i * 0.1,
-             'sport': 'football', 'time': '18:00', 'grade': 'A', 'league': f'League {i}'}
-            for i in range(6)
+             'sport': 'football', 'time': '18:00', 'grade': 'B', 'league': f'League {i}'}
+            for i in range(5)
         ]
         (res / 'top_2026-12-05.json').write_text(json.dumps(picks), encoding='utf-8')
         sp = tmp_path / 'store.json'
@@ -38,32 +42,45 @@ class TestServerSideGlassWall:
         guest = top_feed.load_top(str(res), str(sp), is_subscriber=False, remote=False, free_preview=3)
         day = guest['days'][0]
         assert len(day['picks']) == 3
-        assert day['locked'] == 3
+        assert all(p['grade'] == 'B' for p in day['picks'])
+        assert day['locked'] == 4
         assert guest['freePreviewCount'] == 3
-        assert guest['totalLockedCount'] == 3
+        assert guest['totalLockedCount'] == 4
         previews = day['lockedPreviews']
-        assert len(previews) == 3
-        raw_preview_str = json.dumps(previews)
-        for i in range(3, 6):
+        assert len(previews) == 4
+        raw_preview_str = json.dumps(previews) + json.dumps(day['picks'])
+        for i in range(2):
+            assert f'GradeAHome{i}' not in raw_preview_str
+            assert f'GradeAAway{i}' not in raw_preview_str
+        for i in range(3, 5):
             assert f'Home{i}' not in raw_preview_str
             assert f'Away{i}' not in raw_preview_str
         for lp in previews:
             assert lp['locked'] is True
             assert lp['sport'] == 'football'
-            assert lp['grade'] == 'A'
             assert 'match' not in lp and 'pick' not in lp
 
-    def test_totals_feed_free_preview_3_unlocks_top3_and_masks_rest(self, tmp_path, monkeypatch):
+    def test_totals_feed_free_preview_3_unlocks_top3_bc_and_masks_all_grade_a(self, tmp_path, monkeypatch):
         monkeypatch.delenv('PICKLY_DATA_KEY', raising=False)
         out = tmp_path / 'outputs'
         out.mkdir()
         picks = [
             {
+                'id': f'tot-a-{i}', 'date': '2026-12-05', 'sport': 'football', 'league': f'PL A{i}',
+                'time': '19:00', 'kickoff': '2026-12-05T18:00:00Z',
+                'home': f'SecretAHome{i}', 'away': f'SecretAAway{i}',
+                'market': 'over_under', 'line': 2.5, 'side': 'OVER',
+                'pickLabel': 'Over 2.5', 'odds': 1.95, 'edgePct': 9.5, 'grade': 'A',
+                'bookmaker': 'pinnacle', 'result': None,
+            }
+            for i in range(2)
+        ] + [
+            {
                 'id': f'tot-{i}', 'date': '2026-12-05', 'sport': 'football', 'league': f'PL {i}',
                 'time': '19:00', 'kickoff': '2026-12-05T18:00:00Z',
                 'home': f'SecretHome{i}', 'away': f'SecretAway{i}',
                 'market': 'over_under', 'line': 2.5, 'side': 'OVER',
-                'pickLabel': 'Over 2.5', 'odds': 1.95, 'edgePct': 9.0 - i, 'grade': 'A',
+                'pickLabel': 'Over 2.5', 'odds': 1.95, 'edgePct': 9.0 - i, 'grade': 'B',
                 'bookmaker': 'pinnacle', 'result': None,
             }
             for i in range(5)
@@ -77,19 +94,23 @@ class TestServerSideGlassWall:
 
         guest = totals_feed.load_totals(is_subscriber=False, path=p, free_preview=3)
         res_picks = guest['days'][0]['picks']
-        assert sum(1 for x in res_picks if not x['locked']) == 3
-        assert sum(1 for x in res_picks if x['locked']) == 2
+        unlocked = [x for x in res_picks if not x['locked']]
+        locked = [x for x in res_picks if x['locked']]
+        assert len(unlocked) == 3
+        assert all(x['grade'] == 'B' for x in unlocked)
+        assert len(locked) == 4
         assert guest['freePreviewCount'] == 3
-        assert guest['totalLockedCount'] == 2
-        for masked in res_picks[3:]:
+        assert guest['totalLockedCount'] == 4
+        for masked in locked:
             assert masked['locked'] is True
             assert masked['kickoff_utc'] == '2026-12-05T18:00:00Z'
             for forbidden in ('home', 'away', 'match', 'pickLabel', 'side', 'odds', 'stats'):
                 assert forbidden not in masked
-        blob = json.dumps(res_picks[3:])
+        blob = json.dumps(locked) + json.dumps(unlocked)
+        assert 'SecretAHome0' not in blob and 'SecretAHome1' not in blob
         assert 'SecretHome3' not in blob and 'SecretAway4' not in blob
 
-    def test_weekend_feed_free_preview_3_unlocks_3_legs_and_masks_rest(self, tmp_path):
+    def test_weekend_feed_free_preview_3_unlocks_3_bc_legs_and_masks_all_grade_a(self, tmp_path):
         res = tmp_path / 'results'
         res.mkdir()
         now = datetime(2026, 12, 5, 10, 0, tzinfo=timezone.utc)
@@ -97,11 +118,20 @@ class TestServerSideGlassWall:
             'id': 'S1', 'status': 'pending', 'combinedOdds': 6.0,
             'legs': [
                 {
+                    'id': f'LA{i}', 'sport': 'football', 'league': 'PL', 'date': '2026-12-06',
+                    'kickoff': '2026-12-06T16:00:00Z', 'status': 'pending',
+                    'match': f'WkGradeAHome{i} vs WkGradeAAway{i}',
+                    'home': f'WkGradeAHome{i}', 'away': f'WkGradeAAway{i}', 'pick': f'WkGradeAHome{i}',
+                    'price': 1.85, 'edgePct': 6.2, 'grade': 'A',
+                }
+                for i in range(2)
+            ] + [
+                {
                     'id': f'L{i}', 'sport': 'football', 'league': 'PL', 'date': '2026-12-06',
                     'kickoff': '2026-12-06T16:00:00Z', 'status': 'pending',
                     'match': f'WkHome{i} vs WkAway{i}',
                     'home': f'WkHome{i}', 'away': f'WkAway{i}', 'pick': f'WkHome{i}',
-                    'price': 1.85, 'edgePct': 6.2, 'grade': 'A',
+                    'price': 1.85, 'edgePct': 6.2, 'grade': 'B',
                 }
                 for i in range(5)
             ],
@@ -112,15 +142,50 @@ class TestServerSideGlassWall:
 
         guest = weekend_feed.load_weekend(str(res), is_subscriber=False, remote=False, now=now, free_preview=3)
         legs = guest['weekends'][0]['slips'][0]['legs']
-        assert sum(1 for l in legs if not l['locked']) == 3
-        assert sum(1 for l in legs if l['locked']) == 2
+        unlocked = [l for l in legs if not l['locked']]
+        locked = [l for l in legs if l['locked']]
+        assert len(unlocked) == 3
+        assert all(l['grade'] == 'B' for l in unlocked)
+        assert len(locked) == 4
         assert guest['freePreviewCount'] == 3
-        assert guest['totalLockedCount'] == 2
-        for masked in legs[3:]:
+        assert guest['totalLockedCount'] == 4
+        for masked in locked:
             assert masked['locked'] is True
             assert masked['kickoff_utc'] == '2026-12-06T16:00:00Z'
             for forbidden in ('home', 'away', 'match', 'pick', 'price'):
                 assert forbidden not in masked
+        assert 'WkGradeAHome' not in json.dumps(legs)
+
+    def test_apply_paywall_masks_grade_a_on_matches_board(self):
+        sample = {
+            'id': 'm1',
+            'homeTeam': 'Hiroshima K',
+            'awayTeam': 'Parceiro Nagano K',
+            'predictionGrade': 'A',
+            'scoring': {'pick': '1', 'ev': 0.207, 'edge': 14.8, 'confidence': 86},
+            'forebet': {'prediction': '1', 'probability': 86},
+            'gemini': {'verdict': '1', 'reasoning': 'Strong home form'},
+            'oddsMove': {'verdict': 'warto'},
+            'availabilityInfo': {'badge': 'Full strength'},
+            'confidence': 86,
+            'value_bet': True,
+        }
+        masked = api_server.apply_paywall(dict(sample), is_subscriber=False)
+        assert masked['locked'] is True
+        assert masked['scoring'] is None
+        assert masked['forebet'] is None
+        assert masked['gemini'] is None
+        assert masked['oddsMove'] is None
+        assert masked['availabilityInfo'] is None
+        assert masked['confidence'] == 0
+        assert masked['value_bet'] is False
+        assert masked['homeTeam'] == 'Hiroshima K'
+
+        pro = api_server.apply_paywall(dict(sample), is_subscriber=True)
+        assert pro.get('locked') is not True
+        assert pro['scoring']['pick'] == '1'
+        assert pro['forebet']['prediction'] == '1'
+        assert pro['value_bet'] is True
 
     def test_dropping_odds_api_top3_free_and_no_leak_and_past_open(self, monkeypatch):
         today = datetime.now(timezone.utc).date().isoformat()
@@ -204,24 +269,40 @@ class TestServerSideGlassWall:
         pk = d['days'][0]['sports']['football']['picks'][0]
         assert pk['locked'] is False and pk['home'] == 'OpenH'
 
-        # Verify /api/matches does not apply paywall lock to Grade A for guests
+        # Verify /api/matches hides Grade A for guests while keeping Grade B open and Grade A unlocked for Pro
         monkeypatch.setattr(api_server, '_current_user_is_subscriber', lambda: False)
         monkeypatch.setattr(api_server, '_latest_local_date', lambda: '2026-12-05')
         monkeypatch.setattr(api_server, 'find_result_files', lambda d, s=None: ['matches_2026-12-05_football.json'])
         monkeypatch.setattr(api_server, '_sport_from_filename', lambda p: 'football')
-        monkeypatch.setattr(api_server, 'load_matches_from_file', lambda p: [{
-            'homeTeam': 'OpenBoardH', 'awayTeam': 'OpenBoardA', 'sport': 'football',
-            'date': '2026-12-05', 'time': '19:00', 'predictionGrade': 'A', 'qualifies': True,
-            'scoring': {'pick': '1', 'prob': 66.0, 'ev': 8.0, 'edge': 6.0, 'kelly': 2.0, 'confidence': 80, 'dataQuality': 0.9},
-        }])
+        monkeypatch.setattr(api_server, 'load_matches_from_file', lambda p: [
+            {
+                'homeTeam': 'OpenBoardH', 'awayTeam': 'OpenBoardA', 'sport': 'football',
+                'date': '2026-12-05', 'time': '19:00', 'predictionGrade': 'A', 'qualifies': True,
+                'scoring': {'pick': '1', 'prob': 66.0, 'ev': 8.0, 'edge': 6.0, 'kelly': 2.0, 'confidence': 80, 'dataQuality': 0.9},
+            },
+            {
+                'homeTeam': 'GradeBH', 'awayTeam': 'GradeBA', 'sport': 'football',
+                'date': '2026-12-05', 'time': '20:00', 'predictionGrade': 'B', 'qualifies': True,
+                'scoring': {'pick': '2', 'prob': 60.0, 'ev': 4.0, 'edge': 3.5, 'kelly': 1.0, 'confidence': 65, 'dataQuality': 0.8},
+            },
+        ])
         monkeypatch.setattr(api_server, '_apply_availability', lambda *a, **k: None)
         monkeypatch.setattr(api_server, '_apply_odds_and_news', lambda *a, **k: None)
         monkeypatch.setattr(api_server, 'resolve_logos_for_page', lambda m: m)
         api_server.app.config['TESTING'] = True
         r = api_server.app.test_client().get('/api/matches')
         assert r.status_code == 200
-        row = r.get_json()['data'][0]
-        assert not row.get('locked') and row['scoring']['pick'] == '1'
+        rows = r.get_json()['data']
+        row_a = next(x for x in rows if x['homeTeam'] == 'OpenBoardH')
+        row_b = next(x for x in rows if x['homeTeam'] == 'GradeBH')
+        assert row_a.get('locked') is True and row_a.get('scoring') is None
+        assert not row_b.get('locked') and row_b['scoring']['pick'] == '2'
+
+        monkeypatch.setattr(api_server, '_current_user_is_subscriber', lambda: True)
+        r_pro = api_server.app.test_client().get('/api/matches')
+        assert r_pro.status_code == 200
+        row_a_pro = next(x for x in r_pro.get_json()['data'] if x['homeTeam'] == 'OpenBoardH')
+        assert not row_a_pro.get('locked') and row_a_pro['scoring']['pick'] == '1'
 
 
 class TestHeartbeatAndProofBar:

@@ -887,10 +887,8 @@ def get_matches():
     start = (page - 1) * per_page
     end = start + per_page
 
-    # Main / Matches board stays 100% open (server-side Glass Wall applies only
-    # to premium signal feeds: /dropping-odds, /top, /totals, /weekend-slip).
     is_subscriber = _current_user_is_subscriber()
-    page_matches = list(all_matches[start:end])
+    page_matches = [apply_paywall(dict(m), is_subscriber) for m in all_matches[start:end]]
     resolve_logos_for_page(page_matches)
 
     return jsonify({
@@ -926,6 +924,7 @@ def get_match(match_id):
             continue
         normalized = normalize_match(m)
         if str(normalized['id']) == str(match_id):
+            normalized = apply_paywall(normalized, _current_user_is_subscriber())
             resolve_logos_for_page([normalized])
             return jsonify(normalized)
     return jsonify({'error': 'Match not found'}), 404

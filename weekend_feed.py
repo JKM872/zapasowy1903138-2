@@ -114,7 +114,7 @@ def load_weekend(results_dir: str = RESULTS_DIR, is_subscriber: bool = False,
                 for l in s['legs']:
                     if _public(l, now):
                         out_legs.append(dict(l, locked=False))
-                    elif remaining_free > 0:
+                    elif remaining_free > 0 and str(l.get('grade') or '').upper() != 'A':
                         remaining_free -= 1
                         out_legs.append(dict(l, locked=False))
                     else:

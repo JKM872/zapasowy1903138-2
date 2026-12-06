@@ -49,12 +49,15 @@ export function MatchRow({
   onPick,
   selectedOutcomes = [],
 }: Props) {
-  const conf =
-    match.gemini?.confidence ??
-    match.scoring?.confidence ??
-    match.confidence ??
-    match.forebet?.probability ??
-    0
+  const conf = match.locked
+    ? 0
+    : (
+        match.gemini?.confidence ??
+        match.scoring?.confidence ??
+        match.confidence ??
+        match.forebet?.probability ??
+        0
+      )
   const isLive = liveScore?.status === 'live' || liveScore?.status === 'halftime'
   const isFinished = liveScore?.status === 'finished'
   const forebetPred = match.forebet?.prediction
@@ -68,7 +71,9 @@ export function MatchRow({
 
   // Our own engine drives the highlight: it is what the emails act on.
   // Normalise A/B -> 1/2 so tennis/table-tennis picks highlight the right side & odds button.
-  const pick = normalizeOutcome(match.scoring?.pick ?? forebetPred ?? sofaPred ?? null)
+  const pick = match.locked
+    ? null
+    : normalizeOutcome(match.scoring?.pick ?? forebetPred ?? sofaPred ?? null)
   const pickDisplayName =
     pick === '1' ? match.homeTeam : pick === '2' ? match.awayTeam : pick ? (PREDICTION_LABELS[pick] ?? pick) : null
   const { gridClass, columns } = marketLayout(match.sport)

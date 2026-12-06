@@ -704,7 +704,7 @@ def load_top(results_dir: str = RESULTS_DIR, store_path: str = STORE_PATH,
             if v is not None:
                 visible.append(dict(v, locked=False))
                 continue
-            if remaining_free > 0 and not p.get('vaultLocked') and p.get('match') and p.get('pick'):
+            if remaining_free > 0 and str(p.get('grade') or '').upper() != 'A' and not p.get('vaultLocked') and p.get('match') and p.get('pick'):
                 remaining_free -= 1
                 visible.append(dict(p, locked=False))
                 continue

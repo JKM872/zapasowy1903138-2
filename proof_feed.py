@@ -165,8 +165,8 @@ def load_proof_bar(
             if clv is not None:
                 clv_values.append(float(clv))
 
-            # Security gate: only settled or already-kicked-off matches enter public log/catch
-            if (not r.get('vaultLocked')) and (is_settled or has_started) and r.get('match'):
+            # Security gate: only settled or prior-day completed matches enter public log/catch
+            if (not r.get('vaultLocked')) and (is_settled or day < today_date) and r.get('match'):
                 open_o = top_feed._num(r.get('odds2') or r.get('odds'))
                 close_o = top_feed._num(live_d.get('closingOdds') or live_d.get('bestOdds') or r.get('bestOdds')) or open_o
                 detected_at = r.get('publishedAt') or (f'{day}T{r.get("time")}:00Z' if r.get('time') else f'{day}T09:00:00Z')
@@ -258,7 +258,7 @@ def load_proof_bar(
             if move_pct > 0:
                 drop_clv_equiv.append(move_pct)
 
-        if (is_settled or has_started) and ev.get('homeTeam') and ev.get('awayTeam'):
+        if (is_settled or ev_day < today_date) and ev.get('homeTeam') and ev.get('awayTeam'):
             side_lbl = ev.get('homeTeam') if str(ev.get('outcome')) == '1' else (
                 ev.get('awayTeam') if str(ev.get('outcome')) == '2' else 'Draw'
             )

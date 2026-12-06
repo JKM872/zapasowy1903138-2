@@ -379,6 +379,11 @@ export default function TopPage() {
   })
   const isPro = Boolean(data?.isSubscriber || subActive)
   const [gradeView, setGradeView] = useState<GradeView>('A')
+  const [visibleDaysCount, setVisibleDaysCount] = useState(5)
+  const handleSelectGrade = (g: GradeView) => {
+    setGradeView(g)
+    setVisibleDaysCount(5)
+  }
 
   const hasGradeSplit = Boolean(data?.byGrade && data.byGrade.A && data.byGrade.A.summary.settled > 0)
   const effectiveGrade: GradeView = hasGradeSplit ? gradeView : 'all'
@@ -456,7 +461,7 @@ export default function TopPage() {
               pro={data.byPlan.pro?.summary}
               free={data.byPlan.free?.summary}
               isSubscriber={isPro}
-              onSelectGrade={setGradeView}
+              onSelectGrade={handleSelectGrade}
             />
           )}
 
@@ -464,7 +469,7 @@ export default function TopPage() {
             <GradeBankrollSelector
               byGrade={data.byGrade}
               active={effectiveGrade}
-              onSelect={setGradeView}
+              onSelect={handleSelectGrade}
             />
           )}
 
@@ -514,7 +519,7 @@ export default function TopPage() {
 
           <ProofBar />
 
-          {filteredDays.map(day => {
+          {filteredDays.slice(0, visibleDaysCount).map(day => {
             const lockedList = (day.lockedPreviews ?? []).filter(
               lp => effectiveGrade === 'all' || (lp.grade || '').toUpperCase() === effectiveGrade,
             )
@@ -612,6 +617,17 @@ export default function TopPage() {
               </Card>
             )
           })}
+          {filteredDays.length > visibleDaysCount && (
+            <div className="flex justify-center pt-2">
+              <Button
+                type="button"
+                variant="outline"
+                onClick={() => setVisibleDaysCount((c) => c + 10)}
+              >
+                Show older days ({filteredDays.length - visibleDaysCount} more)
+              </Button>
+            </div>
+          )}
         </>
       )}
     </div>
