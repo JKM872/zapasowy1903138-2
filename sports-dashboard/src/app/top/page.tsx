@@ -32,6 +32,8 @@ import { WithdrawnList } from '@/components/top/WithdrawnList'
 import { RiskDisclaimer } from '@/components/top/RiskDisclaimer'
 import { useWatchlistStore, watchlistKey } from '@/store/watchlistStore'
 import { AddToPicksButton } from '@/components/shared/AddToPicksButton'
+import { useAuthStore } from '@/store/authStore'
+import { useSubscription } from '@/hooks/useSubscription'
 
 type GradeView = 'A' | 'B' | 'C' | 'all'
 
@@ -365,12 +367,17 @@ function TopWatchButton({ pick, date }: { pick: TopPick; date: string }) {
 
 export default function TopPage() {
   const { fmtOdds } = useOddsFormat()
+  const user = useAuthStore((s) => s.user)
+  const initialized = useAuthStore((s) => s.initialized)
+  const { isSubscriber: subActive } = useSubscription()
   const { data, isLoading, isError } = useQuery({
-    queryKey: ['top-picks'],
+    queryKey: ['top-picks', user?.id ?? 'anon', subActive ? 'pro' : 'free'],
     queryFn: getTopPicks,
+    enabled: initialized,
     staleTime: 60_000,
     refetchInterval: 300_000,
   })
+  const isPro = Boolean(data?.isSubscriber || subActive)
   const [gradeView, setGradeView] = useState<GradeView>('A')
 
   const hasGradeSplit = Boolean(data?.byGrade && data.byGrade.A && data.byGrade.A.summary.settled > 0)
@@ -448,7 +455,7 @@ export default function TopPage() {
             <PlanComparisonBanner
               pro={data.byPlan.pro?.summary}
               free={data.byPlan.free?.summary}
-              isSubscriber={data.isSubscriber}
+              isSubscriber={isPro}
               onSelectGrade={setGradeView}
             />
           )}

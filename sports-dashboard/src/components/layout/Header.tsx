@@ -19,6 +19,7 @@ import {
 import { AuthDialog } from '@/components/auth/AuthDialog'
 import { PicklyLogo } from '@/components/shared/PicklyLogo'
 import { WatchlistDrawer } from '@/components/shared/WatchlistDrawer'
+import { SupportButton } from '@/components/shared/SupportFeedbackDialog'
 import { useAuthStore } from '@/store/authStore'
 import { ODDS_FORMAT_OPTIONS, useOddsFormat, type OddsFormat } from '@/store/oddsFormatStore'
 import { useSubscription } from '@/hooks/useSubscription'
@@ -135,6 +136,9 @@ export function Header({
 
         {/* Watchlist (saved interesting matches) */}
         <WatchlistDrawer />
+
+        {/* Support & Feedback */}
+        <SupportButton />
 
         {/* Premium / Upgrade */}
         <Link href="/pricing" className="shrink-0">

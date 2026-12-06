@@ -19,6 +19,8 @@ import { SportIcon } from '@/components/shared/SportIcon'
 import { LocalTime } from '@/components/shared/LocalTime'
 import { useOddsFormat } from '@/store/oddsFormatStore'
 import { getFanFavourites, teamHref, type FanLastMatch, type FanPick, type FanRecentMatch, type FanRecord } from '@/lib/api'
+import { useAuthStore } from '@/store/authStore'
+import { useSubscription } from '@/hooks/useSubscription'
 import { RiskDisclaimer } from '@/components/top/RiskDisclaimer'
 import { OddsMoveBadge, OddsMoveLine, TeamNewsBadge, TeamNewsLine } from '@/components/match/PickSignals'
 import { EntityAvatar } from '@/components/match/SideAvatar'
@@ -276,9 +278,13 @@ function RecordTable({ title, rows }: { title: string; rows: [string, FanRecord 
 
 export default function FanFavouritesPage() {
   const [sport, setSport] = useState(ALL)
+  const user = useAuthStore((s) => s.user)
+  const initialized = useAuthStore((s) => s.initialized)
+  const { isSubscriber: subActive } = useSubscription()
   const { data, isLoading, isError, refetch } = useQuery({
-    queryKey: ['fan-favourites'],
+    queryKey: ['fan-favourites', user?.id ?? 'anon', subActive ? 'pro' : 'free'],
     queryFn: getFanFavourites,
+    enabled: initialized,
     staleTime: 60_000,
     refetchInterval: 300_000,
     retry: 2,

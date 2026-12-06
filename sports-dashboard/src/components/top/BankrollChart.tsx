@@ -4,6 +4,8 @@ import { useQuery } from '@tanstack/react-query'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { cn } from '@/lib/utils'
 import { getTopPicks, type TopBankroll } from '@/lib/api'
+import { useAuthStore } from '@/store/authStore'
+import { useSubscription } from '@/hooks/useSubscription'
 
 const W = 600
 const H = 180
@@ -89,7 +91,15 @@ export function BankrollChart({ bankroll, label }: { bankroll?: TopBankroll | nu
 
 /** Live max drawdown of the public record, for the "expect losing streaks" section of /how-to-use. */
 export function DrawdownNote() {
-  const { data } = useQuery({ queryKey: ['top-picks'], queryFn: getTopPicks, staleTime: 60_000 })
+  const user = useAuthStore((s) => s.user)
+  const initialized = useAuthStore((s) => s.initialized)
+  const { isSubscriber: subActive } = useSubscription()
+  const { data } = useQuery({
+    queryKey: ['top-picks', user?.id ?? 'anon', subActive ? 'pro' : 'free'],
+    queryFn: getTopPicks,
+    enabled: initialized,
+    staleTime: 60_000,
+  })
   const b = data?.summary.bankroll
   if (!b || b.maxDrawdownPct == null) {
     return <p>Our live record shows its own largest drop on the <Link href="/top">Top Picks</Link> page.</p>

@@ -175,16 +175,27 @@ export const useAuthStore = create<AuthState>((set, get) => ({
       return
     }
 
-    const { data } = await supabase.auth.getSession()
-    const supaUser = data.session?.user
-    set({
-      user: supaUser ? mapSupabaseUser(supaUser) : null,
-      token: data.session?.access_token ?? '',
-      session: data.session ?? null,
-      loading: false,
-      initialized: true,
-      authProvider: 'supabase',
-    })
+    try {
+      const { data } = await supabase.auth.getSession()
+      const supaUser = data.session?.user
+      set({
+        user: supaUser ? mapSupabaseUser(supaUser) : null,
+        token: data.session?.access_token ?? '',
+        session: data.session ?? null,
+        loading: false,
+        initialized: true,
+        authProvider: 'supabase',
+      })
+    } catch {
+      set({
+        user: null,
+        token: '',
+        session: null,
+        loading: false,
+        initialized: true,
+        authProvider: 'supabase',
+      })
+    }
 
     supabase.auth.onAuthStateChange((_event, session) => {
       const u = session?.user
@@ -193,6 +204,7 @@ export const useAuthStore = create<AuthState>((set, get) => ({
         token: session?.access_token ?? '',
         session,
         loading: false,
+        initialized: true,
       })
     })
   },

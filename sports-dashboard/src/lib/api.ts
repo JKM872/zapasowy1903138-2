@@ -266,8 +266,22 @@ export async function getTeamInfo(team: string): Promise<TeamInfo> {
 }
 
 // ---------------------------------------------------------------------------
-// Subscription / Stripe checkout (weekly $5 → Grade A access)
+// Subscription / checkout (Pro Weekly $6.99 → Grade A access)
 // ---------------------------------------------------------------------------
+
+export type FeedbackCategory = 'bug' | 'feature' | 'billing' | 'other'
+
+export async function submitFeedback(payload: {
+  category: FeedbackCategory
+  message: string
+  email?: string
+  pagePath?: string
+}): Promise<{ success: boolean; id?: number; message?: string }> {
+  return fetchApi('/api/feedback', {
+    method: 'POST',
+    body: JSON.stringify(payload),
+  })
+}
 
 export interface SubscriptionStatus {
   active: boolean

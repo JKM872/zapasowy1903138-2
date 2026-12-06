@@ -2886,6 +2886,76 @@ def delete_match_comment(comment_id):
 
 
 # =============================================================================
+# SUPPORT & USER FEEDBACK
+# =============================================================================
+_FEEDBACK_CATEGORIES = {'bug', 'feature', 'billing', 'other'}
+_FEEDBACK_RATE_BUCKET: dict[str, list[float]] = {}
+
+
+@app.route('/api/feedback', methods=['POST'])
+@optional_auth
+def submit_user_feedback():
+    """Store a user bug report, feature request, or billing question in Supabase."""
+    import time as _time
+    import uuid as _uuid
+
+    payload = request.get_json(silent=True) or {}
+    message = str(payload.get('message') or '').strip()
+    if len(message) < 5:
+        return jsonify({'error': 'Please describe the issue in at least 5 characters.'}), 400
+    if len(message) > 2000:
+        return jsonify({'error': 'Message must be 2000 characters or fewer.'}), 400
+
+    category = str(payload.get('category') or 'bug').strip().lower()
+    if category not in _FEEDBACK_CATEGORIES:
+        category = 'other'
+
+    raw_uid = getattr(request, 'user_id', None)
+    safe_uid = None
+    if raw_uid and raw_uid != 'anonymous':
+        try:
+            safe_uid = str(_uuid.UUID(str(raw_uid)))
+        except ValueError:
+            safe_uid = None
+
+    email = str(payload.get('email') or getattr(request, 'user_email', None) or '').strip()[:254] or None
+    page_path = str(payload.get('pagePath') or '').strip()[:200] or None
+    ua = (request.headers.get('User-Agent') or '').strip()[:300] or None
+
+    rate_key = safe_uid or (request.headers.get('X-Forwarded-For') or request.remote_addr or 'anon').split(',')[0].strip()
+    now_ts = _time.monotonic()
+    recent_ts = [t for t in _FEEDBACK_RATE_BUCKET.get(rate_key, []) if now_ts - t < 300]
+    if len(recent_ts) >= 5:
+        return jsonify({'error': 'Too many reports sent recently. Please wait a few minutes.'}), 429
+    recent_ts.append(now_ts)
+    if len(_FEEDBACK_RATE_BUCKET) > 512:
+        _FEEDBACK_RATE_BUCKET.clear()
+    _FEEDBACK_RATE_BUCKET[rate_key] = recent_ts
+
+    logger.info('[FEEDBACK] cat=%s uid=%s email=%s page=%s msg=%s',
+                category, safe_uid, email, page_path, message[:160])
+
+    if not SUPABASE_AVAILABLE:
+        return jsonify({'error': 'Support inbox is temporarily unavailable'}), 503
+
+    try:
+        res = supabase.client.table('user_feedback').insert({
+            'user_id': safe_uid,
+            'email': email,
+            'category': category,
+            'page_path': page_path,
+            'message': message,
+            'user_agent': ua,
+            'status': 'new',
+        }).execute()
+        row = (res.data or [{}])[0]
+        return jsonify({'success': True, 'id': row.get('id'), 'message': 'Feedback received'}), 201
+    except Exception as exc:
+        logger.error('Failed to store user feedback: %s', exc)
+        return jsonify({'error': 'Could not save your feedback. Please try emailing pickly.support@gmail.com.'}), 500
+
+
+# =============================================================================
 # READER PREFERENCES (migration 004)
 #
 # Which sports and leagues someone follows, so the board can lead with those

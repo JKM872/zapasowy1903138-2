@@ -177,8 +177,9 @@ function PricingContent() {
         if (!cancelled) {
           queryClient.invalidateQueries({ queryKey: ['subscription'] })
           queryClient.invalidateQueries({ queryKey: ['matches'] })
-          queryClient.invalidateQueries({ queryKey: ['top'] })
-          queryClient.invalidateQueries({ queryKey: ['totals'] })
+          queryClient.invalidateQueries({ queryKey: ['top-picks'] })
+          queryClient.invalidateQueries({ queryKey: ['top-picks-pricing-proof'] })
+          queryClient.invalidateQueries({ queryKey: ['totals-btts'] })
           queryClient.invalidateQueries({ queryKey: ['articles'] })
           queryClient.invalidateQueries({ queryKey: ['dropping-odds'] })
           queryClient.invalidateQueries({ queryKey: ['fan-favourites'] })

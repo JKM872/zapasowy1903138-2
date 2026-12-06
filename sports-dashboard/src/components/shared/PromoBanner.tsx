@@ -25,7 +25,7 @@ export function PromoBanner() {
             Unlock Grade A events, where the model is most confident
           </p>
           <p className="text-xs text-muted-foreground">
-            Grade B is free. Full analysis with Premium for $5 / €5 per week.
+            Grade B is free. Unlock all Grade A picks &amp; Smart Money with Pickly Pro (from $3.46/wk).
           </p>
         </div>
         <span className="hidden items-center gap-1 text-xs font-semibold text-primary sm:inline-flex">

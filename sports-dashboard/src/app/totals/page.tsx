@@ -24,6 +24,7 @@ import { LocalTime } from '@/components/shared/LocalTime'
 import { GlassWall } from '@/components/shared/GlassWall'
 import { useOddsFormat } from '@/store/oddsFormatStore'
 import { useAuthStore } from '@/store/authStore'
+import { useSubscription } from '@/hooks/useSubscription'
 import { useWatchlistStore, watchlistKey } from '@/store/watchlistStore'
 import { useCreateBet } from '@/hooks/useMatches'
 import {
@@ -606,10 +607,14 @@ export default function TotalsPage() {
   const [sport, setSport] = useState<string>('all')
   const [onlyAB, setOnlyAB] = useState<boolean>(false)
   const [authOpen, setAuthOpen] = useState(false)
+  const user = useAuthStore((s) => s.user)
+  const initialized = useAuthStore((s) => s.initialized)
+  const { isSubscriber: subActive } = useSubscription()
 
   const { data, isLoading, isError } = useQuery({
-    queryKey: ['totals-btts', sport, market],
+    queryKey: ['totals-btts', sport, market, user?.id ?? 'anon', subActive ? 'pro' : 'free'],
     queryFn: () => getTotalsBtts({ sport, market }),
+    enabled: initialized,
     staleTime: 60_000,
     refetchInterval: 300_000,
   })

@@ -19,6 +19,8 @@ import { useOddsFormat } from '@/store/oddsFormatStore'
 import { getTopPicks, topTodayLine, type TopPick } from '@/lib/api'
 import { EntityAvatar } from '@/components/match/SideAvatar'
 import { AddToPicksButton } from '@/components/shared/AddToPicksButton'
+import { useAuthStore } from '@/store/authStore'
+import { useSubscription } from '@/hooks/useSubscription'
 
 function splitMatch(match: string): [string, string] {
   const [h, a] = match.split(/\s+vs\.?\s+/i)
@@ -90,11 +92,20 @@ function PickCard({ p }: { p: TopPick }) {
 }
 
 export function TopHero() {
-  const { data } = useQuery({ queryKey: ['top-picks'], queryFn: getTopPicks, staleTime: 60_000 })
+  const user = useAuthStore(s => s.user)
+  const initialized = useAuthStore(s => s.initialized)
+  const { isSubscriber: subActive } = useSubscription()
+  const { data } = useQuery({
+    queryKey: ['top-picks', user?.id ?? 'anon', subActive ? 'pro' : 'free'],
+    queryFn: getTopPicks,
+    enabled: initialized,
+    staleTime: 60_000,
+  })
   const [showWinners, setShowWinners] = useState(false)
 
   if (!data) return null
 
+  const isPro = Boolean(data.isSubscriber || subActive)
   const s = data.summary
   const today = data.days[0]
   const lockedToday = today?.locked ?? 0
@@ -117,13 +128,13 @@ export function TopHero() {
             <div className="leading-tight">
               <div className="flex flex-wrap items-center gap-2">
                 <h1 className="text-sm font-bold tracking-tight sm:text-base">Top Picks</h1>
-                {lockedToday > 0 && !data.isSubscriber && (
+                {lockedToday > 0 && !isPro && (
                   <span className="inline-flex items-center gap-1 rounded-full border border-primary/40 bg-primary/10 px-2 py-0.5 text-[11px] font-semibold text-primary">
                     <Lock className="h-3 w-3" />
                     {lockedToday} today
                   </span>
                 )}
-                {data.isSubscriber && (
+                {isPro && (
                   <Link
                     href="/pricing"
                     className="inline-flex items-center gap-1 rounded-full border border-amber-400/50 bg-gradient-to-r from-amber-500/20 to-emerald-500/20 px-2.5 py-0.5 text-[11px] font-bold text-amber-300 shadow-2xs"
@@ -177,11 +188,11 @@ export function TopHero() {
               </Button>
             )}
 
-            {!data.isSubscriber && lockedToday > 0 && (
+            {!isPro && lockedToday > 0 && (
               <Button asChild size="sm" className="h-8 gap-1.5 text-xs">
                 <Link href="/pricing">
                   <Crown className="h-3.5 w-3.5" />
-                  <span className="hidden sm:inline">Unlock Top Picks · $5/wk</span>
+                  <span className="hidden sm:inline">Unlock Pro · $6.99/wk</span>
                   <span className="sm:hidden">Unlock</span>
                 </Link>
               </Button>
@@ -190,7 +201,7 @@ export function TopHero() {
         </div>
 
         {/* Subscriber's open picks for today stay immediately visible */}
-        {data.isSubscriber && openToday.length > 0 && (
+        {isPro && openToday.length > 0 && (
           <div className="flex gap-2.5 overflow-x-auto pb-1 scrollbar-none">
             {openToday.map((p, i) => <PickCard key={`${p.match}-${i}`} p={p} />)}
           </div>

@@ -25,6 +25,7 @@ import { OddsMoveBadge, TeamNewsBadge } from '@/components/match/PickSignals'
 import { EntityAvatar } from '@/components/match/SideAvatar'
 import { AddToPicksButton, normalizePickSelection } from '@/components/shared/AddToPicksButton'
 import { useAuthStore } from '@/store/authStore'
+import { useSubscription } from '@/hooks/useSubscription'
 import { useCreateBet } from '@/hooks/useMatches'
 import { AuthDialog } from '@/components/auth/AuthDialog'
 
@@ -249,9 +250,13 @@ function SlipCard({ s, stakePct }: { s: WeekendSlip; stakePct: number }) {
 
 export default function WeekendPage() {
   const { fmtOdds } = useOddsFormat()
+  const user = useAuthStore(s => s.user)
+  const initialized = useAuthStore(s => s.initialized)
+  const { isSubscriber: subActive } = useSubscription()
   const { data, isLoading, isError } = useQuery({
-    queryKey: ['weekend-slip'],
+    queryKey: ['weekend-slip', user?.id ?? 'anon', subActive ? 'pro' : 'free'],
     queryFn: getWeekendSlip,
+    enabled: initialized,
     staleTime: 60_000,
     refetchInterval: 300_000,
   })

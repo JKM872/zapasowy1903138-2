@@ -24,6 +24,8 @@ import { EntityAvatar } from '@/components/match/SideAvatar'
 import { useOddsFormat } from '@/store/oddsFormatStore'
 import { getDroppingOdds, type DroppingOddsEvent, type DropVerdict } from '@/lib/api'
 import { AddToPicksButton } from '@/components/shared/AddToPicksButton'
+import { useAuthStore } from '@/store/authStore'
+import { useSubscription } from '@/hooks/useSubscription'
 
 export default function DroppingOddsPage() {
   const [date, setDate] = useState<string | undefined>()
@@ -33,10 +35,14 @@ export default function DroppingOddsPage() {
   const [onlyWorth, setOnlyWorth] = useState(false)
   const [onlySmart, setOnlySmart] = useState(false)
   const [compare, setCompare] = useState(false)
+  const user = useAuthStore(s => s.user)
+  const initialized = useAuthStore(s => s.initialized)
+  const { isSubscriber: subActive } = useSubscription()
 
   const { data, isLoading, isError } = useQuery({
-    queryKey: ['dropping-odds', date ?? 'latest', sport],
+    queryKey: ['dropping-odds', date ?? 'latest', sport, user?.id ?? 'anon', subActive ? 'pro' : 'free'],
     queryFn: () => getDroppingOdds({ date, sport }),
+    enabled: initialized,
     staleTime: 60_000,
     // Refreshes automatically so an open tab stays synced with our 3-hour pipeline.
     refetchInterval: 180_000,
