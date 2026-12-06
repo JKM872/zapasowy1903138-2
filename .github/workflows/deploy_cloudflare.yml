@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - 'sports-dashboard/**'
+      - 'outputs/articles.json'
       - '.github/workflows/deploy_cloudflare.yml'
   workflow_dispatch:
 
@@ -48,3 +49,28 @@ jobs:
             exit 0
           fi
           npx wrangler@latest deploy
+
+      - name: Ping IndexNow after deploy
+        if: success()
+        continue-on-error: true
+        run: |
+          python3 - <<'EOF'
+          import json, re, urllib.request
+          sitemap = urllib.request.urlopen("https://picklypro.com/sitemap.xml", timeout=20).read().decode("utf-8")
+          urls = re.findall(r"<loc>([^<]+)</loc>", sitemap)
+          if urls:
+              payload = json.dumps({
+                  "host": "picklypro.com",
+                  "key": "a4f8c2e19b7d4063a1e5c8f2b9d04761",
+                  "keyLocation": "https://picklypro.com/a4f8c2e19b7d4063a1e5c8f2b9d04761.txt",
+                  "urlList": urls,
+              }).encode("utf-8")
+              req = urllib.request.Request(
+                  "https://api.indexnow.org/indexnow",
+                  data=payload,
+                  headers={"Content-Type": "application/json; charset=utf-8"},
+                  method="POST",
+              )
+              resp = urllib.request.urlopen(req, timeout=20)
+              print(f"IndexNow HTTP {resp.status} for {len(urls)} URLs")
+          EOF

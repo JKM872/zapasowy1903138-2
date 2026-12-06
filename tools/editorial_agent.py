@@ -1118,7 +1118,7 @@ def post_telegram_teasers(new_articles: List[Dict[str, Any]]) -> int:
     import requests as _req
     sent = 0
     for art in new_articles[:3]:
-        link = f"{SITE_URL}/analysis?article={art['slug']}"
+        link = f"{SITE_URL}/analysis/{art['slug']}"
         dm = art.get('decisionManager') or {}
         caption = (
             f"📰 <b>{art['headline']}</b>\n\n"

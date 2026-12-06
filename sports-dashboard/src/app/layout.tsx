@@ -87,7 +87,12 @@ export const metadata: Metadata = {
   },
   description: SITE_DESCRIPTION,
   applicationName: 'Pickly',
-  alternates: { canonical: '/' },
+  alternates: {
+    canonical: '/',
+    types: {
+      'application/rss+xml': 'https://picklypro.com/feed.xml',
+    },
+  },
   manifest: '/manifest.webmanifest',
   icons: {
     icon: [

@@ -459,11 +459,6 @@ function AnalysisContent() {
     return (data?.articles ?? []).find((a) => a.slug === activeSlug) ?? null
   }, [activeSlug, data?.articles])
 
-  const openArticle = (slug: string) => {
-    router.push(`/analysis?article=${encodeURIComponent(slug)}`)
-    if (typeof window !== 'undefined') window.scrollTo({ top: 0, behavior: 'smooth' })
-  }
-
   const closeArticle = () => {
     router.push('/analysis')
   }
@@ -546,10 +541,8 @@ function AnalysisContent() {
 
       {/* Featured Lead Story */}
       {!isLoading && lead && (
-        <Card
-          onClick={() => openArticle(lead.slug)}
-          className="group cursor-pointer overflow-hidden border-primary/25 hover:border-primary/50 transition-all shadow-sm"
-        >
+        <Link href={`/analysis/${lead.slug}`} className="block group">
+          <Card className="cursor-pointer overflow-hidden border-primary/25 hover:border-primary/50 transition-all shadow-sm">
           <div className="grid md:grid-cols-12">
             <div className="md:col-span-7">
               <ArticleCover article={lead} />
@@ -577,18 +570,16 @@ function AnalysisContent() {
               </div>
             </div>
           </div>
-        </Card>
+          </Card>
+        </Link>
       )}
 
       {/* Secondary Article Grid */}
       {!isLoading && rest.length > 0 && (
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {rest.map((art) => (
-            <Card
-              key={art.slug}
-              onClick={() => openArticle(art.slug)}
-              className="group cursor-pointer overflow-hidden flex flex-col hover:border-primary/40 transition-all"
-            >
+            <Link key={art.slug} href={`/analysis/${art.slug}`} className="group flex">
+              <Card className="cursor-pointer overflow-hidden flex flex-col flex-1 hover:border-primary/40 transition-all">
               <ArticleCover article={art} />
               <div className="p-4 flex flex-col flex-1 justify-between gap-3">
                 <div className="space-y-2">
@@ -616,7 +607,8 @@ function AnalysisContent() {
                   <span className="shrink-0">{art.readingTimeMin ?? 3}m</span>
                 </div>
               </div>
-            </Card>
+              </Card>
+            </Link>
           ))}
         </div>
       )}

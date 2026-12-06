@@ -1,34 +1,59 @@
 import type { MetadataRoute } from 'next'
+import { SEO_SPORTS, SITE_ORIGIN, getStaticArticles } from '@/lib/staticArticles'
 
-// Required for `output: 'export'`: generated once at build time as out/sitemap.xml
 export const dynamic = 'force-static'
 
-const BASE = 'https://picklypro.com'
-
-const ROUTES: { path: string; freq: 'hourly' | 'daily' | 'monthly'; priority: number }[] = [
-  { path: '/', freq: 'hourly', priority: 1 },
-  { path: '/top', freq: 'hourly', priority: 0.9 },
-  { path: '/totals', freq: 'hourly', priority: 0.9 },
-  { path: '/dropping-odds', freq: 'hourly', priority: 0.8 },
-  { path: '/fan-favourites', freq: 'hourly', priority: 0.8 },
-  { path: '/weekend', freq: 'daily', priority: 0.8 },
-  { path: '/analysis', freq: 'hourly', priority: 0.9 },
-  { path: '/pricing', freq: 'monthly', priority: 0.9 },
-  { path: '/stats', freq: 'daily', priority: 0.7 },
-  { path: '/leaderboard', freq: 'daily', priority: 0.6 },
-  { path: '/team', freq: 'daily', priority: 0.4 },
-  { path: '/how-to-use', freq: 'monthly', priority: 0.4 },
-  { path: '/terms', freq: 'monthly', priority: 0.2 },
-  { path: '/privacy', freq: 'monthly', priority: 0.2 },
-  { path: '/responsible-gambling', freq: 'monthly', priority: 0.2 },
+const CORE_ROUTES: Array<{
+  path: string
+  changeFrequency: MetadataRoute.Sitemap[number]['changeFrequency']
+  priority: number
+}> = [
+  { path: '', changeFrequency: 'hourly', priority: 1.0 },
+  { path: '/top', changeFrequency: 'hourly', priority: 0.9 },
+  { path: '/totals', changeFrequency: 'hourly', priority: 0.9 },
+  { path: '/dropping-odds', changeFrequency: 'hourly', priority: 0.8 },
+  { path: '/fan-favourites', changeFrequency: 'hourly', priority: 0.8 },
+  { path: '/weekend', changeFrequency: 'daily', priority: 0.8 },
+  { path: '/analysis', changeFrequency: 'hourly', priority: 0.9 },
+  { path: '/pricing', changeFrequency: 'monthly', priority: 0.9 },
+  { path: '/stats', changeFrequency: 'daily', priority: 0.7 },
+  { path: '/leaderboard', changeFrequency: 'daily', priority: 0.6 },
+  { path: '/team', changeFrequency: 'daily', priority: 0.4 },
+  { path: '/how-to-use', changeFrequency: 'monthly', priority: 0.4 },
+  { path: '/terms', changeFrequency: 'monthly', priority: 0.2 },
+  { path: '/privacy', changeFrequency: 'monthly', priority: 0.2 },
+  { path: '/responsible-gambling', changeFrequency: 'monthly', priority: 0.2 },
 ]
 
+function parseArticleDate(raw?: string): Date {
+  if (!raw) return new Date()
+  const parsed = new Date(raw)
+  return Number.isNaN(parsed.getTime()) ? new Date() : parsed
+}
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date()
-  return ROUTES.map((r) => ({
-    url: `${BASE}${r.path}`,
-    lastModified,
-    changeFrequency: r.freq,
-    priority: r.priority,
+  const now = new Date()
+
+  const coreEntries: MetadataRoute.Sitemap = CORE_ROUTES.map((route) => ({
+    url: `${SITE_ORIGIN}${route.path || '/'}`,
+    lastModified: now,
+    changeFrequency: route.changeFrequency,
+    priority: route.priority,
   }))
+
+  const sportEntries: MetadataRoute.Sitemap = SEO_SPORTS.map((sport) => ({
+    url: `${SITE_ORIGIN}/sports/${sport.slug}`,
+    lastModified: now,
+    changeFrequency: 'daily',
+    priority: 0.85,
+  }))
+
+  const articleEntries: MetadataRoute.Sitemap = getStaticArticles().map((article) => ({
+    url: `${SITE_ORIGIN}/analysis/${article.slug}`,
+    lastModified: parseArticleDate(article.publishedAt || article.date),
+    changeFrequency: 'daily',
+    priority: 0.75,
+  }))
+
+  return [...coreEntries, ...sportEntries, ...articleEntries]
 }

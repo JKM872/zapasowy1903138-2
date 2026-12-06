@@ -99,6 +99,18 @@ export default function HomePage() {
             <Link href="/stats" className="rounded-md border border-border px-2.5 py-1 text-muted-foreground hover:text-foreground hover:bg-accent transition-colors">Public Stats</Link>
             <Link href="/pricing" className="rounded-md border border-emerald-500/40 bg-emerald-500/10 px-2.5 py-1 font-medium text-emerald-500 hover:bg-emerald-500/20 transition-colors">Pickly Pro</Link>
           </div>
+          <div className="flex flex-wrap items-center gap-1.5 text-[11px] pt-1">
+            <span className="font-medium text-muted-foreground mr-1">Sports Hubs:</span>
+            <Link href="/sports/football" className="rounded border border-border/80 px-2 py-0.5 text-muted-foreground hover:text-foreground hover:bg-accent transition-colors">Football</Link>
+            <Link href="/sports/basketball" className="rounded border border-border/80 px-2 py-0.5 text-muted-foreground hover:text-foreground hover:bg-accent transition-colors">Basketball</Link>
+            <Link href="/sports/tennis" className="rounded border border-border/80 px-2 py-0.5 text-muted-foreground hover:text-foreground hover:bg-accent transition-colors">Tennis</Link>
+            <Link href="/sports/hockey" className="rounded border border-border/80 px-2 py-0.5 text-muted-foreground hover:text-foreground hover:bg-accent transition-colors">Ice Hockey</Link>
+            <Link href="/sports/baseball" className="rounded border border-border/80 px-2 py-0.5 text-muted-foreground hover:text-foreground hover:bg-accent transition-colors">Baseball</Link>
+            <Link href="/sports/volleyball" className="rounded border border-border/80 px-2 py-0.5 text-muted-foreground hover:text-foreground hover:bg-accent transition-colors">Volleyball</Link>
+            <Link href="/sports/handball" className="rounded border border-border/80 px-2 py-0.5 text-muted-foreground hover:text-foreground hover:bg-accent transition-colors">Handball</Link>
+            <Link href="/sports/rugby" className="rounded border border-border/80 px-2 py-0.5 text-muted-foreground hover:text-foreground hover:bg-accent transition-colors">Rugby</Link>
+            <Link href="/sports/mma" className="rounded border border-border/80 px-2 py-0.5 text-muted-foreground hover:text-foreground hover:bg-accent transition-colors">MMA</Link>
+          </div>
         </div>
       </section>
 
