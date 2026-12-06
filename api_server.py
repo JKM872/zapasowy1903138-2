@@ -103,6 +103,7 @@ STRIPE_PRICE_ID_WEEKLY = os.environ.get('STRIPE_PRICE_ID_WEEKLY', '') or STRIPE_
 STRIPE_PRICE_ID_MONTHLY = os.environ.get('STRIPE_PRICE_ID_MONTHLY', '') or STRIPE_PRICE_ID
 STRIPE_PRICE_ID_QUARTERLY = os.environ.get('STRIPE_PRICE_ID_QUARTERLY', '') or STRIPE_PRICE_ID_MONTHLY or STRIPE_PRICE_ID
 STRIPE_WEBHOOK_SECRET = os.environ.get('STRIPE_WEBHOOK_SECRET', '')
+STRIPE_MANAGED_PAYMENTS = os.environ.get('STRIPE_MANAGED_PAYMENTS', '1').strip().lower() not in ('0', 'false', 'no', 'off')
 FRONTEND_URL = (os.environ.get('FRONTEND_URL', '') or 'http://localhost:3000').rstrip('/')
 try:
     import stripe as _stripe
@@ -1198,6 +1199,7 @@ def health_check():
         'firebaseAuthConfigured': firebase_auth_configured(),
         'stripeConfigured': bool(STRIPE_AVAILABLE and STRIPE_PRICE_ID),
         'stripeWebhookConfigured': bool(STRIPE_WEBHOOK_SECRET),
+        'stripeManagedPayments': bool(STRIPE_MANAGED_PAYMENTS),
         'vaultActive': pro_vault.is_vault_active(),
         'securityShieldActive': True,
     })
@@ -1709,20 +1711,32 @@ def create_checkout_session():
     try:
         customer_id = _get_or_create_stripe_customer(user_id, email)
 
-        session = _stripe.checkout.Session.create(
-            mode='subscription',
-            customer=customer_id,
-            client_reference_id=user_id,
-            line_items=[{'price': price_id, 'quantity': 1}],
+        session_params = {
+            'mode': 'subscription',
+            'customer': customer_id,
+            'client_reference_id': user_id,
+            'line_items': [{'price': price_id, 'quantity': 1}],
             # Ensure the user_id also rides on the subscription object so that
             # customer.subscription.* webhooks (which don't carry session
             # metadata) can be mapped back to the user.
-            subscription_data={'metadata': {'user_id': user_id, 'plan': plan}},
-            metadata={'user_id': user_id, 'plan': plan},
-            success_url=f'{FRONTEND_URL}/pricing?success=1',
-            cancel_url=f'{FRONTEND_URL}/pricing?canceled=1',
-            allow_promotion_codes=True,
-        )
+            'subscription_data': {'metadata': {'user_id': user_id, 'plan': plan}},
+            'metadata': {'user_id': user_id, 'plan': plan},
+            'success_url': f'{FRONTEND_URL}/pricing?success=1',
+            'cancel_url': f'{FRONTEND_URL}/pricing?canceled=1',
+            'allow_promotion_codes': True,
+        }
+        if STRIPE_MANAGED_PAYMENTS:
+            session_params['managed_payments'] = {'enabled': True}
+
+        try:
+            session = _stripe.checkout.Session.create(**session_params)
+        except Exception as mp_exc:
+            if STRIPE_MANAGED_PAYMENTS and 'managed_payments' in str(mp_exc).lower():
+                logger.warning('Stripe Managed Payments not active yet (%s); falling back to standard Checkout', mp_exc)
+                session_params.pop('managed_payments', None)
+                session = _stripe.checkout.Session.create(**session_params)
+            else:
+                raise
 
         # Persist the customer id early so we can map webhooks even before
         # the first successful payment. Status stays inactive until webhook.

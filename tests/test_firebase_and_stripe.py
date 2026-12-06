@@ -243,6 +243,7 @@ class TestStripeWithFirebaseUid:
                     def create(**kwargs):
                         assert kwargs['client_reference_id'] == 'fbUid_abc123XYZ789'
                         assert kwargs['line_items'][0]['price'] == 'price_test_weekly'
+                        assert kwargs.get('managed_payments') == {'enabled': True}
                         return SimpleNamespace(
                             id='cs_test_123',
                             url='https://checkout.stripe.com/c/pay/cs_test_123',
@@ -277,6 +278,7 @@ class TestStripeWithFirebaseUid:
         assert health['firebaseAuthConfigured'] is True
         assert health['stripeConfigured'] is True
         assert health['stripeWebhookConfigured'] is True
+        assert health['stripeManagedPayments'] is True
 
         # 2. Checkout creates Stripe customer with Firebase UID metadata
         co = client.post('/api/checkout', headers=auth_headers, json={})
@@ -397,3 +399,66 @@ def test_heroku_dyno_defaults_firebase_project_id_without_breaking_local_no_secr
 
     monkeypatch.delenv('DYNO', raising=False)
     importlib.reload(auth_middleware)
+
+
+def test_checkout_falls_back_cleanly_if_managed_payments_not_enabled(monkeypatch, rsa_keys):
+    for var in ('SUPABASE_URL', 'SUPABASE_KEY', 'SUPABASE_JWT_SECRET'):
+        monkeypatch.delenv(var, raising=False)
+    monkeypatch.setenv('FIREBASE_PROJECT_ID', 'signalsniper-85bf0')
+    monkeypatch.setenv('STRIPE_SECRET_KEY', 'sk_test_fake')
+    monkeypatch.setenv('STRIPE_PRICE_ID', 'price_test_weekly')
+    monkeypatch.setenv('STRIPE_WEBHOOK_SECRET', 'whsec_test')
+    monkeypatch.setenv('STRIPE_MANAGED_PAYMENTS', '1')
+
+    import auth_middleware
+    importlib.reload(auth_middleware)
+    auth_middleware._fb_certs.clear()
+    auth_middleware._fb_certs_exp = 0.0
+    monkeypatch.setattr(auth_middleware, '_fetch_firebase_certs', lambda: ({'key-1': rsa_keys['c1']}, 3600))
+
+    import subscription_store
+    subscription_store.clear_cache()
+
+    import api_server
+    importlib.reload(api_server)
+    api_server.SUPABASE_AVAILABLE = False
+    api_server.supabase = None
+
+    calls = []
+
+    class FakeStripe:
+        error = SimpleNamespace(SignatureVerificationError=Exception)
+
+        class Customer:
+            @staticmethod
+            def search(query, limit=5):
+                return SimpleNamespace(data=[])
+
+            @staticmethod
+            def list(email=None, limit=5):
+                return SimpleNamespace(data=[])
+
+            @staticmethod
+            def create(email=None, metadata=None):
+                return SimpleNamespace(id='cus_fb_1')
+
+        class checkout:
+            class Session:
+                @staticmethod
+                def create(**kwargs):
+                    calls.append(dict(kwargs))
+                    if 'managed_payments' in kwargs:
+                        raise RuntimeError('You are not enabled for managed_payments yet')
+                    return SimpleNamespace(id='cs_fallback', url='https://checkout.stripe.com/c/pay/cs_fallback')
+
+    api_server._stripe = FakeStripe
+    api_server.STRIPE_AVAILABLE = True
+    api_server.STRIPE_PRICE_ID = 'price_test_weekly'
+
+    tok = _sign_firebase_token(rsa_keys['k1'])
+    resp = api_server.app.test_client().post('/api/checkout', headers={'Authorization': f'Bearer {tok}'}, json={'plan': 'weekly'})
+    assert resp.status_code == 200
+    assert resp.get_json()['url'] == 'https://checkout.stripe.com/c/pay/cs_fallback'
+    assert len(calls) == 2
+    assert calls[0]['managed_payments'] == {'enabled': True}
+    assert 'managed_payments' not in calls[1]
