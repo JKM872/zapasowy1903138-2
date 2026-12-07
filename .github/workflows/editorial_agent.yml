@@ -84,11 +84,11 @@ jobs:
           from pathlib import Path
           p = Path('outputs/articles.json')
           if not p.exists():
-              print("### Pickly Newsroom\nNo outputs/articles.json found.")
+              print("### PicklyPro Newsroom\nNo outputs/articles.json found.")
               raise SystemExit(0)
           d = json.loads(p.read_text(encoding='utf-8'))
           ts = d.get('lastRunTokenStats') or {}
-          print("### Pickly AI Newsroom Run Summary")
+          print("### PicklyPro AI Newsroom Run Summary")
           print(f"- Stored articles: **{d.get('count', 0)}** (updated `{d.get('updatedAt')}`)")
           print(f"- Tokens used this run: **{ts.get('totalTokens', 0):,}** (input `{ts.get('inputTokens', 0):,}`, output `{ts.get('outputTokens', 0):,}`)")
           print(f"- API calls: text `{ts.get('textCalls', 0)}` (grounded `{ts.get('groundedCalls', 0)}`), decisions `{ts.get('decisionCalls', 0)}`, covers `{ts.get('imageCalls', 0)}`")
@@ -110,7 +110,7 @@ jobs:
             echo "No new editorial articles to commit"
             exit 0
           fi
-          git commit -m "content: publish daily AI editorial articles [skip ci]"
+          git commit -m "content: publish daily AI editorial articles"
           for attempt in 1 2 3 4; do
             if git push origin HEAD:main; then
               echo "Published articles pushed (attempt $attempt)"
