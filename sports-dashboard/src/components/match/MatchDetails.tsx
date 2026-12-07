@@ -71,6 +71,12 @@ export function MatchDetails({ match, open, onOpenChange, liveScore }: Props) {
   const conf = match.gemini?.confidence ?? match.scoring?.confidence ?? match.confidence ?? match.forebet?.probability ?? 0
   const hasDraw = getSportConfig(match.sport).hasDraw
   const scoringPickNorm = normalizeOutcome(match.scoring?.pick)
+  const selectedOdds =
+    scoringPickNorm === '2'
+      ? match.odds?.away
+      : scoringPickNorm === 'X'
+        ? match.odds?.draw
+        : (match.odds?.home ?? match.odds?.away ?? match.odds?.draw)
   const scoringPickLabel =
     scoringPickNorm === '1'
       ? match.homeTeam
@@ -97,23 +103,19 @@ export function MatchDetails({ match, open, onOpenChange, liveScore }: Props) {
               <span className="truncate text-xs text-muted-foreground">{leagueHeader}</span>
               <GradeBadge grade={match.predictionGrade} className="ml-1 shrink-0" />
               <div className="ml-auto flex items-center gap-1.5 shrink-0">
-                <AddToPicksButton
-                  homeTeam={match.homeTeam}
-                  awayTeam={match.awayTeam}
-                  matchDate={match.date}
-                  matchTime={match.time}
-                  sport={match.sport}
-                  league={match.league}
-                  selection={scoringPickNorm || '1'}
-                  odds={
-                    scoringPickNorm === '2'
-                      ? (match.odds?.away ?? 1.85)
-                      : scoringPickNorm === 'X'
-                        ? (match.odds?.draw ?? 3.1)
-                        : (match.odds?.home ?? 1.85)
-                  }
-                  compact
-                />
+                {!match.locked && typeof selectedOdds === 'number' && selectedOdds > 1 && (
+                  <AddToPicksButton
+                    homeTeam={match.homeTeam}
+                    awayTeam={match.awayTeam}
+                    matchDate={match.date}
+                    matchTime={match.time}
+                    sport={match.sport}
+                    league={match.league}
+                    selection={scoringPickNorm || '1'}
+                    odds={selectedOdds}
+                    compact
+                  />
+                )}
                 <Button
                   type="button"
                   variant={isSaved ? 'secondary' : 'outline'}

@@ -671,6 +671,27 @@ _SPORT_ORDER = {'football': 0, 'hockey': 1, 'basketball': 2, 'tennis': 3, 'volle
                 'handball': 5, 'baseball': 6, 'rugby': 7, 'table_tennis': 90}
 
 
+def _has_odds(m: dict) -> bool:
+    """True when a match (raw or normalized) has at least one valid bookmaker odd (> 1.0)."""
+    if not isinstance(m, dict):
+        return False
+    odds = m.get('odds')
+    candidates = []
+    if isinstance(odds, dict):
+        candidates.extend((odds.get('home'), odds.get('away'), odds.get('draw')))
+    candidates.extend((m.get('home_odds'), m.get('away_odds'), m.get('draw_odds')))
+    for v in candidates:
+        if v is None or isinstance(v, bool):
+            continue
+        try:
+            fv = float(v)
+            if not math.isnan(fv) and fv > 1.0:
+                return True
+        except (TypeError, ValueError):
+            continue
+    return False
+
+
 def _richness(m):
     """How much analysis a match row carries, to pick the best duplicate."""
     o = m.get('odds') or {}
@@ -753,6 +774,7 @@ def get_matches():
     sport = request.args.get('sport', 'all')
     search = request.args.get('search', '').strip().lower()
     only_qualifying = request.args.get('qualifying', 'false').lower() == 'true'
+    include_no_odds = request.args.get('include_no_odds', 'false').lower() == 'true'
     page = request.args.get('page', 1, type=int)
     per_page = max(1, min(request.args.get('per_page', 100, type=int), 500))
     sort_mode = request.args.get('sort', '')
@@ -859,6 +881,9 @@ def get_matches():
                                         _SPORT_ORDER.get(m.get('sport'), 50), m.get('time') or ''))
     _apply_availability(all_matches, date_str)
     _apply_odds_and_news(all_matches, date_str)
+
+    if not include_no_odds:
+        all_matches = [m for m in all_matches if _has_odds(m)]
 
     # ── Per-sport odds threshold filter (OR condition) ──────────────
     if only_qualifying:
@@ -981,13 +1006,15 @@ def _file_stats(path):
         if not isinstance(m, dict):
             continue  # some result files hold non-match rows (e.g. strings)
         nm = normalize_match(m)
+        if not _has_odds(nm):
+            continue
         c['total'] += 1
         tot, preds = c['sports'].get(nm['sport'], (0, 0))
         has_pred = bool(nm.get('forebet'))
         c['sports'][nm['sport']] = (tot + 1, preds + has_pred)
         c['with_predictions'] += has_pred
         c['with_sofascore'] += bool(nm.get('sofascore'))
-        c['with_odds'] += bool(nm.get('odds', {}).get('home'))
+        c['with_odds'] += 1
     _file_stats_cache[path] = (mtime, c)
     return c
 
@@ -1086,26 +1113,43 @@ def _top_price(p):
 
 @app.route('/api/sports', methods=['GET'])
 def get_sports():
-    """Get list of available sports with counts."""
-    date_str = request.args.get('date', datetime.now().strftime('%Y-%m-%d'))
-    
+    """Get list of available sports with counts (priced events only)."""
+    date_str = request.args.get('date') or _latest_local_date() or datetime.now().strftime('%Y-%m-%d')
+
     sport_counts = {}
-    
-    # Try Supabase first
-    if SUPABASE_AVAILABLE:
+    seen = set()
+
+    for f in find_result_files(date_str):
+        file_sport = _sport_from_filename(f)
+        if file_sport is None:
+            continue
+        for m in load_matches_from_file(f):
+            if not isinstance(m, dict) or not _has_odds(m):
+                continue
+            home = (m.get('home_team') or m.get('homeTeam') or '').strip()
+            away = (m.get('away_team') or m.get('awayTeam') or '').strip()
+            if not (home and away):
+                continue
+            sport = m.get('sport') or file_sport
+            raw_time = m.get('time') or m.get('match_time') or ''
+            if raw_time and len(raw_time) > 5 and ':' in raw_time:
+                parts = raw_time.strip().split()
+                raw_time = parts[-1] if len(parts) > 1 else raw_time
+            key = (sport, home.lower(), away.lower(), raw_time)
+            if key in seen:
+                continue
+            seen.add(key)
+            sport_counts[sport] = sport_counts.get(sport, 0) + 1
+
+    if not sport_counts and SUPABASE_AVAILABLE:
         try:
-            sport_counts = supabase.get_sport_counts(date_str)
+            for row in (supabase.get_predictions(date=date_str) or []):
+                nm = normalize_supabase_match(row)
+                if _has_odds(nm):
+                    s = nm.get('sport', 'football')
+                    sport_counts[s] = sport_counts.get(s, 0) + 1
         except Exception as e:
             logger.warning('Supabase sport counts failed: %s', e)
-    
-    # Fallback to files
-    if not sport_counts:
-        files = find_result_files(date_str)
-        for f in files:
-            matches = load_matches_from_file(f)
-            for m in matches:
-                sport = m.get('sport', 'football')
-                sport_counts[sport] = sport_counts.get(sport, 0) + 1
     
     sports = []
     for sport_id, info in SPORT_INFO.items():
@@ -1263,7 +1307,7 @@ def _build_heartbeat() -> dict:
             except OSError:
                 pass
             for m in load_matches_from_file(f):
-                if not isinstance(m, dict):
+                if not isinstance(m, dict) or not _has_odds(m):
                     continue
                 home = (m.get('home_team') or m.get('homeTeam') or '').strip()
                 away = (m.get('away_team') or m.get('awayTeam') or '').strip()

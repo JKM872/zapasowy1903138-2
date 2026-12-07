@@ -5,7 +5,7 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
-import { MatchList, applyLocalFilters } from '@/components/match/MatchList'
+import { MatchList, applyLocalFilters, hasMatchOdds } from '@/components/match/MatchList'
 import { useFilterStore } from '@/store/filterStore'
 import { MatchDetails } from '@/components/match/MatchDetails'
 import { EventsShell } from '@/components/layout/EventsShell'
@@ -27,7 +27,7 @@ export default function HomePage() {
   const basketCount = useBasketStore(s => s.items.length)
   const filters = useFilterStore()
 
-  const matches = data?.data ?? []
+  const matches = (data?.data ?? []).filter(hasMatchOdds)
   const filteredCount = applyLocalFilters(matches, filters).length
   const sportCounts = data?.sportCounts ?? {}
 

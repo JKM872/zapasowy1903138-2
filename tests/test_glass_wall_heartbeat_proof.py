@@ -278,12 +278,18 @@ class TestServerSideGlassWall:
             {
                 'homeTeam': 'OpenBoardH', 'awayTeam': 'OpenBoardA', 'sport': 'football',
                 'date': '2026-12-05', 'time': '19:00', 'predictionGrade': 'A', 'qualifies': True,
+                'odds': {'home': 1.85, 'away': 2.05},
                 'scoring': {'pick': '1', 'prob': 66.0, 'ev': 8.0, 'edge': 6.0, 'kelly': 2.0, 'confidence': 80, 'dataQuality': 0.9},
             },
             {
                 'homeTeam': 'GradeBH', 'awayTeam': 'GradeBA', 'sport': 'football',
                 'date': '2026-12-05', 'time': '20:00', 'predictionGrade': 'B', 'qualifies': True,
+                'odds': {'home': 1.85, 'away': 2.05},
                 'scoring': {'pick': '2', 'prob': 60.0, 'ev': 4.0, 'edge': 3.5, 'kelly': 1.0, 'confidence': 65, 'dataQuality': 0.8},
+            },
+            {
+                'homeTeam': 'NoOddsH', 'awayTeam': 'NoOddsA', 'sport': 'football',
+                'date': '2026-12-05', 'time': '21:00', 'predictionGrade': 'C', 'qualifies': False,
             },
         ])
         monkeypatch.setattr(api_server, '_apply_availability', lambda *a, **k: None)
@@ -293,6 +299,7 @@ class TestServerSideGlassWall:
         r = api_server.app.test_client().get('/api/matches')
         assert r.status_code == 200
         rows = r.get_json()['data']
+        assert all(x['homeTeam'] != 'NoOddsH' for x in rows)
         row_a = next(x for x in rows if x['homeTeam'] == 'OpenBoardH')
         row_b = next(x for x in rows if x['homeTeam'] == 'GradeBH')
         assert row_a.get('locked') is True and row_a.get('scoring') is None

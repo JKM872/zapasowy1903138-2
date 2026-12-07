@@ -64,7 +64,7 @@ export function StatsOverview({ data }: StatsOverviewProps) {
         icon={BarChart3}
         label="Events"
         value={data.total_matches.toLocaleString('en-GB')}
-        subtitle="collected in total"
+        subtitle="priced events tracked"
       />
       <StatCard
         icon={Target}

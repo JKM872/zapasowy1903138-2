@@ -460,7 +460,7 @@ export default function FanFavouritesPage() {
                   <CardContent className="text-sm text-muted-foreground">
                     {st.rows === 0
                       ? 'No match data for this day yet. Fan Favourites appear after the morning scrape (about 05:00-07:00 UTC).'
-                      : `No pick passed the filters: ${st.rows} matches, ${st.withVote} with Fan Vote, ${st.fanOk} above the fan threshold, ${st.belowLimit} below the odds limit, ${st.noOdds} without odds.`}
+                      : `No pick passed the filters: ${st.rows} matches, ${st.withVote} with Fan Vote, ${st.fanOk} above the fan threshold, ${st.belowLimit} below the odds limit.`}
                   </CardContent>
                 </Card>
               )
@@ -474,7 +474,7 @@ export default function FanFavouritesPage() {
               .filter(([s]) => s !== sport)
               .reduce((n, [, b]) => n + b.picks.filter(p => !p.started).length, 0)
             const why = st && [
-              `${st.rows} matches, ${st.withVote} with Fan Vote, ${st.fanOk} above the fan threshold, ${st.belowLimit} below the odds limit, ${st.noOdds} without odds`,
+              `${st.rows} matches, ${st.withVote} with Fan Vote, ${st.fanOk} above the fan threshold, ${st.belowLimit} below the odds limit`,
               others > 0 ? `+${others} in other sports` : '',
             ].filter(Boolean).join(' · ')
             return (

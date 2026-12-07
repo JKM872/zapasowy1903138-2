@@ -47,8 +47,6 @@ export function FilterBar({ embedded = false, onClose, matchCount }: FilterBarPr
         return store.minConfidence >= 70 && store.hasPredictions
       case 'model-picks':
         return store.geminiRecommendation === 'HIGH'
-      case 'with-odds':
-        return store.hasOdds
       case 'today':
         return store.date != null && isToday(store.date)
       case 'tomorrow':
@@ -64,8 +62,6 @@ export function FilterBar({ embedded = false, onClose, matchCount }: FilterBarPr
         store.applyQuickFilter({ minConfidence: 0, hasPredictions: false })
       } else if (qf.id === 'model-picks') {
         store.applyQuickFilter({ geminiRecommendation: 'all', hasPredictions: false })
-      } else if (qf.id === 'with-odds') {
-        store.setHasOdds(false)
       } else if (qf.id === 'today' || qf.id === 'tomorrow') {
         store.setDate(null)
       }
@@ -223,10 +219,6 @@ export function FilterBar({ embedded = false, onClose, matchCount }: FilterBarPr
 
       {/* Toggles */}
       <div className="flex flex-wrap gap-x-6 gap-y-2.5 pt-1">
-        <label className="flex items-center gap-2 text-sm cursor-pointer select-none">
-          <Switch checked={store.hasOdds} onCheckedChange={store.setHasOdds} className="scale-90" />
-          Has Odds
-        </label>
         <label className="flex items-center gap-2 text-sm cursor-pointer select-none">
           <Switch checked={store.hasPredictions} onCheckedChange={store.setHasPredictions} className="scale-90" />
           With predictions

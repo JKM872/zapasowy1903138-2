@@ -46,12 +46,16 @@ def test_board_sort_puts_qualifying_then_odds_first(client):
     homes = [m['homeTeam'] for m in data]
     quals = [m['qualifies'] for m in data]
     assert quals == sorted(quals, reverse=True)
-    assert homes.index('A') == len(homes) - 1
+    assert 'A' not in homes
+
+    all_data = client.get(f'/api/matches?date={DAY}&sort=board&include_no_odds=true').get_json()['data']
+    all_homes = [m['homeTeam'] for m in all_data]
+    assert all_homes.index('A') == len(all_homes) - 1
 
 
 def test_default_order_unchanged(client):
     homes = [m['homeTeam'] for m in client.get(f'/api/matches?date={DAY}').get_json()['data']]
-    assert homes == ['G', 'A', 'C', 'E']
+    assert homes == ['G', 'C', 'E']
 
 
 def test_per_page_capped(client):

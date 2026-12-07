@@ -30,10 +30,15 @@ def test_roi_uses_odds2_and_sport_accuracy(tmp_path, monkeypatch):
 
     import json
     (tmp_path / f'matches_{DAY}_football.json').write_text(
-        json.dumps([{'home_team': 'A', 'away_team': 'B'}]), encoding='utf-8')
+        json.dumps([
+            {'home_team': 'A', 'away_team': 'B', 'home_odds': 1.9, 'away_odds': 2.0},
+            {'home_team': 'NoOddsH', 'away_team': 'NoOddsA'},
+        ]), encoding='utf-8')
     monkeypatch.setattr(api_server, 'RESULTS_DIR', str(tmp_path))
     api_server.app.config['TESTING'] = True
     body = api_server.app.test_client().get('/api/stats?days=1').get_json()
+    assert body['total_matches'] == 1
+    assert body['matches_with_odds'] == 1
     fb = [s for s in body['sport_breakdown'] if s['sport'] == 'football'][0]
     assert fb['accuracy'] == 0.5
     assert 'by_sport_accuracy' not in body

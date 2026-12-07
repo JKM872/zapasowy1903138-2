@@ -42,12 +42,23 @@ export function isModelPick(m: Match): boolean {
   return false
 }
 
+/** True when a match carries at least one valid bookmaker odd (> 1.0). */
+export function hasMatchOdds(m: Match): boolean {
+  const o = m.odds
+  if (!o) return false
+  return (
+    (typeof o.home === 'number' && o.home > 1) ||
+    (typeof o.away === 'number' && o.away > 1) ||
+    (typeof o.draw === 'number' && o.draw > 1)
+  )
+}
+
 export function applyLocalFilters(
   matches: Match[],
   filters: ReturnType<typeof useFilterStore.getState>,
 ): Match[] {
-  // Always work on a shallow copy so React Query's cached array is never mutated in place.
-  let result = [...matches]
+  // Never display unpriced events without bookmaker odds; work on a shallow copy.
+  let result = matches.filter(hasMatchOdds)
 
   // "Model picks" filter (mapped via geminiRecommendation === 'HIGH')
   if (filters.geminiRecommendation && filters.geminiRecommendation !== 'all') {
@@ -63,9 +74,6 @@ export function applyLocalFilters(
   }
   if (filters.league) {
     result = result.filter((m) => m.league === filters.league)
-  }
-  if (filters.hasOdds) {
-    result = result.filter((m) => m.odds?.home != null || m.odds?.away != null)
   }
   if (filters.hasPredictions) {
     result = result.filter(

@@ -78,7 +78,10 @@ def test_a_stale_database_does_not_pin_the_board(tmp_path, monkeypatch):
 
 def test_tomorrow_fanvote_file_does_not_hide_todays_matches(tmp_path, monkeypatch):
     (tmp_path / 'matches_2026-12-04_football.json').write_text(
-        '{"matches": [{"home_team": "Arsenal", "away_team": "Chelsea", "time": "20:00"}]}',
+        '{"matches": ['
+        '{"home_team": "Arsenal", "away_team": "Chelsea", "time": "20:00", "home_odds": 1.9, "away_odds": 3.8},'
+        '{"home_team": "NoOddsH", "away_team": "NoOddsA", "time": "21:00"}'
+        ']}',
         encoding='utf-8',
     )
     (tmp_path / 'fanvote_2026-12-05.json').write_text('{}', encoding='utf-8')

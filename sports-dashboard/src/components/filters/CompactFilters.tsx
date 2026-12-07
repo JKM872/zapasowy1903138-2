@@ -12,7 +12,6 @@ import {
   Target,
   ArrowUpDown,
   X,
-  CircleDollarSign,
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
@@ -30,16 +29,6 @@ import { FilterBar } from './FilterBar'
 
 const QUICK_CHIPS = [
   {
-    id: 'with-odds',
-    label: 'With odds',
-    icon: CircleDollarSign,
-    activeColor: 'bg-primary/15 text-primary border-primary/40',
-    filter: { hasOdds: true, hasPredictions: false },
-    clear: { hasOdds: false },
-    check: (f: ReturnType<typeof useFilterStore.getState>) =>
-      f.hasOdds && !f.hasPredictions,
-  },
-  {
     id: 'ai-picks',
     label: 'Model picks',
     icon: Sparkles,
@@ -54,10 +43,10 @@ const QUICK_CHIPS = [
     label: 'Value',
     icon: Zap,
     activeColor: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border-emerald-300/50',
-    filter: { hasOdds: true, hasPredictions: true },
-    clear: { hasOdds: false, hasPredictions: false },
+    filter: { hasPredictions: true },
+    clear: { hasPredictions: false },
     check: (f: ReturnType<typeof useFilterStore.getState>) =>
-      f.hasOdds && f.hasPredictions,
+      f.hasPredictions && f.minConfidence === 0 && f.geminiRecommendation === 'all',
   },
   {
     id: 'high-conf',
