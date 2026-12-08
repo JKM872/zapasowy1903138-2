@@ -1,6 +1,6 @@
 {
  "day": "2026-12-08",
- "generatedAt": "2026-12-08T01:57:31Z",
+ "generatedAt": "2026-12-08T03:53:47Z",
  "thresholds": {
   "minVotes": 30,
   "minVotesBySport": {
@@ -15,117 +15,2662 @@
  },
  "sports": {
   "baseball": {
-   "generatedAt": "2026-12-08T01:55:57Z",
+   "generatedAt": "2026-12-08T03:50:58Z",
    "watch": false,
    "picks": [],
    "stats": {
-    "rows": 0,
-    "withVote": 0,
-    "fanOk": 0,
+    "rows": 12,
+    "withVote": 10,
+    "fanOk": 3,
     "belowLimit": 0,
-    "noOdds": 0,
-    "voteRequested": 0,
-    "voteFound": 0,
+    "noOdds": 3,
+    "voteRequested": 10,
+    "voteFound": 8,
     "wrongEvent": 0,
-    "fanThr": 0,
+    "fanThr": 5,
     "oddsOk": 0,
-    "calls": 0,
+    "calls": 10,
     "budgetHit": 0,
     "details": 0,
     "picks": 0
    },
-   "evaluated": []
+   "evaluated": [
+    "baseball|2026-12-08|Anzoategui|Caracas",
+    "baseball|2026-12-08|Margarita|La Guaira",
+    "baseball|2026-12-08|Magallanes|Aragua",
+    "baseball|2026-12-08|Gigantes de Carolina|San Juan",
+    "baseball|2026-12-08|Tigres del Licey|Toros del Este",
+    "baseball|2026-12-08|Aguilas Cibaenas|Toros del Este",
+    "baseball|2026-12-08|Estrellas Orientales|Leones del Escogido",
+    "baseball|2026-12-08|Tigres del Licey|Gigantes del Cibao",
+    "baseball|2026-12-08|Cangrejeros|Leones de Ponce",
+    "baseball|2026-12-08|Criollos Caguas|Indios de Mayaguez"
+   ]
   },
   "basketball": {
-   "generatedAt": "2026-12-08T01:54:58Z",
+   "generatedAt": "2026-12-08T03:50:25Z",
    "watch": false,
-   "picks": [],
+   "picks": [
+    {
+     "id": "basketball|2026-12-08|Toronto Raptors|Charlotte Hornets",
+     "sport": "basketball",
+     "date": "2026-12-08",
+     "league": "NBA",
+     "kickoff": "2026-12-09T00:30:00Z",
+     "time": "02:30",
+     "home": "Toronto Raptors",
+     "away": "Charlotte Hornets",
+     "match": "Toronto Raptors vs Charlotte Hornets",
+     "side": "home",
+     "team": "Toronto Raptors",
+     "fanPct": 86.0,
+     "votes": 15057,
+     "band": "80-90",
+     "sofascoreUrl": "https://www.sofascore.com/basketball/match/17652321",
+     "matchUrl": "https://www.sofascore.com/basketball/match/17652321",
+     "forebetUrl": "https://www.forebet.com/en/basketball/matches/nba/toronto-raptors-charlotte-hornets/311755",
+     "eventId": null,
+     "odds": {
+      "home": 1.43,
+      "draw": null,
+      "away": 2.77
+     },
+     "oddsSource": "Livesport (bukm. 1287)",
+     "oddsMarket": "2way",
+     "bestPrice": {
+      "price": 1.45,
+      "bookmaker": "livesport",
+      "pinnacle": null,
+      "books": 1,
+      "at": "2026-12-08T03:50:57Z"
+     },
+     "impliedPct": 69.0,
+     "edgePct": 17.0,
+     "limit": {
+      "min": 1.3,
+      "source": "standard"
+     },
+     "status": "pick",
+     "form": {
+      "overall": "",
+      "venue": "",
+      "opponentOverall": "",
+      "opponentVenue": "",
+      "season": "",
+      "opponentSeason": "",
+      "venueSeason": ""
+     },
+     "h2h": null,
+     "lastMatch": {
+      "team": null,
+      "opponent": null
+     },
+     "forebet": {
+      "prob": 48.0,
+      "pick": "2",
+      "exactScore": "110-111"
+     },
+     "modelProb": 0.48,
+     "grade": "F",
+     "availability": {
+      "verdict": "unknown",
+      "note": ""
+     },
+     "result": null,
+     "details": {
+      "tournament": "NBA",
+      "category": "USA",
+      "round": "",
+      "surface": "",
+      "team": [
+       {
+        "date": "2026-12-08",
+        "opponent": "Charlotte Hornets",
+        "venue": "H",
+        "result": "W",
+        "score": "117-111",
+        "tournament": "NBA",
+        "round": ""
+       },
+       {
+        "date": "2026-12-03",
+        "opponent": "San Antonio Spurs",
+        "venue": "A",
+        "result": "L",
+        "score": "109-120",
+        "tournament": "NBA",
+        "round": ""
+       },
+       {
+        "date": "2026-12-02",
+        "opponent": "Houston Rockets",
+        "venue": "A",
+        "result": "L",
+        "score": "114-119",
+        "tournament": "NBA",
+        "round": ""
+       },
+       {
+        "date": "2026-11-29",
+        "opponent": "Denver Nuggets",
+        "venue": "H",
+        "result": "W",
+        "score": "118-105",
+        "tournament": "NBA",
+        "round": ""
+       },
+       {
+        "date": "2026-11-28",
+        "opponent": "Brooklyn Nets",
+        "venue": "H",
+        "result": "W",
+        "score": "124-100",
+        "tournament": "NBA",
+        "round": ""
+       }
+      ],
+      "opponent": [
+       {
+        "date": "2026-12-08",
+        "opponent": "Toronto Raptors",
+        "venue": "A",
+        "result": "L",
+        "score": "111-117",
+        "tournament": "NBA",
+        "round": ""
+       },
+       {
+        "date": "2026-12-03",
+        "opponent": "Boston Celtics",
+        "venue": "A",
+        "result": "L",
+        "score": "99-105",
+        "tournament": "NBA",
+        "round": ""
+       },
+       {
+        "date": "2026-12-01",
+        "opponent": "Washington Wizards",
+        "venue": "H",
+        "result": "W",
+        "score": "115-103",
+        "tournament": "NBA",
+        "round": ""
+       },
+       {
+        "date": "2026-11-28",
+        "opponent": "Brooklyn Nets",
+        "venue": "H",
+        "result": "L",
+        "score": "116-118",
+        "tournament": "NBA",
+        "round": ""
+       },
+       {
+        "date": "2026-11-26",
+        "opponent": "Chicago Bulls",
+        "venue": "H",
+        "result": "L",
+        "score": "105-107",
+        "tournament": "NBA",
+        "round": ""
+       }
+      ]
+     }
+    },
+    {
+     "id": "basketball|2026-12-08|New Orleans|Texas A&M-CC",
+     "sport": "basketball",
+     "date": "2026-12-08",
+     "league": "NCAA",
+     "kickoff": "2026-12-09T00:30:00Z",
+     "time": "02:30",
+     "home": "New Orleans",
+     "away": "Texas A&M-CC",
+     "match": "New Orleans vs Texas A&M-CC",
+     "side": "away",
+     "team": "Texas A&M-CC",
+     "fanPct": 86.0,
+     "votes": 303,
+     "band": "80-90",
+     "sofascoreUrl": "https://www.sofascore.com/basketball/match/16824474",
+     "matchUrl": "https://www.sofascore.com/basketball/match/16824474",
+     "forebetUrl": "https://www.forebet.com/en/basketball/matches/ncaa/new-orleans-texas-am-cc/311794",
+     "eventId": null,
+     "odds": {
+      "home": 2.6,
+      "draw": null,
+      "away": 1.58
+     },
+     "oddsSource": "Pinnacle",
+     "oddsMarket": "2way",
+     "bestPrice": {
+      "price": 1.58,
+      "bookmaker": "livesport",
+      "pinnacle": null,
+      "books": 1,
+      "at": "2026-12-08T03:50:57Z"
+     },
+     "impliedPct": 63.3,
+     "edgePct": 22.7,
+     "limit": {
+      "min": 1.3,
+      "source": "standard"
+     },
+     "status": "pick",
+     "form": {
+      "overall": "WWWLL",
+      "venue": "WWLLL",
+      "opponentOverall": "LLLLD",
+      "opponentVenue": "LLLDW",
+      "season": "",
+      "opponentSeason": "",
+      "venueSeason": ""
+     },
+     "h2h": {
+      "total": 5,
+      "wins": 1,
+      "losses": 4,
+      "lastScore": "77-86",
+      "lastDate": "08.12.26",
+      "line": "H2H: Texas A&M-CC 4-0-1 (last: 2026-12-08 New Orleans 77-86 Texas A&M-CC)",
+      "last": "2026-12-08 New Orleans 77-86 Texas A&M-CC (Texas A&M-CC won)",
+      "edge": {
+       "team": "Texas A&M-CC",
+       "wins": 1,
+       "draws": 0,
+       "losses": 4,
+       "record": "1-0-4",
+       "even": false
+      }
+     },
+     "lastMatch": {
+      "team": {
+       "date": "08.12.26",
+       "result": "W",
+       "score": "77-86",
+       "event": "NCAA (USA)"
+      },
+      "opponent": {
+       "date": "08.12.26",
+       "result": "L",
+       "score": "77-86",
+       "event": "NCAA (USA)"
+      }
+     },
+     "forebet": {
+      "prob": 52.0,
+      "pick": "2",
+      "exactScore": "83-84"
+     },
+     "modelProb": 0.682,
+     "grade": "B",
+     "availability": {
+      "verdict": "unknown",
+      "note": ""
+     },
+     "result": null,
+     "details": {
+      "tournament": "NCAA Men's Division I, Regular season",
+      "category": "USA (College)",
+      "round": "",
+      "surface": "",
+      "team": [
+       {
+        "date": "2026-12-08",
+        "opponent": "New Orleans Privateers",
+        "venue": "A",
+        "result": "W",
+        "score": "86-77",
+        "tournament": "NCAA Men's Division I, Regular season",
+        "round": ""
+       },
+       {
+        "date": "2026-12-05",
+        "opponent": "Nicholls State Colonels",
+        "venue": "A",
+        "result": "W",
+        "score": "86-66",
+        "tournament": "NCAA Men's Division I, Regular season",
+        "round": ""
+       },
+       {
+        "date": "2026-11-30",
+        "opponent": "Southwestern Adventist Knights",
+        "venue": "H",
+        "result": "W",
+        "score": "79-36",
+        "tournament": "NCAA",
+        "round": ""
+       },
+       {
+        "date": "2026-11-24",
+        "opponent": "Wichita State Shockers",
+        "venue": "A",
+        "result": "L",
+        "score": "73-91",
+        "tournament": "NCAA Men's Division I, Regular season",
+        "round": ""
+       },
+       {
+        "date": "2026-11-22",
+        "opponent": "Oral Roberts Golden Eagles",
+        "venue": "A",
+        "result": "L",
+        "score": "74-78",
+        "tournament": "NCAA Men's Division I, Regular season",
+        "round": ""
+       }
+      ],
+      "opponent": [
+       {
+        "date": "2026-12-08",
+        "opponent": "Texas A&M-Corpus Christi Islanders",
+        "venue": "H",
+        "result": "L",
+        "score": "77-86",
+        "tournament": "NCAA Men's Division I, Regular season",
+        "round": ""
+       },
+       {
+        "date": "2026-12-05",
+        "opponent": "Texas Rio Grande Valley Vaqueros",
+        "venue": "H",
+        "result": "L",
+        "score": "73-78",
+        "tournament": "NCAA Men's Division I, Regular season",
+        "round": ""
+       },
+       {
+        "date": "2026-12-02",
+        "opponent": "Arizona Wildcats",
+        "venue": "A",
+        "result": "L",
+        "score": "63-97",
+        "tournament": "NCAA Men's Division I, Regular season",
+        "round": ""
+       },
+       {
+        "date": "2026-11-29",
+        "opponent": "Florida Gulf Coast Eagles",
+        "venue": "H",
+        "result": "L",
+        "score": "86-95",
+        "tournament": "NCAA Men's Division I, Regular season",
+        "round": ""
+       },
+       {
+        "date": "2026-11-25",
+        "opponent": "Grambling St Tigers",
+        "venue": "H",
+        "result": "L",
+        "score": "80-81",
+        "tournament": "NCAA Men's Division I, Regular season",
+        "round": ""
+       }
+      ]
+     }
+    },
+    {
+     "id": "basketball|2026-12-08|Chicago Bulls|Brooklyn Nets",
+     "sport": "basketball",
+     "date": "2026-12-08",
+     "league": "NBA",
+     "kickoff": "2026-12-09T01:00:00Z",
+     "time": "03:00",
+     "home": "Chicago Bulls",
+     "away": "Brooklyn Nets",
+     "match": "Chicago Bulls vs Brooklyn Nets",
+     "side": "home",
+     "team": "Chicago Bulls",
+     "fanPct": 79.0,
+     "votes": 15411,
+     "band": "70-80",
+     "sofascoreUrl": "https://www.sofascore.com/basketball/match/17652322",
+     "matchUrl": "https://www.sofascore.com/basketball/match/17652322",
+     "forebetUrl": "https://www.forebet.com/en/basketball/matches/nba/chicago-bulls-brooklyn-nets/311756",
+     "eventId": null,
+     "odds": {
+      "home": 1.8,
+      "draw": null,
+      "away": 2.05
+     },
+     "oddsSource": "Pinnacle",
+     "oddsMarket": "2way",
+     "bestPrice": {
+      "price": 1.83,
+      "bookmaker": "livesport",
+      "pinnacle": null,
+      "books": 1,
+      "at": "2026-12-08T03:50:57Z"
+     },
+     "impliedPct": 54.6,
+     "edgePct": 24.4,
+     "limit": {
+      "min": 1.3,
+      "source": "standard"
+     },
+     "status": "pick",
+     "form": {
+      "overall": "LLWWW",
+      "venue": "LLWWW",
+      "opponentOverall": "WWLWL",
+      "opponentVenue": "WWWLW",
+      "season": "",
+      "opponentSeason": "",
+      "venueSeason": ""
+     },
+     "h2h": {
+      "total": 5,
+      "wins": 3,
+      "losses": 2,
+      "lastScore": "91-118",
+      "lastDate": "08.12.26",
+      "line": "H2H: Chicago Bulls 2-0-3 (last: 2026-12-08 Chicago Bulls 91-118 Brooklyn Nets)",
+      "last": "2026-12-08 Chicago Bulls 91-118 Brooklyn Nets (Brooklyn Nets won)",
+      "edge": {
+       "team": "Brooklyn Nets",
+       "wins": 2,
+       "draws": 0,
+       "losses": 3,
+       "record": "2-0-3",
+       "even": false
+      }
+     },
+     "lastMatch": {
+      "team": {
+       "date": "08.12.26",
+       "result": "L",
+       "score": "91-118",
+       "event": "NBA (USA)"
+      },
+      "opponent": {
+       "date": "08.12.26",
+       "result": "W",
+       "score": "91-118",
+       "event": "NBA (USA)"
+      }
+     },
+     "forebet": {
+      "prob": 54.0,
+      "pick": "1",
+      "exactScore": "122-115"
+     },
+     "modelProb": 0.539,
+     "grade": "C",
+     "availability": {
+      "verdict": "unknown",
+      "note": ""
+     },
+     "result": null,
+     "details": {
+      "tournament": "NBA",
+      "category": "USA",
+      "round": "",
+      "surface": "",
+      "team": [
+       {
+        "date": "2026-12-08",
+        "opponent": "Brooklyn Nets",
+        "venue": "H",
+        "result": "L",
+        "score": "91-118",
+        "tournament": "NBA",
+        "round": ""
+       },
+       {
+        "date": "2026-12-04",
+        "opponent": "Cleveland Cavaliers",
+        "venue": "H",
+        "result": "L",
+        "score": "104-116",
+        "tournament": "NBA",
+        "round": ""
+       },
+       {
+        "date": "2026-12-02",
+        "opponent": "New York Knicks",
+        "venue": "H",
+        "result": "W",
+        "score": "123-117",
+        "tournament": "NBA",
+        "round": ""
+       },
+       {
+        "date": "2026-11-29",
+        "opponent": "Indiana Pacers",
+        "venue": "H",
+        "result": "W",
+        "score": "108-107",
+        "tournament": "NBA",
+        "round": ""
+       },
+       {
+        "date": "2026-11-26",
+        "opponent": "Charlotte Hornets",
+        "venue": "A",
+        "result": "W",
+        "score": "107-105",
+        "tournament": "NBA",
+        "round": ""
+       }
+      ],
+      "opponent": [
+       {
+        "date": "2026-12-08",
+        "opponent": "Chicago Bulls",
+        "venue": "A",
+        "result": "W",
+        "score": "118-91",
+        "tournament": "NBA",
+        "round": ""
+       },
+       {
+        "date": "2026-12-03",
+        "opponent": "Oklahoma City Thunder",
+        "venue": "A",
+        "result": "W",
+        "score": "119-111",
+        "tournament": "NBA",
+        "round": ""
+       },
+       {
+        "date": "2026-12-01",
+        "opponent": "Oklahoma City Thunder",
+        "venue": "H",
+        "result": "L",
+        "score": "101-109",
+        "tournament": "NBA",
+        "round": ""
+       },
+       {
+        "date": "2026-11-28",
+        "opponent": "Charlotte Hornets",
+        "venue": "A",
+        "result": "W",
+        "score": "118-116",
+        "tournament": "NBA",
+        "round": ""
+       },
+       {
+        "date": "2026-11-28",
+        "opponent": "Toronto Raptors",
+        "venue": "A",
+        "result": "L",
+        "score": "100-124",
+        "tournament": "NBA",
+        "round": ""
+       }
+      ]
+     }
+    },
+    {
+     "id": "basketball|2026-12-08|Coppin State|Mercyhurst Lakers",
+     "sport": "basketball",
+     "date": "2026-12-08",
+     "league": "NCAA",
+     "kickoff": "2026-12-09T00:00:00Z",
+     "time": "02:00",
+     "home": "Coppin State",
+     "away": "Mercyhurst Lakers",
+     "match": "Coppin State vs Mercyhurst Lakers",
+     "side": "away",
+     "team": "Mercyhurst Lakers",
+     "fanPct": 78.0,
+     "votes": 485,
+     "band": "70-80",
+     "sofascoreUrl": "https://www.sofascore.com/basketball/match/16859141",
+     "matchUrl": "https://www.sofascore.com/basketball/match/16859141",
+     "forebetUrl": "https://www.forebet.com/en/basketball/matches/ncaa/coppin-state-mercyhurst-lakers/311712",
+     "eventId": null,
+     "odds": {
+      "home": 2.0,
+      "draw": null,
+      "away": 1.75
+     },
+     "oddsSource": "Livesport (bukm. 1287)",
+     "oddsMarket": "2way",
+     "bestPrice": {
+      "price": 1.76,
+      "bookmaker": "livesport",
+      "pinnacle": null,
+      "books": 1,
+      "at": "2026-12-08T03:50:53Z"
+     },
+     "impliedPct": 56.8,
+     "edgePct": 21.2,
+     "limit": {
+      "min": 1.3,
+      "source": "standard"
+     },
+     "status": "pick",
+     "form": {
+      "overall": "",
+      "venue": "",
+      "opponentOverall": "",
+      "opponentVenue": "",
+      "season": "",
+      "opponentSeason": "",
+      "venueSeason": ""
+     },
+     "h2h": null,
+     "lastMatch": {
+      "team": null,
+      "opponent": null
+     },
+     "forebet": {
+      "prob": 49.0,
+      "pick": "1",
+      "exactScore": "81-78"
+     },
+     "modelProb": 0.49,
+     "grade": "D",
+     "availability": {
+      "verdict": "unknown",
+      "note": ""
+     },
+     "result": null,
+     "details": {
+      "tournament": "NCAA Men's Division I, Regular season",
+      "category": "USA (College)",
+      "round": "",
+      "surface": "",
+      "team": [
+       {
+        "date": "2026-12-08",
+        "opponent": "Coppin State Eagles",
+        "venue": "A",
+        "result": "W",
+        "score": "89-87",
+        "tournament": "NCAA Men's Division I, Regular season",
+        "round": ""
+       },
+       {
+        "date": "2026-12-05",
+        "opponent": "Morgan State Bears",
+        "venue": "A",
+        "result": "W",
+        "score": "71-69",
+        "tournament": "NCAA Men's Division I, Regular season",
+        "round": ""
+       },
+       {
+        "date": "2026-12-02",
+        "opponent": "West Virginia Mountaineers",
+        "venue": "A",
+        "result": "L",
+        "score": "46-87",
+        "tournament": "NCAA Men's Division I, Regular season",
+        "round": ""
+       },
+       {
+        "date": "2026-11-25",
+        "opponent": "Fredonia State Blue Devils",
+        "venue": "H",
+        "result": "W",
+        "score": "95-56",
+        "tournament": "NCAA",
+        "round": ""
+       },
+       {
+        "date": "2026-11-22",
+        "opponent": "Albany Great Danes",
+        "venue": "A",
+        "result": "W",
+        "score": "78-75",
+        "tournament": "NCAA Men's Division I, Regular season",
+        "round": ""
+       }
+      ],
+      "opponent": [
+       {
+        "date": "2026-12-08",
+        "opponent": "Mercyhurst Lakers",
+        "venue": "H",
+        "result": "L",
+        "score": "87-89",
+        "tournament": "NCAA Men's Division I, Regular season",
+        "round": ""
+       },
+       {
+        "date": "2026-12-04",
+        "opponent": "VCU Rams",
+        "venue": "A",
+        "result": "L",
+        "score": "55-93",
+        "tournament": "NCAA Men's Division I, Regular season",
+        "round": ""
+       },
+       {
+        "date": "2026-12-01",
+        "opponent": "Central Pennsylvania Knights",
+        "venue": "H",
+        "result": "W",
+        "score": "106-27",
+        "tournament": "NCAA",
+        "round": ""
+       },
+       {
+        "date": "2026-11-25",
+        "opponent": "Villanova Wildcats",
+        "venue": "A",
+        "result": "L",
+        "score": "52-70",
+        "tournament": "NCAA Men's Division I, Regular season",
+        "round": ""
+       },
+       {
+        "date": "2026-11-21",
+        "opponent": "Georgetown Hoyas",
+        "venue": "A",
+        "result": "L",
+        "score": "60-84",
+        "tournament": "NCAA Men's Division I, Regular season",
+        "round": ""
+       }
+      ]
+     }
+    },
+    {
+     "id": "basketball|2026-12-08|Loyola Marymount|Florida Gulf Coast",
+     "sport": "basketball",
+     "date": "2026-12-08",
+     "league": "NCAA",
+     "kickoff": "2026-12-09T00:30:00Z",
+     "time": "02:30",
+     "home": "Loyola Marymount",
+     "away": "Florida Gulf Coast",
+     "match": "Loyola Marymount vs Florida Gulf Coast",
+     "side": "home",
+     "team": "Loyola Marymount",
+     "fanPct": 77.0,
+     "votes": 337,
+     "band": "70-80",
+     "sofascoreUrl": "https://www.sofascore.com/basketball/match/17460111",
+     "matchUrl": "https://www.sofascore.com/basketball/match/17460111",
+     "forebetUrl": "https://www.forebet.com/en/basketball/matches/ncaa/loyola-marymount-florida-gulf-coast/311795",
+     "eventId": null,
+     "odds": {
+      "home": 1.35,
+      "draw": null,
+      "away": 3.5
+     },
+     "oddsSource": "Pinnacle",
+     "oddsMarket": "2way",
+     "bestPrice": {
+      "price": 1.35,
+      "bookmaker": "livesport",
+      "pinnacle": null,
+      "books": 1,
+      "at": "2026-12-08T03:50:57Z"
+     },
+     "impliedPct": 74.1,
+     "edgePct": 2.9,
+     "limit": {
+      "min": 1.3,
+      "source": "standard"
+     },
+     "status": "pick",
+     "form": {
+      "overall": "WLLWW",
+      "venue": "WLWWW",
+      "opponentOverall": "LLWWL",
+      "opponentVenue": "LLWLL",
+      "season": "",
+      "opponentSeason": "",
+      "venueSeason": ""
+     },
+     "h2h": {
+      "total": 1,
+      "wins": 1,
+      "losses": 0,
+      "lastScore": "73-69",
+      "lastDate": "08.12.26",
+      "line": "H2H: Loyola Marymount 1-0-0 (last: 2026-12-08 Loyola Marymount 73-69 Florida Gulf Coast)",
+      "last": "2026-12-08 Loyola Marymount 73-69 Florida Gulf Coast (Loyola Marymount won)",
+      "edge": {
+       "team": "Loyola Marymount",
+       "wins": 1,
+       "draws": 0,
+       "losses": 0,
+       "record": "1-0-0",
+       "even": false
+      }
+     },
+     "lastMatch": {
+      "team": {
+       "date": "08.12.26",
+       "result": "W",
+       "score": "73-69",
+       "event": "NCAA (USA)"
+      },
+      "opponent": {
+       "date": "08.12.26",
+       "result": "L",
+       "score": "73-69",
+       "event": "NCAA (USA)"
+      }
+     },
+     "forebet": {
+      "prob": 64.0,
+      "pick": "1",
+      "exactScore": "78-74"
+     },
+     "modelProb": 0.67,
+     "grade": "B",
+     "availability": {
+      "verdict": "unknown",
+      "note": ""
+     },
+     "result": null,
+     "details": {
+      "tournament": "NCAA Men's Division I, Regular season",
+      "category": "USA (College)",
+      "round": "",
+      "surface": "",
+      "team": [
+       {
+        "date": "2026-12-08",
+        "opponent": "Florida Gulf Coast Eagles",
+        "venue": "H",
+        "result": "W",
+        "score": "73-69",
+        "tournament": "NCAA Men's Division I, Regular season",
+        "round": ""
+       },
+       {
+        "date": "2026-12-05",
+        "opponent": "Hawaii Rainbow Warriors",
+        "venue": "H",
+        "result": "L",
+        "score": "56-61",
+        "tournament": "NCAA Men's Division I, Regular season",
+        "round": ""
+       },
+       {
+        "date": "2026-11-29",
+        "opponent": "California San Diego Tritons",
+        "venue": "A",
+        "result": "L",
+        "score": "77-84",
+        "tournament": "NCAA Men's Division I, Regular season",
+        "round": ""
+       },
+       {
+        "date": "2026-11-26",
+        "opponent": "Eastern Washington Eagles",
+        "venue": "H",
+        "result": "W",
+        "score": "81-72",
+        "tournament": "NCAA Men's Division I, Regular season",
+        "round": ""
+       },
+       {
+        "date": "2026-11-22",
+        "opponent": "UC Irvine Anteaters",
+        "venue": "H",
+        "result": "W",
+        "score": "72-68",
+        "tournament": "NCAA Men's Division I, Regular season",
+        "round": ""
+       }
+      ],
+      "opponent": [
+       {
+        "date": "2026-12-08",
+        "opponent": "Loyola Marymount Lions",
+        "venue": "A",
+        "result": "L",
+        "score": "69-73",
+        "tournament": "NCAA Men's Division I, Regular season",
+        "round": ""
+       },
+       {
+        "date": "2026-12-06",
+        "opponent": "Pepperdine Waves",
+        "venue": "A",
+        "result": "L",
+        "score": "67-75",
+        "tournament": "NCAA Men's Division I, Regular season",
+        "round": ""
+       },
+       {
+        "date": "2026-11-29",
+        "opponent": "New Orleans Privateers",
+        "venue": "A",
+        "result": "W",
+        "score": "95-86",
+        "tournament": "NCAA Men's Division I, Regular season",
+        "round": ""
+       },
+       {
+        "date": "2026-11-25",
+        "opponent": "Georgia State Panthers",
+        "venue": "H",
+        "result": "W",
+        "score": "77-72",
+        "tournament": "NCAA Men's Division I, Regular season",
+        "round": ""
+       },
+       {
+        "date": "2026-11-23",
+        "opponent": "Charlotte 49ers",
+        "venue": "H",
+        "result": "L",
+        "score": "58-71",
+        "tournament": "NCAA Men's Division I, Regular season",
+        "round": ""
+       }
+      ]
+     }
+    }
+   ],
    "stats": {
-    "rows": 0,
-    "withVote": 0,
-    "fanOk": 0,
-    "belowLimit": 0,
-    "noOdds": 0,
-    "voteRequested": 0,
-    "voteFound": 0,
+    "rows": 22,
+    "withVote": 21,
+    "fanOk": 13,
+    "belowLimit": 5,
+    "noOdds": 3,
+    "voteRequested": 18,
+    "voteFound": 18,
     "wrongEvent": 0,
-    "fanThr": 0,
-    "oddsOk": 0,
-    "calls": 0,
+    "fanThr": 20,
+    "oddsOk": 5,
+    "calls": 18,
     "budgetHit": 0,
-    "details": 0,
-    "picks": 0
+    "details": 5,
+    "picks": 5
    },
-   "evaluated": []
+   "evaluated": [
+    "basketball|2026-12-08|Coppin State|Mercyhurst Lakers",
+    "basketball|2026-12-08|Fordham|Fairleigh Dickinson",
+    "basketball|2026-12-08|Charleston Southern|Warren Wilson",
+    "basketball|2026-12-08|Stetson W|Fort Lauderdale W",
+    "basketball|2026-12-08|Houston Christian W|Princeton W",
+    "basketball|2026-12-08|Siu Edwardsville W|Southern Illinois W",
+    "basketball|2026-12-08|Loyola Marymount|Florida Gulf Coast",
+    "basketball|2026-12-08|Toronto Raptors|Charlotte Hornets",
+    "basketball|2026-12-08|New Orleans|Texas A&M-CC",
+    "basketball|2026-12-08|Mcneese State|Incarnate Word",
+    "basketball|2026-12-08|Urunday|Atenas",
+    "basketball|2026-12-08|Tennessee Tech|Welch",
+    "basketball|2026-12-08|Louisiana Tech W|Memphis Tigers W",
+    "basketball|2026-12-08|Chicago Bulls|Brooklyn Nets",
+    "basketball|2026-12-08|Ole Miss|William & Mary",
+    "basketball|2026-12-08|Grand Canyon W|SE Missouri State W",
+    "basketball|2026-12-08|Houston Cougars W|Montana State W",
+    "basketball|2026-12-08|Oklahoma City Blue|Texas Legends",
+    "basketball|2026-12-08|Montana State|West Coast Baptist",
+    "basketball|2026-12-08|Oklahoma|Alabama State",
+    "basketball|2026-12-08|Mexico City Capitanes|Rio Grande Valley Vipers"
+   ]
   },
   "football": {
-   "generatedAt": "2026-12-08T01:54:58Z",
+   "generatedAt": "2026-12-08T03:50:25Z",
    "watch": false,
-   "picks": [],
+   "picks": [
+    {
+     "id": "football|2026-12-08|Atlético Malagueño|UD Torre del Mar",
+     "sport": "football",
+     "date": "2026-12-08",
+     "league": "Spain – Tercera Division Group 9 - Andalucia Or. y Mellila",
+     "kickoff": "2026-12-08T10:30:00Z",
+     "time": "11:30",
+     "home": "Atlético Malagueño",
+     "away": "UD Torre del Mar",
+     "match": "Atlético Malagueño vs UD Torre del Mar",
+     "side": "home",
+     "team": "Atlético Malagueño",
+     "fanPct": 84.0,
+     "votes": 105,
+     "band": "80-90",
+     "sofascoreUrl": "https://www.sofascore.com/football/match/17368002",
+     "matchUrl": "https://www.sofascore.com/football/match/17368002",
+     "forebetUrl": "https://www.forebet.com/en/football/matches/atlético-malagueño-ud-torre-del-mar-2540054",
+     "eventId": null,
+     "odds": {
+      "home": 1.595,
+      "draw": 3.73,
+      "away": 5.27
+     },
+     "oddsSource": "Pinnacle",
+     "oddsMarket": "3way",
+     "bestPrice": {
+      "price": 1.6,
+      "bookmaker": "oddssafari",
+      "pinnacle": 1.595,
+      "books": 11,
+      "at": "2026-12-08T03:50:55Z"
+     },
+     "impliedPct": 62.5,
+     "edgePct": 21.5,
+     "limit": {
+      "min": 1.5,
+      "source": "standard"
+     },
+     "status": "pick",
+     "form": {
+      "overall": "LWWWW",
+      "venue": "",
+      "opponentOverall": "WLWLW",
+      "opponentVenue": "",
+      "season": "",
+      "opponentSeason": "",
+      "venueSeason": ""
+     },
+     "h2h": null,
+     "lastMatch": {
+      "team": null,
+      "opponent": null
+     },
+     "forebet": {
+      "prob": 42.0,
+      "pick": "1",
+      "exactScore": "2-0"
+     },
+     "modelProb": 0.569,
+     "grade": "C",
+     "availability": {
+      "verdict": "unknown",
+      "note": ""
+     },
+     "result": null,
+     "details": {
+      "tournament": "Tercera Federación, Group 9",
+      "category": "Spain Amateur",
+      "round": "Round 15",
+      "surface": "",
+      "team": [
+       {
+        "date": "2026-12-05",
+        "opponent": "CD Huétor Vega",
+        "venue": "A",
+        "result": "L",
+        "score": "1-3",
+        "tournament": "Tercera Federación, Group 9",
+        "round": ""
+       },
+       {
+        "date": "2026-11-28",
+        "opponent": "Torredonjimeno",
+        "venue": "H",
+        "result": "W",
+        "score": "4-1",
+        "tournament": "Tercera Federación, Group 9",
+        "round": ""
+       },
+       {
+        "date": "2026-11-22",
+        "opponent": "Atlético Mancha Real",
+        "venue": "A",
+        "result": "W",
+        "score": "2-0",
+        "tournament": "Tercera Federación, Group 9",
+        "round": ""
+       },
+       {
+        "date": "2026-11-14",
+        "opponent": "Arenas de Armilla",
+        "venue": "H",
+        "result": "D",
+        "score": "1-1",
+        "tournament": "Tercera Federación, Group 9",
+        "round": ""
+       },
+       {
+        "date": "2026-11-08",
+        "opponent": "FC Marbelli",
+        "venue": "A",
+        "result": "W",
+        "score": "1-0",
+        "tournament": "Tercera Federación, Group 9",
+        "round": ""
+       }
+      ],
+      "opponent": [
+       {
+        "date": "2026-12-05",
+        "opponent": "CD Cantoria",
+        "venue": "H",
+        "result": "W",
+        "score": "2-1",
+        "tournament": "Tercera Federación, Group 9",
+        "round": ""
+       },
+       {
+        "date": "2026-11-29",
+        "opponent": "Atlético Porcuna CF",
+        "venue": "A",
+        "result": "D",
+        "score": "0-0",
+        "tournament": "Tercera Federación, Group 9",
+        "round": ""
+       },
+       {
+        "date": "2026-11-22",
+        "opponent": "UD San Pedro",
+        "venue": "H",
+        "result": "D",
+        "score": "1-1",
+        "tournament": "Tercera Federación, Group 9",
+        "round": ""
+       },
+       {
+        "date": "2026-11-15",
+        "opponent": "CD Alhaurino",
+        "venue": "A",
+        "result": "L",
+        "score": "2-3",
+        "tournament": "Tercera Federación, Group 9",
+        "round": ""
+       },
+       {
+        "date": "2026-11-08",
+        "opponent": "Malaga Juniors FC",
+        "venue": "H",
+        "result": "W",
+        "score": "1-0",
+        "tournament": "Tercera Federación, Group 9",
+        "round": ""
+       }
+      ]
+     }
+    },
+    {
+     "id": "football|2026-12-08|Athletic Club W|Alaves W",
+     "sport": "football",
+     "date": "2026-12-08",
+     "league": "Spain – Primera Division Women",
+     "kickoff": "2026-12-08T10:00:00Z",
+     "time": "12:00",
+     "home": "Athletic Club W",
+     "away": "Alaves W",
+     "match": "Athletic Club W vs Alaves W",
+     "side": "home",
+     "team": "Athletic Club W",
+     "fanPct": 82.0,
+     "votes": 1117,
+     "band": "80-90",
+     "sofascoreUrl": "https://www.sofascore.com/football/match/16430313",
+     "matchUrl": "https://www.sofascore.com/football/match/16430313",
+     "forebetUrl": "https://www.forebet.com/en/football/matches/athletic-club-w-alaves-w-2529454",
+     "eventId": null,
+     "odds": {
+      "home": 1.6,
+      "draw": 3.65,
+      "away": 4.4
+     },
+     "oddsSource": "Pinnacle",
+     "oddsMarket": "3way",
+     "bestPrice": {
+      "price": 1.67,
+      "bookmaker": "oddssafari",
+      "pinnacle": 1.649,
+      "books": 11,
+      "at": "2026-12-08T03:50:55Z"
+     },
+     "impliedPct": 59.9,
+     "edgePct": 22.1,
+     "limit": {
+      "min": 1.5,
+      "source": "standard"
+     },
+     "status": "pick",
+     "form": {
+      "overall": "LWDLD",
+      "venue": "DDWWD",
+      "opponentOverall": "LDWDL",
+      "opponentVenue": "LDLLL",
+      "season": "",
+      "opponentSeason": "",
+      "venueSeason": ""
+     },
+     "h2h": {
+      "total": 5,
+      "wins": 3,
+      "losses": 1,
+      "lastScore": "3-0",
+      "lastDate": "15.08.26",
+      "line": "H2H: Athletic Club W 0-1-0 (even) (last: 2026-08-15 Athletic Bilbao K 3-0 Alaves K)",
+      "last": "2026-08-15 Athletic Bilbao K 3-0 Alaves K (Athletic Bilbao K won)",
+      "edge": {
+       "team": "even",
+       "wins": 0,
+       "draws": 1,
+       "losses": 0,
+       "record": "0-1-0",
+       "even": true
+      }
+     },
+     "lastMatch": {
+      "team": {
+       "date": "22.11.26",
+       "result": "L",
+       "score": "6-0",
+       "event": "Liga F Kobiety (Hiszpania)"
+      },
+      "opponent": {
+       "date": "21.11.26",
+       "result": "L",
+       "score": "3-1",
+       "event": "Liga F Kobiety (Hiszpania)"
+      }
+     },
+     "forebet": {
+      "prob": 62.0,
+      "pick": "1",
+      "exactScore": "2-1"
+     },
+     "modelProb": 0.629,
+     "grade": "B",
+     "availability": {
+      "verdict": "unknown",
+      "note": ""
+     },
+     "result": null,
+     "details": {
+      "tournament": "Liga F Moeve",
+      "category": "Spain",
+      "round": "Round 13",
+      "surface": "",
+      "team": [
+       {
+        "date": "2026-11-22",
+        "opponent": "Fútbol Club Barcelona",
+        "venue": "A",
+        "result": "L",
+        "score": "0-6",
+        "tournament": "Liga F Moeve",
+        "round": ""
+       },
+       {
+        "date": "2026-11-15",
+        "opponent": "Real Sociedad",
+        "venue": "A",
+        "result": "W",
+        "score": "4-1",
+        "tournament": "Liga F Moeve",
+        "round": ""
+       },
+       {
+        "date": "2026-11-07",
+        "opponent": "Real Madrid",
+        "venue": "H",
+        "result": "D",
+        "score": "1-1",
+        "tournament": "Liga F Moeve",
+        "round": ""
+       },
+       {
+        "date": "2026-11-02",
+        "opponent": "Costa Adeje Tenerife",
+        "venue": "A",
+        "result": "L",
+        "score": "0-2",
+        "tournament": "Liga F Moeve",
+        "round": ""
+       },
+       {
+        "date": "2026-10-24",
+        "opponent": "Sevilla FC",
+        "venue": "H",
+        "result": "D",
+        "score": "0-0",
+        "tournament": "Liga F Moeve",
+        "round": ""
+       }
+      ],
+      "opponent": [
+       {
+        "date": "2026-11-21",
+        "opponent": "Logroño United",
+        "venue": "A",
+        "result": "L",
+        "score": "1-3",
+        "tournament": "Liga F Moeve",
+        "round": ""
+       },
+       {
+        "date": "2026-11-18",
+        "opponent": "Cacereño Femenino",
+        "venue": "A",
+        "result": "W",
+        "score": "5-3",
+        "tournament": "Copa de SM La Reina",
+        "round": "Round 3"
+       },
+       {
+        "date": "2026-11-14",
+        "opponent": "SD Eibar",
+        "venue": "H",
+        "result": "W",
+        "score": "2-1",
+        "tournament": "Liga F Moeve",
+        "round": ""
+       },
+       {
+        "date": "2026-11-01",
+        "opponent": "Real Sociedad",
+        "venue": "H",
+        "result": "D",
+        "score": "1-1",
+        "tournament": "Liga F Moeve",
+        "round": ""
+       },
+       {
+        "date": "2026-10-25",
+        "opponent": "Real Club Deportivo de A Coruña",
+        "venue": "A",
+        "result": "L",
+        "score": "1-2",
+        "tournament": "Liga F Moeve",
+        "round": ""
+       }
+      ]
+     }
+    },
+    {
+     "id": "football|2026-12-08|Córdoba CF B|Betis III",
+     "sport": "football",
+     "date": "2026-12-08",
+     "league": "Spain – Tercera Division Group 10 - Andalucia Occ./Ceuta",
+     "kickoff": "2026-12-08T10:00:00Z",
+     "time": "12:00",
+     "home": "Córdoba CF B",
+     "away": "Betis III",
+     "match": "Córdoba CF B vs Betis III",
+     "side": "away",
+     "team": "Betis III",
+     "fanPct": 68.0,
+     "votes": 117,
+     "band": "60-70",
+     "sofascoreUrl": "https://www.sofascore.com/football/match/17365886",
+     "matchUrl": "https://www.sofascore.com/football/match/17365886",
+     "forebetUrl": "https://www.forebet.com/en/football/matches/córdoba-cf-b-betis-iii-2540363",
+     "eventId": null,
+     "odds": {
+      "home": 3.0,
+      "draw": 3.25,
+      "away": 2.05
+     },
+     "oddsSource": "Pinnacle",
+     "oddsMarket": "3way",
+     "bestPrice": {
+      "price": 2.15,
+      "bookmaker": "oddssafari",
+      "pinnacle": 2.12,
+      "books": 11,
+      "at": "2026-12-08T03:50:55Z"
+     },
+     "impliedPct": 46.5,
+     "edgePct": 21.5,
+     "limit": {
+      "min": 1.5,
+      "source": "standard"
+     },
+     "status": "pick",
+     "form": {
+      "overall": "WWWWW",
+      "venue": "WWLDL",
+      "opponentOverall": "LLWWW",
+      "opponentVenue": "LWWDD",
+      "season": "",
+      "opponentSeason": "",
+      "venueSeason": ""
+     },
+     "h2h": {
+      "total": 5,
+      "wins": 3,
+      "losses": 2,
+      "lastScore": "1-0",
+      "lastDate": "04.12.26",
+      "line": "H2H: Betis III 0-0-0 (even) (last: 2026-12-04 Bollullos 1-0 Cordoba B)",
+      "last": "2026-12-04 Bollullos 1-0 Cordoba B (Bollullos won)",
+      "edge": {
+       "team": "even",
+       "wins": 0,
+       "draws": 0,
+       "losses": 0,
+       "record": "0-0-0",
+       "even": true
+      }
+     },
+     "lastMatch": {
+      "team": {
+       "date": "04.12.26",
+       "result": "W",
+       "score": "2-1",
+       "event": "Tercera RFEF - Group 10 (Hiszpania)"
+      },
+      "opponent": {
+       "date": "04.12.26",
+       "result": "L",
+       "score": "1-0",
+       "event": "Tercera RFEF - Group 10 (Hiszpania)"
+      }
+     },
+     "forebet": {
+      "prob": 44.0,
+      "pick": "2",
+      "exactScore": "0-1"
+     },
+     "modelProb": 0.429,
+     "grade": "C",
+     "availability": {
+      "verdict": "unknown",
+      "note": ""
+     },
+     "result": null,
+     "details": {
+      "tournament": "Tercera Federación, Group 10",
+      "category": "Spain Amateur",
+      "round": "Round 15",
+      "surface": "",
+      "team": [
+       {
+        "date": "2026-12-04",
+        "opponent": "RB Linense",
+        "venue": "H",
+        "result": "W",
+        "score": "2-1",
+        "tournament": "Tercera Federación, Group 10",
+        "round": ""
+       },
+       {
+        "date": "2026-11-29",
+        "opponent": "Cádiz B",
+        "venue": "A",
+        "result": "W",
+        "score": "5-2",
+        "tournament": "Tercera Federación, Group 10",
+        "round": ""
+       },
+       {
+        "date": "2026-11-21",
+        "opponent": "CD Utrera",
+        "venue": "H",
+        "result": "W",
+        "score": "4-0",
+        "tournament": "Tercera Federación, Group 10",
+        "round": ""
+       },
+       {
+        "date": "2026-11-15",
+        "opponent": "CD Pozoblanco",
+        "venue": "A",
+        "result": "W",
+        "score": "2-1",
+        "tournament": "Tercera Federación, Group 10",
+        "round": ""
+       },
+       {
+        "date": "2026-11-08",
+        "opponent": "Conil CF",
+        "venue": "H",
+        "result": "W",
+        "score": "4-3",
+        "tournament": "Tercera Federación, Group 10",
+        "round": ""
+       }
+      ],
+      "opponent": [
+       {
+        "date": "2026-12-04",
+        "opponent": "Bollullos CF",
+        "venue": "A",
+        "result": "L",
+        "score": "0-1",
+        "tournament": "Tercera Federación, Group 10",
+        "round": ""
+       },
+       {
+        "date": "2026-11-29",
+        "opponent": "Sevilla FC C",
+        "venue": "H",
+        "result": "L",
+        "score": "0-1",
+        "tournament": "Tercera Federación, Group 10",
+        "round": ""
+       },
+       {
+        "date": "2026-11-22",
+        "opponent": "Racing Club Portuense",
+        "venue": "A",
+        "result": "W",
+        "score": "2-1",
+        "tournament": "Tercera Federación, Group 10",
+        "round": ""
+       },
+       {
+        "date": "2026-11-15",
+        "opponent": "AD Ceuta B",
+        "venue": "H",
+        "result": "W",
+        "score": "2-0",
+        "tournament": "Tercera Federación, Group 10",
+        "round": ""
+       },
+       {
+        "date": "2026-11-07",
+        "opponent": "Atletico Onubense",
+        "venue": "H",
+        "result": "W",
+        "score": "3-0",
+        "tournament": "Tercera Federación, Group 10",
+        "round": ""
+       }
+      ]
+     }
+    },
+    {
+     "id": "football|2026-12-08|Khonkaen FC|Sukhothai FC",
+     "sport": "football",
+     "date": "2026-12-08",
+     "league": "Thailand – League Cup",
+     "kickoff": "2026-12-08T10:00:00Z",
+     "time": "12:00",
+     "home": "Khonkaen FC",
+     "away": "Sukhothai FC",
+     "match": "Khonkaen FC vs Sukhothai FC",
+     "side": "away",
+     "team": "Sukhothai FC",
+     "fanPct": 63.0,
+     "votes": 237,
+     "band": "60-70",
+     "sofascoreUrl": "https://www.sofascore.com/football/match/17504361",
+     "matchUrl": "https://www.sofascore.com/football/match/17504361",
+     "forebetUrl": "https://www.forebet.com/en/football/matches/khonkaen-fc-sukhothai-fc-2567180",
+     "eventId": null,
+     "odds": {
+      "home": 3.2,
+      "draw": 3.65,
+      "away": 1.83
+     },
+     "oddsSource": "Pinnacle",
+     "oddsMarket": "3way",
+     "bestPrice": {
+      "price": 1.88,
+      "bookmaker": "oddssafari",
+      "pinnacle": null,
+      "books": 6,
+      "at": "2026-12-08T03:50:55Z"
+     },
+     "impliedPct": 53.2,
+     "edgePct": 9.8,
+     "limit": {
+      "min": 1.5,
+      "source": "standard"
+     },
+     "status": "pick",
+     "form": {
+      "overall": "LDWDL",
+      "venue": "LWDWL",
+      "opponentOverall": "DLWLL",
+      "opponentVenue": "LWDLW",
+      "season": "",
+      "opponentSeason": "",
+      "venueSeason": ""
+     },
+     "h2h": {
+      "total": 3,
+      "wins": 2,
+      "losses": 1,
+      "lastScore": "0-1",
+      "lastDate": "09.04.25",
+      "line": "H2H: Sukhothai FC 3-0-0 (last: 2025-04-09 Khonkaen FC 0-1 Sukhothai)",
+      "last": "2025-04-09 Khonkaen FC 0-1 Sukhothai (Sukhothai won)",
+      "edge": {
+       "team": "Sukhothai FC",
+       "wins": 0,
+       "draws": 0,
+       "losses": 3,
+       "record": "0-0-3",
+       "even": false
+      }
+     },
+     "lastMatch": {
+      "team": {
+       "date": "04.12.26",
+       "result": "L",
+       "score": "5-1",
+       "event": "Thai League 1 (Tajlandia)"
+      },
+      "opponent": {
+       "date": "30.10.25Po karn.",
+       "result": "D",
+       "score": "",
+       "event": "Thai FA Cup (Tajlandia)"
+      }
+     },
+     "forebet": {
+      "prob": 34.0,
+      "pick": "1",
+      "exactScore": "4-0"
+     },
+     "modelProb": 0.34,
+     "grade": "C",
+     "availability": {
+      "verdict": "unknown",
+      "note": ""
+     },
+     "result": null,
+     "details": {
+      "tournament": "Thailand League Cup",
+      "category": "Thailand",
+      "round": "Round of 32",
+      "surface": "",
+      "team": [
+       {
+        "date": "2026-12-04",
+        "opponent": "Rayong FC",
+        "venue": "A",
+        "result": "L",
+        "score": "1-5",
+        "tournament": "Thai League 1",
+        "round": ""
+       },
+       {
+        "date": "2026-11-29",
+        "opponent": "True Bangkok United",
+        "venue": "H",
+        "result": "D",
+        "score": "0-0",
+        "tournament": "Thai League 1",
+        "round": ""
+       },
+       {
+        "date": "2026-11-21",
+        "opponent": "Pattani FC",
+        "venue": "A",
+        "result": "W",
+        "score": "5-1",
+        "tournament": "Thai League 1",
+        "round": ""
+       },
+       {
+        "date": "2026-11-06",
+        "opponent": "Lamphun Warrior",
+        "venue": "A",
+        "result": "D",
+        "score": "0-0",
+        "tournament": "Thai League 1",
+        "round": ""
+       },
+       {
+        "date": "2026-11-01",
+        "opponent": "Ayutthaya United",
+        "venue": "H",
+        "result": "L",
+        "score": "0-3",
+        "tournament": "Thai League 1",
+        "round": ""
+       }
+      ],
+      "opponent": [
+       {
+        "date": "2026-12-05",
+        "opponent": "Udon Banjan United",
+        "venue": "A",
+        "result": "W",
+        "score": "7-6",
+        "tournament": "Thai League 3 Cup, Qualifying Rounds",
+        "round": ""
+       },
+       {
+        "date": "2026-11-29",
+        "opponent": "Khon Kaen Mordindang FC",
+        "venue": "A",
+        "result": "W",
+        "score": "1-0",
+        "tournament": "Thai League 3, Group Northeast",
+        "round": ""
+       },
+       {
+        "date": "2026-11-21",
+        "opponent": "Eastern University of Management and Technology",
+        "venue": "H",
+        "result": "W",
+        "score": "3-1",
+        "tournament": "Thai League 3, Group Northeast",
+        "round": ""
+       },
+       {
+        "date": "2026-11-11",
+        "opponent": "Roi-et PB United",
+        "venue": "A",
+        "result": "D",
+        "score": "0-0",
+        "tournament": "Thai League 3, Group Northeast",
+        "round": ""
+       },
+       {
+        "date": "2026-11-08",
+        "opponent": "Yasothon FC",
+        "venue": "A",
+        "result": "W",
+        "score": "3-0",
+        "tournament": "Thai League 3, Group Northeast",
+        "round": ""
+       }
+      ]
+     }
+    },
+    {
+     "id": "football|2026-12-08|CD Utrera|Egabrense",
+     "sport": "football",
+     "date": "2026-12-08",
+     "league": "Spain – Tercera Division Group 10 - Andalucia Occ./Ceuta",
+     "kickoff": "2026-12-08T10:00:00Z",
+     "time": "12:00",
+     "home": "CD Utrera",
+     "away": "Egabrense",
+     "match": "CD Utrera vs Egabrense",
+     "side": "home",
+     "team": "CD Utrera",
+     "fanPct": 61.0,
+     "votes": 89,
+     "band": "60-70",
+     "sofascoreUrl": "https://www.sofascore.com/football/match/17365890",
+     "matchUrl": "https://www.sofascore.com/football/match/17365890",
+     "forebetUrl": "https://www.forebet.com/en/football/matches/cd-utrera-egabrense-2540360",
+     "eventId": null,
+     "odds": {
+      "home": 2.1,
+      "draw": 3.25,
+      "away": 2.95
+     },
+     "oddsSource": "Pinnacle",
+     "oddsMarket": "3way",
+     "bestPrice": {
+      "price": 2.16,
+      "bookmaker": "pinnacle",
+      "pinnacle": 2.16,
+      "books": 11,
+      "at": "2026-12-08T03:50:55Z"
+     },
+     "impliedPct": 46.3,
+     "edgePct": 14.7,
+     "limit": {
+      "min": 1.5,
+      "source": "standard"
+     },
+     "status": "pick",
+     "form": {
+      "overall": "LLLLW",
+      "venue": "LLWLW",
+      "opponentOverall": "DLLWW",
+      "opponentVenue": "LWWLL",
+      "season": "",
+      "opponentSeason": "",
+      "venueSeason": ""
+     },
+     "h2h": {
+      "total": 5,
+      "wins": 3,
+      "losses": 2,
+      "lastScore": "4-0",
+      "lastDate": "05.12.26",
+      "line": "H2H: CD Utrera 1-0-0 (last: 2026-12-05 San Roque 4-0 CD Utrera)",
+      "last": "2026-12-05 San Roque 4-0 CD Utrera (San Roque won)",
+      "edge": {
+       "team": "CD Utrera",
+       "wins": 1,
+       "draws": 0,
+       "losses": 0,
+       "record": "1-0-0",
+       "even": false
+      }
+     },
+     "lastMatch": {
+      "team": {
+       "date": "05.12.26",
+       "result": "L",
+       "score": "4-0",
+       "event": "Tercera RFEF - Group 10 (Hiszpania)"
+      },
+      "opponent": {
+       "date": "05.12.26",
+       "result": "D",
+       "score": "2-2",
+       "event": "Tercera RFEF - Group 10 (Hiszpania)"
+      }
+     },
+     "forebet": {
+      "prob": 34.0,
+      "pick": "1",
+      "exactScore": "1-0"
+     },
+     "modelProb": 0.416,
+     "grade": "C",
+     "availability": {
+      "verdict": "unknown",
+      "note": ""
+     },
+     "result": null,
+     "details": {
+      "tournament": "Tercera Federación, Group 10",
+      "category": "Spain Amateur",
+      "round": "Round 15",
+      "surface": "",
+      "team": [
+       {
+        "date": "2026-12-05",
+        "opponent": "San Roque de Lepe",
+        "venue": "A",
+        "result": "L",
+        "score": "0-4",
+        "tournament": "Tercera Federación, Group 10",
+        "round": ""
+       },
+       {
+        "date": "2026-11-29",
+        "opponent": "Xerez Deportivo FC",
+        "venue": "H",
+        "result": "L",
+        "score": "0-1",
+        "tournament": "Tercera Federación, Group 10",
+        "round": ""
+       },
+       {
+        "date": "2026-11-21",
+        "opponent": "Real Betis C",
+        "venue": "A",
+        "result": "L",
+        "score": "0-4",
+        "tournament": "Tercera Federación, Group 10",
+        "round": ""
+       },
+       {
+        "date": "2026-11-15",
+        "opponent": "Bollullos CF",
+        "venue": "H",
+        "result": "W",
+        "score": "3-1",
+        "tournament": "Tercera Federación, Group 10",
+        "round": ""
+       },
+       {
+        "date": "2026-11-08",
+        "opponent": "Sevilla FC C",
+        "venue": "A",
+        "result": "D",
+        "score": "3-3",
+        "tournament": "Tercera Federación, Group 10",
+        "round": ""
+       }
+      ],
+      "opponent": [
+       {
+        "date": "2026-12-05",
+        "opponent": "CD Pozoblanco",
+        "venue": "H",
+        "result": "D",
+        "score": "2-2",
+        "tournament": "Tercera Federación, Group 10",
+        "round": ""
+       },
+       {
+        "date": "2026-11-29",
+        "opponent": "Conil CF",
+        "venue": "A",
+        "result": "L",
+        "score": "0-1",
+        "tournament": "Tercera Federación, Group 10",
+        "round": ""
+       },
+       {
+        "date": "2026-11-22",
+        "opponent": "Dos Hermanas CF 1971",
+        "venue": "H",
+        "result": "L",
+        "score": "2-4",
+        "tournament": "Tercera Federación, Group 10",
+        "round": ""
+       },
+       {
+        "date": "2026-11-15",
+        "opponent": "UD Tomares",
+        "venue": "A",
+        "result": "W",
+        "score": "3-1",
+        "tournament": "Tercera Federación, Group 10",
+        "round": ""
+       },
+       {
+        "date": "2026-11-08",
+        "opponent": "Chiclana CF",
+        "venue": "H",
+        "result": "W",
+        "score": "3-1",
+        "tournament": "Tercera Federación, Group 10",
+        "round": ""
+       }
+      ]
+     }
+    }
+   ],
    "stats": {
-    "rows": 0,
-    "withVote": 0,
-    "fanOk": 0,
-    "belowLimit": 0,
-    "noOdds": 0,
-    "voteRequested": 0,
-    "voteFound": 0,
+    "rows": 22,
+    "withVote": 17,
+    "fanOk": 10,
+    "belowLimit": 3,
+    "noOdds": 2,
+    "voteRequested": 12,
+    "voteFound": 7,
     "wrongEvent": 0,
-    "fanThr": 0,
-    "oddsOk": 0,
-    "calls": 0,
+    "fanThr": 10,
+    "oddsOk": 5,
+    "calls": 12,
     "budgetHit": 0,
-    "details": 0,
-    "picks": 0
+    "details": 5,
+    "picks": 5
    },
-   "evaluated": []
+   "evaluated": [
+    "football|2026-12-08|Potters Tigers|All Saints United",
+    "football|2026-12-08|Chattogram|Fortis",
+    "football|2026-12-08|Fakirerpool|Rahmatganj MFS",
+    "football|2026-12-08|Baku Sporting|Zaqatala FK",
+    "football|2026-12-08|Atlético Malagueño|UD Torre del Mar",
+    "football|2026-12-08|Dempo SC|Rajasthan United",
+    "football|2026-12-08|Atlético Onubense|Dos Hermanas CF",
+    "football|2026-12-08|Athletic Club W|Alaves W",
+    "football|2026-12-08|Villarreal U19|Sabah U19",
+    "football|2026-12-08|Cádiz CF B|San Roque de Lepe",
+    "football|2026-12-08|Thap Luang United|Bangkok United",
+    "football|2026-12-08|Córdoba CF B|Betis III",
+    "football|2026-12-08|CD Utrera|Egabrense",
+    "football|2026-12-08|UD Almeria B|UDC Torredonjimeno",
+    "football|2026-12-08|UD Melilla|Marbellí",
+    "football|2026-12-08|Atlético de Marbella|UD San Pedro (ESP)",
+    "football|2026-12-08|Khonkaen FC|Sukhothai FC"
+   ]
   },
   "handball": {
-   "generatedAt": "2026-12-08T01:54:56Z",
+   "generatedAt": "2026-12-08T03:50:21Z",
    "watch": false,
-   "picks": [],
+   "picks": [
+    {
+     "id": "handball|2026-12-08|Benin W|Reunion W",
+     "sport": "handball",
+     "date": "2026-12-08",
+     "league": "ACW",
+     "kickoff": "2026-12-08T09:30:00Z",
+     "time": "10:30",
+     "home": "Benin W",
+     "away": "Reunion W",
+     "match": "Benin W vs Reunion W",
+     "side": "home",
+     "team": "Benin W",
+     "fanPct": 73.0,
+     "votes": 56,
+     "band": "70-80",
+     "sofascoreUrl": "https://www.sofascore.com/handball/match/17706528",
+     "matchUrl": "https://www.sofascore.com/handball/match/17706528",
+     "forebetUrl": "https://www.forebet.com/en/handball/matches/african-championship-women/benin-w-reunion-w/197108",
+     "eventId": null,
+     "odds": {
+      "home": 3.15,
+      "draw": 8.0,
+      "away": 1.5
+     },
+     "oddsSource": "Pinnacle",
+     "oddsMarket": "3way",
+     "bestPrice": {
+      "price": 3.15,
+      "bookmaker": "Pinnacle",
+      "pinnacle": null,
+      "books": 1,
+      "at": null
+     },
+     "impliedPct": 31.7,
+     "edgePct": 41.3,
+     "limit": {
+      "min": 1.45,
+      "source": "standard"
+     },
+     "status": "pick",
+     "form": {
+      "overall": "LLLL",
+      "venue": "LL",
+      "opponentOverall": "DLLL",
+      "opponentVenue": "DLL",
+      "season": "",
+      "opponentSeason": "",
+      "venueSeason": ""
+     },
+     "h2h": {
+      "total": 5,
+      "wins": 2,
+      "losses": 2,
+      "lastScore": "24-27",
+      "lastDate": "06.12.26",
+      "line": "H2H: Benin W 0-1-0 (even) (last: 2026-12-06 Benin K 24-27 Senegal K)",
+      "last": "2026-12-06 Benin K 24-27 Senegal K (Senegal K won)",
+      "edge": {
+       "team": "even",
+       "wins": 0,
+       "draws": 1,
+       "losses": 0,
+       "record": "0-1-0",
+       "even": true
+      }
+     },
+     "lastMatch": {
+      "team": {
+       "date": "06.12.26",
+       "result": "L",
+       "score": "24-27",
+       "event": "African Championship Kobiety (Afryka)"
+      },
+      "opponent": {
+       "date": "06.12.26",
+       "result": "D",
+       "score": "20-20",
+       "event": "African Championship Kobiety (Afryka)"
+      }
+     },
+     "forebet": {
+      "prob": 45.0,
+      "pick": "1",
+      "exactScore": "25-22"
+     },
+     "modelProb": 0.482,
+     "grade": "B",
+     "availability": {
+      "verdict": "unknown",
+      "note": ""
+     },
+     "result": null,
+     "details": {
+      "tournament": "African Cup of Nations, Women, Presidents Cup, Gr. I",
+      "category": "International",
+      "round": "Round 2",
+      "surface": "",
+      "team": [
+       {
+        "date": "2026-12-06",
+        "opponent": "Senegal",
+        "venue": "H",
+        "result": "L",
+        "score": "24-27",
+        "tournament": "African Cup of Nations, Women, Presidents Cup, Gr. I",
+        "round": ""
+       },
+       {
+        "date": "2026-12-05",
+        "opponent": "Cabo Verde",
+        "venue": "A",
+        "result": "L",
+        "score": "15-27",
+        "tournament": "African Cup of Nations, Women, Group A",
+        "round": ""
+       },
+       {
+        "date": "2026-12-03",
+        "opponent": "Egypt",
+        "venue": "H",
+        "result": "L",
+        "score": "19-41",
+        "tournament": "African Cup of Nations, Women, Group A",
+        "round": ""
+       },
+       {
+        "date": "2026-12-02",
+        "opponent": "Congo Republic",
+        "venue": "A",
+        "result": "L",
+        "score": "17-39",
+        "tournament": "African Cup of Nations, Women, Group A",
+        "round": ""
+       },
+       {
+        "date": "2026-09-06",
+        "opponent": "Côte d'Ivoire",
+        "venue": "H",
+        "result": "W",
+        "score": "29-28",
+        "tournament": "IHF Nations Trophy, Women – Africa, Zone III: Playoff",
+        "round": "Final"
+       }
+      ],
+      "opponent": [
+       {
+        "date": "2026-12-06",
+        "opponent": "Cabo Verde",
+        "venue": "A",
+        "result": "D",
+        "score": "20-20",
+        "tournament": "African Cup of Nations, Women, Presidents Cup, Gr. I",
+        "round": ""
+       },
+       {
+        "date": "2026-12-05",
+        "opponent": "Guinea",
+        "venue": "A",
+        "result": "L",
+        "score": "13-31",
+        "tournament": "African Cup of Nations, Women, Group B",
+        "round": ""
+       },
+       {
+        "date": "2026-12-03",
+        "opponent": "Senegal",
+        "venue": "H",
+        "result": "L",
+        "score": "23-28",
+        "tournament": "African Cup of Nations, Women, Group B",
+        "round": ""
+       },
+       {
+        "date": "2026-12-02",
+        "opponent": "Algeria",
+        "venue": "A",
+        "result": "L",
+        "score": "14-44",
+        "tournament": "African Cup of Nations, Women, Group B",
+        "round": ""
+       },
+       {
+        "date": "2026-10-04",
+        "opponent": "Madagascar",
+        "venue": "H",
+        "result": "W",
+        "score": "25-17",
+        "tournament": "IHF Nations Trophy, Women – Africa, Zone VII",
+        "round": ""
+       }
+      ]
+     }
+    },
+    {
+     "id": "handball|2026-12-08|Helsingborg|Alingsas",
+     "sport": "handball",
+     "date": "2026-12-08",
+     "league": "SE1",
+     "kickoff": "2026-12-08T18:00:00Z",
+     "time": "19:00",
+     "home": "Helsingborg",
+     "away": "Alingsas",
+     "match": "Helsingborg vs Alingsas",
+     "side": "home",
+     "team": "Helsingborg",
+     "fanPct": 69.0,
+     "votes": 36,
+     "band": "60-70",
+     "sofascoreUrl": "https://www.sofascore.com/handball/match/16828957",
+     "matchUrl": "https://www.sofascore.com/handball/match/16828957",
+     "forebetUrl": "https://www.forebet.com/en/handball/matches/handbollsligan/helsingborg-alingsas/189482",
+     "eventId": null,
+     "odds": {
+      "home": 1.88,
+      "draw": 7.25,
+      "away": 2.2
+     },
+     "oddsSource": "Pinnacle",
+     "oddsMarket": "3way",
+     "bestPrice": {
+      "price": 1.98,
+      "bookmaker": "oddssafari",
+      "pinnacle": null,
+      "books": 13,
+      "at": "2026-12-08T03:51:43Z"
+     },
+     "impliedPct": 50.5,
+     "edgePct": 18.5,
+     "limit": {
+      "min": 1.45,
+      "source": "standard"
+     },
+     "status": "pick",
+     "form": {
+      "overall": "DWWWW",
+      "venue": "WDWDW",
+      "opponentOverall": "LLWWW",
+      "opponentVenue": "LWWLW",
+      "season": "",
+      "opponentSeason": "",
+      "venueSeason": ""
+     },
+     "h2h": {
+      "total": 5,
+      "wins": 3,
+      "losses": 2,
+      "lastScore": "22-29",
+      "lastDate": "29.11.26",
+      "line": "H2H: Helsingborg 3-0-0 (last: 2026-11-29 Alingsås 22-29 Helsingborg)",
+      "last": "2026-11-29 Alingsås 22-29 Helsingborg (Helsingborg won)",
+      "edge": {
+       "team": "Helsingborg",
+       "wins": 3,
+       "draws": 0,
+       "losses": 0,
+       "record": "3-0-0",
+       "even": false
+      }
+     },
+     "lastMatch": {
+      "team": {
+       "date": "04.12.26",
+       "result": "D",
+       "score": "30-30",
+       "event": "Handbollsligan (Szwecja)"
+      },
+      "opponent": {
+       "date": "29.11.26",
+       "result": "L",
+       "score": "22-29",
+       "event": "Handbollsligan (Szwecja)"
+      }
+     },
+     "forebet": {
+      "prob": 49.0,
+      "pick": "1",
+      "exactScore": "29-27"
+     },
+     "modelProb": 0.567,
+     "grade": "B",
+     "availability": {
+      "verdict": "unknown",
+      "note": ""
+     },
+     "result": null,
+     "details": {
+      "tournament": "Handbollsligan",
+      "category": "Sweden",
+      "round": "Round 14",
+      "surface": "",
+      "team": [
+       {
+        "date": "2026-12-04",
+        "opponent": "IFK Kristianstad",
+        "venue": "A",
+        "result": "D",
+        "score": "30-30",
+        "tournament": "Handbollsligan",
+        "round": ""
+       },
+       {
+        "date": "2026-11-29",
+        "opponent": "Alingsås HK",
+        "venue": "A",
+        "result": "W",
+        "score": "29-22",
+        "tournament": "Handbollsligan",
+        "round": ""
+       },
+       {
+        "date": "2026-11-20",
+        "opponent": "HIF Karlskrona",
+        "venue": "H",
+        "result": "W",
+        "score": "30-23",
+        "tournament": "Handbollsligan",
+        "round": ""
+       },
+       {
+        "date": "2026-11-14",
+        "opponent": "Lugi HF",
+        "venue": "A",
+        "result": "W",
+        "score": "33-29",
+        "tournament": "Handbollsligan",
+        "round": ""
+       },
+       {
+        "date": "2026-11-11",
+        "opponent": "Önnereds HK",
+        "venue": "A",
+        "result": "W",
+        "score": "28-25",
+        "tournament": "Handbollsligan",
+        "round": ""
+       }
+      ],
+      "opponent": [
+       {
+        "date": "2026-11-29",
+        "opponent": "OV Helsingborg",
+        "venue": "H",
+        "result": "L",
+        "score": "22-29",
+        "tournament": "Handbollsligan",
+        "round": ""
+       },
+       {
+        "date": "2026-11-24",
+        "opponent": "IFK Kristianstad",
+        "venue": "A",
+        "result": "L",
+        "score": "29-40",
+        "tournament": "Handbollsligan",
+        "round": ""
+       },
+       {
+        "date": "2026-11-19",
+        "opponent": "Ystads IF",
+        "venue": "A",
+        "result": "W",
+        "score": "24-22",
+        "tournament": "Handbollsligan",
+        "round": ""
+       },
+       {
+        "date": "2026-11-14",
+        "opponent": "IK Sävehof",
+        "venue": "H",
+        "result": "W",
+        "score": "29-21",
+        "tournament": "Handbollsligan",
+        "round": ""
+       },
+       {
+        "date": "2026-11-11",
+        "opponent": "IFK Skövde HK",
+        "venue": "A",
+        "result": "W",
+        "score": "29-26",
+        "tournament": "Handbollsligan",
+        "round": ""
+       }
+      ]
+     }
+    }
+   ],
    "stats": {
-    "rows": 0,
-    "withVote": 0,
-    "fanOk": 0,
-    "belowLimit": 0,
-    "noOdds": 0,
-    "voteRequested": 0,
-    "voteFound": 0,
+    "rows": 42,
+    "withVote": 31,
+    "fanOk": 22,
+    "belowLimit": 10,
+    "noOdds": 10,
+    "voteRequested": 39,
+    "voteFound": 28,
     "wrongEvent": 0,
-    "fanThr": 0,
-    "oddsOk": 0,
-    "calls": 0,
+    "fanThr": 29,
+    "oddsOk": 2,
+    "calls": 39,
     "budgetHit": 0,
-    "details": 0,
-    "picks": 0
+    "details": 2,
+    "picks": 2
    },
-   "evaluated": []
+   "evaluated": [
+    "handball|2026-12-08|Algeria W|Egypt W",
+    "handball|2026-12-08|Benin W|Reunion W",
+    "handball|2026-12-08|BM Sinfin|Puerto Sagunto",
+    "handball|2026-12-08|Agustinos Alicante|Burgos",
+    "handball|2026-12-08|D.R. Congo W|Cameroon W",
+    "handball|2026-12-08|Zambia W|Mali W",
+    "handball|2026-12-08|AEK Athens|Drama",
+    "handball|2026-12-08|Guinea W|Congo W",
+    "handball|2026-12-08|Cape Verde W|Senegal W",
+    "handball|2026-12-08|Switzerland W|Romania W",
+    "handball|2026-12-08|Angola W|Tunisia W",
+    "handball|2026-12-08|Austria W|Czech Republic W",
+    "handball|2026-12-08|Slovakia W|Germany W",
+    "handball|2026-12-08|Ramat Hasharon|Hapoel Arad",
+    "handball|2026-12-08|CALE W|Madeira SAD W",
+    "handball|2026-12-08|ABC Braga|Belenenses",
+    "handball|2026-12-08|Morocco W|Uganda W",
+    "handball|2026-12-08|Benidorm|Huesca",
+    "handball|2026-12-08|Savehof|Lugi",
+    "handball|2026-12-08|IBV Vestmannaeyjar|FH Hafnarfjordur",
+    "handball|2026-12-08|Helsingborg|Alingsas",
+    "handball|2026-12-08|Nove Veseli|Dukla Prague",
+    "handball|2026-12-08|Grunwald Poznan|Aurum Gorzow",
+    "handball|2026-12-08|North Macedonia W|Norway W",
+    "handball|2026-12-08|KA|Fram",
+    "handball|2026-12-08|Nicaragua W|Uruguay W",
+    "handball|2026-12-08|Croatia W|Netherlands W",
+    "handball|2026-12-08|Serbia W|Sweden W",
+    "handball|2026-12-08|Stjarnan|Afturelding",
+    "handball|2026-12-08|Chile W|Argentina W",
+    "handball|2026-12-08|Guatemala W|Brazil W"
+   ]
   },
   "hockey": {
-   "generatedAt": "2026-12-08T01:55:08Z",
+   "generatedAt": "2026-12-08T03:50:25Z",
    "watch": false,
-   "picks": [],
+   "picks": [
+    {
+     "id": "hockey|2026-12-08|Charlotte Checkers|Wilkes-Barre/Scranton",
+     "sport": "hockey",
+     "date": "2026-12-08",
+     "league": "AHL",
+     "kickoff": "2026-12-08T15:30:00Z",
+     "time": "16:30",
+     "home": "Charlotte Checkers",
+     "away": "Wilkes-Barre/Scranton",
+     "match": "Charlotte Checkers vs Wilkes-Barre/Scranton",
+     "side": "home",
+     "team": "Charlotte Checkers",
+     "fanPct": 70.0,
+     "votes": 129,
+     "band": "70-80",
+     "sofascoreUrl": "https://www.sofascore.com/ice-hockey/match/16500134",
+     "matchUrl": "https://www.sofascore.com/ice-hockey/match/16500134",
+     "forebetUrl": "https://www.forebet.com/en/hockey/matches/ahl/charlotte-checkers-wilkes-barrescranton/379438",
+     "eventId": null,
+     "odds": {
+      "home": 2.15,
+      "draw": 4.1,
+      "away": 2.65
+     },
+     "oddsSource": "Pinnacle",
+     "oddsMarket": "2way_equiv",
+     "bestPrice": {
+      "price": 1.74,
+      "bookmaker": "pinnacle",
+      "pinnacle": 1.741,
+      "books": 14,
+      "at": "2026-12-08T03:50:40Z"
+     },
+     "impliedPct": 57.5,
+     "edgePct": 12.5,
+     "limit": {
+      "min": 1.5,
+      "source": "standard"
+     },
+     "status": "pick",
+     "form": {
+      "overall": "DWLWL",
+      "venue": "DWLWL",
+      "opponentOverall": "DLDLL",
+      "opponentVenue": "DLLWD",
+      "season": "",
+      "opponentSeason": "",
+      "venueSeason": ""
+     },
+     "h2h": {
+      "total": 5,
+      "wins": 1,
+      "losses": 4,
+      "lastScore": "1-4",
+      "lastDate": "07.11.26",
+      "line": "H2H: Charlotte Checkers 2-0-3 (last: 2026-11-07 Charlotte Checkers 1-4 Wilkes-Barre/Scranton)",
+      "last": "2026-11-07 Charlotte Checkers 1-4 Wilkes-Barre/Scranton (Wilkes-Barre/Scranton won)",
+      "edge": {
+       "team": "Wilkes-Barre/Scranton",
+       "wins": 2,
+       "draws": 0,
+       "losses": 3,
+       "record": "2-0-3",
+       "even": false
+      }
+     },
+     "lastMatch": {
+      "team": {
+       "date": "05.12.26",
+       "result": "D",
+       "score": "5-4",
+       "event": "AHL (USA)"
+      },
+      "opponent": {
+       "date": "05.12.26",
+       "result": "D",
+       "score": "2-3",
+       "event": "AHL (USA)"
+      }
+     },
+     "forebet": {
+      "prob": 53.0,
+      "pick": "1",
+      "exactScore": "4-2"
+     },
+     "modelProb": 0.542,
+     "grade": "B",
+     "availability": {
+      "verdict": "unknown",
+      "note": ""
+     },
+     "result": null,
+     "details": {
+      "tournament": "AHL",
+      "category": "North America",
+      "round": "Round 1",
+      "surface": "",
+      "team": [
+       {
+        "date": "2026-12-05",
+        "opponent": "Colorado Eagles",
+        "venue": "H",
+        "result": "W",
+        "score": "5-4",
+        "tournament": "AHL",
+        "round": ""
+       },
+       {
+        "date": "2026-12-05",
+        "opponent": "Colorado Eagles",
+        "venue": "H",
+        "result": "W",
+        "score": "2-0",
+        "tournament": "AHL",
+        "round": ""
+       },
+       {
+        "date": "2026-11-28",
+        "opponent": "Hershey Bears",
+        "venue": "H",
+        "result": "L",
+        "score": "2-5",
+        "tournament": "AHL",
+        "round": ""
+       },
+       {
+        "date": "2026-11-27",
+        "opponent": "Hershey Bears",
+        "venue": "H",
+        "result": "W",
+        "score": "2-1",
+        "tournament": "AHL",
+        "round": ""
+       },
+       {
+        "date": "2026-11-22",
+        "opponent": "Providence Bruins",
+        "venue": "A",
+        "result": "L",
+        "score": "0-2",
+        "tournament": "AHL",
+        "round": ""
+       }
+      ],
+      "opponent": [
+       {
+        "date": "2026-12-05",
+        "opponent": "Laval Rocket",
+        "venue": "A",
+        "result": "W",
+        "score": "3-2",
+        "tournament": "AHL",
+        "round": ""
+       },
+       {
+        "date": "2026-12-03",
+        "opponent": "Belleville Senators",
+        "venue": "A",
+        "result": "L",
+        "score": "3-6",
+        "tournament": "AHL",
+        "round": ""
+       },
+       {
+        "date": "2026-11-29",
+        "opponent": "Lehigh Valley Phantoms",
+        "venue": "H",
+        "result": "W",
+        "score": "2-1",
+        "tournament": "AHL",
+        "round": ""
+       },
+       {
+        "date": "2026-11-28",
+        "opponent": "Providence Bruins",
+        "venue": "H",
+        "result": "L",
+        "score": "3-5",
+        "tournament": "AHL",
+        "round": ""
+       },
+       {
+        "date": "2026-11-26",
+        "opponent": "Hershey Bears",
+        "venue": "A",
+        "result": "L",
+        "score": "1-6",
+        "tournament": "AHL",
+        "round": ""
+       }
+      ]
+     }
+    }
+   ],
    "stats": {
-    "rows": 0,
-    "withVote": 0,
-    "fanOk": 0,
-    "belowLimit": 0,
+    "rows": 27,
+    "withVote": 26,
+    "fanOk": 6,
+    "belowLimit": 5,
     "noOdds": 0,
-    "voteRequested": 0,
-    "voteFound": 0,
+    "voteRequested": 17,
+    "voteFound": 16,
     "wrongEvent": 0,
-    "fanThr": 0,
-    "oddsOk": 0,
-    "calls": 0,
+    "fanThr": 19,
+    "oddsOk": 1,
+    "calls": 17,
     "budgetHit": 0,
-    "details": 0,
-    "picks": 0
+    "details": 1,
+    "picks": 1
    },
-   "evaluated": []
+   "evaluated": [
+    "hockey|2026-12-08|France U20|Estonia U20",
+    "hockey|2026-12-08|Lithuania U20|Poland U20",
+    "hockey|2026-12-08|Ritten|Unterland",
+    "hockey|2026-12-08|Charlotte Checkers|Wilkes-Barre/Scranton",
+    "hockey|2026-12-08|Karlovy Vary|Vitkovice",
+    "hockey|2026-12-08|SaiPa|Kiekko-Espoo",
+    "hockey|2026-12-08|Tappara|Pelicans",
+    "hockey|2026-12-08|IFK Helsinki|Vaasan Sport",
+    "hockey|2026-12-08|JYP|TPS Turku",
+    "hockey|2026-12-08|Sonderjyske Ishockey|Rungsted",
+    "hockey|2026-12-08|Herlev|Frederikshavn",
+    "hockey|2026-12-08|Visby/Roma|Ostersund",
+    "hockey|2026-12-08|Kolner|Krefeld Pinguine",
+    "hockey|2026-12-08|Kassel|Ravensburg",
+    "hockey|2026-12-08|Straubing Tigers|Nurnberg Ice Tigers",
+    "hockey|2026-12-08|Bremerhaven|Grizzly Wolfsburg",
+    "hockey|2026-12-08|ERC Ingolstadt|Schwenninger",
+    "hockey|2026-12-08|Tolzer Lowen|Peiting",
+    "hockey|2026-12-08|BO Ostrava|Engineers Prague",
+    "hockey|2026-12-08|Japan U20|South Korea U20",
+    "hockey|2026-12-08|Passau|Riessersee",
+    "hockey|2026-12-08|Fussen|Lindau",
+    "hockey|2026-12-08|Stuttgart|Kaufbeuren",
+    "hockey|2026-12-08|Erding|Heilbronner",
+    "hockey|2026-12-08|VSE Falcons Prague|Black Dogs Budweis",
+    "hockey|2026-12-08|London Knights|Windsor Spitfires"
+   ]
   },
   "rugby": {
-   "generatedAt": "2026-12-08T01:56:12Z",
+   "generatedAt": "2026-12-08T03:51:24Z",
    "watch": true,
    "picks": [],
    "stats": {
@@ -147,7 +2692,7 @@
    "evaluated": []
   },
   "table_tennis": {
-   "generatedAt": "2026-12-08T01:56:16Z",
+   "generatedAt": "2026-12-08T03:52:30Z",
    "watch": false,
    "picks": [],
    "stats": {
@@ -169,29 +2714,3261 @@
    "evaluated": []
   },
   "tennis": {
-   "generatedAt": "2026-12-08T01:55:05Z",
+   "generatedAt": "2026-12-08T03:50:20Z",
    "watch": false,
-   "picks": [],
+   "picks": [
+    {
+     "id": "tennis|2026-12-08|C. J. Barranco|J. Aguilar Cardozo",
+     "sport": "tennis",
+     "date": "2026-12-08",
+     "league": "BrC",
+     "kickoff": "2026-12-08T10:00:00Z",
+     "time": "10:00",
+     "home": "C. J. Barranco",
+     "away": "J. Aguilar Cardozo",
+     "match": "C. J. Barranco vs J. Aguilar Cardozo",
+     "side": "away",
+     "team": "J. Aguilar Cardozo",
+     "fanPct": 91.0,
+     "votes": 354,
+     "band": "90+",
+     "sofascoreUrl": "https://www.sofascore.com/tennis/match/17706586",
+     "matchUrl": "https://www.sofascore.com/tennis/match/17706586",
+     "forebetUrl": "https://www.forebet.com/en/tennis/matches/challenger-men/rio-de-janeiro/c-j-barranco-j-aguilar-cardozo/364739",
+     "eventId": null,
+     "odds": {
+      "home": 2.49,
+      "draw": null,
+      "away": 1.559
+     },
+     "oddsSource": "Pinnacle",
+     "oddsMarket": "2way",
+     "bestPrice": {
+      "price": 1.56,
+      "bookmaker": "pinnacle",
+      "pinnacle": 1.559,
+      "books": 11,
+      "at": "2026-12-08T03:50:40Z"
+     },
+     "impliedPct": 64.1,
+     "edgePct": 26.9,
+     "limit": {
+      "min": 1.35,
+      "source": "standard"
+     },
+     "status": "pick",
+     "form": {
+      "overall": "",
+      "venue": "",
+      "opponentOverall": "",
+      "opponentVenue": "",
+      "season": "",
+      "opponentSeason": "",
+      "venueSeason": ""
+     },
+     "h2h": null,
+     "lastMatch": {
+      "team": null,
+      "opponent": null
+     },
+     "forebet": {
+      "prob": 46.0,
+      "pick": "1",
+      "exactScore": "2-0"
+     },
+     "modelProb": 0.46,
+     "grade": "D",
+     "availability": {
+      "verdict": "unknown",
+      "note": ""
+     },
+     "result": null,
+     "details": {
+      "tournament": "Rio de Janeiro, Brazil",
+      "category": "Challenger",
+      "round": "Round of 32",
+      "surface": "Red clay",
+      "team": [
+       {
+        "date": "2026-11-26",
+        "opponent": "Genaro Alberto Olivieri",
+        "venue": "H",
+        "result": "L",
+        "score": "1-2 (6-4 2-6 4-6)",
+        "tournament": "Florianopolis, Brazil",
+        "round": "Round of 16",
+        "durationMin": 145
+       },
+       {
+        "date": "2026-11-24",
+        "opponent": "Lucio Ratti",
+        "venue": "A",
+        "result": "W",
+        "score": "2-1 (6-2 2-6 6-3)",
+        "tournament": "Florianopolis, Brazil",
+        "round": "Round of 32",
+        "durationMin": 121
+       },
+       {
+        "date": "2026-11-17",
+        "opponent": "Carlos Sanchez Jover",
+        "venue": "H",
+        "result": "L",
+        "score": "1-2 (6-4 6-7 2-6)",
+        "tournament": "Montevideo, Uruguay",
+        "round": "Round of 32",
+        "durationMin": 179
+       },
+       {
+        "date": "2026-11-02",
+        "opponent": "Hugo Dellien",
+        "venue": "H",
+        "result": "L",
+        "score": "0-1 (5-7 0-1)",
+        "tournament": "Guayaquil, Ecuador",
+        "round": "Final",
+        "durationMin": 95
+       },
+       {
+        "date": "2026-10-31",
+        "opponent": "Joao Lucas Reis da Silva",
+        "venue": "A",
+        "result": "W",
+        "score": "2-0 (7-5 6-1)",
+        "tournament": "Guayaquil, Ecuador",
+        "round": "Semifinals",
+        "durationMin": 95
+       }
+      ],
+      "opponent": [
+       {
+        "date": "2026-12-03",
+        "opponent": "Federico Agustin Gomez",
+        "venue": "A",
+        "result": "L",
+        "score": "0-2 (6-7 4-6)",
+        "tournament": "Temuco, Chile",
+        "round": "Round of 16",
+        "durationMin": 103
+       },
+       {
+        "date": "2026-12-01",
+        "opponent": "Ignacio Antonio Becerra Otarola",
+        "venue": "H",
+        "result": "W",
+        "score": "2-0 (6-4 6-2)",
+        "tournament": "Temuco, Chile",
+        "round": "Round of 32",
+        "durationMin": 90
+       },
+       {
+        "date": "2026-11-26",
+        "opponent": "Guido Ivan Justo",
+        "venue": "H",
+        "result": "L",
+        "score": "0-2 (6-7 4-6)",
+        "tournament": "Florianopolis, Brazil",
+        "round": "Round of 16",
+        "durationMin": 139
+       },
+       {
+        "date": "2026-11-25",
+        "opponent": "Wilson Leite",
+        "venue": "A",
+        "result": "W",
+        "score": "2-0 (6-1 6-1)",
+        "tournament": "Florianopolis, Brazil",
+        "round": "Round of 32",
+        "durationMin": 87
+       },
+       {
+        "date": "2026-11-23",
+        "opponent": "Jose Pereira",
+        "venue": "H",
+        "result": "W",
+        "score": "2-0 (6-3 6-3)",
+        "tournament": "Florianopolis, Brazil, Qualifying",
+        "round": "Qualification Round 2",
+        "durationMin": 94
+       }
+      ]
+     }
+    },
+    {
+     "id": "tennis|2026-12-08|W. Leite|P. A. Saraiva Dos Santos",
+     "sport": "tennis",
+     "date": "2026-12-08",
+     "league": "BrC",
+     "kickoff": "2026-12-08T10:00:00Z",
+     "time": "10:00",
+     "home": "W. Leite",
+     "away": "P. A. Saraiva Dos Santos",
+     "match": "W. Leite vs P. A. Saraiva Dos Santos",
+     "side": "away",
+     "team": "P. A. Saraiva Dos Santos",
+     "fanPct": 90.0,
+     "votes": 201,
+     "band": "90+",
+     "sofascoreUrl": "https://www.sofascore.com/tennis/match/17706588",
+     "matchUrl": "https://www.sofascore.com/tennis/match/17706588",
+     "forebetUrl": "https://www.forebet.com/en/tennis/matches/challenger-men/rio-de-janeiro/w-leite-p-a-saraiva-dos-santos/364735",
+     "eventId": null,
+     "odds": {
+      "home": 2.95,
+      "draw": null,
+      "away": 1.42
+     },
+     "oddsSource": "Pinnacle",
+     "oddsMarket": "2way",
+     "bestPrice": {
+      "price": 1.42,
+      "bookmaker": "pinnacle",
+      "pinnacle": 1.42,
+      "books": 11,
+      "at": "2026-12-08T03:50:40Z"
+     },
+     "impliedPct": 70.4,
+     "edgePct": 19.6,
+     "limit": {
+      "min": 1.35,
+      "source": "standard"
+     },
+     "status": "pick",
+     "form": {
+      "overall": "",
+      "venue": "",
+      "opponentOverall": "",
+      "opponentVenue": "",
+      "season": "",
+      "opponentSeason": "",
+      "venueSeason": ""
+     },
+     "h2h": null,
+     "lastMatch": {
+      "team": null,
+      "opponent": null
+     },
+     "forebet": {
+      "prob": 44.0,
+      "pick": "1",
+      "exactScore": "2-1"
+     },
+     "modelProb": 0.44,
+     "grade": "D",
+     "availability": {
+      "verdict": "unknown",
+      "note": ""
+     },
+     "result": null,
+     "details": {
+      "tournament": "Rio de Janeiro, Brazil",
+      "category": "Challenger",
+      "round": "Round of 32",
+      "surface": "Red clay",
+      "team": [
+       {
+        "date": "2026-12-04",
+        "opponent": "Gonzalo Villanueva",
+        "venue": "A",
+        "result": "L",
+        "score": "0-2 (5-7 1-6)",
+        "tournament": "Temuco, Chile",
+        "round": "Quarterfinals",
+        "durationMin": 94
+       },
+       {
+        "date": "2026-12-02",
+        "opponent": "Ryan Dickerson",
+        "venue": "A",
+        "result": "W",
+        "score": "2-0 (6-4 6-4)",
+        "tournament": "Temuco, Chile",
+        "round": "Round of 16",
+        "durationMin": 115
+       },
+       {
+        "date": "2026-12-01",
+        "opponent": "Alafia Ayeni",
+        "venue": "H",
+        "result": "W",
+        "score": "2-0 (7-6 6-3)",
+        "tournament": "Temuco, Chile",
+        "round": "Round of 32",
+        "durationMin": 94
+       },
+       {
+        "date": "2026-11-25",
+        "opponent": "Thiago Cigarran",
+        "venue": "H",
+        "result": "L",
+        "score": "1-2 (5-7 6-1 0-6)",
+        "tournament": "Florianopolis, Brazil",
+        "round": "Round of 32",
+        "durationMin": 140
+       },
+       {
+        "date": "2026-11-02",
+        "opponent": "Rafael Tosetto",
+        "venue": "H",
+        "result": "L",
+        "score": "0-2 (4-6 3-6)",
+        "tournament": "Costa do Sauipe, Brazil, Qualifying",
+        "round": "Qualification Final",
+        "durationMin": 118
+       }
+      ],
+      "opponent": [
+       {
+        "date": "2026-11-30",
+        "opponent": "Diego Fernandez Flores",
+        "venue": "H",
+        "result": "L",
+        "score": "0-2 (4-6 6-7)",
+        "tournament": "Temuco, Chile, Qualifying",
+        "round": "Qualification Final",
+        "durationMin": 140
+       },
+       {
+        "date": "2026-11-29",
+        "opponent": "Nicolas Rebolledo Renjifo",
+        "venue": "H",
+        "result": "W",
+        "score": "2-0 (6-1 6-1)",
+        "tournament": "Temuco, Chile, Qualifying",
+        "round": "Qualification Round 1",
+        "durationMin": 67
+       },
+       {
+        "date": "2026-11-25",
+        "opponent": "Javier Barranco Cosano",
+        "venue": "H",
+        "result": "L",
+        "score": "0-2 (1-6 1-6)",
+        "tournament": "Florianopolis, Brazil",
+        "round": "Round of 32",
+        "durationMin": 87
+       },
+       {
+        "date": "2026-11-23",
+        "opponent": "Oscar Jose Gutierrez",
+        "venue": "A",
+        "result": "L",
+        "score": "0-2 (1-6 4-6)",
+        "tournament": "Florianopolis, Brazil, Qualifying",
+        "round": "Qualification Round 2",
+        "durationMin": 82
+       },
+       {
+        "date": "2026-11-23",
+        "opponent": "Federico Zeballos",
+        "venue": "A",
+        "result": "W",
+        "score": "2-0 (6-2 6-2)",
+        "tournament": "Florianopolis, Brazil, Qualifying",
+        "round": "Qualification Round 1",
+        "durationMin": 67
+       }
+      ]
+     }
+    },
+    {
+     "id": "tennis|2026-12-08|K. Chopra|B. Arias",
+     "sport": "tennis",
+     "date": "2026-12-08",
+     "league": "BoC",
+     "kickoff": "2026-12-08T15:00:00Z",
+     "time": "15:00",
+     "home": "K. Chopra",
+     "away": "B. Arias",
+     "match": "K. Chopra vs B. Arias",
+     "side": "home",
+     "team": "K. Chopra",
+     "fanPct": 89.0,
+     "votes": 174,
+     "band": "80-90",
+     "sofascoreUrl": "https://www.sofascore.com/tennis/match/17706479",
+     "matchUrl": "https://www.sofascore.com/tennis/match/17706479",
+     "forebetUrl": "https://www.forebet.com/en/tennis/matches/challenger-men/la-paz/k-chopra-b-arias/364686",
+     "eventId": null,
+     "odds": {
+      "home": 1.353,
+      "draw": null,
+      "away": 3.29
+     },
+     "oddsSource": "Pinnacle",
+     "oddsMarket": "2way",
+     "bestPrice": {
+      "price": 1.36,
+      "bookmaker": "oddssafari",
+      "pinnacle": 1.353,
+      "books": 8,
+      "at": "2026-12-08T03:50:40Z"
+     },
+     "impliedPct": 73.5,
+     "edgePct": 15.5,
+     "limit": {
+      "min": 1.35,
+      "source": "standard"
+     },
+     "status": "pick",
+     "form": {
+      "overall": "",
+      "venue": "",
+      "opponentOverall": "",
+      "opponentVenue": "",
+      "season": "",
+      "opponentSeason": "",
+      "venueSeason": ""
+     },
+     "h2h": null,
+     "lastMatch": {
+      "team": null,
+      "opponent": null
+     },
+     "forebet": {
+      "prob": 49.0,
+      "pick": "2",
+      "exactScore": "1-2"
+     },
+     "modelProb": 0.49,
+     "grade": "D",
+     "availability": {
+      "verdict": "unknown",
+      "note": ""
+     },
+     "result": null,
+     "details": {
+      "tournament": "La Paz, Bolivia",
+      "category": "Challenger",
+      "round": "Round of 32",
+      "surface": "Red clay",
+      "team": [
+       {
+        "date": "2026-11-16",
+        "opponent": "Giles Hussey",
+        "venue": "A",
+        "result": "L",
+        "score": "1-2 (7-6 3-6 4-6)",
+        "tournament": "Champaign, USA, Qualifying",
+        "round": "Qualification Final",
+        "durationMin": 152
+       },
+       {
+        "date": "2026-11-15",
+        "opponent": "Nicholas Mekhael",
+        "venue": "A",
+        "result": "W",
+        "score": "2-0 (6-2 6-3)",
+        "tournament": "Champaign, USA, Qualifying",
+        "round": "Qualification Round 1",
+        "durationMin": 67
+       },
+       {
+        "date": "2026-11-07",
+        "opponent": "Kacper Szymkowiak",
+        "venue": "A",
+        "result": "L",
+        "score": "0-2 (5-7 3-6)",
+        "tournament": "ITF M15 Pembroke 2 Men",
+        "round": "Semifinals",
+        "durationMin": null
+       },
+       {
+        "date": "2026-11-06",
+        "opponent": "Gray Voelzke",
+        "venue": "A",
+        "result": "W",
+        "score": "2-0 (6-3 6-2)",
+        "tournament": "ITF M15 Pembroke 2 Men",
+        "round": "Quarterfinals",
+        "durationMin": null
+       },
+       {
+        "date": "2026-11-05",
+        "opponent": "Jeffrey Fradkin",
+        "venue": "A",
+        "result": "W",
+        "score": "2-1 (3-6 6-3 6-2)",
+        "tournament": "ITF M15 Pembroke 2 Men",
+        "round": "Round of 16",
+        "durationMin": null
+       }
+      ],
+      "opponent": [
+       {
+        "date": "2026-11-30",
+        "opponent": "Alessio Vasquez",
+        "venue": "A",
+        "result": "L",
+        "score": "",
+        "tournament": "Temuco, Chile, Qualifying",
+        "round": "Qualification Final",
+        "durationMin": null
+       },
+       {
+        "date": "2026-11-29",
+        "opponent": "Mario Andre Galarraga",
+        "venue": "A",
+        "result": "W",
+        "score": "2-0 (6-3 6-2)",
+        "tournament": "Temuco, Chile, Qualifying",
+        "round": "Qualification Round 1",
+        "durationMin": 77
+       },
+       {
+        "date": "2026-11-23",
+        "opponent": "Thiago Cigarran",
+        "venue": "A",
+        "result": "L",
+        "score": "0-2 (3-6 4-6)",
+        "tournament": "Florianopolis, Brazil, Qualifying",
+        "round": "Qualification Round 1",
+        "durationMin": 84
+       },
+       {
+        "date": "2026-11-15",
+        "opponent": "Nicolas Kicker",
+        "venue": "A",
+        "result": "L",
+        "score": "",
+        "tournament": "Montevideo, Uruguay, Qualifying",
+        "round": "Qualification Round 1",
+        "durationMin": null
+       },
+       {
+        "date": "2026-11-08",
+        "opponent": "Johan Nikles",
+        "venue": "H",
+        "result": "L",
+        "score": "0-2 (2-6 1-6)",
+        "tournament": "Lima, Peru, Qualifying",
+        "round": "Qualification Round 1",
+        "durationMin": 69
+       }
+      ]
+     }
+    },
+    {
+     "id": "tennis|2026-12-08|G. Hussey|K. Bennani",
+     "sport": "tennis",
+     "date": "2026-12-08",
+     "league": "",
+     "kickoff": "2026-12-08T13:15:00Z",
+     "time": "13:15",
+     "home": "G. Hussey",
+     "away": "K. Bennani",
+     "match": "G. Hussey vs K. Bennani",
+     "side": "home",
+     "team": "G. Hussey",
+     "fanPct": 86.0,
+     "votes": 432,
+     "band": "80-90",
+     "sofascoreUrl": "https://www.sofascore.com/tennis/match/17705738",
+     "matchUrl": "https://www.sofascore.com/tennis/match/17705738",
+     "forebetUrl": "https://www.forebet.com/en/tennis/matches/challenger-men/monastir-3/g-hussey-k-bennani/364709",
+     "eventId": null,
+     "odds": {
+      "home": 1.55,
+      "draw": null,
+      "away": 2.25
+     },
+     "oddsSource": "Pinnacle",
+     "oddsMarket": "2way",
+     "bestPrice": {
+      "price": 1.6,
+      "bookmaker": "pinnacle",
+      "pinnacle": 1.602,
+      "books": 11,
+      "at": "2026-12-08T03:50:40Z"
+     },
+     "impliedPct": 62.5,
+     "edgePct": 23.5,
+     "limit": {
+      "min": 1.35,
+      "source": "standard"
+     },
+     "status": "pick",
+     "form": {
+      "overall": "LWLWW",
+      "venue": "",
+      "opponentOverall": "LWLLL",
+      "opponentVenue": "",
+      "season": "",
+      "opponentSeason": "",
+      "venueSeason": ""
+     },
+     "h2h": {
+      "total": 5,
+      "wins": 3,
+      "losses": 0,
+      "lastScore": "0-2",
+      "lastDate": "03.12.26",
+      "line": "H2H: G. Hussey 0-0-0 (even) (last: 2026-12-03 Hussey G. 0-2 Borg L.)",
+      "last": "2026-12-03 Hussey G. 0-2 Borg L. (Borg L. won)",
+      "edge": {
+       "team": "even",
+       "wins": 0,
+       "draws": 0,
+       "losses": 0,
+       "record": "0-0-0",
+       "even": true
+      }
+     },
+     "lastMatch": {
+      "team": null,
+      "opponent": null
+     },
+     "forebet": {
+      "prob": 64.0,
+      "pick": "1",
+      "exactScore": "2-0"
+     },
+     "modelProb": 0.679,
+     "grade": "A",
+     "availability": {
+      "verdict": "unknown",
+      "note": ""
+     },
+     "result": null,
+     "details": {
+      "tournament": "Monastir 3, Tunisia",
+      "category": "Challenger",
+      "round": "Round of 32",
+      "surface": "Hardcourt outdoor",
+      "team": [
+       {
+        "date": "2026-12-03",
+        "opponent": "Leo Borg",
+        "venue": "H",
+        "result": "L",
+        "score": "0-2 (5-7 4-6)",
+        "tournament": "Soma Bay 2, Egypt",
+        "round": "Round of 16",
+        "durationMin": 119
+       },
+       {
+        "date": "2026-12-01",
+        "opponent": "Wojciech Marek",
+        "venue": "H",
+        "result": "W",
+        "score": "2-0 (6-4 7-6)",
+        "tournament": "Soma Bay 2, Egypt",
+        "round": "Round of 32",
+        "durationMin": 102
+       },
+       {
+        "date": "2026-11-17",
+        "opponent": "Harry Wendelken",
+        "venue": "A",
+        "result": "L",
+        "score": "0-2 (3-6 3-6)",
+        "tournament": "Champaign, USA",
+        "round": "Round of 32",
+        "durationMin": 87
+       },
+       {
+        "date": "2026-11-16",
+        "opponent": "Keshav Chopra",
+        "venue": "H",
+        "result": "W",
+        "score": "2-1 (6-7 6-3 6-4)",
+        "tournament": "Champaign, USA, Qualifying",
+        "round": "Qualification Final",
+        "durationMin": 152
+       },
+       {
+        "date": "2026-11-15",
+        "opponent": "Lucas Horve",
+        "venue": "H",
+        "result": "W",
+        "score": "2-0 (6-2 6-2)",
+        "tournament": "Champaign, USA, Qualifying",
+        "round": "Qualification Round 1",
+        "durationMin": 74
+       }
+      ],
+      "opponent": [
+       {
+        "date": "2026-12-02",
+        "opponent": "Filip Misolic",
+        "venue": "H",
+        "result": "L",
+        "score": "0-2 (4-6 4-6)",
+        "tournament": "Soma Bay 2, Egypt",
+        "round": "Round of 16",
+        "durationMin": 93
+       },
+       {
+        "date": "2026-12-01",
+        "opponent": "Omar Kandil",
+        "venue": "H",
+        "result": "W",
+        "score": "2-0 (7-5 6-3)",
+        "tournament": "Soma Bay 2, Egypt",
+        "round": "Round of 32",
+        "durationMin": 99
+       },
+       {
+        "date": "2026-11-10",
+        "opponent": "Sumit Nagal",
+        "venue": "H",
+        "result": "L",
+        "score": "0-2 (1-6 0-6)",
+        "tournament": "Hersonissos 3, Greece",
+        "round": "Round of 32",
+        "durationMin": 59
+       },
+       {
+        "date": "2026-11-04",
+        "opponent": "Melih Anavatan",
+        "venue": "H",
+        "result": "L",
+        "score": "0-2 (6-7 2-6)",
+        "tournament": "ITF M15 Sharm El Sheikh 16 Men",
+        "round": "Round of 32",
+        "durationMin": null
+       },
+       {
+        "date": "2026-10-15",
+        "opponent": "Dorian Tremblay",
+        "venue": "H",
+        "result": "L",
+        "score": "1-2 (4-6 6-3 5-7)",
+        "tournament": "ITF M25 Luanda Men",
+        "round": "Round of 16",
+        "durationMin": null
+       }
+      ]
+     }
+    },
+    {
+     "id": "tennis|2026-12-08|T. Faurel|P. Inchauspe",
+     "sport": "tennis",
+     "date": "2026-12-08",
+     "league": "DkC",
+     "kickoff": "2026-12-08T10:00:00Z",
+     "time": "10:00",
+     "home": "T. Faurel",
+     "away": "P. Inchauspe",
+     "match": "T. Faurel vs P. Inchauspe",
+     "side": "home",
+     "team": "T. Faurel",
+     "fanPct": 86.0,
+     "votes": 106,
+     "band": "80-90",
+     "sofascoreUrl": "https://www.sofascore.com/tennis/match/17705402",
+     "matchUrl": "https://www.sofascore.com/tennis/match/17705402",
+     "forebetUrl": "https://www.forebet.com/en/tennis/matches/challenger-men/copenhagen/t-faurel-p-inchauspe/364660",
+     "eventId": null,
+     "odds": {
+      "home": 1.45,
+      "draw": null,
+      "away": 2.45
+     },
+     "oddsSource": "Pinnacle",
+     "oddsMarket": "2way",
+     "bestPrice": {
+      "price": 1.45,
+      "bookmaker": "livesport",
+      "pinnacle": null,
+      "books": 1,
+      "at": "2026-12-08T03:50:40Z"
+     },
+     "impliedPct": 69.0,
+     "edgePct": 17.0,
+     "limit": {
+      "min": 1.35,
+      "source": "standard"
+     },
+     "status": "pick",
+     "form": {
+      "overall": "WWWWW",
+      "venue": "",
+      "opponentOverall": "LWLWW",
+      "opponentVenue": "",
+      "season": "",
+      "opponentSeason": "",
+      "venueSeason": ""
+     },
+     "h2h": {
+      "total": 5,
+      "wins": 5,
+      "losses": 0,
+      "lastScore": "0-2",
+      "lastDate": "06.12.26",
+      "line": "H2H: T. Faurel 0-0-0 (even) (last: 2026-12-06 Talan Lopatic L. 0-2 Faurel T.)",
+      "last": "2026-12-06 Talan Lopatic L. 0-2 Faurel T. (Faurel T. won)",
+      "edge": {
+       "team": "even",
+       "wins": 0,
+       "draws": 0,
+       "losses": 0,
+       "record": "0-0-0",
+       "even": true
+      }
+     },
+     "lastMatch": {
+      "team": null,
+      "opponent": null
+     },
+     "forebet": {
+      "prob": 63.0,
+      "pick": "1",
+      "exactScore": "2-0"
+     },
+     "modelProb": 0.826,
+     "grade": "A",
+     "availability": {
+      "verdict": "unknown",
+      "note": ""
+     },
+     "result": null,
+     "details": {
+      "tournament": "Copenhagen, Denmark",
+      "category": "Challenger",
+      "round": "Round of 32",
+      "surface": "Hardcourt indoor",
+      "team": [
+       {
+        "date": "2026-12-06",
+        "opponent": "Luka Talan Lopatic",
+        "venue": "A",
+        "result": "W",
+        "score": "2-0 (6-2 7-6)",
+        "tournament": "Chisinau Indoors, Moldova",
+        "round": "Final",
+        "durationMin": 116
+       },
+       {
+        "date": "2026-12-05",
+        "opponent": "Geoffrey Blancaneaux",
+        "venue": "H",
+        "result": "W",
+        "score": "2-0 (6-2 6-4)",
+        "tournament": "Chisinau Indoors, Moldova",
+        "round": "Semifinals",
+        "durationMin": 83
+       },
+       {
+        "date": "2026-12-04",
+        "opponent": "Johannus Monday",
+        "venue": "A",
+        "result": "W",
+        "score": "2-0 (6-2 6-4)",
+        "tournament": "Chisinau Indoors, Moldova",
+        "round": "Quarterfinals",
+        "durationMin": 110
+       },
+       {
+        "date": "2026-12-02",
+        "opponent": "Kalin Ivanovski",
+        "venue": "A",
+        "result": "W",
+        "score": "2-1 (6-4 6-7 6-1)",
+        "tournament": "Chisinau Indoors, Moldova",
+        "round": "Round of 16",
+        "durationMin": 151
+       },
+       {
+        "date": "2026-12-01",
+        "opponent": "Niklas Guttau",
+        "venue": "A",
+        "result": "W",
+        "score": "2-0 (6-1 6-1)",
+        "tournament": "Chisinau Indoors, Moldova",
+        "round": "Round of 32",
+        "durationMin": 69
+       }
+      ],
+      "opponent": [
+       {
+        "date": "2026-08-06",
+        "opponent": "Koki Matsuda",
+        "venue": "H",
+        "result": "L",
+        "score": "1-2 (4-6 6-4 4-6)",
+        "tournament": "Istanbul 2, Turkiye",
+        "round": "Round of 16",
+        "durationMin": 153
+       },
+       {
+        "date": "2026-08-04",
+        "opponent": "Petr Bar Biryukov",
+        "venue": "A",
+        "result": "W",
+        "score": "1-0 (7-6 0-1)",
+        "tournament": "Istanbul 2, Turkiye",
+        "round": "Round of 32",
+        "durationMin": 70
+       },
+       {
+        "date": "2026-08-01",
+        "opponent": "Gabriel Debru",
+        "venue": "H",
+        "result": "L",
+        "score": "0-2 (4-6 2-6)",
+        "tournament": "Samsun, Turkiye",
+        "round": "Semifinals",
+        "durationMin": 75
+       },
+       {
+        "date": "2026-07-31",
+        "opponent": "Yanki Erel",
+        "venue": "H",
+        "result": "W",
+        "score": "2-1 (3-6 6-3 6-4)",
+        "tournament": "Samsun, Turkiye",
+        "round": "Quarterfinals",
+        "durationMin": 127
+       },
+       {
+        "date": "2026-07-29",
+        "opponent": "Dimitar Kuzmanov",
+        "venue": "A",
+        "result": "W",
+        "score": "2-1 (1-6 7-6 6-0)",
+        "tournament": "Samsun, Turkiye",
+        "round": "Round of 16",
+        "durationMin": 126
+       }
+      ]
+     }
+    },
+    {
+     "id": "tennis|2026-12-08|K. Samrej|L. Castelnuovo",
+     "sport": "tennis",
+     "date": "2026-12-08",
+     "league": "",
+     "kickoff": "2026-12-08T08:30:00Z",
+     "time": "08:30",
+     "home": "K. Samrej",
+     "away": "L. Castelnuovo",
+     "match": "K. Samrej vs L. Castelnuovo",
+     "side": "home",
+     "team": "K. Samrej",
+     "fanPct": 85.0,
+     "votes": 670,
+     "band": "80-90",
+     "sofascoreUrl": "https://www.sofascore.com/tennis/match/17704089",
+     "matchUrl": "https://www.sofascore.com/tennis/match/17704089",
+     "forebetUrl": "https://www.forebet.com/en/tennis/matches/challenger-men/nonthaburi-3/k-samrej-l-castelnuovo/364637",
+     "eventId": null,
+     "odds": {
+      "home": 1.6,
+      "draw": null,
+      "away": 2.2
+     },
+     "oddsSource": "Pinnacle",
+     "oddsMarket": "2way",
+     "bestPrice": {
+      "price": 1.62,
+      "bookmaker": "oddssafari",
+      "pinnacle": null,
+      "books": 11,
+      "at": "2026-12-08T03:50:40Z"
+     },
+     "impliedPct": 61.7,
+     "edgePct": 23.3,
+     "limit": {
+      "min": 1.35,
+      "source": "standard"
+     },
+     "status": "pick",
+     "form": {
+      "overall": "WLWWL",
+      "venue": "",
+      "opponentOverall": "LWLWW",
+      "opponentVenue": "",
+      "season": "",
+      "opponentSeason": "",
+      "venueSeason": ""
+     },
+     "h2h": {
+      "total": 2,
+      "wins": 0,
+      "losses": 1,
+      "lastScore": "2-1",
+      "lastDate": "19.06.25",
+      "line": "H2H: K. Samrej 0-1-0 (even) (last: 2025-06-19 Castelnuovo L. 2-1 Samrej K.)",
+      "last": "2025-06-19 Castelnuovo L. 2-1 Samrej K. (Castelnuovo L. won)",
+      "edge": {
+       "team": "even",
+       "wins": 0,
+       "draws": 1,
+       "losses": 0,
+       "record": "0-1-0",
+       "even": true
+      }
+     },
+     "lastMatch": {
+      "team": null,
+      "opponent": null
+     },
+     "forebet": {
+      "prob": 56.0,
+      "pick": "1",
+      "exactScore": "2-0"
+     },
+     "modelProb": 0.58,
+     "grade": "C",
+     "availability": {
+      "verdict": "unknown",
+      "note": ""
+     },
+     "result": null,
+     "details": {
+      "tournament": "Nonthaburi 3, Thailand",
+      "category": "Challenger",
+      "round": "Round of 32",
+      "surface": "Hardcourt outdoor",
+      "team": [
+       {
+        "date": "2026-11-25",
+        "opponent": "Ognjen Milić",
+        "venue": "H",
+        "result": "L",
+        "score": "1-1 (7-6 5-7 6-6)",
+        "tournament": "Yokohama, Japan",
+        "round": "Round of 16",
+        "durationMin": 177
+       },
+       {
+        "date": "2026-11-23",
+        "opponent": "Dimitris Sakellaridis",
+        "venue": "H",
+        "result": "W",
+        "score": "2-1 (4-6 6-3 6-3)",
+        "tournament": "Yokohama, Japan",
+        "round": "Round of 32",
+        "durationMin": 139
+       },
+       {
+        "date": "2026-11-20",
+        "opponent": "Liam Broady",
+        "venue": "H",
+        "result": "L",
+        "score": "0-2 (4-6 2-6)",
+        "tournament": "Kobe, Japan",
+        "round": "Quarterfinals",
+        "durationMin": 76
+       },
+       {
+        "date": "2026-11-19",
+        "opponent": "Luca Staeheli",
+        "venue": "A",
+        "result": "W",
+        "score": "2-0 (6-3 7-5)",
+        "tournament": "Kobe, Japan",
+        "round": "Round of 16",
+        "durationMin": 93
+       },
+       {
+        "date": "2026-11-17",
+        "opponent": "Yuta Tomida",
+        "venue": "H",
+        "result": "W",
+        "score": "2-0 (6-1 6-4)",
+        "tournament": "Kobe, Japan",
+        "round": "Round of 32",
+        "durationMin": 75
+       }
+      ],
+      "opponent": [
+       {
+        "date": "2026-10-26",
+        "opponent": "Filip Peliwo",
+        "venue": "H",
+        "result": "L",
+        "score": "0-2 (6-7 1-6)",
+        "tournament": "Ningbo, China, Qualifying",
+        "round": "Qualification Final",
+        "durationMin": 84
+       },
+       {
+        "date": "2026-10-25",
+        "opponent": "Yusuke Kusuhara",
+        "venue": "H",
+        "result": "W",
+        "score": "2-0 (6-2 6-4)",
+        "tournament": "Ningbo, China, Qualifying",
+        "round": "Qualifications",
+        "durationMin": 70
+       },
+       {
+        "date": "2026-10-20",
+        "opponent": "Khumoyun Sultanov",
+        "venue": "A",
+        "result": "L",
+        "score": "0-2 (6-7 6-7)",
+        "tournament": "Guangzhou Nansha, China",
+        "round": "Round of 32",
+        "durationMin": 132
+       },
+       {
+        "date": "2026-10-19",
+        "opponent": "Mitsuki Wei Kang Leong",
+        "venue": "A",
+        "result": "W",
+        "score": "2-0 (6-3 6-4)",
+        "tournament": "Guangzhou Nansha, China, Qualifying",
+        "round": "Qualification Final",
+        "durationMin": 62
+       },
+       {
+        "date": "2026-10-18",
+        "opponent": "Egor Pleshivtsev",
+        "venue": "A",
+        "result": "W",
+        "score": "2-0 (7-6 6-4)",
+        "tournament": "Guangzhou Nansha, China, Qualifying",
+        "round": "Qualification Round 1",
+        "durationMin": 86
+       }
+      ]
+     }
+    },
+    {
+     "id": "tennis|2026-12-08|S. Johnson|M. Sharipov",
+     "sport": "tennis",
+     "date": "2026-12-08",
+     "league": "",
+     "kickoff": "2026-12-08T05:30:00Z",
+     "time": "05:30",
+     "home": "S. Johnson",
+     "away": "M. Sharipov",
+     "match": "S. Johnson vs M. Sharipov",
+     "side": "away",
+     "team": "M. Sharipov",
+     "fanPct": 84.0,
+     "votes": 901,
+     "band": "80-90",
+     "sofascoreUrl": "https://www.sofascore.com/tennis/match/17704094",
+     "matchUrl": "https://www.sofascore.com/tennis/match/17704094",
+     "forebetUrl": "https://www.forebet.com/en/tennis/matches/challenger-men/nonthaburi-3/s-johnson-m-sharipov/364633",
+     "eventId": null,
+     "odds": {
+      "home": 2.35,
+      "draw": null,
+      "away": 1.53
+     },
+     "oddsSource": "Pinnacle",
+     "oddsMarket": "2way",
+     "bestPrice": {
+      "price": 1.58,
+      "bookmaker": "pinnacle",
+      "pinnacle": 1.585,
+      "books": 10,
+      "at": "2026-12-08T03:50:40Z"
+     },
+     "impliedPct": 63.3,
+     "edgePct": 20.7,
+     "limit": {
+      "min": 1.35,
+      "source": "standard"
+     },
+     "status": "pick",
+     "form": {
+      "overall": "LLWWL",
+      "venue": "",
+      "opponentOverall": "LWWLW",
+      "opponentVenue": "",
+      "season": "",
+      "opponentSeason": "",
+      "venueSeason": ""
+     },
+     "h2h": {
+      "total": 5,
+      "wins": 0,
+      "losses": 3,
+      "lastScore": "2-0",
+      "lastDate": "20.11.26",
+      "line": "H2H: M. Sharipov 0-0-0 (even) (last: 2026-11-20 Tarvet O. 2-0 Johnson S.)",
+      "last": "2026-11-20 Tarvet O. 2-0 Johnson S. (Tarvet O. won)",
+      "edge": {
+       "team": "even",
+       "wins": 0,
+       "draws": 0,
+       "losses": 0,
+       "record": "0-0-0",
+       "even": true
+      }
+     },
+     "lastMatch": {
+      "team": null,
+      "opponent": null
+     },
+     "forebet": {
+      "prob": 56.0,
+      "pick": "2",
+      "exactScore": "1-2"
+     },
+     "modelProb": 0.482,
+     "grade": "C",
+     "availability": {
+      "verdict": "unknown",
+      "note": ""
+     },
+     "result": null,
+     "details": {
+      "tournament": "Nonthaburi 3, Thailand",
+      "category": "Challenger",
+      "round": "Round of 32",
+      "surface": "Hardcourt outdoor",
+      "team": [
+       {
+        "date": "2026-11-16",
+        "opponent": "Inaki Montes-de la Torre",
+        "venue": "H",
+        "result": "L",
+        "score": "0-2 (4-6 4-6)",
+        "tournament": "Metz, France",
+        "round": "Round of 32",
+        "durationMin": 71
+       },
+       {
+        "date": "2026-10-14",
+        "opponent": "Ilya Ivashka",
+        "venue": "A",
+        "result": "L",
+        "score": "0-0 (4-3)",
+        "tournament": "Jinan, China",
+        "round": "Round of 32",
+        "durationMin": 47
+       },
+       {
+        "date": "2026-10-13",
+        "opponent": "Jake Delaney",
+        "venue": "H",
+        "result": "W",
+        "score": "2-0 (6-3 6-2)",
+        "tournament": "Jinan, China, Qualifying",
+        "round": "Qualification Final",
+        "durationMin": 58
+       },
+       {
+        "date": "2026-10-11",
+        "opponent": "Zhe Iang",
+        "venue": "H",
+        "result": "W",
+        "score": "2-0 (6-1 6-0)",
+        "tournament": "Jinan, China, Qualifying",
+        "round": "Qualification Round 1",
+        "durationMin": 47
+       },
+       {
+        "date": "2026-10-07",
+        "opponent": "Omar Jasika",
+        "venue": "A",
+        "result": "L",
+        "score": "0-1 (3-6 0-3)",
+        "tournament": "Wuning 3, China",
+        "round": "Round of 16",
+        "durationMin": 41
+       }
+      ],
+      "opponent": [
+       {
+        "date": "2026-11-20",
+        "opponent": "Oliver Tarvet",
+        "venue": "A",
+        "result": "L",
+        "score": "0-2 (2-6 1-6)",
+        "tournament": "Champaign, USA",
+        "round": "Quarterfinals",
+        "durationMin": 77
+       },
+       {
+        "date": "2026-11-18",
+        "opponent": "Raphael Perot",
+        "venue": "H",
+        "result": "W",
+        "score": "2-0 (6-3 7-5)",
+        "tournament": "Champaign, USA",
+        "round": "Round of 16",
+        "durationMin": 83
+       },
+       {
+        "date": "2026-11-17",
+        "opponent": "Adam Jilly",
+        "venue": "A",
+        "result": "W",
+        "score": "2-0 (6-3 6-4)",
+        "tournament": "Champaign, USA",
+        "round": "Round of 32",
+        "durationMin": 61
+       },
+       {
+        "date": "2026-10-26",
+        "opponent": "Tomasz Berkieta",
+        "venue": "H",
+        "result": "L",
+        "score": "1-2 (6-3 5-7 2-6)",
+        "tournament": "Sioux Falls, USA, Qualifying",
+        "round": "Qualification Final",
+        "durationMin": 115
+       },
+       {
+        "date": "2026-10-25",
+        "opponent": "Jonah Braswell",
+        "venue": "H",
+        "result": "W",
+        "score": "2-0 (6-1 6-4)",
+        "tournament": "Sioux Falls, USA, Qualifying",
+        "round": "Qualification Round 1",
+        "durationMin": 55
+       }
+      ]
+     }
+    },
+    {
+     "id": "tennis|2026-12-08|Y. Kelm|R. Carballes Baena",
+     "sport": "tennis",
+     "date": "2026-12-08",
+     "league": "",
+     "kickoff": "2026-12-08T14:45:00Z",
+     "time": "14:45",
+     "home": "Y. Kelm",
+     "away": "R. Carballes Baena",
+     "match": "Y. Kelm vs R. Carballes Baena",
+     "side": "away",
+     "team": "R. Carballes Baena",
+     "fanPct": 84.0,
+     "votes": 667,
+     "band": "80-90",
+     "sofascoreUrl": "https://www.sofascore.com/tennis/match/17705734",
+     "matchUrl": "https://www.sofascore.com/tennis/match/17705734",
+     "forebetUrl": "https://www.forebet.com/en/tennis/matches/challenger-men/monastir-3/y-kelm-r-carballes-baena/364707",
+     "eventId": null,
+     "odds": {
+      "home": 2.0,
+      "draw": null,
+      "away": 1.73
+     },
+     "oddsSource": "Pinnacle",
+     "oddsMarket": "2way",
+     "bestPrice": {
+      "price": 1.79,
+      "bookmaker": "pinnacle",
+      "pinnacle": 1.794,
+      "books": 11,
+      "at": "2026-12-08T03:50:40Z"
+     },
+     "impliedPct": 55.9,
+     "edgePct": 28.1,
+     "limit": {
+      "min": 1.35,
+      "source": "standard"
+     },
+     "status": "pick",
+     "form": {
+      "overall": "LLLWL",
+      "venue": "",
+      "opponentOverall": "LWWWL",
+      "opponentVenue": "",
+      "season": "",
+      "opponentSeason": "",
+      "venueSeason": ""
+     },
+     "h2h": {
+      "total": 5,
+      "wins": 0,
+      "losses": 3,
+      "lastScore": "2-1",
+      "lastDate": "05.12.26",
+      "line": "H2H: R. Carballes Baena 0-0-0 (even) (last: 2026-12-05 Rahmani K. 2-1 Kelm Y.)",
+      "last": "2026-12-05 Rahmani K. 2-1 Kelm Y. (Rahmani K. won)",
+      "edge": {
+       "team": "even",
+       "wins": 0,
+       "draws": 0,
+       "losses": 0,
+       "record": "0-0-0",
+       "even": true
+      }
+     },
+     "lastMatch": {
+      "team": null,
+      "opponent": null
+     },
+     "forebet": {
+      "prob": 53.0,
+      "pick": "2",
+      "exactScore": "0-2"
+     },
+     "modelProb": 0.29,
+     "grade": "C",
+     "availability": {
+      "verdict": "unknown",
+      "note": ""
+     },
+     "result": null,
+     "details": {
+      "tournament": "Monastir 3, Tunisia",
+      "category": "Challenger",
+      "round": "Round of 32",
+      "surface": "Hardcourt outdoor",
+      "team": [
+       {
+        "date": "2026-11-24",
+        "opponent": "Benjamin Pietri",
+        "venue": "A",
+        "result": "L",
+        "score": "1-2 (2-6 6-3 1-6)",
+        "tournament": "Hersonissos 4, Greece",
+        "round": "Round of 32",
+        "durationMin": 130
+       },
+       {
+        "date": "2026-09-08",
+        "opponent": "Alexander Ritschard",
+        "venue": "H",
+        "result": "L",
+        "score": "0-2 (6-7 3-6)",
+        "tournament": "Seville, Spain",
+        "round": "Round of 32",
+        "durationMin": 107
+       },
+       {
+        "date": "2026-08-31",
+        "opponent": "Pedro Vives Marcos",
+        "venue": "H",
+        "result": "L",
+        "score": "0-1 (5-7 2-2)",
+        "tournament": "Porto, Portugal, Qualifying",
+        "round": "Qualification Final",
+        "durationMin": 101
+       },
+       {
+        "date": "2026-08-30",
+        "opponent": "William Rejchtman Vinciguerra",
+        "venue": "H",
+        "result": "W",
+        "score": "2-0 (6-0 6-3)",
+        "tournament": "Porto, Portugal, Qualifying",
+        "round": "Qualification Round 1",
+        "durationMin": 46
+       },
+       {
+        "date": "2026-08-24",
+        "opponent": "Jacob Fearnley",
+        "venue": "A",
+        "result": "L",
+        "score": "0-2 (6-7 3-6)",
+        "tournament": "US Open, New York, USA, Qualifying",
+        "round": "Qualification Round 1",
+        "durationMin": 114
+       }
+      ],
+      "opponent": [
+       {
+        "date": "2026-12-05",
+        "opponent": "Kasra Rahmani",
+        "venue": "A",
+        "result": "L",
+        "score": "1-2 (6-4 6-7 4-6)",
+        "tournament": "ITF M25 Monastir 8 Men",
+        "round": "Semifinals",
+        "durationMin": null
+       },
+       {
+        "date": "2026-12-04",
+        "opponent": "Pavel Lagutin",
+        "venue": "H",
+        "result": "W",
+        "score": "2-0 (6-3 6-1)",
+        "tournament": "ITF M25 Monastir 8 Men",
+        "round": "Quarterfinals",
+        "durationMin": null
+       },
+       {
+        "date": "2026-12-03",
+        "opponent": "Billy Blaydes",
+        "venue": "H",
+        "result": "W",
+        "score": "2-0 (6-2 6-4)",
+        "tournament": "ITF M25 Monastir 8 Men",
+        "round": "Round of 16",
+        "durationMin": null
+       },
+       {
+        "date": "2026-12-02",
+        "opponent": "Alberto Barroso Campos",
+        "venue": "H",
+        "result": "W",
+        "score": "2-0 (7-6 6-4)",
+        "tournament": "ITF M25 Monastir 8 Men",
+        "round": "Round of 32",
+        "durationMin": null
+       },
+       {
+        "date": "2026-11-27",
+        "opponent": "Giorgio Tabacco",
+        "venue": "A",
+        "result": "L",
+        "score": "0-2 (1-6 3-6)",
+        "tournament": "Monastir 2, Tunisia",
+        "round": "Quarterfinals",
+        "durationMin": 74
+       }
+      ]
+     }
+    },
+    {
+     "id": "tennis|2026-12-08|A. Hernandez|L. E. Ambrogi",
+     "sport": "tennis",
+     "date": "2026-12-08",
+     "league": "BoC",
+     "kickoff": "2026-12-08T15:00:00Z",
+     "time": "15:00",
+     "home": "A. Hernandez",
+     "away": "L. E. Ambrogi",
+     "match": "A. Hernandez vs L. E. Ambrogi",
+     "side": "away",
+     "team": "L. E. Ambrogi",
+     "fanPct": 84.0,
+     "votes": 200,
+     "band": "80-90",
+     "sofascoreUrl": "https://www.sofascore.com/tennis/match/17706478",
+     "matchUrl": "https://www.sofascore.com/tennis/match/17706478",
+     "forebetUrl": "https://www.forebet.com/en/tennis/matches/challenger-men/la-paz/a-hernandez-l-e-ambrogi/364684",
+     "eventId": null,
+     "odds": {
+      "home": 2.55,
+      "draw": null,
+      "away": 1.43
+     },
+     "oddsSource": "Pinnacle",
+     "oddsMarket": "2way",
+     "bestPrice": {
+      "price": 1.47,
+      "bookmaker": "pinnacle",
+      "pinnacle": 1.469,
+      "books": 11,
+      "at": "2026-12-08T03:50:40Z"
+     },
+     "impliedPct": 68.0,
+     "edgePct": 16.0,
+     "limit": {
+      "min": 1.35,
+      "source": "standard"
+     },
+     "status": "pick",
+     "form": {
+      "overall": "LWLWW",
+      "venue": "",
+      "opponentOverall": "LWWWW",
+      "opponentVenue": "",
+      "season": "",
+      "opponentSeason": "",
+      "venueSeason": ""
+     },
+     "h2h": {
+      "total": 5,
+      "wins": 0,
+      "losses": 3,
+      "lastScore": "1-0",
+      "lastDate": "09.11.26",
+      "line": "H2H: L. E. Ambrogi 0-1-0 (even) (last: 2026-11-09 Roca Batalla O. 1-0 Hernandez A.)",
+      "last": "2026-11-09 Roca Batalla O. 1-0 Hernandez A. (Roca Batalla O. won)",
+      "edge": {
+       "team": "even",
+       "wins": 0,
+       "draws": 1,
+       "losses": 0,
+       "record": "0-1-0",
+       "even": true
+      }
+     },
+     "lastMatch": {
+      "team": null,
+      "opponent": null
+     },
+     "forebet": {
+      "prob": 55.0,
+      "pick": "2",
+      "exactScore": "1-2"
+     },
+     "modelProb": 0.477,
+     "grade": "C",
+     "availability": {
+      "verdict": "unknown",
+      "note": ""
+     },
+     "result": null,
+     "details": {
+      "tournament": "La Paz, Bolivia",
+      "category": "Challenger",
+      "round": "Round of 32",
+      "surface": "Red clay",
+      "team": [
+       {
+        "date": "2026-12-01",
+        "opponent": "Samuel Heredia",
+        "venue": "H",
+        "result": "L",
+        "score": "0-2 (6-7 3-6)",
+        "tournament": "Bogota (Los Lagartos), Colombia",
+        "round": "Round of 32",
+        "durationMin": 130
+       },
+       {
+        "date": "2026-11-30",
+        "opponent": "Brandon Perez",
+        "venue": "H",
+        "result": "W",
+        "score": "2-1 (6-3 3-6 6-2)",
+        "tournament": "Bogota (Los Lagartos), Colombia, Qualifying",
+        "round": "Qualification Final",
+        "durationMin": 115
+       },
+       {
+        "date": "2026-11-27",
+        "opponent": "Lucas Andrade Da Silva",
+        "venue": "A",
+        "result": "L",
+        "score": "1-2 (2-6 6-0 2-6)",
+        "tournament": "San Salvador, El Salvador",
+        "round": "Quarterfinals",
+        "durationMin": 131
+       },
+       {
+        "date": "2026-11-25",
+        "opponent": "Joaquin Guilleme",
+        "venue": "A",
+        "result": "W",
+        "score": "2-0 (6-2 6-3)",
+        "tournament": "San Salvador, El Salvador",
+        "round": "Round of 16",
+        "durationMin": 75
+       },
+       {
+        "date": "2026-11-24",
+        "opponent": "Juan Miguel Bolivar Idarraga",
+        "venue": "A",
+        "result": "W",
+        "score": "2-0 (7-6 6-3)",
+        "tournament": "San Salvador, El Salvador",
+        "round": "Round of 32",
+        "durationMin": 130
+       }
+      ],
+      "opponent": [
+       {
+        "date": "2026-11-09",
+        "opponent": "Oriol Roca Batalla",
+        "venue": "A",
+        "result": "L",
+        "score": "0-1 (2-6 0-3)",
+        "tournament": "Lima, Peru, Qualifying",
+        "round": "Qualification Final",
+        "durationMin": 55
+       },
+       {
+        "date": "2026-11-08",
+        "opponent": "Federico Zeballos",
+        "venue": "A",
+        "result": "W",
+        "score": "2-0 (6-2 6-3)",
+        "tournament": "Lima, Peru, Qualifying",
+        "round": "Qualification Round 1",
+        "durationMin": 64
+       },
+       {
+        "date": "2026-10-29",
+        "opponent": "Camilo Ugo Carabelli",
+        "venue": "A",
+        "result": "L",
+        "score": "0-0 (0-2)",
+        "tournament": "Guayaquil, Ecuador",
+        "round": "Round of 16",
+        "durationMin": 11
+       },
+       {
+        "date": "2026-10-28",
+        "opponent": "Alvaro Guillen Meza",
+        "venue": "A",
+        "result": "W",
+        "score": "2-0 (6-4 6-3)",
+        "tournament": "Guayaquil, Ecuador",
+        "round": "Round of 32",
+        "durationMin": 112
+       },
+       {
+        "date": "2026-10-26",
+        "opponent": "Filip Misolic",
+        "venue": "A",
+        "result": "W",
+        "score": "2-0 (6-4 6-4)",
+        "tournament": "Guayaquil, Ecuador, Qualifying",
+        "round": "Qualification Final",
+        "durationMin": 92
+       }
+      ]
+     }
+    },
+    {
+     "id": "tennis|2026-12-08|O. Poulsen Brostrom|D. De Jonge",
+     "sport": "tennis",
+     "date": "2026-12-08",
+     "league": "DkC",
+     "kickoff": "2026-12-08T10:00:00Z",
+     "time": "10:00",
+     "home": "O. Poulsen Brostrom",
+     "away": "D. De Jonge",
+     "match": "O. Poulsen Brostrom vs D. De Jonge",
+     "side": "away",
+     "team": "D. De Jonge",
+     "fanPct": 83.0,
+     "votes": 387,
+     "band": "80-90",
+     "sofascoreUrl": "https://www.sofascore.com/tennis/match/17705407",
+     "matchUrl": "https://www.sofascore.com/tennis/match/17705407",
+     "forebetUrl": "https://www.forebet.com/en/tennis/matches/challenger-men/copenhagen/o-poulsen-brostrom-d-de-jonge/364654",
+     "eventId": null,
+     "odds": {
+      "home": 2.54,
+      "draw": null,
+      "away": 1.541
+     },
+     "oddsSource": "Pinnacle",
+     "oddsMarket": "2way",
+     "bestPrice": {
+      "price": 1.54,
+      "bookmaker": "pinnacle",
+      "pinnacle": 1.541,
+      "books": 11,
+      "at": "2026-12-08T03:50:40Z"
+     },
+     "impliedPct": 64.9,
+     "edgePct": 18.1,
+     "limit": {
+      "min": 1.35,
+      "source": "standard"
+     },
+     "status": "pick",
+     "form": {
+      "overall": "",
+      "venue": "",
+      "opponentOverall": "",
+      "opponentVenue": "",
+      "season": "",
+      "opponentSeason": "",
+      "venueSeason": ""
+     },
+     "h2h": null,
+     "lastMatch": {
+      "team": null,
+      "opponent": null
+     },
+     "forebet": {
+      "prob": 48.0,
+      "pick": "1",
+      "exactScore": "2-0"
+     },
+     "modelProb": 0.48,
+     "grade": "D",
+     "availability": {
+      "verdict": "unknown",
+      "note": ""
+     },
+     "result": null,
+     "details": {
+      "tournament": "Copenhagen, Denmark",
+      "category": "Challenger",
+      "round": "Round of 32",
+      "surface": "Hardcourt indoor",
+      "team": [
+       {
+        "date": "2026-12-03",
+        "opponent": "Kai Wehnelt",
+        "venue": "A",
+        "result": "L",
+        "score": "0-2 (3-6 5-7)",
+        "tournament": "Chisinau Indoors, Moldova",
+        "round": "Round of 16",
+        "durationMin": 95
+       },
+       {
+        "date": "2026-12-01",
+        "opponent": "Niels Visker",
+        "venue": "H",
+        "result": "W",
+        "score": "2-1 (6-4 3-6 6-1)",
+        "tournament": "Chisinau Indoors, Moldova",
+        "round": "Round of 32",
+        "durationMin": 118
+       },
+       {
+        "date": "2026-11-17",
+        "opponent": "Stefan Kozlov",
+        "venue": "A",
+        "result": "L",
+        "score": "0-1 (0-6 0-0)",
+        "tournament": "Drummondville, Canada",
+        "round": "Round of 32",
+        "durationMin": 19
+       },
+       {
+        "date": "2026-11-16",
+        "opponent": "Benjamin Thomas George",
+        "venue": "H",
+        "result": "W",
+        "score": "2-0 (6-1 6-4)",
+        "tournament": "Drummondville, Canada, Qualifying",
+        "round": "Qualification Final",
+        "durationMin": 109
+       },
+       {
+        "date": "2026-11-11",
+        "opponent": "Alexander Rozin",
+        "venue": "A",
+        "result": "L",
+        "score": "1-2 (6-4 4-6 3-6)",
+        "tournament": "ITF M25 Montreal Men",
+        "round": "Round of 32",
+        "durationMin": null
+       }
+      ],
+      "opponent": [
+       {
+        "date": "2026-11-15",
+        "opponent": "Drew van Orderlain",
+        "venue": "H",
+        "result": "L",
+        "score": "0-1 (3-6 0-4)",
+        "tournament": "Drummondville, Canada, Qualifying",
+        "round": "Qualification Round 1",
+        "durationMin": 53
+       },
+       {
+        "date": "2026-11-14",
+        "opponent": "Cannon Kingsley",
+        "venue": "A",
+        "result": "L",
+        "score": "0-2 (3-6 2-6)",
+        "tournament": "ITF M25 Montreal Men",
+        "round": "Semifinals",
+        "durationMin": null
+       },
+       {
+        "date": "2026-11-13",
+        "opponent": "Nicolas Arseneault",
+        "venue": "H",
+        "result": "W",
+        "score": "2-1 (3-6 6-1 6-2)",
+        "tournament": "ITF M25 Montreal Men",
+        "round": "Quarterfinals",
+        "durationMin": null
+       },
+       {
+        "date": "2026-11-12",
+        "opponent": "Nikola Slavic",
+        "venue": "H",
+        "result": "W",
+        "score": "2-0 (6-4 6-4)",
+        "tournament": "ITF M25 Montreal Men",
+        "round": "Round of 16",
+        "durationMin": null
+       },
+       {
+        "date": "2026-11-11",
+        "opponent": "Tiago Silva",
+        "venue": "H",
+        "result": "W",
+        "score": "2-1 (6-7 6-1 6-3)",
+        "tournament": "ITF M25 Montreal Men",
+        "round": "Round of 32",
+        "durationMin": null
+       }
+      ]
+     }
+    },
+    {
+     "id": "tennis|2026-12-08|Y. Demin|J. Simundza",
+     "sport": "tennis",
+     "date": "2026-12-08",
+     "league": "",
+     "kickoff": "2026-12-08T05:30:00Z",
+     "time": "05:30",
+     "home": "Y. Demin",
+     "away": "J. Simundza",
+     "match": "Y. Demin vs J. Simundza",
+     "side": "home",
+     "team": "Y. Demin",
+     "fanPct": 82.0,
+     "votes": 584,
+     "band": "80-90",
+     "sofascoreUrl": "https://www.sofascore.com/tennis/match/17712558",
+     "matchUrl": "https://www.sofascore.com/tennis/match/17712558",
+     "forebetUrl": "https://www.forebet.com/en/tennis/matches/challenger-men/nonthaburi-3/y-demin-j-simundza/364651",
+     "eventId": null,
+     "odds": {
+      "home": 1.48,
+      "draw": null,
+      "away": 2.5
+     },
+     "oddsSource": "Pinnacle",
+     "oddsMarket": "2way",
+     "bestPrice": {
+      "price": 1.53,
+      "bookmaker": "pinnacle",
+      "pinnacle": 1.529,
+      "books": 11,
+      "at": "2026-12-08T03:50:40Z"
+     },
+     "impliedPct": 65.4,
+     "edgePct": 16.6,
+     "limit": {
+      "min": 1.35,
+      "source": "standard"
+     },
+     "status": "pick",
+     "form": {
+      "overall": "LLWLW",
+      "venue": "",
+      "opponentOverall": "WWLWL",
+      "opponentVenue": "",
+      "season": "",
+      "opponentSeason": "",
+      "venueSeason": ""
+     },
+     "h2h": {
+      "total": 5,
+      "wins": 2,
+      "losses": 0,
+      "lastScore": "1-2",
+      "lastDate": "01.12.26",
+      "line": "H2H: Y. Demin 0-0-0 (even) (last: 2026-12-01 Demin Y. 1-2 Xilas I.)",
+      "last": "2026-12-01 Demin Y. 1-2 Xilas I. (Xilas I. won)",
+      "edge": {
+       "team": "even",
+       "wins": 0,
+       "draws": 0,
+       "losses": 0,
+       "record": "0-0-0",
+       "even": true
+      }
+     },
+     "lastMatch": {
+      "team": null,
+      "opponent": null
+     },
+     "forebet": {
+      "prob": 52.0,
+      "pick": "1",
+      "exactScore": "2-0"
+     },
+     "modelProb": 0.507,
+     "grade": "C",
+     "availability": {
+      "verdict": "unknown",
+      "note": ""
+     },
+     "result": null,
+     "details": {
+      "tournament": "Nonthaburi 3, Thailand",
+      "category": "Challenger",
+      "round": "Round of 32",
+      "surface": "Hardcourt outdoor",
+      "team": [
+       {
+        "date": "2026-12-01",
+        "opponent": "Ioannis Xilas",
+        "venue": "H",
+        "result": "L",
+        "score": "1-2 (1-6 6-4 6-7)",
+        "tournament": "Hersonissos 5, Greece",
+        "round": "Round of 32",
+        "durationMin": 160
+       },
+       {
+        "date": "2026-11-26",
+        "opponent": "Benjamin Pietri",
+        "venue": "H",
+        "result": "L",
+        "score": "0-2 (5-7 4-6)",
+        "tournament": "Hersonissos 4, Greece",
+        "round": "Round of 16",
+        "durationMin": 113
+       },
+       {
+        "date": "2026-11-24",
+        "opponent": "Leo Raquillet",
+        "venue": "A",
+        "result": "W",
+        "score": "2-0 (7-6 6-4)",
+        "tournament": "Hersonissos 4, Greece",
+        "round": "Round of 32",
+        "durationMin": 103
+       },
+       {
+        "date": "2026-11-04",
+        "opponent": "Alexandre Muller",
+        "venue": "H",
+        "result": "L",
+        "score": "0-2 (4-6 3-6)",
+        "tournament": "Taipei, Chinese Taipei",
+        "round": "Round of 32",
+        "durationMin": 85
+       },
+       {
+        "date": "2026-11-01",
+        "opponent": "Petr Bar Biryukov",
+        "venue": "A",
+        "result": "W",
+        "score": "2-1 (5-7 6-2 7-6)",
+        "tournament": "Ningbo, China",
+        "round": "Final",
+        "durationMin": 156
+       }
+      ],
+      "opponent": [
+       {
+        "date": "2026-12-07",
+        "opponent": "Yan Cheng Chen",
+        "venue": "H",
+        "result": "W",
+        "score": "2-1 (6-2 6-7 6-3)",
+        "tournament": "Nonthaburi 3, Thailand, Qualifying",
+        "round": "Qualification Final",
+        "durationMin": 132
+       },
+       {
+        "date": "2026-12-06",
+        "opponent": "Kunanan Pantaratorn",
+        "venue": "H",
+        "result": "W",
+        "score": "2-0 (6-1 6-2)",
+        "tournament": "Nonthaburi 3, Thailand, Qualifying",
+        "round": "Qualification Round 1",
+        "durationMin": 68
+       },
+       {
+        "date": "2026-11-30",
+        "opponent": "Dominik Reček",
+        "venue": "H",
+        "result": "L",
+        "score": "1-2 (4-6 7-5 5-7)",
+        "tournament": "Trnava, Slovakia, Qualifying",
+        "round": "Qualification Final",
+        "durationMin": 147
+       },
+       {
+        "date": "2026-11-29",
+        "opponent": "Gregor Hausberger",
+        "venue": "H",
+        "result": "W",
+        "score": "2-0 (6-3 7-6)",
+        "tournament": "Trnava, Slovakia, Qualifying",
+        "round": "Qualification Round 1",
+        "durationMin": 80
+       },
+       {
+        "date": "2026-11-19",
+        "opponent": "Enrique Carrascosa Diaz",
+        "venue": "H",
+        "result": "L",
+        "score": "1-2 (5-7 7-5 6-7)",
+        "tournament": "ITF M15 Alcala De Henares Men",
+        "round": "Round of 16",
+        "durationMin": null
+       }
+      ]
+     }
+    },
+    {
+     "id": "tennis|2026-12-08|V. Aboian|M. A. Dellien Velasco",
+     "sport": "tennis",
+     "date": "2026-12-08",
+     "league": "BoC",
+     "kickoff": "2026-12-08T15:00:00Z",
+     "time": "15:00",
+     "home": "V. Aboian",
+     "away": "M. A. Dellien Velasco",
+     "match": "V. Aboian vs M. A. Dellien Velasco",
+     "side": "home",
+     "team": "V. Aboian",
+     "fanPct": 80.0,
+     "votes": 414,
+     "band": "80-90",
+     "sofascoreUrl": "https://www.sofascore.com/tennis/match/17706505",
+     "matchUrl": "https://www.sofascore.com/tennis/match/17706505",
+     "forebetUrl": "https://www.forebet.com/en/tennis/matches/challenger-men/la-paz/v-aboian-m-a-dellien-velasco/364688",
+     "eventId": null,
+     "odds": {
+      "home": 1.5,
+      "draw": null,
+      "away": 2.35
+     },
+     "oddsSource": "Pinnacle",
+     "oddsMarket": "2way",
+     "bestPrice": {
+      "price": 1.56,
+      "bookmaker": "pinnacle",
+      "pinnacle": 1.559,
+      "books": 5,
+      "at": "2026-12-08T03:50:40Z"
+     },
+     "impliedPct": 64.1,
+     "edgePct": 15.9,
+     "limit": {
+      "min": 1.35,
+      "source": "standard"
+     },
+     "status": "pick",
+     "form": {
+      "overall": "WWWWW",
+      "venue": "",
+      "opponentOverall": "LWLWW",
+      "opponentVenue": "",
+      "season": "",
+      "opponentSeason": "",
+      "venueSeason": ""
+     },
+     "h2h": {
+      "total": 4,
+      "wins": 0,
+      "losses": 4,
+      "lastScore": "0-2",
+      "lastDate": "01.10.24",
+      "line": "H2H: V. Aboian 0-0-0 (even) (last: 2024-10-01 Aboian V. 0-2 Dellien Velasco M. A.)",
+      "last": "2024-10-01 Aboian V. 0-2 Dellien Velasco M. A. (Dellien Velasco M. A. won)",
+      "edge": {
+       "team": "even",
+       "wins": 0,
+       "draws": 0,
+       "losses": 0,
+       "record": "0-0-0",
+       "even": true
+      }
+     },
+     "lastMatch": {
+      "team": null,
+      "opponent": null
+     },
+     "forebet": {
+      "prob": 54.0,
+      "pick": "1",
+      "exactScore": "2-0"
+     },
+     "modelProb": 0.794,
+     "grade": "A",
+     "availability": {
+      "verdict": "unknown",
+      "note": ""
+     },
+     "result": null,
+     "details": {
+      "tournament": "La Paz, Bolivia",
+      "category": "Challenger",
+      "round": "Round of 32",
+      "surface": "Red clay",
+      "team": [
+       {
+        "date": "2026-12-06",
+        "opponent": "Stefan Kozlov",
+        "venue": "H",
+        "result": "W",
+        "score": "2-0 (7-6 6-3)",
+        "tournament": "Bogota (Los Lagartos), Colombia",
+        "round": "Final",
+        "durationMin": 124
+       },
+       {
+        "date": "2026-12-05",
+        "opponent": "Facundo Mena",
+        "venue": "A",
+        "result": "W",
+        "score": "2-1 (7-5 2-6 7-6)",
+        "tournament": "Bogota (Los Lagartos), Colombia",
+        "round": "Semifinals",
+        "durationMin": 158
+       },
+       {
+        "date": "2026-12-04",
+        "opponent": "Franco Agamenone",
+        "venue": "H",
+        "result": "W",
+        "score": "2-1 (3-6 6-3 6-2)",
+        "tournament": "Bogota (Los Lagartos), Colombia",
+        "round": "Quarterfinals",
+        "durationMin": 103
+       },
+       {
+        "date": "2026-12-03",
+        "opponent": "Johan Alexander Rodriguez Rodriguez",
+        "venue": "H",
+        "result": "W",
+        "score": "2-1 (3-6 6-4 6-3)",
+        "tournament": "Bogota (Los Lagartos), Colombia",
+        "round": "Round of 16",
+        "durationMin": 129
+       },
+       {
+        "date": "2026-12-01",
+        "opponent": "Mateus Alves",
+        "venue": "H",
+        "result": "W",
+        "score": "1-0 (7-5 0-0)",
+        "tournament": "Bogota (Los Lagartos), Colombia",
+        "round": "Round of 32",
+        "durationMin": 45
+       }
+      ],
+      "opponent": [
+       {
+        "date": "2026-12-02",
+        "opponent": "Stefan Kozlov",
+        "venue": "H",
+        "result": "L",
+        "score": "0-2 (3-6 2-6)",
+        "tournament": "Bogota (Los Lagartos), Colombia",
+        "round": "Round of 16",
+        "durationMin": 85
+       },
+       {
+        "date": "2026-12-01",
+        "opponent": "Fermin Tenti",
+        "venue": "A",
+        "result": "W",
+        "score": "2-0 (6-4 6-2)",
+        "tournament": "Bogota (Los Lagartos), Colombia",
+        "round": "Round of 32",
+        "durationMin": 88
+       },
+       {
+        "date": "2026-11-29",
+        "opponent": "Ignacio Monzon",
+        "venue": "H",
+        "result": "L",
+        "score": "0-2 (2-6 6-7)",
+        "tournament": "ITF M15 Santa Cruz 2 Men",
+        "round": "Final",
+        "durationMin": null
+       },
+       {
+        "date": "2026-11-28",
+        "opponent": "Lautaro Rocha",
+        "venue": "H",
+        "result": "W",
+        "score": "2-0 (6-3 6-4)",
+        "tournament": "ITF M15 Santa Cruz 2 Men",
+        "round": "Semifinals",
+        "durationMin": null
+       },
+       {
+        "date": "2026-11-27",
+        "opponent": "Julian Cundom",
+        "venue": "H",
+        "result": "W",
+        "score": "2-0 (6-1 6-4)",
+        "tournament": "ITF M15 Santa Cruz 2 Men",
+        "round": "Quarterfinals",
+        "durationMin": null
+       }
+      ]
+     }
+    },
+    {
+     "id": "tennis|2026-12-08|F. Peliwo|P. Sornlaksup",
+     "sport": "tennis",
+     "date": "2026-12-08",
+     "league": "",
+     "kickoff": "2026-12-08T07:00:00Z",
+     "time": "07:00",
+     "home": "F. Peliwo",
+     "away": "P. Sornlaksup",
+     "match": "F. Peliwo vs P. Sornlaksup",
+     "side": "home",
+     "team": "F. Peliwo",
+     "fanPct": 78.0,
+     "votes": 459,
+     "band": "70-80",
+     "sofascoreUrl": "https://www.sofascore.com/tennis/match/17712561",
+     "matchUrl": "https://www.sofascore.com/tennis/match/17712561",
+     "forebetUrl": "https://www.forebet.com/en/tennis/matches/challenger-men/nonthaburi-3/f-peliwo-p-sornlaksup/364653",
+     "eventId": null,
+     "odds": {
+      "home": 1.7,
+      "draw": null,
+      "away": 2.05
+     },
+     "oddsSource": "Pinnacle",
+     "oddsMarket": "2way",
+     "bestPrice": {
+      "price": 1.78,
+      "bookmaker": "oddssafari",
+      "pinnacle": 1.704,
+      "books": 12,
+      "at": "2026-12-08T03:50:40Z"
+     },
+     "impliedPct": 56.2,
+     "edgePct": 21.8,
+     "limit": {
+      "min": 1.35,
+      "source": "standard"
+     },
+     "status": "pick",
+     "form": {
+      "overall": "WWLWL",
+      "venue": "",
+      "opponentOverall": "LWWLL",
+      "opponentVenue": "",
+      "season": "",
+      "opponentSeason": "",
+      "venueSeason": ""
+     },
+     "h2h": {
+      "total": 1,
+      "wins": 0,
+      "losses": 1,
+      "lastScore": "0-2",
+      "lastDate": "20.04.25",
+      "line": "H2H: F. Peliwo 0-0-0 (even) (last: 2025-04-20 Peliwo F. 0-2 Sornlaksup P.)",
+      "last": "2025-04-20 Peliwo F. 0-2 Sornlaksup P. (Sornlaksup P. won)",
+      "edge": {
+       "team": "even",
+       "wins": 0,
+       "draws": 0,
+       "losses": 0,
+       "record": "0-0-0",
+       "even": true
+      }
+     },
+     "lastMatch": {
+      "team": null,
+      "opponent": null
+     },
+     "forebet": {
+      "prob": 55.0,
+      "pick": "1",
+      "exactScore": "2-1"
+     },
+     "modelProb": 0.601,
+     "grade": "B",
+     "availability": {
+      "verdict": "unknown",
+      "note": ""
+     },
+     "result": null,
+     "details": {
+      "tournament": "Nonthaburi 3, Thailand",
+      "category": "Challenger",
+      "round": "Round of 32",
+      "surface": "Hardcourt outdoor",
+      "team": [
+       {
+        "date": "2026-12-07",
+        "opponent": "Baoluo Zheng",
+        "venue": "H",
+        "result": "W",
+        "score": "2-0 (6-0 6-1)",
+        "tournament": "Nonthaburi 3, Thailand, Qualifying",
+        "round": "Qualification Final",
+        "durationMin": 39
+       },
+       {
+        "date": "2026-12-06",
+        "opponent": "Ali Habib",
+        "venue": "H",
+        "result": "W",
+        "score": "1-0 (7-6 0-0)",
+        "tournament": "Nonthaburi 3, Thailand, Qualifying",
+        "round": "Qualification Round 1",
+        "durationMin": 58
+       },
+       {
+        "date": "2026-11-05",
+        "opponent": "Kristjan Tamm",
+        "venue": "A",
+        "result": "L",
+        "score": "0-2 (3-6 2-6)",
+        "tournament": "ITF M15 Maanshan 9 Men ",
+        "round": "Round of 16",
+        "durationMin": null
+       },
+       {
+        "date": "2026-11-04",
+        "opponent": "Xiaoyin Yang",
+        "venue": "A",
+        "result": "W",
+        "score": "2-1 (3-6 7-6 6-4)",
+        "tournament": "ITF M15 Maanshan 9 Men ",
+        "round": "Round of 32",
+        "durationMin": null
+       },
+       {
+        "date": "2026-10-27",
+        "opponent": "Naoya Honda",
+        "venue": "A",
+        "result": "L",
+        "score": "1-2 (7-5 3-6 6-7)",
+        "tournament": "Ningbo, China",
+        "round": "Round of 32",
+        "durationMin": 147
+       }
+      ],
+      "opponent": [
+       {
+        "date": "2026-11-20",
+        "opponent": "Ergi Kirkin",
+        "venue": "H",
+        "result": "L",
+        "score": "0-2 (2-6 2-6)",
+        "tournament": "ITF M15 Hua Hin 2 Men",
+        "round": "Quarterfinals",
+        "durationMin": null
+       },
+       {
+        "date": "2026-11-19",
+        "opponent": "Boris Butulija",
+        "venue": "H",
+        "result": "W",
+        "score": "2-0 (6-4 6-0)",
+        "tournament": "ITF M15 Hua Hin 2 Men",
+        "round": "Round of 16",
+        "durationMin": null
+       },
+       {
+        "date": "2026-11-18",
+        "opponent": "Jirat Navasirisomboon",
+        "venue": "H",
+        "result": "W",
+        "score": "2-0 (6-1 6-2)",
+        "tournament": "ITF M15 Hua Hin 2 Men",
+        "round": "Round of 32",
+        "durationMin": null
+       },
+       {
+        "date": "2026-11-11",
+        "opponent": "Tsz Fu Wong",
+        "venue": "A",
+        "result": "L",
+        "score": "1-2 (5-7 6-2 4-6)",
+        "tournament": "ITF M15 Hua Hin Men",
+        "round": "Round of 32",
+        "durationMin": null
+       },
+       {
+        "date": "2026-11-05",
+        "opponent": "Seongchan Hong",
+        "venue": "A",
+        "result": "L",
+        "score": "0-2 (5-7 2-6)",
+        "tournament": "ITF M15 Maanshan 9 Men ",
+        "round": "Round of 16",
+        "durationMin": null
+       }
+      ]
+     }
+    },
+    {
+     "id": "tennis|2026-12-08|M. Geerts|J. Monday",
+     "sport": "tennis",
+     "date": "2026-12-08",
+     "league": "DkC",
+     "kickoff": "2026-12-08T10:00:00Z",
+     "time": "10:00",
+     "home": "M. Geerts",
+     "away": "J. Monday",
+     "match": "M. Geerts vs J. Monday",
+     "side": "away",
+     "team": "J. Monday",
+     "fanPct": 74.0,
+     "votes": 476,
+     "band": "70-80",
+     "sofascoreUrl": "https://www.sofascore.com/tennis/match/17705400",
+     "matchUrl": "https://www.sofascore.com/tennis/match/17705400",
+     "forebetUrl": "https://www.forebet.com/en/tennis/matches/challenger-men/copenhagen/m-geerts-j-monday/364658",
+     "eventId": null,
+     "odds": {
+      "home": 2.89,
+      "draw": null,
+      "away": 1.435
+     },
+     "oddsSource": "Pinnacle",
+     "oddsMarket": "2way",
+     "bestPrice": {
+      "price": 1.44,
+      "bookmaker": "pinnacle",
+      "pinnacle": 1.435,
+      "books": 11,
+      "at": "2026-12-08T03:50:40Z"
+     },
+     "impliedPct": 69.4,
+     "edgePct": 4.6,
+     "limit": {
+      "min": 1.35,
+      "source": "standard"
+     },
+     "status": "pick",
+     "form": {
+      "overall": "",
+      "venue": "",
+      "opponentOverall": "",
+      "opponentVenue": "",
+      "season": "",
+      "opponentSeason": "",
+      "venueSeason": ""
+     },
+     "h2h": null,
+     "lastMatch": {
+      "team": null,
+      "opponent": null
+     },
+     "forebet": {
+      "prob": 42.0,
+      "pick": "1",
+      "exactScore": "2-0"
+     },
+     "modelProb": 0.42,
+     "grade": "D",
+     "availability": {
+      "verdict": "unknown",
+      "note": ""
+     },
+     "result": null,
+     "details": {
+      "tournament": "Copenhagen, Denmark",
+      "category": "Challenger",
+      "round": "Round of 32",
+      "surface": "Hardcourt indoor",
+      "team": [
+       {
+        "date": "2026-12-04",
+        "opponent": "Thomas Faurel",
+        "venue": "H",
+        "result": "L",
+        "score": "0-2 (2-6 4-6)",
+        "tournament": "Chisinau Indoors, Moldova",
+        "round": "Quarterfinals",
+        "durationMin": 110
+       },
+       {
+        "date": "2026-12-02",
+        "opponent": "Aidan McHugh",
+        "venue": "H",
+        "result": "W",
+        "score": "2-0 (6-2 7-5)",
+        "tournament": "Chisinau Indoors, Moldova",
+        "round": "Round of 16",
+        "durationMin": 126
+       },
+       {
+        "date": "2026-12-01",
+        "opponent": "Oleg Prihodko",
+        "venue": "A",
+        "result": "W",
+        "score": "0-0 (4-4)",
+        "tournament": "Chisinau Indoors, Moldova",
+        "round": "Round of 32",
+        "durationMin": 39
+       },
+       {
+        "date": "2026-11-24",
+        "opponent": "Philip Henning",
+        "venue": "H",
+        "result": "L",
+        "score": "0-2 (2-6 3-6)",
+        "tournament": "Hersonissos 4, Greece",
+        "round": "Round of 32",
+        "durationMin": 81
+       },
+       {
+        "date": "2026-11-18",
+        "opponent": "Matias Reyniak",
+        "venue": "H",
+        "result": "L",
+        "score": "0-2 (4-6 2-6)",
+        "tournament": "ITF M25 Heraklion 4 Men",
+        "round": "Round of 32",
+        "durationMin": null
+       }
+      ],
+      "opponent": [
+       {
+        "date": "2026-12-04",
+        "opponent": "Leo Raquillet",
+        "venue": "H",
+        "result": "L",
+        "score": "1-2 (6-2 1-6 2-6)",
+        "tournament": "Hersonissos 5, Greece",
+        "round": "Round of 16",
+        "durationMin": 102
+       },
+       {
+        "date": "2026-12-01",
+        "opponent": "Jacopo Vasamì",
+        "venue": "H",
+        "result": "W",
+        "score": "2-0 (6-2 6-1)",
+        "tournament": "Hersonissos 5, Greece",
+        "round": "Round of 32",
+        "durationMin": 57
+       },
+       {
+        "date": "2026-11-23",
+        "opponent": "Alejo Sanchez Quilez",
+        "venue": "A",
+        "result": "L",
+        "score": "0-2 (2-6 1-6)",
+        "tournament": "Hersonissos 4, Greece",
+        "round": "Round of 32",
+        "durationMin": 58
+       },
+       {
+        "date": "2026-11-11",
+        "opponent": "Sumit Nagal",
+        "venue": "H",
+        "result": "L",
+        "score": "0-2 (6-7 4-6)",
+        "tournament": "Hersonissos 3, Greece",
+        "round": "Round of 16",
+        "durationMin": 122
+       },
+       {
+        "date": "2026-11-10",
+        "opponent": "Juan Cruz Martin Manzano",
+        "venue": "H",
+        "result": "W",
+        "score": "2-1 (7-6 1-6 6-3)",
+        "tournament": "Hersonissos 3, Greece",
+        "round": "Round of 32",
+        "durationMin": 166
+       }
+      ]
+     }
+    },
+    {
+     "id": "tennis|2026-12-08|B. Gadamauri|G. Blancaneaux",
+     "sport": "tennis",
+     "date": "2026-12-08",
+     "league": "DkC",
+     "kickoff": "2026-12-08T10:00:00Z",
+     "time": "10:00",
+     "home": "B. Gadamauri",
+     "away": "G. Blancaneaux",
+     "match": "B. Gadamauri vs G. Blancaneaux",
+     "side": "home",
+     "team": "B. Gadamauri",
+     "fanPct": 72.0,
+     "votes": 641,
+     "band": "70-80",
+     "sofascoreUrl": "https://www.sofascore.com/tennis/match/17705408",
+     "matchUrl": "https://www.sofascore.com/tennis/match/17705408",
+     "forebetUrl": "https://www.forebet.com/en/tennis/matches/challenger-men/copenhagen/b-gadamauri-g-blancaneaux/364659",
+     "eventId": null,
+     "odds": {
+      "home": 1.7,
+      "draw": null,
+      "away": 2.0
+     },
+     "oddsSource": "Pinnacle",
+     "oddsMarket": "2way",
+     "bestPrice": {
+      "price": 1.75,
+      "bookmaker": "oddssafari",
+      "pinnacle": 1.741,
+      "books": 7,
+      "at": "2026-12-08T03:50:40Z"
+     },
+     "impliedPct": 57.1,
+     "edgePct": 14.9,
+     "limit": {
+      "min": 1.35,
+      "source": "standard"
+     },
+     "status": "pick",
+     "form": {
+      "overall": "LLWWW",
+      "venue": "",
+      "opponentOverall": "LWWWL",
+      "opponentVenue": "",
+      "season": "",
+      "opponentSeason": "",
+      "venueSeason": ""
+     },
+     "h2h": {
+      "total": 5,
+      "wins": 2,
+      "losses": 0,
+      "lastScore": "0-2",
+      "lastDate": "15.11.26",
+      "line": "H2H: B. Gadamauri 0-1-0 (even) (last: 2026-11-15 Gadamauri B. 0-2 Gobat A.)",
+      "last": "2026-11-15 Gadamauri B. 0-2 Gobat A. (Gobat A. won)",
+      "edge": {
+       "team": "even",
+       "wins": 0,
+       "draws": 1,
+       "losses": 0,
+       "record": "0-1-0",
+       "even": true
+      }
+     },
+     "lastMatch": {
+      "team": null,
+      "opponent": null
+     },
+     "forebet": {
+      "prob": 66.0,
+      "pick": "1",
+      "exactScore": "2-0"
+     },
+     "modelProb": 0.55,
+     "grade": "B",
+     "availability": {
+      "verdict": "unknown",
+      "note": ""
+     },
+     "result": null,
+     "details": {
+      "tournament": "Copenhagen, Denmark",
+      "category": "Challenger",
+      "round": "Round of 32",
+      "surface": "Hardcourt indoor",
+      "team": [
+       {
+        "date": "2026-11-15",
+        "opponent": "Adrien Gobat",
+        "venue": "H",
+        "result": "L",
+        "score": "0-2 (2-6 5-7)",
+        "tournament": "Metz, France, Qualifying",
+        "round": "Qualification Round 1",
+        "durationMin": 73
+       },
+       {
+        "date": "2026-11-11",
+        "opponent": "Daniel Altmaier",
+        "venue": "H",
+        "result": "L",
+        "score": "1-2 (6-3 5-7 1-6)",
+        "tournament": "Orleans, France",
+        "round": "Round of 16",
+        "durationMin": 116
+       },
+       {
+        "date": "2026-11-10",
+        "opponent": "Dušan Lajović",
+        "venue": "H",
+        "result": "W",
+        "score": "0-0 (4-2)",
+        "tournament": "Orleans, France",
+        "round": "Round of 32",
+        "durationMin": 38
+       },
+       {
+        "date": "2026-11-09",
+        "opponent": "Ugo Blanchet",
+        "venue": "H",
+        "result": "W",
+        "score": "2-1 (6-7 6-2 7-5)",
+        "tournament": "Orleans, France, Qualifying",
+        "round": "Qualification Final",
+        "durationMin": 140
+       },
+       {
+        "date": "2026-11-08",
+        "opponent": "Vadym Ursu",
+        "venue": "H",
+        "result": "W",
+        "score": "2-0 (7-5 6-1)",
+        "tournament": "Orleans, France, Qualifying",
+        "round": "Qualifications",
+        "durationMin": 77
+       }
+      ],
+      "opponent": [
+       {
+        "date": "2026-12-05",
+        "opponent": "Thomas Faurel",
+        "venue": "A",
+        "result": "L",
+        "score": "0-2 (2-6 4-6)",
+        "tournament": "Chisinau Indoors, Moldova",
+        "round": "Semifinals",
+        "durationMin": 83
+       },
+       {
+        "date": "2026-12-04",
+        "opponent": "Daniel Rincon",
+        "venue": "H",
+        "result": "W",
+        "score": "2-1 (6-2 3-6 6-4)",
+        "tournament": "Chisinau Indoors, Moldova",
+        "round": "Quarterfinals",
+        "durationMin": 156
+       },
+       {
+        "date": "2026-12-03",
+        "opponent": "Filip Jeff Planinšek",
+        "venue": "H",
+        "result": "W",
+        "score": "2-0 (6-4 6-4)",
+        "tournament": "Chisinau Indoors, Moldova",
+        "round": "Round of 16",
+        "durationMin": 109
+       },
+       {
+        "date": "2026-12-02",
+        "opponent": "Gabriel Ghetu",
+        "venue": "H",
+        "result": "W",
+        "score": "2-0 (6-3 6-3)",
+        "tournament": "Chisinau Indoors, Moldova",
+        "round": "Round of 32",
+        "durationMin": 92
+       },
+       {
+        "date": "2026-11-19",
+        "opponent": "Harry Wendelken",
+        "venue": "A",
+        "result": "L",
+        "score": "1-2 (6-0 6-7 6-7)",
+        "tournament": "Champaign, USA",
+        "round": "Round of 16",
+        "durationMin": 198
+       }
+      ]
+     }
+    },
+    {
+     "id": "tennis|2026-12-08|I. Ivanov|J. Loge",
+     "sport": "tennis",
+     "date": "2026-12-08",
+     "league": "SkC",
+     "kickoff": "2026-12-08T10:00:00Z",
+     "time": "10:00",
+     "home": "I. Ivanov",
+     "away": "J. Loge",
+     "match": "I. Ivanov vs J. Loge",
+     "side": "home",
+     "team": "I. Ivanov",
+     "fanPct": 71.0,
+     "votes": 243,
+     "band": "70-80",
+     "sofascoreUrl": "https://www.sofascore.com/tennis/match/17705725",
+     "matchUrl": "https://www.sofascore.com/tennis/match/17705725",
+     "forebetUrl": "https://www.forebet.com/en/tennis/matches/challenger-men/trnava-2/i-ivanov-j-loge/364765",
+     "eventId": null,
+     "odds": {
+      "home": 1.8,
+      "draw": null,
+      "away": 1.9
+     },
+     "oddsSource": "Pinnacle",
+     "oddsMarket": "2way",
+     "bestPrice": {
+      "price": 1.85,
+      "bookmaker": "livesport",
+      "pinnacle": null,
+      "books": 12,
+      "at": "2026-12-08T03:50:40Z"
+     },
+     "impliedPct": 54.1,
+     "edgePct": 16.9,
+     "limit": {
+      "min": 1.35,
+      "source": "standard"
+     },
+     "status": "pick",
+     "form": {
+      "overall": "LWWWL",
+      "venue": "",
+      "opponentOverall": "LWWLW",
+      "opponentVenue": "",
+      "season": "",
+      "opponentSeason": "",
+      "venueSeason": ""
+     },
+     "h2h": {
+      "total": 1,
+      "wins": 1,
+      "losses": 0,
+      "lastScore": "0-2",
+      "lastDate": "24.01.26",
+      "line": "H2H: I. Ivanov 0-0-0 (even) (last: 2026-01-24 Loge J. 0-2 Ivanov I.)",
+      "last": "2026-01-24 Loge J. 0-2 Ivanov I. (Ivanov I. won)",
+      "edge": {
+       "team": "even",
+       "wins": 0,
+       "draws": 0,
+       "losses": 0,
+       "record": "0-0-0",
+       "even": true
+      }
+     },
+     "lastMatch": {
+      "team": null,
+      "opponent": null
+     },
+     "forebet": {
+      "prob": 41.0,
+      "pick": "2",
+      "exactScore": "0-2"
+     },
+     "modelProb": 0.41,
+     "grade": "C",
+     "availability": {
+      "verdict": "unknown",
+      "note": ""
+     },
+     "result": null,
+     "details": {
+      "tournament": "Trnava 2, Slovakia",
+      "category": "Challenger",
+      "round": "Round of 32",
+      "surface": "Hardcourt indoor",
+      "team": [
+       {
+        "date": "2026-12-05",
+        "opponent": "Gavin Young",
+        "venue": "A",
+        "result": "L",
+        "score": "0-2 (1-6 3-6)",
+        "tournament": "Trnava, Slovakia",
+        "round": "Semifinals",
+        "durationMin": 55
+       },
+       {
+        "date": "2026-12-04",
+        "opponent": "Max Wiskandt",
+        "venue": "H",
+        "result": "W",
+        "score": "2-0 (6-3 6-4)",
+        "tournament": "Trnava, Slovakia",
+        "round": "Quarterfinals",
+        "durationMin": 80
+       },
+       {
+        "date": "2026-12-02",
+        "opponent": "Carlo Alberto Caniato",
+        "venue": "A",
+        "result": "W",
+        "score": "0-0 (2-4)",
+        "tournament": "Trnava, Slovakia",
+        "round": "Round of 16",
+        "durationMin": 27
+       },
+       {
+        "date": "2026-12-01",
+        "opponent": "Oskari Paldanius",
+        "venue": "A",
+        "result": "W",
+        "score": "2-1 (6-2 5-7 6-4)",
+        "tournament": "Trnava, Slovakia",
+        "round": "Round of 32",
+        "durationMin": 140
+       },
+       {
+        "date": "2026-11-14",
+        "opponent": "Pavel Lagutin",
+        "venue": "H",
+        "result": "L",
+        "score": "1-2 (1-6 6-2 6-7)",
+        "tournament": "ITF M25 Vale Do Lobo 2 Men",
+        "round": "Quarterfinals",
+        "durationMin": null
+       }
+      ],
+      "opponent": [
+       {
+        "date": "2026-12-04",
+        "opponent": "Luka Talan Lopatic",
+        "venue": "A",
+        "result": "L",
+        "score": "0-2 (2-6 1-6)",
+        "tournament": "Chisinau Indoors, Moldova",
+        "round": "Quarterfinals",
+        "durationMin": 69
+       },
+       {
+        "date": "2026-12-02",
+        "opponent": "Radu Albot",
+        "venue": "A",
+        "result": "W",
+        "score": "2-1 (6-7 6-4 6-2)",
+        "tournament": "Chisinau Indoors, Moldova",
+        "round": "Round of 16",
+        "durationMin": 143
+       },
+       {
+        "date": "2026-11-30",
+        "opponent": "Mathys Braun",
+        "venue": "A",
+        "result": "W",
+        "score": "2-0 (6-1 6-2)",
+        "tournament": "Chisinau Indoors, Moldova",
+        "round": "Round of 32",
+        "durationMin": 77
+       },
+       {
+        "date": "2026-11-19",
+        "opponent": "Julio Cesar Porras",
+        "venue": "A",
+        "result": "L",
+        "score": "0-2 (4-6 1-6)",
+        "tournament": "ITF M25 Heraklion 4 Men",
+        "round": "Round of 16",
+        "durationMin": null
+       },
+       {
+        "date": "2026-11-18",
+        "opponent": "Dominique Rolland",
+        "venue": "A",
+        "result": "W",
+        "score": "2-0 (6-2 6-2)",
+        "tournament": "ITF M25 Heraklion 4 Men",
+        "round": "Round of 32",
+        "durationMin": null
+       }
+      ]
+     }
+    },
+    {
+     "id": "tennis|2026-12-08|L. Pokorny|B. Sanchez Martinez",
+     "sport": "tennis",
+     "date": "2026-12-08",
+     "league": "SkC",
+     "kickoff": "2026-12-08T10:00:00Z",
+     "time": "10:00",
+     "home": "L. Pokorny",
+     "away": "B. Sanchez Martinez",
+     "match": "L. Pokorny vs B. Sanchez Martinez",
+     "side": "home",
+     "team": "L. Pokorny",
+     "fanPct": 70.0,
+     "votes": 298,
+     "band": "70-80",
+     "sofascoreUrl": "https://www.sofascore.com/tennis/match/17705721",
+     "matchUrl": "https://www.sofascore.com/tennis/match/17705721",
+     "forebetUrl": "https://www.forebet.com/en/tennis/matches/challenger-men/trnava-2/l-pokorny-b-sanchez-martinez/364760",
+     "eventId": null,
+     "odds": {
+      "home": 1.952,
+      "draw": null,
+      "away": 1.877
+     },
+     "oddsSource": "Pinnacle",
+     "oddsMarket": "2way",
+     "bestPrice": {
+      "price": 1.98,
+      "bookmaker": "livesport",
+      "pinnacle": 1.952,
+      "books": 12,
+      "at": "2026-12-08T03:50:40Z"
+     },
+     "impliedPct": 50.5,
+     "edgePct": 19.5,
+     "limit": {
+      "min": 1.35,
+      "source": "standard"
+     },
+     "status": "pick",
+     "form": {
+      "overall": "",
+      "venue": "",
+      "opponentOverall": "",
+      "opponentVenue": "",
+      "season": "",
+      "opponentSeason": "",
+      "venueSeason": ""
+     },
+     "h2h": null,
+     "lastMatch": {
+      "team": null,
+      "opponent": null
+     },
+     "forebet": {
+      "prob": 61.0,
+      "pick": "1",
+      "exactScore": "2-1"
+     },
+     "modelProb": 0.569,
+     "grade": "C",
+     "availability": {
+      "verdict": "unknown",
+      "note": ""
+     },
+     "result": null,
+     "details": {
+      "tournament": "Trnava 2, Slovakia",
+      "category": "Challenger",
+      "round": "Round of 32",
+      "surface": "Hardcourt indoor",
+      "team": [
+       {
+        "date": "2026-11-30",
+        "opponent": "Miloš Karol",
+        "venue": "H",
+        "result": "L",
+        "score": "1-2 (6-2 6-7 6-7)",
+        "tournament": "Trnava, Slovakia",
+        "round": "Round of 32",
+        "durationMin": 130
+       },
+       {
+        "date": "2026-11-04",
+        "opponent": "Toby Samuel",
+        "venue": "H",
+        "result": "L",
+        "score": "0-2 (6-7 6-7)",
+        "tournament": "Bratislava 2, Slovakia",
+        "round": "Round of 32",
+        "durationMin": 112
+       },
+       {
+        "date": "2026-10-18",
+        "opponent": "Pietro Orlando Fellin",
+        "venue": "H",
+        "result": "W",
+        "score": "2-0 (6-4 6-2)",
+        "tournament": "ITF M15 Szabolcsveresmart Men",
+        "round": "Final",
+        "durationMin": null
+       },
+       {
+        "date": "2026-10-17",
+        "opponent": "Arvid Nordquist",
+        "venue": "H",
+        "result": "W",
+        "score": "2-1 (7-6 0-6 6-3)",
+        "tournament": "ITF M15 Szabolcsveresmart Men",
+        "round": "Semifinals",
+        "durationMin": null
+       },
+       {
+        "date": "2026-10-16",
+        "opponent": "Vardan Manukyan",
+        "venue": "H",
+        "result": "W",
+        "score": "0-0 (5-2)",
+        "tournament": "ITF M15 Szabolcsveresmart Men",
+        "round": "Quarterfinals",
+        "durationMin": null
+       }
+      ],
+      "opponent": [
+       {
+        "date": "2026-12-03",
+        "opponent": "Daniel Rincon",
+        "venue": "H",
+        "result": "L",
+        "score": "0-2 (2-6 3-6)",
+        "tournament": "Chisinau Indoors, Moldova",
+        "round": "Round of 16",
+        "durationMin": 81
+       },
+       {
+        "date": "2026-12-01",
+        "opponent": "Aleksandre Bakshi",
+        "venue": "H",
+        "result": "W",
+        "score": "2-0 (6-2 6-1)",
+        "tournament": "Chisinau Indoors, Moldova",
+        "round": "Round of 32",
+        "durationMin": 55
+       },
+       {
+        "date": "2026-11-04",
+        "opponent": "Tuncay Duran",
+        "venue": "A",
+        "result": "L",
+        "score": "1-2 (6-3 6-7 3-6)",
+        "tournament": "ITF M15 Monastir 37 Men",
+        "round": "Round of 32",
+        "durationMin": null
+       },
+       {
+        "date": "2026-11-03",
+        "opponent": "Lenny Couturier",
+        "venue": "H",
+        "result": "W",
+        "score": "2-0 (7-5 6-1)",
+        "tournament": "ITF M15 Monastir 37 Men",
+        "round": "Qualifications",
+        "durationMin": null
+       },
+       {
+        "date": "2026-11-02",
+        "opponent": "Taymur Muhammad",
+        "venue": "H",
+        "result": "W",
+        "score": "2-0 (7-5 6-3)",
+        "tournament": "ITF M15 Monastir 37 Men",
+        "round": "Qualifications",
+        "durationMin": null
+       }
+      ]
+     }
+    }
+   ],
    "stats": {
-    "rows": 0,
-    "withVote": 0,
-    "fanOk": 0,
-    "belowLimit": 0,
+    "rows": 51,
+    "withVote": 45,
+    "fanOk": 37,
+    "belowLimit": 20,
     "noOdds": 0,
-    "voteRequested": 0,
-    "voteFound": 0,
+    "voteRequested": 35,
+    "voteFound": 29,
     "wrongEvent": 0,
-    "fanThr": 0,
-    "oddsOk": 0,
-    "calls": 0,
+    "fanThr": 37,
+    "oddsOk": 17,
+    "calls": 35,
     "budgetHit": 0,
-    "details": 0,
-    "picks": 0
+    "details": 17,
+    "picks": 17
    },
-   "evaluated": []
+   "evaluated": [
+    "tennis|2026-12-08|M. Dellavedova|A. Vales",
+    "tennis|2026-12-08|Ja. Delaney|S. C. Hong",
+    "tennis|2026-12-08|H. Moriya|F. Bax",
+    "tennis|2026-12-08|M. Purcell|J. K. Trotter",
+    "tennis|2026-12-08|S. Johnson|M. Sharipov",
+    "tennis|2026-12-08|Y. Demin|J. Simundza",
+    "tennis|2026-12-08|F. Peliwo|P. Sornlaksup",
+    "tennis|2026-12-08|T. Sach|C. Hoole",
+    "tennis|2026-12-08|P. Dev S D|J. Cui",
+    "tennis|2026-12-08|N. Honda|K. Matsuda",
+    "tennis|2026-12-08|K. Samrej|L. Castelnuovo",
+    "tennis|2026-12-08|T. Lanik|P. Makk",
+    "tennis|2026-12-08|C. E. Lino|N. Kicker",
+    "tennis|2026-12-08|B. Gadamauri|G. Blancaneaux",
+    "tennis|2026-12-08|N. Zanellato|M. Janvier",
+    "tennis|2026-12-08|L. Pokorny|B. Sanchez Martinez",
+    "tennis|2026-12-08|M. Geerts|J. Monday",
+    "tennis|2026-12-08|F. A. Gomez|T. Cigarran",
+    "tennis|2026-12-08|Y. Milev|A. Holmgren",
+    "tennis|2026-12-08|F. Arnaboldi|K. Miyoshi",
+    "tennis|2026-12-08|P. Boscardin Dias|F. L. Storck",
+    "tennis|2026-12-08|W. Leite|P. A. Saraiva Dos Santos",
+    "tennis|2026-12-08|V. Orlov|F. Ribero",
+    "tennis|2026-12-08|C. J. Barranco|J. Aguilar Cardozo",
+    "tennis|2026-12-08|O. Poulsen Brostrom|D. De Jonge",
+    "tennis|2026-12-08|I. Marrero Curbelo|J. Forejtek",
+    "tennis|2026-12-08|C. Huertas Del Pino|G. Villanueva",
+    "tennis|2026-12-08|T. Faurel|P. Inchauspe",
+    "tennis|2026-12-08|O. Roca Batalla|D. Dutra Da Silva",
+    "tennis|2026-12-08|V. Sachko|O. Prihodko",
+    "tennis|2026-12-08|I. Ivanov|J. Loge",
+    "tennis|2026-12-08|S. Perez Contri|J. Echeverria",
+    "tennis|2026-12-08|G. Hussey|K. Bennani",
+    "tennis|2026-12-08|Y. Kelm|R. Carballes Baena",
+    "tennis|2026-12-08|E. Coulibaly|D. Ajdukovic",
+    "tennis|2026-12-08|L. Andrade da Silva|A. E. Cuellar Lorberg",
+    "tennis|2026-12-08|R. Dickerson|F. Agamenone",
+    "tennis|2026-12-08|A. Hernandez|L. E. Ambrogi",
+    "tennis|2026-12-08|V. Aboian|M. A. Dellien Velasco",
+    "tennis|2026-12-08|A. Magadan|J. S. Gomez",
+    "tennis|2026-12-08|N. Jarry|L. Claverie",
+    "tennis|2026-12-08|K. Chopra|B. Arias",
+    "tennis|2026-12-08|F. Zeballos|M. Alves",
+    "tennis|2026-12-08|A. Ouakaa|R. Piatti",
+    "tennis|2026-12-08|I. Xilas|J. C. Martin Manzano"
+   ]
   },
   "volleyball": {
-   "generatedAt": "2026-12-08T01:54:59Z",
+   "generatedAt": "2026-12-08T03:50:14Z",
    "watch": false,
    "picks": [],
    "stats": {
