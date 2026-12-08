@@ -3,18 +3,18 @@
   "key": "hockey|IFK Helsinki vs Vaasan Sport|IFK Helsinki",
   "verdict": "GRAJ",
   "confidence": 4,
-  "reason": "IFK Helsinki prezentuje wysoką formę na własnym lodowisku (WWWLW), podczas gdy Vaasan Sport pozostaje bez wygranej od pięciu meczów. Zdecydowana przewaga w H2H oraz 92% poparcia w SofaScore dodatkowo przemawiają za gospodarzami.",
+  "reason": "IFK Helsinki prezentuje bardzo dobrą formę, zwłaszcza na własnym lodowisku (WWWLW), w starciu ze słabo dysponowanym Vaasan Sport (brak wygranej w 5 ostatnich meczach). Dominacja w H2H oraz wysokie wskaźniki modelu (70%) i kibiców potwierdzają przewagę gospodarzy.",
   "risks": [
-   "ryzyko remisu w regulaminowym czasie gry (hokej 3-way)",
-   "ostatni bezpośredni mecz zakończył się ciasnym wynikiem 3-2"
+   "Ryzyko remisu w regulaminowym czasie gry",
+   "Większość ostatnich spotkań H2H kończyła się przewagą tylko jednej bramki"
   ],
   "decisionManager": {
    "source": "gemini-decision-1",
-   "approveProb": 0.351,
-   "action": "PUBLISH_STANDARD",
+   "approveProb": 0.425,
+   "action": "PUBLISH_STRONG",
    "trapRisk": "medium",
-   "editorialScore": 0.421,
-   "confidence": 0.331
+   "editorialScore": 0.481,
+   "confidence": 0.348
   },
   "match": "IFK Helsinki vs Vaasan Sport",
   "pick": "IFK Helsinki",
@@ -27,10 +27,10 @@
   "key": "basketball|Loyola Marymount vs Florida Gulf Coast|Loyola Marymount",
   "verdict": "ODPUŚĆ",
   "confidence": 3,
-  "reason": "Niski kurs (1.35) generuje ujemną wartość oczekiwaną (EV -0.096) oraz ujemny edge, co czyni typ nieopłacalnym matematycznie. Mimo dobrej formy gospodarzy u siebie, ryzykowny stosunek zysku do ryzyka nakazuje odpuszczenie tego spotkania.",
+  "reason": "Niski kurs 1.35 nie oferuje żadnej wartości matematycznej przy szacowanym prawdopodobieństwie 64% (ujemne EV na poziomie -9.6%). Mimo korzystnego bilansu domowego Loyola Marymount, zakład jest nieopłacalny.",
   "risks": [
-   "ujemne EV (-0.096) i brak wartości w kursie 1.35",
-   "zmienna forma ogólna obu zespołów w NCAA"
+   "Ujemna wartość oczekiwana (EV -9.6%)",
+   "Niestabilna ogólna forma Loyola Marymount w bieżącym sezonie (WLLWW)"
   ],
   "match": "Loyola Marymount vs Florida Gulf Coast",
   "pick": "Loyola Marymount",
