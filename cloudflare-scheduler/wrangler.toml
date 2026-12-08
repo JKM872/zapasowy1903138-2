@@ -1,0 +1,12 @@
+name = "picklypro-scheduler"
+main = "src/index.ts"
+compatibility_date = "2026-01-01"
+
+[vars]
+GITHUB_REPO = "JKM872/zapasowy1903138-2"
+WORKFLOW_FILE = "scrape_forebet.yml"
+
+[triggers]
+# Runs 5x/day (03:23, 07:23, 11:23, 15:23, 19:23 CET) with 99.99% edge uptime.
+# Bypasses GitHub Actions schedule: queue by calling workflow_dispatch directly.
+crons = ["23 2,6,10,14,18 * * *"]

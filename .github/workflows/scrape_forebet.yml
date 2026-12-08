@@ -24,9 +24,10 @@ on:
   # 12 (refresh_qualified_noon), 14 (scrape_baseball), 19 i 22 (raporty).
   # Kolizja oznaczalaby wyscig o push na main miedzy workflow.
   schedule:
-    # Start 03:01 CET (02:01 UTC) i automatyczne odświeżanie co 6 godzin
-    # (03:01, 09:01, 15:01, 21:01 CET; off-round minuta wg C10).
-    - cron: '1 2,8,14,20 * * *'
+    # 5 dynamicznych odświeżeń/dzień na nieokrągłej minucie :23 (poza szczytem GitHub Actions):
+    # 03:23 (poranny rzut), 07:23 (otwarcie kursów w Europie), 11:23 (południe),
+    # 15:23 (popołudnie + USA), 19:23 CET (wieczór + noc).
+    - cron: '23 2,6,10,14,18 * * *'
 
   workflow_dispatch:
     inputs:
@@ -409,11 +410,10 @@ jobs:
       - name: Collect results
         run: |
           mkdir -p results outputs
-          echo "📦 Zbieram JSON-y Forebet..."
+          echo "📦 Zbieram i scalam JSON-y Forebet (bez nadpisywania porannych meczów)..."
           find artifacts -name '*_forebet.json' -path '*/results/*' | while read f; do
             fname=$(basename "$f")
-            echo "  → $fname"
-            cp "$f" "results/$fname"
+            python3 tools/merge_daily_matches.py "results/$fname" "$f"
           done
           echo "📦 Zbieram manifesty maili (potrzebne dla check_results)..."
           find artifacts \( -name 'mailed_manifest_*.json' -o -name 'forebet_mailed_*.json' \) | while read f; do

@@ -6,7 +6,9 @@ name: TOP live (closing odds + pre-kickoff check)
 # Commits only results/top_live_*.json (owned by this job, design K2).
 on:
   schedule:
-    - cron: '3-59/10 * * * *'
+    # Every 20 min during main match hours (07:00-23:59 CET) + hourly overnight (57/day instead of 144/day)
+    - cron: '13,33,53 6-22 * * *'
+    - cron: '23 0-5,23 * * *'
   workflow_run:
     workflows: ["TOP picks (perełki A/B)"]
     types: [completed]

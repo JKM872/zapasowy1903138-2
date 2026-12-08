@@ -5,6 +5,11 @@ on:
   workflow_run:
     workflows: ['Forebet Scraper Pipeline (Forebet-first)']
     types: [completed]
+
+  # Independent daytime backup refreshes (08:43, 13:43, 18:43 CET) so the board
+  # never freezes on the 04:00 AM snapshot if a Forebet cron slot is dropped.
+  schedule:
+    - cron: '43 7,12,17 * * *'
   
   # Allow manual trigger
   workflow_dispatch:
@@ -254,11 +259,10 @@ jobs:
         run: |
           mkdir -p results
           mkdir -p outputs
-          echo "📦 Collecting JSON results from artifacts..."
+          echo "📦 Merging JSON results from artifacts (preserving earlier matches & valid odds)..."
           find artifacts -name '*.json' -path '*/results/*' | while read f; do
             fname=$(basename "$f")
-            echo "  → $fname"
-            cp "$f" "results/$fname"
+            python3 tools/merge_daily_matches.py "results/$fname" "$f"
           done
           echo "📦 Collecting mailed manifests from artifacts..."
           find artifacts -name 'mailed_manifest_*.json' | while read f; do
