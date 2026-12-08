@@ -16,11 +16,13 @@ from __future__ import annotations
 import copy
 import json
 import os
+import statistics
 import time
 import urllib.request
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
+from result_store import is_plausible_score_str
 from tools import pro_vault
 
 ROOT = Path(__file__).resolve().parent
@@ -84,20 +86,11 @@ def _apply_free_coverage_preview(p: Dict[str, Any]) -> Dict[str, Any]:
     return out
 
 
-def _load_raw_store(path: Path) -> Optional[Dict[str, Any]]:
-    # Prefer encrypted vault when active (works for default path & custom tmp_path in tests)
-    vault_p = path.parent / 'vault' / (path.stem + '.enc')
+def _load_public_store(path: Path) -> Optional[Dict[str, Any]]:
     use_remote = (
         path.resolve() == DATA_PATH.resolve()
         and os.environ.get('TOP_FEED_REMOTE', '1') != '0'
     )
-    if pro_vault.is_vault_active():
-        dec = pro_vault.read_vault(
-            vault_p,
-            remote_url=REMOTE_VAULT_URL if use_remote else None,
-        )
-        if isinstance(dec, dict) and isinstance(dec.get('days'), list):
-            return dec
     if use_remote:
         now = time.monotonic()
         cached = _REMOTE_CACHE.get(REMOTE_PUBLIC_URL)
@@ -118,6 +111,105 @@ def _load_raw_store(path: Path) -> Optional[Dict[str, Any]]:
         return json.loads(path.read_text(encoding='utf-8'))
     except Exception:
         return None
+
+
+def _summarize_record(picks: List[Dict[str, Any]]) -> Dict[str, Any]:
+    settled = [p for p in picks if (p.get('result') or {}).get('status') in ('won', 'lost')]
+    won = [p for p in settled if p['result']['status'] == 'won']
+    void_n = sum(1 for p in picks if (p.get('result') or {}).get('status') == 'void')
+    n = len(settled)
+    profit = sum((float(p.get('odds') or 1.0) - 1.0) if p['result']['status'] == 'won' else -1.0 for p in settled)
+    odds_vals = [float(p['odds']) for p in settled if p.get('odds')]
+    return {
+        'n': n,
+        'won': len(won),
+        'void': void_n,
+        'hitPct': round(len(won) * 100.0 / n, 1) if n else None,
+        'roiPct': round(profit * 100.0 / n, 1) if n else None,
+        'profitUnits': round(profit, 2) if n else None,
+        'avgOdds': round(statistics.mean(odds_vals), 2) if odds_vals else None,
+    }
+
+
+def _pick_key(day_date: Any, p: Dict[str, Any]) -> Tuple[Any, ...]:
+    return (
+        day_date,
+        (p.get('sport') or '').lower(),
+        p.get('home') or '',
+        p.get('away') or '',
+        p.get('market') or '',
+        p.get('line'),
+    )
+
+
+def _sanitize_store(raw: Dict[str, Any], path: Path) -> Dict[str, Any]:
+    has_bad = False
+    for d in raw.get('days') or []:
+        for p in d.get('picks') or []:
+            r = p.get('result')
+            if isinstance(r, dict) and r.get('status') in ('won', 'lost'):
+                if not is_plausible_score_str(p.get('sport'), r.get('score')):
+                    has_bad = True
+                    break
+        if has_bad:
+            break
+    if not has_bad:
+        return raw
+
+    out = copy.deepcopy(raw)
+    pub = _load_public_store(path)
+    by_id: Dict[str, Dict[str, Any]] = {}
+    by_key: Dict[Tuple[Any, ...], Dict[str, Any]] = {}
+    if isinstance(pub, dict):
+        for d in pub.get('days') or []:
+            dd = d.get('date')
+            for p in d.get('picks') or []:
+                r = p.get('result')
+                if not isinstance(r, dict):
+                    continue
+                st = r.get('status')
+                if st == 'void' or (st in ('won', 'lost') and is_plausible_score_str(p.get('sport'), r.get('score'))):
+                    if p.get('id'):
+                        by_id[str(p['id'])] = r
+                    by_key[_pick_key(dd, p)] = r
+
+    for d in out.get('days') or []:
+        dd = d.get('date')
+        for p in d.get('picks') or []:
+            r = p.get('result')
+            if isinstance(r, dict) and r.get('status') in ('won', 'lost'):
+                if not is_plausible_score_str(p.get('sport'), r.get('score')):
+                    rep = (by_id.get(str(p['id'])) if p.get('id') else None) or by_key.get(_pick_key(dd, p))
+                    p['result'] = copy.deepcopy(rep) if rep is not None else None
+
+    all_picks = [p for d in (out.get('days') or []) for p in (d.get('picks') or [])]
+    sports = sorted({p.get('sport') for p in all_picks if p.get('sport')})
+    mkts = sorted({p.get('market') for p in all_picks if p.get('market')})
+    grades = sorted({p.get('grade') for p in all_picks if p.get('grade')})
+    out['record'] = {
+        'all': _summarize_record(all_picks),
+        'bySport': {s: _summarize_record([p for p in all_picks if p.get('sport') == s]) for s in sports},
+        'byMarket': {m: _summarize_record([p for p in all_picks if p.get('market') == m]) for m in mkts},
+        'byGrade': {g: _summarize_record([p for p in all_picks if p.get('grade') == g]) for g in grades},
+    }
+    return out
+
+
+def _load_raw_store(path: Path) -> Optional[Dict[str, Any]]:
+    # Prefer encrypted vault when active (works for default path & custom tmp_path in tests)
+    vault_p = path.parent / 'vault' / (path.stem + '.enc')
+    use_remote = (
+        path.resolve() == DATA_PATH.resolve()
+        and os.environ.get('TOP_FEED_REMOTE', '1') != '0'
+    )
+    if pro_vault.is_vault_active():
+        dec = pro_vault.read_vault(
+            vault_p,
+            remote_url=REMOTE_VAULT_URL if use_remote else None,
+        )
+        if isinstance(dec, dict) and isinstance(dec.get('days'), list):
+            return dec
+    return _load_public_store(path)
 
 
 def load_totals(
@@ -143,6 +235,7 @@ def load_totals(
     raw = _load_raw_store(path)
     if not raw:
         return empty
+    raw = _sanitize_store(raw, path)
 
     remaining_free = max(0, int(free_preview)) if free_preview is not None else None
     out_days: List[Dict[str, Any]] = []

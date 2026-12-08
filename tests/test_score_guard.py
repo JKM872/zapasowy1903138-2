@@ -117,3 +117,46 @@ class TestProducersAndConsumersGuard:
         assert build_team_index._row('2026-12-07', 'basketball', 'Shinshu', 'Chiba', 22, 20, 0, '2026-01-01') is None
         assert build_team_index._row('2026-12-07', 'handball', 'Turcja K', 'Hiszpania K', 6, 14, 0, '2026-01-01') is None
         assert build_team_index._row('2026-12-07', 'basketball', 'Shinshu', 'Chiba', 84, 86, 0, '2026-01-01') is not None
+
+    def test_totals_feed_sanitizes_bad_vault_scores_using_public_repair(self, tmp_path, monkeypatch):
+        import totals_feed
+        pub_path = tmp_path / 'totals_btts.json'
+        pub_path.write_text(json.dumps({
+            'days': [{
+                'date': '2026-12-07',
+                'picks': [
+                    {'id': 'vb1', 'sport': 'volleyball', 'home': 'Union Napoli', 'away': 'Porto Viro',
+                     'market': 'sets_ou', 'line': 4.0, 'odds': 1.85, 'grade': 'B',
+                     'result': {'status': 'void', 'score': '3-1'}},
+                    {'id': 'hb1', 'sport': 'handball', 'home': 'Turcja K', 'away': 'Hiszpania K',
+                     'market': 'over_under', 'line': 53.5, 'odds': 1.90, 'grade': 'B',
+                     'result': {'status': 'lost', 'score': '12-40'}},
+                ],
+            }],
+        }), encoding='utf-8')
+        stale_vault = {
+            'days': [{
+                'date': '2026-12-07',
+                'picks': [
+                    {'id': 'vb1', 'sport': 'volleyball', 'home': 'Union Napoli', 'away': 'Porto Viro',
+                     'market': 'sets_ou', 'line': 4.0, 'odds': 1.85, 'grade': 'B',
+                     'result': {'status': 'won', 'score': '1-0'}},
+                    {'id': 'hb1', 'sport': 'handball', 'home': 'Turcja K', 'away': 'Hiszpania K',
+                     'market': 'over_under', 'line': 53.5, 'odds': 1.90, 'grade': 'B',
+                     'result': {'status': 'lost', 'score': '6-14'}},
+                    {'id': 'bb1', 'sport': 'basketball', 'home': 'Shinshu', 'away': 'Chiba',
+                     'market': 'over_under', 'line': 160.5, 'odds': 1.90, 'grade': 'B',
+                     'result': {'status': 'lost', 'score': '22-20'}},
+                ],
+            }],
+            'record': {'all': {'n': 3, 'won': 1, 'void': 0}},
+        }
+        monkeypatch.setattr(totals_feed, '_load_raw_store', lambda p: stale_vault)
+        out = totals_feed.load_totals(is_subscriber=True, path=pub_path)
+        by_id = {p['id']: p['result'] for p in out['days'][0]['picks']}
+        assert by_id['vb1'] == {'status': 'void', 'score': '3-1'}
+        assert by_id['hb1'] == {'status': 'lost', 'score': '12-40'}
+        assert by_id['bb1'] is None
+        assert out['record']['all']['n'] == 1
+        assert out['record']['all']['won'] == 0
+        assert out['record']['all']['void'] == 1
