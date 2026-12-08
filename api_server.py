@@ -519,11 +519,11 @@ def normalize_match(match):
         'homeFormHome': match.get('home_form_home') or match.get('homeFormHome', []),
         'awayFormAway': match.get('away_form_away') or match.get('awayFormAway', []),
         'formAdvantage': match.get('form_advantage') or match.get('formAdvantage', False),
-        # Odds - używamy safe_value() aby filtrować NaN
+        # Odds - używamy _valid_odd() aby filtrować NaN oraz kursy <= 1.0
         'odds': {
-            'home': safe_value(match.get('home_odds')) or safe_value(_sub_dict(match, 'odds').get('home')),
-            'draw': safe_value(match.get('draw_odds')) or safe_value(_sub_dict(match, 'odds').get('draw')),
-            'away': safe_value(match.get('away_odds')) or safe_value(_sub_dict(match, 'odds').get('away')),
+            'home': _valid_odd(match.get('home_odds')) or _valid_odd(_sub_dict(match, 'odds').get('home')),
+            'draw': _valid_odd(match.get('draw_odds')) or _valid_odd(_sub_dict(match, 'odds').get('draw')),
+            'away': _valid_odd(match.get('away_odds')) or _valid_odd(_sub_dict(match, 'odds').get('away')),
             'bookmaker': match.get('odds_bookmaker') or _sub_dict(match, 'odds').get('bookmaker', 'Unknown'),
         },
         # Forebet - v4: includes all 3 probabilities
@@ -669,6 +669,17 @@ def apply_paywall(match: dict, is_subscriber: bool) -> dict:
 # Sports clients pay for come first on the board; table tennis is volume, not value.
 _SPORT_ORDER = {'football': 0, 'hockey': 1, 'basketball': 2, 'tennis': 3, 'volleyball': 4,
                 'handball': 5, 'baseball': 6, 'rugby': 7, 'table_tennis': 90}
+
+
+def _valid_odd(v):
+    sv = safe_value(v)
+    if sv is None or isinstance(sv, bool):
+        return None
+    try:
+        fv = float(sv)
+        return fv if (not math.isnan(fv) and fv > 1.0) else None
+    except (TypeError, ValueError):
+        return None
 
 
 def _has_odds(m: dict) -> bool:

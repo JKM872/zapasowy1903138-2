@@ -484,7 +484,7 @@ function TotalsPickCard({ p, onNeedAuth }: { p: TotalsPick; onNeedAuth: () => vo
           {isBtts && p.yesOdds && p.noOdds && ` (Y ${fmtOdds(p.yesOdds)} / N ${fmtOdds(p.noOdds)})`}
           {!isBtts && p.overOdds && p.underOdds && ` (O ${fmtOdds(p.overOdds)} / U ${fmtOdds(p.underOdds)})`}
         </span>
-        <span className="ml-auto flex flex-wrap items-center gap-3 text-xs tabular-nums">
+        <span className="w-full sm:w-auto sm:ml-auto flex flex-wrap items-center gap-x-3 gap-y-1 text-xs tabular-nums">
           <span>
             True chance <b>{fmtPct(p.modelPct)}</b> vs book {fmtPct(p.impliedPct)}
           </span>
@@ -499,7 +499,7 @@ function TotalsPickCard({ p, onNeedAuth }: { p: TotalsPick; onNeedAuth: () => vo
 
       {/* Row 3: Vertical Hit-Rate Columns (Home, Away, H2H, Combined Empirical Coverage) */}
       {cov && (
-        <div className="grid grid-cols-4 gap-2">
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
           <HitBar label={p.home ?? 'Home'} hits={cov.homeHits} total={cov.homeN} pct={cov.homePct} />
           <HitBar label={p.away ?? 'Away'} hits={cov.awayHits} total={cov.awayN} pct={cov.awayPct} />
           <HitBar label="H2H" hits={cov.h2hHits} total={cov.h2hN} pct={cov.h2hPct} />

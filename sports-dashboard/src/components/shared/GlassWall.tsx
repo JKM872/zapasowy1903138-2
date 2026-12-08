@@ -69,9 +69,9 @@ export function GlassWall({
                 <div className="min-w-0 flex-1 space-y-1">
                   {/* Blurred synthetic team / pick placeholder bar */}
                   <div className="flex items-center gap-2 select-none">
-                    <span className="inline-block h-3.5 w-28 rounded bg-foreground/20 blur-[4px]" />
+                    <span className="inline-block h-3.5 w-20 sm:w-28 rounded bg-foreground/20 blur-[4px]" />
                     <span className="text-[11px] text-muted-foreground blur-[2px]">vs</span>
-                    <span className="inline-block h-3.5 w-24 rounded bg-foreground/20 blur-[4px]" />
+                    <span className="inline-block h-3.5 w-16 sm:w-24 rounded bg-foreground/20 blur-[4px]" />
                     <span className="ml-2 hidden sm:inline-block h-3.5 w-16 rounded bg-primary/30 blur-[4px]" />
                   </div>
                   <div className="flex flex-wrap items-center gap-2 text-[11px] text-muted-foreground">

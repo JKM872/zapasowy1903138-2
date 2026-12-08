@@ -76,3 +76,21 @@ def test_unknown_match_id_404_without_file_read(client, monkeypatch):
     monkeypatch.setattr(api_server, 'load_matches_from_file', lambda p: calls.append(p) or orig(p))
     assert client.get('/api/matches/nope').status_code == 404
     assert calls == []
+
+
+def test_odds_at_or_below_one_are_sanitized(tmp_path, monkeypatch):
+    rows = [
+        _row('ValidH', 'ValidA', '10:00', odds=(12.0, 1.0)),
+        _row('BadOnlyH', 'BadOnlyA', '11:00', odds=(1.0, 0.95)),
+    ]
+    (tmp_path / f'matches_{DAY}_tennis.json').write_text(json.dumps(rows), encoding='utf-8')
+    monkeypatch.setattr(api_server, 'RESULTS_DIR', str(tmp_path))
+    monkeypatch.setattr(api_server, 'SUPABASE_AVAILABLE', False)
+    monkeypatch.setattr(api_server, 'resolve_logos_for_page', lambda *_a, **_k: None)
+    monkeypatch.setattr(api_server, '_apply_availability', lambda *_a, **_k: None)
+    api_server.app.config['TESTING'] = True
+    data = api_server.app.test_client().get(f'/api/matches?date={DAY}').get_json()['data']
+    assert len(data) == 1
+    assert data[0]['homeTeam'] == 'ValidH'
+    assert data[0]['odds']['home'] == 12.0
+    assert data[0]['odds']['away'] is None

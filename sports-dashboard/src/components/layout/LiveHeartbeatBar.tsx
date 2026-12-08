@@ -46,35 +46,36 @@ export function LiveHeartbeatBar() {
 
   return (
     <div
-      className="border-b border-emerald-500/20 bg-emerald-950/15 dark:bg-emerald-950/30 px-3 py-1.5 text-[11px] sm:px-5"
+      className="border-b border-emerald-500/20 bg-emerald-950/15 dark:bg-emerald-950/30 px-2.5 py-1.5 text-[11px] sm:px-5"
       role="status"
       aria-label="Live feed heartbeat"
     >
-      <div className="mx-auto flex flex-wrap items-center gap-x-2.5 gap-y-1 font-medium tabular-nums text-muted-foreground">
+      <div className="mx-auto flex flex-wrap items-center gap-x-2 gap-y-1 font-medium tabular-nums text-muted-foreground sm:gap-x-2.5">
         <span className="inline-flex items-center gap-1.5 font-bold tracking-wide text-emerald-500">
           <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-500" />
-          LIVE FEED
+          <span className="sm:hidden">LIVE</span>
+          <span className="hidden sm:inline">LIVE FEED</span>
         </span>
         <span aria-hidden="true" className="opacity-40">•</span>
         <span className="inline-flex items-center gap-1">
           <Activity className="h-3 w-3 text-emerald-500/80" />
           Updated <b className="text-foreground">{ago}</b>
         </span>
-        <span aria-hidden="true" className="opacity-40">•</span>
-        <span>
+        <span aria-hidden="true" className="hidden opacity-40 md:inline">•</span>
+        <span className="hidden md:inline">
           <b className="text-foreground">{data.matchCount.toLocaleString('en-US')}</b> matches across{' '}
           <b className="text-foreground">{data.sportCount}</b> sports
         </span>
-        <span aria-hidden="true" className="opacity-40">•</span>
+        <span aria-hidden="true" className="hidden opacity-40 sm:inline">•</span>
         <Link
           href="/dropping-odds"
-          className="inline-flex items-center gap-1 font-semibold text-amber-500 hover:underline underline-offset-2"
+          className="ml-auto inline-flex items-center gap-1 font-semibold text-amber-500 hover:underline underline-offset-2 sm:ml-0"
         >
-          <span>{data.droppingOddsCount.toLocaleString('en-US')} active odds drops</span>
+          <span>{data.droppingOddsCount.toLocaleString('en-US')} drops</span>
         </Link>
         {tz && (
           <span
-            className="inline-flex items-center gap-1 sm:ml-auto text-muted-foreground"
+            className="hidden items-center gap-1 lg:ml-auto lg:inline-flex text-muted-foreground"
             title={`All kickoff times automatically match your local browser timezone (${tz})`}
           >
             <Clock className="h-3 w-3 text-emerald-500/80" />

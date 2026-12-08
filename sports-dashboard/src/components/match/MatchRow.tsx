@@ -188,7 +188,7 @@ export function MatchRow({
 
         {/* Model verdict line: grade, pick, probability, paywall notice. Detailed
             breakdowns live in the match dialog, not here. */}
-        <div className="flex min-w-0 items-center gap-1.5 overflow-hidden pt-0.5">
+        <div className="flex min-w-0 flex-wrap items-center gap-1.5 pt-0.5">
           <GradeBadge grade={match.predictionGrade} />
 
           {pick && pickDisplayName && (
@@ -264,7 +264,7 @@ export function MatchRow({
 
         {/* Odds below the teams on narrow screens, where the market columns of
             the desktop grid are not rendered. */}
-        <div className="mt-1 flex items-center gap-1 lg:hidden">
+        <div className={cn('mt-1.5 grid gap-1.5 lg:hidden', columns.length === 3 ? 'grid-cols-3' : 'grid-cols-2')}>
           {columns.map(outcome => (
             <OddsButton
               key={outcome}
@@ -348,7 +348,7 @@ function OddsButton({
       }}
       className={cn(
         'flex flex-col items-center justify-center rounded-md border font-semibold tabular-nums transition-colors',
-        compact ? 'h-8 min-w-[52px] px-1 text-xs' : 'h-9 w-full text-[13px]',
+        compact ? 'h-9 w-full px-1 text-xs' : 'h-9 w-full text-[13px]',
         odds == null
           ? 'cursor-default border-border/25 bg-muted/15 text-muted-foreground/35'
           : isSelected

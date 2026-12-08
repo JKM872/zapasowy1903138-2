@@ -112,18 +112,18 @@ export function ProofBar() {
             <button
               type="button"
               onClick={() => setLogOpen((v) => !v)}
-              className="flex w-full items-center justify-between rounded-md border bg-card/60 px-3 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted/50 hover:text-foreground"
+              className="flex w-full items-center justify-between gap-2 rounded-md border bg-card/60 px-3 py-1.5 text-left text-xs font-medium text-muted-foreground transition-colors hover:bg-muted/50 hover:text-foreground"
             >
-              <span className="flex items-center gap-1.5">
-                <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500" />
-                Inspect Unedited 7-Day Automated Log ({data.log.length} recent verified signals)
+              <span className="flex min-w-0 items-center gap-1.5">
+                <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-500" />
+                <span className="truncate">Inspect Unedited 7-Day Automated Log ({data.log.length} recent verified signals)</span>
               </span>
               {logOpen ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
             </button>
 
             {logOpen && (
               <div className="mt-2 overflow-x-auto rounded-md border bg-card/90">
-                <table className="w-full text-xs tabular-nums">
+                <table className="w-full min-w-[520px] text-xs tabular-nums">
                   <thead className="border-b bg-muted/40 text-[11px] text-muted-foreground">
                     <tr>
                       <th className="px-2.5 py-1.5 text-left font-medium">Match / Side</th>

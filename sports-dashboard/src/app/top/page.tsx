@@ -185,7 +185,7 @@ function GradeBankrollSelector({
           Compare verified bankroll &amp; ROI by Grade (click any tier to inspect all settled picks)
         </span>
       </div>
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-2.5 lg:grid-cols-4">
         {GRADE_META.map((g) => {
           const bucket = byGrade[g.id]
           const s = bucket?.summary
@@ -198,7 +198,7 @@ function GradeBankrollSelector({
               type="button"
               onClick={() => onSelect(g.id)}
               className={cn(
-                'text-left rounded-xl border p-4 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary',
+                'text-left rounded-xl border p-3 sm:p-4 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary',
                 selected
                   ? 'border-primary bg-primary/[0.06] ring-1 ring-primary/30 shadow-xs'
                   : 'border-border bg-card hover:border-primary/40 hover:bg-muted/30',
@@ -281,7 +281,9 @@ function SummaryTiles({ s }: { s: TopSummary }) {
           </CardContent>
         </Card>
       ))}
-      <ClvTile clv={s.clv} />
+      <div className="col-span-2 sm:col-span-1">
+        <ClvTile clv={s.clv} />
+      </div>
     </div>
   )
 }
@@ -542,57 +544,68 @@ export default function TopPage() {
                   {day.picks.length > 0 && (
                     <ul className="divide-y">
                       {day.picks.map((p, i) => (
-                        <li key={`${p.match}-${i}`} className="flex flex-wrap items-center gap-x-3 gap-y-1 py-2 text-sm">
-                          <TopWatchButton pick={p} date={day.date} />
-                          <SportIcon sport={p.sport} className="h-4 w-4 shrink-0" />
-                          <LocalTime date={day.date} time={p.time} iso={p.kickoffUtc} className="w-12 text-muted-foreground" />
-                          <span className="min-w-0 flex-1">
-                            <MatchTeams match={p.match} sport={p.sport} homeMedia={p.homeMedia} awayMedia={p.awayMedia} />
-                            {p.league && <span className="ml-2 text-xs text-muted-foreground">{p.league}</span>}
-                          </span>
-                          {p.selectionLocked || !p.pick ? (
-                            <span className="flex items-center gap-1 text-muted-foreground">
-                              <Lock className="h-3.5 w-3.5" /> Selection hidden until kick-off
-                            </span>
-                          ) : (
-                            <>
-                              <span>Pick: <b>{p.pick}</b></span>
-                              {p.oddsMarket === '2way_equiv' && p.odds2 ? (
-                                <span className="tabular-nums">@ {fmtOdds(p.odds2)} <span className="text-xs text-muted-foreground">incl. OT ({p.odds ? fmtOdds(p.odds) : '-'} 3-way)</span></span>
-                              ) : (
-                                <span className="tabular-nums">@ {p.odds ? fmtOdds(p.odds) : '-'}</span>
-                              )}
-                            </>
-                          )}
-                          {(p.publishedAt || p.closingOdds) && !p.selectionLocked && (
-                            <span className="font-mono text-[11px] tabular-nums text-muted-foreground">
-                              Detected at <LocalTime date={day.date} iso={p.publishedAt} /> @ {fmtOdds(p.odds2 ?? p.odds)} → {fmtOdds(p.closingOdds ?? p.bestOdds ?? p.odds2 ?? p.odds)}
-                            </span>
-                          )}
-                          {p.grade && <Badge variant={p.grade === 'A' ? 'default' : 'secondary'}>{p.grade}</Badge>}
-                          {p.result?.score && <span className="tabular-nums text-muted-foreground">{p.result.score}</span>}
-                          <StatusBadge pick={p} />
-                          {!p.selectionLocked && p.pick && (() => {
-                            const [h, a] = p.match.split(/\s+vs\.?\s+|\s+[–-]\s+/i)
-                            const home = (h || '').trim()
-                            const away = (a || '').trim()
-                            if (!home || !away) return null
-                            return (
-                              <AddToPicksButton
-                                homeTeam={home}
-                                awayTeam={away}
-                                matchDate={day.date}
-                                matchTime={p.time}
-                                sport={p.sport}
-                                league={p.league}
-                                selection={p.pick}
-                                odds={p.odds2 ?? p.odds ?? 1.85}
-                                notes={`Top Pick${p.grade ? ` Grade ${p.grade}` : ''}`}
-                                compact
-                              />
-                            )
-                          })()}
-                          <TopPickDetails pick={p} />
+                        <li key={`${p.match}-${i}`} className="flex flex-col gap-2 py-3 text-sm">
+                          <div className="flex items-start justify-between gap-2">
+                            <div className="flex min-w-0 flex-1 items-start gap-2">
+                              <TopWatchButton pick={p} date={day.date} />
+                              <SportIcon sport={p.sport} className="mt-0.5 h-4 w-4 shrink-0" />
+                              <LocalTime date={day.date} time={p.time} iso={p.kickoffUtc} className="mt-0.5 w-11 shrink-0 text-xs text-muted-foreground" />
+                              <span className="min-w-0 flex-1">
+                                <MatchTeams match={p.match} sport={p.sport} homeMedia={p.homeMedia} awayMedia={p.awayMedia} />
+                                {p.league && <span className="ml-2 text-xs text-muted-foreground">{p.league}</span>}
+                              </span>
+                            </div>
+                            <div className="flex shrink-0 items-center gap-1.5">
+                              {p.grade && <Badge variant={p.grade === 'A' ? 'default' : 'secondary'}>{p.grade}</Badge>}
+                              {p.result?.score && <span className="text-xs font-medium tabular-nums text-muted-foreground">{p.result.score}</span>}
+                              <StatusBadge pick={p} />
+                            </div>
+                          </div>
+
+                          <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 pl-0 text-xs sm:pl-7 sm:text-sm">
+                            {p.selectionLocked || !p.pick ? (
+                              <span className="flex items-center gap-1 text-muted-foreground">
+                                <Lock className="h-3.5 w-3.5" /> Selection hidden until kick-off
+                              </span>
+                            ) : (
+                              <>
+                                <span>Pick: <b>{p.pick}</b></span>
+                                {p.oddsMarket === '2way_equiv' && p.odds2 ? (
+                                  <span className="tabular-nums">@ {fmtOdds(p.odds2)} <span className="text-xs text-muted-foreground">incl. OT ({p.odds ? fmtOdds(p.odds) : '-'} 3-way)</span></span>
+                                ) : (
+                                  <span className="tabular-nums">@ {p.odds ? fmtOdds(p.odds) : '-'}</span>
+                                )}
+                              </>
+                            )}
+                            {(p.publishedAt || p.closingOdds) && !p.selectionLocked && (
+                              <span className="font-mono text-[11px] tabular-nums text-muted-foreground">
+                                Detected at <LocalTime date={day.date} iso={p.publishedAt} /> @ {fmtOdds(p.odds2 ?? p.odds)} → {fmtOdds(p.closingOdds ?? p.bestOdds ?? p.odds2 ?? p.odds)}
+                              </span>
+                            )}
+                            <div className="ml-auto flex items-center gap-1.5">
+                              {!p.selectionLocked && p.pick && (() => {
+                                const [h, a] = p.match.split(/\s+vs\.?\s+|\s+[–-]\s+/i)
+                                const home = (h || '').trim()
+                                const away = (a || '').trim()
+                                if (!home || !away) return null
+                                return (
+                                  <AddToPicksButton
+                                    homeTeam={home}
+                                    awayTeam={away}
+                                    matchDate={day.date}
+                                    matchTime={p.time}
+                                    sport={p.sport}
+                                    league={p.league}
+                                    selection={p.pick}
+                                    odds={p.odds2 ?? p.odds ?? 1.85}
+                                    notes={`Top Pick${p.grade ? ` Grade ${p.grade}` : ''}`}
+                                    compact
+                                  />
+                                )
+                              })()}
+                              <TopPickDetails pick={p} />
+                            </div>
+                          </div>
                         </li>
                       ))}
                     </ul>

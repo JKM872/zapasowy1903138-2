@@ -25,7 +25,7 @@ export const ODDS_FORMAT_OPTIONS: {
 
 const VALID_FORMATS: ReadonlySet<string> = new Set(ODDS_FORMAT_OPTIONS.map((o) => o.id))
 
-const STORAGE_KEY = 'pickly-odds-format'
+const STORAGE_KEY = 'picklypro-odds-format'
 const CHANGE_EVENT = 'pickly-odds-format-change'
 
 function subscribeOddsFormat(cb: () => void) {
@@ -117,7 +117,7 @@ export function decimalToFractional(dec: number): string {
 
 /** Format numeric odds according to the active format ('dec' | 'hk' | 'my' | 'uk' | 'us'). */
 export function formatOddsValue(v: number | null | undefined, fmt: OddsFormat = 'dec'): string {
-  if (v == null || !Number.isFinite(v)) return '-'
+  if (v == null || !Number.isFinite(v) || v <= 1.0) return '-'
   switch (fmt) {
     case 'hk':
       return decimalToHongKong(v)
