@@ -1,0 +1,42 @@
+[
+ {
+  "key": "hockey|IFK Helsinki vs Vaasan Sport|IFK Helsinki",
+  "verdict": "GRAJ",
+  "confidence": 4,
+  "reason": "IFK Helsinki prezentuje wysoką formę na własnym lodowisku (WWWLW), podczas gdy Vaasan Sport pozostaje bez wygranej od pięciu meczów. Zdecydowana przewaga w H2H oraz 92% poparcia w SofaScore dodatkowo przemawiają za gospodarzami.",
+  "risks": [
+   "ryzyko remisu w regulaminowym czasie gry (hokej 3-way)",
+   "ostatni bezpośredni mecz zakończył się ciasnym wynikiem 3-2"
+  ],
+  "decisionManager": {
+   "source": "gemini-decision-1",
+   "approveProb": 0.351,
+   "action": "PUBLISH_STANDARD",
+   "trapRisk": "medium",
+   "editorialScore": 0.421,
+   "confidence": 0.331
+  },
+  "match": "IFK Helsinki vs Vaasan Sport",
+  "pick": "IFK Helsinki",
+  "odds": 1.75,
+  "sport": "hockey",
+  "source": "TOP",
+  "injuryLine": ""
+ },
+ {
+  "key": "basketball|Loyola Marymount vs Florida Gulf Coast|Loyola Marymount",
+  "verdict": "ODPUŚĆ",
+  "confidence": 3,
+  "reason": "Niski kurs (1.35) generuje ujemną wartość oczekiwaną (EV -0.096) oraz ujemny edge, co czyni typ nieopłacalnym matematycznie. Mimo dobrej formy gospodarzy u siebie, ryzykowny stosunek zysku do ryzyka nakazuje odpuszczenie tego spotkania.",
+  "risks": [
+   "ujemne EV (-0.096) i brak wartości w kursie 1.35",
+   "zmienna forma ogólna obu zespołów w NCAA"
+  ],
+  "match": "Loyola Marymount vs Florida Gulf Coast",
+  "pick": "Loyola Marymount",
+  "odds": 1.35,
+  "sport": "basketball",
+  "source": "Forebet",
+  "injuryLine": ""
+ }
+]
