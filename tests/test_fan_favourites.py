@@ -364,3 +364,72 @@ def test_last_match_from_dated_form(tmp_path):
         'team': {'date': '05.11.26', 'result': 'W', 'score': '2-1', 'event': 'L'},
         'opponent': {'date': '04.11.26', 'result': 'L', 'score': '0-3', 'event': ''}}
     assert by['C']['lastMatch'] == {'team': None, 'opponent': None}
+
+
+def test_public_open_locks_pending_grade_a_keeps_bc_and_settled_open(tmp_path):
+    res = tmp_path / 'results'
+    res.mkdir()
+    picks = [
+        {**_fp('football', 'Al Jaish', 'Damascus', '90+', 1.57), 'grade': 'A'},
+        {**_fp('football', 'Beta FC', 'Gamma FC', '70-80', 1.90), 'grade': 'B'},
+        {**_fp('football', 'Old A', 'Old B', '80-90', 1.75,
+               result={'status': 'won', 'score': '2-0'}), 'grade': 'A'},
+    ]
+    (res / f'fanvote_{DAY}.json').write_text(
+        json.dumps({'sports': {'football': {'picks': picks}}}), encoding='utf-8')
+    anon = fan_feed.load_fan(str(res), is_subscriber=False, remote=False, now=NOW, public_open=True)
+    by_id = {p['id']: p for p in anon['days'][0]['sports']['football']['picks']}
+    locked_a = by_id[f'football|{DAY}|Al Jaish|Damascus']
+    open_b = by_id[f'football|{DAY}|Beta FC|Gamma FC']
+    settled_a = by_id[f'football|{DAY}|Old A|Old B']
+    assert locked_a['locked'] is True and locked_a['grade'] == 'A'
+    assert 'team' not in locked_a and 'home' not in locked_a and 'bestPrice' not in locked_a
+    assert open_b['locked'] is False and open_b['team'] == 'Beta FC'
+    assert settled_a['locked'] is False and settled_a['team'] == 'Old A'
+    sub = fan_feed.load_fan(str(res), is_subscriber=True, remote=False, now=NOW, public_open=True)
+    assert all(not p['locked'] for p in sub['days'][0]['sports']['football']['picks'])
+
+
+def test_phantom_h2h_zero_five_zero_is_cleaned(tmp_path):
+    from tools import top_picks
+    line, last = top_picks.h2h_texts(
+        {'homeTeam': 'Shinshu', 'awayTeam': 'Chiba',
+         'h2h': {'total': 5, 'homeWins': None, 'awayWins': None}},
+        team='Chiba',
+    )
+    assert line == 'No previous meetings' and last == 'No previous meetings'
+
+    res = tmp_path / 'results'
+    res.mkdir()
+    pick = {**_fp('basketball', 'Shinshu', 'Chiba', '80-90', 1.85),
+            'h2h': {'total': 5, 'wins': None, 'losses': None, 'lastScore': None,
+                    'lastDate': None, 'line': 'H2H: Chiba 0-5-0 (even)',
+                    'last': 'No previous meetings', 'edge': None}}
+    (res / f'fanvote_{DAY}.json').write_text(
+        json.dumps({'sports': {'basketball': {'picks': [pick]}}}), encoding='utf-8')
+    out = fan_feed.load_fan(str(res), is_subscriber=True, remote=False, now=NOW)
+    got = out['days'][0]['sports']['basketball']['picks'][0]
+    assert got['h2h']['line'] == 'No previous meetings'
+    assert got['h2h']['total'] == 0
+
+
+def test_implausible_partial_score_rejected_in_fan_feed(tmp_path):
+    res = tmp_path / 'results'
+    res.mkdir()
+    data = {'sports': {
+        'basketball': {'picks': [
+            _fp('basketball', 'Shinshu', 'Chiba', '80-90', 1.85,
+                result={'status': 'lost', 'score': '22-20'}),
+        ]},
+        'volleyball': {'picks': [
+            _fp('volleyball', 'Union Napoli', 'Porto Viro', '90+', 1.35,
+                result={'status': 'won', 'score': '1-0'}),
+        ]},
+    }}
+    (res / f'fanvote_{DAY}.json').write_text(json.dumps(data), encoding='utf-8')
+    out = fan_feed.load_fan(str(res), is_subscriber=True, remote=False, now=NOW)
+    b_pick = out['days'][0]['sports']['basketball']['picks'][0]
+    v_pick = out['days'][0]['sports']['volleyball']['picks'][0]
+    assert b_pick['result'] is None
+    assert v_pick['result'] is None
+    assert out['record']['all']['n'] == 0

@@ -27,7 +27,56 @@ RESULTS_DIR = top_feed.RESULTS_DIR
 _DAY_RE = re.compile(r'fanvote_(\d{4}-\d{2}-\d{2})\.json$')
 MAX_DAYS = 14
 BANDS = ['60-70', '70-80', '80-90', '90+']
-_LOCKED_KEEP = ('id', 'sport', 'league', 'kickoff', 'time', 'band', 'date')
+_LOCKED_KEEP = ('id', 'sport', 'league', 'kickoff', 'time', 'band', 'date', 'grade')
+
+
+def _can_see(p: Dict[str, Any], is_subscriber: bool, public_open: bool) -> bool:
+    if is_subscriber or _settled(p):
+        return True
+    if (p.get('grade') or '').strip().upper() == 'A':
+        return False
+    return bool(public_open)
+
+
+def _is_plausible_score(sport: str, score: Any) -> bool:
+    if score is None or score == '':
+        return True
+    m = re.match(r'^(\d+)\s*[-:]\s*(\d+)$', str(score).strip())
+    if not m:
+        return True
+    a, b = int(m.group(1)), int(m.group(2))
+    hi = max(a, b)
+    sp = (sport or '').lower()
+    if sp == 'basketball' and (hi < 45 or a == b):
+        return False
+    if sp in ('volleyball', 'table_tennis') and (hi < 3 or a == b):
+        return False
+    if sp == 'tennis' and (hi < 2 or a == b):
+        return False
+    if sp == 'handball' and hi < 15:
+        return False
+    return True
+
+
+def _sanitize_h2h(h2h: Any) -> Any:
+    if not isinstance(h2h, dict):
+        return h2h
+    line = str(h2h.get('line') or '')
+    no_evidence = (
+        not h2h.get('edge')
+        and h2h.get('wins') is None
+        and h2h.get('losses') is None
+        and not h2h.get('lastScore')
+        and not h2h.get('lastDate')
+    )
+    phantom_even = (
+        bool(re.search(r'\b0-\d+-0\s*\(even\)', line))
+        and not h2h.get('lastScore')
+        and h2h.get('last') in (None, '', 'No previous meetings')
+    )
+    if no_evidence or phantom_even:
+        return {**h2h, 'total': 0, 'line': 'No previous meetings', 'last': 'No previous meetings'}
+    return h2h
 
 
 def _settled(p: Dict[str, Any]) -> Optional[str]:
@@ -115,16 +164,21 @@ def load_fan(results_dir: str = RESULTS_DIR, is_subscriber: bool = False,
             for p in (blk or {}).get('picks') or []:
                 if not isinstance(p, dict):
                     continue
+                if isinstance(p.get('result'), dict) and p['result'].get('status') in ('won', 'lost'):
+                    if not _is_plausible_score(sp, p['result'].get('score')):
+                        p = {**p, 'result': None}
                 if not p.get('result'):
                     if index is None:
                         index = top_feed.settle_index(results_dir, fast_if_cold=bool(os.environ.get('DYNO')))
                     res = top_feed.settle(day, {'match': p.get('match'), 'pick': p.get('team')}, index)
                     if res['status'] == 'void':
                         p = {**p, 'result': {'status': 'void'}}
-                    elif res['status'] in ('won', 'lost', 'draw'):
+                    elif res['status'] in ('won', 'lost', 'draw') and _is_plausible_score(sp, res.get('score')):
                         p = {**p, 'result': {'status': 'won' if res['status'] == 'won' else 'lost',
                                              'score': res.get('score'), 'draw': res['status'] == 'draw'}}
                 p_obj = dict(p)
+                if 'h2h' in p_obj:
+                    p_obj['h2h'] = _sanitize_h2h(p_obj.get('h2h'))
                 if include_day and (not sport or sp == sport) and day >= enrich_cutoff:
                     p_obj = _enrich(p_obj, day, results_dir)
                 picks.append(p_obj)
@@ -132,8 +186,8 @@ def load_fan(results_dir: str = RESULTS_DIR, is_subscriber: bool = False,
             if sport and sp != sport:
                 continue
             picks = sorted(picks, key=_order)
-            visible = [{**(p if is_subscriber or public_open or _settled(p) else _locked(p)),
-                        'locked': False if (is_subscriber or public_open or _settled(p)) else True,
+            visible = [{**(p if _can_see(p, is_subscriber, public_open) else _locked(p)),
+                        'locked': not _can_see(p, is_subscriber, public_open),
                         'started': _started(p, now)}
                        for p in picks]
             sports_out[sp] = {'generatedAt': (blk or {}).get('generatedAt'),

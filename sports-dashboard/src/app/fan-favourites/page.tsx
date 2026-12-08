@@ -57,13 +57,17 @@ function lastH2h(p: FanPick) {
   return [p.h2h?.lastDate, p.h2h?.lastScore].filter(Boolean).join(' ') || '-'
 }
 
+function hasLastMatch(m?: FanLastMatch | null) {
+  return Boolean(m && (m.date || m.result || m.score))
+}
+
 function LastMatch({ m }: { m?: FanLastMatch | null }) {
-  if (!m || !(m.date || m.result || m.score)) return <div className="text-muted-foreground">-</div>
+  if (!hasLastMatch(m)) return <div className="text-muted-foreground">-</div>
   return (
     <div className="flex items-center gap-2 tabular-nums">
-      {m.date && <span>{m.date}</span>}
-      {m.result && <Form s={m.result} />}
-      {m.score && <span>{m.score}</span>}
+      {m?.date && <span>{m.date}</span>}
+      {m?.result && <Form s={m.result} />}
+      {m?.score && <span>{m.score}</span>}
     </div>
   )
 }
@@ -124,13 +128,24 @@ function ResultBadge({ p }: { p: FanPick }) {
 }
 
 function LockedCard({ p }: { p: FanPick }) {
+  const isGradeA = (p.grade ?? '').toUpperCase() === 'A'
   return (
-    <div className="flex flex-wrap items-center gap-3 rounded-md border border-dashed p-3 text-sm">
-      <SportIcon sport={p.sport} className="h-4 w-4" />
+    <div className="flex flex-wrap items-center gap-3 rounded-md border border-dashed border-amber-500/35 bg-amber-500/[0.03] p-3 text-sm">
+      <SportIcon sport={p.sport} className="h-4 w-4 shrink-0" />
       <LocalTime date={p.date} time={p.time} iso={p.kickoff} includeWeekday className="text-muted-foreground" />
-      <span className="min-w-0 flex-1 truncate text-muted-foreground">{p.league}</span>
+      <span className="min-w-0 flex-1 truncate text-muted-foreground">{p.league || 'Match hidden until settled'}</span>
+      {isGradeA && (
+        <Badge variant="outline" className="border-amber-500/40 bg-amber-500/10 text-amber-500">
+          Grade A
+        </Badge>
+      )}
       <Badge variant="outline">Fans {p.band}%</Badge>
-      <span className="flex items-center gap-1 text-muted-foreground"><Lock className="h-3.5 w-3.5" /> Premium</span>
+      <Link
+        href="/pricing"
+        className="inline-flex items-center gap-1 rounded-md border border-amber-500/40 bg-amber-500/10 px-2.5 py-1 text-xs font-medium text-amber-500 transition-colors hover:bg-amber-500/20"
+      >
+        <Lock className="h-3.5 w-3.5" /> Unlock PicklyPro Pass
+      </Link>
     </div>
   )
 }
@@ -139,6 +154,8 @@ function PickCard({ p }: { p: FanPick }) {
   const { fmtOdds } = useOddsFormat()
   const av = AVAIL[p.availability?.verdict ?? 'unknown'] ?? AVAIL.unknown
   const sideOdds = p.side ? p.odds?.[p.side] : null
+  const h2hLast = lastH2h(p)
+  const opponentName = (p.side === 'home' ? p.away : p.home) || 'opponent'
   return (
     <div className="space-y-2 rounded-md border p-3 text-sm">
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
@@ -191,29 +208,51 @@ function PickCard({ p }: { p: FanPick }) {
           <div className="tabular-nums">≥ {p.limit?.min ? fmtOdds(p.limit.min) : '-'} (both sides)</div>
         </div>
         <div>
-          <div className="text-muted-foreground">Form {p.team} (all / venue)</div>
-          <div className="flex gap-2"><Form s={p.form?.overall} /><Form s={p.form?.venue} /></div>
+          <div className="text-muted-foreground">Form {p.team}{p.form?.venue ? ' (all / venue)' : ''}</div>
+          <div className="flex flex-wrap items-center gap-1.5">
+            <Form s={p.form?.overall} />
+            {p.form?.venue && (
+              <>
+                <span className="text-muted-foreground">/</span>
+                <Form s={p.form.venue} />
+              </>
+            )}
+          </div>
         </div>
         <div>
-          <div className="text-muted-foreground">Form opponent (all / venue)</div>
-          <div className="flex gap-2"><Form s={p.form?.opponentOverall} /><Form s={p.form?.opponentVenue} /></div>
+          <div className="text-muted-foreground">Form opponent{p.form?.opponentVenue ? ' (all / venue)' : ''}</div>
+          <div className="flex flex-wrap items-center gap-1.5">
+            <Form s={p.form?.opponentOverall} />
+            {p.form?.opponentVenue && (
+              <>
+                <span className="text-muted-foreground">/</span>
+                <Form s={p.form.opponentVenue} />
+              </>
+            )}
+          </div>
         </div>
         <div>
           <div className="text-muted-foreground">H2H ({p.team})</div>
           <div className="tabular-nums">{p.h2h?.line || 'No previous meetings'}</div>
         </div>
-        <div>
-          <div className="text-muted-foreground">Last H2H</div>
-          <div className="tabular-nums">{lastH2h(p)}</div>
-        </div>
-        <div>
-          <div className="text-muted-foreground">Last match {p.team}</div>
-          <LastMatch m={p.lastMatch?.team} />
-        </div>
-        <div>
-          <div className="text-muted-foreground">Last match {(p.side === 'home' ? p.away : p.home) || 'opponent'}</div>
-          <LastMatch m={p.lastMatch?.opponent} />
-        </div>
+        {h2hLast !== '-' && (
+          <div>
+            <div className="text-muted-foreground">Last H2H</div>
+            <div className="tabular-nums">{h2hLast}</div>
+          </div>
+        )}
+        {hasLastMatch(p.lastMatch?.team) && (
+          <div>
+            <div className="text-muted-foreground">Last match {p.team}</div>
+            <LastMatch m={p.lastMatch?.team} />
+          </div>
+        )}
+        {hasLastMatch(p.lastMatch?.opponent) && (
+          <div>
+            <div className="text-muted-foreground">Last match {opponentName}</div>
+            <LastMatch m={p.lastMatch?.opponent} />
+          </div>
+        )}
         <div>
           <div className="text-muted-foreground">Statistical prediction · model · grade</div>
           <div className="tabular-nums">
@@ -254,8 +293,8 @@ function RecordTable({ title, rows }: { title: string; rows: [string, FanRecord 
   return (
     <Card>
       <CardHeader className="pb-2"><CardTitle className="text-base">{title}</CardTitle></CardHeader>
-      <CardContent>
-        <table className="w-full text-sm tabular-nums">
+      <CardContent className="overflow-x-auto">
+        <table className="w-full min-w-[320px] text-sm tabular-nums">
           <thead className="text-xs text-muted-foreground">
             <tr><th className="text-left font-normal" /><th className="text-right font-normal">Settled</th><th className="text-right font-normal">Hit rate</th><th className="text-right font-normal">ROI</th><th className="text-right font-normal">Avg odds</th></tr>
           </thead>
@@ -369,8 +408,15 @@ export default function FanFavouritesPage() {
                     </span>
                   )}
                   <Badge variant="outline" className="ml-2 border-emerald-500/40 bg-emerald-500/10 text-[10px] text-emerald-500">
-                    100% Open Public Board
+                    Grade B &amp; C Free
                   </Badge>
+                  {!subActive && teaser.locked > 0 && (
+                    <Link href="/pricing" className="ml-1.5 inline-block">
+                      <Badge variant="outline" className="border-amber-500/40 bg-amber-500/10 text-[10px] text-amber-500 hover:bg-amber-500/20">
+                        {teaser.locked} Grade A Pro
+                      </Badge>
+                    </Link>
+                  )}
                 </span>
               </div>
               {data.historySince && (

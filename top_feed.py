@@ -89,6 +89,26 @@ def _num(x: Any) -> Optional[float]:
     return v if v == v else None
 
 
+def _is_plausible_store_score(sport: Any, sh: Any, sa: Any) -> bool:
+    if not sport or sh is None or sa is None:
+        return True
+    try:
+        a, b = int(sh), int(sa)
+    except (TypeError, ValueError):
+        return True
+    hi = max(a, b)
+    sp = str(sport).lower()
+    if sp == 'basketball' and (hi < 45 or a == b):
+        return False
+    if sp in ('volleyball', 'table_tennis') and (hi < 3 or a == b):
+        return False
+    if sp == 'tennis' and (hi < 2 or a == b):
+        return False
+    if sp == 'handball' and hi < 15:
+        return False
+    return True
+
+
 def _store_index(path: str = STORE_PATH) -> Dict[Tuple[str, str, str], Dict[str, Any]]:
     """(date, home, away) -> finished result. Rebuilt only when the file changes."""
     try:
@@ -103,6 +123,8 @@ def _store_index(path: str = STORE_PATH) -> Dict[Tuple[str, str, str], Dict[str,
         for v in _iter_store_values(path, min_date=since or ''):
             if (isinstance(v, dict) and v.get('status') == 'finished' and v.get('winner')
                     and str(v.get('date') or '') >= (since or '')):
+                if not _is_plausible_store_score(v.get('sport'), v.get('score_home'), v.get('score_away')):
+                    continue
                 index[(v.get('date'), _norm(v.get('home_team')), _norm(v.get('away_team')))] = {
                     'winner': v.get('winner'), 'score_home': v.get('score_home'),
                     'score_away': v.get('score_away')}

@@ -509,7 +509,7 @@ def normalize_match(match):
             'home': match.get('h2h_home_wins') or match.get('home_wins_in_h2h_last5') or _sub_dict(match, 'h2h').get('home', 0),
             'draw': match.get('h2h_draws') or _sub_dict(match, 'h2h').get('draw', 0),
             'away': match.get('h2h_away_wins') or match.get('away_wins_in_h2h_last5') or _sub_dict(match, 'h2h').get('away', 0),
-            'total': match.get('h2h_total') or match.get('h2h_count') or _sub_dict(match, 'h2h').get('total', 5),
+            'total': match.get('h2h_total') or match.get('h2h_count') or _sub_dict(match, 'h2h').get('total', 0),
             'winRate': safe_value(match.get('h2h_win_rate')) or safe_value(match.get('win_rate')) or safe_value(_sub_dict(match, 'h2h').get('winRate', 0)),
             **_h2h_struct(match, home_team_val, away_team_val),
         },

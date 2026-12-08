@@ -36,7 +36,13 @@ def h2h_texts(m: Dict[str, Any], team: Optional[str] = None) -> tuple:
         # Older JSON without meetings: integer counts + last meeting fields.
         hw, aw, tot = (int(h2h.get('homeWins') or 0), int(h2h.get('awayWins') or 0),
                        int(h2h.get('total') or 0))
-        if tot:
+        dr_raw = h2h.get('draws')
+        has_real = (
+            (hw + aw > 0)
+            or (dr_raw is not None and int(dr_raw) > 0)
+            or bool(h2h.get('lastScore') or h2h.get('lastDate'))
+        )
+        if tot and has_real:
             dr = max(tot - hw - aw, 0)
             sc = h2h_summary._SCORE.search(str(h2h.get('lastScore') or ''))
             ls = f"{sc.group(1)}-{sc.group(2)}" if sc else str(h2h.get('lastScore') or '')

@@ -338,3 +338,58 @@ class TestSurvivesAHostileEnvironment:
                       encoding='utf-8').read()
         assert not re.search(r'^\s*\w+:\s*webdriver\.', source, re.MULTILINE)
         assert not re.search(r'\(\s*\w+:\s*webdriver\.', source)
+
+
+class TestCompletenessGate:
+    @pytest.mark.parametrize('periods,score,sport,expected', [
+        ([(22, 20)], (22, 20), 'basketball', False),
+        ([(24, 31), (22, 27), (18, 16), (20, 12)], (84, 86), 'basketball', True),
+        ([(40, 30), (37, 27)], (77, 57), 'basketball', True),
+        ([(38, 40)], (0, 1), 'volleyball', False),
+        ([(38, 40), (25, 21), (25, 21), (25, 21)], (3, 1), 'volleyball', True),
+        ([(6, 4)], (1, 0), 'tennis', False),
+        ([(6, 4), (6, 3)], (2, 0), 'tennis', True),
+        ([(1, 0)], (1, 0), 'football', False),
+        ([(1, 0), (1, 1)], (2, 1), 'football', True),
+    ])
+    def test_is_complete_score(self, periods, score, sport, expected):
+        assert bf.is_complete_score(periods, score, sport) is expected
+
+    def test_fetch_livesport_skips_live_match(self, monkeypatch):
+        class FakeResp:
+            status_code = 200
+            text = 'DA\xf72\xacDB\xf712\xacDE\xf722\xacDF\xf720\xac'
+
+        monkeypatch.setattr(bf, '_get', lambda url, headers, timeout=20: FakeResp())
+        assert bf.fetch_livesport('OOoZYEiK', 'basketball') is None
+
+    def test_fetch_livesport_skips_retired_match(self, monkeypatch):
+        class FakeResp:
+            status_code = 200
+            text = 'DA\xf73\xacDB\xf78\xacDE\xf71\xacDF\xf70\xac'
+
+        monkeypatch.setattr(bf, '_get', lambda url, headers, timeout=20: FakeResp())
+        assert bf.fetch_livesport('KtjbcUbt', 'tennis') is None
+
+    def test_fetch_livesport_accepts_finished_dc_feed(self, monkeypatch):
+        class FakeResp:
+            status_code = 200
+            text = 'DA\xf73\xacDB\xf73\xacDE\xf784\xacDF\xf786\xac'
+
+        monkeypatch.setattr(bf, '_get', lambda url, headers, timeout=20: FakeResp())
+        got = bf.fetch_livesport('OOoZYEiK', 'basketball')
+        assert got is not None and (got['first'], got['second']) == (84, 86)
+
+    def test_fetch_livesport_rejects_partial_period_fallback(self, monkeypatch):
+        class FakeResp:
+            def __init__(self, code, text):
+                self.status_code = code
+                self.text = text
+
+        def fake_get(url, headers, timeout=20):
+            if 'dc_1_' in url:
+                return FakeResp(500, '')
+            return FakeResp(200, 'AC\xf71st Quarter\xacIG\xf722\xacIH\xf720\xac~')
+
+        monkeypatch.setattr(bf, '_get', fake_get)
+        assert bf.fetch_livesport('OOoZYEiK', 'basketball') is None

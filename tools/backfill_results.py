@@ -94,6 +94,37 @@ def final_score(periods: List[Tuple[int, int]], sport: str
     return sum(h for h, _ in periods), sum(a for _, a in periods)
 
 
+def parse_status_feed(text: str) -> Dict[str, str]:
+    """Parse Flashscore ``dc_1_`` status feed key-value pairs."""
+    return dict(_FIELD_RE.findall(text or ''))
+
+
+def is_complete_score(periods: List[Tuple[int, int]], score: Tuple[int, int], sport: str) -> bool:
+    """Return True only when a score/period list represents a completed match."""
+    h, a = score
+    hi = max(h, a)
+    key = (sport or '').lower()
+    if key in ('volleyball', 'table_tennis'):
+        return hi >= 3 and h != a
+    if key == 'tennis':
+        return hi >= 2 and h != a
+    if key == 'basketball':
+        return h != a and (
+            len(periods) >= 4
+            or (len(periods) >= 2 and hi >= 45)
+            or (not periods and hi >= 45)
+        )
+    if key == 'handball':
+        return hi >= 15 and (len(periods) >= 2 or not periods)
+    if key == 'hockey':
+        return len(periods) >= 3 or not periods
+    if key in ('football', 'rugby'):
+        return len(periods) >= 2 or not periods
+    if key == 'baseball':
+        return len(periods) >= 5 or not periods
+    return True
+
+
 def outcome_from_scores(home: int, away: int, sport: str) -> Optional[str]:
     if home > away:
         return 'home'
@@ -164,6 +195,28 @@ def _get(url: str, headers: Dict[str, str], timeout: int = 20):
 def fetch_livesport(mid: str, sport: str) -> Optional[Dict[str, Any]]:
     """Final score for a Livesport match id, in the source's orientation."""
     try:
+        dc_resp = _get(f'{FEED_BASE}dc_1_{mid}', FEED_HEADERS)
+    except Exception:
+        dc_resp = None
+    if dc_resp is not None and getattr(dc_resp, 'status_code', 0) == 200 and len(dc_resp.text or '') >= 5:
+        meta = parse_status_feed(dc_resp.text)
+        da = meta.get('DA')
+        if da is not None and da != '3':
+            return None
+        if meta.get('DB') in {'4', '5', '6', '7', '8', '9', '36', '37', '42', '43', '54'}:
+            return None
+        if da == '3' and meta.get('DE') is not None and meta.get('DF') is not None:
+            try:
+                de, df = int(meta['DE']), int(meta['DF'])
+            except (TypeError, ValueError):
+                de = df = None
+            if de is not None and df is not None:
+                if is_complete_score([], (de, df), sport):
+                    return {'first': de, 'second': df, 'periods': 0,
+                            'source': 'livesport_feed'}
+                return None
+
+    try:
         resp = _get(f'{FEED_BASE}df_sui_1_{mid}', FEED_HEADERS)
     except Exception:
         return None
@@ -172,7 +225,7 @@ def fetch_livesport(mid: str, sport: str) -> Optional[Dict[str, Any]]:
 
     periods = parse_feed_periods(resp.text)
     score = final_score(periods, sport)
-    if not score:
+    if not score or not is_complete_score(periods, score, sport):
         return None
     return {'first': score[0], 'second': score[1], 'periods': len(periods),
             'source': 'livesport_feed'}
