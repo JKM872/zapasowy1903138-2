@@ -39,23 +39,8 @@ def _can_see(p: Dict[str, Any], is_subscriber: bool, public_open: bool) -> bool:
 
 
 def _is_plausible_score(sport: str, score: Any) -> bool:
-    if score is None or score == '':
-        return True
-    m = re.match(r'^(\d+)\s*[-:]\s*(\d+)$', str(score).strip())
-    if not m:
-        return True
-    a, b = int(m.group(1)), int(m.group(2))
-    hi = max(a, b)
-    sp = (sport or '').lower()
-    if sp == 'basketball' and (hi < 45 or a == b):
-        return False
-    if sp in ('volleyball', 'table_tennis') and (hi < 3 or a == b):
-        return False
-    if sp == 'tennis' and (hi < 2 or a == b):
-        return False
-    if sp == 'handball' and hi < 15:
-        return False
-    return True
+    from result_store import is_plausible_score_str
+    return is_plausible_score_str(sport, score)
 
 
 def _sanitize_h2h(h2h: Any) -> Any:

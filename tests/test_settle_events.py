@@ -44,8 +44,8 @@ def test_notstarted_is_skipped():
 
 
 def test_reversed_event_swaps_score():
-    r = se.settle_event(ev(h=3, a=0), 'basketball', 'reversed')
-    assert (r['winner'], r['score']) == ('away', '0-3')
+    r = se.settle_event(ev(h=83, a=70), 'basketball', 'reversed')
+    assert (r['winner'], r['score']) == ('away', '70-83')
 
 
 def _res(tmp_path, top=None, rows=None):

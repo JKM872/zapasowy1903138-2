@@ -1050,6 +1050,7 @@ def settle_store_days(store: Dict[str, Any], result_store_path: Path = RESULT_ST
         rstore = json.loads(result_store_path.read_text(encoding='utf-8'))
     except Exception:
         return 0
+    from result_store import is_plausible_score
     # Index finished games by (date, sport, folded_home, folded_away)
     by_key: Dict[Tuple[str, str, str, str], Tuple[int, int]] = {}
     for v in (rstore.values() if isinstance(rstore, dict) else []):
@@ -1059,6 +1060,8 @@ def settle_store_days(store: Dict[str, Any], result_store_path: Path = RESULT_ST
         if sh is None or sa is None:
             continue
         sp = str(v.get('sport') or '').lower()
+        if not is_plausible_score(sp, sh, sa):
+            continue
         dt = str(v.get('date') or '')[:10]
         fh, fa = fold(v.get('home_team'), sp), fold(v.get('away_team'), sp)
         if dt and sp and fh and fa:

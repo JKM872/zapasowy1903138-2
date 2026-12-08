@@ -384,16 +384,17 @@ def settle_file(day: str, index, results: str = RESULTS, now: Optional[datetime]
     data = _read(path)
     if not isinstance(data, dict):
         return 0
+    from result_store import is_plausible_score_str
     n = 0
-    for blk in (data.get('sports') or {}).values():
-        for p in blk.get('picks') or []:
+    for sp, blk in (data.get('sports') or {}).items():
+        for p in (blk or {}).get('picks') or []:
             if p.get('result'):
                 continue
             res = settle(day, {'match': p['match'], 'pick': p['team']}, index)
             if res['status'] == 'void':
                 p['result'] = {'status': 'void', 'settledAt': _iso(now or _now())}
                 n += 1
-            elif res['status'] in ('won', 'lost', 'draw'):
+            elif res['status'] in ('won', 'lost', 'draw') and is_plausible_score_str(sp, res.get('score')):
                 p['result'] = {'status': 'won' if res['status'] == 'won' else 'lost',
                                'score': res.get('score'), 'draw': res['status'] == 'draw',
                                'settledAt': _iso(now or _now())}

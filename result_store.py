@@ -13,8 +13,56 @@ Format: {match_url: {status, score_home, score_away, winner, checked_at, sport}}
 
 import json
 import os
+import re
 from datetime import datetime
 from typing import Any, Dict, Optional
+
+VOID_STATUS_WORDS = (
+    'retired', 'walkover', 'canceled', 'cancelled', 'abandoned',
+    'postponed', 'awarded', 'defaulted', 'interrupted',
+)
+_SCORE_PAIR_RE = re.compile(r'^(\d+)\s*[-:]\s*(\d+)$')
+
+
+def is_void_status(status: Any) -> bool:
+    """Return True if a SofaScore status dict or string indicates void/retired/abandoned."""
+    if isinstance(status, dict):
+        parts = [str(status.get('type') or ''), str(status.get('description') or '')]
+    else:
+        parts = [str(status or '')]
+    blob = ' '.join(parts).lower()
+    return any(w in blob for w in VOID_STATUS_WORDS)
+
+
+def is_plausible_score(sport: Any, score_home: Any, score_away: Any) -> bool:
+    """Reject impossible partial mid-game scores (e.g. Q1 basketball, Set-1 volleyball/tennis)."""
+    if not sport or score_home is None or score_away is None or score_home == '' or score_away == '':
+        return True
+    try:
+        a, b = int(score_home), int(score_away)
+    except (TypeError, ValueError):
+        return True
+    hi = max(a, b)
+    sp = str(sport).strip().lower()
+    if sp == 'basketball' and (hi < 45 or a == b):
+        return False
+    if sp in ('volleyball', 'table_tennis') and (hi < 3 or a == b):
+        return False
+    if sp == 'tennis' and (hi < 2 or a == b):
+        return False
+    if sp == 'handball' and hi < 15:
+        return False
+    return True
+
+
+def is_plausible_score_str(sport: Any, score: Any) -> bool:
+    """Convenience wrapper accepting '84-86' or '84:86' score strings."""
+    if score is None or score == '':
+        return True
+    m = _SCORE_PAIR_RE.match(str(score).strip())
+    if not m:
+        return True
+    return is_plausible_score(sport, m.group(1), m.group(2))
 
 
 STORE_PATH = os.path.join(
@@ -51,9 +99,15 @@ class ResultStore:
         if not match_url:
             return False
 
+        if result.get('status') == 'finished':
+            if not is_plausible_score(sport, result.get('score_home'), result.get('score_away')):
+                return False
+
         existing = self._data.get(match_url)
         if existing and existing.get('status') == 'finished':
-            return False  # Already have final result
+            if is_plausible_score(existing.get('sport') or sport,
+                                  existing.get('score_home'), existing.get('score_away')):
+                return False  # Already have valid final result
 
         entry: Dict[str, Any] = {
             'status': result.get('status', 'unknown'),

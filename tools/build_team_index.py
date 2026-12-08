@@ -61,10 +61,13 @@ def _score(x: Any) -> Optional[int]:
 
 def _row(d: Any, sport: Any, home: Any, away: Any, sh: Any, sa: Any, src: int,
          since: str) -> Optional[Tuple[str, str, str, str, int, int, int]]:
+    from result_store import is_plausible_score
     d = str(d or '')[:10]
     sport = str(sport or '').strip().lower()
     sh, sa = _score(sh), _score(sa)
     if len(d) != 10 or d < since or not sport or sh is None or sa is None:
+        return None
+    if not is_plausible_score(sport, sh, sa):
         return None
     if not str(home or '').strip() or not str(away or '').strip():
         return None

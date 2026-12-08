@@ -38,7 +38,7 @@ from typing import Any, Dict, List, Optional, Tuple
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from result_resolver import same_competitor  # noqa: E402
-from result_store import ResultStore  # noqa: E402
+from result_store import ResultStore, is_plausible_score, is_void_status  # noqa: E402
 
 FEED_BASE = 'https://local-global.flashscore.ninja/2/x/feed/'
 FEED_HEADERS = {
@@ -324,6 +324,8 @@ def resolve_by_names(row: Dict[str, Any]) -> Optional[Dict[str, Any]]:
     candidates: List[Dict[str, Any]] = []
     for primary in (row['home'], row['away']):
         for event in _player_finished_events(primary, row['sport']):
+            if is_void_status(event.get('status')):
+                continue
             if ((event.get('status') or {}).get('type') or '') != 'finished':
                 continue
             if _event_date(event) != row['date']:
@@ -373,6 +375,8 @@ def fetch_sofascore(event_id: str) -> Optional[Dict[str, Any]]:
     data = _sofascore_json(
         f'https://api.sofascore.com/api/v1/event/{event_id}')
     event = (data or {}).get('event') or {}
+    if is_void_status(event.get('status')):
+        return None
     if ((event.get('status') or {}).get('type') or '') != 'finished':
         return None
     home = (event.get('homeScore') or {}).get('current')
@@ -464,6 +468,8 @@ def _shape(got: Dict[str, Any], row: Dict[str, Any], forward: bool
            ) -> Optional[Dict[str, Any]]:
     home = got['first'] if forward else got['second']
     away = got['second'] if forward else got['first']
+    if not is_plausible_score(row['sport'], home, away):
+        return None
     winner = outcome_from_scores(home, away, row['sport'])
     if winner is None:
         return None

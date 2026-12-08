@@ -242,6 +242,11 @@ def settle_one(m: Dict[str, Any]) -> Dict[str, Any]:
     if orient == 'reversed':
         winner = {'home': 'away', 'away': 'home'}.get(winner, winner)
         sh, sa = sa, sh
+    from result_store import is_plausible_score
+    if not is_plausible_score(sport, sh, sa):
+        if str(sport or '').lower() in ('tennis', 'volleyball', 'table_tennis'):
+            return {'status': 'void', 'event_id': event_id, 'winner': None, 'score': f'{sh}-{sa}'}
+        return {'status': 'unfinished', 'event_id': event_id}
     return {'status': 'settled', 'event_id': event_id, 'winner': winner,
             'score': f'{sh}-{sa}', 'orientation': orient}
 

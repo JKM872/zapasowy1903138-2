@@ -2826,6 +2826,9 @@ def get_event_result(event_id: int) -> Optional[Dict[str, Any]]:
     if not isinstance(data, dict):
         return None
     event = data.get('event') or {}
+    from result_store import is_void_status
+    if is_void_status(event.get('status')):
+        return None
     if ((event.get('status') or {}).get('type') or '').lower() != 'finished':
         return None
     hs = (event.get('homeScore') or {}).get('current')

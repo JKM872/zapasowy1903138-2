@@ -39,6 +39,7 @@ from typing import Any, Dict, List, Optional, Tuple
 ROOT = os.path.dirname(os.path.abspath(__file__))
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
+from result_store import is_plausible_score  # noqa: E402
 from tools import pricing, pro_vault, staking  # noqa: E402
 
 RESULTS_DIR = os.path.join(ROOT, 'results')
@@ -89,26 +90,6 @@ def _num(x: Any) -> Optional[float]:
     return v if v == v else None
 
 
-def _is_plausible_store_score(sport: Any, sh: Any, sa: Any) -> bool:
-    if not sport or sh is None or sa is None:
-        return True
-    try:
-        a, b = int(sh), int(sa)
-    except (TypeError, ValueError):
-        return True
-    hi = max(a, b)
-    sp = str(sport).lower()
-    if sp == 'basketball' and (hi < 45 or a == b):
-        return False
-    if sp in ('volleyball', 'table_tennis') and (hi < 3 or a == b):
-        return False
-    if sp == 'tennis' and (hi < 2 or a == b):
-        return False
-    if sp == 'handball' and hi < 15:
-        return False
-    return True
-
-
 def _store_index(path: str = STORE_PATH) -> Dict[Tuple[str, str, str], Dict[str, Any]]:
     """(date, home, away) -> finished result. Rebuilt only when the file changes."""
     try:
@@ -123,7 +104,7 @@ def _store_index(path: str = STORE_PATH) -> Dict[Tuple[str, str, str], Dict[str,
         for v in _iter_store_values(path, min_date=since or ''):
             if (isinstance(v, dict) and v.get('status') == 'finished' and v.get('winner')
                     and str(v.get('date') or '') >= (since or '')):
-                if not _is_plausible_store_score(v.get('sport'), v.get('score_home'), v.get('score_away')):
+                if not is_plausible_score(v.get('sport'), v.get('score_home'), v.get('score_away')):
                     continue
                 index[(v.get('date'), _norm(v.get('home_team')), _norm(v.get('away_team')))] = {
                     'winner': v.get('winner'), 'score_home': v.get('score_home'),
@@ -365,11 +346,16 @@ def _forebet_settled(results_dir: str) -> Dict[Tuple[str, str, str], Dict[str, A
     out = {}
     for key, v in raw.items():
         parts = key.split('|')
-        if len(parts) == 4 and isinstance(v, dict) and v.get('status') == 'settled':
-            score = str(v.get('score') or '')
-            sh, _, sa = score.partition('-')
-            out[(parts[0], _norm(parts[2]), _norm(parts[3]))] = {
-                'winner': v.get('winner'), 'score_home': sh, 'score_away': sa}
+        if len(parts) == 4 and isinstance(v, dict):
+            k = (parts[0], _norm(parts[2]), _norm(parts[3]))
+            if v.get('status') == 'void':
+                out[k] = {'void': True, 'winner': None}
+            elif v.get('status') == 'settled':
+                score = str(v.get('score') or '')
+                sh, _, sa = score.partition('-')
+                if not is_plausible_score(parts[1], sh, sa):
+                    continue
+                out[k] = {'winner': v.get('winner'), 'score_home': sh, 'score_away': sa}
     _forebet_cache[fpath] = (mtime, out)
     return out
 
@@ -395,6 +381,8 @@ def _event_settled(results_dir: str) -> Dict[Tuple[str, str, str], Dict[str, Any
             out[k] = {'void': True, 'winner': None}
         elif v.get('status') == 'settled':
             sh, _, sa = str(v.get('score') or '').partition('-')
+            if not is_plausible_score(parts[1], sh, sa):
+                continue
             out[k] = {'winner': v.get('winner'), 'score_home': sh, 'score_away': sa}
     _event_cache[epath] = (mtime, out)
     return out

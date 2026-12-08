@@ -165,6 +165,7 @@ def _load_finished_index(
     except Exception:
         return by_key, aliases
 
+    from result_store import is_plausible_score
     for v in (store.values() if isinstance(store, dict) else []):
         if not isinstance(v, dict) or v.get('status') != 'finished':
             continue
@@ -172,6 +173,8 @@ def _load_finished_index(
         if sh is None or sa is None:
             continue
         sp = str(v.get('sport') or '').strip().lower()
+        if not is_plausible_score(sp, sh, sa):
+            continue
         dt = str(v.get('date') or '')[:10]
         fh = fold(v.get('home_team'), sp)
         fa = fold(v.get('away_team'), sp)

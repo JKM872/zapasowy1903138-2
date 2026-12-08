@@ -176,10 +176,11 @@ def _orient(ev: Dict[str, Any], home: str) -> str:
 # ---------------------------------------------------------------------------
 def settle_event(ev: Dict[str, Any], sport: str, orient: str = 'direct',
                  now: Optional[datetime] = None) -> Optional[Dict[str, Any]]:
-    st = (ev.get('status') or {}).get('type') or ''
+    from result_store import is_plausible_score, is_void_status
+    st = ((ev.get('status') or {}).get('type') or '').lower()
     stamp = (now or datetime.now(timezone.utc)).strftime('%Y-%m-%dT%H:%M:%SZ')
     base = {'eventId': ev.get('id'), 'source': 'sofascore_event', 'settledAt': stamp}
-    if st in VOID:
+    if st in VOID or is_void_status(ev.get('status')):
         return {'status': 'void', 'winner': None, 'score': None, 'normaltime': False, **base}
     if st != 'finished':
         return None
@@ -188,6 +189,10 @@ def settle_event(ev: Dict[str, Any], sport: str, orient: str = 'direct',
     k = 'normaltime' if nt else 'current'
     h, a = hs.get(k), as_.get(k)
     if h is None or a is None:
+        return None
+    if not is_plausible_score(sport, h, a):
+        if (sport or '').lower() == 'tennis':
+            return {'status': 'void', 'winner': None, 'score': None, 'normaltime': False, **base}
         return None
     if h > a:
         w = 'home'
