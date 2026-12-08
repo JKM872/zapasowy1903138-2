@@ -1,24 +1,15 @@
 [
  {
-  "key": "hockey|IFK Helsinki vs Vaasan Sport|IFK Helsinki",
-  "verdict": "GRAJ",
-  "confidence": 4,
-  "reason": "IFK Helsinki prezentuje bardzo dobrą formę, zwłaszcza na własnym lodowisku (WWWLW), w starciu ze słabo dysponowanym Vaasan Sport (brak wygranej w 5 ostatnich meczach). Dominacja w H2H oraz wysokie wskaźniki modelu (70%) i kibiców potwierdzają przewagę gospodarzy.",
+  "key": "hockey|None|None",
+  "verdict": "ODPUŚĆ",
+  "confidence": 1,
+  "reason": "Brak jakichkolwiek szczegółowych danych meczowych i informacji o zespołach uniemożliwia dokonanie analizy.",
   "risks": [
-   "Ryzyko remisu w regulaminowym czasie gry",
-   "Większość ostatnich spotkań H2H kończyła się przewagą tylko jednej bramki"
+   "brak danych meczowych"
   ],
-  "decisionManager": {
-   "source": "gemini-decision-1",
-   "approveProb": 0.425,
-   "action": "PUBLISH_STRONG",
-   "trapRisk": "medium",
-   "editorialScore": 0.481,
-   "confidence": 0.348
-  },
-  "match": "IFK Helsinki vs Vaasan Sport",
-  "pick": "IFK Helsinki",
-  "odds": 1.75,
+  "match": null,
+  "pick": null,
+  "odds": null,
   "sport": "hockey",
   "source": "TOP",
   "injuryLine": ""
@@ -26,17 +17,112 @@
  {
   "key": "basketball|Loyola Marymount vs Florida Gulf Coast|Loyola Marymount",
   "verdict": "ODPUŚĆ",
-  "confidence": 3,
-  "reason": "Niski kurs 1.35 nie oferuje żadnej wartości matematycznej przy szacowanym prawdopodobieństwie 64% (ujemne EV na poziomie -9.6%). Mimo korzystnego bilansu domowego Loyola Marymount, zakład jest nieopłacalny.",
+  "confidence": 2,
+  "reason": "Kurs 1.35 nie oferuje wartości matematycznej z powodu ujemnego EV (-9.6%). Mimo dobrej formy domowej Loyola Marymount, typ jest nieopłacalny.",
   "risks": [
-   "Ujemna wartość oczekiwana (EV -9.6%)",
-   "Niestabilna ogólna forma Loyola Marymount w bieżącym sezonie (WLLWW)"
+   "ujemna wartość oczekiwana (EV)",
+   "niski kurs"
   ],
   "match": "Loyola Marymount vs Florida Gulf Coast",
   "pick": "Loyola Marymount",
   "odds": 1.35,
   "sport": "basketball",
+  "source": "Sports",
+  "injuryLine": ""
+ },
+ {
+  "key": "basketball|Mcneese State vs Incarnate Word|Mcneese State",
+  "verdict": "ODPUŚĆ",
+  "confidence": 1,
+  "reason": "Znikomy kurs 1.06 generuje ujemne EV i nie niesie ze sobą żadnej wartości bukmacherskiej. Wyraźna przewaga sportowa nie usprawiedliwia grania takiego kursu.",
+  "risks": [
+   "brak wartości bukmacherskiej (kurs 1.06)",
+   "ujemne EV"
+  ],
+  "match": "Mcneese State vs Incarnate Word",
+  "pick": "Mcneese State",
+  "odds": 1.06,
+  "sport": "basketball",
+  "source": "Sports",
+  "injuryLine": ""
+ },
+ {
+  "key": "hockey|IFK Helsinki vs Vaasan Sport|IFK Helsinki",
+  "verdict": "GRAJ",
+  "confidence": 4,
+  "reason": "IFK Helsinki dominuje w bilansie H2H oraz wygrało 4 z 5 ostatnich meczów u siebie, w przeciwieństwie do słabnącego na wyjazdach rywala. Kurs 1.75 zapewnia bardzo wysokie value (EV +26.8%).",
+  "risks": [
+   "hokejowa specyfika remisu w czasie regulaminowym"
+  ],
+  "decisionManager": {
+   "source": "gemini-decision-1",
+   "approveProb": 0.898,
+   "action": "PUBLISH_STRONG",
+   "trapRisk": "medium",
+   "editorialScore": 0.544,
+   "confidence": 0.743
+  },
+  "match": "IFK Helsinki vs Vaasan Sport",
+  "pick": "IFK Helsinki",
+  "odds": 1.75,
+  "sport": "hockey",
   "source": "Forebet",
+  "injuryLine": ""
+ },
+ {
+  "key": "football|Al Ahli SC (SAU) vs Al-Ahli Dubai (UAE)|Al Ahli SC (SAU)",
+  "verdict": "GRAJ",
+  "confidence": 4,
+  "reason": "Gospodarze wygrali komplet 5 ostatnich meczów u siebie, podczas gdy Al-Ahli Dubai słabo spisuje się w delegacjach. Kurs 1.50 generuje stabilne dodatnie EV.",
+  "risks": [
+   "specyfika azjatyckiej Ligi Mistrzów"
+  ],
+  "decisionManager": {
+   "source": "gemini-decision-1",
+   "approveProb": 0.882,
+   "action": "PUBLISH_STRONG",
+   "trapRisk": "medium",
+   "editorialScore": 0.25,
+   "confidence": 0.569
+  },
+  "match": "Al Ahli SC (SAU) vs Al-Ahli Dubai (UAE)",
+  "pick": "Al Ahli SC (SAU)",
+  "odds": 1.5,
+  "sport": "football",
+  "source": "Sports",
+  "injuryLine": ""
+ },
+ {
+  "key": "football|Boreham Wood vs Sutton|Boreham Wood",
+  "verdict": "OBSERWUJ",
+  "confidence": 3,
+  "reason": "Boreham Wood wykazuje wyższą formę u siebie niż Sutton na wyjazdach, lecz zachowawcza prognoza Forebet (54%) przy kursie 1.28 nakazuje ostrożność.",
+  "risks": [
+   "niski kurs 1.28",
+   "niska prognoza prawdopodobieństwa Forebet"
+  ],
+  "match": "Boreham Wood vs Sutton",
+  "pick": "Boreham Wood",
+  "odds": 1.28,
+  "sport": "football",
+  "source": "Sports",
+  "injuryLine": ""
+ },
+ {
+  "key": "football|Oxford Utd vs Brentford U21|Oxford Utd",
+  "verdict": "ODPUŚĆ",
+  "confidence": 2,
+  "reason": "Występuje wyraźny konflikt modeli – algorytm Forebet wytypował wygraną Brentford U21. Kurs 1.25 na Oxford Utd jest zupełnie nieopłacalny przy takiej niepewności.",
+  "risks": [
+   "sprzeczność w prognozach modeli",
+   "niski kurs 1.25",
+   "nieprzewidywalność rozgrywek pucharowych z zespołami U21"
+  ],
+  "match": "Oxford Utd vs Brentford U21",
+  "pick": "Oxford Utd",
+  "odds": 1.25,
+  "sport": "football",
+  "source": "Sports",
   "injuryLine": ""
  }
 ]
