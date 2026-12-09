@@ -891,7 +891,9 @@
   },
   "lastFailAt": "2026-12-09T16:38:09.717413+00:00",
   "signals": [],
-  "status": "no_key_absence"
+  "status": "no_key_absence",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-09T04:43:30.401368+00:00|False"
  },
  "basketball|Neftchi IK|Fribourg Olympic": {
   "checkedAt": "2026-12-09T04:43:30.401368+00:00",
@@ -1320,20 +1322,32 @@
     "eid": 16830097
    }
   },
-  "signals": [],
-  "status": "no_key_absence",
   "aiSummary": "MoraBanc Andorra is missing key player Rafa Luz due to pubalgia, while Basket Zaragoza is without star Jilson Bango due to injury. The absence of Bango weakens our pick.",
-  "aiSummarySig": "2026-12-09T16:38:09.717413+00:00|False"
+  "aiSummarySig": "2026-12-09T16:38:09.717413+00:00|False",
+  "lastFailAt": "2026-12-09T18:56:27.950332+00:00",
+  "signals": [],
+  "status": "no_key_absence"
  },
  "basketball|Derthona Basket W|San Giovanni W": {
-  "checkedAt": "2026-12-09T16:38:09.717413+00:00",
-  "source": null,
+  "checkedAt": "2026-12-09T18:56:27.950332+00:00",
+  "source": "llm",
   "confirmed": false,
   "side": "home",
+  "home": [],
+  "away": [],
+  "sources": [
+   "https://www.legabasketfemminile.it/it/serie-a1/2026-27/10-giornata/castelnuovo-scrivia-sesto-san-giovanni/",
+   "https://www.legabasketfemminile.it/it/news/bcc-derthona-aggiornamento-sulle-condizioni-di-francesca-melchiori-31190/",
+   "https://www.legabasketfemminile.it/it/news/il-bcc-derthona-vince-in-volata-contro-livorno/",
+   "https://www.pianetabasket.com/a-femminile/serie-a1-credem-banca-turno-infrasettimanale-con-tante-partite-importanti",
+   "https://scores.sir.sportradar.com/en/match/73440962"
+  ],
+  "lineup": null,
   "board": "ok",
   "top_block": false,
-  "unknown": true,
-  "llmAt": "2026-12-09T04:43:30.401368+00:00",
+  "netStars": 0,
+  "netKey": 0,
+  "llmAt": "2026-12-09T18:56:27.950332+00:00",
   "sport": "basketball",
   "eventId": 16731524,
   "teams": {
@@ -1395,7 +1409,9 @@
    }
   },
   "signals": [],
-  "status": "unknown"
+  "status": "no_key_absence",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-09T18:56:27.950332+00:00|False"
  },
  "basketball|Cearense|Pato": {
   "checkedAt": "2026-12-09T16:38:09.717413+00:00",
@@ -2664,9 +2680,9 @@
   "aiSummarySig": "2026-12-09T16:38:09.717413+00:00|False"
  },
  "football|Catanzaro|Virtus Entella": {
-  "checkedAt": "2026-12-09T04:43:30.401368+00:00",
+  "checkedAt": "2026-12-09T18:56:27.950332+00:00",
   "source": "sofascore",
-  "confirmed": false,
+  "confirmed": true,
   "side": "home",
   "home": [
    {
@@ -2680,11 +2696,361 @@
   ],
   "away": [],
   "sources": null,
-  "lineup": null,
+  "lineup": {
+   "home": [
+    {
+     "name": "M. Pigliacelli",
+     "id": 173351,
+     "star": false
+    },
+    {
+     "name": "R. Frosinini",
+     "id": 1100575,
+     "star": false
+    },
+    {
+     "name": "M. Antonini",
+     "id": 862238,
+     "star": true
+    },
+    {
+     "name": "M. Imperiale",
+     "id": 859713,
+     "star": false
+    },
+    {
+     "name": "A. Candela",
+     "id": 862464,
+     "star": false
+    },
+    {
+     "name": "F. Tchaouna",
+     "id": 2891117,
+     "star": false
+    },
+    {
+     "name": "J. Petriccione",
+     "id": 573596,
+     "star": false
+    },
+    {
+     "name": "M. Dorval",
+     "id": 1391304,
+     "star": true
+    },
+    {
+     "name": "S. Giovane",
+     "id": 983574,
+     "star": false
+    },
+    {
+     "name": "P. Iemmello",
+     "id": 137665,
+     "star": false
+    },
+    {
+     "name": "F. Tchaouna",
+     "id": 2478900,
+     "star": false
+    }
+   ],
+   "away": [
+    {
+     "name": "F. Del Frate",
+     "id": 864702,
+     "star": false
+    },
+    {
+     "name": "L. Parodi",
+     "id": 599788,
+     "star": false
+    },
+    {
+     "name": "N. Previtali",
+     "id": 1546507,
+     "star": false
+    },
+    {
+     "name": "L. Vignali",
+     "id": 814842,
+     "star": false
+    },
+    {
+     "name": "M. Kritta",
+     "id": 1923586,
+     "star": false
+    },
+    {
+     "name": "A. Franzoni",
+     "id": 967635,
+     "star": false
+    },
+    {
+     "name": "N. Squizzato",
+     "id": 983576,
+     "star": true
+    },
+    {
+     "name": "L. Felippe",
+     "id": 929752,
+     "star": false
+    },
+    {
+     "name": "S. Di Mario",
+     "id": 1415517,
+     "star": true
+    },
+    {
+     "name": "G. Corona",
+     "id": 1136034,
+     "star": false
+    },
+    {
+     "name": "B. Guiu",
+     "id": 986244,
+     "star": true
+    }
+   ]
+  },
   "board": "downgrade",
   "top_block": true,
   "netStars": 1,
   "netKey": 1,
+  "lineupInfo": {
+   "confirmed": true,
+   "lineup": {
+    "home": [
+     {
+      "name": "M. Pigliacelli",
+      "id": 173351,
+      "star": false
+     },
+     {
+      "name": "R. Frosinini",
+      "id": 1100575,
+      "star": false
+     },
+     {
+      "name": "M. Antonini",
+      "id": 862238,
+      "star": true
+     },
+     {
+      "name": "M. Imperiale",
+      "id": 859713,
+      "star": false
+     },
+     {
+      "name": "A. Candela",
+      "id": 862464,
+      "star": false
+     },
+     {
+      "name": "F. Tchaouna",
+      "id": 2891117,
+      "star": false
+     },
+     {
+      "name": "J. Petriccione",
+      "id": 573596,
+      "star": false
+     },
+     {
+      "name": "M. Dorval",
+      "id": 1391304,
+      "star": true
+     },
+     {
+      "name": "S. Giovane",
+      "id": 983574,
+      "star": false
+     },
+     {
+      "name": "P. Iemmello",
+      "id": 137665,
+      "star": false
+     },
+     {
+      "name": "F. Tchaouna",
+      "id": 2478900,
+      "star": false
+     }
+    ],
+    "away": [
+     {
+      "name": "F. Del Frate",
+      "id": 864702,
+      "star": false
+     },
+     {
+      "name": "L. Parodi",
+      "id": 599788,
+      "star": false
+     },
+     {
+      "name": "N. Previtali",
+      "id": 1546507,
+      "star": false
+     },
+     {
+      "name": "L. Vignali",
+      "id": 814842,
+      "star": false
+     },
+     {
+      "name": "M. Kritta",
+      "id": 1923586,
+      "star": false
+     },
+     {
+      "name": "A. Franzoni",
+      "id": 967635,
+      "star": false
+     },
+     {
+      "name": "N. Squizzato",
+      "id": 983576,
+      "star": true
+     },
+     {
+      "name": "L. Felippe",
+      "id": 929752,
+      "star": false
+     },
+     {
+      "name": "S. Di Mario",
+      "id": 1415517,
+      "star": true
+     },
+     {
+      "name": "G. Corona",
+      "id": 1136034,
+      "star": false
+     },
+     {
+      "name": "B. Guiu",
+      "id": 986244,
+      "star": true
+     }
+    ]
+   },
+   "squad": {
+    "home": [
+     {
+      "id": 173351,
+      "name": "M. Pigliacelli",
+      "sub": false
+     },
+     {
+      "id": 1100575,
+      "name": "R. Frosinini",
+      "sub": false
+     },
+     {
+      "id": 862238,
+      "name": "M. Antonini",
+      "sub": false
+     },
+     {
+      "id": 859713,
+      "name": "M. Imperiale",
+      "sub": false
+     },
+     {
+      "id": 862464,
+      "name": "A. Candela",
+      "sub": false
+     },
+     {
+      "id": 2891117,
+      "name": "F. Tchaouna",
+      "sub": false
+     },
+     {
+      "id": 573596,
+      "name": "J. Petriccione",
+      "sub": false
+     },
+     {
+      "id": 1391304,
+      "name": "M. Dorval",
+      "sub": false
+     },
+     {
+      "id": 983574,
+      "name": "S. Giovane",
+      "sub": false
+     },
+     {
+      "id": 137665,
+      "name": "P. Iemmello",
+      "sub": false
+     },
+     {
+      "id": 2478900,
+      "name": "F. Tchaouna",
+      "sub": false
+     }
+    ],
+    "away": [
+     {
+      "id": 864702,
+      "name": "F. Del Frate",
+      "sub": false
+     },
+     {
+      "id": 599788,
+      "name": "L. Parodi",
+      "sub": false
+     },
+     {
+      "id": 1546507,
+      "name": "N. Previtali",
+      "sub": false
+     },
+     {
+      "id": 814842,
+      "name": "L. Vignali",
+      "sub": false
+     },
+     {
+      "id": 1923586,
+      "name": "M. Kritta",
+      "sub": false
+     },
+     {
+      "id": 967635,
+      "name": "A. Franzoni",
+      "sub": false
+     },
+     {
+      "id": 983576,
+      "name": "N. Squizzato",
+      "sub": false
+     },
+     {
+      "id": 929752,
+      "name": "L. Felippe",
+      "sub": false
+     },
+     {
+      "id": 1415517,
+      "name": "S. Di Mario",
+      "sub": false
+     },
+     {
+      "id": 1136034,
+      "name": "G. Corona",
+      "sub": false
+     },
+     {
+      "id": 986244,
+      "name": "B. Guiu",
+      "sub": false
+     }
+    ]
+   }
+  },
   "sport": "football",
   "eventId": 16607701,
   "teams": {
@@ -2745,15 +3111,17 @@
     "eid": 16607713
    }
   },
-  "signals": [],
-  "status": "no_key_absence",
-  "aiSummary": "Catanzaro is missing star player S. Pafundi, while Virtus Entella has no reported absences.",
-  "aiSummarySig": "2026-12-09T04:43:30.401368+00:00|False"
+  "signals": [
+   {
+    "kind": "lineups_ok"
+   }
+  ],
+  "status": "lineups_ok"
  },
  "football|Palermo|Cremonese": {
-  "checkedAt": "2026-12-09T04:43:30.401368+00:00",
+  "checkedAt": "2026-12-09T18:56:27.950332+00:00",
   "source": "sofascore",
-  "confirmed": false,
+  "confirmed": true,
   "side": "home",
   "home": [
    {
@@ -2776,11 +3144,476 @@
    }
   ],
   "sources": null,
-  "lineup": null,
+  "lineup": {
+   "home": [
+    {
+     "name": "M. Perin",
+     "id": 79645,
+     "star": false
+    },
+    {
+     "name": "T. Cassandro",
+     "id": 929775,
+     "star": false
+    },
+    {
+     "name": "P. Peda",
+     "id": 1064122,
+     "star": false
+    },
+    {
+     "name": "G. Magnani",
+     "id": 812829,
+     "star": false
+    },
+    {
+     "name": "T. Augello",
+     "id": 596736,
+     "star": false
+    },
+    {
+     "name": "J. Segre",
+     "id": 826555,
+     "star": false
+    },
+    {
+     "name": "F. Ranocchia",
+     "id": 934238,
+     "star": true
+    },
+    {
+     "name": "D. Vavassori",
+     "id": 1397739,
+     "star": true
+    },
+    {
+     "name": "Hernani",
+     "id": 156019,
+     "star": false
+    },
+    {
+     "name": "D. Johnsen",
+     "id": 869275,
+     "star": false
+    },
+    {
+     "name": "J. Pohjanpalo",
+     "id": 137155,
+     "star": false
+    }
+   ],
+   "away": [
+    {
+     "name": "A. Fulignati",
+     "id": 293295,
+     "star": false
+    },
+    {
+     "name": "T. Barbieri",
+     "id": 993389,
+     "star": true
+    },
+    {
+     "name": "F. Baschirotto",
+     "id": 786175,
+     "star": false
+    },
+    {
+     "name": "S. Luperto",
+     "id": 352736,
+     "star": false
+    },
+    {
+     "name": "G. Pezzella",
+     "id": 814589,
+     "star": false
+    },
+    {
+     "name": "F. Bonazzoli",
+     "id": 284363,
+     "star": false
+    },
+    {
+     "name": "S. Pontisso",
+     "id": 787830,
+     "star": false
+    },
+    {
+     "name": "A. Ličina",
+     "id": 1534044,
+     "star": true
+    },
+    {
+     "name": "T. Berti",
+     "id": 1141951,
+     "star": true
+    },
+    {
+     "name": "A. Lickunas",
+     "id": 1426607,
+     "star": false
+    },
+    {
+     "name": "M. De Luca",
+     "id": 850971,
+     "star": false
+    }
+   ]
+  },
   "board": "downgrade",
   "top_block": true,
   "netStars": 1,
   "netKey": 0,
+  "lineupInfo": {
+   "confirmed": true,
+   "lineup": {
+    "home": [
+     {
+      "name": "M. Perin",
+      "id": 79645,
+      "star": false
+     },
+     {
+      "name": "T. Cassandro",
+      "id": 929775,
+      "star": false
+     },
+     {
+      "name": "P. Peda",
+      "id": 1064122,
+      "star": false
+     },
+     {
+      "name": "G. Magnani",
+      "id": 812829,
+      "star": false
+     },
+     {
+      "name": "T. Augello",
+      "id": 596736,
+      "star": false
+     },
+     {
+      "name": "J. Segre",
+      "id": 826555,
+      "star": false
+     },
+     {
+      "name": "F. Ranocchia",
+      "id": 934238,
+      "star": true
+     },
+     {
+      "name": "D. Vavassori",
+      "id": 1397739,
+      "star": true
+     },
+     {
+      "name": "Hernani",
+      "id": 156019,
+      "star": false
+     },
+     {
+      "name": "D. Johnsen",
+      "id": 869275,
+      "star": false
+     },
+     {
+      "name": "J. Pohjanpalo",
+      "id": 137155,
+      "star": false
+     }
+    ],
+    "away": [
+     {
+      "name": "A. Fulignati",
+      "id": 293295,
+      "star": false
+     },
+     {
+      "name": "T. Barbieri",
+      "id": 993389,
+      "star": true
+     },
+     {
+      "name": "F. Baschirotto",
+      "id": 786175,
+      "star": false
+     },
+     {
+      "name": "S. Luperto",
+      "id": 352736,
+      "star": false
+     },
+     {
+      "name": "G. Pezzella",
+      "id": 814589,
+      "star": false
+     },
+     {
+      "name": "F. Bonazzoli",
+      "id": 284363,
+      "star": false
+     },
+     {
+      "name": "S. Pontisso",
+      "id": 787830,
+      "star": false
+     },
+     {
+      "name": "A. Ličina",
+      "id": 1534044,
+      "star": true
+     },
+     {
+      "name": "T. Berti",
+      "id": 1141951,
+      "star": true
+     },
+     {
+      "name": "A. Lickunas",
+      "id": 1426607,
+      "star": false
+     },
+     {
+      "name": "M. De Luca",
+      "id": 850971,
+      "star": false
+     }
+    ]
+   },
+   "squad": {
+    "home": [
+     {
+      "id": 79645,
+      "name": "M. Perin",
+      "sub": false
+     },
+     {
+      "id": 929775,
+      "name": "T. Cassandro",
+      "sub": false
+     },
+     {
+      "id": 1064122,
+      "name": "P. Peda",
+      "sub": false
+     },
+     {
+      "id": 812829,
+      "name": "G. Magnani",
+      "sub": false
+     },
+     {
+      "id": 596736,
+      "name": "T. Augello",
+      "sub": false
+     },
+     {
+      "id": 826555,
+      "name": "J. Segre",
+      "sub": false
+     },
+     {
+      "id": 934238,
+      "name": "F. Ranocchia",
+      "sub": false
+     },
+     {
+      "id": 1397739,
+      "name": "D. Vavassori",
+      "sub": false
+     },
+     {
+      "id": 156019,
+      "name": "Hernani",
+      "sub": false
+     },
+     {
+      "id": 869275,
+      "name": "D. Johnsen",
+      "sub": false
+     },
+     {
+      "id": 137155,
+      "name": "J. Pohjanpalo",
+      "sub": false
+     },
+     {
+      "id": 1141480,
+      "name": "M. Fortin",
+      "sub": true
+     },
+     {
+      "id": 1514600,
+      "name": "M. Nespola",
+      "sub": true
+     },
+     {
+      "id": 184417,
+      "name": "F. Barba",
+      "sub": true
+     },
+     {
+      "id": 2925548,
+      "name": "R. Sciortino",
+      "sub": true
+     },
+     {
+      "id": 373724,
+      "name": "P. Ceccaroni",
+      "sub": true
+     },
+     {
+      "id": 864731,
+      "name": "C. Gomes",
+      "sub": true
+     },
+     {
+      "id": 541578,
+      "name": "E. Gyasi",
+      "sub": true
+     },
+     {
+      "id": 1137275,
+      "name": "A. Bozzolan",
+      "sub": true
+     },
+     {
+      "id": 587708,
+      "name": "A. Palumbo",
+      "sub": true
+     },
+     {
+      "id": 813070,
+      "name": "A. Gabrielloni",
+      "sub": true
+     },
+     {
+      "id": 2669889,
+      "name": "P. S. Bertolino",
+      "sub": true
+     }
+    ],
+    "away": [
+     {
+      "id": 293295,
+      "name": "A. Fulignati",
+      "sub": false
+     },
+     {
+      "id": 993389,
+      "name": "T. Barbieri",
+      "sub": false
+     },
+     {
+      "id": 786175,
+      "name": "F. Baschirotto",
+      "sub": false
+     },
+     {
+      "id": 352736,
+      "name": "S. Luperto",
+      "sub": false
+     },
+     {
+      "id": 814589,
+      "name": "G. Pezzella",
+      "sub": false
+     },
+     {
+      "id": 284363,
+      "name": "F. Bonazzoli",
+      "sub": false
+     },
+     {
+      "id": 787830,
+      "name": "S. Pontisso",
+      "sub": false
+     },
+     {
+      "id": 1534044,
+      "name": "A. Ličina",
+      "sub": false
+     },
+     {
+      "id": 1141951,
+      "name": "T. Berti",
+      "sub": false
+     },
+     {
+      "id": 1426607,
+      "name": "A. Lickunas",
+      "sub": false
+     },
+     {
+      "id": 850971,
+      "name": "M. De Luca",
+      "sub": false
+     },
+     {
+      "id": 1112199,
+      "name": "F. Agazzi",
+      "sub": true
+     },
+     {
+      "id": 176765,
+      "name": "M. Festa",
+      "sub": true
+     },
+     {
+      "id": 158037,
+      "name": "M. Bianchetti",
+      "sub": true
+     },
+     {
+      "id": 1804801,
+      "name": "F. Jack",
+      "sub": true
+     },
+     {
+      "id": 280991,
+      "name": "M. Thorsby",
+      "sub": true
+     },
+     {
+      "id": 1618552,
+      "name": "S. L. Tessadri",
+      "sub": true
+     },
+     {
+      "id": 318645,
+      "name": "J. Vandeputte",
+      "sub": true
+     },
+     {
+      "id": 1153193,
+      "name": "D. Lordkipanidze",
+      "sub": true
+     },
+     {
+      "id": 839925,
+      "name": "M. Collocolo",
+      "sub": true
+     },
+     {
+      "id": 373354,
+      "name": "F. Gerli",
+      "sub": true
+     },
+     {
+      "id": 1101161,
+      "name": "M. Nasti",
+      "sub": true
+     },
+     {
+      "id": 2345629,
+      "name": "G. Herzuah",
+      "sub": true
+     }
+    ]
+   }
+  },
   "sport": "football",
   "eventId": 16607705,
   "teams": {
@@ -2841,17 +3674,37 @@
     "eid": 16607709
    }
   },
-  "signals": [],
-  "status": "no_key_absence",
+  "signals": [
+   {
+    "kind": "lineups_ok"
+   }
+  ],
+  "status": "lineups_ok",
   "aiSummary": "Palermo's star N. Pierozzi is out with a dislocated shoulder, while Cremonese is missing key player S.",
-  "aiSummarySig": "2026-12-09T04:43:30.401368+00:00|False"
+  "aiSummarySig": "2026-12-09T18:56:27.950332+00:00|True"
  },
  "football|US Arezzo|Cesena": {
-  "checkedAt": "2026-12-09T04:43:30.401368+00:00",
+  "checkedAt": "2026-12-09T18:56:27.950332+00:00",
   "source": "sofascore",
-  "confirmed": false,
+  "confirmed": true,
   "side": "away",
   "home": [
+   {
+    "name": "A. Nunziante",
+    "importance": "star",
+    "status": "out",
+    "reason": "on the bench (confirmed line-up)",
+    "id": 1493201,
+    "source": "sofascore"
+   },
+   {
+    "name": "J. Illanes",
+    "importance": "star",
+    "status": "out",
+    "reason": "on the bench (confirmed line-up)",
+    "id": 897124,
+    "source": "sofascore"
+   },
    {
     "name": "L. Chierico",
     "importance": "key",
@@ -2872,11 +3725,481 @@
    }
   ],
   "sources": null,
-  "lineup": null,
+  "lineup": {
+   "home": [
+    {
+     "name": "A. Seculin",
+     "id": 46395,
+     "star": false
+    },
+    {
+     "name": "A. Cagnano",
+     "id": 893920,
+     "star": false
+    },
+    {
+     "name": "M. Gilli",
+     "id": 1402544,
+     "star": false
+    },
+    {
+     "name": "M. Coppolaro",
+     "id": 363852,
+     "star": false
+    },
+    {
+     "name": "S. Righetti",
+     "id": 993820,
+     "star": false
+    },
+    {
+     "name": "A. Cerri",
+     "id": 187121,
+     "star": false
+    },
+    {
+     "name": "E. Pattarello",
+     "id": 929778,
+     "star": true
+    },
+    {
+     "name": "M. Sala",
+     "id": 1804181,
+     "star": false
+    },
+    {
+     "name": "A. Ioniță",
+     "id": 49406,
+     "star": false
+    },
+    {
+     "name": "M. Viviani",
+     "id": 930360,
+     "star": false
+    },
+    {
+     "name": "L. Mancuso",
+     "id": 250931,
+     "star": false
+    }
+   ],
+   "away": [
+    {
+     "name": "A. Siano",
+     "id": 962858,
+     "star": false
+    },
+    {
+     "name": "A. Ciofi",
+     "id": 898937,
+     "star": false
+    },
+    {
+     "name": "M. Ilić",
+     "id": 1193085,
+     "star": true
+    },
+    {
+     "name": "M. Natta",
+     "id": 1097219,
+     "star": false
+    },
+    {
+     "name": "J. Gelli",
+     "id": 970924,
+     "star": false
+    },
+    {
+     "name": "M. Francesconi",
+     "id": 1397460,
+     "star": false
+    },
+    {
+     "name": "R. Pagano",
+     "id": 1105138,
+     "star": true
+    },
+    {
+     "name": "M. Guidi",
+     "id": 1402543,
+     "star": false
+    },
+    {
+     "name": "X. Druiventak",
+     "id": 2081280,
+     "star": false
+    },
+    {
+     "name": "C. Shpendi",
+     "id": 1138012,
+     "star": true
+    },
+    {
+     "name": "A. Fiori",
+     "id": 1068696,
+     "star": false
+    }
+   ]
+  },
   "board": "ok",
   "top_block": false,
-  "netStars": 0,
-  "netKey": 0,
+  "netStars": -2,
+  "netKey": -2,
+  "lineupInfo": {
+   "confirmed": true,
+   "lineup": {
+    "home": [
+     {
+      "name": "A. Seculin",
+      "id": 46395,
+      "star": false
+     },
+     {
+      "name": "A. Cagnano",
+      "id": 893920,
+      "star": false
+     },
+     {
+      "name": "M. Gilli",
+      "id": 1402544,
+      "star": false
+     },
+     {
+      "name": "M. Coppolaro",
+      "id": 363852,
+      "star": false
+     },
+     {
+      "name": "S. Righetti",
+      "id": 993820,
+      "star": false
+     },
+     {
+      "name": "A. Cerri",
+      "id": 187121,
+      "star": false
+     },
+     {
+      "name": "E. Pattarello",
+      "id": 929778,
+      "star": true
+     },
+     {
+      "name": "M. Sala",
+      "id": 1804181,
+      "star": false
+     },
+     {
+      "name": "A. Ioniță",
+      "id": 49406,
+      "star": false
+     },
+     {
+      "name": "M. Viviani",
+      "id": 930360,
+      "star": false
+     },
+     {
+      "name": "L. Mancuso",
+      "id": 250931,
+      "star": false
+     }
+    ],
+    "away": [
+     {
+      "name": "A. Siano",
+      "id": 962858,
+      "star": false
+     },
+     {
+      "name": "A. Ciofi",
+      "id": 898937,
+      "star": false
+     },
+     {
+      "name": "M. Ilić",
+      "id": 1193085,
+      "star": true
+     },
+     {
+      "name": "M. Natta",
+      "id": 1097219,
+      "star": false
+     },
+     {
+      "name": "J. Gelli",
+      "id": 970924,
+      "star": false
+     },
+     {
+      "name": "M. Francesconi",
+      "id": 1397460,
+      "star": false
+     },
+     {
+      "name": "R. Pagano",
+      "id": 1105138,
+      "star": true
+     },
+     {
+      "name": "M. Guidi",
+      "id": 1402543,
+      "star": false
+     },
+     {
+      "name": "X. Druiventak",
+      "id": 2081280,
+      "star": false
+     },
+     {
+      "name": "C. Shpendi",
+      "id": 1138012,
+      "star": true
+     },
+     {
+      "name": "A. Fiori",
+      "id": 1068696,
+      "star": false
+     }
+    ]
+   },
+   "squad": {
+    "home": [
+     {
+      "id": 46395,
+      "name": "A. Seculin",
+      "sub": false
+     },
+     {
+      "id": 893920,
+      "name": "A. Cagnano",
+      "sub": false
+     },
+     {
+      "id": 1402544,
+      "name": "M. Gilli",
+      "sub": false
+     },
+     {
+      "id": 363852,
+      "name": "M. Coppolaro",
+      "sub": false
+     },
+     {
+      "id": 993820,
+      "name": "S. Righetti",
+      "sub": false
+     },
+     {
+      "id": 187121,
+      "name": "A. Cerri",
+      "sub": false
+     },
+     {
+      "id": 929778,
+      "name": "E. Pattarello",
+      "sub": false
+     },
+     {
+      "id": 1804181,
+      "name": "M. Sala",
+      "sub": false
+     },
+     {
+      "id": 49406,
+      "name": "A. Ioniță",
+      "sub": false
+     },
+     {
+      "id": 930360,
+      "name": "M. Viviani",
+      "sub": false
+     },
+     {
+      "id": 250931,
+      "name": "L. Mancuso",
+      "sub": false
+     },
+     {
+      "id": 1493201,
+      "name": "A. Nunziante",
+      "sub": true
+     },
+     {
+      "id": 897124,
+      "name": "J. Illanes",
+      "sub": true
+     },
+     {
+      "id": 1470737,
+      "name": "M. Mena",
+      "sub": true
+     },
+     {
+      "id": 1908975,
+      "name": "D. Mancini",
+      "sub": true
+     },
+     {
+      "id": 876056,
+      "name": "E. Shaka Mawuli",
+      "sub": true
+     },
+     {
+      "id": 1943760,
+      "name": "A. Manes",
+      "sub": true
+     },
+     {
+      "id": 2921256,
+      "name": "D. Lebrino",
+      "sub": true
+     },
+     {
+      "id": 1137157,
+      "name": "K. Leone",
+      "sub": true
+     },
+     {
+      "id": 852479,
+      "name": "C. Tavernelli",
+      "sub": true
+     },
+     {
+      "id": 1013296,
+      "name": "A. Arena",
+      "sub": true
+     },
+     {
+      "id": 813067,
+      "name": "P. Cianci",
+      "sub": true
+     },
+     {
+      "id": 826192,
+      "name": "M. Olivieri",
+      "sub": true
+     }
+    ],
+    "away": [
+     {
+      "id": 962858,
+      "name": "A. Siano",
+      "sub": false
+     },
+     {
+      "id": 898937,
+      "name": "A. Ciofi",
+      "sub": false
+     },
+     {
+      "id": 1193085,
+      "name": "M. Ilić",
+      "sub": false
+     },
+     {
+      "id": 1097219,
+      "name": "M. Natta",
+      "sub": false
+     },
+     {
+      "id": 970924,
+      "name": "J. Gelli",
+      "sub": false
+     },
+     {
+      "id": 1397460,
+      "name": "M. Francesconi",
+      "sub": false
+     },
+     {
+      "id": 1105138,
+      "name": "R. Pagano",
+      "sub": false
+     },
+     {
+      "id": 1402543,
+      "name": "M. Guidi",
+      "sub": false
+     },
+     {
+      "id": 2081280,
+      "name": "X. Druiventak",
+      "sub": false
+     },
+     {
+      "id": 1138012,
+      "name": "C. Shpendi",
+      "sub": false
+     },
+     {
+      "id": 1068696,
+      "name": "A. Fiori",
+      "sub": false
+     },
+     {
+      "id": 1392584,
+      "name": "L. Ferretti",
+      "sub": true
+     },
+     {
+      "id": 1912727,
+      "name": "N. Fontana",
+      "sub": true
+     },
+     {
+      "id": 928869,
+      "name": "M. Piacentini",
+      "sub": true
+     },
+     {
+      "id": 1466123,
+      "name": "V. Magni",
+      "sub": true
+     },
+     {
+      "id": 2561595,
+      "name": "D. Marini",
+      "sub": true
+     },
+     {
+      "id": 1484695,
+      "name": "A. David",
+      "sub": true
+     },
+     {
+      "id": 1397354,
+      "name": "M. D. Vecchia",
+      "sub": true
+     },
+     {
+      "id": 1017541,
+      "name": "L. Schirone",
+      "sub": true
+     },
+     {
+      "id": 2330131,
+      "name": "T. Poletti",
+      "sub": true
+     },
+     {
+      "id": 1122910,
+      "name": "L. D'Andrea",
+      "sub": true
+     },
+     {
+      "id": 1477340,
+      "name": "M. D. Caprini",
+      "sub": true
+     },
+     {
+      "id": 1543212,
+      "name": "A. Debenedetti",
+      "sub": true
+     }
+    ]
+   }
+  },
   "sport": "football",
   "eventId": 16607697,
   "teams": {
@@ -2937,35 +4260,61 @@
     "eid": 16607709
    }
   },
-  "signals": [],
-  "status": "no_key_absence",
-  "aiSummary": "US Arezzo is missing key player L. Chierico due to a knee injury, while Cesena is without G.",
-  "aiSummarySig": "2026-12-09T04:43:30.401368+00:00|False"
+  "signals": [
+   {
+    "kind": "lineups_ok"
+   }
+  ],
+  "status": "lineups_ok",
+  "aiSummary": "US Arezzo misses two stars and a key player, while Cesena is without one key player due to suspension. The home team's deeper absence list suggests they are more weakened than our pick.",
+  "aiSummarySig": "2026-12-09T18:56:27.950332+00:00|True"
  },
  "football|Barrow AFC|Tamworth": {
-  "checkedAt": "2026-12-09T04:43:30.401368+00:00",
-  "source": "search",
+  "checkedAt": "2026-12-09T18:56:27.950332+00:00",
+  "source": "llm",
   "confirmed": false,
   "side": "home",
   "home": [
    {
-    "name": "Scott Smith",
+    "name": "Kennedy Digie",
+    "importance": "key",
+    "status": "doubtful",
+    "reason": "Injury doubt"
+   },
+   {
+    "name": "Adam Alimi-Adetoro",
     "importance": "other",
     "status": "out",
-    "reason": "Cruciate ligament injury",
-    "url": "https://www.transfermarkt.us/barrow-afc/sperrenundverletzungen/verein/6168"
+    "reason": "Injury"
+   },
+   {
+    "name": "Scott Smith",
+    "importance": "key",
+    "status": "out",
+    "reason": "Suspended"
    }
   ],
-  "away": [],
+  "away": [
+   {
+    "name": "Joe Rye",
+    "importance": "other",
+    "status": "out",
+    "reason": "Injury"
+   }
+  ],
   "sources": [
-   "https://www.transfermarkt.us/barrow-afc/sperrenundverletzungen/verein/6168"
+   "https://injuriesandsuspensions.com/matches/2565/barrow-afc-vs-tamworth-2026-12-09-g1",
+   "https://www.aiscore.com/match-barrow-tamworth/edq09iljdl8ueqx/lineups",
+   "https://footypulse.org/matches/enterprise-national-league/barrow-vs-tamworth-2026-12-09",
+   "https://www.scorestv.com/en/match/barrow-tamworth-34892",
+   "https://www.fotmob.com/en-GB/matches/barrow-vs-tamworth/2a2u9w"
   ],
   "lineup": null,
   "board": "ok",
   "top_block": false,
   "netStars": 0,
-  "netKey": 0,
-  "llmAt": "2026-12-09T04:43:30.401368+00:00",
+  "netKey": 1,
+  "llmAt": "2026-12-09T18:56:27.950332+00:00",
   "sport": "football",
   "eventId": 16494490,
   "teams": {
@@ -3028,18 +4377,403 @@
   },
   "signals": [],
   "status": "no_key_absence",
-  "aiSummary": "Barrow AFC is missing Scott Smith due to a cruciate ligament injury, while Tamworth has no reported absences. This absence slightly weakens our pick.",
-  "aiSummarySig": "2026-12-09T04:43:30.401368+00:00|False"
+  "aiSummary": "Barrow AFC faces significant absences with key players Scott Smith and Kennedy Digie missing or doubtful, while Tamworth only lacks Joe Rye. These home-side absences weaken our pick.",
+  "aiSummarySig": "2026-12-09T18:56:27.950332+00:00|False"
  },
  "football|Scunthorpe Utd|AFC Fylde": {
-  "checkedAt": "2026-12-09T16:38:09.717413+00:00",
-  "source": null,
-  "confirmed": false,
+  "checkedAt": "2026-12-09T18:56:27.950332+00:00",
+  "source": "sofascore",
+  "confirmed": true,
   "side": "away",
+  "home": [],
+  "away": [],
+  "sources": null,
+  "lineup": {
+   "home": [
+    {
+     "name": "L. Jones",
+     "id": 859638,
+     "star": true
+    },
+    {
+     "name": "J. Starbuck",
+     "id": 993447,
+     "star": false
+    },
+    {
+     "name": "R. Barrows",
+     "id": 860294,
+     "star": false
+    },
+    {
+     "name": "S. Ashbee",
+     "id": 1424762,
+     "star": false
+    },
+    {
+     "name": "T. Denton",
+     "id": 845901,
+     "star": true
+    },
+    {
+     "name": "J. Richards",
+     "id": 829723,
+     "star": false
+    },
+    {
+     "name": "D. Batty",
+     "id": 849831,
+     "star": true
+    },
+    {
+     "name": "A. Beestin",
+     "id": 846044,
+     "star": false
+    },
+    {
+     "name": "L. Brennan",
+     "id": 1014212,
+     "star": false
+    },
+    {
+     "name": "T. Sellars-Fleming",
+     "id": 1214342,
+     "star": false
+    },
+    {
+     "name": "J. Gale",
+     "id": 1148514,
+     "star": false
+    }
+   ],
+   "away": [
+    {
+     "name": "G. Pickford",
+     "id": 1651828,
+     "star": false
+    },
+    {
+     "name": "A. Drewe",
+     "id": 1087957,
+     "star": false
+    },
+    {
+     "name": "W. Lancaster",
+     "id": 1064076,
+     "star": true
+    },
+    {
+     "name": "C. Whelan",
+     "id": 911706,
+     "star": false
+    },
+    {
+     "name": "A. Lewis",
+     "id": 826137,
+     "star": true
+    },
+    {
+     "name": "A. Lang",
+     "id": 2655236,
+     "star": false
+    },
+    {
+     "name": "C. Merrie",
+     "id": 892370,
+     "star": false
+    },
+    {
+     "name": "G. Olley",
+     "id": 846028,
+     "star": false
+    },
+    {
+     "name": "L. McCormick",
+     "id": 901840,
+     "star": true
+    },
+    {
+     "name": "D. Allen-Hadley",
+     "id": 2224987,
+     "star": false
+    },
+    {
+     "name": "C. Main",
+     "id": 1010342,
+     "star": false
+    }
+   ]
+  },
   "board": "ok",
   "top_block": false,
-  "unknown": true,
+  "netStars": 0,
+  "netKey": 0,
   "llmAt": "2026-12-09T16:38:09.717413+00:00",
+  "lineupInfo": {
+   "confirmed": true,
+   "lineup": {
+    "home": [
+     {
+      "name": "L. Jones",
+      "id": 859638,
+      "star": true
+     },
+     {
+      "name": "J. Starbuck",
+      "id": 993447,
+      "star": false
+     },
+     {
+      "name": "R. Barrows",
+      "id": 860294,
+      "star": false
+     },
+     {
+      "name": "S. Ashbee",
+      "id": 1424762,
+      "star": false
+     },
+     {
+      "name": "T. Denton",
+      "id": 845901,
+      "star": true
+     },
+     {
+      "name": "J. Richards",
+      "id": 829723,
+      "star": false
+     },
+     {
+      "name": "D. Batty",
+      "id": 849831,
+      "star": true
+     },
+     {
+      "name": "A. Beestin",
+      "id": 846044,
+      "star": false
+     },
+     {
+      "name": "L. Brennan",
+      "id": 1014212,
+      "star": false
+     },
+     {
+      "name": "T. Sellars-Fleming",
+      "id": 1214342,
+      "star": false
+     },
+     {
+      "name": "J. Gale",
+      "id": 1148514,
+      "star": false
+     }
+    ],
+    "away": [
+     {
+      "name": "G. Pickford",
+      "id": 1651828,
+      "star": false
+     },
+     {
+      "name": "A. Drewe",
+      "id": 1087957,
+      "star": false
+     },
+     {
+      "name": "W. Lancaster",
+      "id": 1064076,
+      "star": true
+     },
+     {
+      "name": "C. Whelan",
+      "id": 911706,
+      "star": false
+     },
+     {
+      "name": "A. Lewis",
+      "id": 826137,
+      "star": true
+     },
+     {
+      "name": "A. Lang",
+      "id": 2655236,
+      "star": false
+     },
+     {
+      "name": "C. Merrie",
+      "id": 892370,
+      "star": false
+     },
+     {
+      "name": "G. Olley",
+      "id": 846028,
+      "star": false
+     },
+     {
+      "name": "L. McCormick",
+      "id": 901840,
+      "star": true
+     },
+     {
+      "name": "D. Allen-Hadley",
+      "id": 2224987,
+      "star": false
+     },
+     {
+      "name": "C. Main",
+      "id": 1010342,
+      "star": false
+     }
+    ]
+   },
+   "squad": {
+    "home": [
+     {
+      "id": 859638,
+      "name": "L. Jones",
+      "sub": false
+     },
+     {
+      "id": 993447,
+      "name": "J. Starbuck",
+      "sub": false
+     },
+     {
+      "id": 860294,
+      "name": "R. Barrows",
+      "sub": false
+     },
+     {
+      "id": 1424762,
+      "name": "S. Ashbee",
+      "sub": false
+     },
+     {
+      "id": 845901,
+      "name": "T. Denton",
+      "sub": false
+     },
+     {
+      "id": 829723,
+      "name": "J. Richards",
+      "sub": false
+     },
+     {
+      "id": 849831,
+      "name": "D. Batty",
+      "sub": false
+     },
+     {
+      "id": 846044,
+      "name": "A. Beestin",
+      "sub": false
+     },
+     {
+      "id": 1014212,
+      "name": "L. Brennan",
+      "sub": false
+     },
+     {
+      "id": 1214342,
+      "name": "T. Sellars-Fleming",
+      "sub": false
+     },
+     {
+      "id": 1148514,
+      "name": "J. Gale",
+      "sub": false
+     }
+    ],
+    "away": [
+     {
+      "id": 1651828,
+      "name": "G. Pickford",
+      "sub": false
+     },
+     {
+      "id": 1087957,
+      "name": "A. Drewe",
+      "sub": false
+     },
+     {
+      "id": 1064076,
+      "name": "W. Lancaster",
+      "sub": false
+     },
+     {
+      "id": 911706,
+      "name": "C. Whelan",
+      "sub": false
+     },
+     {
+      "id": 826137,
+      "name": "A. Lewis",
+      "sub": false
+     },
+     {
+      "id": 2655236,
+      "name": "A. Lang",
+      "sub": false
+     },
+     {
+      "id": 892370,
+      "name": "C. Merrie",
+      "sub": false
+     },
+     {
+      "id": 846028,
+      "name": "G. Olley",
+      "sub": false
+     },
+     {
+      "id": 901840,
+      "name": "L. McCormick",
+      "sub": false
+     },
+     {
+      "id": 2224987,
+      "name": "D. Allen-Hadley",
+      "sub": false
+     },
+     {
+      "id": 1010342,
+      "name": "C. Main",
+      "sub": false
+     },
+     {
+      "id": 1940392,
+      "name": "H. Broad",
+      "sub": true
+     },
+     {
+      "id": 1008517,
+      "name": "M. Taylor",
+      "sub": true
+     },
+     {
+      "id": 2193151,
+      "name": "C. Meadowcroft",
+      "sub": true
+     },
+     {
+      "id": 1926080,
+      "name": "T. Upton",
+      "sub": true
+     },
+     {
+      "id": 1845432,
+      "name": "J. Morris",
+      "sub": true
+     },
+     {
+      "id": 1909000,
+      "name": "M. Matthews-Lewis",
+      "sub": true
+     }
+    ]
+   }
+  },
   "sport": "football",
   "eventId": 16494486,
   "teams": {
@@ -3100,20 +4834,449 @@
     "eid": 17578039
    }
   },
-  "signals": [],
-  "status": "unknown",
-  "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-09T16:38:09.717413+00:00|False"
+  "signals": [
+   {
+    "kind": "lineups_ok"
+   }
+  ],
+  "status": "lineups_ok",
+  "aiSummary": "No absences reported for either side.",
+  "aiSummarySig": "2026-12-09T18:56:27.950332+00:00|True"
  },
  "football|Gateshead|Halifax": {
-  "checkedAt": "2026-12-09T16:38:09.717413+00:00",
-  "source": null,
-  "confirmed": false,
+  "checkedAt": "2026-12-09T18:56:27.950332+00:00",
+  "source": "sofascore",
+  "confirmed": true,
   "side": "away",
+  "home": [],
+  "away": [],
+  "sources": null,
+  "lineup": {
+   "home": [
+    {
+     "name": "M. Thompson",
+     "id": 1091733,
+     "star": false
+    },
+    {
+     "name": "I. Gordon",
+     "id": 1899660,
+     "star": false
+    },
+    {
+     "name": "B. Williams",
+     "id": 1863061,
+     "star": false
+    },
+    {
+     "name": "K. Ferguson",
+     "id": 1109827,
+     "star": false
+    },
+    {
+     "name": "N. Huggins",
+     "id": 994920,
+     "star": true
+    },
+    {
+     "name": "R. Coyle",
+     "id": 1537214,
+     "star": false
+    },
+    {
+     "name": "J. Hiwula",
+     "id": 558318,
+     "star": false
+    },
+    {
+     "name": "C. Roberts",
+     "id": 1150788,
+     "star": true
+    },
+    {
+     "name": "A. McCalmont",
+     "id": 992039,
+     "star": true
+    },
+    {
+     "name": "M. Spellman",
+     "id": 1176436,
+     "star": false
+    },
+    {
+     "name": "A. Boatswain",
+     "id": 1901328,
+     "star": false
+    }
+   ],
+   "away": [
+    {
+     "name": "T. Grant",
+     "id": 1150947,
+     "star": true
+    },
+    {
+     "name": "L. Houghton",
+     "id": 1899677,
+     "star": false
+    },
+    {
+     "name": "W. Flint",
+     "id": 2205801,
+     "star": false
+    },
+    {
+     "name": "S. Hobson",
+     "id": 868767,
+     "star": false
+    },
+    {
+     "name": "R. Conte",
+     "id": 1643824,
+     "star": false
+    },
+    {
+     "name": "T. McDermott",
+     "id": 1171434,
+     "star": true
+    },
+    {
+     "name": "T. Trusty",
+     "id": 1416063,
+     "star": false
+    },
+    {
+     "name": "C. Douglas",
+     "id": 1593007,
+     "star": false
+    },
+    {
+     "name": "C. Allen",
+     "id": 1566206,
+     "star": false
+    },
+    {
+     "name": "B. Tollitt",
+     "id": 803262,
+     "star": true
+    },
+    {
+     "name": "C. Sze",
+     "id": 1138399,
+     "star": false
+    }
+   ]
+  },
   "board": "ok",
   "top_block": false,
-  "unknown": true,
+  "netStars": 0,
+  "netKey": 0,
   "llmAt": "2026-12-09T16:38:09.717413+00:00",
+  "lineupInfo": {
+   "confirmed": true,
+   "lineup": {
+    "home": [
+     {
+      "name": "M. Thompson",
+      "id": 1091733,
+      "star": false
+     },
+     {
+      "name": "I. Gordon",
+      "id": 1899660,
+      "star": false
+     },
+     {
+      "name": "B. Williams",
+      "id": 1863061,
+      "star": false
+     },
+     {
+      "name": "K. Ferguson",
+      "id": 1109827,
+      "star": false
+     },
+     {
+      "name": "N. Huggins",
+      "id": 994920,
+      "star": true
+     },
+     {
+      "name": "R. Coyle",
+      "id": 1537214,
+      "star": false
+     },
+     {
+      "name": "J. Hiwula",
+      "id": 558318,
+      "star": false
+     },
+     {
+      "name": "C. Roberts",
+      "id": 1150788,
+      "star": true
+     },
+     {
+      "name": "A. McCalmont",
+      "id": 992039,
+      "star": true
+     },
+     {
+      "name": "M. Spellman",
+      "id": 1176436,
+      "star": false
+     },
+     {
+      "name": "A. Boatswain",
+      "id": 1901328,
+      "star": false
+     }
+    ],
+    "away": [
+     {
+      "name": "T. Grant",
+      "id": 1150947,
+      "star": true
+     },
+     {
+      "name": "L. Houghton",
+      "id": 1899677,
+      "star": false
+     },
+     {
+      "name": "W. Flint",
+      "id": 2205801,
+      "star": false
+     },
+     {
+      "name": "S. Hobson",
+      "id": 868767,
+      "star": false
+     },
+     {
+      "name": "R. Conte",
+      "id": 1643824,
+      "star": false
+     },
+     {
+      "name": "T. McDermott",
+      "id": 1171434,
+      "star": true
+     },
+     {
+      "name": "T. Trusty",
+      "id": 1416063,
+      "star": false
+     },
+     {
+      "name": "C. Douglas",
+      "id": 1593007,
+      "star": false
+     },
+     {
+      "name": "C. Allen",
+      "id": 1566206,
+      "star": false
+     },
+     {
+      "name": "B. Tollitt",
+      "id": 803262,
+      "star": true
+     },
+     {
+      "name": "C. Sze",
+      "id": 1138399,
+      "star": false
+     }
+    ]
+   },
+   "squad": {
+    "home": [
+     {
+      "id": 1091733,
+      "name": "M. Thompson",
+      "sub": false
+     },
+     {
+      "id": 1899660,
+      "name": "I. Gordon",
+      "sub": false
+     },
+     {
+      "id": 1863061,
+      "name": "B. Williams",
+      "sub": false
+     },
+     {
+      "id": 1109827,
+      "name": "K. Ferguson",
+      "sub": false
+     },
+     {
+      "id": 994920,
+      "name": "N. Huggins",
+      "sub": false
+     },
+     {
+      "id": 1537214,
+      "name": "R. Coyle",
+      "sub": false
+     },
+     {
+      "id": 558318,
+      "name": "J. Hiwula",
+      "sub": false
+     },
+     {
+      "id": 1150788,
+      "name": "C. Roberts",
+      "sub": false
+     },
+     {
+      "id": 992039,
+      "name": "A. McCalmont",
+      "sub": false
+     },
+     {
+      "id": 1176436,
+      "name": "M. Spellman",
+      "sub": false
+     },
+     {
+      "id": 1901328,
+      "name": "A. Boatswain",
+      "sub": false
+     },
+     {
+      "id": 1002195,
+      "name": "P. Jameson",
+      "sub": true
+     },
+     {
+      "id": 1561177,
+      "name": "T. Lavery",
+      "sub": true
+     },
+     {
+      "id": 1899526,
+      "name": "K. Gray",
+      "sub": true
+     },
+     {
+      "id": 1909504,
+      "name": "J. Anifowose",
+      "sub": true
+     },
+     {
+      "id": 2037992,
+      "name": "F. John",
+      "sub": true
+     },
+     {
+      "id": 833062,
+      "name": "H. Chapman",
+      "sub": true
+     },
+     {
+      "id": 2035672,
+      "name": "C. Bone",
+      "sub": true
+     }
+    ],
+    "away": [
+     {
+      "id": 1150947,
+      "name": "T. Grant",
+      "sub": false
+     },
+     {
+      "id": 1899677,
+      "name": "L. Houghton",
+      "sub": false
+     },
+     {
+      "id": 2205801,
+      "name": "W. Flint",
+      "sub": false
+     },
+     {
+      "id": 868767,
+      "name": "S. Hobson",
+      "sub": false
+     },
+     {
+      "id": 1643824,
+      "name": "R. Conte",
+      "sub": false
+     },
+     {
+      "id": 1171434,
+      "name": "T. McDermott",
+      "sub": false
+     },
+     {
+      "id": 1416063,
+      "name": "T. Trusty",
+      "sub": false
+     },
+     {
+      "id": 1593007,
+      "name": "C. Douglas",
+      "sub": false
+     },
+     {
+      "id": 1566206,
+      "name": "C. Allen",
+      "sub": false
+     },
+     {
+      "id": 803262,
+      "name": "B. Tollitt",
+      "sub": false
+     },
+     {
+      "id": 1138399,
+      "name": "C. Sze",
+      "sub": false
+     },
+     {
+      "id": 2769858,
+      "name": "K. Mathers",
+      "sub": true
+     },
+     {
+      "id": 1655005,
+      "name": "M. Maltby",
+      "sub": true
+     },
+     {
+      "id": 1381240,
+      "name": "D. Hill",
+      "sub": true
+     },
+     {
+      "id": 1111811,
+      "name": "W. Hugill",
+      "sub": true
+     },
+     {
+      "id": 1000163,
+      "name": "Z. Gilsenan",
+      "sub": true
+     },
+     {
+      "id": 983058,
+      "name": "C. Carty",
+      "sub": true
+     },
+     {
+      "id": 36780,
+      "name": "A. Morgan-Smith",
+      "sub": true
+     }
+    ]
+   }
+  },
   "sport": "football",
   "eventId": 16494491,
   "teams": {
@@ -3174,17 +5337,45 @@
     "eid": 17578039
    }
   },
-  "signals": [],
-  "status": "unknown",
-  "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-09T16:38:09.717413+00:00|False"
+  "signals": [
+   {
+    "kind": "lineups_ok"
+   }
+  ],
+  "status": "lineups_ok",
+  "aiSummary": "No absences reported for either side.",
+  "aiSummarySig": "2026-12-09T18:56:27.950332+00:00|True"
  },
  "football|Lincoln City|Stoke City": {
-  "checkedAt": "2026-12-09T04:43:30.401368+00:00",
+  "checkedAt": "2026-12-09T18:56:27.950332+00:00",
   "source": "sofascore",
-  "confirmed": false,
+  "confirmed": true,
   "side": "away",
   "home": [
+   {
+    "name": "Y. Konak",
+    "importance": "star",
+    "status": "out",
+    "reason": "on the bench (confirmed line-up)",
+    "id": 1518589,
+    "source": "sofascore"
+   },
+   {
+    "name": "C. Ogbene",
+    "importance": "star",
+    "status": "out",
+    "reason": "on the bench (confirmed line-up)",
+    "id": 849309,
+    "source": "sofascore"
+   },
+   {
+    "name": "M. Ladefoged",
+    "importance": "star",
+    "status": "out",
+    "reason": "on the bench (confirmed line-up)",
+    "id": 1391631,
+    "source": "sofascore"
+   },
    {
     "name": "C. McGrandles",
     "importance": "other",
@@ -3200,14 +5391,6 @@
     "reason": "Knee Injury",
     "id": 124697,
     "source": "sofascore"
-   },
-   {
-    "name": "M. Ladefoged",
-    "importance": "star",
-    "status": "doubtful",
-    "reason": "Hamstring Injury",
-    "id": 1391631,
-    "source": "sofascore"
    }
   ],
   "away": [
@@ -3221,7 +5404,7 @@
    },
    {
     "name": "D. Soumaré",
-    "importance": "other",
+    "importance": "key",
     "status": "out",
     "reason": "Muscle Injury",
     "id": 1394929,
@@ -3237,11 +5420,451 @@
    }
   ],
   "sources": null,
-  "lineup": null,
+  "lineup": {
+   "home": [
+    {
+     "name": "G. Wickens",
+     "id": 991599,
+     "star": false
+    },
+    {
+     "name": "A. Coubiș",
+     "id": 1101617,
+     "star": false
+    },
+    {
+     "name": "D. Elerewe",
+     "id": 1128626,
+     "star": false
+    },
+    {
+     "name": "S. Bradley",
+     "id": 144679,
+     "star": false
+    },
+    {
+     "name": "A. Reach",
+     "id": 151174,
+     "star": false
+    },
+    {
+     "name": "D. Oyegoke",
+     "id": 998830,
+     "star": false
+    },
+    {
+     "name": "R. Hackett-Fairchild",
+     "id": 892954,
+     "star": false
+    },
+    {
+     "name": "V. Ivan",
+     "id": 1104253,
+     "star": false
+    },
+    {
+     "name": "D. Jefferies",
+     "id": 994672,
+     "star": false
+    },
+    {
+     "name": "F. Draper",
+     "id": 1098061,
+     "star": false
+    },
+    {
+     "name": "B. House",
+     "id": 920691,
+     "star": false
+    }
+   ],
+   "away": [
+    {
+     "name": "V. Johansson",
+     "id": 561430,
+     "star": true
+    },
+    {
+     "name": "B. Wilmot",
+     "id": 862796,
+     "star": false
+    },
+    {
+     "name": "B. Lawal",
+     "id": 1005710,
+     "star": false
+    },
+    {
+     "name": "L. Graham",
+     "id": 1502260,
+     "star": false
+    },
+    {
+     "name": "B. Johnson",
+     "id": 914412,
+     "star": false
+    },
+    {
+     "name": "J. McGlynn",
+     "id": 1025196,
+     "star": false
+    },
+    {
+     "name": "E. Galbraith",
+     "id": 158661,
+     "star": true
+    },
+    {
+     "name": "L. Bombino",
+     "id": 1807171,
+     "star": false
+    },
+    {
+     "name": "J. Devenny",
+     "id": 1084311,
+     "star": true
+    },
+    {
+     "name": "M. Manhoef",
+     "id": 961677,
+     "star": false
+    },
+    {
+     "name": "G. Hirst",
+     "id": 839712,
+     "star": false
+    }
+   ]
+  },
   "board": "ok",
   "top_block": false,
-  "netStars": 0,
-  "netKey": 0,
+  "netStars": -3,
+  "netKey": -2,
+  "lineupInfo": {
+   "confirmed": true,
+   "lineup": {
+    "home": [
+     {
+      "name": "G. Wickens",
+      "id": 991599,
+      "star": false
+     },
+     {
+      "name": "A. Coubiș",
+      "id": 1101617,
+      "star": false
+     },
+     {
+      "name": "D. Elerewe",
+      "id": 1128626,
+      "star": false
+     },
+     {
+      "name": "S. Bradley",
+      "id": 144679,
+      "star": false
+     },
+     {
+      "name": "A. Reach",
+      "id": 151174,
+      "star": false
+     },
+     {
+      "name": "D. Oyegoke",
+      "id": 998830,
+      "star": false
+     },
+     {
+      "name": "R. Hackett-Fairchild",
+      "id": 892954,
+      "star": false
+     },
+     {
+      "name": "V. Ivan",
+      "id": 1104253,
+      "star": false
+     },
+     {
+      "name": "D. Jefferies",
+      "id": 994672,
+      "star": false
+     },
+     {
+      "name": "F. Draper",
+      "id": 1098061,
+      "star": false
+     },
+     {
+      "name": "B. House",
+      "id": 920691,
+      "star": false
+     }
+    ],
+    "away": [
+     {
+      "name": "V. Johansson",
+      "id": 561430,
+      "star": true
+     },
+     {
+      "name": "B. Wilmot",
+      "id": 862796,
+      "star": false
+     },
+     {
+      "name": "B. Lawal",
+      "id": 1005710,
+      "star": false
+     },
+     {
+      "name": "L. Graham",
+      "id": 1502260,
+      "star": false
+     },
+     {
+      "name": "B. Johnson",
+      "id": 914412,
+      "star": false
+     },
+     {
+      "name": "J. McGlynn",
+      "id": 1025196,
+      "star": false
+     },
+     {
+      "name": "E. Galbraith",
+      "id": 158661,
+      "star": true
+     },
+     {
+      "name": "L. Bombino",
+      "id": 1807171,
+      "star": false
+     },
+     {
+      "name": "J. Devenny",
+      "id": 1084311,
+      "star": true
+     },
+     {
+      "name": "M. Manhoef",
+      "id": 961677,
+      "star": false
+     },
+     {
+      "name": "G. Hirst",
+      "id": 839712,
+      "star": false
+     }
+    ]
+   },
+   "squad": {
+    "home": [
+     {
+      "id": 991599,
+      "name": "G. Wickens",
+      "sub": false
+     },
+     {
+      "id": 1101617,
+      "name": "A. Coubiș",
+      "sub": false
+     },
+     {
+      "id": 1128626,
+      "name": "D. Elerewe",
+      "sub": false
+     },
+     {
+      "id": 144679,
+      "name": "S. Bradley",
+      "sub": false
+     },
+     {
+      "id": 151174,
+      "name": "A. Reach",
+      "sub": false
+     },
+     {
+      "id": 998830,
+      "name": "D. Oyegoke",
+      "sub": false
+     },
+     {
+      "id": 892954,
+      "name": "R. Hackett-Fairchild",
+      "sub": false
+     },
+     {
+      "id": 1104253,
+      "name": "V. Ivan",
+      "sub": false
+     },
+     {
+      "id": 994672,
+      "name": "D. Jefferies",
+      "sub": false
+     },
+     {
+      "id": 1098061,
+      "name": "F. Draper",
+      "sub": false
+     },
+     {
+      "id": 920691,
+      "name": "B. House",
+      "sub": false
+     },
+     {
+      "id": 966874,
+      "name": "J. Gauci",
+      "sub": true
+     },
+     {
+      "id": 897567,
+      "name": "T. Hamer",
+      "sub": true
+     },
+     {
+      "id": 786274,
+      "name": "C. Elder",
+      "sub": true
+     },
+     {
+      "id": 1518589,
+      "name": "Y. Konak",
+      "sub": true
+     },
+     {
+      "id": 890092,
+      "name": "T. Bayliss",
+      "sub": true
+     },
+     {
+      "id": 849309,
+      "name": "C. Ogbene",
+      "sub": true
+     },
+     {
+      "id": 1020672,
+      "name": "R. Street",
+      "sub": true
+     },
+     {
+      "id": 1391631,
+      "name": "M. Ladefoged",
+      "sub": true
+     },
+     {
+      "id": 1423331,
+      "name": "M. Melia",
+      "sub": true
+     }
+    ],
+    "away": [
+     {
+      "id": 561430,
+      "name": "V. Johansson",
+      "sub": false
+     },
+     {
+      "id": 862796,
+      "name": "B. Wilmot",
+      "sub": false
+     },
+     {
+      "id": 1005710,
+      "name": "B. Lawal",
+      "sub": false
+     },
+     {
+      "id": 1502260,
+      "name": "L. Graham",
+      "sub": false
+     },
+     {
+      "id": 914412,
+      "name": "B. Johnson",
+      "sub": false
+     },
+     {
+      "id": 1025196,
+      "name": "J. McGlynn",
+      "sub": false
+     },
+     {
+      "id": 158661,
+      "name": "E. Galbraith",
+      "sub": false
+     },
+     {
+      "id": 1807171,
+      "name": "L. Bombino",
+      "sub": false
+     },
+     {
+      "id": 1084311,
+      "name": "J. Devenny",
+      "sub": false
+     },
+     {
+      "id": 961677,
+      "name": "M. Manhoef",
+      "sub": false
+     },
+     {
+      "id": 839712,
+      "name": "G. Hirst",
+      "sub": false
+     },
+     {
+      "id": 1011208,
+      "name": "J. Griffiths",
+      "sub": true
+     },
+     {
+      "id": 1093070,
+      "name": "J. Tchamadeu",
+      "sub": true
+     },
+     {
+      "id": 990355,
+      "name": "M. Talovierov",
+      "sub": true
+     },
+     {
+      "id": 43443,
+      "name": "A. Cresswell",
+      "sub": true
+     },
+     {
+      "id": 1185869,
+      "name": "B. Jun-Ho",
+      "sub": true
+     },
+     {
+      "id": 1088725,
+      "name": "T. Rigo",
+      "sub": true
+     },
+     {
+      "id": 801483,
+      "name": "S. Ingelsson",
+      "sub": true
+     },
+     {
+      "id": 912033,
+      "name": "R. Boženík",
+      "sub": true
+     },
+     {
+      "id": 362704,
+      "name": "S. Gallagher",
+      "sub": true
+     }
+    ]
+   }
+  },
   "sport": "football",
   "eventId": 16391331,
   "teams": {
@@ -3302,10 +5925,14 @@
     "eid": 16391382
    }
   },
-  "signals": [],
-  "status": "no_key_absence",
-  "aiSummary": "Lincoln City's absence of star player M. Ladefoged is a significant blow to the home side, while Stoke City's missing players are all rated as 'other' and do not appear to be key assets.",
-  "aiSummarySig": "2026-12-09T04:43:30.401368+00:00|False"
+  "signals": [
+   {
+    "kind": "lineups_ok"
+   }
+  ],
+  "status": "lineups_ok",
+  "aiSummary": "Lincoln City's confirmed benching of three star players significantly weakens the home side, while Stoke City's absence of key player D. Soumaré is a minor setback.",
+  "aiSummarySig": "2026-12-09T18:56:27.950332+00:00|True"
  },
  "handball|Arendal|Viking TIF": {
   "checkedAt": "2026-12-09T04:43:30.401368+00:00",
@@ -3896,7 +6523,9 @@
    }
   },
   "signals": [],
-  "status": "unknown"
+  "status": "unknown",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-09T16:38:09.717413+00:00|False"
  },
  "hockey|Grastorps|Tyringe": {
   "checkedAt": "2026-12-09T16:38:09.717413+00:00",
@@ -4238,10 +6867,12 @@
    }
   },
   "signals": [],
-  "status": "unknown"
+  "status": "unknown",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-09T16:38:09.717413+00:00|False"
  },
  "volleyball|Warnemunde|Netzhoppers": {
-  "checkedAt": "2026-12-09T16:38:09.717413+00:00",
+  "checkedAt": "2026-12-09T18:56:27.950332+00:00",
   "source": null,
   "confirmed": false,
   "side": "away",
@@ -4275,7 +6906,7 @@
   "signals": [],
   "status": "unknown",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-09T16:38:09.717413+00:00|False"
+  "aiSummarySig": "2026-12-09T18:56:27.950332+00:00|False"
  },
  "volleyball|Cisneros La Laguna|Melilla": {
   "checkedAt": "2026-12-09T16:38:09.717413+00:00",
@@ -4331,20 +6962,69 @@
     "eid": 17120025
    }
   },
-  "signals": [],
-  "status": "no_key_absence",
   "aiSummary": "Cisneros La Laguna is missing Borja Ruiz and Jorge Fernández due to injury, while Melilla has no reported absences. This absence list only affects the home team, so it does not weaken our pick.",
-  "aiSummarySig": "2026-12-09T16:38:09.717413+00:00|False"
+  "aiSummarySig": "2026-12-09T16:38:09.717413+00:00|False",
+  "lastFailAt": "2026-12-09T18:56:27.950332+00:00",
+  "signals": [],
+  "status": "no_key_absence"
  },
  "volleyball|Tent W|Ub W": {
-  "checkedAt": "2026-12-09T16:38:09.717413+00:00",
-  "source": null,
+  "checkedAt": "2026-12-09T18:56:27.950332+00:00",
+  "source": "llm",
   "confirmed": false,
   "side": "home",
-  "board": "ok",
-  "top_block": false,
-  "unknown": true,
-  "llmAt": "2026-12-09T04:43:30.401368+00:00",
+  "home": [
+   {
+    "name": "Nina Mandović",
+    "importance": "key",
+    "status": "out",
+    "reason": "Junior national team duties"
+   },
+   {
+    "name": "Bojana Gochanin",
+    "importance": "key",
+    "status": "out",
+    "reason": "Junior national team duties"
+   },
+   {
+    "name": "Stefana Pakić",
+    "importance": "key",
+    "status": "out",
+    "reason": "Junior national team duties"
+   },
+   {
+    "name": "Hena Kurtagić",
+    "importance": "key",
+    "status": "out",
+    "reason": "Junior national team duties"
+   },
+   {
+    "name": "Ana Malešević",
+    "importance": "key",
+    "status": "out",
+    "reason": "Junior national team duties"
+   },
+   {
+    "name": "Jovana Cvjetković",
+    "importance": "key",
+    "status": "out",
+    "reason": "Junior national team duties"
+   }
+  ],
+  "away": [],
+  "sources": [
+   "https://zurnal.politika.rs/scc/clanak/100762/odbojka/super-liga/srednji-bloker-sampiona-tent-a-kao-da-je-trener-grsic-tu",
+   "https://women.volleybox.net/kup-srbije-za-odbojkasice-2026-27-tent-ub-m144246",
+   "https://www.forebet.com/en/volleyball/predictions-today",
+   "https://orcascore.com/en/volleyball/match/tent-obrenovac-zok-ub-2026-12-09",
+   "https://www.365ls.org/match/volleyball/199883834"
+  ],
+  "lineup": null,
+  "board": "downgrade",
+  "top_block": true,
+  "netStars": 0,
+  "netKey": 6,
+  "llmAt": "2026-12-09T18:56:27.950332+00:00",
   "sport": "volleyball",
   "eventId": 17642641,
   "teams": {
@@ -4369,17 +7049,19 @@
    }
   },
   "signals": [],
-  "status": "unknown"
+  "status": "no_key_absence",
+  "aiSummary": "Tent W is missing six key players due to junior national team duties, while Ub W has no reported absences. This significant loss of depth heavily impacts the home side.",
+  "aiSummarySig": "2026-12-09T18:56:27.950332+00:00|False"
  },
  "volleyball|Modena|Halkbank": {
-  "checkedAt": "2026-12-09T16:38:09.717413+00:00",
+  "checkedAt": "2026-12-09T18:56:27.950332+00:00",
   "source": null,
   "confirmed": false,
   "side": "home",
   "board": "ok",
   "top_block": false,
   "unknown": true,
-  "llmAt": "2026-12-09T04:43:30.401368+00:00",
+  "llmAt": "2026-12-09T18:56:27.950332+00:00",
   "sport": "volleyball",
   "eventId": 17591797,
   "teams": {
@@ -4613,10 +7295,11 @@
     "eid": 16722599
    }
   },
-  "signals": [],
-  "status": "no_key_absence",
   "aiSummary": "Varese is missing key player Amedeo Della Valle, while Bamberg is without key player Brendan Terry. The absence of Della Valle weakens our pick.",
-  "aiSummarySig": "2026-12-09T16:38:09.717413+00:00|False"
+  "aiSummarySig": "2026-12-09T16:38:09.717413+00:00|False",
+  "lastFailAt": "2026-12-09T18:56:27.950332+00:00",
+  "signals": [],
+  "status": "no_key_absence"
  },
  "basketball|San Jose State|Long Beach State": {
   "checkedAt": "2026-12-09T16:38:09.717413+00:00",
@@ -4915,10 +7598,11 @@
     "eid": 16722594
    }
   },
-  "signals": [],
-  "status": "no_key_absence",
   "aiSummary": "Basket Napoli faces significant uncertainty with four key players listed as out or doubtful due to injuries, while Buducnost has no reported absences. This heavily weakens the home team's chances.",
-  "aiSummarySig": "2026-12-09T16:38:09.717413+00:00|False"
+  "aiSummarySig": "2026-12-09T16:38:09.717413+00:00|False",
+  "lastFailAt": "2026-12-09T18:56:27.950332+00:00",
+  "signals": [],
+  "status": "no_key_absence"
  },
  "basketball|Slask Wroclaw|Trento": {
   "checkedAt": "2026-12-09T16:38:09.717413+00:00",
@@ -6379,14 +9063,457 @@
   "aiSummarySig": "2026-12-09T16:38:09.717413+00:00|False"
  },
  "football|Yeovil Town|Wealdstone": {
-  "checkedAt": "2026-12-09T16:38:09.717413+00:00",
-  "source": null,
-  "confirmed": false,
+  "checkedAt": "2026-12-09T18:56:27.950332+00:00",
+  "source": "sofascore",
+  "confirmed": true,
   "side": "home",
+  "home": [
+   {
+    "name": "L. Ayina",
+    "importance": "star",
+    "status": "out",
+    "reason": "on the bench (confirmed line-up)",
+    "id": 1020724,
+    "source": "sofascore"
+   }
+  ],
+  "away": [
+   {
+    "name": "D. Conroy",
+    "importance": "star",
+    "status": "out",
+    "reason": "on the bench (confirmed line-up)",
+    "id": 788262,
+    "source": "sofascore"
+   }
+  ],
+  "sources": null,
+  "lineup": {
+   "home": [
+    {
+     "name": "M. Terry",
+     "id": 1172749,
+     "star": false
+    },
+    {
+     "name": "J. Kingdon",
+     "id": 1154883,
+     "star": false
+    },
+    {
+     "name": "B. Radcliffe",
+     "id": 1134211,
+     "star": true
+    },
+    {
+     "name": "B. Slade",
+     "id": 1595064,
+     "star": false
+    },
+    {
+     "name": "A. Davies",
+     "id": 920558,
+     "star": false
+    },
+    {
+     "name": "H. Muller",
+     "id": 1033035,
+     "star": true
+    },
+    {
+     "name": "S. J. Naylor",
+     "id": 2861217,
+     "star": false
+    },
+    {
+     "name": "J. Daly",
+     "id": 931250,
+     "star": false
+    },
+    {
+     "name": "R. Jones",
+     "id": 1133303,
+     "star": false
+    },
+    {
+     "name": "S. Spasov",
+     "id": 950345,
+     "star": false
+    },
+    {
+     "name": "J. Powell",
+     "id": 1014106,
+     "star": false
+    }
+   ],
+   "away": [
+    {
+     "name": "D. Baptiste",
+     "id": 1407741,
+     "star": false
+    },
+    {
+     "name": "K. Smith",
+     "id": 1546134,
+     "star": false
+    },
+    {
+     "name": "J. Cook",
+     "id": 960365,
+     "star": false
+    },
+    {
+     "name": "A. F. Clarke",
+     "id": 1923294,
+     "star": false
+    },
+    {
+     "name": "C. McAvoy",
+     "id": 998844,
+     "star": true
+    },
+    {
+     "name": "J. Newton",
+     "id": 1009297,
+     "star": false
+    },
+    {
+     "name": "D. Kadji",
+     "id": 1391789,
+     "star": false
+    },
+    {
+     "name": "J. Wells-Morrison",
+     "id": 1110301,
+     "star": true
+    },
+    {
+     "name": "M. Oni",
+     "id": 1587425,
+     "star": false
+    },
+    {
+     "name": "F. Okenabirhie",
+     "id": 552874,
+     "star": false
+    },
+    {
+     "name": "O. Olomola",
+     "id": 833970,
+     "star": false
+    }
+   ]
+  },
   "board": "ok",
   "top_block": false,
-  "unknown": true,
+  "netStars": 0,
+  "netKey": 0,
   "llmAt": "2026-12-09T16:38:09.717413+00:00",
+  "lineupInfo": {
+   "confirmed": true,
+   "lineup": {
+    "home": [
+     {
+      "name": "M. Terry",
+      "id": 1172749,
+      "star": false
+     },
+     {
+      "name": "J. Kingdon",
+      "id": 1154883,
+      "star": false
+     },
+     {
+      "name": "B. Radcliffe",
+      "id": 1134211,
+      "star": true
+     },
+     {
+      "name": "B. Slade",
+      "id": 1595064,
+      "star": false
+     },
+     {
+      "name": "A. Davies",
+      "id": 920558,
+      "star": false
+     },
+     {
+      "name": "H. Muller",
+      "id": 1033035,
+      "star": true
+     },
+     {
+      "name": "S. J. Naylor",
+      "id": 2861217,
+      "star": false
+     },
+     {
+      "name": "J. Daly",
+      "id": 931250,
+      "star": false
+     },
+     {
+      "name": "R. Jones",
+      "id": 1133303,
+      "star": false
+     },
+     {
+      "name": "S. Spasov",
+      "id": 950345,
+      "star": false
+     },
+     {
+      "name": "J. Powell",
+      "id": 1014106,
+      "star": false
+     }
+    ],
+    "away": [
+     {
+      "name": "D. Baptiste",
+      "id": 1407741,
+      "star": false
+     },
+     {
+      "name": "K. Smith",
+      "id": 1546134,
+      "star": false
+     },
+     {
+      "name": "J. Cook",
+      "id": 960365,
+      "star": false
+     },
+     {
+      "name": "A. F. Clarke",
+      "id": 1923294,
+      "star": false
+     },
+     {
+      "name": "C. McAvoy",
+      "id": 998844,
+      "star": true
+     },
+     {
+      "name": "J. Newton",
+      "id": 1009297,
+      "star": false
+     },
+     {
+      "name": "D. Kadji",
+      "id": 1391789,
+      "star": false
+     },
+     {
+      "name": "J. Wells-Morrison",
+      "id": 1110301,
+      "star": true
+     },
+     {
+      "name": "M. Oni",
+      "id": 1587425,
+      "star": false
+     },
+     {
+      "name": "F. Okenabirhie",
+      "id": 552874,
+      "star": false
+     },
+     {
+      "name": "O. Olomola",
+      "id": 833970,
+      "star": false
+     }
+    ]
+   },
+   "squad": {
+    "home": [
+     {
+      "id": 1172749,
+      "name": "M. Terry",
+      "sub": false
+     },
+     {
+      "id": 1154883,
+      "name": "J. Kingdon",
+      "sub": false
+     },
+     {
+      "id": 1134211,
+      "name": "B. Radcliffe",
+      "sub": false
+     },
+     {
+      "id": 1595064,
+      "name": "B. Slade",
+      "sub": false
+     },
+     {
+      "id": 920558,
+      "name": "A. Davies",
+      "sub": false
+     },
+     {
+      "id": 1033035,
+      "name": "H. Muller",
+      "sub": false
+     },
+     {
+      "id": 2861217,
+      "name": "S. J. Naylor",
+      "sub": false
+     },
+     {
+      "id": 931250,
+      "name": "J. Daly",
+      "sub": false
+     },
+     {
+      "id": 1133303,
+      "name": "R. Jones",
+      "sub": false
+     },
+     {
+      "id": 950345,
+      "name": "S. Spasov",
+      "sub": false
+     },
+     {
+      "id": 1014106,
+      "name": "J. Powell",
+      "sub": false
+     },
+     {
+      "id": 925398,
+      "name": "J. Mukena",
+      "sub": true
+     },
+     {
+      "id": 1014104,
+      "name": "J. Gubbins",
+      "sub": true
+     },
+     {
+      "id": 1020724,
+      "name": "L. Ayina",
+      "sub": true
+     },
+     {
+      "id": 996917,
+      "name": "J. Haigh",
+      "sub": true
+     },
+     {
+      "id": 879126,
+      "name": "Z. Westbrooke",
+      "sub": true
+     },
+     {
+      "id": 2778435,
+      "name": "M. Obeng",
+      "sub": true
+     },
+     {
+      "id": 2035336,
+      "name": "O. Dean",
+      "sub": true
+     }
+    ],
+    "away": [
+     {
+      "id": 1407741,
+      "name": "D. Baptiste",
+      "sub": false
+     },
+     {
+      "id": 1546134,
+      "name": "K. Smith",
+      "sub": false
+     },
+     {
+      "id": 960365,
+      "name": "J. Cook",
+      "sub": false
+     },
+     {
+      "id": 1923294,
+      "name": "A. F. Clarke",
+      "sub": false
+     },
+     {
+      "id": 998844,
+      "name": "C. McAvoy",
+      "sub": false
+     },
+     {
+      "id": 1009297,
+      "name": "J. Newton",
+      "sub": false
+     },
+     {
+      "id": 1391789,
+      "name": "D. Kadji",
+      "sub": false
+     },
+     {
+      "id": 1110301,
+      "name": "J. Wells-Morrison",
+      "sub": false
+     },
+     {
+      "id": 1587425,
+      "name": "M. Oni",
+      "sub": false
+     },
+     {
+      "id": 552874,
+      "name": "F. Okenabirhie",
+      "sub": false
+     },
+     {
+      "id": 833970,
+      "name": "O. Olomola",
+      "sub": false
+     },
+     {
+      "id": 2398836,
+      "name": "E. Johnson",
+      "sub": true
+     },
+     {
+      "id": 788262,
+      "name": "D. Conroy",
+      "sub": true
+     },
+     {
+      "id": 970424,
+      "name": "J. Mundle-Smith",
+      "sub": true
+     },
+     {
+      "id": 1158784,
+      "name": "A. Kanu",
+      "sub": true
+     },
+     {
+      "id": 970425,
+      "name": "J. Harris",
+      "sub": true
+     },
+     {
+      "id": 151502,
+      "name": "L. Norris",
+      "sub": true
+     },
+     {
+      "id": 1601689,
+      "name": "A. Kaunda",
+      "sub": true
+     }
+    ]
+   }
+  },
   "sport": "football",
   "eventId": 16494492,
   "teams": {
@@ -6447,10 +9574,14 @@
     "eid": 17578021
    }
   },
-  "signals": [],
-  "status": "unknown",
-  "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-09T16:38:09.717413+00:00|False"
+  "signals": [
+   {
+    "kind": "lineups_ok"
+   }
+  ],
+  "status": "lineups_ok",
+  "aiSummary": "Both teams have a star player on the bench, so the absences are minimal. This does not weaken our pick for Yeovil Town.",
+  "aiSummarySig": "2026-12-09T18:56:27.950332+00:00|True"
  },
  "football|Yeovil|Wealdstone": {
   "checkedAt": "2026-12-09T16:38:09.717413+00:00",
@@ -6527,7 +9658,7 @@
   "aiSummarySig": "2026-12-09T16:38:09.717413+00:00|False"
  },
  "football|Granada|Tenerife": {
-  "checkedAt": "2026-12-09T16:38:09.717413+00:00",
+  "checkedAt": "2026-12-09T18:56:27.950332+00:00",
   "source": "sofascore",
   "confirmed": false,
   "side": "home",
@@ -6606,11 +9737,11 @@
   },
   "signals": [],
   "status": "no_key_absence",
-  "aiSummary": "Granada (home) face Tenerife (away) in a football match. Granada's O.",
-  "aiSummarySig": "2026-12-09T16:38:09.717413+00:00|False"
+  "aiSummary": "Granada's absence of key player O. Emeka is a notable loss, while Tenerife's missing key player Juanjo and suspended E.",
+  "aiSummarySig": "2026-12-09T18:56:27.950332+00:00|False"
  },
  "football|CD Castellon|Eibar": {
-  "checkedAt": "2026-12-09T16:38:09.717413+00:00",
+  "checkedAt": "2026-12-09T18:56:27.950332+00:00",
   "source": "sofascore",
   "confirmed": false,
   "side": "home",
@@ -6690,8 +9821,8 @@
    }
   ],
   "status": "star_doubtful",
-  "aiSummary": "Match: CD Castellon vs Eibar (football). Our pick: CD Castellon (home).",
-  "aiSummarySig": "2026-12-09T16:38:09.717413+00:00|False"
+  "aiSummary": "CD Castellon faces the loss of star R. Rêgo and key players A.",
+  "aiSummarySig": "2026-12-09T18:56:27.950332+00:00|False"
  },
  "football|Castellon|Eibar": {
   "checkedAt": "2026-12-09T16:38:09.717413+00:00",
@@ -6815,7 +9946,7 @@
   "aiSummarySig": "2026-12-09T16:38:09.717413+00:00|False"
  },
  "football|Huddersfield Town U23|Birmingham U21": {
-  "checkedAt": "2026-12-09T16:38:09.717413+00:00",
+  "checkedAt": "2026-12-09T18:56:27.950332+00:00",
   "source": null,
   "confirmed": false,
   "side": "home",
@@ -6849,12 +9980,12 @@
   "signals": [],
   "status": "unknown",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-09T16:38:09.717413+00:00|False"
+  "aiSummarySig": "2026-12-09T18:56:27.950332+00:00|False"
  },
  "football|PSV Eindhoven|Atlético Madrid": {
-  "checkedAt": "2026-12-09T16:38:09.717413+00:00",
+  "checkedAt": "2026-12-09T18:56:27.950332+00:00",
   "source": "sofascore",
-  "confirmed": false,
+  "confirmed": true,
   "side": "away",
   "home": [
    {
@@ -6917,42 +10048,497 @@
    }
   ],
   "sources": null,
-  "lineup": null,
+  "lineup": {
+   "home": [
+    {
+     "name": "M. Kovář",
+     "id": 927366,
+     "star": false
+    },
+    {
+     "name": "S. Dest",
+     "id": 906021,
+     "star": false
+    },
+    {
+     "name": "L. Geertruida",
+     "id": 856739,
+     "star": true
+    },
+    {
+     "name": "A. Obispo",
+     "id": 825838,
+     "star": false
+    },
+    {
+     "name": "Y. Gasiorowski",
+     "id": 1184317,
+     "star": false
+    },
+    {
+     "name": "K. Sano",
+     "id": 1184054,
+     "star": false
+    },
+    {
+     "name": "G. Til",
+     "id": 845798,
+     "star": false
+    },
+    {
+     "name": "P. Wanner",
+     "id": 1146018,
+     "star": true
+    },
+    {
+     "name": "I. Perišić",
+     "id": 38710,
+     "star": false
+    },
+    {
+     "name": "R. Pepi",
+     "id": 986395,
+     "star": true
+    },
+    {
+     "name": "R. van Bommel",
+     "id": 1212550,
+     "star": false
+    }
+   ],
+   "away": [
+    {
+     "name": "J. Oblak",
+     "id": 69768,
+     "star": false
+    },
+    {
+     "name": "M. Llorente",
+     "id": 353138,
+     "star": false
+    },
+    {
+     "name": "M.Pubill",
+     "id": 1094106,
+     "star": true
+    },
+    {
+     "name": "R. Le Normand",
+     "id": 787751,
+     "star": false
+    },
+    {
+     "name": "A. Grimaldo",
+     "id": 177177,
+     "star": false
+    },
+    {
+     "name": "G. Simeone",
+     "id": 1099352,
+     "star": false
+    },
+    {
+     "name": "Koke",
+     "id": 84539,
+     "star": false
+    },
+    {
+     "name": "J. Cardoso",
+     "id": 990169,
+     "star": false
+    },
+    {
+     "name": "P. Barrios",
+     "id": 1142588,
+     "star": true
+    },
+    {
+     "name": "A. Baena",
+     "id": 910031,
+     "star": false
+    },
+    {
+     "name": "J. Álvarez",
+     "id": 944656,
+     "star": true
+    }
+   ]
+  },
   "board": "ok",
   "top_block": false,
   "netStars": 0,
   "netKey": 0,
+  "lineupInfo": {
+   "confirmed": true,
+   "lineup": {
+    "home": [
+     {
+      "name": "M. Kovář",
+      "id": 927366,
+      "star": false
+     },
+     {
+      "name": "S. Dest",
+      "id": 906021,
+      "star": false
+     },
+     {
+      "name": "L. Geertruida",
+      "id": 856739,
+      "star": true
+     },
+     {
+      "name": "A. Obispo",
+      "id": 825838,
+      "star": false
+     },
+     {
+      "name": "Y. Gasiorowski",
+      "id": 1184317,
+      "star": false
+     },
+     {
+      "name": "K. Sano",
+      "id": 1184054,
+      "star": false
+     },
+     {
+      "name": "G. Til",
+      "id": 845798,
+      "star": false
+     },
+     {
+      "name": "P. Wanner",
+      "id": 1146018,
+      "star": true
+     },
+     {
+      "name": "I. Perišić",
+      "id": 38710,
+      "star": false
+     },
+     {
+      "name": "R. Pepi",
+      "id": 986395,
+      "star": true
+     },
+     {
+      "name": "R. van Bommel",
+      "id": 1212550,
+      "star": false
+     }
+    ],
+    "away": [
+     {
+      "name": "J. Oblak",
+      "id": 69768,
+      "star": false
+     },
+     {
+      "name": "M. Llorente",
+      "id": 353138,
+      "star": false
+     },
+     {
+      "name": "M.Pubill",
+      "id": 1094106,
+      "star": true
+     },
+     {
+      "name": "R. Le Normand",
+      "id": 787751,
+      "star": false
+     },
+     {
+      "name": "A. Grimaldo",
+      "id": 177177,
+      "star": false
+     },
+     {
+      "name": "G. Simeone",
+      "id": 1099352,
+      "star": false
+     },
+     {
+      "name": "Koke",
+      "id": 84539,
+      "star": false
+     },
+     {
+      "name": "J. Cardoso",
+      "id": 990169,
+      "star": false
+     },
+     {
+      "name": "P. Barrios",
+      "id": 1142588,
+      "star": true
+     },
+     {
+      "name": "A. Baena",
+      "id": 910031,
+      "star": false
+     },
+     {
+      "name": "J. Álvarez",
+      "id": 944656,
+      "star": true
+     }
+    ]
+   },
+   "squad": {
+    "home": [
+     {
+      "id": 927366,
+      "name": "M. Kovář",
+      "sub": false
+     },
+     {
+      "id": 906021,
+      "name": "S. Dest",
+      "sub": false
+     },
+     {
+      "id": 856739,
+      "name": "L. Geertruida",
+      "sub": false
+     },
+     {
+      "id": 825838,
+      "name": "A. Obispo",
+      "sub": false
+     },
+     {
+      "id": 1184317,
+      "name": "Y. Gasiorowski",
+      "sub": false
+     },
+     {
+      "id": 1184054,
+      "name": "K. Sano",
+      "sub": false
+     },
+     {
+      "id": 845798,
+      "name": "G. Til",
+      "sub": false
+     },
+     {
+      "id": 1146018,
+      "name": "P. Wanner",
+      "sub": false
+     },
+     {
+      "id": 38710,
+      "name": "I. Perišić",
+      "sub": false
+     },
+     {
+      "id": 986395,
+      "name": "R. Pepi",
+      "sub": false
+     },
+     {
+      "id": 1212550,
+      "name": "R. van Bommel",
+      "sub": false
+     },
+     {
+      "id": 227192,
+      "name": "N. Olij",
+      "sub": true
+     },
+     {
+      "id": 1445965,
+      "name": "T. Smolenaars",
+      "sub": true
+     },
+     {
+      "id": 1046960,
+      "name": "R. Flamingo",
+      "sub": true
+     },
+     {
+      "id": 126588,
+      "name": "F. Kostić",
+      "sub": true
+     },
+     {
+      "id": 1014222,
+      "name": "K. Sildillia",
+      "sub": true
+     },
+     {
+      "id": 1136110,
+      "name": "E. Bajraktarević",
+      "sub": true
+     },
+     {
+      "id": 812145,
+      "name": "D. Man",
+      "sub": true
+     },
+     {
+      "id": 1886213,
+      "name": "N. Fernandez",
+      "sub": true
+     },
+     {
+      "id": 1648751,
+      "name": "A. Santos",
+      "sub": true
+     },
+     {
+      "id": 804901,
+      "name": "S. Lammers",
+      "sub": true
+     }
+    ],
+    "away": [
+     {
+      "id": 69768,
+      "name": "J. Oblak",
+      "sub": false
+     },
+     {
+      "id": 353138,
+      "name": "M. Llorente",
+      "sub": false
+     },
+     {
+      "id": 1094106,
+      "name": "M.Pubill",
+      "sub": false
+     },
+     {
+      "id": 787751,
+      "name": "R. Le Normand",
+      "sub": false
+     },
+     {
+      "id": 177177,
+      "name": "A. Grimaldo",
+      "sub": false
+     },
+     {
+      "id": 1099352,
+      "name": "G. Simeone",
+      "sub": false
+     },
+     {
+      "id": 84539,
+      "name": "Koke",
+      "sub": false
+     },
+     {
+      "id": 990169,
+      "name": "J. Cardoso",
+      "sub": false
+     },
+     {
+      "id": 1142588,
+      "name": "P. Barrios",
+      "sub": false
+     },
+     {
+      "id": 910031,
+      "name": "A. Baena",
+      "sub": false
+     },
+     {
+      "id": 944656,
+      "name": "J. Álvarez",
+      "sub": false
+     },
+     {
+      "id": 263651,
+      "name": "J. Musso",
+      "sub": true
+     },
+     {
+      "id": 1179149,
+      "name": "S. Esquivel",
+      "sub": true
+     },
+     {
+      "id": 807771,
+      "name": "D. Hancko",
+      "sub": true
+     },
+     {
+      "id": 1542813,
+      "name": "R. Hueso",
+      "sub": true
+     },
+     {
+      "id": 1414932,
+      "name": "D. Martinez",
+      "sub": true
+     },
+     {
+      "id": 1119345,
+      "name": "O. Vargas",
+      "sub": true
+     },
+     {
+      "id": 1391752,
+      "name": "R. Mendoza",
+      "sub": true
+     },
+     {
+      "id": 917087,
+      "name": "K. Lee",
+      "sub": true
+     },
+     {
+      "id": 1143553,
+      "name": "A. Ortiz",
+      "sub": true
+     },
+     {
+      "id": 859917,
+      "name": "M. Hjulmand",
+      "sub": true
+     },
+     {
+      "id": 935564,
+      "name": "J. David",
+      "sub": true
+     }
+    ]
+   }
+  },
   "sport": "football",
   "extra": {
    "home": [
     {
      "name": "Matej Kovar",
      "status": "plays",
-     "reason": "expected line-up",
+     "reason": "confirmed line-up",
      "source": "rotowire",
      "url": "https://www.rotowire.com/soccer/lineups.php?league=UCL",
      "position": "GK"
     },
     {
-     "name": "Filip Kostic",
+     "name": "Yarek Gasiorowski",
      "status": "plays",
-     "reason": "expected line-up",
+     "reason": "confirmed line-up",
      "source": "rotowire",
      "url": "https://www.rotowire.com/soccer/lineups.php?league=UCL",
      "position": "DL"
     },
     {
-     "name": "Armando Obispo",
+     "name": "Lutsharel Geertruida",
      "status": "plays",
-     "reason": "expected line-up",
+     "reason": "confirmed line-up",
      "source": "rotowire",
      "url": "https://www.rotowire.com/soccer/lineups.php?league=UCL",
      "position": "DC"
     },
     {
-     "name": "Lutsharel Geertruida",
+     "name": "Armando Obispo",
      "status": "plays",
-     "reason": "expected line-up",
+     "reason": "confirmed line-up",
      "source": "rotowire",
      "url": "https://www.rotowire.com/soccer/lineups.php?league=UCL",
      "position": "DC"
@@ -6960,7 +10546,7 @@
     {
      "name": "Sergino Dest",
      "status": "plays",
-     "reason": "expected line-up",
+     "reason": "confirmed line-up",
      "source": "rotowire",
      "url": "https://www.rotowire.com/soccer/lineups.php?league=UCL",
      "position": "DR"
@@ -6968,7 +10554,7 @@
     {
      "name": "Kodai Sano",
      "status": "plays",
-     "reason": "expected line-up",
+     "reason": "confirmed line-up",
      "source": "rotowire",
      "url": "https://www.rotowire.com/soccer/lineups.php?league=UCL",
      "position": "DMC"
@@ -6976,7 +10562,7 @@
     {
      "name": "Paul Wanner",
      "status": "plays",
-     "reason": "expected line-up",
+     "reason": "confirmed line-up",
      "source": "rotowire",
      "url": "https://www.rotowire.com/soccer/lineups.php?league=UCL",
      "position": "DMC"
@@ -6984,7 +10570,7 @@
     {
      "name": "Ruben van Bommel",
      "status": "plays",
-     "reason": "expected line-up",
+     "reason": "confirmed line-up",
      "source": "rotowire",
      "url": "https://www.rotowire.com/soccer/lineups.php?league=UCL",
      "position": "AML"
@@ -6992,7 +10578,7 @@
     {
      "name": "Guus Til",
      "status": "plays",
-     "reason": "expected line-up",
+     "reason": "confirmed line-up",
      "source": "rotowire",
      "url": "https://www.rotowire.com/soccer/lineups.php?league=UCL",
      "position": "AMC"
@@ -7000,7 +10586,7 @@
     {
      "name": "Ivan Perisic",
      "status": "plays",
-     "reason": "expected line-up",
+     "reason": "confirmed line-up",
      "source": "rotowire",
      "url": "https://www.rotowire.com/soccer/lineups.php?league=UCL",
      "position": "AMR"
@@ -7008,7 +10594,7 @@
     {
      "name": "Ricardo Pepi",
      "status": "plays",
-     "reason": "expected line-up",
+     "reason": "confirmed line-up",
      "source": "rotowire",
      "url": "https://www.rotowire.com/soccer/lineups.php?league=UCL",
      "position": "FW"
@@ -7058,7 +10644,7 @@
     {
      "name": "Jan Oblak",
      "status": "plays",
-     "reason": "expected line-up",
+     "reason": "confirmed line-up",
      "source": "rotowire",
      "url": "https://www.rotowire.com/soccer/lineups.php?league=UCL",
      "position": "GK"
@@ -7066,15 +10652,15 @@
     {
      "name": "Alejandro Grimaldo",
      "status": "plays",
-     "reason": "expected line-up",
+     "reason": "confirmed line-up",
      "source": "rotowire",
      "url": "https://www.rotowire.com/soccer/lineups.php?league=UCL",
      "position": "DL"
     },
     {
-     "name": "David Hancko",
+     "name": "Robin Le Normand",
      "status": "plays",
-     "reason": "expected line-up",
+     "reason": "confirmed line-up",
      "source": "rotowire",
      "url": "https://www.rotowire.com/soccer/lineups.php?league=UCL",
      "position": "DC"
@@ -7082,7 +10668,7 @@
     {
      "name": "Marc Pubill",
      "status": "plays",
-     "reason": "expected line-up",
+     "reason": "confirmed line-up",
      "source": "rotowire",
      "url": "https://www.rotowire.com/soccer/lineups.php?league=UCL",
      "position": "DC"
@@ -7090,23 +10676,23 @@
     {
      "name": "Marcos Llorente",
      "status": "plays",
-     "reason": "expected line-up",
+     "reason": "confirmed line-up",
      "source": "rotowire",
      "url": "https://www.rotowire.com/soccer/lineups.php?league=UCL",
      "position": "DR"
     },
     {
-     "name": "Alex Baena",
+     "name": "Pablo Barrios",
      "status": "plays",
-     "reason": "expected line-up",
+     "reason": "confirmed line-up",
      "source": "rotowire",
      "url": "https://www.rotowire.com/soccer/lineups.php?league=UCL",
      "position": "ML"
     },
     {
-     "name": "Pablo Barrios",
+     "name": "Johnny Cardoso",
      "status": "plays",
-     "reason": "expected line-up",
+     "reason": "confirmed line-up",
      "source": "rotowire",
      "url": "https://www.rotowire.com/soccer/lineups.php?league=UCL",
      "position": "MC"
@@ -7114,7 +10700,7 @@
     {
      "name": "Koke",
      "status": "plays",
-     "reason": "expected line-up",
+     "reason": "confirmed line-up",
      "source": "rotowire",
      "url": "https://www.rotowire.com/soccer/lineups.php?league=UCL",
      "position": "MC"
@@ -7122,23 +10708,23 @@
     {
      "name": "Giuliano Simeone",
      "status": "plays",
-     "reason": "expected line-up",
+     "reason": "confirmed line-up",
      "source": "rotowire",
      "url": "https://www.rotowire.com/soccer/lineups.php?league=UCL",
      "position": "MR"
     },
     {
-     "name": "Jonathan David",
+     "name": "Julian Alvarez",
      "status": "plays",
-     "reason": "expected line-up",
+     "reason": "confirmed line-up",
      "source": "rotowire",
      "url": "https://www.rotowire.com/soccer/lineups.php?league=UCL",
      "position": "FW"
     },
     {
-     "name": "Julian Alvarez",
+     "name": "Alex Baena",
      "status": "plays",
-     "reason": "expected line-up",
+     "reason": "confirmed line-up",
      "source": "rotowire",
      "url": "https://www.rotowire.com/soccer/lineups.php?league=UCL",
      "position": "FW"
@@ -7231,15 +10817,19 @@
     "eid": 16462517
    }
   },
-  "signals": [],
-  "status": "no_key_absence",
-  "aiSummary": "PSV Eindhoven and Atlético Madrid are facing absences for their upcoming match.",
-  "aiSummarySig": "2026-12-09T16:38:09.717413+00:00|False"
+  "signals": [
+   {
+    "kind": "lineups_ok"
+   }
+  ],
+  "status": "lineups_ok",
+  "aiSummary": "PSV's absence of key players M. Júnior and S.",
+  "aiSummarySig": "2026-12-09T18:56:27.950332+00:00|True"
  },
  "football|Southampton|Burnley": {
-  "checkedAt": "2026-12-09T16:38:09.717413+00:00",
+  "checkedAt": "2026-12-09T18:56:27.950332+00:00",
   "source": "sofascore",
-  "confirmed": false,
+  "confirmed": true,
   "side": "home",
   "home": [
    {
@@ -7252,6 +10842,14 @@
    }
   ],
   "away": [
+   {
+    "name": "M. Alleyne",
+    "importance": "star",
+    "status": "out",
+    "reason": "on the bench (confirmed line-up)",
+    "id": 1168513,
+    "source": "sofascore"
+   },
    {
     "name": "D. Satpayev",
     "importance": "key",
@@ -7278,11 +10876,451 @@
    }
   ],
   "sources": null,
-  "lineup": null,
+  "lineup": {
+   "home": [
+    {
+     "name": "D. Peretz",
+     "id": 1048265,
+     "star": false
+    },
+    {
+     "name": "J. Bree",
+     "id": 555406,
+     "star": false
+    },
+    {
+     "name": "Z. Abbott",
+     "id": 1390490,
+     "star": false
+    },
+    {
+     "name": "K. Schlotterbeck",
+     "id": 891651,
+     "star": false
+    },
+    {
+     "name": "Welington",
+     "id": 1009920,
+     "star": false
+    },
+    {
+     "name": "J. Ward-Prowse",
+     "id": 161717,
+     "star": false
+    },
+    {
+     "name": "C. Jander",
+     "id": 1171234,
+     "star": true
+    },
+    {
+     "name": "K. Matsuki",
+     "id": 1154637,
+     "star": false
+    },
+    {
+     "name": "F. Azaz",
+     "id": 1007067,
+     "star": true
+    },
+    {
+     "name": "L. Dobbin",
+     "id": 998832,
+     "star": false
+    },
+    {
+     "name": "C. Larin",
+     "id": 790179,
+     "star": false
+    }
+   ],
+   "away": [
+    {
+     "name": "M. Weiss",
+     "id": 1128801,
+     "star": false
+    },
+    {
+     "name": "K. Walker",
+     "id": 44614,
+     "star": false
+    },
+    {
+     "name": "A. Ahmedhodžić",
+     "id": 825899,
+     "star": false
+    },
+    {
+     "name": "B. Humphreys",
+     "id": 996910,
+     "star": true
+    },
+    {
+     "name": "L. Pires",
+     "id": 1136896,
+     "star": false
+    },
+    {
+     "name": "J. Laurent",
+     "id": 552036,
+     "star": false
+    },
+    {
+     "name": "J. Cullen",
+     "id": 792122,
+     "star": false
+    },
+    {
+     "name": "R. Hatate",
+     "id": 891153,
+     "star": false
+    },
+    {
+     "name": "L. Ramazani",
+     "id": 909966,
+     "star": false
+    },
+    {
+     "name": "A. Hountondji",
+     "id": 1112796,
+     "star": false
+    },
+    {
+     "name": "J. Banel",
+     "id": 1142573,
+     "star": false
+    }
+   ]
+  },
   "board": "ok",
   "top_block": false,
-  "netStars": 0,
-  "netKey": -1,
+  "netStars": -1,
+  "netKey": -2,
+  "lineupInfo": {
+   "confirmed": true,
+   "lineup": {
+    "home": [
+     {
+      "name": "D. Peretz",
+      "id": 1048265,
+      "star": false
+     },
+     {
+      "name": "J. Bree",
+      "id": 555406,
+      "star": false
+     },
+     {
+      "name": "Z. Abbott",
+      "id": 1390490,
+      "star": false
+     },
+     {
+      "name": "K. Schlotterbeck",
+      "id": 891651,
+      "star": false
+     },
+     {
+      "name": "Welington",
+      "id": 1009920,
+      "star": false
+     },
+     {
+      "name": "J. Ward-Prowse",
+      "id": 161717,
+      "star": false
+     },
+     {
+      "name": "C. Jander",
+      "id": 1171234,
+      "star": true
+     },
+     {
+      "name": "K. Matsuki",
+      "id": 1154637,
+      "star": false
+     },
+     {
+      "name": "F. Azaz",
+      "id": 1007067,
+      "star": true
+     },
+     {
+      "name": "L. Dobbin",
+      "id": 998832,
+      "star": false
+     },
+     {
+      "name": "C. Larin",
+      "id": 790179,
+      "star": false
+     }
+    ],
+    "away": [
+     {
+      "name": "M. Weiss",
+      "id": 1128801,
+      "star": false
+     },
+     {
+      "name": "K. Walker",
+      "id": 44614,
+      "star": false
+     },
+     {
+      "name": "A. Ahmedhodžić",
+      "id": 825899,
+      "star": false
+     },
+     {
+      "name": "B. Humphreys",
+      "id": 996910,
+      "star": true
+     },
+     {
+      "name": "L. Pires",
+      "id": 1136896,
+      "star": false
+     },
+     {
+      "name": "J. Laurent",
+      "id": 552036,
+      "star": false
+     },
+     {
+      "name": "J. Cullen",
+      "id": 792122,
+      "star": false
+     },
+     {
+      "name": "R. Hatate",
+      "id": 891153,
+      "star": false
+     },
+     {
+      "name": "L. Ramazani",
+      "id": 909966,
+      "star": false
+     },
+     {
+      "name": "A. Hountondji",
+      "id": 1112796,
+      "star": false
+     },
+     {
+      "name": "J. Banel",
+      "id": 1142573,
+      "star": false
+     }
+    ]
+   },
+   "squad": {
+    "home": [
+     {
+      "id": 1048265,
+      "name": "D. Peretz",
+      "sub": false
+     },
+     {
+      "id": 555406,
+      "name": "J. Bree",
+      "sub": false
+     },
+     {
+      "id": 1390490,
+      "name": "Z. Abbott",
+      "sub": false
+     },
+     {
+      "id": 891651,
+      "name": "K. Schlotterbeck",
+      "sub": false
+     },
+     {
+      "id": 1009920,
+      "name": "Welington",
+      "sub": false
+     },
+     {
+      "id": 161717,
+      "name": "J. Ward-Prowse",
+      "sub": false
+     },
+     {
+      "id": 1171234,
+      "name": "C. Jander",
+      "sub": false
+     },
+     {
+      "id": 1154637,
+      "name": "K. Matsuki",
+      "sub": false
+     },
+     {
+      "id": 1007067,
+      "name": "F. Azaz",
+      "sub": false
+     },
+     {
+      "id": 998832,
+      "name": "L. Dobbin",
+      "sub": false
+     },
+     {
+      "id": 790179,
+      "name": "C. Larin",
+      "sub": false
+     },
+     {
+      "id": 144297,
+      "name": "G. Long",
+      "sub": true
+     },
+     {
+      "id": 134361,
+      "name": "J. Stephens",
+      "sub": true
+     },
+     {
+      "id": 826057,
+      "name": "M. Roerslev",
+      "sub": true
+     },
+     {
+      "id": 944200,
+      "name": "N. Wood",
+      "sub": true
+     },
+     {
+      "id": 1083026,
+      "name": "T. Fellows",
+      "sub": true
+     },
+     {
+      "id": 1065214,
+      "name": "S. Edozie",
+      "sub": true
+     },
+     {
+      "id": 1142342,
+      "name": "C. Bragg",
+      "sub": true
+     },
+     {
+      "id": 1167025,
+      "name": "D. Mubama",
+      "sub": true
+     },
+     {
+      "id": 1815393,
+      "name": "P. Ehibhatiomhan",
+      "sub": true
+     }
+    ],
+    "away": [
+     {
+      "id": 1128801,
+      "name": "M. Weiss",
+      "sub": false
+     },
+     {
+      "id": 44614,
+      "name": "K. Walker",
+      "sub": false
+     },
+     {
+      "id": 825899,
+      "name": "A. Ahmedhodžić",
+      "sub": false
+     },
+     {
+      "id": 996910,
+      "name": "B. Humphreys",
+      "sub": false
+     },
+     {
+      "id": 1136896,
+      "name": "L. Pires",
+      "sub": false
+     },
+     {
+      "id": 552036,
+      "name": "J. Laurent",
+      "sub": false
+     },
+     {
+      "id": 792122,
+      "name": "J. Cullen",
+      "sub": false
+     },
+     {
+      "id": 891153,
+      "name": "R. Hatate",
+      "sub": false
+     },
+     {
+      "id": 909966,
+      "name": "L. Ramazani",
+      "sub": false
+     },
+     {
+      "id": 1112796,
+      "name": "A. Hountondji",
+      "sub": false
+     },
+     {
+      "id": 1142573,
+      "name": "J. Banel",
+      "sub": false
+     },
+     {
+      "id": 891508,
+      "name": "G. Coudert",
+      "sub": true
+     },
+     {
+      "id": 842513,
+      "name": "I. Júlio",
+      "sub": true
+     },
+     {
+      "id": 1168513,
+      "name": "M. Alleyne",
+      "sub": true
+     },
+     {
+      "id": 1008456,
+      "name": "O. Sonne",
+      "sub": true
+     },
+     {
+      "id": 1000142,
+      "name": "A. Ramsey",
+      "sub": true
+     },
+     {
+      "id": 1170694,
+      "name": "U. Raghouber",
+      "sub": true
+     },
+     {
+      "id": 990550,
+      "name": "Z. Amdouni",
+      "sub": true
+     },
+     {
+      "id": 795066,
+      "name": "M. Edwards",
+      "sub": true
+     },
+     {
+      "id": 1195757,
+      "name": "E. Agyei",
+      "sub": true
+     }
+    ]
+   }
+  },
   "sport": "football",
   "eventId": 16391339,
   "teams": {
@@ -7343,10 +11381,14 @@
     "eid": 16391352
    }
   },
-  "signals": [],
-  "status": "no_key_absence",
-  "aiSummary": "Southampton (home) faces Burnley (away) in a football match.",
-  "aiSummarySig": "2026-12-09T16:38:09.717413+00:00|False"
+  "signals": [
+   {
+    "kind": "lineups_ok"
+   }
+  ],
+  "status": "lineups_ok",
+  "aiSummary": "Southampton misses star F. Downes to a broken foot, while Burnley is weakened by the absence of stars M.",
+  "aiSummarySig": "2026-12-09T18:56:27.950332+00:00|True"
  },
  "football|Stabæk U19|HJK U19": {
   "checkedAt": "2026-12-09T16:38:09.717413+00:00",
@@ -7997,14 +12039,500 @@
   "aiSummarySig": "2026-12-09T16:38:09.717413+00:00|False"
  },
  "football|Felgueiras U23|Penafiel U23": {
-  "checkedAt": "2026-12-09T16:38:09.717413+00:00",
-  "source": null,
-  "confirmed": false,
+  "checkedAt": "2026-12-09T18:56:27.950332+00:00",
+  "source": "sofascore",
+  "confirmed": true,
   "side": "home",
+  "home": [
+   {
+    "name": "S. Nunes",
+    "importance": "star",
+    "status": "out",
+    "reason": "on the bench (confirmed line-up)",
+    "id": 1959873,
+    "source": "sofascore"
+   }
+  ],
+  "away": [
+   {
+    "name": "M. Injai",
+    "importance": "star",
+    "status": "out",
+    "reason": "on the bench (confirmed line-up)",
+    "id": 1651480,
+    "source": "sofascore"
+   },
+   {
+    "name": "M. Oliveira",
+    "importance": "star",
+    "status": "out",
+    "reason": "on the bench (confirmed line-up)",
+    "id": 1900401,
+    "source": "sofascore"
+   }
+  ],
+  "sources": null,
+  "lineup": {
+   "home": [
+    {
+     "name": "S. Gomes",
+     "id": 2239855,
+     "star": false
+    },
+    {
+     "name": "P. Davide",
+     "id": 2291414,
+     "star": false
+    },
+    {
+     "name": "N. Ortiz",
+     "id": 2347677,
+     "star": false
+    },
+    {
+     "name": "M. Lima",
+     "id": 2239739,
+     "star": false
+    },
+    {
+     "name": "T. Pinto",
+     "id": 2700435,
+     "star": false
+    },
+    {
+     "name": "R. Pereira",
+     "id": 2239631,
+     "star": false
+    },
+    {
+     "name": "M. Duarte",
+     "id": 1605353,
+     "star": false
+    },
+    {
+     "name": "D. Mendes",
+     "id": 1405629,
+     "star": true
+    },
+    {
+     "name": "B. Nolasco",
+     "id": 2239909,
+     "star": false
+    },
+    {
+     "name": "E. Nieves",
+     "id": 1893234,
+     "star": false
+    },
+    {
+     "name": "T. Machado",
+     "id": 1494437,
+     "star": true
+    }
+   ],
+   "away": [
+    {
+     "name": "E. Pinheiro",
+     "id": 2690091,
+     "star": false
+    },
+    {
+     "name": "T. Ribeiro",
+     "id": 2690100,
+     "star": false
+    },
+    {
+     "name": "T. R. Lopes",
+     "id": 2217378,
+     "star": false
+    },
+    {
+     "name": "T. Sampaio",
+     "id": 1959830,
+     "star": false
+    },
+    {
+     "name": "H. Torres",
+     "id": 2690092,
+     "star": false
+    },
+    {
+     "name": "C. Augusto",
+     "id": 1542093,
+     "star": false
+    },
+    {
+     "name": "T. Teixeira",
+     "id": 2008751,
+     "star": true
+    },
+    {
+     "name": "J. Leal",
+     "id": 1906008,
+     "star": false
+    },
+    {
+     "name": "Kiko",
+     "id": 2690093,
+     "star": false
+    },
+    {
+     "name": "F. Pierre",
+     "id": 2815565,
+     "star": false
+    },
+    {
+     "name": "D. Parkinson",
+     "id": 1562341,
+     "star": false
+    }
+   ]
+  },
   "board": "ok",
   "top_block": false,
-  "unknown": true,
+  "netStars": -1,
+  "netKey": -1,
   "llmAt": "2026-12-09T16:38:09.717413+00:00",
+  "lineupInfo": {
+   "confirmed": true,
+   "lineup": {
+    "home": [
+     {
+      "name": "S. Gomes",
+      "id": 2239855,
+      "star": false
+     },
+     {
+      "name": "P. Davide",
+      "id": 2291414,
+      "star": false
+     },
+     {
+      "name": "N. Ortiz",
+      "id": 2347677,
+      "star": false
+     },
+     {
+      "name": "M. Lima",
+      "id": 2239739,
+      "star": false
+     },
+     {
+      "name": "T. Pinto",
+      "id": 2700435,
+      "star": false
+     },
+     {
+      "name": "R. Pereira",
+      "id": 2239631,
+      "star": false
+     },
+     {
+      "name": "M. Duarte",
+      "id": 1605353,
+      "star": false
+     },
+     {
+      "name": "D. Mendes",
+      "id": 1405629,
+      "star": true
+     },
+     {
+      "name": "B. Nolasco",
+      "id": 2239909,
+      "star": false
+     },
+     {
+      "name": "E. Nieves",
+      "id": 1893234,
+      "star": false
+     },
+     {
+      "name": "T. Machado",
+      "id": 1494437,
+      "star": true
+     }
+    ],
+    "away": [
+     {
+      "name": "E. Pinheiro",
+      "id": 2690091,
+      "star": false
+     },
+     {
+      "name": "T. Ribeiro",
+      "id": 2690100,
+      "star": false
+     },
+     {
+      "name": "T. R. Lopes",
+      "id": 2217378,
+      "star": false
+     },
+     {
+      "name": "T. Sampaio",
+      "id": 1959830,
+      "star": false
+     },
+     {
+      "name": "H. Torres",
+      "id": 2690092,
+      "star": false
+     },
+     {
+      "name": "C. Augusto",
+      "id": 1542093,
+      "star": false
+     },
+     {
+      "name": "T. Teixeira",
+      "id": 2008751,
+      "star": true
+     },
+     {
+      "name": "J. Leal",
+      "id": 1906008,
+      "star": false
+     },
+     {
+      "name": "Kiko",
+      "id": 2690093,
+      "star": false
+     },
+     {
+      "name": "F. Pierre",
+      "id": 2815565,
+      "star": false
+     },
+     {
+      "name": "D. Parkinson",
+      "id": 1562341,
+      "star": false
+     }
+    ]
+   },
+   "squad": {
+    "home": [
+     {
+      "id": 2239855,
+      "name": "S. Gomes",
+      "sub": false
+     },
+     {
+      "id": 2291414,
+      "name": "P. Davide",
+      "sub": false
+     },
+     {
+      "id": 2347677,
+      "name": "N. Ortiz",
+      "sub": false
+     },
+     {
+      "id": 2239739,
+      "name": "M. Lima",
+      "sub": false
+     },
+     {
+      "id": 2700435,
+      "name": "T. Pinto",
+      "sub": false
+     },
+     {
+      "id": 2239631,
+      "name": "R. Pereira",
+      "sub": false
+     },
+     {
+      "id": 1605353,
+      "name": "M. Duarte",
+      "sub": false
+     },
+     {
+      "id": 1405629,
+      "name": "D. Mendes",
+      "sub": false
+     },
+     {
+      "id": 2239909,
+      "name": "B. Nolasco",
+      "sub": false
+     },
+     {
+      "id": 1893234,
+      "name": "E. Nieves",
+      "sub": false
+     },
+     {
+      "id": 1494437,
+      "name": "T. Machado",
+      "sub": false
+     },
+     {
+      "id": 1411690,
+      "name": "E. Esteves",
+      "sub": true
+     },
+     {
+      "id": 2700433,
+      "name": "M. Pereira",
+      "sub": true
+     },
+     {
+      "id": 1563672,
+      "name": "L. Lopes",
+      "sub": true
+     },
+     {
+      "id": 1542124,
+      "name": "C. Moreira",
+      "sub": true
+     },
+     {
+      "id": 2031652,
+      "name": "L. Henrique",
+      "sub": true
+     },
+     {
+      "id": 2283347,
+      "name": "D. Lopes",
+      "sub": true
+     },
+     {
+      "id": 2915160,
+      "name": "A. A. V. Mendes",
+      "sub": true
+     },
+     {
+      "id": 2700425,
+      "name": "Bigo",
+      "sub": true
+     },
+     {
+      "id": 2927110,
+      "name": "S. G. Lopes",
+      "sub": true
+     },
+     {
+      "id": 1580027,
+      "name": "H. Pinto",
+      "sub": true
+     },
+     {
+      "id": 2272784,
+      "name": "M. Cissé",
+      "sub": true
+     },
+     {
+      "id": 1959873,
+      "name": "S. Nunes",
+      "sub": true
+     }
+    ],
+    "away": [
+     {
+      "id": 2690091,
+      "name": "E. Pinheiro",
+      "sub": false
+     },
+     {
+      "id": 2690100,
+      "name": "T. Ribeiro",
+      "sub": false
+     },
+     {
+      "id": 2217378,
+      "name": "T. R. Lopes",
+      "sub": false
+     },
+     {
+      "id": 1959830,
+      "name": "T. Sampaio",
+      "sub": false
+     },
+     {
+      "id": 2690092,
+      "name": "H. Torres",
+      "sub": false
+     },
+     {
+      "id": 1542093,
+      "name": "C. Augusto",
+      "sub": false
+     },
+     {
+      "id": 2008751,
+      "name": "T. Teixeira",
+      "sub": false
+     },
+     {
+      "id": 1906008,
+      "name": "J. Leal",
+      "sub": false
+     },
+     {
+      "id": 2690093,
+      "name": "Kiko",
+      "sub": false
+     },
+     {
+      "id": 2815565,
+      "name": "F. Pierre",
+      "sub": false
+     },
+     {
+      "id": 1562341,
+      "name": "D. Parkinson",
+      "sub": false
+     },
+     {
+      "id": 2239951,
+      "name": "T. Ribeiro",
+      "sub": true
+     },
+     {
+      "id": 2690099,
+      "name": "R. Magalhães",
+      "sub": true
+     },
+     {
+      "id": 2666562,
+      "name": "M. Oliveira",
+      "sub": true
+     },
+     {
+      "id": 1651480,
+      "name": "M. Injai",
+      "sub": true
+     },
+     {
+      "id": 1900401,
+      "name": "M. Oliveira",
+      "sub": true
+     },
+     {
+      "id": 2690095,
+      "name": "M. Ca",
+      "sub": true
+     },
+     {
+      "id": 2690094,
+      "name": "K. Melo",
+      "sub": true
+     },
+     {
+      "id": 2361982,
+      "name": "D. M. D. Lopes",
+      "sub": true
+     },
+     {
+      "id": 2769179,
+      "name": "K. Baba-Girei",
+      "sub": true
+     }
+    ]
+   }
+  },
   "sport": "football",
   "eventId": 16567970,
   "teams": {
@@ -8065,10 +12593,14 @@
     "eid": 16567977
    }
   },
-  "signals": [],
-  "status": "unknown",
-  "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-09T16:38:09.717413+00:00|False"
+  "signals": [
+   {
+    "kind": "lineups_ok"
+   }
+  ],
+  "status": "lineups_ok",
+  "aiSummary": "Penafiel U23 is missing two star players, M. Injai and M.",
+  "aiSummarySig": "2026-12-09T18:56:27.950332+00:00|True"
  },
  "football|Virtus|Folgore": {
   "checkedAt": "2026-12-09T16:38:09.717413+00:00",
@@ -8955,15 +13487,40 @@
   "aiSummarySig": "2026-12-09T16:38:09.717413+00:00|True"
  },
  "football|Plymouth Argyle|Peterborough": {
-  "checkedAt": "2026-12-09T16:38:09.717413+00:00",
+  "checkedAt": "2026-12-09T18:56:27.950332+00:00",
   "source": "sofascore",
-  "confirmed": false,
+  "confirmed": true,
   "side": "home",
-  "home": [],
+  "home": [
+   {
+    "name": "A. Mitchell",
+    "importance": "star",
+    "status": "out",
+    "reason": "on the bench (confirmed line-up)",
+    "id": 1116202,
+    "source": "sofascore"
+   },
+   {
+    "name": "J. Mackenzie",
+    "importance": "star",
+    "status": "out",
+    "reason": "on the bench (confirmed line-up)",
+    "id": 892257,
+    "source": "sofascore"
+   }
+  ],
   "away": [
    {
-    "name": "R. Adebisi",
+    "name": "A. Bass",
     "importance": "star",
+    "status": "out",
+    "reason": "on the bench (confirmed line-up)",
+    "id": 587086,
+    "source": "sofascore"
+   },
+   {
+    "name": "R. Adebisi",
+    "importance": "other",
     "status": "out",
     "reason": "Unknown",
     "id": 990380,
@@ -8971,11 +13528,431 @@
    }
   ],
   "sources": null,
-  "lineup": null,
-  "board": "ok",
-  "top_block": false,
-  "netStars": -1,
-  "netKey": -1,
+  "lineup": {
+   "home": [
+    {
+     "name": "J. Storer",
+     "id": 1156445,
+     "star": false
+    },
+    {
+     "name": "J. Mwaro",
+     "id": 2219633,
+     "star": false
+    },
+    {
+     "name": "M. Ross",
+     "id": 918435,
+     "star": true
+    },
+    {
+     "name": "A. Hartridge",
+     "id": 884990,
+     "star": false
+    },
+    {
+     "name": "J. Rendle",
+     "id": 2665034,
+     "star": false
+    },
+    {
+     "name": "X. Amaechi",
+     "id": 934231,
+     "star": false
+    },
+    {
+     "name": "S. Campbell",
+     "id": 2219634,
+     "star": false
+    },
+    {
+     "name": "B. Ibrahim",
+     "id": 1175204,
+     "star": false
+    },
+    {
+     "name": "R. Curtis",
+     "id": 823929,
+     "star": false
+    },
+    {
+     "name": "O. Oseni",
+     "id": 1184288,
+     "star": false
+    },
+    {
+     "name": "C. Watts",
+     "id": 989826,
+     "star": false
+    }
+   ],
+   "away": [
+    {
+     "name": "C. Andeng-Ndi",
+     "id": 1141274,
+     "star": false
+    },
+    {
+     "name": "J. Dornelly",
+     "id": 1527705,
+     "star": false
+    },
+    {
+     "name": "J. Feeney",
+     "id": 1118018,
+     "star": true
+    },
+    {
+     "name": "D. Okagbue",
+     "id": 1084936,
+     "star": true
+    },
+    {
+     "name": "E. Weir",
+     "id": 1049094,
+     "star": false
+    },
+    {
+     "name": "L. Kelly",
+     "id": 802177,
+     "star": false
+    },
+    {
+     "name": "B. Khela",
+     "id": 1161806,
+     "star": false
+    },
+    {
+     "name": "D. Frith",
+     "id": 1134742,
+     "star": false
+    },
+    {
+     "name": "C. Conn-Clarke",
+     "id": 1063935,
+     "star": false
+    },
+    {
+     "name": "P. Sykut",
+     "id": 2371659,
+     "star": false
+    },
+    {
+     "name": "V. Masara",
+     "id": 1917714,
+     "star": false
+    }
+   ]
+  },
+  "board": "drop",
+  "top_block": true,
+  "netStars": 1,
+  "netKey": 1,
+  "lineupInfo": {
+   "confirmed": true,
+   "lineup": {
+    "home": [
+     {
+      "name": "J. Storer",
+      "id": 1156445,
+      "star": false
+     },
+     {
+      "name": "J. Mwaro",
+      "id": 2219633,
+      "star": false
+     },
+     {
+      "name": "M. Ross",
+      "id": 918435,
+      "star": true
+     },
+     {
+      "name": "A. Hartridge",
+      "id": 884990,
+      "star": false
+     },
+     {
+      "name": "J. Rendle",
+      "id": 2665034,
+      "star": false
+     },
+     {
+      "name": "X. Amaechi",
+      "id": 934231,
+      "star": false
+     },
+     {
+      "name": "S. Campbell",
+      "id": 2219634,
+      "star": false
+     },
+     {
+      "name": "B. Ibrahim",
+      "id": 1175204,
+      "star": false
+     },
+     {
+      "name": "R. Curtis",
+      "id": 823929,
+      "star": false
+     },
+     {
+      "name": "O. Oseni",
+      "id": 1184288,
+      "star": false
+     },
+     {
+      "name": "C. Watts",
+      "id": 989826,
+      "star": false
+     }
+    ],
+    "away": [
+     {
+      "name": "C. Andeng-Ndi",
+      "id": 1141274,
+      "star": false
+     },
+     {
+      "name": "J. Dornelly",
+      "id": 1527705,
+      "star": false
+     },
+     {
+      "name": "J. Feeney",
+      "id": 1118018,
+      "star": true
+     },
+     {
+      "name": "D. Okagbue",
+      "id": 1084936,
+      "star": true
+     },
+     {
+      "name": "E. Weir",
+      "id": 1049094,
+      "star": false
+     },
+     {
+      "name": "L. Kelly",
+      "id": 802177,
+      "star": false
+     },
+     {
+      "name": "B. Khela",
+      "id": 1161806,
+      "star": false
+     },
+     {
+      "name": "D. Frith",
+      "id": 1134742,
+      "star": false
+     },
+     {
+      "name": "C. Conn-Clarke",
+      "id": 1063935,
+      "star": false
+     },
+     {
+      "name": "P. Sykut",
+      "id": 2371659,
+      "star": false
+     },
+     {
+      "name": "V. Masara",
+      "id": 1917714,
+      "star": false
+     }
+    ]
+   },
+   "squad": {
+    "home": [
+     {
+      "id": 1156445,
+      "name": "J. Storer",
+      "sub": false
+     },
+     {
+      "id": 2219633,
+      "name": "J. Mwaro",
+      "sub": false
+     },
+     {
+      "id": 918435,
+      "name": "M. Ross",
+      "sub": false
+     },
+     {
+      "id": 884990,
+      "name": "A. Hartridge",
+      "sub": false
+     },
+     {
+      "id": 2665034,
+      "name": "J. Rendle",
+      "sub": false
+     },
+     {
+      "id": 934231,
+      "name": "X. Amaechi",
+      "sub": false
+     },
+     {
+      "id": 2219634,
+      "name": "S. Campbell",
+      "sub": false
+     },
+     {
+      "id": 1175204,
+      "name": "B. Ibrahim",
+      "sub": false
+     },
+     {
+      "id": 823929,
+      "name": "R. Curtis",
+      "sub": false
+     },
+     {
+      "id": 1184288,
+      "name": "O. Oseni",
+      "sub": false
+     },
+     {
+      "id": 989826,
+      "name": "C. Watts",
+      "sub": false
+     },
+     {
+      "id": 1179246,
+      "name": "M. Cooper",
+      "sub": true
+     },
+     {
+      "id": 1116202,
+      "name": "A. Mitchell",
+      "sub": true
+     },
+     {
+      "id": 892257,
+      "name": "J. Mackenzie",
+      "sub": true
+     },
+     {
+      "id": 2559859,
+      "name": "F. Maund",
+      "sub": true
+     },
+     {
+      "id": 1020669,
+      "name": "M. Boateng",
+      "sub": true
+     },
+     {
+      "id": 966552,
+      "name": "H. White",
+      "sub": true
+     },
+     {
+      "id": 1067573,
+      "name": "W. Evans",
+      "sub": true
+     }
+    ],
+    "away": [
+     {
+      "id": 1141274,
+      "name": "C. Andeng-Ndi",
+      "sub": false
+     },
+     {
+      "id": 1527705,
+      "name": "J. Dornelly",
+      "sub": false
+     },
+     {
+      "id": 1118018,
+      "name": "J. Feeney",
+      "sub": false
+     },
+     {
+      "id": 1084936,
+      "name": "D. Okagbue",
+      "sub": false
+     },
+     {
+      "id": 1049094,
+      "name": "E. Weir",
+      "sub": false
+     },
+     {
+      "id": 802177,
+      "name": "L. Kelly",
+      "sub": false
+     },
+     {
+      "id": 1161806,
+      "name": "B. Khela",
+      "sub": false
+     },
+     {
+      "id": 1134742,
+      "name": "D. Frith",
+      "sub": false
+     },
+     {
+      "id": 1063935,
+      "name": "C. Conn-Clarke",
+      "sub": false
+     },
+     {
+      "id": 2371659,
+      "name": "P. Sykut",
+      "sub": false
+     },
+     {
+      "id": 1917714,
+      "name": "V. Masara",
+      "sub": false
+     },
+     {
+      "id": 587086,
+      "name": "A. Bass",
+      "sub": true
+     },
+     {
+      "id": 2644728,
+      "name": "N. Joseph",
+      "sub": true
+     },
+     {
+      "id": 1984096,
+      "name": "L. Mendonça",
+      "sub": true
+     },
+     {
+      "id": 998024,
+      "name": "C. Johnston",
+      "sub": true
+     },
+     {
+      "id": 2188054,
+      "name": "E. Fox",
+      "sub": true
+     },
+     {
+      "id": 2226496,
+      "name": "E. Abbey",
+      "sub": true
+     },
+     {
+      "id": 2665923,
+      "name": "A. Sudakaran",
+      "sub": true
+     }
+    ]
+   }
+  },
   "sport": "football",
   "eventId": 17638859,
   "teams": {
@@ -9036,10 +14013,14 @@
     "eid": 16395591
    }
   },
-  "signals": [],
-  "status": "no_key_absence",
-  "aiSummary": "Plymouth Argyle vs Peterborough football match. Plymouth Argyle (home) faces Peterborough (away).",
-  "aiSummarySig": "2026-12-09T16:38:09.717413+00:00|False"
+  "signals": [
+   {
+    "kind": "lineups_ok"
+   }
+  ],
+  "status": "lineups_ok",
+  "aiSummary": "Plymouth's stars A. Mitchell and J.",
+  "aiSummarySig": "2026-12-09T18:56:27.950332+00:00|True"
  },
  "football|Ferroviaria U20 K|Flamengo U20 K": {
   "checkedAt": "2026-12-09T16:38:09.717413+00:00",
@@ -9439,14 +14420,443 @@
   "aiSummarySig": "2026-12-09T16:38:09.717413+00:00|False"
  },
  "football|Holywell Town|Llandudno": {
-  "checkedAt": "2026-12-09T16:38:09.717413+00:00",
-  "source": null,
-  "confirmed": false,
+  "checkedAt": "2026-12-09T18:56:27.950332+00:00",
+  "source": "sofascore",
+  "confirmed": true,
   "side": "away",
+  "home": [
+   {
+    "name": "C. Hughes",
+    "importance": "star",
+    "status": "out",
+    "reason": "on the bench (confirmed line-up)",
+    "id": 2673176,
+    "source": "sofascore"
+   }
+  ],
+  "away": [],
+  "sources": null,
+  "lineup": {
+   "home": [
+    {
+     "name": "A. Swindell",
+     "id": 1906692,
+     "star": false
+    },
+    {
+     "name": "T. Bibby",
+     "id": 783284,
+     "star": false
+    },
+    {
+     "name": "H. Morris",
+     "id": 2628882,
+     "star": false
+    },
+    {
+     "name": "J. Tierney",
+     "id": 1432628,
+     "star": false
+    },
+    {
+     "name": "M. Davies",
+     "id": 2673156,
+     "star": false
+    },
+    {
+     "name": "J. Cooke",
+     "id": 2025817,
+     "star": false
+    },
+    {
+     "name": "R. Edwards",
+     "id": 609652,
+     "star": true
+    },
+    {
+     "name": "J. Sconce",
+     "id": 2673164,
+     "star": false
+    },
+    {
+     "name": "D. McGiveron",
+     "id": 934303,
+     "star": true
+    },
+    {
+     "name": "O. Davies",
+     "id": 1383316,
+     "star": false
+    },
+    {
+     "name": "F. Yonsian",
+     "id": 958720,
+     "star": false
+    }
+   ],
+   "away": [
+    {
+     "name": "J. Torrance",
+     "id": 1002228,
+     "star": true
+    },
+    {
+     "name": "K. Edwards",
+     "id": 47863,
+     "star": false
+    },
+    {
+     "name": "R. Weaver",
+     "id": 591596,
+     "star": false
+    },
+    {
+     "name": "J. Lloyd",
+     "id": 2733622,
+     "star": false
+    },
+    {
+     "name": "C. Stephens",
+     "id": 2397322,
+     "star": false
+    },
+    {
+     "name": "I. Cartwright",
+     "id": 893319,
+     "star": false
+    },
+    {
+     "name": "B. Maher",
+     "id": 368152,
+     "star": false
+    },
+    {
+     "name": "J. Faux",
+     "id": 1182763,
+     "star": true
+    },
+    {
+     "name": "M. Williams",
+     "id": 177709,
+     "star": false
+    },
+    {
+     "name": "M. Cadwallader",
+     "id": 19508,
+     "star": false
+    },
+    {
+     "name": "A. Stephens",
+     "id": 2232209,
+     "star": true
+    }
+   ]
+  },
   "board": "ok",
   "top_block": false,
-  "unknown": true,
+  "netStars": -1,
+  "netKey": -1,
   "llmAt": "2026-12-09T16:38:09.717413+00:00",
+  "lineupInfo": {
+   "confirmed": true,
+   "lineup": {
+    "home": [
+     {
+      "name": "A. Swindell",
+      "id": 1906692,
+      "star": false
+     },
+     {
+      "name": "T. Bibby",
+      "id": 783284,
+      "star": false
+     },
+     {
+      "name": "H. Morris",
+      "id": 2628882,
+      "star": false
+     },
+     {
+      "name": "J. Tierney",
+      "id": 1432628,
+      "star": false
+     },
+     {
+      "name": "M. Davies",
+      "id": 2673156,
+      "star": false
+     },
+     {
+      "name": "J. Cooke",
+      "id": 2025817,
+      "star": false
+     },
+     {
+      "name": "R. Edwards",
+      "id": 609652,
+      "star": true
+     },
+     {
+      "name": "J. Sconce",
+      "id": 2673164,
+      "star": false
+     },
+     {
+      "name": "D. McGiveron",
+      "id": 934303,
+      "star": true
+     },
+     {
+      "name": "O. Davies",
+      "id": 1383316,
+      "star": false
+     },
+     {
+      "name": "F. Yonsian",
+      "id": 958720,
+      "star": false
+     }
+    ],
+    "away": [
+     {
+      "name": "J. Torrance",
+      "id": 1002228,
+      "star": true
+     },
+     {
+      "name": "K. Edwards",
+      "id": 47863,
+      "star": false
+     },
+     {
+      "name": "R. Weaver",
+      "id": 591596,
+      "star": false
+     },
+     {
+      "name": "J. Lloyd",
+      "id": 2733622,
+      "star": false
+     },
+     {
+      "name": "C. Stephens",
+      "id": 2397322,
+      "star": false
+     },
+     {
+      "name": "I. Cartwright",
+      "id": 893319,
+      "star": false
+     },
+     {
+      "name": "B. Maher",
+      "id": 368152,
+      "star": false
+     },
+     {
+      "name": "J. Faux",
+      "id": 1182763,
+      "star": true
+     },
+     {
+      "name": "M. Williams",
+      "id": 177709,
+      "star": false
+     },
+     {
+      "name": "M. Cadwallader",
+      "id": 19508,
+      "star": false
+     },
+     {
+      "name": "A. Stephens",
+      "id": 2232209,
+      "star": true
+     }
+    ]
+   },
+   "squad": {
+    "home": [
+     {
+      "id": 1906692,
+      "name": "A. Swindell",
+      "sub": false
+     },
+     {
+      "id": 783284,
+      "name": "T. Bibby",
+      "sub": false
+     },
+     {
+      "id": 2628882,
+      "name": "H. Morris",
+      "sub": false
+     },
+     {
+      "id": 1432628,
+      "name": "J. Tierney",
+      "sub": false
+     },
+     {
+      "id": 2673156,
+      "name": "M. Davies",
+      "sub": false
+     },
+     {
+      "id": 2025817,
+      "name": "J. Cooke",
+      "sub": false
+     },
+     {
+      "id": 609652,
+      "name": "R. Edwards",
+      "sub": false
+     },
+     {
+      "id": 2673164,
+      "name": "J. Sconce",
+      "sub": false
+     },
+     {
+      "id": 934303,
+      "name": "D. McGiveron",
+      "sub": false
+     },
+     {
+      "id": 1383316,
+      "name": "O. Davies",
+      "sub": false
+     },
+     {
+      "id": 958720,
+      "name": "F. Yonsian",
+      "sub": false
+     },
+     {
+      "id": 2673172,
+      "name": "E. Collins",
+      "sub": true
+     },
+     {
+      "id": 2673176,
+      "name": "C. Hughes",
+      "sub": true
+     },
+     {
+      "id": 2719580,
+      "name": "A. Edwards",
+      "sub": true
+     },
+     {
+      "id": 245157,
+      "name": "M. Winslade",
+      "sub": true
+     },
+     {
+      "id": 1397439,
+      "name": "F. Murtas",
+      "sub": true
+     },
+     {
+      "id": 2496247,
+      "name": "S. Baker",
+      "sub": true
+     },
+     {
+      "id": 2768483,
+      "name": "L. Williams",
+      "sub": true
+     }
+    ],
+    "away": [
+     {
+      "id": 1002228,
+      "name": "J. Torrance",
+      "sub": false
+     },
+     {
+      "id": 47863,
+      "name": "K. Edwards",
+      "sub": false
+     },
+     {
+      "id": 591596,
+      "name": "R. Weaver",
+      "sub": false
+     },
+     {
+      "id": 2733622,
+      "name": "J. Lloyd",
+      "sub": false
+     },
+     {
+      "id": 2397322,
+      "name": "C. Stephens",
+      "sub": false
+     },
+     {
+      "id": 893319,
+      "name": "I. Cartwright",
+      "sub": false
+     },
+     {
+      "id": 368152,
+      "name": "B. Maher",
+      "sub": false
+     },
+     {
+      "id": 1182763,
+      "name": "J. Faux",
+      "sub": false
+     },
+     {
+      "id": 177709,
+      "name": "M. Williams",
+      "sub": false
+     },
+     {
+      "id": 19508,
+      "name": "M. Cadwallader",
+      "sub": false
+     },
+     {
+      "id": 2232209,
+      "name": "A. Stephens",
+      "sub": false
+     },
+     {
+      "id": 2673165,
+      "name": "J. Fisher",
+      "sub": true
+     },
+     {
+      "id": 1133353,
+      "name": "K. Lloyd",
+      "sub": true
+     },
+     {
+      "id": 2422331,
+      "name": "A. Higgins",
+      "sub": true
+     },
+     {
+      "id": 2232182,
+      "name": "H. Bennett",
+      "sub": true
+     },
+     {
+      "id": 2673175,
+      "name": "C. Morris",
+      "sub": true
+     },
+     {
+      "id": 546802,
+      "name": "N. Flint",
+      "sub": true
+     }
+    ]
+   }
+  },
   "sport": "football",
   "eventId": 17692197,
   "teams": {
@@ -9507,10 +14917,27 @@
     "eid": 17574735
    }
   },
-  "signals": [],
-  "status": "unknown",
-  "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-09T16:38:09.717413+00:00|False"
+  "signals": [
+   {
+    "kind": "star_out",
+    "name": "A. Stephens",
+    "share": 0.2,
+    "unit": "G+A",
+    "reason": "not in the matchday squad",
+    "source": "sofascore"
+   },
+   {
+    "kind": "star_out",
+    "name": "L. Higgins",
+    "share": 0.2,
+    "unit": "G+A",
+    "reason": "not in the matchday squad",
+    "source": "sofascore"
+   }
+  ],
+  "status": "star_out",
+  "aiSummary": "Holywell Town is missing star player C. Hughes, who is confirmed to be on the bench, while Llandudno has no reported absences.",
+  "aiSummarySig": "2026-12-09T18:56:27.950332+00:00|True"
  },
  "football|Tonota|Gaborone United": {
   "checkedAt": "2026-12-09T16:38:09.717413+00:00",
@@ -9550,7 +14977,7 @@
   "aiSummarySig": "2026-12-09T16:38:09.717413+00:00|False"
  },
  "football|Sevilla W|Granada W": {
-  "checkedAt": "2026-12-09T16:38:09.717413+00:00",
+  "checkedAt": "2026-12-09T18:56:27.950332+00:00",
   "source": null,
   "confirmed": false,
   "side": "home",
@@ -9558,6 +14985,336 @@
   "top_block": false,
   "unknown": true,
   "llmAt": "2026-12-09T16:38:09.717413+00:00",
+  "lineupInfo": {
+   "confirmed": true,
+   "lineup": {
+    "home": [
+     {
+      "name": "E. Sullastres",
+      "id": 1490721,
+      "star": false
+     },
+     {
+      "name": "A. López",
+      "id": 1587001,
+      "star": false
+     },
+     {
+      "name": "A. Marques",
+      "id": 1396726,
+      "star": false
+     },
+     {
+      "name": "I. Álvarez",
+      "id": 1536145,
+      "star": false
+     },
+     {
+      "name": "R. M. Aparicio",
+      "id": 1407920,
+      "star": false
+     },
+     {
+      "name": "I. A. Gil",
+      "id": 1139683,
+      "star": false
+     },
+     {
+      "name": "S. C. Oliver",
+      "id": 1639197,
+      "star": false
+     },
+     {
+      "name": "L. Pérez",
+      "id": 1462386,
+      "star": false
+     },
+     {
+      "name": "G. Gili",
+      "id": 98106,
+      "star": false
+     },
+     {
+      "name": "R. Márquez",
+      "id": 1008752,
+      "star": false
+     },
+     {
+      "name": "F. Kanteh",
+      "id": 1008838,
+      "star": false
+     }
+    ],
+    "away": [
+     {
+      "name": "L. Sanchez",
+      "id": 1929737,
+      "star": false
+     },
+     {
+      "name": "B. Muñoz",
+      "id": 1105002,
+      "star": false
+     },
+     {
+      "name": "G. Álvarez",
+      "id": 1440355,
+      "star": false
+     },
+     {
+      "name": "J. Cardozo",
+      "id": 1009019,
+      "star": false
+     },
+     {
+      "name": "T. Mérida",
+      "id": 1083424,
+      "star": false
+     },
+     {
+      "name": "E. Guridi",
+      "id": 1608428,
+      "star": false
+     },
+     {
+      "name": "D. Miñambres",
+      "id": 1971367,
+      "star": false
+     },
+     {
+      "name": "M. Ito",
+      "id": 1139619,
+      "star": false
+     },
+     {
+      "name": "R. Gil",
+      "id": 1536867,
+      "star": false
+     },
+     {
+      "name": "B. L. Gorrado",
+      "id": 1408011,
+      "star": false
+     },
+     {
+      "name": "I. Santiago",
+      "id": 1959434,
+      "star": false
+     }
+    ]
+   },
+   "squad": {
+    "home": [
+     {
+      "id": 1490721,
+      "name": "E. Sullastres",
+      "sub": false
+     },
+     {
+      "id": 1587001,
+      "name": "A. López",
+      "sub": false
+     },
+     {
+      "id": 1396726,
+      "name": "A. Marques",
+      "sub": false
+     },
+     {
+      "id": 1536145,
+      "name": "I. Álvarez",
+      "sub": false
+     },
+     {
+      "id": 1407920,
+      "name": "R. M. Aparicio",
+      "sub": false
+     },
+     {
+      "id": 1139683,
+      "name": "I. A. Gil",
+      "sub": false
+     },
+     {
+      "id": 1639197,
+      "name": "S. C. Oliver",
+      "sub": false
+     },
+     {
+      "id": 1462386,
+      "name": "L. Pérez",
+      "sub": false
+     },
+     {
+      "id": 98106,
+      "name": "G. Gili",
+      "sub": false
+     },
+     {
+      "id": 1008752,
+      "name": "R. Márquez",
+      "sub": false
+     },
+     {
+      "id": 1008838,
+      "name": "F. Kanteh",
+      "sub": false
+     },
+     {
+      "id": 1818214,
+      "name": "M. Echezarreta",
+      "sub": true
+     },
+     {
+      "id": 2234687,
+      "name": "M. Pérez",
+      "sub": true
+     },
+     {
+      "id": 1008915,
+      "name": "E. Martín-Pozuelo",
+      "sub": true
+     },
+     {
+      "id": 1009072,
+      "name": "C. R. Blanco",
+      "sub": true
+     },
+     {
+      "id": 1929948,
+      "name": "A. Gálvez",
+      "sub": true
+     },
+     {
+      "id": 2148470,
+      "name": "M. Sierra",
+      "sub": true
+     },
+     {
+      "id": 1462384,
+      "name": "A. Redondo",
+      "sub": true
+     },
+     {
+      "id": 2017592,
+      "name": "X. Barrios",
+      "sub": true
+     },
+     {
+      "id": 1125174,
+      "name": "J. Blom",
+      "sub": true
+     },
+     {
+      "id": 1125584,
+      "name": "A. Álvarez",
+      "sub": true
+     },
+     {
+      "id": 2713194,
+      "name": "C. Ferrer",
+      "sub": true
+     }
+    ],
+    "away": [
+     {
+      "id": 1929737,
+      "name": "L. Sanchez",
+      "sub": false
+     },
+     {
+      "id": 1105002,
+      "name": "B. Muñoz",
+      "sub": false
+     },
+     {
+      "id": 1440355,
+      "name": "G. Álvarez",
+      "sub": false
+     },
+     {
+      "id": 1009019,
+      "name": "J. Cardozo",
+      "sub": false
+     },
+     {
+      "id": 1083424,
+      "name": "T. Mérida",
+      "sub": false
+     },
+     {
+      "id": 1608428,
+      "name": "E. Guridi",
+      "sub": false
+     },
+     {
+      "id": 1971367,
+      "name": "D. Miñambres",
+      "sub": false
+     },
+     {
+      "id": 1139619,
+      "name": "M. Ito",
+      "sub": false
+     },
+     {
+      "id": 1536867,
+      "name": "R. Gil",
+      "sub": false
+     },
+     {
+      "id": 1408011,
+      "name": "B. L. Gorrado",
+      "sub": false
+     },
+     {
+      "id": 1959434,
+      "name": "I. Santiago",
+      "sub": false
+     },
+     {
+      "id": 1008908,
+      "name": "Y. G. Camino",
+      "sub": true
+     },
+     {
+      "id": 1544909,
+      "name": "A. I. Molino",
+      "sub": true
+     },
+     {
+      "id": 1008730,
+      "name": "P. Perea",
+      "sub": true
+     },
+     {
+      "id": 2338027,
+      "name": "M. Zafra",
+      "sub": true
+     },
+     {
+      "id": 2045942,
+      "name": "M. Evans",
+      "sub": true
+     },
+     {
+      "id": 2140795,
+      "name": "V. Molina",
+      "sub": true
+     },
+     {
+      "id": 1169308,
+      "name": "W. Fon",
+      "sub": true
+     },
+     {
+      "id": 2440641,
+      "name": "S. Ameyaa",
+      "sub": true
+     }
+    ]
+   }
+  },
   "sport": "football",
   "eventId": 16430319,
   "teams": {
@@ -9618,10 +15375,19 @@
     "eid": 16430324
    }
   },
-  "signals": [],
-  "status": "unknown",
+  "signals": [
+   {
+    "kind": "star_out",
+    "name": "X. Barrios",
+    "share": 0.333,
+    "unit": "G+A",
+    "reason": "on the bench (confirmed line-up)",
+    "source": "sofascore"
+   }
+  ],
+  "status": "star_out",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-09T16:38:09.717413+00:00|False"
+  "aiSummarySig": "2026-12-09T18:56:27.950332+00:00|False"
  },
  "football|Liverpool|FC Porto": {
   "checkedAt": "2026-12-09T16:38:09.717413+00:00",
@@ -9748,7 +15514,7 @@
   "aiSummarySig": "2026-12-09T16:38:09.717413+00:00|False"
  },
  "football|Sporting Hasselt W|Gent W": {
-  "checkedAt": "2026-12-09T16:38:09.717413+00:00",
+  "checkedAt": "2026-12-09T18:56:27.950332+00:00",
   "source": null,
   "confirmed": false,
   "side": "away",
@@ -9782,10 +15548,10 @@
   "signals": [],
   "status": "unknown",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-09T16:38:09.717413+00:00|False"
+  "aiSummarySig": "2026-12-09T18:56:27.950332+00:00|False"
  },
  "handball|Karlovac|Trogir": {
-  "checkedAt": "2026-12-09T16:38:09.717413+00:00",
+  "checkedAt": "2026-12-09T18:56:27.950332+00:00",
   "source": null,
   "confirmed": false,
   "side": "away",
@@ -9856,7 +15622,7 @@
   "signals": [],
   "status": "unknown",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-09T16:38:09.717413+00:00|False"
+  "aiSummarySig": "2026-12-09T18:56:27.950332+00:00|False"
  },
  "handball|MT Melsungen|Aalborg": {
   "checkedAt": "2026-12-09T16:38:09.717413+00:00",
@@ -10832,7 +16598,7 @@
   "aiSummarySig": "2026-12-09T16:38:09.717413+00:00|False"
  },
  "tennis|Ribeiro E.|Loureiro J. V. C.": {
-  "checkedAt": "2026-12-09T16:38:09.717413+00:00",
+  "checkedAt": "2026-12-09T18:56:27.950332+00:00",
   "source": null,
   "confirmed": false,
   "side": "home",
@@ -10844,7 +16610,7 @@
   "signals": [],
   "status": "unknown",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-09T16:38:09.717413+00:00|False"
+  "aiSummarySig": "2026-12-09T18:56:27.950332+00:00|False"
  },
  "tennis|Yang Y.|Cheuk S. Y.": {
   "checkedAt": "2026-12-09T16:38:09.717413+00:00",
@@ -10862,7 +16628,7 @@
   "aiSummarySig": "2026-12-09T16:38:09.717413+00:00|False"
  },
  "tennis|Landaluce M.|Schwaerzler J. J.": {
-  "checkedAt": "2026-12-09T16:38:09.717413+00:00",
+  "checkedAt": "2026-12-09T18:56:27.950332+00:00",
   "source": null,
   "confirmed": false,
   "side": "home",
@@ -10874,7 +16640,7 @@
   "signals": [],
   "status": "unknown",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-09T16:38:09.717413+00:00|False"
+  "aiSummarySig": "2026-12-09T18:56:27.950332+00:00|False"
  },
  "tennis|M. Landaluce|J. J. Schwarzler": {
   "checkedAt": "2026-12-09T16:38:09.717413+00:00",
@@ -11027,7 +16793,7 @@
   "aiSummarySig": "2026-12-09T16:38:09.717413+00:00|False"
  },
  "tennis|F. Cina|D. Blanch": {
-  "checkedAt": "2026-12-09T16:38:09.717413+00:00",
+  "checkedAt": "2026-12-09T18:56:27.950332+00:00",
   "source": null,
   "confirmed": false,
   "side": "home",
@@ -11039,7 +16805,7 @@
   "signals": [],
   "status": "unknown",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-09T16:38:09.717413+00:00|False"
+  "aiSummarySig": "2026-12-09T18:56:27.950332+00:00|False"
  },
  "tennis|Cina F.|Blanch Dar.": {
   "checkedAt": "2026-12-09T16:38:09.717413+00:00",
@@ -11124,13 +16890,14 @@
   "aiSummarySig": "2026-12-09T16:38:09.717413+00:00|False"
  },
  "volleyball|Sporting CP|Friedrichshafen": {
-  "checkedAt": "2026-12-09T16:38:09.717413+00:00",
+  "checkedAt": "2026-12-09T18:56:27.950332+00:00",
   "source": null,
   "confirmed": false,
   "side": "home",
   "board": "ok",
   "top_block": false,
   "unknown": true,
+  "llmAt": "2026-12-09T18:56:27.950332+00:00",
   "sport": "volleyball",
   "eventId": 17584994,
   "teams": {
@@ -11157,7 +16924,7 @@
   "signals": [],
   "status": "unknown",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-09T16:38:09.717413+00:00|False"
+  "aiSummarySig": "2026-12-09T18:56:27.950332+00:00|False"
  },
  "volleyball|Ceske Budejovice|Spor Toto": {
   "checkedAt": "2026-12-09T16:38:09.717413+00:00",
@@ -11208,5 +16975,2005 @@
   "status": "unknown",
   "aiSummary": "No confirmed team news yet",
   "aiSummarySig": "2026-12-09T16:38:09.717413+00:00|False"
+ },
+ "basketball|Portland State|Evergreen State": {
+  "checkedAt": "2026-12-09T18:56:27.950332+00:00",
+  "source": "llm",
+  "confirmed": false,
+  "side": "home",
+  "home": [],
+  "away": [],
+  "sources": [
+   "https://ncaab.co/article/evergreen-state-vs-portland-state-preview-2026-12-08",
+   "https://goviks.com/news/2026/12/7/MBB_20261207.aspx",
+   "https://bytewire.news/portland-state-opens-second-half-with-lineup-change-builds-37-point-lead-over-evergreen-state/",
+   "https://goviks.com/news/2026/12/8/MBB_20261208_2.aspx",
+   "https://goviks.com/sports/mens-basketball/stats/2026-27/evergreen/boxscore/5901"
+  ],
+  "lineup": null,
+  "board": "ok",
+  "top_block": false,
+  "netStars": 0,
+  "netKey": 0,
+  "llmAt": "2026-12-09T18:56:27.950332+00:00",
+  "lineupInfo": {
+   "confirmed": true,
+   "lineup": {
+    "home": [],
+    "away": []
+   },
+   "squad": {
+    "home": [
+     {
+      "id": 1431042,
+      "name": "C. Chukwu",
+      "sub": true
+     },
+     {
+      "id": 2194245,
+      "name": "A. Skliros",
+      "sub": true
+     },
+     {
+      "id": 1564900,
+      "name": "G. Križanauskas",
+      "sub": true
+     },
+     {
+      "id": 1444818,
+      "name": "E. Skytta",
+      "sub": true
+     },
+     {
+      "id": 2784858,
+      "name": "A. Pusateri",
+      "sub": true
+     },
+     {
+      "id": 2348528,
+      "name": "C. Ness",
+      "sub": true
+     },
+     {
+      "id": 2784864,
+      "name": "D. Johnson",
+      "sub": true
+     },
+     {
+      "id": 1604904,
+      "name": "L. Kearney",
+      "sub": true
+     },
+     {
+      "id": 1441098,
+      "name": "K. Ibekwe",
+      "sub": true
+     },
+     {
+      "id": 1441200,
+      "name": "K. Johnson",
+      "sub": true
+     },
+     {
+      "id": 2784861,
+      "name": "N. Pollard",
+      "sub": true
+     },
+     {
+      "id": 2784860,
+      "name": "T. Frank",
+      "sub": true
+     },
+     {
+      "id": 2269713,
+      "name": "F. Corato",
+      "sub": true
+     },
+     {
+      "id": 2784859,
+      "name": "Y. Nikonov",
+      "sub": true
+     },
+     {
+      "id": 2410074,
+      "name": "J. Randolph",
+      "sub": true
+     }
+    ],
+    "away": [
+     {
+      "id": 2953372,
+      "name": "M. Roberts",
+      "sub": true
+     },
+     {
+      "id": 2018474,
+      "name": "J. Laff",
+      "sub": true
+     },
+     {
+      "id": 2934367,
+      "name": "C. Brown",
+      "sub": true
+     },
+     {
+      "id": 2366731,
+      "name": "K. Massey",
+      "sub": true
+     },
+     {
+      "id": 2366756,
+      "name": "R. McIlraith",
+      "sub": true
+     },
+     {
+      "id": 1620147,
+      "name": "J. Mathews",
+      "sub": true
+     },
+     {
+      "id": 2953363,
+      "name": "J. Gaut",
+      "sub": true
+     },
+     {
+      "id": 2617560,
+      "name": "A. Jackson",
+      "sub": true
+     },
+     {
+      "id": 1988860,
+      "name": "T. No",
+      "sub": true
+     },
+     {
+      "id": 2366755,
+      "name": "J. Smalls",
+      "sub": true
+     },
+     {
+      "id": 2953378,
+      "name": "M. Stamps",
+      "sub": true
+     },
+     {
+      "id": 2953377,
+      "name": "J. Bell",
+      "sub": true
+     },
+     {
+      "id": 2953376,
+      "name": "J. Thomas",
+      "sub": true
+     }
+    ]
+   }
+  },
+  "sport": "basketball",
+  "eventId": 17460181,
+  "teams": {
+   "home": 34649,
+   "away": 304371
+  },
+  "competition": {
+   "name": "NCAA Men",
+   "ts": 1796785200,
+   "tier": 1
+  },
+  "keyPlayers": {
+   "home": [
+    {
+     "id": 1441200,
+     "name": "K. Johnson",
+     "goalie": false,
+     "apps": 5,
+     "starts": 0,
+     "avg": 16.2,
+     "last": 11.0,
+     "share": 0.191,
+     "minutes": 29.6,
+     "unit": "pts"
+    },
+    {
+     "id": 2410074,
+     "name": "J. Randolph",
+     "goalie": false,
+     "apps": 5,
+     "starts": 0,
+     "avg": 15.4,
+     "last": 10.0,
+     "share": 0.182,
+     "minutes": 32.2,
+     "unit": "pts"
+    },
+    {
+     "id": 2784859,
+     "name": "Y. Nikonov",
+     "goalie": false,
+     "apps": 5,
+     "starts": 0,
+     "avg": 14.6,
+     "last": 11.0,
+     "share": 0.173,
+     "minutes": 33.0,
+     "unit": "pts"
+    }
+   ]
+  },
+  "nextFixture": {
+   "home": {
+    "ts": 1797112800,
+    "tournament": "NCAA Men",
+    "round": "",
+    "tier": 1,
+    "eid": 17460448
+   }
+  },
+  "signals": [
+   {
+    "kind": "lineups_ok"
+   }
+  ],
+  "status": "lineups_ok",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-09T18:56:27.950332+00:00|False"
+ },
+ "basketball|Monmouth (N.J.)|La Salle": {
+  "checkedAt": "2026-12-09T18:56:27.950332+00:00",
+  "source": "llm",
+  "confirmed": false,
+  "side": "away",
+  "home": [],
+  "away": [
+   {
+    "name": "Jerome Brewer",
+    "importance": "key",
+    "status": "out",
+    "reason": "leg injury"
+   }
+  ],
+  "sources": [
+   "https://www.linecrush.com/games/200060",
+   "https://www.sportsline.com/college-basketball/game-forecast/NCAAB_20261208_LSALLE@MNMTH/",
+   "https://www.covers.com/sport/basketball/ncaab/injuries",
+   "https://www.scacchoops.com/injuries.asp?conference=Atlantic+10",
+   "https://getthebreakdown.com/games/2026-12-08/375706/"
+  ],
+  "lineup": null,
+  "board": "ok",
+  "top_block": false,
+  "netStars": 0,
+  "netKey": 1,
+  "llmAt": "2026-12-09T18:56:27.950332+00:00",
+  "lineupInfo": {
+   "confirmed": true,
+   "lineup": {
+    "home": [],
+    "away": []
+   },
+   "squad": {
+    "home": [
+     {
+      "id": 1908413,
+      "name": "J. Dobuol",
+      "sub": true
+     },
+     {
+      "id": 2348407,
+      "name": "S. Osei",
+      "sub": true
+     },
+     {
+      "id": 1441909,
+      "name": "M. Durr",
+      "sub": true
+     },
+     {
+      "id": 1954616,
+      "name": "J. Sanders",
+      "sub": true
+     },
+     {
+      "id": 1661740,
+      "name": "L. Walker",
+      "sub": true
+     },
+     {
+      "id": 1563153,
+      "name": "S. Spartalis",
+      "sub": true
+     },
+     {
+      "id": 2348216,
+      "name": "O. Harvey",
+      "sub": true
+     },
+     {
+      "id": 2881233,
+      "name": "T. Brooks Jr.",
+      "sub": true
+     },
+     {
+      "id": 2309720,
+      "name": "A. Walker",
+      "sub": true
+     },
+     {
+      "id": 1436656,
+      "name": "J. Collins",
+      "sub": true
+     },
+     {
+      "id": 2880400,
+      "name": "S. Marjanovic",
+      "sub": true
+     },
+     {
+      "id": 2348221,
+      "name": "Z. Griffin",
+      "sub": true
+     }
+    ],
+    "away": [
+     {
+      "id": 2744999,
+      "name": "R. Smith",
+      "sub": true
+     },
+     {
+      "id": 1600019,
+      "name": "K. Burton",
+      "sub": true
+     },
+     {
+      "id": 1899260,
+      "name": "J. Johnson",
+      "sub": true
+     },
+     {
+      "id": 1180139,
+      "name": "N. Collier",
+      "sub": true
+     },
+     {
+      "id": 1599862,
+      "name": "R. Dockery",
+      "sub": true
+     },
+     {
+      "id": 1599087,
+      "name": "A. Finkley",
+      "sub": true
+     },
+     {
+      "id": 2309725,
+      "name": "D. Booker",
+      "sub": true
+     },
+     {
+      "id": 1602266,
+      "name": "B. Beatty",
+      "sub": true
+     },
+     {
+      "id": 1147122,
+      "name": "V. Zanki",
+      "sub": true
+     },
+     {
+      "id": 1908645,
+      "name": "E. Rink",
+      "sub": true
+     },
+     {
+      "id": 1179620,
+      "name": "T. Moss",
+      "sub": true
+     }
+    ]
+   }
+  },
+  "sport": "basketball",
+  "eventId": 17460140,
+  "teams": {
+   "home": 187546,
+   "away": 86828
+  },
+  "competition": {
+   "name": "NCAA Men's Division I",
+   "ts": 1796774400,
+   "tier": 1
+  },
+  "keyPlayers": {
+   "away": [
+    {
+     "id": 1599862,
+     "name": "R. Dockery",
+     "goalie": false,
+     "apps": 5,
+     "starts": 0,
+     "avg": 16.6,
+     "last": 11.0,
+     "share": 0.198,
+     "minutes": 24.6,
+     "unit": "pts"
+    },
+    {
+     "id": 2309725,
+     "name": "D. Booker",
+     "goalie": false,
+     "apps": 5,
+     "starts": 0,
+     "avg": 16.0,
+     "last": 13.0,
+     "share": 0.191,
+     "minutes": 24.2,
+     "unit": "pts"
+    },
+    {
+     "id": 1600019,
+     "name": "K. Burton",
+     "goalie": false,
+     "apps": 5,
+     "starts": 0,
+     "avg": 10.2,
+     "last": 0.0,
+     "share": 0.122,
+     "minutes": 23.4,
+     "unit": "pts"
+    }
+   ]
+  },
+  "nextFixture": {
+   "away": {
+    "ts": 1797102000,
+    "tournament": "NCAA Men's Division I",
+    "round": "",
+    "tier": 1,
+    "eid": 17460353
+   }
+  },
+  "signals": [
+   {
+    "kind": "lineups_ok"
+   }
+  ],
+  "status": "lineups_ok",
+  "aiSummary": "La Salle is missing key player Jerome Brewer due to a leg injury, while Monmouth has no reported absences. This absence weakens our pick.",
+  "aiSummarySig": "2026-12-09T18:56:27.950332+00:00|False"
+ },
+ "basketball|Delaware State|Binghamton": {
+  "checkedAt": "2026-12-09T18:56:27.950332+00:00",
+  "source": "llm",
+  "confirmed": false,
+  "side": "away",
+  "home": [],
+  "away": [],
+  "sources": [
+   "https://www.covers.com/sport/basketball/ncaab/teams/main/binghamton-bearcats/injuries",
+   "https://basketball.realgm.com/ncaa/preview/2026-12-08/Binghamton-at-Delaware-State/532367",
+   "https://www.sportsline.com/college-basketball/game-forecast/NCAAB_20261208_BING@DELST/",
+   "https://www.sportsline.com/college-basketball/game-forecast/NCAAB_20261208_BING@DELST/daily-fantasy-projections/",
+   "https://walkoffbets.com/game/ncaab/401911283"
+  ],
+  "lineup": null,
+  "board": "ok",
+  "top_block": false,
+  "netStars": 0,
+  "netKey": 0,
+  "llmAt": "2026-12-09T18:56:27.950332+00:00",
+  "lineupInfo": {
+   "confirmed": true,
+   "lineup": {
+    "home": [],
+    "away": []
+   },
+   "squad": {
+    "home": [
+     {
+      "id": 1599941,
+      "name": "N. Muhammad",
+      "sub": true
+     },
+     {
+      "id": 2799545,
+      "name": "J. Obiora",
+      "sub": true
+     },
+     {
+      "id": 1430975,
+      "name": "P. Smith",
+      "sub": true
+     },
+     {
+      "id": 2799540,
+      "name": "A. Parker",
+      "sub": true
+     },
+     {
+      "id": 2799528,
+      "name": "G. Ekukwai",
+      "sub": true
+     },
+     {
+      "id": 2799526,
+      "name": "I. Sullivan",
+      "sub": true
+     },
+     {
+      "id": 1599135,
+      "name": "D. Shepherd",
+      "sub": true
+     },
+     {
+      "id": 2799524,
+      "name": "F. Muntari",
+      "sub": true
+     },
+     {
+      "id": 1446309,
+      "name": "R. Moore",
+      "sub": true
+     },
+     {
+      "id": 2350714,
+      "name": "J. S. Clair",
+      "sub": true
+     }
+    ],
+    "away": [
+     {
+      "id": 1599695,
+      "name": "E. Ashe",
+      "sub": true
+     },
+     {
+      "id": 2020504,
+      "name": "S. Senghore",
+      "sub": true
+     },
+     {
+      "id": 2291271,
+      "name": "J. Blackburn",
+      "sub": true
+     },
+     {
+      "id": 1599777,
+      "name": "J. Quigley",
+      "sub": true
+     },
+     {
+      "id": 2342666,
+      "name": "B. Montgomery Jr.",
+      "sub": true
+     },
+     {
+      "id": 1446248,
+      "name": "D. Lilley",
+      "sub": true
+     },
+     {
+      "id": 1599692,
+      "name": "S. Snagg",
+      "sub": true
+     },
+     {
+      "id": 1908325,
+      "name": "D. Godfrey",
+      "sub": true
+     },
+     {
+      "id": 1598635,
+      "name": "K. Robinson",
+      "sub": true
+     },
+     {
+      "id": 2291276,
+      "name": "J. Kelsey",
+      "sub": true
+     },
+     {
+      "id": 1600772,
+      "name": "J. Lemond",
+      "sub": true
+     },
+     {
+      "id": 1963150,
+      "name": "J. Karram",
+      "sub": true
+     }
+    ]
+   }
+  },
+  "sport": "basketball",
+  "eventId": 17460156,
+  "teams": {
+   "home": 89138,
+   "away": 34623
+  },
+  "competition": {
+   "name": "NCAA Men's Division I",
+   "ts": 1796776200,
+   "tier": 1
+  },
+  "keyPlayers": {
+   "away": [
+    {
+     "id": 1599777,
+     "name": "J. Quigley",
+     "goalie": false,
+     "apps": 4,
+     "starts": 0,
+     "avg": 15.5,
+     "last": 16.0,
+     "share": 0.173,
+     "minutes": 37.0,
+     "unit": "pts"
+    },
+    {
+     "id": 1908325,
+     "name": "D. Godfrey",
+     "goalie": false,
+     "apps": 5,
+     "starts": 0,
+     "avg": 11.4,
+     "last": 7.0,
+     "share": 0.159,
+     "minutes": 22.8,
+     "unit": "pts"
+    },
+    {
+     "id": 1446248,
+     "name": "D. Lilley",
+     "goalie": false,
+     "apps": 5,
+     "starts": 0,
+     "avg": 10.6,
+     "last": 8.0,
+     "share": 0.148,
+     "minutes": 28.2,
+     "unit": "pts"
+    }
+   ]
+  },
+  "nextFixture": {
+   "away": {
+    "ts": 1797636600,
+    "tournament": "NCAA Men's Division I",
+    "round": "",
+    "tier": 1,
+    "eid": 16859196
+   }
+  },
+  "signals": [
+   {
+    "kind": "lineups_ok"
+   }
+  ],
+  "status": "lineups_ok",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-09T18:56:27.950332+00:00|False"
+ },
+ "football|SS Pennarossa|SP Tre Penne": {
+  "checkedAt": "2026-12-09T18:56:27.950332+00:00",
+  "source": "llm",
+  "confirmed": false,
+  "side": "away",
+  "home": [],
+  "away": [],
+  "sources": [
+   "https://www.transfermarkt.com/ss-pennarossa/sperrenundverletzungen/verein/10612",
+   "https://www.transfermarkt.com/sp-tre-penne/sperrenundverletzungen/verein/10747",
+   "https://www.sanmarinortv.sm/sport/calcio-sammarinese-c15/coppa-titano-tre-sfide-valgono-la-semifinale-si-completa-domagnano-tre-fiori-a299537",
+   "https://leon.bet/blog/forecasts/soccer/pennarossa-sp-tre-penne-9-12-2026-user",
+   "https://oddspedia.com/football/teams/tre-penne-5890"
+  ],
+  "lineup": null,
+  "board": "ok",
+  "top_block": false,
+  "netStars": 0,
+  "netKey": 0,
+  "llmAt": "2026-12-09T18:56:27.950332+00:00",
+  "sport": "football",
+  "eventId": 17452187,
+  "teams": {
+   "home": 33821,
+   "away": 37862
+  },
+  "competition": {
+   "name": "Coppa Titano",
+   "ts": 1796845500,
+   "tier": 1
+  },
+  "keyPlayers": {
+   "away": []
+  },
+  "nextFixture": {
+   "away": {
+    "ts": 1797170400,
+    "tournament": "Campionato Sammarinese",
+    "round": "",
+    "tier": 1,
+    "eid": 17446131
+   }
+  },
+  "signals": [],
+  "status": "no_key_absence",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-09T18:56:27.950332+00:00|False"
+ },
+ "football|FC Atert Bissen|FC Differdange 03": {
+  "checkedAt": "2026-12-09T18:56:27.950332+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "away",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "llmAt": "2026-12-09T18:56:27.950332+00:00",
+  "sport": "football",
+  "eventId": 17673472,
+  "teams": {
+   "home": 38989,
+   "away": 7605
+  },
+  "competition": {
+   "name": "Division Nationale",
+   "ts": 1796842800,
+   "tier": 1
+  },
+  "keyPlayers": {
+   "away": [
+    {
+     "id": 1470542,
+     "name": "S. Jude",
+     "goalie": false,
+     "apps": 4,
+     "starts": 4,
+     "avg": 1.5,
+     "last": 1.0,
+     "share": 0.353,
+     "minutes": 88.0,
+     "unit": "G+A"
+    },
+    {
+     "id": 797759,
+     "name": "S. Thill",
+     "goalie": false,
+     "apps": 4,
+     "starts": 4,
+     "avg": 1.0,
+     "last": 2.0,
+     "share": 0.235,
+     "minutes": 88.0,
+     "unit": "G+A"
+    },
+    {
+     "id": 1492698,
+     "name": "L. Rauch",
+     "goalie": false,
+     "apps": 4,
+     "starts": 4,
+     "avg": 0.8,
+     "last": 0.0,
+     "share": 0.176,
+     "minutes": 90.0,
+     "unit": "G+A"
+    }
+   ]
+  },
+  "nextFixture": {
+   "away": {
+    "ts": 1797174000,
+    "tournament": "Coupe de Luxembourg",
+    "round": "Round of 16",
+    "tier": 1,
+    "eid": 17624572
+   }
+  },
+  "signals": [],
+  "status": "unknown",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-09T18:56:27.950332+00:00|False"
+ },
+ "football|Liverpool U19|Porto U19": {
+  "checkedAt": "2026-12-09T18:56:27.950332+00:00",
+  "source": "sofascore",
+  "confirmed": true,
+  "side": "home",
+  "home": [
+   {
+    "name": "A. Ayman",
+    "importance": "star",
+    "status": "out",
+    "reason": "on the bench (confirmed line-up)",
+    "id": 1819721,
+    "source": "sofascore"
+   }
+  ],
+  "away": [],
+  "sources": null,
+  "lineup": {
+   "home": [
+    {
+     "name": "B. Hall-MacDonald",
+     "id": 1952923,
+     "star": false
+    },
+    {
+     "name": "R. Cowley",
+     "id": 1913156,
+     "star": false
+    },
+    {
+     "name": "O. O'Connor",
+     "id": 1952928,
+     "star": false
+    },
+    {
+     "name": "C. Williams",
+     "id": 1920149,
+     "star": false
+    },
+    {
+     "name": "T. Ndiaye",
+     "id": 2169894,
+     "star": false
+    },
+    {
+     "name": "L. Eden",
+     "id": 2398979,
+     "star": false
+    },
+    {
+     "name": "J. Sonni-Lambie",
+     "id": 2014127,
+     "star": false
+    },
+    {
+     "name": "J. Upton",
+     "id": 1917672,
+     "star": false
+    },
+    {
+     "name": "J. Abe",
+     "id": 2148398,
+     "star": false
+    },
+    {
+     "name": "W. Wright",
+     "id": 1984100,
+     "star": true
+    },
+    {
+     "name": "J. Bradshaw",
+     "id": 1913174,
+     "star": false
+    }
+   ],
+   "away": [
+    {
+     "name": "A. Nikolov",
+     "id": 2190207,
+     "star": false
+    },
+    {
+     "name": "Y. Pereira",
+     "id": 1992893,
+     "star": false
+    },
+    {
+     "name": "S. Gomes",
+     "id": 2322303,
+     "star": false
+    },
+    {
+     "name": "Chelmik",
+     "id": 1862159,
+     "star": false
+    },
+    {
+     "name": "M. Cunha",
+     "id": 1586633,
+     "star": false
+    },
+    {
+     "name": "M. Mide",
+     "id": 1961125,
+     "star": true
+    },
+    {
+     "name": "E. Granaas",
+     "id": 2119914,
+     "star": false
+    },
+    {
+     "name": "T. Silva",
+     "id": 1994473,
+     "star": false
+    },
+    {
+     "name": "D. Cunha",
+     "id": 1961110,
+     "star": true
+    },
+    {
+     "name": "G. Mec",
+     "id": 1895377,
+     "star": true
+    },
+    {
+     "name": "T. Jamanca",
+     "id": 2737014,
+     "star": false
+    }
+   ]
+  },
+  "board": "downgrade",
+  "top_block": true,
+  "netStars": 1,
+  "netKey": 1,
+  "lineupInfo": {
+   "confirmed": true,
+   "lineup": {
+    "home": [
+     {
+      "name": "B. Hall-MacDonald",
+      "id": 1952923,
+      "star": false
+     },
+     {
+      "name": "R. Cowley",
+      "id": 1913156,
+      "star": false
+     },
+     {
+      "name": "O. O'Connor",
+      "id": 1952928,
+      "star": false
+     },
+     {
+      "name": "C. Williams",
+      "id": 1920149,
+      "star": false
+     },
+     {
+      "name": "T. Ndiaye",
+      "id": 2169894,
+      "star": false
+     },
+     {
+      "name": "L. Eden",
+      "id": 2398979,
+      "star": false
+     },
+     {
+      "name": "J. Sonni-Lambie",
+      "id": 2014127,
+      "star": false
+     },
+     {
+      "name": "J. Upton",
+      "id": 1917672,
+      "star": false
+     },
+     {
+      "name": "J. Abe",
+      "id": 2148398,
+      "star": false
+     },
+     {
+      "name": "W. Wright",
+      "id": 1984100,
+      "star": true
+     },
+     {
+      "name": "J. Bradshaw",
+      "id": 1913174,
+      "star": false
+     }
+    ],
+    "away": [
+     {
+      "name": "A. Nikolov",
+      "id": 2190207,
+      "star": false
+     },
+     {
+      "name": "Y. Pereira",
+      "id": 1992893,
+      "star": false
+     },
+     {
+      "name": "S. Gomes",
+      "id": 2322303,
+      "star": false
+     },
+     {
+      "name": "Chelmik",
+      "id": 1862159,
+      "star": false
+     },
+     {
+      "name": "M. Cunha",
+      "id": 1586633,
+      "star": false
+     },
+     {
+      "name": "M. Mide",
+      "id": 1961125,
+      "star": true
+     },
+     {
+      "name": "E. Granaas",
+      "id": 2119914,
+      "star": false
+     },
+     {
+      "name": "T. Silva",
+      "id": 1994473,
+      "star": false
+     },
+     {
+      "name": "D. Cunha",
+      "id": 1961110,
+      "star": true
+     },
+     {
+      "name": "G. Mec",
+      "id": 1895377,
+      "star": true
+     },
+     {
+      "name": "T. Jamanca",
+      "id": 2737014,
+      "star": false
+     }
+    ]
+   },
+   "squad": {
+    "home": [
+     {
+      "id": 1952923,
+      "name": "B. Hall-MacDonald",
+      "sub": false
+     },
+     {
+      "id": 1913156,
+      "name": "R. Cowley",
+      "sub": false
+     },
+     {
+      "id": 1952928,
+      "name": "O. O'Connor",
+      "sub": false
+     },
+     {
+      "id": 1920149,
+      "name": "C. Williams",
+      "sub": false
+     },
+     {
+      "id": 2169894,
+      "name": "T. Ndiaye",
+      "sub": false
+     },
+     {
+      "id": 2398979,
+      "name": "L. Eden",
+      "sub": false
+     },
+     {
+      "id": 2014127,
+      "name": "J. Sonni-Lambie",
+      "sub": false
+     },
+     {
+      "id": 1917672,
+      "name": "J. Upton",
+      "sub": false
+     },
+     {
+      "id": 2148398,
+      "name": "J. Abe",
+      "sub": false
+     },
+     {
+      "id": 1984100,
+      "name": "W. Wright",
+      "sub": false
+     },
+     {
+      "id": 1913174,
+      "name": "J. Bradshaw",
+      "sub": false
+     },
+     {
+      "id": 2249956,
+      "name": "E. F. Leonárd",
+      "sub": true
+     },
+     {
+      "id": 2049908,
+      "name": "A. Yeguo",
+      "sub": true
+     },
+     {
+      "id": 2223422,
+      "name": "F. Inglethorpe",
+      "sub": true
+     },
+     {
+      "id": 2295477,
+      "name": "M. Wright",
+      "sub": true
+     },
+     {
+      "id": 2883140,
+      "name": "D. Jikiemi",
+      "sub": true
+     },
+     {
+      "id": 2398980,
+      "name": "C. Huth",
+      "sub": true
+     },
+     {
+      "id": 1819721,
+      "name": "A. Ayman",
+      "sub": true
+     },
+     {
+      "id": 2222878,
+      "name": "H. Murray-Holme",
+      "sub": true
+     }
+    ],
+    "away": [
+     {
+      "id": 2190207,
+      "name": "A. Nikolov",
+      "sub": false
+     },
+     {
+      "id": 1992893,
+      "name": "Y. Pereira",
+      "sub": false
+     },
+     {
+      "id": 2322303,
+      "name": "S. Gomes",
+      "sub": false
+     },
+     {
+      "id": 1862159,
+      "name": "Chelmik",
+      "sub": false
+     },
+     {
+      "id": 1586633,
+      "name": "M. Cunha",
+      "sub": false
+     },
+     {
+      "id": 1961125,
+      "name": "M. Mide",
+      "sub": false
+     },
+     {
+      "id": 2119914,
+      "name": "E. Granaas",
+      "sub": false
+     },
+     {
+      "id": 1994473,
+      "name": "T. Silva",
+      "sub": false
+     },
+     {
+      "id": 1961110,
+      "name": "D. Cunha",
+      "sub": false
+     },
+     {
+      "id": 1895377,
+      "name": "G. Mec",
+      "sub": false
+     },
+     {
+      "id": 2737014,
+      "name": "T. Jamanca",
+      "sub": false
+     },
+     {
+      "id": 2148394,
+      "name": "G. Fontes",
+      "sub": true
+     },
+     {
+      "id": 1963845,
+      "name": "A. Miranda",
+      "sub": true
+     },
+     {
+      "id": 1586654,
+      "name": "C. Varela",
+      "sub": true
+     },
+     {
+      "id": 2451158,
+      "name": "H. Froholdt",
+      "sub": true
+     },
+     {
+      "id": 2165029,
+      "name": "R. Teixeira",
+      "sub": true
+     },
+     {
+      "id": 1931489,
+      "name": "H. Charuzy",
+      "sub": true
+     },
+     {
+      "id": 1862161,
+      "name": "G. Oliveira",
+      "sub": true
+     },
+     {
+      "id": 1862165,
+      "name": "J. Abreu",
+      "sub": true
+     },
+     {
+      "id": 2575845,
+      "name": "T. Portugal",
+      "sub": true
+     }
+    ]
+   }
+  },
+  "sport": "football",
+  "extra": {
+   "home": [
+    {
+     "name": "Alexis Mac Allister",
+     "status": "out",
+     "reason": "Yellow cards",
+     "source": "sportsgambler",
+     "url": "https://www.sportsgambler.com/injuries/football/",
+     "position": "M"
+    },
+    {
+     "name": "Bradley Barcola",
+     "status": "out",
+     "reason": "2nd yellow (Red)",
+     "source": "sportsgambler",
+     "url": "https://www.sportsgambler.com/injuries/football/",
+     "position": "F"
+    },
+    {
+     "name": "Jeremie Frimpong",
+     "status": "doubtful",
+     "reason": "Illness",
+     "source": "sportsgambler",
+     "url": "https://www.sportsgambler.com/injuries/football/",
+     "position": "D"
+    },
+    {
+     "name": "Cody Gakpo",
+     "status": "doubtful",
+     "reason": "Calf",
+     "source": "sportsgambler",
+     "url": "https://www.sportsgambler.com/injuries/football/",
+     "position": "F"
+    },
+    {
+     "name": "Ryan Gravenberch",
+     "status": "out",
+     "reason": "Calf",
+     "source": "sportsgambler",
+     "url": "https://www.sportsgambler.com/injuries/football/",
+     "position": "M"
+    },
+    {
+     "name": "Hugo Ekitike",
+     "status": "out",
+     "reason": "Calf",
+     "source": "sportsgambler",
+     "url": "https://www.sportsgambler.com/injuries/football/",
+     "position": "F"
+    },
+    {
+     "name": "Conor Bradley",
+     "status": "out",
+     "reason": "Knee",
+     "source": "sportsgambler",
+     "url": "https://www.sportsgambler.com/injuries/football/",
+     "position": "D"
+    },
+    {
+     "name": "Vitezslav Jaros",
+     "status": "out",
+     "reason": "Other",
+     "source": "sportsgambler",
+     "url": "https://www.sportsgambler.com/injuries/football/",
+     "position": "G"
+    }
+   ],
+   "away": []
+  },
+  "extraSources": [
+   "sportsgambler_football"
+  ],
+  "eventId": 17063036,
+  "teams": {
+   "home": 90134,
+   "away": 78117
+  },
+  "competition": {
+   "name": "UEFA Youth League",
+   "ts": 1796828400,
+   "tier": 1
+  },
+  "keyPlayers": {
+   "home": [
+    {
+     "id": 1984100,
+     "name": "W. Wright",
+     "goalie": false,
+     "apps": 5,
+     "starts": 5,
+     "avg": 2.4,
+     "last": 2.0,
+     "share": 0.5,
+     "minutes": 90.0,
+     "unit": "G+A"
+    },
+    {
+     "id": 2014127,
+     "name": "J. Sonni-Lambie",
+     "goalie": false,
+     "apps": 4,
+     "starts": 4,
+     "avg": 0.8,
+     "last": 1.0,
+     "share": 0.125,
+     "minutes": 77.0,
+     "unit": "G+A"
+    },
+    {
+     "id": 2398979,
+     "name": "L. Eden",
+     "goalie": false,
+     "apps": 5,
+     "starts": 5,
+     "avg": 0.6,
+     "last": 0.0,
+     "share": 0.125,
+     "minutes": 76.8,
+     "unit": "G+A"
+    }
+   ]
+  },
+  "nextFixture": {
+   "home": null
+  },
+  "signals": [
+   {
+    "kind": "lineups_ok"
+   }
+  ],
+  "status": "lineups_ok",
+  "aiSummary": "Liverpool U19's star player A. Ayman is confirmed on the bench, while Porto U19 has no reported absences.",
+  "aiSummarySig": "2026-12-09T18:56:27.950332+00:00|True"
+ },
+ "hockey|Rockford IceHogs|Manitoba Moose": {
+  "checkedAt": "2026-12-09T18:56:27.950332+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "away",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "llmAt": "2026-12-09T18:56:27.950332+00:00",
+  "sport": "hockey",
+  "eventId": 16500135,
+  "teams": {
+   "home": 45174,
+   "away": 45167
+  },
+  "competition": {
+   "name": "AHL",
+   "ts": 1796778000,
+   "tier": 1
+  },
+  "keyPlayers": {
+   "away": []
+  },
+  "nextFixture": {
+   "away": {
+    "ts": 1796864400,
+    "tournament": "AHL",
+    "round": "",
+    "tier": 1,
+    "eid": 16500141
+   }
+  },
+  "signals": [],
+  "status": "unknown",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-09T18:56:27.950332+00:00|False"
+ },
+ "hockey|St. Louis Blues|Colorado Avalanche": {
+  "checkedAt": "2026-12-09T18:56:27.950332+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "away",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "llmAt": "2026-12-09T18:56:27.950332+00:00",
+  "lineupInfo": {
+   "confirmed": true,
+   "lineup": {
+    "home": [
+     {
+      "name": "J. Neighbours",
+      "id": 1143941,
+      "star": false
+     },
+     {
+      "name": "A. Toropchenko",
+      "id": 901197,
+      "star": false
+     },
+     {
+      "name": "J. Berggren",
+      "id": 912138,
+      "star": false
+     },
+     {
+      "name": "J. Hofer",
+      "id": 950789,
+      "star": false
+     },
+     {
+      "name": "P. Broberg",
+      "id": 957923,
+      "star": false
+     },
+     {
+      "name": "D. Holloway",
+      "id": 1096103,
+      "star": false
+     },
+     {
+      "name": "J. Barron",
+      "id": 1096100,
+      "star": false
+     },
+     {
+      "name": "R. Thomas",
+      "id": 901200,
+      "star": false
+     },
+     {
+      "name": "M. McTavish",
+      "id": 1147200,
+      "star": false
+     },
+     {
+      "name": "L. Mailloux",
+      "id": 1415564,
+      "star": false
+     },
+     {
+      "name": "A. Kaskimäki",
+      "id": 1166766,
+      "star": false
+     }
+    ],
+    "away": [
+     {
+      "name": "P. Kelly",
+      "id": 903199,
+      "star": false
+     },
+     {
+      "name": "L. O'Connor",
+      "id": 953926,
+      "star": false
+     },
+     {
+      "name": "A. Beckman",
+      "id": 1145136,
+      "star": false
+     },
+     {
+      "name": "S. Malinski",
+      "id": 1658150,
+      "star": false
+     },
+     {
+      "name": "I. D. Nabokov",
+      "id": 1096260,
+      "star": false
+     },
+     {
+      "name": "T. Makar",
+      "id": 1548643,
+      "star": false
+     },
+     {
+      "name": "T. Hughes",
+      "id": 2701617,
+      "star": false
+     },
+     {
+      "name": "N. Kadri",
+      "id": 137295,
+      "star": false
+     },
+     {
+      "name": "G. Landeskog",
+      "id": 181523,
+      "star": false
+     },
+     {
+      "name": "A. Lehkonen",
+      "id": 220107,
+      "star": false
+     },
+     {
+      "name": "J. Schwartz",
+      "id": 226630,
+      "star": false
+     }
+    ]
+   },
+   "squad": {
+    "home": [
+     {
+      "id": 1143941,
+      "name": "J. Neighbours",
+      "sub": false
+     },
+     {
+      "id": 901197,
+      "name": "A. Toropchenko",
+      "sub": false
+     },
+     {
+      "id": 912138,
+      "name": "J. Berggren",
+      "sub": false
+     },
+     {
+      "id": 950789,
+      "name": "J. Hofer",
+      "sub": false
+     },
+     {
+      "id": 957923,
+      "name": "P. Broberg",
+      "sub": false
+     },
+     {
+      "id": 1096103,
+      "name": "D. Holloway",
+      "sub": false
+     },
+     {
+      "id": 1096100,
+      "name": "J. Barron",
+      "sub": false
+     },
+     {
+      "id": 901200,
+      "name": "R. Thomas",
+      "sub": false
+     },
+     {
+      "id": 1147200,
+      "name": "M. McTavish",
+      "sub": false
+     },
+     {
+      "id": 1415564,
+      "name": "L. Mailloux",
+      "sub": false
+     },
+     {
+      "id": 1166766,
+      "name": "A. Kaskimäki",
+      "sub": false
+     },
+     {
+      "id": 1410974,
+      "name": "J. Snuggerud",
+      "sub": false
+     },
+     {
+      "id": 1404060,
+      "name": "O. Stenberg",
+      "sub": false
+     },
+     {
+      "id": 816198,
+      "name": "B. Carlo",
+      "sub": false
+     },
+     {
+      "id": 137878,
+      "name": "C. Fowler",
+      "sub": false
+     },
+     {
+      "id": 262435,
+      "name": "P. Buchnevich",
+      "sub": false
+     },
+     {
+      "id": 815083,
+      "name": "P. Suter",
+      "sub": false
+     },
+     {
+      "id": 815576,
+      "name": "C. Parayko",
+      "sub": false
+     },
+     {
+      "id": 901778,
+      "name": "R. Johnston",
+      "sub": false
+     }
+    ],
+    "away": [
+     {
+      "id": 903199,
+      "name": "P. Kelly",
+      "sub": false
+     },
+     {
+      "id": 953926,
+      "name": "L. O'Connor",
+      "sub": false
+     },
+     {
+      "id": 1145136,
+      "name": "A. Beckman",
+      "sub": false
+     },
+     {
+      "id": 1658150,
+      "name": "S. Malinski",
+      "sub": false
+     },
+     {
+      "id": 1096260,
+      "name": "I. D. Nabokov",
+      "sub": false
+     },
+     {
+      "id": 1548643,
+      "name": "T. Makar",
+      "sub": false
+     },
+     {
+      "id": 2701617,
+      "name": "T. Hughes",
+      "sub": false
+     },
+     {
+      "id": 137295,
+      "name": "N. Kadri",
+      "sub": false
+     },
+     {
+      "id": 181523,
+      "name": "G. Landeskog",
+      "sub": false
+     },
+     {
+      "id": 220107,
+      "name": "A. Lehkonen",
+      "sub": false
+     },
+     {
+      "id": 226630,
+      "name": "J. Schwartz",
+      "sub": false
+     },
+     {
+      "id": 353300,
+      "name": "B. Nelson",
+      "sub": false
+     },
+     {
+      "id": 794126,
+      "name": "B. Kulak",
+      "sub": false
+     },
+     {
+      "id": 903046,
+      "name": "N. Juulsen",
+      "sub": false
+     },
+     {
+      "id": 30888,
+      "name": "B. Burns",
+      "sub": false
+     },
+     {
+      "id": 898504,
+      "name": "N. Roy",
+      "sub": false
+     },
+     {
+      "id": 886767,
+      "name": "D. Toews",
+      "sub": false
+     },
+     {
+      "id": 900546,
+      "name": "M. Nečas",
+      "sub": false
+     },
+     {
+      "id": 981301,
+      "name": "C. Makar",
+      "sub": false
+     }
+    ]
+   }
+  },
+  "sport": "hockey",
+  "eventId": 16550929,
+  "teams": {
+   "home": 3695,
+   "away": 3682
+  },
+  "competition": {
+   "name": "NHL",
+   "ts": 1796778000,
+   "tier": 1
+  },
+  "keyPlayers": {
+   "away": [
+    {
+     "id": 137295,
+     "name": "N. Kadri",
+     "goalie": false,
+     "apps": 5,
+     "starts": 5,
+     "avg": 1.2,
+     "last": 1.0,
+     "share": 0.133,
+     "minutes": 18.0,
+     "unit": "pts"
+    },
+    {
+     "id": 1658150,
+     "name": "S. Malinski",
+     "goalie": false,
+     "apps": 5,
+     "starts": 5,
+     "avg": 1.0,
+     "last": 1.0,
+     "share": 0.111,
+     "minutes": 20.2,
+     "unit": "pts"
+    },
+    {
+     "id": 181523,
+     "name": "G. Landeskog",
+     "goalie": false,
+     "apps": 5,
+     "starts": 5,
+     "avg": 1.0,
+     "last": 0.0,
+     "share": 0.111,
+     "minutes": 18.4,
+     "unit": "pts"
+    }
+   ]
+  },
+  "nextFixture": {
+   "away": {
+    "ts": 1797127200,
+    "tournament": "NHL",
+    "round": "",
+    "tier": 1,
+    "eid": 16550958
+   }
+  },
+  "signals": [
+   {
+    "kind": "lineups_ok"
+   }
+  ],
+  "status": "lineups_ok",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-09T18:56:27.950332+00:00|False"
+ },
+ "tennis|Gobbi Monllau A. V.|Nahmias Melo Rodrigues B.": {
+  "checkedAt": "2026-12-09T18:56:27.950332+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "home",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "llmAt": "2026-12-09T18:56:27.950332+00:00",
+  "sport": "tennis",
+  "signals": [],
+  "status": "unknown",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-09T18:56:27.950332+00:00|False"
+ },
+ "tennis|Reed L.|Hinojosa Gomez J.": {
+  "checkedAt": "2026-12-09T18:56:27.950332+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "away",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "llmAt": "2026-12-09T18:56:27.950332+00:00",
+  "sport": "tennis",
+  "signals": [],
+  "status": "unknown",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-09T18:56:27.950332+00:00|False"
+ },
+ "volleyball|UYBA Busto Arsizio W|Cuneo W": {
+  "checkedAt": "2026-12-09T18:56:27.950332+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "home",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "llmAt": "2026-12-09T18:56:27.950332+00:00",
+  "sport": "volleyball",
+  "eventId": 16605536,
+  "teams": {
+   "home": 24980,
+   "away": 267895
+  },
+  "competition": {
+   "name": "Serie A1, Women",
+   "ts": 1796844600,
+   "tier": 1
+  },
+  "keyPlayers": {
+   "home": []
+  },
+  "nextFixture": {
+   "home": {
+    "ts": 1797177600,
+    "tournament": "Serie A1, Women",
+    "round": "",
+    "tier": 1,
+    "eid": 16605544
+   }
+  },
+  "signals": [],
+  "status": "unknown",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-09T18:56:27.950332+00:00|False"
+ },
+ "volleyball|Anioly Torun|Swidnik": {
+  "checkedAt": "2026-12-09T18:56:27.950332+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "home",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "llmAt": "2026-12-09T18:56:27.950332+00:00",
+  "sport": "volleyball",
+  "eventId": 17639311,
+  "teams": {
+   "home": 504150,
+   "away": 363201
+  },
+  "competition": {
+   "name": "Puchar Polski",
+   "ts": 1796839200,
+   "tier": 1
+  },
+  "keyPlayers": {
+   "home": []
+  },
+  "nextFixture": {
+   "home": {
+    "ts": 1797174000,
+    "tournament": "1. Liga",
+    "round": "",
+    "tier": 1,
+    "eid": 16506792
+   }
+  },
+  "signals": [],
+  "status": "unknown",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-09T18:56:27.950332+00:00|False"
+ },
+ "volleyball|Minas K|SESC-RJ K": {
+  "checkedAt": "2026-12-09T18:56:27.950332+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "away",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "llmAt": "2026-12-09T18:56:27.950332+00:00",
+  "sport": "volleyball",
+  "eventId": 17267828,
+  "teams": {
+   "home": 121038,
+   "away": 120962
+  },
+  "competition": {
+   "name": "Superliga, Women",
+   "ts": 1796774400,
+   "tier": 1
+  },
+  "keyPlayers": {
+   "away": []
+  },
+  "nextFixture": {
+   "away": {
+    "ts": 1797292800,
+    "tournament": "Superliga, Women",
+    "round": "",
+    "tier": 1,
+    "eid": 17267835
+   }
+  },
+  "signals": [],
+  "status": "unknown",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-09T18:56:27.950332+00:00|False"
+ },
+ "volleyball|Amriswil|VK Lvi Prague": {
+  "checkedAt": "2026-12-09T18:56:27.950332+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "away",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "llmAt": "2026-12-09T18:56:27.950332+00:00",
+  "sport": "volleyball",
+  "eventId": 16562508,
+  "teams": {
+   "home": 43350,
+   "away": 43386
+  },
+  "competition": {
+   "name": "CEV Cup",
+   "ts": 1796839200,
+   "tier": 3
+  },
+  "keyPlayers": {
+   "away": []
+  },
+  "nextFixture": {
+   "away": {
+    "ts": 1797094800,
+    "tournament": "Extraliga",
+    "round": "",
+    "tier": 1,
+    "eid": 16442729
+   }
+  },
+  "signals": [],
+  "status": "unknown",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-09T18:56:27.950332+00:00|False"
  }
 }
