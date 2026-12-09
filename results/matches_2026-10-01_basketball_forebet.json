@@ -242,26 +242,26 @@
     {
       "homeTeam": "Motilones del Norte",
       "awayTeam": "Piratas de Bogota",
-      "time": "11:30",
+      "time": "1:30",
       "league": "CO1",
       "country": null,
       "source": "forebet",
       "matchUrl": "https://www.livesport.com/pl/mecz/koszykowka/motilones-del-norte-Sb8YL6n1/piratas-de-bogota-4OULOkda/?mid=4O2glA7s",
-      "forebetUrl": "https://www.forebet.com/en/basketball/matches/lbp/motilones-del-norte-piratas-de-bogota/295022",
+      "forebetUrl": "https://www.forebet.com/en/basketball/matches/lbp/motilones-del-norte-piratas-de-bogota/295021",
       "qualifies": true,
       "channelQualifies": false,
       "emailQualifies": true,
       "skipReasons": [],
       "forebet": {
         "prediction": "1",
-        "probability": 60.0,
-        "homeProb": 60,
+        "probability": 65.0,
+        "homeProb": 65,
         "drawProb": null,
-        "awayProb": 40,
-        "exactScore": "74-68",
-        "avgGoals": 151.4,
+        "awayProb": 35,
+        "exactScore": "73-61",
+        "avgGoals": 147.0,
         "favorite": "home",
-        "gap": 20
+        "gap": 30
       },
       "h2h": {
         "total": 5,
@@ -324,37 +324,37 @@
         }
       },
       "ai": {
-        "prediction": null,
-        "confidence": null,
-        "recommendation": null,
-        "reasoning": null
+        "prediction": "Błąd API (po 5 modelach)",
+        "confidence": 0,
+        "recommendation": "SKIP",
+        "reasoning": "404 models/gemini-1.5-flash-8b is not found for API version v1beta, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods."
       },
       "scoring": {
         "pick": "1",
-        "prob": 55.0,
-        "ev": -0.093,
-        "edge": -5.6,
+        "prob": 56.9,
+        "ev": -0.06,
+        "edge": -3.7,
         "sources": 4,
         "components": {
-          "forebet": 0.6,
+          "forebet": 0.65,
           "h2h": 0.4,
           "form": 0.6,
           "odds": 0.606
         }
       },
-      "predictionGrade": "D",
+      "predictionGrade": "C",
       "dataQuality": {
-        "sources_available": 2,
-        "quality_score": 0.8,
+        "sources_available": 3,
+        "quality_score": 0.9,
         "h2h_available": true,
         "forebet_available": true,
         "sofascore_available": false,
-        "gemini_available": false,
+        "gemini_available": true,
         "odds_available": true,
         "form_available": true,
         "h2h_count": 5,
         "consensus_strength": "weak",
-        "market_model_gap": -5.606,
+        "market_model_gap": -3.706,
         "skip_reason": null
       },
       "sidesReversed": false,
@@ -1107,127 +1107,6 @@
         "consensus_strength": "weak",
         "market_model_gap": null,
         "skip_reason": "insufficient_data"
-      },
-      "sidesReversed": false,
-      "oddsOrientationUnknown": false
-    },
-    {
-      "homeTeam": "Motilones del Norte",
-      "awayTeam": "Piratas de Bogota",
-      "time": "1:30",
-      "league": "CO1",
-      "country": null,
-      "source": "forebet",
-      "matchUrl": "https://www.livesport.com/pl/mecz/koszykowka/motilones-del-norte-Sb8YL6n1/piratas-de-bogota-4OULOkda/?mid=4O2glA7s",
-      "forebetUrl": "https://www.forebet.com/en/basketball/matches/lbp/motilones-del-norte-piratas-de-bogota/295021",
-      "qualifies": true,
-      "channelQualifies": false,
-      "emailQualifies": true,
-      "skipReasons": [],
-      "forebet": {
-        "prediction": "1",
-        "probability": 65.0,
-        "homeProb": 65,
-        "drawProb": null,
-        "awayProb": 35,
-        "exactScore": "73-61",
-        "avgGoals": 147.0,
-        "favorite": "home",
-        "gap": 30
-      },
-      "h2h": {
-        "total": 5,
-        "homeWins": 2,
-        "awayWins": 3,
-        "lastDate": "01.10.26",
-        "lastScore": "80-83"
-      },
-      "form": {
-        "home": [
-          "L",
-          "W",
-          "L",
-          "W",
-          "W"
-        ],
-        "away": [
-          "W",
-          "L",
-          "L",
-          "L",
-          "W"
-        ],
-        "homeAtHome": [
-          "L",
-          "W",
-          "L",
-          "W",
-          "W"
-        ],
-        "awayAtAway": [
-          "W",
-          "L",
-          "L",
-          "L",
-          "L"
-        ]
-      },
-      "sofascore": {
-        "found": false,
-        "votes": 0,
-        "homeProb": null,
-        "awayProb": null,
-        "url": null,
-        "orientation": null,
-        "unavailable": true,
-        "skipReason": "sofascore_unreachable"
-      },
-      "odds": {
-        "home": 1.65,
-        "draw": null,
-        "away": 2.25,
-        "source": "pinnacle",
-        "bookmaker": "Pinnacle",
-        "note": null,
-        "forebet": {
-          "home": null,
-          "draw": null,
-          "away": null
-        }
-      },
-      "ai": {
-        "prediction": "Błąd API (po 5 modelach)",
-        "confidence": 0,
-        "recommendation": "SKIP",
-        "reasoning": "404 models/gemini-1.5-flash-8b is not found for API version v1beta, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods."
-      },
-      "scoring": {
-        "pick": "1",
-        "prob": 56.9,
-        "ev": -0.06,
-        "edge": -3.7,
-        "sources": 4,
-        "components": {
-          "forebet": 0.65,
-          "h2h": 0.4,
-          "form": 0.6,
-          "odds": 0.606
-        }
-      },
-      "predictionGrade": "C",
-      "dataQuality": {
-        "sources_available": 3,
-        "quality_score": 0.9,
-        "h2h_available": true,
-        "forebet_available": true,
-        "sofascore_available": false,
-        "gemini_available": true,
-        "odds_available": true,
-        "form_available": true,
-        "h2h_count": 5,
-        "consensus_strength": "weak",
-        "market_model_gap": -3.706,
-        "skip_reason": null
       },
       "sidesReversed": false,
       "oddsOrientationUnknown": false
