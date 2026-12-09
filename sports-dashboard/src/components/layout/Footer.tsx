@@ -32,6 +32,9 @@ export function Footer() {
           By accessing or using PicklyPro, you automatically accept our Terms of Service and Privacy Policy.
         </p>
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2 pt-1">
+          <Link href="/about" className="transition-colors hover:text-foreground">
+            About
+          </Link>
           <Link href="/analysis" className="transition-colors hover:text-foreground">
             Analysis
           </Link>
@@ -40,6 +43,9 @@ export function Footer() {
           </Link>
           <Link href="/pricing" className="transition-colors hover:text-foreground">
             Pricing
+          </Link>
+          <Link href="/contact" className="transition-colors hover:text-foreground">
+            Contact
           </Link>
           <Link href="/terms" className="transition-colors hover:text-foreground">
             Terms

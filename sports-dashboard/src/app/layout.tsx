@@ -20,7 +20,7 @@ const geistMono = Geist_Mono({
 const SITE_URL = 'https://picklypro.com'
 const SITE_TITLE = 'PicklyPro: Verified Sports Picks, Odds & Public Results'
 const SITE_DESCRIPTION =
-  'PicklyPro delivers data-driven sports picks, live dropping odds, Over/Under hit-rate tables, and a public verified ROI and CLV record across 9 sports. Analytics only, not a bookmaker.'
+  'PicklyPro delivers verified sports picks, live dropping odds, Over/Under hit tables, and public ROI and CLV across 9 sports. Analytics only, not a bookmaker.'
 
 const STRUCTURED_DATA = {
   '@context': 'https://schema.org',
@@ -31,6 +31,7 @@ const STRUCTURED_DATA = {
       name: 'PicklyPro',
       alternateName: ['PicklyPro Sports', 'Pickly Pro'],
       url: SITE_URL,
+      description: SITE_DESCRIPTION,
       logo: {
         '@type': 'ImageObject',
         url: `${SITE_URL}/pickly-icon-512.png`,
@@ -38,6 +39,32 @@ const STRUCTURED_DATA = {
         height: 512,
       },
       email: 'support@picklypro.com',
+      contactPoint: {
+        '@type': 'ContactPoint',
+        contactType: 'customer support',
+        email: 'support@picklypro.com',
+        url: `${SITE_URL}/contact`,
+        availableLanguage: ['English', 'Polish'],
+      },
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: 'Lodz',
+        addressRegion: 'Lodzkie',
+        addressCountry: 'PL',
+      },
+      knowsAbout: [
+        'Sports Betting Analytics',
+        'Closing Line Value (CLV)',
+        'Dropping Odds Detection',
+        'Over/Under Probability Modeling',
+        'Expected Value (+EV) Sports Picks',
+        'Verified Sports Prediction Ledger',
+        'Football Predictions',
+        'NBA Basketball Analytics',
+        'Tennis Match Analytics',
+        'Ice Hockey Analytics',
+      ],
+      publishingPrinciples: `${SITE_URL}/how-to-use`,
     },
     {
       '@type': 'WebSite',
@@ -68,6 +95,18 @@ const STRUCTURED_DATA = {
           '@type': 'Offer',
           name: 'PicklyPro Weekly Pass',
           price: '6.99',
+          priceCurrency: 'USD',
+        },
+        {
+          '@type': 'Offer',
+          name: 'PicklyPro Monthly Pass',
+          price: '19.99',
+          priceCurrency: 'USD',
+        },
+        {
+          '@type': 'Offer',
+          name: 'PicklyPro Quarterly Pass',
+          price: '44.99',
           priceCurrency: 'USD',
         },
       ],

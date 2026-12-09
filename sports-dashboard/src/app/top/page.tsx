@@ -18,6 +18,7 @@ import { SportIcon } from '@/components/shared/SportIcon'
 import { LocalTime } from '@/components/shared/LocalTime'
 import { GlassWall } from '@/components/shared/GlassWall'
 import { ProofBar } from '@/components/shared/ProofBar'
+import { SeoMethodologySection } from '@/components/shared/SeoMethodologySection'
 import { useOddsFormat } from '@/store/oddsFormatStore'
 import {
   getTopPicks, teamHref, topKickoff, topStatus, topTodayLine, topWithdrawn,
@@ -643,6 +644,35 @@ export default function TopPage() {
           )}
         </>
       )}
+
+      <SeoMethodologySection
+        title="How PicklyPro Top Picks & Grade Tiers Work"
+        intro="Top Picks is PicklyPro's audited daily selection ledger segmented into Grade A, Grade B, and Grade C conviction tiers. Every pick is timestamped before kick-off, checked against confirmed lineups, and graded publicly after full-time with flat-stake ROI and Closing Line Value (CLV)."
+        highlights={[
+          {
+            heading: 'Grade A (Pro) vs Grade B & C (Free)',
+            body: 'Grade A selections represent our highest-conviction model edges and are masked server-side before kick-off for PicklyPro Pass subscribers. Grade B and Grade C picks, plus the complete settled archive across all grades, remain open to every visitor.',
+          },
+          {
+            heading: '2-Way Equivalent Pricing & Withdrawals',
+            body: 'Ice hockey picks are priced 2-way including overtime for clean comparison, alongside the original published odds. When late lineup checks detect key player absences before kick-off, affected picks are withdrawn and logged transparently with their reason.',
+          },
+        ]}
+        faqs={[
+          {
+            question: 'When do Grade A Top Picks become public?',
+            answer: 'Every Grade A pick unlocks automatically with full team names, entry odds, closing odds, and official score once the match settles.',
+          },
+          {
+            question: 'What is Closing Line Value (CLV)?',
+            answer: 'CLV measures the percentage difference between the odds at publication and the sharp closing price just before kick-off. Positive CLV indicates the model beat the closing market.',
+          },
+          {
+            question: 'Can I filter Top Picks by grade or sport?',
+            answer: 'Yes. Click any Grade tier card (Grade A, Grade B, Grade C, or All) to compare verified bankroll curves, hit rates, max drawdown, and per-sport breakdowns.',
+          },
+        ]}
+      />
     </div>
   )
 }

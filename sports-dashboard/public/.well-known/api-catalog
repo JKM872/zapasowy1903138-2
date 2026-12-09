@@ -1,0 +1,44 @@
+{
+  "linkset": [
+    {
+      "anchor": "https://picklypro.com",
+      "service-desc": [
+        {
+          "href": "https://picklypro.com/openapi.json",
+          "type": "application/openapi+json"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://picklypro.com/llms-full.txt",
+          "type": "text/markdown"
+        },
+        {
+          "href": "https://picklypro.com/how-to-use",
+          "type": "text/html"
+        }
+      ],
+      "status": [
+        {
+          "href": "https://pickly-67e87ed00f70.herokuapp.com/api/heartbeat",
+          "type": "application/json"
+        }
+      ]
+    },
+    {
+      "anchor": "https://picklypro.com/mcp",
+      "service-desc": [
+        {
+          "href": "https://picklypro.com/.well-known/mcp/server-card.json",
+          "type": "application/json"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://picklypro.com/llms.txt",
+          "type": "text/markdown"
+        }
+      ]
+    }
+  ]
+}

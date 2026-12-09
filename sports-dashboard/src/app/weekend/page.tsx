@@ -19,6 +19,7 @@ import { getSportConfig } from '@/lib/constants'
 import { SportIcon } from '@/components/shared/SportIcon'
 import { LocalTime } from '@/components/shared/LocalTime'
 import { GlassWall } from '@/components/shared/GlassWall'
+import { SeoMethodologySection } from '@/components/shared/SeoMethodologySection'
 import { useOddsFormat } from '@/store/oddsFormatStore'
 import { getWeekendSlip, type WeekendLeg, type WeekendSlip } from '@/lib/api'
 import { OddsMoveBadge, TeamNewsBadge } from '@/components/match/PickSignals'
@@ -368,6 +369,35 @@ export default function WeekendPage() {
           ))}
         </>
       )}
+
+      <SeoMethodologySection
+        title="How PicklyPro Weekend Slips Are Constructed"
+        intro="Weekend Slip builds up to three structured Friday-to-Sunday multi-leg slips combining the highest-rated Top Picks and Fan Favourites across distinct matches and leagues. Every leg is re-checked before kick-off for lineups and price integrity."
+        highlights={[
+          {
+            heading: 'Independent Match & League Diversification',
+            body: 'Each slip caps leg count to limit compounded bookmaker margin and selects every leg from a separate match and league so a single fixture disruption cannot sink multiple legs at once.',
+          },
+          {
+            heading: 'Pre-Kickoff Lineup Withdrawals & Public Ledger',
+            body: 'If confirmed team news reveals key player absences before kick-off, the affected leg is withdrawn and the slip adjusts transparently. All completed weekends remain permanently visible with combined odds and flat 1-unit ROI.',
+          },
+        ]}
+        faqs={[
+          {
+            question: 'When are Weekend Slips published?',
+            answer: 'Slips are generated automatically on Friday, Saturday, and Sunday mornings once enough qualifying legs clear our minimum odds limits.',
+          },
+          {
+            question: 'Why does PicklyPro warn about accumulator variance?',
+            answer: 'Multi-leg accumulators multiply the bookmaker margin with every leg and experience longer losing streaks than single bets. PicklyPro highlights this risk openly so users size stakes responsibly.',
+          },
+          {
+            question: 'Which Weekend Slip legs are free vs Pro?',
+            answer: 'Settled past weekends and free Grade B/C preview legs are open to everyone. Pending Grade A legs unlock before kick-off with PicklyPro Pass.',
+          },
+        ]}
+      />
     </div>
   )
 }

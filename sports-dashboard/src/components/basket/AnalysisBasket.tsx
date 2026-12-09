@@ -86,7 +86,7 @@ export function AnalysisBasket() {
   if (items.length === 0) {
     return (
       <div className="p-4">
-        <h2 className="text-sm font-semibold">Analysis slip</h2>
+        <p className="text-sm font-semibold">Analysis slip</p>
         <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
           Click the odds on an event to add it to the slip. We’ll calculate the
           combined odds, the model’s combined probability and the expected value.
@@ -101,7 +101,7 @@ export function AnalysisBasket() {
   return (
     <div className="flex flex-col">
       <div className="flex items-center gap-2 border-b border-border px-3 py-2">
-        <h2 className="text-sm font-semibold">Analysis slip</h2>
+        <p className="text-sm font-semibold">Analysis slip</p>
         <span className="rounded-full bg-primary px-1.5 text-[10px] font-bold text-primary-foreground tabular-nums">
           {items.length}
         </span>

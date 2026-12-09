@@ -1,0 +1,43 @@
+{
+  "name": "picklypro",
+  "title": "PicklyPro Sports Analytics MCP",
+  "version": "1.0.0",
+  "description": "Read-only public MCP server for PicklyPro verified sports analytics, public ROI and CLV records, dropping odds, Over/Under hit tables, and daily match previews across 9 sports.",
+  "websiteUrl": "https://picklypro.com",
+  "documentationUrl": "https://picklypro.com/llms-full.txt",
+  "endpoint": {
+    "url": "https://picklypro.com/mcp",
+    "transport": "streamable-http",
+    "protocolVersion": "2025-03-26"
+  },
+  "authentication": {
+    "required": false
+  },
+  "tools": [
+    {
+      "name": "get_platform_overview",
+      "title": "Get PicklyPro Platform Overview",
+      "readOnly": true
+    },
+    {
+      "name": "get_top_picks_record",
+      "title": "Get Verified Top Picks Record",
+      "readOnly": true
+    },
+    {
+      "name": "get_dropping_odds",
+      "title": "Get Live Dropping Odds",
+      "readOnly": true
+    },
+    {
+      "name": "get_totals_and_btts",
+      "title": "Get Over/Under and BTTS Analytics",
+      "readOnly": true
+    },
+    {
+      "name": "get_match_previews",
+      "title": "Get Daily Match Previews",
+      "readOnly": true
+    }
+  ]
+}

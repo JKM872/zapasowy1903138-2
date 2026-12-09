@@ -1,0 +1,139 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "PicklyPro Public Sports Analytics API",
+    "version": "1.0.0",
+    "summary": "Public read-only endpoints for verified sports picks records, Over/Under tables, dropping odds, and match previews.",
+    "description": "PicklyPro provides transparent, pre-match timestamped sports analytics across 9 sports. All public endpoints enforce server-side Grade A paywall masking before kick-off while keeping settled results, CLV, and Grade B/C reads open.",
+    "contact": {
+      "name": "PicklyPro Support",
+      "url": "https://picklypro.com/contact",
+      "email": "support@picklypro.com"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://pickly-67e87ed00f70.herokuapp.com",
+      "description": "Production Analytics API"
+    },
+    {
+      "url": "https://picklypro.com",
+      "description": "Edge MCP and Markdown Gateway"
+    }
+  ],
+  "paths": {
+    "/api/heartbeat": {
+      "get": {
+        "operationId": "getHeartbeat",
+        "summary": "Live pipeline freshness and match coverage summary",
+        "responses": {
+          "200": {
+            "description": "Live feed status and tracked event counts"
+          }
+        }
+      }
+    },
+    "/api/proof-bar": {
+      "get": {
+        "operationId": "getProofBar",
+        "summary": "7-day verified public settlement proof metrics",
+        "responses": {
+          "200": {
+            "description": "Rolling 7-day hit rate, ROI, and settled pick counts"
+          }
+        }
+      }
+    },
+    "/api/top": {
+      "get": {
+        "operationId": "getTopPicks",
+        "summary": "Verified Top Picks ledger by grade (A, B, C) with ROI, CLV, and bankroll curve",
+        "responses": {
+          "200": {
+            "description": "Public Top Picks record and unlocked free previews"
+          }
+        }
+      }
+    },
+    "/api/totals": {
+      "get": {
+        "operationId": "getTotals",
+        "summary": "Pinnacle-anchored Over/Under, BTTS, and Sets O/U analytics and public record",
+        "parameters": [
+          {
+            "name": "sport",
+            "in": "query",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "market",
+            "in": "query",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Public Totals record and unlocked free previews"
+          }
+        }
+      }
+    },
+    "/api/dropping-odds": {
+      "get": {
+        "operationId": "getDroppingOdds",
+        "summary": "Live dropping odds and Smart Money moves with historical segment ROI ratings",
+        "parameters": [
+          {
+            "name": "sport",
+            "in": "query",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Top free live dropping odds and summary metrics"
+          }
+        }
+      }
+    },
+    "/api/articles": {
+      "get": {
+        "operationId": "getArticles",
+        "summary": "Daily free editorial pre-match briefings across 9 sports",
+        "parameters": [
+          {
+            "name": "sport",
+            "in": "query",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": { "type": "integer", "default": 12 }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List of editorial match previews with canonical slugs"
+          }
+        }
+      }
+    },
+    "/mcp": {
+      "post": {
+        "operationId": "mcpJsonRpc",
+        "summary": "Public read-only Streamable HTTP MCP endpoint (JSON-RPC 2.0, no authentication required)",
+        "responses": {
+          "200": {
+            "description": "MCP JSON-RPC 2.0 response"
+          }
+        }
+      }
+    }
+  }
+}

@@ -24,6 +24,8 @@ export default function robots(): MetadataRoute.Robots {
       { userAgent: 'Applebot-Extended', allow: PUBLIC_ALLOW, disallow: PRIVATE_DISALLOW },
       { userAgent: 'DuckAssistBot', allow: PUBLIC_ALLOW, disallow: PRIVATE_DISALLOW },
       { userAgent: 'meta-externalagent', allow: PUBLIC_ALLOW, disallow: PRIVATE_DISALLOW },
+      { userAgent: 'CCBot', allow: PUBLIC_ALLOW, disallow: PRIVATE_DISALLOW },
+      { userAgent: 'Yandex', allow: PUBLIC_ALLOW, disallow: PRIVATE_DISALLOW },
       { userAgent: '*', allow: PUBLIC_ALLOW, disallow: PRIVATE_DISALLOW },
     ],
     sitemap: 'https://picklypro.com/sitemap.xml',

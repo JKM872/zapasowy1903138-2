@@ -25,6 +25,7 @@ import { RiskDisclaimer } from '@/components/top/RiskDisclaimer'
 import { OddsMoveBadge, OddsMoveLine, TeamNewsBadge, TeamNewsLine } from '@/components/match/PickSignals'
 import { EntityAvatar } from '@/components/match/SideAvatar'
 import { AddToPicksButton } from '@/components/shared/AddToPicksButton'
+import { SeoMethodologySection } from '@/components/shared/SeoMethodologySection'
 
 const SPORTS = ['football', 'basketball', 'hockey', 'tennis', 'volleyball', 'handball', 'baseball', 'rugby', 'table_tennis']
 const ALL = 'all'
@@ -555,6 +556,35 @@ export default function FanFavouritesPage() {
           )}
         </>
       )}
+
+      <SeoMethodologySection
+        title="How PicklyPro Fan Favourites & Crowd Consensus Work"
+        intro="Fan Favourites tracks fixtures where public Fan Vote consensus strongly backs one side while bookmaker odds still clear our minimum per-sport price thresholds. Every qualifying pick is audited publicly by sport and consensus band using flat 1-unit ROI."
+        highlights={[
+          {
+            heading: 'Minimum Odds Guards Against Heavy Chalk',
+            body: 'Crowd favourites often trade at very short prices where high hit rates still lose money over time. PicklyPro applies strict per-sport minimum odds limits and judges every band by flat-stake ROI rather than hit rate alone.',
+          },
+          {
+            heading: 'Transparent Band & Sport Breakdowns',
+            body: 'Public tables separate performance across 60-70%, 70-80%, 80-90%, and 90%+ Fan Vote bands alongside per-sport records so visitors can see exactly which crowd consensus segments have produced positive or negative ROI.',
+          },
+        ]}
+        faqs={[
+          {
+            question: 'How many votes are required for a Fan Favourite?',
+            answer: 'Fixtures require at least 30 verified Fan Votes and at least 70% backing (or 60%+ in 1X2 sports when form data is available for both teams).',
+          },
+          {
+            question: 'Why are some Fan Favourites marked Grade A locked?',
+            answer: 'Matches that overlap with our highest-conviction Grade A model tier stay masked before kick-off for PicklyPro Pass subscribers and open publicly after settlement.',
+          },
+          {
+            question: 'How is a draw graded on a Football Fan Favourite?',
+            answer: 'A draw on a 1X2 winner pick counts as a loss in the flat 1-unit ROI calculation, matching standard sportsbook settlement.',
+          },
+        ]}
+      />
     </div>
   )
 }

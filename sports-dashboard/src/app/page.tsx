@@ -81,22 +81,66 @@ export default function HomePage() {
         )}
       </EventsShell>
 
-      <section aria-label="About Pickly sports analytics" className="mx-auto max-w-[1700px] px-3 pt-8 pb-2 sm:px-4">
-        <div className="rounded-xl border border-border/70 bg-card/60 p-4 sm:p-5 space-y-3">
-          <h1 className="text-base font-bold text-foreground">
-            PicklyPro: Verified Sports Picks, Dropping Odds & Public Results
-          </h1>
-          <p className="max-w-4xl text-xs leading-relaxed text-muted-foreground">
-            PicklyPro tracks daily odds, model probabilities, Over/Under hit-rate tables, and line movements across 9 sports: Football, Basketball, Tennis, Ice Hockey, Baseball, Volleyball, Handball, Rugby, and MMA. Every pick is timestamped before kick-off with its full public settlement, closing line value (CLV), and flat-stake ROI. Analytics and statistics only, not a bookmaker.
-          </p>
+      <section aria-label="About PicklyPro sports analytics" className="mx-auto max-w-[1700px] px-3 pt-8 pb-2 sm:px-4">
+        <div className="rounded-xl border border-border/70 bg-card/60 p-4 sm:p-6 space-y-5">
+          <div className="space-y-2">
+            <h1 className="text-lg font-bold tracking-tight text-foreground sm:text-xl">
+              PicklyPro: Verified Sports Picks, Dropping Odds &amp; Public Results
+            </h1>
+            <p className="max-w-4xl text-xs leading-relaxed text-muted-foreground sm:text-sm">
+              PicklyPro is an independent quantitative sports analytics platform covering 9 major sports: Football, Basketball, Tennis, Ice Hockey, Baseball, Volleyball, Handball, Rugby, and MMA. Every tracked signal is timestamped before kick-off, benchmarked against sharp bookmaker prices such as Pinnacle, and audited publicly after full-time with flat-stake ROI and Closing Line Value (CLV). PicklyPro provides statistical analysis only and does not accept bets.
+            </p>
+          </div>
+
+          <div className="grid gap-4 md:grid-cols-2">
+            <div className="space-y-1.5">
+              <h2 className="text-sm font-semibold text-foreground">Core Analytics Tools</h2>
+              <p className="text-xs leading-relaxed text-muted-foreground">
+                Browse daily fixtures and multi-bookmaker odds on the live match board, inspect verified <Link href="/top" className="underline hover:text-foreground">Top Picks</Link> with bankroll curves, audit 10-match and head-to-head Over/Under hit tables on <Link href="/totals" className="underline hover:text-foreground">Lines &amp; Totals</Link>, monitor live <Link href="/dropping-odds" className="underline hover:text-foreground">Dropping Odds</Link> smart money alerts, track consensus leans on <Link href="/fan-favourites" className="underline hover:text-foreground">Fan Favourites</Link>, and read free pre-match briefings in <Link href="/analysis" className="underline hover:text-foreground">Match Analysis</Link>.
+              </p>
+            </div>
+            <div className="space-y-1.5">
+              <h2 className="text-sm font-semibold text-foreground">How PicklyPro Verification Works</h2>
+              <p className="text-xs leading-relaxed text-muted-foreground">
+                Every pick is graded by model conviction. High-conviction Grade A selections are reserved for <Link href="/pricing" className="underline hover:text-foreground">PicklyPro Pass</Link> members before kick-off and become 100% public after settlement so anyone can audit wins, losses, voids, and CLV on <Link href="/stats" className="underline hover:text-foreground">Public Stats</Link>. Grade B and Grade C reads, editorial match previews, and settled archives stay open to Free visitors. Learn more on <Link href="/about" className="underline hover:text-foreground">About</Link>, <Link href="/how-to-use" className="underline hover:text-foreground">How to Use</Link>, or <Link href="/contact" className="underline hover:text-foreground">Contact</Link>.
+              </p>
+            </div>
+          </div>
+
+          <div className="space-y-2 border-t border-border/60 pt-4">
+            <h2 className="text-sm font-semibold text-foreground">Frequently Asked Questions</h2>
+            <div className="grid gap-3 md:grid-cols-3 text-xs text-muted-foreground">
+              <div>
+                <h3 className="font-semibold text-foreground">How does PicklyPro prove pick results?</h3>
+                <p className="mt-1 leading-relaxed">
+                  Every selection is logged with a pre-match UTC timestamp, entry price, and closing line benchmark before the event starts. All settled outcomes remain permanently visible in the public archive.
+                </p>
+              </div>
+              <div>
+                <h3 className="font-semibold text-foreground">What is included for free vs PicklyPro Pass?</h3>
+                <p className="mt-1 leading-relaxed">
+                  Free access covers the full daily schedule, bookmaker odds comparison, Grade B and Grade C reads, free match previews, and public historical records. PicklyPro Pass unlocks pre-match Grade A picks, full 10-match Over/Under tables, and live Smart Money alerts.
+                </p>
+              </div>
+              <div>
+                <h3 className="font-semibold text-foreground">Is PicklyPro a bookmaker or sportsbook?</h3>
+                <p className="mt-1 leading-relaxed">
+                  No. PicklyPro is a sports data and probability analytics platform. We never accept wagers, hold funds, or operate as a gambling operator. Users must be 18+.
+                </p>
+              </div>
+            </div>
+          </div>
+
           <div className="flex flex-wrap gap-2 text-xs">
             <Link href="/top" className="rounded-md border border-border px-2.5 py-1 text-muted-foreground hover:text-foreground hover:bg-accent transition-colors">Top Picks</Link>
-            <Link href="/totals" className="rounded-md border border-border px-2.5 py-1 text-muted-foreground hover:text-foreground hover:bg-accent transition-colors">Lines & Totals</Link>
+            <Link href="/totals" className="rounded-md border border-border px-2.5 py-1 text-muted-foreground hover:text-foreground hover:bg-accent transition-colors">Lines &amp; Totals</Link>
             <Link href="/dropping-odds" className="rounded-md border border-border px-2.5 py-1 text-muted-foreground hover:text-foreground hover:bg-accent transition-colors">Dropping Odds</Link>
             <Link href="/fan-favourites" className="rounded-md border border-border px-2.5 py-1 text-muted-foreground hover:text-foreground hover:bg-accent transition-colors">Fan Favourites</Link>
             <Link href="/weekend" className="rounded-md border border-border px-2.5 py-1 text-muted-foreground hover:text-foreground hover:bg-accent transition-colors">Weekend Slip</Link>
             <Link href="/analysis" className="rounded-md border border-border px-2.5 py-1 text-muted-foreground hover:text-foreground hover:bg-accent transition-colors">Match Analysis</Link>
             <Link href="/stats" className="rounded-md border border-border px-2.5 py-1 text-muted-foreground hover:text-foreground hover:bg-accent transition-colors">Public Stats</Link>
+            <Link href="/about" className="rounded-md border border-border px-2.5 py-1 text-muted-foreground hover:text-foreground hover:bg-accent transition-colors">About</Link>
+            <Link href="/contact" className="rounded-md border border-border px-2.5 py-1 text-muted-foreground hover:text-foreground hover:bg-accent transition-colors">Contact</Link>
             <Link href="/pricing" className="rounded-md border border-emerald-500/40 bg-emerald-500/10 px-2.5 py-1 font-medium text-emerald-500 hover:bg-emerald-500/20 transition-colors">PicklyPro Pass</Link>
           </div>
           <div className="flex flex-wrap items-center gap-1.5 text-[11px] pt-1">
@@ -112,6 +156,41 @@ export default function HomePage() {
             <Link href="/sports/mma" className="rounded border border-border/80 px-2 py-0.5 text-muted-foreground hover:text-foreground hover:bg-accent transition-colors">MMA</Link>
           </div>
         </div>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              '@context': 'https://schema.org',
+              '@type': 'FAQPage',
+              mainEntity: [
+                {
+                  '@type': 'Question',
+                  name: 'How does PicklyPro prove pick results?',
+                  acceptedAnswer: {
+                    '@type': 'Answer',
+                    text: 'Every selection is logged with a pre-match UTC timestamp, entry price, and closing line benchmark before the event starts. All settled outcomes remain permanently visible in the public archive.',
+                  },
+                },
+                {
+                  '@type': 'Question',
+                  name: 'What is included for free vs PicklyPro Pass?',
+                  acceptedAnswer: {
+                    '@type': 'Answer',
+                    text: 'Free access covers the full daily schedule, bookmaker odds comparison, Grade B and Grade C reads, free match previews, and public historical records. PicklyPro Pass unlocks pre-match Grade A picks, full 10-match Over/Under tables, and live Smart Money alerts.',
+                  },
+                },
+                {
+                  '@type': 'Question',
+                  name: 'Is PicklyPro a bookmaker or sportsbook?',
+                  acceptedAnswer: {
+                    '@type': 'Answer',
+                    text: 'No. PicklyPro is a sports data and probability analytics platform. We never accept wagers, hold funds, or operate as a gambling operator. Users must be 18+.',
+                  },
+                },
+              ],
+            }),
+          }}
+        />
       </section>
 
       <MatchDetails

@@ -22,6 +22,7 @@ import { EntityAvatar } from '@/components/match/SideAvatar'
 import { AuthDialog } from '@/components/auth/AuthDialog'
 import { LocalTime } from '@/components/shared/LocalTime'
 import { GlassWall } from '@/components/shared/GlassWall'
+import { SeoMethodologySection } from '@/components/shared/SeoMethodologySection'
 import { useOddsFormat } from '@/store/oddsFormatStore'
 import { useAuthStore } from '@/store/authStore'
 import { useSubscription } from '@/hooks/useSubscription'
@@ -818,6 +819,35 @@ export default function TotalsPage() {
           Settled results are graded automatically against final scores (integer pushes count as void).
         </p>
       )}
+
+      <SeoMethodologySection
+        title="Over/Under, BTTS & Sets O/U Statistical Methodology"
+        intro="Lines & Totals evaluates balanced main totals across Football, Basketball, Ice Hockey, Tennis, and Volleyball anchored to sharp Pinnacle and multi-bookmaker lines. Each selection combines empirical 10-match line coverage, head-to-head scoring history, and projected total distributions."
+        highlights={[
+          {
+            heading: '10-Match & H2H Line Coverage Tables',
+            body: 'Instead of relying on season averages alone, PicklyPro displays match-by-match hit rates at the exact published line for both teams and their recent head-to-head meetings, making it easy to verify whether a trend is consistent or driven by one outlier.',
+          },
+          {
+            heading: 'Balanced Main Lines & Automated Settlement',
+            body: 'Only main lines above strict per-sport floors are published. After full-time, every Over/Under, Both Teams to Score (BTTS), and Sets O/U pick settles automatically against verified final scores, with exact integer line pushes graded as void.',
+          },
+        ]}
+        faqs={[
+          {
+            question: 'Which bookmaker lines anchor Lines & Totals?',
+            answer: 'Primary lines are anchored to sharp Pinnacle prices and cross-checked with major bookmaker feeds to avoid soft-book outliers.',
+          },
+          {
+            question: 'What happens on an exact integer total such as 2.0 or 5.0?',
+            answer: 'When the final match total lands exactly on an integer line, the pick settles as void (push) and is excluded from win/loss ROI calculations.',
+          },
+          {
+            question: 'Which sports appear on Lines & Totals?',
+            answer: 'Football (goals O/U and BTTS), Basketball (game totals), Ice Hockey (goal totals), Tennis (sets O/U), and Volleyball (sets O/U).',
+          },
+        ]}
+      />
 
       <AuthDialog open={authOpen} onOpenChange={setAuthOpen} />
     </div>

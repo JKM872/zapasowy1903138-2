@@ -1,0 +1,56 @@
+{
+  "name": "PicklyPro",
+  "description": "Independent quantitative sports analytics platform with pre-match timestamps, Closing Line Value (CLV), Pinnacle-anchored Over/Under tables, live dropping odds, and public settlement across 9 sports.",
+  "url": "https://picklypro.com",
+  "version": "1.0.0",
+  "documentationUrl": "https://picklypro.com/llms-full.txt",
+  "provider": {
+    "organization": "PicklyPro",
+    "url": "https://picklypro.com/about",
+    "contactEmail": "support@picklypro.com"
+  },
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "stateTransitionHistory": false
+  },
+  "defaultInputModes": ["application/json", "text/plain"],
+  "defaultOutputModes": ["application/json", "text/markdown"],
+  "interfaces": [
+    {
+      "type": "mcp",
+      "transport": "streamable-http",
+      "url": "https://picklypro.com/mcp",
+      "authentication": {
+        "required": false
+      }
+    }
+  ],
+  "skills": [
+    {
+      "id": "get_platform_overview",
+      "name": "Platform Overview & Live Proof",
+      "description": "Get live PicklyPro coverage counts, 7-day public proof metrics, Grade A vs B/C verification methodology, and pricing."
+    },
+    {
+      "id": "get_top_picks_record",
+      "name": "Verified Top Picks & Public ROI",
+      "description": "Retrieve public flat-stake ROI, hit rate, CLV, settled Top Picks archive, and free Grade B/C selections."
+    },
+    {
+      "id": "get_dropping_odds",
+      "name": "Dropping Odds & Smart Money",
+      "description": "Fetch live top bookmaker odds drops and historical segment profitability summaries across 9 sports."
+    },
+    {
+      "id": "get_totals_and_btts",
+      "name": "Over/Under & BTTS Hit Tables",
+      "description": "Inspect Pinnacle-anchored Over/Under, BTTS, and Sets O/U public records and free Grade B/C previews."
+    },
+    {
+      "id": "get_match_previews",
+      "name": "Editorial Match Analysis",
+      "description": "Search daily free AI-assisted pre-match briefings with canonical URLs, team form, and market context."
+    }
+  ]
+}

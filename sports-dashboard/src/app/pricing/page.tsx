@@ -127,49 +127,31 @@ const FAQ_ITEMS = [
 ]
 
 export default function PricingPage() {
-  return (
-    <Suspense fallback={null}>
-      <PricingContent />
-    </Suspense>
-  )
+  return <PricingContent />
 }
 
-function PricingContent() {
+function PricingSearchSync({
+  onSuccess,
+  userId,
+  refetch,
+}: {
+  onSuccess: () => void
+  userId?: string
+  refetch: () => void
+}) {
   const searchParams = useSearchParams()
   const router = useRouter()
   const queryClient = useQueryClient()
-  const user = useAuthStore((s) => s.user)
-  const { isSubscriber, currentPeriodEnd, refetch } = useSubscription()
-  const [authOpen, setAuthOpen] = useState(false)
-  const [welcomeOpen, setWelcomeOpen] = useState(false)
-  const [loadingPlan, setLoadingPlan] = useState<'weekly' | 'monthly' | 'quarterly' | 'portal' | null>(null)
-  const [openFaq, setOpenFaq] = useState<number | null>(0)
-  const [currency, setCurrency] = useState<DisplayCurrency>('USD')
 
-  // Live verified stats from /api/top to anchor trust with real numbers
-  const { data: topData } = useQuery({
-    queryKey: ['top-picks-pricing-proof'],
-    queryFn: api.getTopPicks,
-    staleTime: 300_000,
-    retry: 1,
-  })
-
-  const gradeA = topData?.byGrade?.A?.summary ?? topData?.byPlan?.pro?.summary
-  const allTop = topData?.summary
-  const gradeARoi = gradeA?.roi != null ? `${gradeA.roi > 0 ? '+' : ''}${gradeA.roi.toFixed(1)}%` : '+10.3%'
-  const gradeAHit = gradeA?.hitRate != null ? `${gradeA.hitRate.toFixed(1)}%` : '62%+'
-  const settledTotal = allTop?.settled ? `${allTop.settled.toLocaleString('en-GB')}+` : '700+'
-
-  // Handle checkout redirect result
   useEffect(() => {
     if (searchParams.get('success')) {
-      setWelcomeOpen(true)
+      onSuccess()
       let cancelled = false
       const syncNow = async () => {
         try {
           const fresh = await api.getSubscriptionStatus(true)
           if (!cancelled) {
-            queryClient.setQueryData(['subscription', user?.id ?? 'anon'], fresh)
+            queryClient.setQueryData(['subscription', userId ?? 'anon'], fresh)
           }
         } catch {
           // ProWelcomeModal stays visible while status refreshes
@@ -198,7 +180,33 @@ function PricingContent() {
       toast('Payment cancelled. You have not been charged.')
       router.replace('/pricing')
     }
-  }, [searchParams, queryClient, refetch, router, user?.id])
+  }, [searchParams, queryClient, refetch, router, userId, onSuccess])
+
+  return null
+}
+
+function PricingContent() {
+  const user = useAuthStore((s) => s.user)
+  const { isSubscriber, currentPeriodEnd, refetch } = useSubscription()
+  const [authOpen, setAuthOpen] = useState(false)
+  const [welcomeOpen, setWelcomeOpen] = useState(false)
+  const [loadingPlan, setLoadingPlan] = useState<'weekly' | 'monthly' | 'quarterly' | 'portal' | null>(null)
+  const [openFaq, setOpenFaq] = useState<number | null>(0)
+  const [currency, setCurrency] = useState<DisplayCurrency>('USD')
+
+  // Live verified stats from /api/top to anchor trust with real numbers
+  const { data: topData } = useQuery({
+    queryKey: ['top-picks-pricing-proof'],
+    queryFn: api.getTopPicks,
+    staleTime: 300_000,
+    retry: 1,
+  })
+
+  const gradeA = topData?.byGrade?.A?.summary ?? topData?.byPlan?.pro?.summary
+  const allTop = topData?.summary
+  const gradeARoi = gradeA?.roi != null ? `${gradeA.roi > 0 ? '+' : ''}${gradeA.roi.toFixed(1)}%` : '+10.3%'
+  const gradeAHit = gradeA?.hitRate != null ? `${gradeA.hitRate.toFixed(1)}%` : '62%+'
+  const settledTotal = allTop?.settled ? `${allTop.settled.toLocaleString('en-GB')}+` : '700+'
 
   const handleSubscribe = async (plan: 'weekly' | 'monthly' | 'quarterly') => {
     track('checkout_click', { plan, signedIn: Boolean(user) })
@@ -812,6 +820,13 @@ function PricingContent() {
           </p>
         </div>
 
+        <Suspense fallback={null}>
+          <PricingSearchSync
+            onSuccess={() => setWelcomeOpen(true)}
+            userId={user?.id}
+            refetch={refetch}
+          />
+        </Suspense>
         <AuthDialog open={authOpen} onOpenChange={setAuthOpen} />
         <ProWelcomeModal
           open={welcomeOpen}

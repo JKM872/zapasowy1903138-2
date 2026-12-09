@@ -19,6 +19,7 @@ import { SportIcon } from '@/components/shared/SportIcon'
 import { LocalTime } from '@/components/shared/LocalTime'
 import { GlassWall } from '@/components/shared/GlassWall'
 import { ProofBar } from '@/components/shared/ProofBar'
+import { SeoMethodologySection } from '@/components/shared/SeoMethodologySection'
 import { FormTimeline } from '@/components/charts/FormTimeline'
 import { EntityAvatar } from '@/components/match/SideAvatar'
 import { useOddsFormat } from '@/store/oddsFormatStore'
@@ -320,6 +321,35 @@ export default function DroppingOddsPage() {
           </Card>
         </div>
       )}
+
+      <SeoMethodologySection
+        title="How PicklyPro Dropping Odds & Smart Money Alerts Work"
+        intro="Our Dropping Odds scanner monitors sharp percentage bookmaker price drops across 9 sports since market open and cross-references every move against historical segment ROI backtests and PicklyPro model picks."
+        highlights={[
+          {
+            heading: 'Smart Money Alerts & Historical Segment Ratings',
+            body: 'Not every falling odd is profitable to follow. PicklyPro groups drops by sport, drop magnitude, and price range, flagging segments that have remained profitable across both halves of historical backtests even after a conservative 5% odds haircut.',
+          },
+          {
+            heading: 'Cross-Check Against PicklyPro Model Signals',
+            body: 'Visitors can compare market line movement directly against PicklyPro Top Picks and Fan Favourites to see whether sharp money is moving with or against our statistical models before kick-off.',
+          },
+        ]}
+        faqs={[
+          {
+            question: 'What qualifies as a Smart Money drop on PicklyPro?',
+            answer: 'Events with a price drop of 10% or more from opening odds, or moves falling inside a historically profitable backtest segment, are tagged as Smart Money.',
+          },
+          {
+            question: 'How many daily Dropping Odds are free to view?',
+            answer: 'The top 3 daily live moves and the entire historical past-date archive are open free. PicklyPro Pass unlocks all live drops beyond the free preview.',
+          },
+          {
+            question: 'How often does the Dropping Odds feed refresh?',
+            answer: 'Automated scrapers poll market prices multiple times per day before kick-off and log detection timestamps alongside opening and current odds.',
+          },
+        ]}
+      />
     </div>
   )
 }

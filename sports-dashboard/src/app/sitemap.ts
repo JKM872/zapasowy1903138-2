@@ -18,6 +18,8 @@ const CORE_ROUTES: Array<{
   { path: '/pricing', changeFrequency: 'monthly', priority: 0.9 },
   { path: '/stats', changeFrequency: 'daily', priority: 0.7 },
   { path: '/leaderboard', changeFrequency: 'daily', priority: 0.6 },
+  { path: '/about', changeFrequency: 'monthly', priority: 0.7 },
+  { path: '/contact', changeFrequency: 'monthly', priority: 0.6 },
   { path: '/team', changeFrequency: 'daily', priority: 0.4 },
   { path: '/how-to-use', changeFrequency: 'monthly', priority: 0.4 },
   { path: '/terms', changeFrequency: 'monthly', priority: 0.2 },
