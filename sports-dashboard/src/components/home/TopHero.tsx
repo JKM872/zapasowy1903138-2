@@ -127,7 +127,7 @@ export function TopHero() {
             </span>
             <div className="leading-tight">
               <div className="flex flex-wrap items-center gap-2">
-                <h1 className="text-sm font-bold tracking-tight sm:text-base">Top Picks</h1>
+                <p className="text-sm font-bold tracking-tight sm:text-base">Top Picks</p>
                 {lockedToday > 0 && !isPro && (
                   <span className="inline-flex items-center gap-1 rounded-full border border-primary/40 bg-primary/10 px-2 py-0.5 text-[11px] font-semibold text-primary">
                     <Lock className="h-3 w-3" />
