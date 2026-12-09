@@ -88,7 +88,7 @@ export const metadata: Metadata = {
   description: SITE_DESCRIPTION,
   applicationName: 'PicklyPro',
   verification: {
-    yandex: '5225edb42bcf7447',
+    yandex: 'a2b794fc0f31a978',
   },
   alternates: {
     canonical: '/',
