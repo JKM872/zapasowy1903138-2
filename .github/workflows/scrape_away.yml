@@ -236,8 +236,9 @@ jobs:
         run: |
           mkdir -p results
           mkdir -p outputs
-          echo "📦 Merging JSON results from artifacts (preserving earlier matches & valid odds)..."
-          find artifacts -name '*.json' -path '*/results/*' | while read f; do
+          echo "📦 Merging today's match JSON results from artifacts (preserving earlier matches & valid odds)..."
+          TODAY=$(date -u +%Y-%m-%d)
+          find artifacts -name "matches_${TODAY}_*.json" -path '*/results/*' | while read f; do
             fname=$(basename "$f")
             python3 tools/merge_daily_matches.py "results/$fname" "$f"
           done

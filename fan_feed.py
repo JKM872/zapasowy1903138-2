@@ -15,8 +15,10 @@ from __future__ import annotations
 import glob
 import os
 import re
+import threading
+import time
 from datetime import datetime, timedelta, timezone
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Tuple
 
 import fan_limits
 import top_feed
@@ -28,6 +30,9 @@ _DAY_RE = re.compile(r'fanvote_(\d{4}-\d{2}-\d{2})\.json$')
 MAX_DAYS = 14
 BANDS = ['60-70', '70-80', '80-90', '90+']
 _LOCKED_KEEP = ('id', 'sport', 'league', 'kickoff', 'time', 'band', 'date', 'grade')
+_CACHE_TTL_S = 60.0
+_CACHE_LOCK = threading.Lock()
+_FAN_CACHE: Dict[Tuple[Any, ...], Tuple[float, Dict[str, Any]]] = {}
 
 
 def _can_see(p: Dict[str, Any], is_subscriber: bool, public_open: bool) -> bool:
@@ -119,9 +124,16 @@ def load_fan(results_dir: str = RESULTS_DIR, is_subscriber: bool = False,
              sport: Optional[str] = None, date: Optional[str] = None,
              remote: Optional[bool] = None, now: Optional[datetime] = None,
              public_open: bool = False) -> Dict[str, Any]:
-    now = now or datetime.now(timezone.utc)
+    use_cache = now is None
     if remote is None:
         remote = top_feed._remote_auto(results_dir)
+    cache_key = (os.path.abspath(results_dir), bool(is_subscriber), sport, date, bool(remote), bool(public_open))
+    if use_cache:
+        with _CACHE_LOCK:
+            hit = _FAN_CACHE.get(cache_key)
+            if hit and (time.monotonic() - hit[0]) < _CACHE_TTL_S:
+                return hit[1]
+    now = now or datetime.now(timezone.utc)
     paths = {}
     for p in glob.glob(os.path.join(results_dir, 'fanvote_*.json')):
         m = _DAY_RE.search(os.path.basename(p))
@@ -149,26 +161,39 @@ def load_fan(results_dir: str = RESULTS_DIR, is_subscriber: bool = False,
             for p in (blk or {}).get('picks') or []:
                 if not isinstance(p, dict):
                     continue
-                if isinstance(p.get('result'), dict) and p['result'].get('status') in ('won', 'lost'):
-                    if not _is_plausible_score(sp, p['result'].get('score')):
+                res_obj = p.get('result')
+                if isinstance(res_obj, dict) and res_obj.get('status') in ('won', 'lost'):
+                    if not _is_plausible_score(sp, res_obj.get('score')):
                         p = {**p, 'result': None}
-                if not p.get('result'):
+                        res_obj = None
+                if not res_obj:
                     if index is None:
                         index = top_feed.settle_index(results_dir, fast_if_cold=bool(os.environ.get('DYNO')))
                     res = top_feed.settle(day, {'match': p.get('match'), 'pick': p.get('team')}, index)
                     if res['status'] == 'void':
-                        p = {**p, 'result': {'status': 'void'}}
+                        res_obj = {'status': 'void'}
+                        p = {**p, 'result': res_obj}
                     elif res['status'] in ('won', 'lost', 'draw') and _is_plausible_score(sp, res.get('score')):
-                        p = {**p, 'result': {'status': 'won' if res['status'] == 'won' else 'lost',
-                                             'score': res.get('score'), 'draw': res['status'] == 'draw'}}
+                        res_obj = {'status': 'won' if res['status'] == 'won' else 'lost',
+                                   'score': res.get('score'), 'draw': res['status'] == 'draw'}
+                        p = {**p, 'result': res_obj}
+                # Keep only lightweight fields needed by _record() across all 70+ days.
+                everything.append({
+                    'sport': p.get('sport') or sp,
+                    'band': p.get('band'),
+                    'status': p.get('status'),
+                    'result': res_obj,
+                    'bestPrice': {'price': (p.get('bestPrice') or {}).get('price')},
+                })
+                if not include_day or (sport and sp != sport):
+                    continue
                 p_obj = dict(p)
                 if 'h2h' in p_obj:
                     p_obj['h2h'] = _sanitize_h2h(p_obj.get('h2h'))
-                if include_day and (not sport or sp == sport) and day >= enrich_cutoff:
+                if day >= enrich_cutoff:
                     p_obj = _enrich(p_obj, day, results_dir)
                 picks.append(p_obj)
-                everything.append(p_obj)
-            if sport and sp != sport:
+            if not include_day or (sport and sp != sport):
                 continue
             picks = sorted(picks, key=_order)
             visible = [{**(p if _can_see(p, is_subscriber, public_open) else _locked(p)),
@@ -180,7 +205,7 @@ def load_fan(results_dir: str = RESULTS_DIR, is_subscriber: bool = False,
                               'stats': (blk or {}).get('stats') or None,
                               'locked': sum(1 for p in visible if p.get('locked')),
                               'upcoming': sum(1 for p in visible if not p['started'])}
-        if date and day != date:
+        if not include_day:
             continue
         days.append({'date': day, 'generatedAt': raw.get('generatedAt'), 'sports': sports_out})
     if not date:
@@ -191,7 +216,7 @@ def load_fan(results_dir: str = RESULTS_DIR, is_subscriber: bool = False,
         by_sport.setdefault(p.get('sport') or 'unknown', []).append(p)
         if p.get('band') in by_band:
             by_band[p['band']].append(p)
-    return {
+    result = {
         'days': days,
         'record': {'all': _record(everything),
                    'bySport': {s: _record(v) for s, v in sorted(by_sport.items())},
@@ -205,3 +230,9 @@ def load_fan(results_dir: str = RESULTS_DIR, is_subscriber: bool = False,
         'historySince': min(paths) if paths else (days[-1]['date'] if days else None),
         'isSubscriber': is_subscriber,
     }
+    if use_cache:
+        with _CACHE_LOCK:
+            if len(_FAN_CACHE) >= 16:
+                _FAN_CACHE.clear()
+            _FAN_CACHE[cache_key] = (time.monotonic(), result)
+    return result

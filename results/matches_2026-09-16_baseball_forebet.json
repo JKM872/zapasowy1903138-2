@@ -2366,6 +2366,122 @@
       "country": null,
       "source": "forebet",
       "matchUrl": "https://www.livesport.com/pl/mecz/baseball/los-angeles-angels-Mg9H0Flh/seattle-mariners-txYPhSac/?mid=S4sIt86l",
+      "forebetUrl": "https://www.forebet.com/en/baseball/matches/mlb/los-angeles-angels-seattle-mariners/146849",
+      "qualifies": true,
+      "channelQualifies": true,
+      "emailQualifies": true,
+      "skipReasons": [],
+      "forebet": {
+        "prediction": "1",
+        "probability": 52.0,
+        "homeProb": 52,
+        "drawProb": null,
+        "awayProb": 48,
+        "exactScore": "4-3",
+        "avgGoals": 7.3,
+        "favorite": "home",
+        "gap": 4
+      },
+      "h2h": {
+        "total": 5,
+        "homeWins": 5,
+        "awayWins": 0,
+        "lastDate": "16.09.26",
+        "lastScore": "2-1"
+      },
+      "form": {
+        "home": [
+          "W",
+          "W",
+          "L",
+          "L",
+          "L"
+        ],
+        "away": [
+          "L",
+          "L",
+          "L",
+          "W",
+          "L"
+        ],
+        "homeAtHome": [
+          "W",
+          "W",
+          "L",
+          "L",
+          "W"
+        ],
+        "awayAtAway": [
+          "L",
+          "L",
+          "L",
+          "W",
+          "L"
+        ]
+      },
+      "sofascore": {
+        "found": true,
+        "votes": 289,
+        "unavailable": false,
+        "skipReason": null
+      },
+      "odds": {
+        "home": 2.55,
+        "draw": 8.5,
+        "away": 1.65,
+        "source": "pinnacle",
+        "bookmaker": "Pinnacle",
+        "note": null,
+        "forebet": {
+          "home": 138.0,
+          "draw": null,
+          "away": 175.0
+        }
+      },
+      "ai": {
+        "prediction": "Błąd API (po 5 modelach)",
+        "confidence": 0,
+        "recommendation": "SKIP",
+        "reasoning": "404 models/gemini-1.5-flash-8b is not found for API version v1beta, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods."
+      },
+      "scoring": {
+        "pick": "1",
+        "prob": 59.2,
+        "ev": 0.511,
+        "edge": 20.0,
+        "sources": 5,
+        "components": {
+          "forebet": 0.52,
+          "h2h": 1.0,
+          "form": 0.6,
+          "sofascore": 0.29,
+          "odds": 0.392
+        }
+      },
+      "predictionGrade": "B",
+      "dataQuality": {
+        "sources_available": 4,
+        "quality_score": 1.0,
+        "h2h_available": true,
+        "forebet_available": true,
+        "sofascore_available": true,
+        "gemini_available": true,
+        "odds_available": true,
+        "form_available": true,
+        "h2h_count": 5,
+        "consensus_strength": "weak",
+        "market_model_gap": 19.984,
+        "skip_reason": null
+      }
+    },
+    {
+      "homeTeam": "Los Angeles Angels",
+      "awayTeam": "Seattle Mariners",
+      "time": "1:38",
+      "league": "MLB",
+      "country": null,
+      "source": "forebet",
+      "matchUrl": "https://www.livesport.com/pl/mecz/baseball/los-angeles-angels-Mg9H0Flh/seattle-mariners-txYPhSac/?mid=S4sIt86l",
       "forebetUrl": "https://www.forebet.com/en/baseball/matches/mlb/los-angeles-angels-seattle-mariners/147045",
       "qualifies": true,
       "channelQualifies": true,
@@ -2471,6 +2587,124 @@
         "h2h_count": 5,
         "consensus_strength": "weak",
         "market_model_gap": 23.084,
+        "skip_reason": null
+      }
+    },
+    {
+      "homeTeam": "Arizona Diamondbacks",
+      "awayTeam": "Miami Marlins",
+      "time": "1:40",
+      "league": "MLB",
+      "country": null,
+      "source": "forebet",
+      "matchUrl": "https://www.livesport.com/pl/mecz/baseball/arizona-diamondbacks-8bP2bXmH/miami-marlins-ddxzWOqT/?mid=OWzRvny1",
+      "forebetUrl": "https://www.forebet.com/en/baseball/matches/mlb/arizona-diamondbacks-miami-marlins/146850",
+      "qualifies": false,
+      "channelQualifies": false,
+      "emailQualifies": false,
+      "skipReasons": [
+        "score_43.5<55.0"
+      ],
+      "forebet": {
+        "prediction": "2",
+        "probability": 51.0,
+        "homeProb": 49,
+        "drawProb": null,
+        "awayProb": 51,
+        "exactScore": "6-8",
+        "avgGoals": 11.5,
+        "favorite": "away",
+        "gap": 2
+      },
+      "h2h": {
+        "total": 5,
+        "homeWins": 4,
+        "awayWins": 1,
+        "lastDate": "16.09.26",
+        "lastScore": "2-4"
+      },
+      "form": {
+        "home": [
+          "L",
+          "W",
+          "L",
+          "L",
+          "W"
+        ],
+        "away": [
+          "W",
+          "L",
+          "W",
+          "W",
+          "L"
+        ],
+        "homeAtHome": [
+          "L",
+          "W",
+          "L",
+          "L",
+          "W"
+        ],
+        "awayAtAway": [
+          "W",
+          "L",
+          "L",
+          "W",
+          "W"
+        ]
+      },
+      "sofascore": {
+        "found": true,
+        "votes": 285,
+        "unavailable": false,
+        "skipReason": null
+      },
+      "odds": {
+        "home": 1.73,
+        "draw": 8.5,
+        "away": 2.35,
+        "source": "pinnacle",
+        "bookmaker": "Pinnacle",
+        "note": null,
+        "forebet": {
+          "home": 161.0,
+          "draw": null,
+          "away": 130.0
+        }
+      },
+      "ai": {
+        "prediction": null,
+        "confidence": null,
+        "recommendation": null,
+        "reasoning": null
+      },
+      "scoring": {
+        "pick": "2",
+        "prob": 43.5,
+        "ev": 0.023,
+        "edge": 1.0,
+        "sources": 5,
+        "components": {
+          "forebet": 0.51,
+          "h2h": 0.2,
+          "form": 0.6,
+          "sofascore": 0.42,
+          "odds": 0.426
+        }
+      },
+      "predictionGrade": "D",
+      "dataQuality": {
+        "sources_available": 3,
+        "quality_score": 0.95,
+        "h2h_available": true,
+        "forebet_available": true,
+        "sofascore_available": true,
+        "gemini_available": false,
+        "odds_available": true,
+        "form_available": true,
+        "h2h_count": 5,
+        "consensus_strength": "weak",
+        "market_model_gap": -14.303,
         "skip_reason": null
       }
     },
@@ -2590,6 +2824,123 @@
         "consensus_strength": "weak",
         "market_model_gap": -12.903,
         "skip_reason": null
+      }
+    },
+    {
+      "homeTeam": "Sacramento River Cats",
+      "awayTeam": "Reno Aces",
+      "time": "1:45",
+      "league": "PCL",
+      "country": null,
+      "source": "forebet",
+      "matchUrl": "https://www.livesport.com/pl/mecz/baseball/reno-aces-StW6TMn4/sacramento-river-cats-GQCvpjC2/?mid=zR6y5mYr",
+      "forebetUrl": "https://www.forebet.com/en/baseball/matches/pcl/sacramento-river-cats-reno-aces/141495",
+      "qualifies": false,
+      "channelQualifies": false,
+      "emailQualifies": false,
+      "skipReasons": [
+        "brak_kursow",
+        "score_44.9<55.0"
+      ],
+      "forebet": {
+        "prediction": "1",
+        "probability": 53.0,
+        "homeProb": 53,
+        "drawProb": null,
+        "awayProb": 47,
+        "exactScore": "4-3",
+        "avgGoals": 7.6,
+        "favorite": "home",
+        "gap": 6
+      },
+      "h2h": {
+        "total": 5,
+        "homeWins": 1,
+        "awayWins": 4,
+        "lastDate": "16.09.26",
+        "lastScore": "9-2"
+      },
+      "form": {
+        "home": [
+          "L",
+          "L",
+          "L",
+          "W",
+          "W"
+        ],
+        "away": [
+          "W",
+          "L",
+          "L",
+          "L",
+          "L"
+        ],
+        "homeAtHome": [
+          "L",
+          "L",
+          "L",
+          "W",
+          "L"
+        ],
+        "awayAtAway": [
+          "W",
+          "L",
+          "W",
+          "L",
+          "L"
+        ]
+      },
+      "sofascore": {
+        "found": null,
+        "votes": null,
+        "unavailable": null,
+        "skipReason": null
+      },
+      "odds": {
+        "home": null,
+        "draw": null,
+        "away": null,
+        "source": null,
+        "bookmaker": null,
+        "note": "brak_kursow|sofascore_bez_kursow",
+        "forebet": {
+          "home": null,
+          "draw": null,
+          "away": null
+        }
+      },
+      "ai": {
+        "prediction": null,
+        "confidence": null,
+        "recommendation": null,
+        "reasoning": null
+      },
+      "scoring": {
+        "pick": "1",
+        "prob": 44.9,
+        "ev": null,
+        "edge": null,
+        "sources": 3,
+        "components": {
+          "forebet": 0.53,
+          "h2h": 0.2,
+          "form": 0.6
+        }
+      },
+      "predictionGrade": "F",
+      "dataQuality": {
+        "sources_available": 2,
+        "quality_score": 0.55,
+        "h2h_available": true,
+        "forebet_available": true,
+        "sofascore_available": false,
+        "gemini_available": false,
+        "odds_available": false,
+        "form_available": true,
+        "h2h_count": 5,
+        "consensus_strength": "weak",
+        "market_model_gap": null,
+        "skip_reason": "no_odds"
       }
     },
     {

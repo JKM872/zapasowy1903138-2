@@ -81,3 +81,17 @@ def test_merge_file_creates_and_updates_on_disk(tmp_path):
     mdm.merge_file(str(dest), str(art2))
     out = json.loads(dest.read_text(encoding='utf-8'))
     assert [m['homeTeam'] for m in out['matches']] == ['Shinshu', 'Lakers']
+
+
+def test_refuses_non_match_files_and_deduplicates_unnamed_rows(tmp_path):
+    top_file = tmp_path / 'top_2026-11-07.json'
+    orig = [{'match': 'A vs B', 'pick': 'A', 'grade': 'A'}]
+    top_file.write_text(json.dumps(orig), encoding='utf-8')
+    mdm.merge_file(str(top_file), str(top_file))
+    assert json.loads(top_file.read_text(encoding='utf-8')) == orig
+
+    # Even if merge_documents is called 6 times on unnamed rows, output stays 1x (idempotent).
+    cur = list(orig)
+    for _ in range(6):
+        cur, _ = mdm.merge_documents(cur, orig)
+    assert len(cur) == 1

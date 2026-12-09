@@ -95,6 +95,7 @@ def _merge_sofascore(old: Any, new: Any) -> Any:
 
 _ODDS_FLAT_KEYS = ('home_odds', 'draw_odds', 'away_odds', 'bookmaker', 'odds_source', 'odds_note')
 _NESTED_KEYS = ('forebet', 'h2h', 'form', 'ai', 'scoring')
+_DAILY_MATCH_RE = re.compile(r'^matches_\d{4}-\d{2}-\d{2}_.+\.json$')
 
 
 def _merge_row(old: Dict[str, Any], new: Dict[str, Any]) -> Dict[str, Any]:
@@ -144,13 +145,20 @@ def merge_documents(existing: Any, incoming: Any) -> Tuple[Any, Dict[str, int]]:
     by_key: Dict[Tuple[str, str], Dict[str, Any]] = {}
     order: List[Tuple[str, str]] = []
     unnamed: List[Dict[str, Any]] = []
+    unnamed_seen = set()
+
+    def _add_unnamed(row: Dict[str, Any]) -> None:
+        sig = json.dumps(row, sort_keys=True, default=str)
+        if sig not in unnamed_seen:
+            unnamed_seen.add(sig)
+            unnamed.append(copy.deepcopy(row))
 
     for row in old_rows:
         if not isinstance(row, dict):
             continue
         k = _match_key(row)
         if not k[0] or not k[1]:
-            unnamed.append(copy.deepcopy(row))
+            _add_unnamed(row)
             continue
         if k not in by_key:
             order.append(k)
@@ -165,7 +173,7 @@ def merge_documents(existing: Any, incoming: Any) -> Tuple[Any, Dict[str, int]]:
             continue
         k = _match_key(row)
         if not k[0] or not k[1]:
-            unnamed.append(copy.deepcopy(row))
+            _add_unnamed(row)
             continue
         if k not in by_key:
             order.append(k)
@@ -197,6 +205,11 @@ def merge_documents(existing: Any, incoming: Any) -> Tuple[Any, Dict[str, int]]:
 
 
 def merge_file(dest_path: str, incoming_path: str) -> Dict[str, int]:
+    fname = os.path.basename(dest_path)
+    if not _DAILY_MATCH_RE.match(fname):
+        print(f'  ⏭️ Skipping non-match file: {fname}')
+        return {'prev': 0, 'incoming': 0, 'total': 0, 'added': 0, 'updated': 0}
+
     os.makedirs(os.path.dirname(os.path.abspath(dest_path)), exist_ok=True)
     if not os.path.isfile(dest_path):
         shutil.copy2(incoming_path, dest_path)
@@ -205,14 +218,14 @@ def merge_file(dest_path: str, incoming_path: str) -> Dict[str, int]:
             n = len(doc.get('matches') or []) if isinstance(doc, dict) else (len(doc) if isinstance(doc, list) else 0)
         except Exception:
             n = 0
-        print(f'  → {os.path.basename(dest_path)}: new file ({n} matches)')
+        print(f'  → {fname}: new file ({n} matches)')
         return {'prev': 0, 'incoming': n, 'total': n, 'added': n, 'updated': 0}
 
     try:
         existing = json.load(open(dest_path, encoding='utf-8'))
     except Exception:
         shutil.copy2(incoming_path, dest_path)
-        print(f'  → {os.path.basename(dest_path)}: replaced unreadable destination')
+        print(f'  → {fname}: replaced unreadable destination')
         return {'prev': 0, 'incoming': 0, 'total': 0, 'added': 0, 'updated': 0}
 
     try:
@@ -222,11 +235,13 @@ def merge_file(dest_path: str, incoming_path: str) -> Dict[str, int]:
         return {'prev': 0, 'incoming': 0, 'total': 0, 'added': 0, 'updated': 0}
 
     merged, stats = merge_documents(existing, incoming)
+    if merged == existing:
+        return stats
     with open(dest_path, 'w', encoding='utf-8') as fh:
         json.dump(merged, fh, ensure_ascii=False, indent=2, default=str)
         fh.write('\n')
     print(
-        f"  → {os.path.basename(dest_path)}: prev={stats['prev']} incoming={stats['incoming']} "
+        f"  → {fname}: prev={stats['prev']} incoming={stats['incoming']} "
         f"-> total={stats['total']} (+{stats['added']} new, ~{stats['updated']} updated)"
     )
     return stats
