@@ -59,6 +59,8 @@ class TestServerSideGlassWall:
             assert lp['locked'] is True
             assert lp['sport'] == 'football'
             assert 'match' not in lp and 'pick' not in lp
+            assert lp.get('odds') is None
+            assert lp.get('closingOdds') is None
 
     def test_totals_feed_free_preview_3_unlocks_top3_bc_and_masks_all_grade_a(self, tmp_path, monkeypatch):
         monkeypatch.delenv('PICKLY_DATA_KEY', raising=False)
@@ -159,8 +161,19 @@ class TestServerSideGlassWall:
     def test_apply_paywall_masks_grade_a_on_matches_board(self):
         sample = {
             'id': 'm1',
+            'date': '2026-12-09',
+            'time': '18:00',
+            'sport': 'football',
+            'league': 'WE League',
             'homeTeam': 'Hiroshima K',
             'awayTeam': 'Parceiro Nagano K',
+            'homeLogo': 'https://example.com/h.png',
+            'awayLogo': 'https://example.com/a.png',
+            'homeForm': ['W', 'W'],
+            'awayForm': ['L', 'D'],
+            'h2h': {'home': 3, 'draw': 0, 'away': 1},
+            'focusTeam': 'home',
+            'odds': {'home': 1.85, 'draw': 3.4, 'away': 4.2, 'bookmaker': 'Pinnacle'},
             'predictionGrade': 'A',
             'scoring': {'pick': '1', 'ev': 0.207, 'edge': 14.8, 'confidence': 86},
             'forebet': {'prediction': '1', 'probability': 86},
@@ -172,6 +185,16 @@ class TestServerSideGlassWall:
         }
         masked = api_server.apply_paywall(dict(sample), is_subscriber=False)
         assert masked['locked'] is True
+        assert masked['id'].startswith('locked-a-')
+        assert masked['homeTeam'] == ''
+        assert masked['awayTeam'] == ''
+        assert masked['odds'] == {'home': None, 'draw': None, 'away': None, 'bookmaker': None}
+        assert masked['homeLogo'] is None
+        assert masked['awayLogo'] is None
+        assert masked['homeForm'] == []
+        assert masked['awayForm'] == []
+        assert masked['h2h'] is None
+        assert masked['focusTeam'] is None
         assert masked['scoring'] is None
         assert masked['forebet'] is None
         assert masked['gemini'] is None
@@ -179,10 +202,14 @@ class TestServerSideGlassWall:
         assert masked['availabilityInfo'] is None
         assert masked['confidence'] == 0
         assert masked['value_bet'] is False
-        assert masked['homeTeam'] == 'Hiroshima K'
+        assert 'Hiroshima' not in json.dumps(masked)
+        assert '1.85' not in json.dumps(masked)
 
         pro = api_server.apply_paywall(dict(sample), is_subscriber=True)
         assert pro.get('locked') is not True
+        assert pro['homeTeam'] == 'Hiroshima K'
+        assert pro['awayTeam'] == 'Parceiro Nagano K'
+        assert pro['odds']['home'] == 1.85
         assert pro['scoring']['pick'] == '1'
         assert pro['forebet']['prediction'] == '1'
         assert pro['value_bet'] is True
@@ -300,16 +327,29 @@ class TestServerSideGlassWall:
         assert r.status_code == 200
         rows = r.get_json()['data']
         assert all(x['homeTeam'] != 'NoOddsH' for x in rows)
-        row_a = next(x for x in rows if x['homeTeam'] == 'OpenBoardH')
+        row_a = next(x for x in rows if x.get('predictionGrade') == 'A')
         row_b = next(x for x in rows if x['homeTeam'] == 'GradeBH')
         assert row_a.get('locked') is True and row_a.get('scoring') is None
-        assert not row_b.get('locked') and row_b['scoring']['pick'] == '2'
+        assert row_a['homeTeam'] == '' and row_a['awayTeam'] == ''
+        assert row_a['odds']['home'] is None and row_a['odds']['away'] is None
+        assert 'OpenBoardH' not in json.dumps(rows) and 'OpenBoardA' not in json.dumps(rows)
+        assert not row_b.get('locked') and row_b['scoring']['pick'] == '2' and row_b['odds']['home'] == 1.85
+
+        # Guest team-name search must not act as an oracle for masked Grade A rows
+        r_search_guest = api_server.app.test_client().get('/api/matches?search=OpenBoardH')
+        assert r_search_guest.status_code == 200
+        assert r_search_guest.get_json()['data'] == []
 
         monkeypatch.setattr(api_server, '_current_user_is_subscriber', lambda: True)
         r_pro = api_server.app.test_client().get('/api/matches')
         assert r_pro.status_code == 200
         row_a_pro = next(x for x in r_pro.get_json()['data'] if x['homeTeam'] == 'OpenBoardH')
-        assert not row_a_pro.get('locked') and row_a_pro['scoring']['pick'] == '1'
+        assert not row_a_pro.get('locked') and row_a_pro['scoring']['pick'] == '1' and row_a_pro['odds']['home'] == 1.85
+
+        r_search_pro = api_server.app.test_client().get('/api/matches?search=OpenBoardH')
+        assert r_search_pro.status_code == 200
+        pro_search_rows = r_search_pro.get_json()['data']
+        assert len(pro_search_rows) == 1 and pro_search_rows[0]['homeTeam'] == 'OpenBoardH'
 
 
 class TestHeartbeatAndProofBar:

@@ -5,7 +5,7 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
-import { MatchList, applyLocalFilters, hasMatchOdds } from '@/components/match/MatchList'
+import { MatchList, applyLocalFilters, isBoardVisibleMatch } from '@/components/match/MatchList'
 import { useFilterStore } from '@/store/filterStore'
 import { MatchDetails } from '@/components/match/MatchDetails'
 import { EventsShell } from '@/components/layout/EventsShell'
@@ -27,7 +27,7 @@ export default function HomePage() {
   const basketCount = useBasketStore(s => s.items.length)
   const filters = useFilterStore()
 
-  const matches = (data?.data ?? []).filter(hasMatchOdds)
+  const matches = (data?.data ?? []).filter(isBoardVisibleMatch)
   const filteredCount = applyLocalFilters(matches, filters).length
   const sportCounts = data?.sportCounts ?? {}
 
@@ -118,7 +118,7 @@ export default function HomePage() {
         match={selectedMatch}
         open={!!selectedMatch}
         onOpenChange={(open) => !open && setSelectedMatch(null)}
-        liveScore={selectedMatch ? (liveScores ?? []).find(ls =>
+        liveScore={selectedMatch && !selectedMatch.locked ? (liveScores ?? []).find(ls =>
           ls.homeTeam.toLowerCase() === selectedMatch.homeTeam.toLowerCase() &&
           ls.awayTeam.toLowerCase() === selectedMatch.awayTeam.toLowerCase()) ?? null : null}
       />

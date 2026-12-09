@@ -53,12 +53,17 @@ export function hasMatchOdds(m: Match): boolean {
   )
 }
 
+/** True when a match should appear on the board: priced with odds, or a server-masked Grade A teaser. */
+export function isBoardVisibleMatch(m: Match): boolean {
+  return Boolean(m.locked) || hasMatchOdds(m)
+}
+
 export function applyLocalFilters(
   matches: Match[],
   filters: ReturnType<typeof useFilterStore.getState>,
 ): Match[] {
-  // Never display unpriced events without bookmaker odds; work on a shallow copy.
-  let result = matches.filter(hasMatchOdds)
+  // Keep priced events and server-masked Grade A teasers; work on a shallow copy.
+  let result = matches.filter(isBoardVisibleMatch)
 
   // "Model picks" filter (mapped via geminiRecommendation === 'HIGH')
   if (filters.geminiRecommendation && filters.geminiRecommendation !== 'all') {
@@ -90,13 +95,17 @@ export function applyLocalFilters(
   if (filters.search) {
     const q = filters.search.toLowerCase().trim()
     if (q) {
-      result = result.filter(
-        (m) =>
-          m.homeTeam.toLowerCase().includes(q) ||
-          m.awayTeam.toLowerCase().includes(q) ||
+      result = result.filter((m) => {
+        if (m.locked) {
+          return (m.league?.toLowerCase().includes(q) ?? false) || m.sport.toLowerCase().includes(q)
+        }
+        return (
+          (m.homeTeam ?? '').toLowerCase().includes(q) ||
+          (m.awayTeam ?? '').toLowerCase().includes(q) ||
           (m.league?.toLowerCase().includes(q) ?? false) ||
-          m.sport.toLowerCase().includes(q),
-      )
+          m.sport.toLowerCase().includes(q)
+        )
+      })
     }
   }
 
@@ -174,6 +183,7 @@ export function MatchList({ matches, liveScores, isLoading, onSelect }: Props) {
   }
 
   function findLiveScore(m: Match): LiveScore | undefined {
+    if (m.locked || !m.homeTeam || !m.awayTeam) return undefined
     const key = `${m.homeTeam.toLowerCase()}|${m.awayTeam.toLowerCase()}`
     return liveMap.get(key)
   }

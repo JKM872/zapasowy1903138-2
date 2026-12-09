@@ -19,6 +19,7 @@ import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import { PREDICTION_COLORS, PREDICTION_LABELS, SHOW_FAN_VOTE, getSportConfig } from '@/lib/constants'
 import { SportIcon } from '@/components/shared/SportIcon'
+import { LocalTime } from '@/components/shared/LocalTime'
 import { MatchComments } from './MatchComments'
 import { formatPct, formatVotes } from '@/lib/format'
 import { useOddsFormat } from '@/store/oddsFormatStore'
@@ -60,13 +61,76 @@ export function MatchDetails({ match, open, onOpenChange, liveScore }: Props) {
   // Only fetch weather for outdoor team sports while the dialog is open — avoids
   // sending table-tennis player surnames (e.g. ?city=Potapov -> HTTP 400).
   const isOutdoor = Boolean(match && OUTDOOR_SPORTS.has(match.sport))
-  const weatherCity = open && isOutdoor ? guessOutdoorCity(match) : ''
+  const weatherCity = open && isOutdoor && !match?.locked ? guessOutdoorCity(match) : ''
   const { data: weather } = useWeather(weatherCity, match?.date)
-  const wKey = match ? watchlistKey(match.sport, match.date, match.homeTeam, match.awayTeam) : ''
+  const wKey = match && !match.locked ? watchlistKey(match.sport, match.date, match.homeTeam, match.awayTeam) : ''
   const isSaved = useWatchlistStore((s) => Boolean(wKey) && s.items.some((i) => i.key === wKey))
   const toggleWatchlist = useWatchlistStore((s) => s.toggle)
 
   if (!match) return null
+
+  const leagueHeader = [match.league ?? getSportConfig(match.sport).name, match.country]
+    .filter((v, i, arr) => Boolean(v) && (i === 0 || !String(arr[0]).toLowerCase().includes(String(v).toLowerCase())))
+    .join(' · ')
+
+  if (match.locked) {
+    return (
+      <Dialog open={open} onOpenChange={onOpenChange}>
+        <DialogContent className="max-w-lg p-5">
+          <DialogHeader>
+            <div className="flex items-center gap-2 pr-8">
+              <SportIcon sport={match.sport} colored className="h-4 w-4 shrink-0" />
+              <span className="truncate text-xs text-muted-foreground">{leagueHeader}</span>
+              <GradeBadge grade={match.predictionGrade || 'A'} className="ml-1 shrink-0" />
+            </div>
+            <DialogTitle className="sr-only">Locked Grade A Event</DialogTitle>
+          </DialogHeader>
+
+          <div className="rounded-xl border border-border/70 bg-muted/20 p-4">
+            <div className="flex items-center justify-between gap-2 text-xs text-muted-foreground">
+              <span>Kick-off</span>
+              <LocalTime date={match.date} time={match.time} className="font-semibold text-foreground" />
+            </div>
+            <div className="mt-3 space-y-2 select-none" aria-hidden="true">
+              <div className="flex items-center gap-2.5">
+                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-amber-500/25 bg-amber-500/10 text-amber-500/80">
+                  <Lock className="h-3 w-3" />
+                </span>
+                <span className="inline-block h-3.5 w-36 rounded bg-foreground/20 blur-[4px]" />
+              </div>
+              <div className="flex items-center gap-2.5">
+                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-amber-500/25 bg-amber-500/10 text-amber-500/80">
+                  <Lock className="h-3 w-3" />
+                </span>
+                <span className="inline-block h-3.5 w-32 rounded bg-foreground/15 blur-[4px]" />
+              </div>
+            </div>
+          </div>
+
+          <div className="rounded-xl border border-amber-500/40 bg-gradient-to-br from-amber-500/10 to-yellow-500/5 p-4 space-y-3">
+            <div className="flex items-center gap-2 text-sm font-semibold">
+              <Crown className="h-4 w-4 text-amber-500" />
+              Grade A event hidden
+            </div>
+            <p className="text-xs leading-relaxed text-muted-foreground">
+              Teams, bookmaker odds, and full AI analysis for Grade A picks are reserved for PicklyPro Pass members. Unlock every Grade A pick across all sports for $6.99/week or $19.99/month.
+            </p>
+            <div className="flex flex-col gap-2 pt-1 sm:flex-row sm:items-center">
+              <Button asChild className="bg-amber-500 font-semibold text-black hover:bg-amber-400">
+                <Link href="/pricing">
+                  <Lock className="mr-1.5 h-3.5 w-3.5" />
+                  Unlock Grade A · PicklyPro Pass
+                </Link>
+              </Button>
+              <Button asChild variant="outline" size="sm">
+                <Link href="/top">Check public Grade A results</Link>
+              </Button>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
+    )
+  }
 
   const conf = match.gemini?.confidence ?? match.scoring?.confidence ?? match.confidence ?? match.forebet?.probability ?? 0
   const hasDraw = getSportConfig(match.sport).hasDraw
@@ -88,9 +152,6 @@ export function MatchDetails({ match, open, onOpenChange, liveScore }: Props) {
   const hasRealEv = match.scoring?.ev != null && Number.isFinite(match.scoring.ev) && match.scoring.ev > -99
   const showNewsTab = Boolean(match.teamNews)
   const showCentreTab = Boolean(match.sofascoreEventId || liveScore)
-  const leagueHeader = [match.league ?? getSportConfig(match.sport).name, match.country]
-    .filter((v, i, arr) => Boolean(v) && (i === 0 || !String(arr[0]).toLowerCase().includes(String(v).toLowerCase())))
-    .join(' · ')
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>

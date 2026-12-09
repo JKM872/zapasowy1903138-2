@@ -567,7 +567,7 @@ def _entry(day: str, r: Dict[str, Any], live: Dict[str, Any], index, results_dir
 
 
 def _masked_top_preview(day: str, idx: int, p: Dict[str, Any]) -> Dict[str, Any]:
-    """Server-side Glass Wall teaser for a locked TOP pick (no teams/picks/notes)."""
+    """Server-side Glass Wall teaser for a locked TOP pick (no teams/picks/odds/notes)."""
     return {
         'id': f'locked-top-{day}-{idx}',
         'locked': True,
@@ -579,9 +579,9 @@ def _masked_top_preview(day: str, idx: int, p: Dict[str, Any]) -> Dict[str, Any]
         'kickoffUtc': p.get('kickoffUtc'),
         'kickoff_utc': p.get('kickoffUtc'),
         'publishedAt': p.get('publishedAt'),
-        'odds': p.get('odds2') or p.get('odds'),
-        'closingOdds': p.get('closingOdds'),
-        'clvPct': p.get('clvPct'),
+        'odds': None,
+        'closingOdds': None,
+        'clvPct': None,
     }
 
 

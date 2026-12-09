@@ -16,6 +16,7 @@ Server: http://localhost:5000
 
 import os
 import gzip
+import hashlib
 import json
 import glob
 import math
@@ -602,7 +603,9 @@ def resolve_logos_for_page(matches: list) -> list:
     except Exception:
         return matches
     try:
-        media_for_page(matches)
+        unlocked = [m for m in matches if not m.get('locked')]
+        if unlocked:
+            media_for_page(unlocked)
     except Exception as e:
         logger.warning('media lookup failed: %s', e)
     return matches
@@ -634,11 +637,12 @@ def _current_user_is_subscriber() -> bool:
 
 def apply_paywall(match: dict, is_subscriber: bool) -> dict:
     """
-    Mask premium (Grade A) prediction data and deep AI Decision reasoning for
+    Mask premium (Grade A) events and deep AI Decision reasoning for
     non-subscribers.
 
-    - Grade A matches: keeps teams, date, league, grade, odds, form, H2H,
-      strips proprietary picks/analysis/probabilities/oddsMove/availability.
+    - Grade A matches: fully veiled server-side (strips teams, logos, odds,
+      form, H2H, URLs, and all picks/analysis), keeping only non-identifying
+      teaser metadata (opaque id, date, time, league, country, sport, grade).
     - Grade B/C matches: keeps pick, odds, statistical predictions, and
       headline AI verdict, while previewing long AI reasoning (Pro unlocks full).
     """
@@ -653,16 +657,43 @@ def apply_paywall(match: dict, is_subscriber: bool) -> dict:
             gm_copy['reasoningLocked'] = True
             match['gemini'] = gm_copy
         return match
-    # Premium content — strip our proprietary picks/analysis.
+    # Premium content — fully veil teams, logos, odds, and proprietary analysis.
+    raw_id = (
+        f"{match.get('id')}|{match.get('date')}|{match.get('sport')}|"
+        f"{match.get('league')}|{match.get('time')}|{match.get('homeTeam')}|{match.get('awayTeam')}"
+    )
+    match['id'] = 'locked-a-' + hashlib.sha256(raw_id.encode('utf-8')).hexdigest()[:12]
     match['locked'] = True
+    match['homeTeam'] = ''
+    match['awayTeam'] = ''
+    match['odds'] = {'home': None, 'draw': None, 'away': None, 'bookmaker': None}
+    match['homeLogo'] = None
+    match['awayLogo'] = None
+    match['homeMedia'] = None
+    match['awayMedia'] = None
+    match['matchUrl'] = None
+    match['forebetUrl'] = None
+    match['sofascoreEventId'] = None
+    match['homeForm'] = []
+    match['awayForm'] = []
+    match['homeFormHome'] = []
+    match['awayFormAway'] = []
+    match['formAdvantage'] = False
+    match['h2h'] = None
+    match['sofascore'] = None
+    match['tennis'] = None
+    match['focusTeam'] = None
     match['aiPrediction'] = None
     match['scoring'] = None
     match['gemini'] = None
-    match['forebet'] = None          # hides the exact pick / probabilities
-    match['oddsMove'] = None         # its verdict would reveal the side
-    match['availabilityInfo'] = None  # refers to the picked side
+    match['forebet'] = None
+    match['oddsMove'] = None
+    match['teamNews'] = None
+    match['availability'] = None
+    match['availabilityInfo'] = None
     match['confidence'] = 0
     match['value_bet'] = False
+    match['qualifies'] = False
     return match
 
 
@@ -789,6 +820,7 @@ def get_matches():
     page = request.args.get('page', 1, type=int)
     per_page = max(1, min(request.args.get('per_page', 100, type=int), 500))
     sort_mode = request.args.get('sort', '')
+    is_subscriber = _current_user_is_subscriber()
     
     all_matches = []
     source = 'none'
@@ -824,7 +856,10 @@ def get_matches():
                 if only_qualifying and not normalized['qualifies']:
                     continue
                 if search:
-                    text = f"{normalized['homeTeam']} {normalized['awayTeam']} {normalized.get('league','')}".lower()
+                    if not is_subscriber and (normalized.get('predictionGrade') or '').strip().upper() == 'A':
+                        text = f"{normalized.get('league','')} {normalized.get('sport','')}".lower()
+                    else:
+                        text = f"{normalized['homeTeam']} {normalized['awayTeam']} {normalized.get('league','')}".lower()
                     if search not in text:
                         continue
                 all_matches.append(normalized)
@@ -859,7 +894,10 @@ def get_matches():
                     if only_qualifying and not normalized['qualifies']:
                         continue
                     if search:
-                        text = f"{normalized['homeTeam']} {normalized['awayTeam']} {normalized.get('league','')}".lower()
+                        if not is_subscriber and (normalized.get('predictionGrade') or '').strip().upper() == 'A':
+                            text = f"{normalized.get('league','')} {normalized.get('sport','')}".lower()
+                        else:
+                            text = f"{normalized['homeTeam']} {normalized['awayTeam']} {normalized.get('league','')}".lower()
                         if search not in text:
                             continue
                     all_matches.append(normalized)
@@ -923,7 +961,6 @@ def get_matches():
     start = (page - 1) * per_page
     end = start + per_page
 
-    is_subscriber = _current_user_is_subscriber()
     page_matches = [apply_paywall(dict(m), is_subscriber) for m in all_matches[start:end]]
     resolve_logos_for_page(page_matches)
 
