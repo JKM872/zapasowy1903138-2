@@ -1,34 +1,34 @@
 # Audyt Forebet
 
-_wygenerowano 2026-12-08 19:06 UTC_
+_wygenerowano 2026-12-09 21:43 UTC_
 
 ## Kontrole zdrowia danych
 
-- 🟡 **UWAGA** `basketball` — 2/3 zakwalifikowanych z UJEMNYM EV
-- 🟡 **UWAGA** `basketball` — 12/22 meczów bez kursów
-- 🟡 **UWAGA** `football` — 7/9 zakwalifikowanych z UJEMNYM EV
-- 🟡 **UWAGA** `handball` — 26/42 meczów bez kursów
-- 🟡 **UWAGA** `hockey` — 2/10 zakwalifikowanych z UJEMNYM EV
-- 🟡 **UWAGA** `tennis` — 5/11 zakwalifikowanych z UJEMNYM EV
+- 🟡 **UWAGA** `baseball` — 1/4 zakwalifikowanych z UJEMNYM EV
+- 🟡 **UWAGA** `basketball` — 34/49 zakwalifikowanych z UJEMNYM EV
+- 🟡 **UWAGA** `football` — 37/57 zakwalifikowanych z UJEMNYM EV
+- 🟡 **UWAGA** `handball` — 30/45 meczów bez kursów
+- 🟡 **UWAGA** `tennis` — 7/10 zakwalifikowanych z UJEMNYM EV
+- 🟡 **UWAGA** `volleyball` — 14/20 zakwalifikowanych z UJEMNYM EV
 
 ## Wyniki typów
 
-Rozliczanie w tym przebiegu: `{'mismatch': 60, 'settled': 65, 'unfinished': 29}`
+Rozliczanie w tym przebiegu: `{'settled': 30, 'mismatch': 24, 'unfinished': 18}`
 
-**5947 rozliczonych typów — trafność 56%, ROI -2.3%, wynik -136.3 j.** (stawka 1 j. na typ)
+**5519 rozliczonych typów — trafność 55%, ROI -2.7%, wynik -151.2 j.** (stawka 1 j. na typ)
 
 ### Wg sportu
 
 | grupa | typów | trafność | ROI | śr. kurs |
 |---|---:|---:|---:|---:|
-| football | 2940 | 51% | -5.1% | 1.91 |
-| basketball | 1177 | 60% | -6.4% | 1.57 |
-| hockey | 911 | 60% | +16.5% | 1.97 |
-| volleyball | 369 | 64% | -1.8% | 1.53 |
-| tennis | 284 | 60% | -7.1% | 1.55 |
-| handball | 202 | 51% | -14.5% | 1.70 |
-| rugby | 37 | 68% | +1.5% | 1.50 |
-| baseball | 27 | 48% | -18.8% | 1.69 |
+| football | 2613 | 51% | -5.8% | 1.91 |
+| basketball | 1126 | 60% | -7.1% | 1.57 |
+| hockey | 898 | 59% | +15.7% | 1.97 |
+| volleyball | 347 | 64% | -2.5% | 1.53 |
+| tennis | 280 | 61% | -6.3% | 1.56 |
+| handball | 197 | 51% | -14.9% | 1.70 |
+| rugby | 35 | 66% | -0.6% | 1.51 |
+| baseball | 23 | 48% | -18.0% | 1.71 |
 
 ⚠️ = mniej niż 20 typów, wynik niewiarygodny
 
@@ -36,7 +36,7 @@ Rozliczanie w tym przebiegu: `{'mismatch': 60, 'settled': 65, 'unfinished': 29}`
 
 | grupa | typów | trafność | ROI | śr. kurs |
 |---|---:|---:|---:|---:|
-| poprawne | 5947 | 56% | -2.3% | 1.80 |
+| poprawne | 5519 | 55% | -2.7% | 1.79 |
 
 ⚠️ = mniej niż 20 typów, wynik niewiarygodny
 
@@ -44,9 +44,9 @@ Rozliczanie w tym przebiegu: `{'mismatch': 60, 'settled': 65, 'unfinished': 29}`
 
 | grupa | typów | trafność | ROI | śr. kurs |
 |---|---:|---:|---:|---:|
-| lepsza | 3826 | 59% | +3.2% | 1.80 |
-| gorsza | 1303 | 47% | -14.6% | 1.83 |
-| rowna | 818 | 53% | -8.1% | 1.76 |
+| lepsza | 3542 | 59% | +3.0% | 1.79 |
+| gorsza | 1215 | 47% | -15.2% | 1.82 |
+| rowna | 762 | 53% | -9.6% | 1.75 |
 
 ⚠️ = mniej niż 20 typów, wynik niewiarygodny
 
@@ -54,7 +54,7 @@ Rozliczanie w tym przebiegu: `{'mismatch': 60, 'settled': 65, 'unfinished': 29}`
 
 | grupa | typów | trafność | ROI | śr. kurs |
 |---|---:|---:|---:|---:|
-| faworyt rynku | 5859 | 56% | -2.4% | 1.79 |
+| faworyt rynku | 5431 | 56% | -2.9% | 1.79 |
 | underdog rynku | 88 | 50% | +7.2% | 2.21 |
 
 ⚠️ = mniej niż 20 typów, wynik niewiarygodny
@@ -63,9 +63,9 @@ Rozliczanie w tym przebiegu: `{'mismatch': 60, 'settled': 65, 'unfinished': 29}`
 
 | grupa | typów | trafność | ROI | śr. kurs |
 |---|---:|---:|---:|---:|
-| ujemne | 2828 | 54% | -10.3% | 1.69 |
-| 0-0.2 | 2210 | 57% | +1.5% | 1.82 |
-| 0.2+ | 909 | 56% | +13.2% | 2.06 |
+| ujemne | 2633 | 54% | -10.8% | 1.69 |
+| 0-0.2 | 2038 | 57% | +1.2% | 1.82 |
+| 0.2+ | 848 | 56% | +12.8% | 2.06 |
 
 ⚠️ = mniej niż 20 typów, wynik niewiarygodny
 
@@ -73,9 +73,9 @@ Rozliczanie w tym przebiegu: `{'mismatch': 60, 'settled': 65, 'unfinished': 29}`
 
 | grupa | typów | trafność | ROI | śr. kurs |
 |---|---:|---:|---:|---:|
-| nizsza | 2247 | 52% | -4.3% | 1.89 |
-| czolowa | 2140 | 58% | -2.7% | 1.72 |
-| srednia | 1560 | 58% | +1.1% | 1.77 |
+| nizsza | 2036 | 51% | -5.1% | 1.89 |
+| czolowa | 2025 | 58% | -3.0% | 1.72 |
+| srednia | 1458 | 58% | +1.0% | 1.77 |
 
 ⚠️ = mniej niż 20 typów, wynik niewiarygodny
 
@@ -83,9 +83,9 @@ Rozliczanie w tym przebiegu: `{'mismatch': 60, 'settled': 65, 'unfinished': 29}`
 
 | grupa | typów | trafność | ROI | śr. kurs |
 |---|---:|---:|---:|---:|
-| <55 | 2315 | 48% | -8.9% | 1.94 |
-| 65+ | 1431 | 68% | +9.9% | 1.63 |
-| 55-60 | 1181 | 52% | -8.0% | 1.78 |
-| 60-65 | 1020 | 60% | +2.2% | 1.74 |
+| <55 | 2119 | 48% | -9.4% | 1.93 |
+| 65+ | 1346 | 68% | +10.4% | 1.62 |
+| 55-60 | 1106 | 52% | -8.8% | 1.78 |
+| 60-65 | 948 | 59% | +0.5% | 1.74 |
 
 ⚠️ = mniej niż 20 typów, wynik niewiarygodny
