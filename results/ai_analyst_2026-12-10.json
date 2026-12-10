@@ -1,36 +1,203 @@
 [
  {
-  "key": "basketball|San Martino K vs Schio K|Schio K",
-  "verdict": "ODPUŚĆ",
-  "confidence": 2,
-  "reason": "Schio K dominuje w H2H (5-0) i ma komplet zwycięstw na wyjeździe (WWWWW), ale kurs 1.01 całkowicie pozbawia typ wartości (EV -0.046, edge -4.6%). Dodatkowo model Forebet daje zaledwie 53% szans na zwycięstwo, co przy tak niskim kursie czyni zakład nieopłacalnym.",
+  "key": "volleyball|Qingdao vs Beijing|Qingdao",
+  "verdict": "GRAJ",
+  "confidence": 4,
+  "reason": "Qingdao dominuje w bezpośrednich starciach oraz ma świetny bilans u siebie, podczas gdy Beijing przegrało ostatnie pięć spotkań.",
   "risks": [
-   "skrajnie niski kurs 1.01 (ujemne EV)",
-   "niskie prawdopodobieństwo Forebet (53%)",
-   "brak danych o absencjach"
+   "Słabsza forma Qingdao w ostatnich dwóch meczach",
+   "Potencjalny efekt przełamania rywala"
   ],
-  "match": "San Martino K vs Schio K",
-  "pick": "Schio K",
-  "odds": 1.01,
-  "sport": "basketball",
-  "source": "Sports",
+  "decisionManager": {
+   "source": "gemini-decision-1",
+   "approveProb": 0.52,
+   "action": "PUBLISH_STRONG",
+   "trapRisk": "medium",
+   "editorialScore": 0.214,
+   "confidence": 0.397
+  },
+  "match": "Qingdao vs Beijing",
+  "pick": "Qingdao",
+  "odds": 1.65,
+  "sport": "volleyball",
+  "source": "TOP",
   "injuryLine": ""
  },
  {
-  "key": "basketball|Puerto Montt vs Valdivia|Valdivia",
+  "key": "basketball|Unifacisa vs Brasilia|Unifacisa",
+  "verdict": "GRAJ",
+  "confidence": 4,
+  "reason": "Unifacisa jest w bardzo dobrej formie u siebie, a rywale radzą sobie przeciętnie na wyjazdach i w dodatku łączą rozgrywki.",
+  "risks": [
+   "Ostatni remis gospodarzy",
+   "Brasilia potrafi zaskoczyć w pojedynczych meczach"
+  ],
+  "decisionManager": {
+   "source": "gemini-decision-1",
+   "approveProb": 0.771,
+   "action": "PUBLISH_STANDARD",
+   "trapRisk": "medium",
+   "editorialScore": 0.149,
+   "confidence": 0.479
+  },
+  "match": "Unifacisa vs Brasilia",
+  "pick": "Unifacisa",
+  "odds": 1.55,
+  "sport": "basketball",
+  "source": "Forebet",
+  "injuryLine": ""
+ },
+ {
+  "key": "basketball|Ferro vs Penarol|Penarol",
+  "verdict": "ODPUŚĆ",
+  "confidence": 2,
+  "reason": "Mimo świetnej serii Penarolu, kurs na wyjazd jest niski, a bezpośredni bilans i mecze wyjazdowe niosą spore ryzyko.",
+  "risks": [
+   "Niski kurs w spotkaniu wyjazdowym",
+   "Krótka historia H2H na korzyść gospodarzy w przeszłości"
+  ],
+  "match": "Ferro vs Penarol",
+  "pick": "Penarol",
+  "odds": 1.4,
+  "sport": "basketball",
+  "source": "Forebet",
+  "injuryLine": ""
+ },
+ {
+  "key": "basketball|Fresno State vs CS Northridge|Fresno State",
   "verdict": "OBSERWUJ",
   "confidence": 3,
-  "reason": "Valdivia ma serię 5 zwycięstw z rzędu, bilans H2H 5-0 oraz wysokie poparcie Forebet (75%) i fanów (88%), jednak kurs 1.20 generuje ujemne EV (-0.02, Kelly 0.0). Warto poczekać na wyższy kurs na żywo lub handicap, tym bardziej że gospodarze wygrali 3 ostatnie mecze.",
+  "reason": "Fresno State gra perfekcyjnie u siebie, ale ich ogólna forma bywa nierówna, co czyni ten typ umiarkowanie ryzykownym.",
   "risks": [
-   "ujemne EV przy kursie 1.20 (edge -1.7%)",
-   "rosnąca forma Puerto Montt (3 wygrane z rzędu)",
-   "brak danych o absencjach"
+   "Nierówna forma gości na wyjazdach",
+   "Ostatnie porażki gospodarzy"
   ],
-  "match": "Puerto Montt vs Valdivia",
-  "pick": "Valdivia",
-  "odds": 1.2,
+  "match": "Fresno State vs CS Northridge",
+  "pick": "Fresno State",
+  "odds": 1.78,
   "sport": "basketball",
-  "source": "Sports",
+  "source": "Forebet",
+  "injuryLine": ""
+ },
+ {
+  "key": "basketball|Hefei W vs Hebei W|Hefei W",
+  "verdict": "GRAJ",
+  "confidence": 3,
+  "reason": "Hefei W prezentuje serię pięciu zwycięstw i ma solidne statystyki przeciwko słabiej dysponowanym rywalkom.",
+  "risks": [
+   "Niski kurs na gospodynie",
+   "Krótka historia bezpośrednia"
+  ],
+  "decisionManager": {
+   "source": "gemini-decision-1",
+   "approveProb": 0.55,
+   "action": "PUBLISH_STANDARD",
+   "trapRisk": "medium",
+   "editorialScore": 0.144,
+   "confidence": 0.501
+  },
+  "match": "Hefei W vs Hebei W",
+  "pick": "Hefei W",
+  "odds": 1.38,
+  "sport": "basketball",
+  "source": "Forebet",
+  "injuryLine": ""
+ },
+ {
+  "key": "basketball|Beijing vs Jilin|Beijing",
+  "verdict": "OBSERWUJ",
+  "confidence": 4,
+  "reason": "Beijing wygrało ostatnie bezpośrednie starcie i ma komplet zwycięstw na własnym parkiecie.",
+  "risks": [
+   "Wahania formy gości",
+   "Niski kurs na gospodarzy",
+   "Decision Manager: high trap risk"
+  ],
+  "decisionManager": {
+   "source": "gemini-decision-1",
+   "approveProb": 0.329,
+   "action": "SKIP_TRAP",
+   "trapRisk": "medium",
+   "editorialScore": 0.139,
+   "confidence": 0.358
+  },
+  "match": "Beijing vs Jilin",
+  "pick": "Beijing",
+  "odds": 1.3,
+  "sport": "basketball",
+  "source": "Forebet",
+  "injuryLine": ""
+ },
+ {
+  "key": "basketball|Princeton W vs Rhode Island W|Princeton W",
+  "verdict": "ODPUŚĆ",
+  "confidence": 2,
+  "reason": "Forma obu drużyn jest dość zmienna, a ostatnie wyniki gospodarzy nie dają pełnego poczucia bezpieczeństwa przy tym kursie.",
+  "risks": [
+   "Nierówna seria gospodarzy (WWLLW)",
+   "Rywalki potrafią groźnie kontrować na wyjazdach"
+  ],
+  "match": "Princeton W vs Rhode Island W",
+  "pick": "Princeton W",
+  "odds": 1.55,
+  "sport": "basketball",
+  "source": "Forebet",
+  "injuryLine": ""
+ },
+ {
+  "key": "volleyball|Selmy Brno W vs VK Liberec W|Selmy Brno W",
+  "verdict": "OBSERWUJ",
+  "confidence": 3,
+  "reason": "Zespoły są bardzo wyrównane pod względem kursów i formy, co czyni wynik trudnym do jednoznacznego przewidzenia.",
+  "risks": [
+   "Kursy bliskie 50/50",
+   "Niejednoznaczne statystyki H2H"
+  ],
+  "match": "Selmy Brno W vs VK Liberec W",
+  "pick": "Selmy Brno W",
+  "odds": 1.8,
+  "sport": "volleyball",
+  "source": "Forebet",
+  "injuryLine": ""
+ },
+ {
+  "key": "volleyball|BIGBANK Tartu vs Karadjordje Topola|BIGBANK Tartu",
+  "verdict": "ODPUŚĆ",
+  "confidence": 1,
+  "reason": "Stara i niekorzystna historia H2H oraz przeciętna forma gospodarzy nie uzasadniają grania po tym kursie.",
+  "risks": [
+   "Ujemny bilans bezpośredni",
+   "Słabe wskaźniki value i ujemne EV"
+  ],
+  "match": "BIGBANK Tartu vs Karadjordje Topola",
+  "pick": "BIGBANK Tartu",
+  "odds": 1.43,
+  "sport": "volleyball",
+  "source": "Forebet",
+  "injuryLine": ""
+ },
+ {
+  "key": "basketball|Fenerbahce vs Anadolu Efes|Fenerbahce",
+  "verdict": "GRAJ",
+  "confidence": 4,
+  "reason": "Fenerbahce jest niezwykle mocne u siebie i ma wyraźną przewagę w bezpośrednich derbowych pojedynkach nad Anadolu Efes.",
+  "risks": [
+   "Wysoka ranga i zaciętość derbów stambulskeich",
+   "Ostatnie porażki gospodarzy w pucharach"
+  ],
+  "decisionManager": {
+   "source": "gemini-decision-1",
+   "approveProb": 0.549,
+   "action": "PUBLISH_STANDARD",
+   "trapRisk": "medium",
+   "editorialScore": 0.836,
+   "confidence": 0.481
+  },
+  "match": "Fenerbahce vs Anadolu Efes",
+  "pick": "Fenerbahce",
+  "odds": 1.4,
+  "sport": "basketball",
+  "source": "Forebet",
   "injuryLine": ""
  }
 ]
