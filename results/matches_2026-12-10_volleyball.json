@@ -905,7 +905,7 @@
       "country": "",
       "sport": "volleyball",
       "matchUrl": "https://www.livesport.com/pl/mecz/siatkowka/hebei-lxhkWjgN/jiangsu-nanjing-dAw1QZRE/?mid=UaLV1B9l",
-      "qualifies": false,
+      "qualifies": true,
       "channelQualifies": false,
       "channelSkipReasons": [
         "base_qualification_failed"
@@ -948,7 +948,7 @@
         "W",
         "L"
       ],
-      "formAdvantage": false,
+      "formAdvantage": true,
       "earlySeason": false,
       "seasonFormConflict": false,
       "form": {
@@ -1048,21 +1048,77 @@
       },
       "category": null,
       "nationalFriendly": false,
-      "odds": null,
+      "odds": {
+        "home": 2.95,
+        "draw": null,
+        "away": 1.33,
+        "bookmaker": "Pinnacle"
+      },
       "forebet": null,
-      "sofascore": null,
-      "sofascoreFound": null,
+      "sofascore": {
+        "home": 68,
+        "draw": null,
+        "away": 32,
+        "votes": 115
+      },
+      "sofascoreFound": true,
       "sofascoreSkipReason": null,
       "focusTeam": "away",
-      "scoring": null,
+      "scoring": {
+        "pick": "2",
+        "prob": 73.8,
+        "ev": -0.019,
+        "edge": -1.4,
+        "kelly": 0.0,
+        "confidence": 42.0,
+        "dataQuality": 0.73
+      },
       "tennis": null,
       "baseball": null,
       "confidence": 0,
       "value_bet": false,
-      "dataQuality": null,
-      "availability": null,
-      "explanation": null,
-      "predictionGrade": null
+      "dataQuality": {
+        "sources_available": 3,
+        "quality_score": 0.85,
+        "h2h_available": true,
+        "h2h_neutral": false,
+        "forebet_available": false,
+        "sofascore_available": true,
+        "gemini_available": true,
+        "odds_available": true,
+        "form_available": true,
+        "h2h_count": 5,
+        "consensus_strength": "none",
+        "market_model_gap": -1.388,
+        "skip_reason": null
+      },
+      "availability": {
+        "home_days_since_last": null,
+        "away_days_since_last": null,
+        "home_matches_last_7d": 5,
+        "away_matches_last_7d": 5,
+        "home_retirement_flag": false,
+        "away_retirement_flag": false,
+        "schedule_density_home": "normal",
+        "schedule_density_away": "normal",
+        "fatigue_risk": "high",
+        "availability_impact": 0.0
+      },
+      "explanation": {
+        "primary_factors": [
+          "Model probability: 74%",
+          "Form advantage confirmed"
+        ],
+        "risk_factors": [
+          "Fatigue risk: high",
+          "Sources disagree on prediction"
+        ],
+        "data_quality_note": "3/4 sources available (quality: 85%)",
+        "availability_note": "",
+        "expected_edge": -1.4,
+        "consensus_note": "none (0 sources agree)"
+      },
+      "predictionGrade": "D"
     },
     {
       "id": -8514776558243470796,
@@ -2291,8 +2347,8 @@
       },
       "forebet": {
         "prediction": "2",
-        "probability": null,
-        "exactScore": null,
+        "probability": 63.0,
+        "exactScore": "0-3",
         "overUnder": null,
         "btts": null,
         "homeProb": null,
@@ -2300,10 +2356,10 @@
         "awayProb": null
       },
       "sofascore": {
-        "home": 6,
+        "home": 9,
         "draw": null,
-        "away": 94,
-        "votes": 47
+        "away": 91,
+        "votes": 97
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
@@ -4434,7 +4490,16 @@
         "away": 1.02,
         "bookmaker": "oddssafari_coupon"
       },
-      "forebet": null,
+      "forebet": {
+        "prediction": "1",
+        "probability": 54.0,
+        "exactScore": "3-0",
+        "overUnder": null,
+        "btts": null,
+        "homeProb": null,
+        "drawProb": null,
+        "awayProb": null
+      },
       "sofascore": {
         "home": 7,
         "draw": null,
@@ -5541,10 +5606,10 @@
         "awayProb": null
       },
       "sofascore": {
-        "home": 28,
+        "home": 33,
         "draw": null,
-        "away": 72,
-        "votes": 71
+        "away": 67,
+        "votes": 341
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
@@ -5774,12 +5839,21 @@
         "away": 1.38,
         "bookmaker": "oddssafari_coupon"
       },
-      "forebet": null,
+      "forebet": {
+        "prediction": "2",
+        "probability": 69.0,
+        "exactScore": "0-3",
+        "overUnder": null,
+        "btts": null,
+        "homeProb": null,
+        "drawProb": null,
+        "awayProb": null
+      },
       "sofascore": {
-        "home": 12,
+        "home": 10,
         "draw": null,
-        "away": 88,
-        "votes": 84
+        "away": 90,
+        "votes": 340
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
@@ -5850,7 +5924,7 @@
       "country": "",
       "sport": "volleyball",
       "matchUrl": "https://www.livesport.com/pl/mecz/siatkowka/al-ahly-YezJxWSg/zhetysu-bHELzekT/?mid=ShxraD2n",
-      "qualifies": false,
+      "qualifies": true,
       "channelQualifies": false,
       "channelSkipReasons": [
         "base_qualification_failed"
@@ -5865,53 +5939,209 @@
         "total": 5,
         "winRate": 0
       },
-      "homeForm": [],
-      "awayForm": [],
-      "homeFormHome": [],
-      "awayFormAway": [],
-      "formAdvantage": false,
-      "earlySeason": false,
+      "homeForm": [
+        "L",
+        "L",
+        "L",
+        "W",
+        "W"
+      ],
+      "awayForm": [
+        "W",
+        "L",
+        "L",
+        "W",
+        "W"
+      ],
+      "homeFormHome": [
+        "L",
+        "W",
+        "W",
+        "W",
+        "W"
+      ],
+      "awayFormAway": [
+        "W",
+        "L",
+        "L",
+        "W",
+        "W"
+      ],
+      "formAdvantage": true,
+      "earlySeason": true,
       "seasonFormConflict": false,
       "form": {
-        "home": [],
-        "away": [],
-        "homeAtHome": [],
-        "awayAtAway": [],
-        "homeClean": null,
-        "awayClean": null,
-        "homeAtHomeClean": null,
-        "awayAtAwayClean": null,
-        "homeCup": null,
+        "home": [
+          "L",
+          "L",
+          "L",
+          "W",
+          "W"
+        ],
+        "away": [
+          "W",
+          "L",
+          "L",
+          "W",
+          "W"
+        ],
+        "homeAtHome": [
+          "L",
+          "W",
+          "W",
+          "W",
+          "W"
+        ],
+        "awayAtAway": [
+          "W",
+          "L",
+          "L",
+          "W",
+          "W"
+        ],
+        "homeClean": [
+          "L",
+          "L",
+          "L",
+          "W",
+          "W"
+        ],
+        "awayClean": [
+          "W",
+          "L",
+          "L",
+          "W",
+          "W"
+        ],
+        "homeAtHomeClean": [
+          "L",
+          "W",
+          "W",
+          "W",
+          "W"
+        ],
+        "awayAtAwayClean": [
+          "W",
+          "L",
+          "L",
+          "W",
+          "W"
+        ],
+        "homeCup": [
+          "W",
+          "W"
+        ],
         "awayCup": null,
-        "homeCupCompetitions": null,
+        "homeCupCompetitions": [
+          "African Club Championship Kobiety (Afryka)"
+        ],
         "awayCupCompetitions": null,
-        "homeCompetitions": null,
-        "awayCompetitions": null,
-        "homeSeason": null,
-        "awaySeason": null,
-        "homeAtHomeSeason": null,
-        "awayAtAwaySeason": null,
-        "homeSeasonMatches": null,
-        "awaySeasonMatches": null,
-        "friendliesExcluded": null
+        "homeCompetitions": [
+          "Klubowe Mistrzostwa Świata Kobiety (Świat)",
+          "African Club Championship Kobiety (Afryka)"
+        ],
+        "awayCompetitions": [
+          "Klubowe Mistrzostwa Świata Kobiety (Świat)",
+          "National League Kobiety (Kazachstan)"
+        ],
+        "homeSeason": [
+          "L",
+          "L",
+          "L"
+        ],
+        "awaySeason": [
+          "W",
+          "L",
+          "L",
+          "W",
+          "W"
+        ],
+        "homeAtHomeSeason": [
+          "L"
+        ],
+        "awayAtAwaySeason": [
+          "W",
+          "L",
+          "L",
+          "W",
+          "W"
+        ],
+        "homeSeasonMatches": 3,
+        "awaySeasonMatches": 5,
+        "friendliesExcluded": 0
       },
       "category": null,
       "nationalFriendly": false,
-      "odds": null,
+      "odds": {
+        "home": 3.25,
+        "draw": null,
+        "away": 1.28,
+        "bookmaker": "Pinnacle"
+      },
       "forebet": null,
-      "sofascore": null,
-      "sofascoreFound": null,
+      "sofascore": {
+        "home": 62,
+        "draw": null,
+        "away": 38,
+        "votes": 393
+      },
+      "sofascoreFound": true,
       "sofascoreSkipReason": null,
       "focusTeam": "away",
-      "scoring": null,
+      "scoring": {
+        "pick": "1",
+        "prob": 33.2,
+        "ev": 0.078,
+        "edge": 2.4,
+        "kelly": 0.9,
+        "confidence": 33.0,
+        "dataQuality": 0.73
+      },
       "tennis": null,
       "baseball": null,
       "confidence": 0,
-      "value_bet": false,
-      "dataQuality": null,
-      "availability": null,
-      "explanation": null,
-      "predictionGrade": null
+      "value_bet": true,
+      "dataQuality": {
+        "sources_available": 3,
+        "quality_score": 0.8,
+        "h2h_available": true,
+        "h2h_neutral": false,
+        "forebet_available": false,
+        "sofascore_available": true,
+        "gemini_available": true,
+        "odds_available": true,
+        "form_available": true,
+        "h2h_count": 1,
+        "consensus_strength": "none",
+        "market_model_gap": -44.925,
+        "skip_reason": null
+      },
+      "availability": {
+        "home_days_since_last": null,
+        "away_days_since_last": null,
+        "home_matches_last_7d": 5,
+        "away_matches_last_7d": 5,
+        "home_retirement_flag": false,
+        "away_retirement_flag": false,
+        "schedule_density_home": "normal",
+        "schedule_density_away": "normal",
+        "fatigue_risk": "high",
+        "availability_impact": 0.0
+      },
+      "explanation": {
+        "primary_factors": [
+          "Form advantage confirmed"
+        ],
+        "risk_factors": [
+          "Fatigue risk: high",
+          "Sources disagree on prediction"
+        ],
+        "data_quality_note": "3/4 sources available (quality: 80%)",
+        "availability_note": "",
+        "expected_edge": 2.4,
+        "consensus_note": "none (0 sources agree)"
+      },
+      "predictionGrade": "D"
     },
     {
       "id": 721668307954974582,
@@ -6803,12 +7033,21 @@
         "away": 1.1,
         "bookmaker": "Pinnacle"
       },
-      "forebet": null,
+      "forebet": {
+        "prediction": "2",
+        "probability": 75.0,
+        "exactScore": "0-3",
+        "overUnder": null,
+        "btts": null,
+        "homeProb": null,
+        "drawProb": null,
+        "awayProb": null
+      },
       "sofascore": {
-        "home": 14,
+        "home": 7,
         "draw": null,
-        "away": 86,
-        "votes": 29
+        "away": 93,
+        "votes": 97
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
@@ -7416,10 +7655,10 @@
         "awayProb": null
       },
       "sofascore": {
-        "home": 10,
+        "home": 9,
         "draw": null,
-        "away": 90,
-        "votes": 50
+        "away": 91,
+        "votes": 53
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
@@ -7647,10 +7886,10 @@
         "awayProb": null
       },
       "sofascore": {
-        "home": 31,
+        "home": 35,
         "draw": null,
-        "away": 69,
-        "votes": 32
+        "away": 65,
+        "votes": 34
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
@@ -8286,10 +8525,10 @@
         "awayProb": null
       },
       "sofascore": {
-        "home": 15,
+        "home": 20,
         "draw": null,
-        "away": 85,
-        "votes": 39
+        "away": 80,
+        "votes": 50
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
@@ -10445,19 +10684,19 @@
       "odds": null,
       "forebet": {
         "prediction": "1",
-        "probability": null,
-        "exactScore": null,
-        "overUnder": null,
-        "btts": null,
+        "probability": 43.0,
+        "exactScore": "2 - 0",
+        "overUnder": "Under 2.5",
+        "btts": "No",
         "homeProb": null,
         "drawProb": null,
         "awayProb": null
       },
       "sofascore": {
         "home": 5,
-        "draw": 3,
-        "away": 92,
-        "votes": 22428
+        "draw": 4,
+        "away": 91,
+        "votes": 26750
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
@@ -11886,8 +12125,12 @@
       "matchUrl": "https://www.livesport.com/pl/mecz/siatkowka/warta-zawiercie-WhuLLKZT/ziraat-bankasi-j7Id0yFb/",
       "qualifies": true,
       "channelQualifies": true,
-      "channelSkipReasons": [],
-      "channelSkipWarnings": [],
+      "channelSkipReasons": [
+        "base_qualification_failed"
+      ],
+      "channelSkipWarnings": [
+        "fan_vote_missing"
+      ],
       "h2h": {
         "home": 1,
         "draw": 0,
@@ -12116,8 +12359,12 @@
       "matchUrl": "https://www.livesport.com/pl/mecz/siatkowka/sirjan-Mgp4x5JA/volei-renata-QqMi2DVn/",
       "qualifies": true,
       "channelQualifies": true,
-      "channelSkipReasons": [],
-      "channelSkipWarnings": [],
+      "channelSkipReasons": [
+        "base_qualification_failed"
+      ],
+      "channelSkipWarnings": [
+        "fan_vote_missing"
+      ],
       "h2h": {
         "home": 5,
         "draw": 0,
@@ -12342,8 +12589,12 @@
       "matchUrl": "https://www.livesport.com/pl/mecz/siatkowka/al-ahly-rmfOGkZP/safety-perugia-EJS1lfOD/",
       "qualifies": true,
       "channelQualifies": true,
-      "channelSkipReasons": [],
-      "channelSkipWarnings": [],
+      "channelSkipReasons": [
+        "base_qualification_failed"
+      ],
+      "channelSkipWarnings": [
+        "fan_vote_missing"
+      ],
       "h2h": {
         "home": 5,
         "draw": 0,
@@ -12584,35 +12835,147 @@
         "total": 5,
         "winRate": 0
       },
-      "homeForm": [],
-      "awayForm": [],
-      "homeFormHome": [],
-      "awayFormAway": [],
+      "homeForm": [
+        "W",
+        "L",
+        "W",
+        "W",
+        "W"
+      ],
+      "awayForm": [
+        "W",
+        "W",
+        "W",
+        "W",
+        "L"
+      ],
+      "homeFormHome": [
+        "W",
+        "W",
+        "W",
+        "W",
+        "W"
+      ],
+      "awayFormAway": [
+        "W",
+        "W",
+        "W",
+        "W",
+        "W"
+      ],
       "formAdvantage": false,
       "earlySeason": false,
       "seasonFormConflict": false,
       "form": {
-        "home": [],
-        "away": [],
-        "homeAtHome": [],
-        "awayAtAway": [],
-        "homeClean": null,
-        "awayClean": null,
-        "homeAtHomeClean": null,
-        "awayAtAwayClean": null,
-        "homeCup": null,
-        "awayCup": null,
-        "homeCupCompetitions": null,
-        "awayCupCompetitions": null,
-        "homeCompetitions": null,
-        "awayCompetitions": null,
-        "homeSeason": null,
-        "awaySeason": null,
-        "homeAtHomeSeason": null,
-        "awayAtAwaySeason": null,
-        "homeSeasonMatches": null,
-        "awaySeasonMatches": null,
-        "friendliesExcluded": null
+        "home": [
+          "W",
+          "L",
+          "W",
+          "W",
+          "W"
+        ],
+        "away": [
+          "W",
+          "W",
+          "W",
+          "W",
+          "L"
+        ],
+        "homeAtHome": [
+          "W",
+          "W",
+          "W",
+          "W",
+          "W"
+        ],
+        "awayAtAway": [
+          "W",
+          "W",
+          "W",
+          "W",
+          "W"
+        ],
+        "homeClean": [
+          "W",
+          "L",
+          "W",
+          "W",
+          "W"
+        ],
+        "awayClean": [
+          "W",
+          "W",
+          "W",
+          "W",
+          "L"
+        ],
+        "homeAtHomeClean": [
+          "W",
+          "W",
+          "W",
+          "W",
+          "W"
+        ],
+        "awayAtAwayClean": [
+          "W",
+          "W",
+          "W",
+          "W",
+          "W"
+        ],
+        "homeCup": [
+          "L",
+          "W"
+        ],
+        "awayCup": [
+          "W",
+          "L"
+        ],
+        "homeCupCompetitions": [
+          "Liga Mistrzyń (Europa)"
+        ],
+        "awayCupCompetitions": [
+          "Liga Mistrzyń (Europa)"
+        ],
+        "homeCompetitions": [
+          "TAURON Liga Kobiet (Polska)",
+          "Liga Mistrzyń (Europa)"
+        ],
+        "awayCompetitions": [
+          "Serie A1 Kobiety (Włochy)",
+          "Liga Mistrzyń (Europa)"
+        ],
+        "homeSeason": [
+          "W",
+          "L",
+          "W",
+          "W",
+          "W"
+        ],
+        "awaySeason": [
+          "W",
+          "W",
+          "W",
+          "W",
+          "L"
+        ],
+        "homeAtHomeSeason": [
+          "W",
+          "W",
+          "W",
+          "W",
+          "W"
+        ],
+        "awayAtAwaySeason": [
+          "W",
+          "W",
+          "W",
+          "W",
+          "W"
+        ],
+        "homeSeasonMatches": 5,
+        "awaySeasonMatches": 5,
+        "friendliesExcluded": 0
       },
       "category": null,
       "nationalFriendly": false,
@@ -12644,8 +13007,12 @@
       "matchUrl": "https://www.livesport.com/pl/mecz/siatkowka/asterix-avo-beveren-roNHT5J1/mulhouse-p61PqCae/",
       "qualifies": true,
       "channelQualifies": true,
-      "channelSkipReasons": [],
-      "channelSkipWarnings": [],
+      "channelSkipReasons": [
+        "base_qualification_failed"
+      ],
+      "channelSkipWarnings": [
+        "fan_vote_missing"
+      ],
       "h2h": {
         "home": 2,
         "draw": 0,
@@ -12964,8 +13331,12 @@
       "matchUrl": "https://www.livesport.com/pl/mecz/pilka-nozna/ac-milan-8Sa8HInO/sunderland-WSzc94ws/",
       "qualifies": true,
       "channelQualifies": true,
-      "channelSkipReasons": [],
-      "channelSkipWarnings": [],
+      "channelSkipReasons": [
+        "base_qualification_failed"
+      ],
+      "channelSkipWarnings": [
+        "fan_vote_missing"
+      ],
       "h2h": {
         "home": 5,
         "draw": 0,
