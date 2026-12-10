@@ -1,0 +1,141 @@
+{
+  "date": "2026-12-10",
+  "generated_at": "2026-12-10T00:19:35.836628+00:00",
+  "issues": [
+    {
+      "level": "ALERT",
+      "workflow": "outputs",
+      "sport": "",
+      "code": "missing_output",
+      "problem": "Missing digest_2026-12-09.xlsx",
+      "meaning": "Expected output file is missing.",
+      "action": "Check the workflow run that should have written it; re-run it.",
+      "url": ""
+    },
+    {
+      "level": "ALERT",
+      "workflow": "outputs",
+      "sport": "",
+      "code": "missing_output",
+      "problem": "Missing coupons/coupons_2026-12-09.json",
+      "meaning": "Expected output file is missing.",
+      "action": "Check the workflow run that should have written it; re-run it.",
+      "url": ""
+    },
+    {
+      "level": "WARN",
+      "workflow": "SOFASCORE_RELAY",
+      "sport": "",
+      "code": "relay_dead",
+      "problem": "Przekaźnik #1: status None",
+      "meaning": "Sonda przekaźnika: limit wyczerpany / błąd.",
+      "action": "Wymień lub odciąż ten przekaźnik.",
+      "url": ""
+    }
+  ],
+  "workflows": [
+    {
+      "workflow": "scrape_forebet.yml",
+      "runs_today": 0,
+      "issues": []
+    },
+    {
+      "workflow": "scrape.yml",
+      "runs_today": 0,
+      "issues": []
+    },
+    {
+      "workflow": "scrape_away.yml",
+      "runs_today": 0,
+      "issues": []
+    },
+    {
+      "workflow": "oddssafari_dropping.yml",
+      "runs_today": 0,
+      "issues": []
+    },
+    {
+      "workflow": "top_picks.yml",
+      "runs_today": 0,
+      "issues": []
+    },
+    {
+      "workflow": "daily_digest.yml",
+      "runs_today": 0,
+      "issues": []
+    },
+    {
+      "workflow": "fan_favourites.yml",
+      "runs_today": 0,
+      "issues": []
+    },
+    {
+      "workflow": "scrape_table_tennis_aiscore_home.yml",
+      "runs_today": 0,
+      "issues": []
+    },
+    {
+      "workflow": "scrape_table_tennis_aiscore_away.yml",
+      "runs_today": 0,
+      "issues": []
+    },
+    {
+      "workflow": "coupons.yml",
+      "runs_today": 0,
+      "issues": []
+    },
+    {
+      "workflow": "check_results.yml",
+      "runs_today": 0,
+      "issues": []
+    },
+    {
+      "workflow": "top_live.yml",
+      "runs_today": 0,
+      "issues": []
+    }
+  ],
+  "relays": [
+    {
+      "relay": 1,
+      "status": null,
+      "exhausted": false,
+      "ok": false,
+      "error": "HTTPSConnectionPool(host='script.google.com', port=443): Read timed out. (read timeout=30)"
+    },
+    {
+      "relay": 2,
+      "status": 200,
+      "exhausted": false,
+      "ok": true
+    },
+    {
+      "relay": 3,
+      "status": 200,
+      "exhausted": false,
+      "ok": true
+    },
+    {
+      "relay": 4,
+      "status": 200,
+      "exhausted": false,
+      "ok": true
+    },
+    {
+      "relay": 5,
+      "status": 200,
+      "exhausted": false,
+      "ok": true
+    },
+    {
+      "relay": 6,
+      "status": 200,
+      "exhausted": false,
+      "ok": true
+    }
+  ],
+  "counts": {
+    "ALERT": 2,
+    "WARN": 1
+  }
+}
