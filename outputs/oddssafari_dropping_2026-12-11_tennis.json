@@ -1,0 +1,1406 @@
+{
+  "meta": {
+    "generated_at": "2026-12-11T09:06:18.505232+01:00",
+    "target_date": "2026-12-11",
+    "filter": {
+      "min_odds": 1.35,
+      "max_odds": 2.5,
+      "per_sport_range": true
+    },
+    "totals": {
+      "events": 5,
+      "qualified": 4
+    },
+    "enrichment_status_counts": {
+      "enriched": 4,
+      "resolve_failed": 0,
+      "process_match_error": 0
+    },
+    "skip_reason_counts": {
+      "odds_out_of_range": 1
+    },
+    "odds_change_counts": {
+      "down": 0,
+      "up": 0,
+      "flat": 0,
+      "new": 5
+    },
+    "elapsed_seconds": 239.6,
+    "dry_run": false
+  },
+  "events": [
+    {
+      "league": "Challenger - Monastir",
+      "match_url": "https://www.oddssafari.com/matches/tennis/challenger-monastir/bennani-k.-vs-bailly-g.a./38443269?MarketTypeID=301",
+      "match_id": "38443269",
+      "sport_slug": "tennis",
+      "sport": "tennis",
+      "home_team": "Bennani K.",
+      "away_team": "Bailly G.A.",
+      "event_date": "11/12",
+      "event_time": "11:30",
+      "outcome": "1",
+      "open_odds": 3.45,
+      "current_odds": 2.39,
+      "drop_pct": 31.0,
+      "max_odds": 2.47,
+      "sport_page_id": "30",
+      "notes": [],
+      "qualifies": true,
+      "skip_reason": null,
+      "dropped_outcome": "1",
+      "focus_team": "home",
+      "away_team_focus": false,
+      "enrichment_status": "enriched",
+      "livesport_url": "https://www.livesport.com/pl/mecz/tenis/bailly-gilles-arnaud-rNSGbSql/bennani-karim-O4I1srZ2/?mid=G2Igptct",
+      "livesport_confidence": 1.0,
+      "enrichment": {
+        "home_team": "Bennani K.",
+        "away_team": "Bailly G. A.",
+        "match_time": "11.12.2026 11:30",
+        "sport": "tennis",
+        "h2h_count": 5,
+        "home_wins_in_h2h_last5": 3,
+        "away_wins_in_h2h_last5": 0,
+        "win_rate": 0.0,
+        "qualifies": false,
+        "home_form": [
+          "W",
+          "W",
+          "L",
+          "W",
+          "L"
+        ],
+        "away_form": [
+          "W",
+          "W",
+          "L",
+          "W",
+          "W"
+        ],
+        "home_form_overall": [
+          "W",
+          "W",
+          "L",
+          "W",
+          "L"
+        ],
+        "away_form_overall": [
+          "W",
+          "W",
+          "L",
+          "W",
+          "W"
+        ],
+        "home_form_home": [],
+        "away_form_away": [],
+        "home_odds": 2.35,
+        "away_odds": 1.53,
+        "favorite": "player_b",
+        "advanced_score": 26.4,
+        "tennis_skip_reason": null,
+        "h2h_last5": [
+          {
+            "date": "10.12.26",
+            "home": "Bennani K.",
+            "away": "Carboni L.",
+            "score": "2-0",
+            "winner": "home",
+            "raw": "10.12.26 Bennani K. 2-0 Carboni L."
+          },
+          {
+            "date": "08.12.26",
+            "home": "Hussey G.",
+            "away": "Bennani K.",
+            "score": "1-2",
+            "winner": "away",
+            "raw": "08.12.26 Hussey G. 1-2 Bennani K."
+          },
+          {
+            "date": "02.12.26",
+            "home": "Bennani K.",
+            "away": "Misolic F.",
+            "score": "0-2",
+            "winner": "away",
+            "raw": "02.12.26 Bennani K. 0-2 Misolic F."
+          },
+          {
+            "date": "01.12.26",
+            "home": "Bennani K.",
+            "away": "Kandil O.",
+            "score": "2-0",
+            "winner": "home",
+            "raw": "01.12.26 Bennani K. 2-0 Kandil O."
+          },
+          {
+            "date": "10.11.26",
+            "home": "Bennani K.",
+            "away": "Nagal S.",
+            "score": "0-2",
+            "winner": "away",
+            "raw": "10.11.26 Bennani K. 0-2 Nagal S."
+          }
+        ],
+        "last_h2h_date": null,
+        "last_h2h_score": null,
+        "last_h2h_home": null,
+        "last_h2h_away": null,
+        "form_advantage": false,
+        "surface": "hard",
+        "surface_form_a": [
+          "W",
+          "W",
+          "L",
+          "W",
+          "L"
+        ],
+        "surface_form_b": [
+          "W",
+          "W",
+          "L",
+          "W",
+          "W"
+        ],
+        "surface_stats_a": {
+          "hard": 0.6
+        },
+        "surface_stats_b": {
+          "hard": 0.8
+        },
+        "form_a": [
+          "W",
+          "W",
+          "L",
+          "W",
+          "L"
+        ],
+        "form_b": [
+          "W",
+          "W",
+          "L",
+          "W",
+          "W"
+        ],
+        "tennis_data_warnings": [
+          "missing_h2h",
+          "missing_recent_matches_A (Bennani K.)",
+          "missing_recent_matches_B (Bailly G. A.)"
+        ],
+        "tennis_phase_path": "full_pipeline",
+        "ranking_a": 479,
+        "ranking_b": 400,
+        "forebet_prediction": "2",
+        "forebet_probability": 59.0,
+        "forebet_exact_score": "0-2",
+        "forebet_avg_goals": 9.4,
+        "forebet_home_prob": 41,
+        "forebet_away_prob": 59
+      },
+      "enrichment_error": null
+    },
+    {
+      "league": "Challenger - La Paz",
+      "match_url": "https://www.oddssafari.com/matches/tennis/challenger-la-paz/ficovich-j.p.-vs-andrade-da-silva-l./37658449?MarketTypeID=301",
+      "match_id": "37658449",
+      "sport_slug": "tennis",
+      "sport": "tennis",
+      "home_team": "Ficovich J.P.",
+      "away_team": "Andrade Da Silva L.",
+      "event_date": "11/12",
+      "event_time": "17:10",
+      "outcome": "1",
+      "open_odds": 2.55,
+      "current_odds": 2.07,
+      "drop_pct": 19.0,
+      "max_odds": 2.11,
+      "sport_page_id": "30",
+      "notes": [],
+      "qualifies": true,
+      "skip_reason": null,
+      "dropped_outcome": "1",
+      "focus_team": "home",
+      "away_team_focus": false,
+      "enrichment_status": "enriched",
+      "livesport_url": "https://www.livesport.com/pl/mecz/tenis/andrade-da-silva-lucas-junia1km/ficovich-juan-pablo-WpchB57t/?mid=QHmCBDg5",
+      "livesport_confidence": 1.0,
+      "enrichment": {
+        "home_team": "Ficovich J. P.",
+        "away_team": "Andrade da Silva L.",
+        "match_time": "11.12.2026 17:30",
+        "sport": "tennis",
+        "h2h_count": 5,
+        "home_wins_in_h2h_last5": 3,
+        "away_wins_in_h2h_last5": 0,
+        "win_rate": 0.0,
+        "qualifies": false,
+        "home_form": [
+          "W",
+          "W",
+          "L",
+          "L",
+          "W"
+        ],
+        "away_form": [
+          "W",
+          "W",
+          "L",
+          "L",
+          "W"
+        ],
+        "home_form_overall": [
+          "W",
+          "W",
+          "L",
+          "L",
+          "W"
+        ],
+        "away_form_overall": [
+          "W",
+          "W",
+          "L",
+          "L",
+          "W"
+        ],
+        "home_form_home": [],
+        "away_form_away": [],
+        "home_odds": 2.05,
+        "away_odds": 1.65,
+        "favorite": "player_b",
+        "advanced_score": 35.4,
+        "tennis_skip_reason": null,
+        "h2h_last5": [
+          {
+            "date": "09.12.26",
+            "home": "Ficovich J. P.",
+            "away": "Bini V.",
+            "score": "2-0",
+            "winner": "home",
+            "raw": "09.12.26 Ficovich J. P. 2-0 Bini V."
+          },
+          {
+            "date": "08.12.26",
+            "home": "Ficovich J. P.",
+            "away": "Perez B.",
+            "score": "2-1",
+            "winner": "home",
+            "raw": "08.12.26 Ficovich J. P. 2-1 Perez B."
+          },
+          {
+            "date": "30.11.26",
+            "home": "Ficovich J. P.",
+            "away": "Jarry N.",
+            "score": "0-2",
+            "winner": "away",
+            "raw": "30.11.26 Ficovich J. P. 0-2 Jarry N."
+          },
+          {
+            "date": "14.11.26",
+            "home": "Ficovich J. P.",
+            "away": "Sakamoto P.",
+            "score": "0-2",
+            "winner": "away",
+            "raw": "14.11.26 Ficovich J. P. 0-2 Sakamoto P."
+          },
+          {
+            "date": "13.11.26",
+            "home": "Ficovich J. P.",
+            "away": "Ribeiro E.",
+            "score": "2-1",
+            "winner": "home",
+            "raw": "13.11.26 Ficovich J. P. 2-1 Ribeiro E."
+          }
+        ],
+        "last_h2h_date": null,
+        "last_h2h_score": null,
+        "last_h2h_home": null,
+        "last_h2h_away": null,
+        "form_advantage": false,
+        "surface": "clay",
+        "surface_form_a": [
+          "W",
+          "W",
+          "L",
+          "L",
+          "W"
+        ],
+        "surface_form_b": [
+          "W",
+          "W",
+          "L",
+          "L",
+          "W"
+        ],
+        "surface_stats_a": {
+          "clay": 0.6
+        },
+        "surface_stats_b": {
+          "clay": 0.6
+        },
+        "form_a": [],
+        "form_b": [],
+        "tennis_data_warnings": [
+          "missing_h2h",
+          "missing_recent_matches_A (Ficovich J. P.)",
+          "missing_recent_matches_B (Andrade da Silva L.)",
+          "missing_form_A",
+          "missing_form_B"
+        ],
+        "tennis_phase_path": "full_pipeline",
+        "ranking_a": 389,
+        "ranking_b": 534,
+        "form_source": "sofascore_api",
+        "sofascore_event_id": 17676104,
+        "sofascore_home_team_id": 113979,
+        "sofascore_away_team_id": 487313,
+        "sofascore_home_win_prob": 55,
+        "sofascore_draw_prob": null,
+        "sofascore_away_win_prob": 45,
+        "sofascore_total_votes": 574,
+        "forebet_prediction": "1",
+        "forebet_probability": 63.0,
+        "forebet_exact_score": "2-0",
+        "forebet_avg_goals": 11.4,
+        "forebet_home_prob": 63,
+        "forebet_away_prob": 37
+      },
+      "enrichment_error": null
+    },
+    {
+      "league": "Challenger - Copenhagen",
+      "match_url": "https://www.oddssafari.com/matches/tennis/challenger-copenhagen/kravchenko-g.-vs-rincon-d./38406402?MarketTypeID=301",
+      "match_id": "38406402",
+      "sport_slug": "tennis",
+      "sport": "tennis",
+      "home_team": "Kravchenko G.",
+      "away_team": "Rincon D.",
+      "event_date": "11/12",
+      "event_time": "12:00",
+      "outcome": "2",
+      "open_odds": 1.55,
+      "current_odds": 1.34,
+      "drop_pct": 14.0,
+      "max_odds": 1.4,
+      "sport_page_id": "30",
+      "notes": [],
+      "qualifies": false,
+      "skip_reason": "odds_out_of_range",
+      "dropped_outcome": "2",
+      "focus_team": "away",
+      "away_team_focus": true
+    },
+    {
+      "league": "Challenger - Copenhagen",
+      "match_url": "https://www.oddssafari.com/matches/tennis/challenger-copenhagen/miyoshi-k.-vs-monday-j./38492513?MarketTypeID=301",
+      "match_id": "38492513",
+      "sport_slug": "tennis",
+      "sport": "tennis",
+      "home_team": "Miyoshi K.",
+      "away_team": "Monday J.",
+      "event_date": "11/12",
+      "event_time": "12:00",
+      "outcome": "2",
+      "open_odds": 1.85,
+      "current_odds": 1.59,
+      "drop_pct": 14.0,
+      "max_odds": 1.6,
+      "sport_page_id": "30",
+      "notes": [],
+      "qualifies": true,
+      "skip_reason": null,
+      "dropped_outcome": "2",
+      "focus_team": "away",
+      "away_team_focus": true,
+      "enrichment_status": "enriched",
+      "livesport_url": "https://www.livesport.com/pl/mecz/tenis/miyoshi-kenta-CYeI2nKe/monday-johannus-AZ8DoX8b/?mid=AubR4E5j",
+      "livesport_confidence": 1.0,
+      "enrichment": {
+        "home_team": "Miyoshi K.",
+        "away_team": "Monday J.",
+        "match_time": "11.12.2026 12:00",
+        "sport": "tennis",
+        "h2h_count": 5,
+        "home_wins_in_h2h_last5": 3,
+        "away_wins_in_h2h_last5": 0,
+        "win_rate": 0.0,
+        "qualifies": false,
+        "home_form": [
+          "W",
+          "W",
+          "L",
+          "W",
+          "L"
+        ],
+        "away_form": [
+          "W",
+          "W",
+          "L",
+          "W",
+          "W"
+        ],
+        "home_form_overall": [
+          "W",
+          "W",
+          "L",
+          "W",
+          "L"
+        ],
+        "away_form_overall": [
+          "W",
+          "W",
+          "L",
+          "W",
+          "W"
+        ],
+        "home_form_home": [],
+        "away_form_away": [],
+        "home_odds": 2.2,
+        "away_odds": 1.58,
+        "favorite": "player_b",
+        "advanced_score": 1.8,
+        "tennis_skip_reason": null,
+        "h2h_last5": [
+          {
+            "date": "10.12.26",
+            "home": "Pieleanu R. T.",
+            "away": "Miyoshi K.",
+            "score": "0-2",
+            "winner": "away",
+            "raw": "10.12.26 Pieleanu R. T. 0-2 Miyoshi K."
+          },
+          {
+            "date": "08.12.26",
+            "home": "Arnaboldi F.",
+            "away": "Miyoshi K.",
+            "score": "0-2",
+            "winner": "away",
+            "raw": "08.12.26 Arnaboldi F. 0-2 Miyoshi K."
+          },
+          {
+            "date": "03.12.26",
+            "home": "Miyoshi K.",
+            "away": "Young G.",
+            "score": "0-2",
+            "winner": "away",
+            "raw": "03.12.26 Miyoshi K. 0-2 Young G."
+          },
+          {
+            "date": "01.12.26",
+            "home": "Hemery C.",
+            "away": "Miyoshi K.",
+            "score": "0-2",
+            "winner": "away",
+            "raw": "01.12.26 Hemery C. 0-2 Miyoshi K."
+          },
+          {
+            "date": "24.11.26",
+            "home": "Miyoshi K.",
+            "away": "Maute J.",
+            "score": "0-2",
+            "winner": "away",
+            "raw": "24.11.26 Miyoshi K. 0-2 Maute J."
+          }
+        ],
+        "last_h2h_date": null,
+        "last_h2h_score": null,
+        "last_h2h_home": null,
+        "last_h2h_away": null,
+        "form_advantage": false,
+        "surface": "hard",
+        "surface_form_a": [
+          "W",
+          "W",
+          "L",
+          "W",
+          "L"
+        ],
+        "surface_form_b": [
+          "W",
+          "W",
+          "L",
+          "W",
+          "L"
+        ],
+        "surface_stats_a": {
+          "hard": 0.6
+        },
+        "surface_stats_b": {
+          "hard": 0.6
+        },
+        "form_a": [
+          "W",
+          "W",
+          "L",
+          "W",
+          "L"
+        ],
+        "form_b": [
+          "W",
+          "W",
+          "L",
+          "W",
+          "W"
+        ],
+        "tennis_data_warnings": [
+          "missing_h2h",
+          "missing_recent_matches_A (Miyoshi K.)",
+          "missing_recent_matches_B (Monday J.)"
+        ],
+        "tennis_phase_path": "full_pipeline",
+        "ranking_a": 459,
+        "ranking_b": 460,
+        "forebet_prediction": "1",
+        "forebet_probability": 65.0,
+        "forebet_exact_score": "2-1",
+        "forebet_avg_goals": 10.8,
+        "forebet_home_prob": 65,
+        "forebet_away_prob": 35
+      },
+      "enrichment_error": null
+    },
+    {
+      "league": "Challenger - Trnava",
+      "match_url": "https://www.oddssafari.com/matches/tennis/challenger-trnava/karol-m.-vs-paldanius-o./37520093?MarketTypeID=301",
+      "match_id": "37520093",
+      "sport_slug": "tennis",
+      "sport": "tennis",
+      "home_team": "Karol M.",
+      "away_team": "Paldanius O.",
+      "event_date": "11/12",
+      "event_time": "10:00",
+      "outcome": "1",
+      "open_odds": 1.75,
+      "current_odds": 1.56,
+      "drop_pct": 11.0,
+      "max_odds": 1.58,
+      "sport_page_id": "30",
+      "notes": [],
+      "qualifies": true,
+      "skip_reason": null,
+      "dropped_outcome": "1",
+      "focus_team": "home",
+      "away_team_focus": false,
+      "enrichment_status": "enriched",
+      "livesport_url": "https://www.livesport.com/pl/mecz/tenis/karol-milos-fqyp0ra7/paldanius-oskari-UHNggJmS/?mid=6NLvaB66",
+      "livesport_confidence": 1.0,
+      "enrichment": {
+        "home_team": "Karol M.",
+        "away_team": "Paldanius O.",
+        "match_time": "11.12.2026 10:00",
+        "sport": "tennis",
+        "h2h_count": 5,
+        "home_wins_in_h2h_last5": 4,
+        "away_wins_in_h2h_last5": 0,
+        "win_rate": 1.0,
+        "qualifies": false,
+        "home_form": [
+          "W",
+          "W",
+          "L",
+          "W",
+          "W"
+        ],
+        "away_form": [
+          "W",
+          "W",
+          "W",
+          "W",
+          "L"
+        ],
+        "home_form_overall": [
+          "W",
+          "W",
+          "L",
+          "W",
+          "W"
+        ],
+        "away_form_overall": [
+          "W",
+          "W",
+          "W",
+          "W",
+          "L"
+        ],
+        "home_form_home": [],
+        "away_form_away": [],
+        "home_odds": 1.55,
+        "away_odds": 2.3,
+        "favorite": "player_a",
+        "advanced_score": 13.0,
+        "tennis_skip_reason": null,
+        "h2h_last5": [
+          {
+            "date": "09.12.26",
+            "home": "Karol M.",
+            "away": "Ghibaudo A.",
+            "score": "2-0",
+            "winner": "home",
+            "raw": "09.12.26 Karol M. 2-0 Ghibaudo A."
+          },
+          {
+            "date": "07.12.26",
+            "home": "Gray A.",
+            "away": "Karol M.",
+            "score": "0-2",
+            "winner": "away",
+            "raw": "07.12.26 Gray A. 0-2 Karol M."
+          },
+          {
+            "date": "04.12.26",
+            "home": "Karol M.",
+            "away": "Catry R.",
+            "score": "0-2",
+            "winner": "away",
+            "raw": "04.12.26 Karol M. 0-2 Catry R."
+          },
+          {
+            "date": "02.12.26",
+            "home": "Sorger S.",
+            "away": "Karol M.",
+            "score": "0-2",
+            "winner": "away",
+            "raw": "02.12.26 Sorger S. 0-2 Karol M."
+          },
+          {
+            "date": "30.11.26",
+            "home": "Pokorny L.",
+            "away": "Karol M.",
+            "score": "1-2",
+            "winner": "away",
+            "raw": "30.11.26 Pokorny L. 1-2 Karol M."
+          }
+        ],
+        "last_h2h_date": null,
+        "last_h2h_score": null,
+        "last_h2h_home": null,
+        "last_h2h_away": null,
+        "form_advantage": false,
+        "surface": "hard",
+        "surface_form_a": [
+          "W",
+          "W",
+          "L",
+          "W",
+          "W"
+        ],
+        "surface_form_b": [
+          "W",
+          "W",
+          "W",
+          "W",
+          "L"
+        ],
+        "surface_stats_a": {
+          "hard": 0.8
+        },
+        "surface_stats_b": {
+          "hard": 0.8
+        },
+        "form_a": [
+          "W",
+          "W",
+          "L",
+          "W",
+          "W"
+        ],
+        "form_b": [
+          "W",
+          "W",
+          "W",
+          "W",
+          "L"
+        ],
+        "tennis_data_warnings": [
+          "missing_h2h",
+          "missing_recent_matches_A (Karol M.)",
+          "missing_recent_matches_B (Paldanius O.)"
+        ],
+        "tennis_phase_path": "full_pipeline",
+        "ranking_a": 619,
+        "ranking_b": 600,
+        "forebet_prediction": "2",
+        "forebet_probability": 56.0,
+        "forebet_exact_score": "1-2",
+        "forebet_avg_goals": 11.2,
+        "forebet_home_prob": 44,
+        "forebet_away_prob": 56
+      },
+      "enrichment_error": null
+    }
+  ],
+  "qualified": [
+    {
+      "league": "Challenger - Monastir",
+      "match_url": "https://www.oddssafari.com/matches/tennis/challenger-monastir/bennani-k.-vs-bailly-g.a./38443269?MarketTypeID=301",
+      "match_id": "38443269",
+      "sport_slug": "tennis",
+      "sport": "tennis",
+      "home_team": "Bennani K.",
+      "away_team": "Bailly G.A.",
+      "event_date": "11/12",
+      "event_time": "11:30",
+      "outcome": "1",
+      "open_odds": 3.45,
+      "current_odds": 2.39,
+      "drop_pct": 31.0,
+      "max_odds": 2.47,
+      "sport_page_id": "30",
+      "notes": [],
+      "qualifies": true,
+      "skip_reason": null,
+      "dropped_outcome": "1",
+      "focus_team": "home",
+      "away_team_focus": false,
+      "enrichment_status": "enriched",
+      "livesport_url": "https://www.livesport.com/pl/mecz/tenis/bailly-gilles-arnaud-rNSGbSql/bennani-karim-O4I1srZ2/?mid=G2Igptct",
+      "livesport_confidence": 1.0,
+      "enrichment": {
+        "home_team": "Bennani K.",
+        "away_team": "Bailly G. A.",
+        "match_time": "11.12.2026 11:30",
+        "sport": "tennis",
+        "h2h_count": 5,
+        "home_wins_in_h2h_last5": 3,
+        "away_wins_in_h2h_last5": 0,
+        "win_rate": 0.0,
+        "qualifies": false,
+        "home_form": [
+          "W",
+          "W",
+          "L",
+          "W",
+          "L"
+        ],
+        "away_form": [
+          "W",
+          "W",
+          "L",
+          "W",
+          "W"
+        ],
+        "home_form_overall": [
+          "W",
+          "W",
+          "L",
+          "W",
+          "L"
+        ],
+        "away_form_overall": [
+          "W",
+          "W",
+          "L",
+          "W",
+          "W"
+        ],
+        "home_form_home": [],
+        "away_form_away": [],
+        "home_odds": 2.35,
+        "away_odds": 1.53,
+        "favorite": "player_b",
+        "advanced_score": 26.4,
+        "tennis_skip_reason": null,
+        "h2h_last5": [
+          {
+            "date": "10.12.26",
+            "home": "Bennani K.",
+            "away": "Carboni L.",
+            "score": "2-0",
+            "winner": "home",
+            "raw": "10.12.26 Bennani K. 2-0 Carboni L."
+          },
+          {
+            "date": "08.12.26",
+            "home": "Hussey G.",
+            "away": "Bennani K.",
+            "score": "1-2",
+            "winner": "away",
+            "raw": "08.12.26 Hussey G. 1-2 Bennani K."
+          },
+          {
+            "date": "02.12.26",
+            "home": "Bennani K.",
+            "away": "Misolic F.",
+            "score": "0-2",
+            "winner": "away",
+            "raw": "02.12.26 Bennani K. 0-2 Misolic F."
+          },
+          {
+            "date": "01.12.26",
+            "home": "Bennani K.",
+            "away": "Kandil O.",
+            "score": "2-0",
+            "winner": "home",
+            "raw": "01.12.26 Bennani K. 2-0 Kandil O."
+          },
+          {
+            "date": "10.11.26",
+            "home": "Bennani K.",
+            "away": "Nagal S.",
+            "score": "0-2",
+            "winner": "away",
+            "raw": "10.11.26 Bennani K. 0-2 Nagal S."
+          }
+        ],
+        "last_h2h_date": null,
+        "last_h2h_score": null,
+        "last_h2h_home": null,
+        "last_h2h_away": null,
+        "form_advantage": false,
+        "surface": "hard",
+        "surface_form_a": [
+          "W",
+          "W",
+          "L",
+          "W",
+          "L"
+        ],
+        "surface_form_b": [
+          "W",
+          "W",
+          "L",
+          "W",
+          "W"
+        ],
+        "surface_stats_a": {
+          "hard": 0.6
+        },
+        "surface_stats_b": {
+          "hard": 0.8
+        },
+        "form_a": [
+          "W",
+          "W",
+          "L",
+          "W",
+          "L"
+        ],
+        "form_b": [
+          "W",
+          "W",
+          "L",
+          "W",
+          "W"
+        ],
+        "tennis_data_warnings": [
+          "missing_h2h",
+          "missing_recent_matches_A (Bennani K.)",
+          "missing_recent_matches_B (Bailly G. A.)"
+        ],
+        "tennis_phase_path": "full_pipeline",
+        "ranking_a": 479,
+        "ranking_b": 400,
+        "forebet_prediction": "2",
+        "forebet_probability": 59.0,
+        "forebet_exact_score": "0-2",
+        "forebet_avg_goals": 9.4,
+        "forebet_home_prob": 41,
+        "forebet_away_prob": 59
+      },
+      "enrichment_error": null
+    },
+    {
+      "league": "Challenger - La Paz",
+      "match_url": "https://www.oddssafari.com/matches/tennis/challenger-la-paz/ficovich-j.p.-vs-andrade-da-silva-l./37658449?MarketTypeID=301",
+      "match_id": "37658449",
+      "sport_slug": "tennis",
+      "sport": "tennis",
+      "home_team": "Ficovich J.P.",
+      "away_team": "Andrade Da Silva L.",
+      "event_date": "11/12",
+      "event_time": "17:10",
+      "outcome": "1",
+      "open_odds": 2.55,
+      "current_odds": 2.07,
+      "drop_pct": 19.0,
+      "max_odds": 2.11,
+      "sport_page_id": "30",
+      "notes": [],
+      "qualifies": true,
+      "skip_reason": null,
+      "dropped_outcome": "1",
+      "focus_team": "home",
+      "away_team_focus": false,
+      "enrichment_status": "enriched",
+      "livesport_url": "https://www.livesport.com/pl/mecz/tenis/andrade-da-silva-lucas-junia1km/ficovich-juan-pablo-WpchB57t/?mid=QHmCBDg5",
+      "livesport_confidence": 1.0,
+      "enrichment": {
+        "home_team": "Ficovich J. P.",
+        "away_team": "Andrade da Silva L.",
+        "match_time": "11.12.2026 17:30",
+        "sport": "tennis",
+        "h2h_count": 5,
+        "home_wins_in_h2h_last5": 3,
+        "away_wins_in_h2h_last5": 0,
+        "win_rate": 0.0,
+        "qualifies": false,
+        "home_form": [
+          "W",
+          "W",
+          "L",
+          "L",
+          "W"
+        ],
+        "away_form": [
+          "W",
+          "W",
+          "L",
+          "L",
+          "W"
+        ],
+        "home_form_overall": [
+          "W",
+          "W",
+          "L",
+          "L",
+          "W"
+        ],
+        "away_form_overall": [
+          "W",
+          "W",
+          "L",
+          "L",
+          "W"
+        ],
+        "home_form_home": [],
+        "away_form_away": [],
+        "home_odds": 2.05,
+        "away_odds": 1.65,
+        "favorite": "player_b",
+        "advanced_score": 35.4,
+        "tennis_skip_reason": null,
+        "h2h_last5": [
+          {
+            "date": "09.12.26",
+            "home": "Ficovich J. P.",
+            "away": "Bini V.",
+            "score": "2-0",
+            "winner": "home",
+            "raw": "09.12.26 Ficovich J. P. 2-0 Bini V."
+          },
+          {
+            "date": "08.12.26",
+            "home": "Ficovich J. P.",
+            "away": "Perez B.",
+            "score": "2-1",
+            "winner": "home",
+            "raw": "08.12.26 Ficovich J. P. 2-1 Perez B."
+          },
+          {
+            "date": "30.11.26",
+            "home": "Ficovich J. P.",
+            "away": "Jarry N.",
+            "score": "0-2",
+            "winner": "away",
+            "raw": "30.11.26 Ficovich J. P. 0-2 Jarry N."
+          },
+          {
+            "date": "14.11.26",
+            "home": "Ficovich J. P.",
+            "away": "Sakamoto P.",
+            "score": "0-2",
+            "winner": "away",
+            "raw": "14.11.26 Ficovich J. P. 0-2 Sakamoto P."
+          },
+          {
+            "date": "13.11.26",
+            "home": "Ficovich J. P.",
+            "away": "Ribeiro E.",
+            "score": "2-1",
+            "winner": "home",
+            "raw": "13.11.26 Ficovich J. P. 2-1 Ribeiro E."
+          }
+        ],
+        "last_h2h_date": null,
+        "last_h2h_score": null,
+        "last_h2h_home": null,
+        "last_h2h_away": null,
+        "form_advantage": false,
+        "surface": "clay",
+        "surface_form_a": [
+          "W",
+          "W",
+          "L",
+          "L",
+          "W"
+        ],
+        "surface_form_b": [
+          "W",
+          "W",
+          "L",
+          "L",
+          "W"
+        ],
+        "surface_stats_a": {
+          "clay": 0.6
+        },
+        "surface_stats_b": {
+          "clay": 0.6
+        },
+        "form_a": [],
+        "form_b": [],
+        "tennis_data_warnings": [
+          "missing_h2h",
+          "missing_recent_matches_A (Ficovich J. P.)",
+          "missing_recent_matches_B (Andrade da Silva L.)",
+          "missing_form_A",
+          "missing_form_B"
+        ],
+        "tennis_phase_path": "full_pipeline",
+        "ranking_a": 389,
+        "ranking_b": 534,
+        "form_source": "sofascore_api",
+        "sofascore_event_id": 17676104,
+        "sofascore_home_team_id": 113979,
+        "sofascore_away_team_id": 487313,
+        "sofascore_home_win_prob": 55,
+        "sofascore_draw_prob": null,
+        "sofascore_away_win_prob": 45,
+        "sofascore_total_votes": 574,
+        "forebet_prediction": "1",
+        "forebet_probability": 63.0,
+        "forebet_exact_score": "2-0",
+        "forebet_avg_goals": 11.4,
+        "forebet_home_prob": 63,
+        "forebet_away_prob": 37
+      },
+      "enrichment_error": null
+    },
+    {
+      "league": "Challenger - Copenhagen",
+      "match_url": "https://www.oddssafari.com/matches/tennis/challenger-copenhagen/miyoshi-k.-vs-monday-j./38492513?MarketTypeID=301",
+      "match_id": "38492513",
+      "sport_slug": "tennis",
+      "sport": "tennis",
+      "home_team": "Miyoshi K.",
+      "away_team": "Monday J.",
+      "event_date": "11/12",
+      "event_time": "12:00",
+      "outcome": "2",
+      "open_odds": 1.85,
+      "current_odds": 1.59,
+      "drop_pct": 14.0,
+      "max_odds": 1.6,
+      "sport_page_id": "30",
+      "notes": [],
+      "qualifies": true,
+      "skip_reason": null,
+      "dropped_outcome": "2",
+      "focus_team": "away",
+      "away_team_focus": true,
+      "enrichment_status": "enriched",
+      "livesport_url": "https://www.livesport.com/pl/mecz/tenis/miyoshi-kenta-CYeI2nKe/monday-johannus-AZ8DoX8b/?mid=AubR4E5j",
+      "livesport_confidence": 1.0,
+      "enrichment": {
+        "home_team": "Miyoshi K.",
+        "away_team": "Monday J.",
+        "match_time": "11.12.2026 12:00",
+        "sport": "tennis",
+        "h2h_count": 5,
+        "home_wins_in_h2h_last5": 3,
+        "away_wins_in_h2h_last5": 0,
+        "win_rate": 0.0,
+        "qualifies": false,
+        "home_form": [
+          "W",
+          "W",
+          "L",
+          "W",
+          "L"
+        ],
+        "away_form": [
+          "W",
+          "W",
+          "L",
+          "W",
+          "W"
+        ],
+        "home_form_overall": [
+          "W",
+          "W",
+          "L",
+          "W",
+          "L"
+        ],
+        "away_form_overall": [
+          "W",
+          "W",
+          "L",
+          "W",
+          "W"
+        ],
+        "home_form_home": [],
+        "away_form_away": [],
+        "home_odds": 2.2,
+        "away_odds": 1.58,
+        "favorite": "player_b",
+        "advanced_score": 1.8,
+        "tennis_skip_reason": null,
+        "h2h_last5": [
+          {
+            "date": "10.12.26",
+            "home": "Pieleanu R. T.",
+            "away": "Miyoshi K.",
+            "score": "0-2",
+            "winner": "away",
+            "raw": "10.12.26 Pieleanu R. T. 0-2 Miyoshi K."
+          },
+          {
+            "date": "08.12.26",
+            "home": "Arnaboldi F.",
+            "away": "Miyoshi K.",
+            "score": "0-2",
+            "winner": "away",
+            "raw": "08.12.26 Arnaboldi F. 0-2 Miyoshi K."
+          },
+          {
+            "date": "03.12.26",
+            "home": "Miyoshi K.",
+            "away": "Young G.",
+            "score": "0-2",
+            "winner": "away",
+            "raw": "03.12.26 Miyoshi K. 0-2 Young G."
+          },
+          {
+            "date": "01.12.26",
+            "home": "Hemery C.",
+            "away": "Miyoshi K.",
+            "score": "0-2",
+            "winner": "away",
+            "raw": "01.12.26 Hemery C. 0-2 Miyoshi K."
+          },
+          {
+            "date": "24.11.26",
+            "home": "Miyoshi K.",
+            "away": "Maute J.",
+            "score": "0-2",
+            "winner": "away",
+            "raw": "24.11.26 Miyoshi K. 0-2 Maute J."
+          }
+        ],
+        "last_h2h_date": null,
+        "last_h2h_score": null,
+        "last_h2h_home": null,
+        "last_h2h_away": null,
+        "form_advantage": false,
+        "surface": "hard",
+        "surface_form_a": [
+          "W",
+          "W",
+          "L",
+          "W",
+          "L"
+        ],
+        "surface_form_b": [
+          "W",
+          "W",
+          "L",
+          "W",
+          "L"
+        ],
+        "surface_stats_a": {
+          "hard": 0.6
+        },
+        "surface_stats_b": {
+          "hard": 0.6
+        },
+        "form_a": [
+          "W",
+          "W",
+          "L",
+          "W",
+          "L"
+        ],
+        "form_b": [
+          "W",
+          "W",
+          "L",
+          "W",
+          "W"
+        ],
+        "tennis_data_warnings": [
+          "missing_h2h",
+          "missing_recent_matches_A (Miyoshi K.)",
+          "missing_recent_matches_B (Monday J.)"
+        ],
+        "tennis_phase_path": "full_pipeline",
+        "ranking_a": 459,
+        "ranking_b": 460,
+        "forebet_prediction": "1",
+        "forebet_probability": 65.0,
+        "forebet_exact_score": "2-1",
+        "forebet_avg_goals": 10.8,
+        "forebet_home_prob": 65,
+        "forebet_away_prob": 35
+      },
+      "enrichment_error": null
+    },
+    {
+      "league": "Challenger - Trnava",
+      "match_url": "https://www.oddssafari.com/matches/tennis/challenger-trnava/karol-m.-vs-paldanius-o./37520093?MarketTypeID=301",
+      "match_id": "37520093",
+      "sport_slug": "tennis",
+      "sport": "tennis",
+      "home_team": "Karol M.",
+      "away_team": "Paldanius O.",
+      "event_date": "11/12",
+      "event_time": "10:00",
+      "outcome": "1",
+      "open_odds": 1.75,
+      "current_odds": 1.56,
+      "drop_pct": 11.0,
+      "max_odds": 1.58,
+      "sport_page_id": "30",
+      "notes": [],
+      "qualifies": true,
+      "skip_reason": null,
+      "dropped_outcome": "1",
+      "focus_team": "home",
+      "away_team_focus": false,
+      "enrichment_status": "enriched",
+      "livesport_url": "https://www.livesport.com/pl/mecz/tenis/karol-milos-fqyp0ra7/paldanius-oskari-UHNggJmS/?mid=6NLvaB66",
+      "livesport_confidence": 1.0,
+      "enrichment": {
+        "home_team": "Karol M.",
+        "away_team": "Paldanius O.",
+        "match_time": "11.12.2026 10:00",
+        "sport": "tennis",
+        "h2h_count": 5,
+        "home_wins_in_h2h_last5": 4,
+        "away_wins_in_h2h_last5": 0,
+        "win_rate": 1.0,
+        "qualifies": false,
+        "home_form": [
+          "W",
+          "W",
+          "L",
+          "W",
+          "W"
+        ],
+        "away_form": [
+          "W",
+          "W",
+          "W",
+          "W",
+          "L"
+        ],
+        "home_form_overall": [
+          "W",
+          "W",
+          "L",
+          "W",
+          "W"
+        ],
+        "away_form_overall": [
+          "W",
+          "W",
+          "W",
+          "W",
+          "L"
+        ],
+        "home_form_home": [],
+        "away_form_away": [],
+        "home_odds": 1.55,
+        "away_odds": 2.3,
+        "favorite": "player_a",
+        "advanced_score": 13.0,
+        "tennis_skip_reason": null,
+        "h2h_last5": [
+          {
+            "date": "09.12.26",
+            "home": "Karol M.",
+            "away": "Ghibaudo A.",
+            "score": "2-0",
+            "winner": "home",
+            "raw": "09.12.26 Karol M. 2-0 Ghibaudo A."
+          },
+          {
+            "date": "07.12.26",
+            "home": "Gray A.",
+            "away": "Karol M.",
+            "score": "0-2",
+            "winner": "away",
+            "raw": "07.12.26 Gray A. 0-2 Karol M."
+          },
+          {
+            "date": "04.12.26",
+            "home": "Karol M.",
+            "away": "Catry R.",
+            "score": "0-2",
+            "winner": "away",
+            "raw": "04.12.26 Karol M. 0-2 Catry R."
+          },
+          {
+            "date": "02.12.26",
+            "home": "Sorger S.",
+            "away": "Karol M.",
+            "score": "0-2",
+            "winner": "away",
+            "raw": "02.12.26 Sorger S. 0-2 Karol M."
+          },
+          {
+            "date": "30.11.26",
+            "home": "Pokorny L.",
+            "away": "Karol M.",
+            "score": "1-2",
+            "winner": "away",
+            "raw": "30.11.26 Pokorny L. 1-2 Karol M."
+          }
+        ],
+        "last_h2h_date": null,
+        "last_h2h_score": null,
+        "last_h2h_home": null,
+        "last_h2h_away": null,
+        "form_advantage": false,
+        "surface": "hard",
+        "surface_form_a": [
+          "W",
+          "W",
+          "L",
+          "W",
+          "W"
+        ],
+        "surface_form_b": [
+          "W",
+          "W",
+          "W",
+          "W",
+          "L"
+        ],
+        "surface_stats_a": {
+          "hard": 0.8
+        },
+        "surface_stats_b": {
+          "hard": 0.8
+        },
+        "form_a": [
+          "W",
+          "W",
+          "L",
+          "W",
+          "W"
+        ],
+        "form_b": [
+          "W",
+          "W",
+          "W",
+          "W",
+          "L"
+        ],
+        "tennis_data_warnings": [
+          "missing_h2h",
+          "missing_recent_matches_A (Karol M.)",
+          "missing_recent_matches_B (Paldanius O.)"
+        ],
+        "tennis_phase_path": "full_pipeline",
+        "ranking_a": 619,
+        "ranking_b": 600,
+        "forebet_prediction": "2",
+        "forebet_probability": 56.0,
+        "forebet_exact_score": "1-2",
+        "forebet_avg_goals": 11.2,
+        "forebet_home_prob": 44,
+        "forebet_away_prob": 56
+      },
+      "enrichment_error": null
+    }
+  ]
+}
