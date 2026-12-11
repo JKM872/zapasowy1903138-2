@@ -1,0 +1,291 @@
+[
+ {
+  "key": "basketball|Obera TC vs Olimpico|Obera TC",
+  "verdict": "OBSERWUJ",
+  "confidence": 4,
+  "reason": "Obera TC wygrała 4 z ostatnich 5 meczów i bardzo dobrze prezentuje się u siebie. H2H zdecydowanie przemawia na korzyść gospodarzy (80% zwycięstw).",
+  "risks": [
+   "Słaba marża EV",
+   "Okazyjne spadki skuteczności rzutowej",
+   "Decision Manager: high trap risk"
+  ],
+  "decisionManager": {
+   "source": "gemini-decision-1",
+   "approveProb": 0.247,
+   "action": "SKIP_TRAP",
+   "trapRisk": "medium",
+   "editorialScore": 0.239,
+   "confidence": 0.378
+  },
+  "match": "Obera TC vs Olimpico",
+  "pick": "Obera TC",
+  "odds": 1.4,
+  "sport": "basketball",
+  "source": "Sports",
+  "injuryLine": ""
+ },
+ {
+  "key": "basketball|Illinois State vs Long Beach State|Illinois State",
+  "verdict": "ODPUŚĆ",
+  "confidence": 2,
+  "reason": "Kurs 1.11 jest zbyt niski i nie oferuje wartości przy ujemnym EV. Mimo dominacji gospodarzy na własnym parkiecie, typ jest długoterminowo nierentowny.",
+  "risks": [
+   "Znikomy kurs (1.11)",
+   "Ujemna wartość oczekiwana (EV)"
+  ],
+  "match": "Illinois State vs Long Beach State",
+  "pick": "Illinois State",
+  "odds": 1.11,
+  "sport": "basketball",
+  "source": "Sports",
+  "injuryLine": ""
+ },
+ {
+  "key": "hockey|Baie-Comeau Drakkar vs Quebec Remparts|Quebec Remparts",
+  "verdict": "GRAJ",
+  "confidence": 5,
+  "reason": "Quebec Remparts są w znakomitej formie (5 wygranych z rzędu) i dominują w H2H, a model wskazuje na bardzo dobrą wartość oczekiwaną (EV +0.062). Gospodarze wyraźnie słabują u siebie.",
+  "risks": [
+   "Mecz wyjazdowy w hokeju",
+   "Niski kurs w hokeju na lodzie"
+  ],
+  "decisionManager": {
+   "source": "gemini-decision-1",
+   "approveProb": 0.403,
+   "action": "PUBLISH_STANDARD",
+   "trapRisk": "medium",
+   "editorialScore": 0.172,
+   "confidence": 0.337
+  },
+  "match": "Baie-Comeau Drakkar vs Quebec Remparts",
+  "pick": "Quebec Remparts",
+  "odds": 1.2,
+  "sport": "hockey",
+  "source": "Sports",
+  "injuryLine": ""
+ },
+ {
+  "key": "basketball|Miami Heat vs Cleveland Cavaliers|Miami Heat",
+  "verdict": "GRAJ",
+  "confidence": 4,
+  "reason": "Miami Heat są bezbłędne u siebie (5 wygranych z rzędu), podczas gdy Cleveland przegrało 4 z 5 ostatnich meczów i zagra bez 4 zawodników. Kurs 1.70 oferuje bardzo atrakcyjny stosunek ryzyka do zysku.",
+  "risks": [
+   "Specyfika ligi NBA i rotacje",
+   "Anomalia w wyliczeniu scoring EV"
+  ],
+  "decisionManager": {
+   "source": "gemini-decision-1",
+   "approveProb": 0.776,
+   "action": "PUBLISH_STRONG",
+   "trapRisk": "medium",
+   "editorialScore": 0.732,
+   "confidence": 0.388
+  },
+  "match": "Miami Heat vs Cleveland Cavaliers",
+  "pick": "Miami Heat",
+  "odds": 1.7,
+  "sport": "basketball",
+  "source": "Sports",
+  "injuryLine": "🩺 Absencje: Cleveland Cavaliers: C. Porter (inne), M. Thomas (inne), N. Tomlin (kontuzja), N. Omier (kontuzja)"
+ },
+ {
+  "key": "basketball|Rice vs Nicholls State|Rice",
+  "verdict": "ODPUŚĆ",
+  "confidence": 2,
+  "reason": "Mimo pełnej dominacji Rice oraz fatalnej serii wyjazdowej gości, kurs 1.14 przy ujemnym EV nie daje odpowiedniego zysku.",
+  "risks": [
+   "Zbyt niski kurs bez wartości",
+   "Ryzyko zlekceważenia słabszego rywala"
+  ],
+  "match": "Rice vs Nicholls State",
+  "pick": "Rice",
+  "odds": 1.14,
+  "sport": "basketball",
+  "source": "Sports",
+  "injuryLine": ""
+ },
+ {
+  "key": "basketball|Franca vs Aguada|Franca",
+  "verdict": "ODPUŚĆ",
+  "confidence": 2,
+  "reason": "Prognoza Forebet (58%) jest bardzo niska jak na kurs 1.16, co stwarza spore ryzyko. Mimo przewagi Franci kurs nie rekompensuje zagrożenia.",
+  "risks": [
+   "Niska prognoza prawdopodobieństwa Forebet",
+   "Brak wartości w kursie 1.16"
+  ],
+  "match": "Franca vs Aguada",
+  "pick": "Franca",
+  "odds": 1.16,
+  "sport": "basketball",
+  "source": "Sports",
+  "injuryLine": ""
+ },
+ {
+  "key": "basketball|Gonzaga K vs Loyola Marymount K|Gonzaga K",
+  "verdict": "OBSERWUJ",
+  "confidence": 3,
+  "reason": "Gonzaga ma dobrą historię bezpośrednią, ale Loyola Marymount znajduje się w świetnej dyspozycji wyjazdowej (WLWWW). Kurs 1.38 jest zbyt niski wobec solidnej postawy rywalek.",
+  "risks": [
+   "Świetna forma wyjazdowa gości",
+   "Wstępna niepewność w bilansie formy"
+  ],
+  "match": "Gonzaga K vs Loyola Marymount K",
+  "pick": "Gonzaga K",
+  "odds": 1.38,
+  "sport": "basketball",
+  "source": "Sports",
+  "injuryLine": ""
+ },
+ {
+  "key": "basketball|Sacramento Kings vs Minnesota Timberwolves|Minnesota Timberwolves",
+  "verdict": "OBSERWUJ",
+  "confidence": 2,
+  "reason": "Minnesota wygrała 5 ostatnich meczów wyjazdowych, lecz plaga kontuzji (w tym absencja Anthony'ego Edwardsa) wnosi ogromne ryzyko przy niskim kursie 1.25.",
+  "risks": [
+   "Kluczowa absencja lidera (A. Edwards)",
+   "Osłabiona rotacja zespołu wyjazdowego"
+  ],
+  "match": "Sacramento Kings vs Minnesota Timberwolves",
+  "pick": "Minnesota Timberwolves",
+  "odds": 1.25,
+  "sport": "basketball",
+  "source": "Sports",
+  "injuryLine": "🩺 Absencje: Sacramento Kings: B. Simmons (kontuzja), Z. LaVine (kontuzja); Minnesota Timberwolves: A. Edwards (kontuzja), D. DiVincenzo (kontuzja), J. Clark (kontuzja), J. Beringer (kontuzja), L. Ball (kontuzja)"
+ },
+ {
+  "key": "basketball|Vojvodina Novi Sad vs Borac Zemun|Vojvodina Novi Sad",
+  "verdict": "GRAJ",
+  "confidence": 4,
+  "reason": "Vojvodina jest niepokonana na własnym parkiecie i wygrała 4 z ostatnich 5 spotkań ogółem. Kurs 1.30 dobrze odzwierciedla wyraźną przewagę gospodarzy.",
+  "risks": [
+   "Niewielkie ujemne EV",
+   "Możliwe zmęczenie występami w pucharach"
+  ],
+  "decisionManager": {
+   "source": "gemini-decision-1",
+   "approveProb": 0.415,
+   "action": "PUBLISH_STANDARD",
+   "trapRisk": "medium",
+   "editorialScore": 0.204,
+   "confidence": 0.327
+  },
+  "match": "Vojvodina Novi Sad vs Borac Zemun",
+  "pick": "Vojvodina Novi Sad",
+  "odds": 1.3,
+  "sport": "basketball",
+  "source": "Sports",
+  "injuryLine": ""
+ },
+ {
+  "key": "hockey|Mariestad vs Hanvikens|Mariestad",
+  "verdict": "GRAJ",
+  "confidence": 4,
+  "reason": "Model wskazuje wysokie dodatnie EV (+0.089, przewaga +5.8%), a Mariestad pewnie wygrywa u siebie (4/5). Hanvikens ma słabszy okres i przegrało 3 z 5 ostatnich spotkań.",
+  "risks": [
+   "Umiarkowane prawdopodobieństwo Forebet (53%)",
+   "Zmienna specyfika ligi HockeyEttan"
+  ],
+  "decisionManager": {
+   "source": "gemini-decision-1",
+   "approveProb": 0.752,
+   "action": "PUBLISH_STANDARD",
+   "trapRisk": "medium",
+   "editorialScore": 0.181,
+   "confidence": 0.477
+  },
+  "match": "Mariestad vs Hanvikens",
+  "pick": "Mariestad",
+  "odds": 1.55,
+  "sport": "hockey",
+  "source": "Sports",
+  "injuryLine": ""
+ },
+ {
+  "key": "hockey|Herning vs Rodovre|Herning",
+  "verdict": "ODPUŚĆ",
+  "confidence": 1,
+  "reason": "Kurs 1.04 kompletnie pozbawiony jest wartości bukmacherskiej. Mimo absolutnej dominacji Herning, granie takiego kursu w hokeju mija się z celem.",
+  "risks": [
+   "Brak jakiejkolwiek wartości w kursie 1.04",
+   "Losowość w meczach hokejowych"
+  ],
+  "match": "Herning vs Rodovre",
+  "pick": "Herning",
+  "odds": 1.04,
+  "sport": "hockey",
+  "source": "Sports",
+  "injuryLine": ""
+ },
+ {
+  "key": "hockey|Kaufbeuren vs Selber Wolfe|Kaufbeuren",
+  "verdict": "GRAJ",
+  "confidence": 4,
+  "reason": "Kaufbeuren ma komplet 5 wygranych u siebie z rzędu, a typ poparty jest dodatnim EV (+0.051). Selber Wolfe ma trudności w ostatnich meczach ogólnych.",
+  "risks": [
+   "Niski kurs 1.24",
+   "Selber Wolfe bywa groźne w delegacjach"
+  ],
+  "decisionManager": {
+   "source": "gemini-decision-1",
+   "approveProb": 0.565,
+   "action": "PUBLISH_STANDARD",
+   "trapRisk": "medium",
+   "editorialScore": 0.154,
+   "confidence": 0.428
+  },
+  "match": "Kaufbeuren vs Selber Wolfe",
+  "pick": "Kaufbeuren",
+  "odds": 1.24,
+  "sport": "hockey",
+  "source": "Sports",
+  "injuryLine": ""
+ },
+ {
+  "key": "basketball|Nantes vs Fos-sur-Mer|Nantes",
+  "verdict": "ODPUŚĆ",
+  "confidence": 2,
+  "reason": "Kurs 1.18 jest zbyt niski przy ujemnym EV (-0.035) oraz umiarkowanym szacunku Forebet (64%). Mimo słabej wyjazdowej serii gości, typ nie ma wartości.",
+  "risks": [
+   "Brak wartości oczekiwanej (EV -0.035)",
+   "Zbyt niski kurs"
+  ],
+  "match": "Nantes vs Fos-sur-Mer",
+  "pick": "Nantes",
+  "odds": 1.18,
+  "sport": "basketball",
+  "source": "Sports",
+  "injuryLine": ""
+ },
+ {
+  "key": "basketball|Tenerife vs Manresa|Tenerife",
+  "verdict": "OBSERWUJ",
+  "confidence": 3,
+  "reason": "Tenerife gra znakomicie i wygrywa mecz za meczem, jednak kurs 1.20 przy ujemnym EV ogranicza opłacalność. Lepszym wyborem może być gra na żywo z handicapem.",
+  "risks": [
+   "Niski kurs na wygraną",
+   "Manresa to wymagający rywal w lidze ACB"
+  ],
+  "match": "Tenerife vs Manresa",
+  "pick": "Tenerife",
+  "odds": 1.2,
+  "sport": "basketball",
+  "source": "Sports",
+  "injuryLine": ""
+ },
+ {
+  "key": "basketball|Palencia vs Gipuzkoa|Palencia",
+  "verdict": "ODPUŚĆ",
+  "confidence": 1,
+  "reason": "Kurs 1.07 jest rażąco zaniżony, zwłaszcza przy ocenie szans przez Forebet na zaledwie 58%. Zakład całkowicie pozbawiony wartości.",
+  "risks": [
+   "Skrajnie niski kurs 1.07",
+   "Duża rozbieżność z modelem Forebet (58%)"
+  ],
+  "match": "Palencia vs Gipuzkoa",
+  "pick": "Palencia",
+  "odds": 1.07,
+  "sport": "basketball",
+  "source": "Sports",
+  "injuryLine": ""
+ }
+]
