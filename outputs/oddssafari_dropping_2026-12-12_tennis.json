@@ -1,0 +1,475 @@
+{
+  "meta": {
+    "generated_at": "2026-12-12T04:16:08.816735+01:00",
+    "target_date": "2026-12-12",
+    "filter": {
+      "min_odds": 1.35,
+      "max_odds": 2.5,
+      "per_sport_range": true
+    },
+    "totals": {
+      "events": 4,
+      "qualified": 2
+    },
+    "enrichment_status_counts": {
+      "enriched": 1,
+      "resolve_failed": 1,
+      "process_match_error": 0
+    },
+    "skip_reason_counts": {
+      "odds_out_of_range": 2
+    },
+    "odds_change_counts": {
+      "down": 0,
+      "up": 0,
+      "flat": 0,
+      "new": 4
+    },
+    "elapsed_seconds": 99.7,
+    "dry_run": false
+  },
+  "events": [
+    {
+      "league": "Challenger - Monastir",
+      "match_url": "https://www.oddssafari.com/matches/tennis/challenger-monastir/balshaw-f.-vs-lagutin-p./39495932?MarketTypeID=301",
+      "match_id": "39495932",
+      "sport_slug": "tennis",
+      "sport": "tennis",
+      "home_team": "Balshaw F.",
+      "away_team": "Lagutin P.",
+      "event_date": "12/12",
+      "event_time": "11:30",
+      "outcome": "2",
+      "open_odds": 3.05,
+      "current_odds": 2.49,
+      "drop_pct": 18.0,
+      "max_odds": 2.6,
+      "sport_page_id": "30",
+      "notes": [],
+      "qualifies": true,
+      "skip_reason": null,
+      "dropped_outcome": "2",
+      "focus_team": "away",
+      "away_team_focus": true,
+      "enrichment_status": "enriched",
+      "livesport_url": "https://www.livesport.com/pl/mecz/tenis/balshaw-felix-OUFziENR/lagutin-pavel-zVCQo6it/?mid=nJvlrp25",
+      "livesport_confidence": 1.0,
+      "enrichment": {
+        "home_team": "Balshaw F.",
+        "away_team": "Lagutin P.",
+        "match_time": "12.12.2026 11:30",
+        "sport": "tennis",
+        "h2h_count": 5,
+        "home_wins_in_h2h_last5": 3,
+        "away_wins_in_h2h_last5": 0,
+        "win_rate": 1.0,
+        "qualifies": false,
+        "home_form": [
+          "W",
+          "W",
+          "W",
+          "L",
+          "L"
+        ],
+        "away_form": [
+          "W",
+          "W",
+          "W",
+          "L",
+          "W"
+        ],
+        "home_form_overall": [
+          "W",
+          "W",
+          "W",
+          "L",
+          "L"
+        ],
+        "away_form_overall": [
+          "W",
+          "W",
+          "W",
+          "L",
+          "W"
+        ],
+        "home_form_home": [],
+        "away_form_away": [],
+        "home_odds": 1.45,
+        "away_odds": 2.5,
+        "favorite": "player_a",
+        "advanced_score": 33.1,
+        "tennis_skip_reason": null,
+        "h2h_last5": [
+          {
+            "date": "11.12.26",
+            "home": "Balshaw F.",
+            "away": "Pereira T.",
+            "score": "2-0",
+            "winner": "home",
+            "raw": "11.12.26 Balshaw F. 2-0 Pereira T."
+          },
+          {
+            "date": "09.12.26",
+            "home": "Balshaw F.",
+            "away": "Tabacco F.",
+            "score": "2-0",
+            "winner": "home",
+            "raw": "09.12.26 Balshaw F. 2-0 Tabacco F."
+          },
+          {
+            "date": "08.12.26",
+            "home": "Balshaw F.",
+            "away": "Potenza L.",
+            "score": "2-1",
+            "winner": "home",
+            "raw": "08.12.26 Balshaw F. 2-1 Potenza L."
+          },
+          {
+            "date": "31.10.26",
+            "home": "Balshaw F.",
+            "away": "Hanfmann Y.",
+            "score": "0-2",
+            "winner": "away",
+            "raw": "31.10.26 Balshaw F. 0-2 Hanfmann Y."
+          },
+          {
+            "date": "27.10.26",
+            "home": "Balshaw F.",
+            "away": "Blanchet U.",
+            "score": "1-2",
+            "winner": "away",
+            "raw": "27.10.26 Balshaw F. 1-2 Blanchet U."
+          }
+        ],
+        "last_h2h_date": null,
+        "last_h2h_score": null,
+        "last_h2h_home": null,
+        "last_h2h_away": null,
+        "form_advantage": false,
+        "surface": "hard",
+        "surface_form_a": [
+          "W",
+          "W",
+          "W",
+          "L",
+          "L"
+        ],
+        "surface_form_b": [
+          "W",
+          "W",
+          "W",
+          "L",
+          "W"
+        ],
+        "surface_stats_a": {
+          "hard": 0.6
+        },
+        "surface_stats_b": {
+          "hard": 0.8
+        },
+        "form_a": [
+          "W",
+          "W",
+          "W",
+          "L",
+          "L"
+        ],
+        "form_b": [
+          "W",
+          "W",
+          "W",
+          "L",
+          "W"
+        ],
+        "tennis_data_warnings": [
+          "missing_h2h",
+          "missing_recent_matches_A (Balshaw F.)",
+          "missing_recent_matches_B (Lagutin P.)"
+        ],
+        "tennis_phase_path": "full_pipeline",
+        "ranking_a": 174,
+        "ranking_b": 337,
+        "forebet_prediction": "1",
+        "forebet_probability": 63.0,
+        "forebet_exact_score": "2-0",
+        "forebet_avg_goals": 9.0,
+        "forebet_home_prob": 63,
+        "forebet_away_prob": 37
+      },
+      "enrichment_error": null
+    },
+    {
+      "league": "Challenger - Nonthaburi",
+      "match_url": "https://www.oddssafari.com/matches/tennis/challenger-nonthaburi/jones-max.-vs-purcell-m./39194799?MarketTypeID=301",
+      "match_id": "39194799",
+      "sport_slug": "tennis",
+      "sport": "tennis",
+      "home_team": "Jones Max.",
+      "away_team": "Purcell M.",
+      "event_date": "12/12",
+      "event_time": "04:00",
+      "outcome": "1",
+      "open_odds": 4.1,
+      "current_odds": 3.44,
+      "drop_pct": 16.0,
+      "max_odds": 3.75,
+      "sport_page_id": "30",
+      "notes": [],
+      "qualifies": false,
+      "skip_reason": "odds_out_of_range",
+      "dropped_outcome": "1",
+      "focus_team": "home",
+      "away_team_focus": false
+    },
+    {
+      "league": "Challenger - Nonthaburi Doubles",
+      "match_url": "https://www.oddssafari.com/matches/tennis/challenger-nonthaburi-doubles/castelnuovo-l.hsu-j.-vs-isaro-p.sornlaksup-p./39341967?MarketTypeID=301",
+      "match_id": "39341967",
+      "sport_slug": "tennis",
+      "sport": "tennis",
+      "home_team": "Castelnuovo L./Hsu J.",
+      "away_team": "Isaro P./Sornlaksup P.",
+      "event_date": "12/12",
+      "event_time": "05:30",
+      "outcome": "2",
+      "open_odds": 1.6,
+      "current_odds": 1.37,
+      "drop_pct": 14.0,
+      "max_odds": 1.4,
+      "sport_page_id": "30",
+      "notes": [],
+      "qualifies": true,
+      "skip_reason": null,
+      "dropped_outcome": "2",
+      "focus_team": "away",
+      "away_team_focus": true,
+      "enrichment_status": "resolve_failed",
+      "livesport_url": null,
+      "livesport_confidence": 0.0,
+      "enrichment": null,
+      "enrichment_error": null
+    },
+    {
+      "league": "Challenger - La Paz",
+      "match_url": "https://www.oddssafari.com/matches/tennis/challenger-la-paz/cardoso-alves-m.-vs-alvarez-valdez-l.c./39792342?MarketTypeID=301",
+      "match_id": "39792342",
+      "sport_slug": "tennis",
+      "sport": "tennis",
+      "home_team": "Cardoso Alves M.",
+      "away_team": "Alvarez Valdez L.C.",
+      "event_date": "12/12",
+      "event_time": "16:00",
+      "outcome": "1",
+      "open_odds": 3.4,
+      "current_odds": 2.96,
+      "drop_pct": 13.0,
+      "max_odds": 3.0,
+      "sport_page_id": "30",
+      "notes": [],
+      "qualifies": false,
+      "skip_reason": "odds_out_of_range",
+      "dropped_outcome": "1",
+      "focus_team": "home",
+      "away_team_focus": false
+    }
+  ],
+  "qualified": [
+    {
+      "league": "Challenger - Monastir",
+      "match_url": "https://www.oddssafari.com/matches/tennis/challenger-monastir/balshaw-f.-vs-lagutin-p./39495932?MarketTypeID=301",
+      "match_id": "39495932",
+      "sport_slug": "tennis",
+      "sport": "tennis",
+      "home_team": "Balshaw F.",
+      "away_team": "Lagutin P.",
+      "event_date": "12/12",
+      "event_time": "11:30",
+      "outcome": "2",
+      "open_odds": 3.05,
+      "current_odds": 2.49,
+      "drop_pct": 18.0,
+      "max_odds": 2.6,
+      "sport_page_id": "30",
+      "notes": [],
+      "qualifies": true,
+      "skip_reason": null,
+      "dropped_outcome": "2",
+      "focus_team": "away",
+      "away_team_focus": true,
+      "enrichment_status": "enriched",
+      "livesport_url": "https://www.livesport.com/pl/mecz/tenis/balshaw-felix-OUFziENR/lagutin-pavel-zVCQo6it/?mid=nJvlrp25",
+      "livesport_confidence": 1.0,
+      "enrichment": {
+        "home_team": "Balshaw F.",
+        "away_team": "Lagutin P.",
+        "match_time": "12.12.2026 11:30",
+        "sport": "tennis",
+        "h2h_count": 5,
+        "home_wins_in_h2h_last5": 3,
+        "away_wins_in_h2h_last5": 0,
+        "win_rate": 1.0,
+        "qualifies": false,
+        "home_form": [
+          "W",
+          "W",
+          "W",
+          "L",
+          "L"
+        ],
+        "away_form": [
+          "W",
+          "W",
+          "W",
+          "L",
+          "W"
+        ],
+        "home_form_overall": [
+          "W",
+          "W",
+          "W",
+          "L",
+          "L"
+        ],
+        "away_form_overall": [
+          "W",
+          "W",
+          "W",
+          "L",
+          "W"
+        ],
+        "home_form_home": [],
+        "away_form_away": [],
+        "home_odds": 1.45,
+        "away_odds": 2.5,
+        "favorite": "player_a",
+        "advanced_score": 33.1,
+        "tennis_skip_reason": null,
+        "h2h_last5": [
+          {
+            "date": "11.12.26",
+            "home": "Balshaw F.",
+            "away": "Pereira T.",
+            "score": "2-0",
+            "winner": "home",
+            "raw": "11.12.26 Balshaw F. 2-0 Pereira T."
+          },
+          {
+            "date": "09.12.26",
+            "home": "Balshaw F.",
+            "away": "Tabacco F.",
+            "score": "2-0",
+            "winner": "home",
+            "raw": "09.12.26 Balshaw F. 2-0 Tabacco F."
+          },
+          {
+            "date": "08.12.26",
+            "home": "Balshaw F.",
+            "away": "Potenza L.",
+            "score": "2-1",
+            "winner": "home",
+            "raw": "08.12.26 Balshaw F. 2-1 Potenza L."
+          },
+          {
+            "date": "31.10.26",
+            "home": "Balshaw F.",
+            "away": "Hanfmann Y.",
+            "score": "0-2",
+            "winner": "away",
+            "raw": "31.10.26 Balshaw F. 0-2 Hanfmann Y."
+          },
+          {
+            "date": "27.10.26",
+            "home": "Balshaw F.",
+            "away": "Blanchet U.",
+            "score": "1-2",
+            "winner": "away",
+            "raw": "27.10.26 Balshaw F. 1-2 Blanchet U."
+          }
+        ],
+        "last_h2h_date": null,
+        "last_h2h_score": null,
+        "last_h2h_home": null,
+        "last_h2h_away": null,
+        "form_advantage": false,
+        "surface": "hard",
+        "surface_form_a": [
+          "W",
+          "W",
+          "W",
+          "L",
+          "L"
+        ],
+        "surface_form_b": [
+          "W",
+          "W",
+          "W",
+          "L",
+          "W"
+        ],
+        "surface_stats_a": {
+          "hard": 0.6
+        },
+        "surface_stats_b": {
+          "hard": 0.8
+        },
+        "form_a": [
+          "W",
+          "W",
+          "W",
+          "L",
+          "L"
+        ],
+        "form_b": [
+          "W",
+          "W",
+          "W",
+          "L",
+          "W"
+        ],
+        "tennis_data_warnings": [
+          "missing_h2h",
+          "missing_recent_matches_A (Balshaw F.)",
+          "missing_recent_matches_B (Lagutin P.)"
+        ],
+        "tennis_phase_path": "full_pipeline",
+        "ranking_a": 174,
+        "ranking_b": 337,
+        "forebet_prediction": "1",
+        "forebet_probability": 63.0,
+        "forebet_exact_score": "2-0",
+        "forebet_avg_goals": 9.0,
+        "forebet_home_prob": 63,
+        "forebet_away_prob": 37
+      },
+      "enrichment_error": null
+    },
+    {
+      "league": "Challenger - Nonthaburi Doubles",
+      "match_url": "https://www.oddssafari.com/matches/tennis/challenger-nonthaburi-doubles/castelnuovo-l.hsu-j.-vs-isaro-p.sornlaksup-p./39341967?MarketTypeID=301",
+      "match_id": "39341967",
+      "sport_slug": "tennis",
+      "sport": "tennis",
+      "home_team": "Castelnuovo L./Hsu J.",
+      "away_team": "Isaro P./Sornlaksup P.",
+      "event_date": "12/12",
+      "event_time": "05:30",
+      "outcome": "2",
+      "open_odds": 1.6,
+      "current_odds": 1.37,
+      "drop_pct": 14.0,
+      "max_odds": 1.4,
+      "sport_page_id": "30",
+      "notes": [],
+      "qualifies": true,
+      "skip_reason": null,
+      "dropped_outcome": "2",
+      "focus_team": "away",
+      "away_team_focus": true,
+      "enrichment_status": "resolve_failed",
+      "livesport_url": null,
+      "livesport_confidence": 0.0,
+      "enrichment": null,
+      "enrichment_error": null
+    }
+  ]
+}
