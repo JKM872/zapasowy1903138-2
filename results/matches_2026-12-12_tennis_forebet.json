@@ -2,18 +2,18 @@
   "date": "2026-12-12",
   "sport": "tennis",
   "source": "forebet",
-  "generatedAt": "2026-12-12T03:36:45.414013+00:00",
+  "generatedAt": "2026-12-12T22:34:13.830753+00:00",
   "matches": [
     {
       "homeTeam": "M. Jones",
       "awayTeam": "M. Purcell",
-      "time": "05:00",
+      "time": "05:10",
       "kickoffUtc": null,
       "kickoffSource": null,
       "league": null,
       "country": null,
       "source": "forebet",
-      "matchUrl": null,
+      "matchUrl": "https://www.livesport.com/pl/mecz/tenis/jones-maximus-fTzYyWtg/purcell-max-GMK1R241/?mid=CMeYuNTb",
       "forebetUrl": "https://www.forebet.com/en/tennis/matches/challenger-men/nonthaburi-3/m-jones-m-purcell/364898",
       "qualifies": false,
       "channelQualifies": false,
@@ -33,30 +33,75 @@
         "gap": 14
       },
       "h2h": {
-        "total": 0,
+        "total": 1,
         "homeWins": 0,
         "awayWins": 0,
-        "lastDate": null,
-        "lastScore": null,
-        "effectiveTotal": null,
-        "homeWinsEff": null,
-        "awayWinsEff": null,
-        "allStale": null,
-        "meetings": [],
-        "last": null,
-        "edge": null,
-        "line": "No previous meetings"
+        "lastDate": "12.12.26",
+        "lastScore": "0-2",
+        "effectiveTotal": 1.0,
+        "homeWinsEff": 0.0,
+        "awayWinsEff": 1.0,
+        "allStale": false,
+        "meetings": [
+          {
+            "date": "2026-12-12",
+            "home": "Jones M.",
+            "away": "Purcell M.",
+            "score": "0-2",
+            "winner": "Purcell M."
+          }
+        ],
+        "last": {
+          "date": "2026-12-12",
+          "score": "0-2",
+          "winner": "Purcell M.",
+          "home": "Jones M.",
+          "away": "Purcell M."
+        },
+        "edge": {
+          "team": "even",
+          "wins": 0,
+          "draws": 0,
+          "losses": 0,
+          "record": "0-0-0",
+          "even": true
+        },
+        "line": "H2H: M. Jones 0-0-0 (even) (last: 2026-12-12 Jones M. 0-2 Purcell M.)"
       },
       "form": {
-        "home": [],
-        "away": [],
+        "home": [
+          "L",
+          "W",
+          "W",
+          "W",
+          "L"
+        ],
+        "away": [
+          "W",
+          "W",
+          "W",
+          "W",
+          "W"
+        ],
         "homeAtHome": [],
         "awayAtAway": [],
         "homeDated": [],
         "awayDated": [],
-        "surface": null,
-        "homeSurface": null,
-        "awaySurface": null,
+        "surface": "hard",
+        "homeSurface": [
+          "L",
+          "W",
+          "W",
+          "L",
+          "L"
+        ],
+        "awaySurface": [
+          "W",
+          "L",
+          "W",
+          "W",
+          "W"
+        ],
         "surfaceIsProxy": null,
         "source": null,
         "homeSeason": null,
@@ -67,8 +112,20 @@
         "awaySeasonMatches": null,
         "homeSeasonStart": null,
         "awaySeasonStart": null,
-        "homeClean": [],
-        "awayClean": [],
+        "homeClean": [
+          "L",
+          "W",
+          "W",
+          "W",
+          "L"
+        ],
+        "awayClean": [
+          "W",
+          "W",
+          "W",
+          "W",
+          "W"
+        ],
         "homeAtHomeClean": [],
         "awayAtAwayClean": [],
         "homeCup": [],
@@ -85,7 +142,7 @@
       "earlySeason": false,
       "seasonFormConflict": false,
       "staleModel": false,
-      "marketGapPp": -15.8,
+      "marketGapPp": -15.6,
       "predictionGradeRaw": null,
       "sofascore": {
         "found": null,
@@ -98,16 +155,16 @@
         "skipReason": null
       },
       "odds": {
-        "home": 3.55,
+        "home": 3.4,
         "draw": null,
-        "away": 1.329,
+        "away": 1.28,
         "source": "pinnacle",
         "bookmaker": "Pinnacle",
         "note": null,
         "forebet": {
-          "home": 240.0,
+          "home": 250.0,
           "draw": null,
-          "away": 333.0
+          "away": 345.0
         }
       },
       "ai": {
@@ -118,29 +175,32 @@
       },
       "scoring": {
         "pick": "2",
-        "prob": 64.6,
-        "ev": -0.141,
-        "edge": -10.6,
-        "sources": 2,
+        "prob": 76.6,
+        "ev": -0.02,
+        "edge": -1.5,
+        "sources": 5,
         "components": {
           "forebet": 0.57,
-          "odds": 0.752
+          "odds": 0.781,
+          "form": 1.0,
+          "opponent": 0.4,
+          "surface": 0.8
         }
       },
-      "predictionGrade": "D",
+      "predictionGrade": "C",
       "dataQuality": {
-        "sources_available": 1,
-        "quality_score": 0.65,
-        "h2h_available": false,
-        "h2h_neutral": true,
+        "sources_available": 2,
+        "quality_score": 0.75,
+        "h2h_available": true,
+        "h2h_neutral": false,
         "forebet_available": true,
         "sofascore_available": false,
         "gemini_available": false,
         "odds_available": true,
-        "form_available": false,
-        "h2h_count": 0,
+        "form_available": true,
+        "h2h_count": 1,
         "consensus_strength": "weak",
-        "market_model_gap": -10.645,
+        "market_model_gap": -1.525,
         "skip_reason": null
       },
       "sidesReversed": false,
@@ -149,7 +209,7 @@
     {
       "homeTeam": "M. Dellavedova",
       "awayTeam": "C. Hoole",
-      "time": "05:00",
+      "time": "05:05",
       "kickoffUtc": null,
       "kickoffSource": null,
       "league": null,
@@ -161,8 +221,7 @@
       "channelQualifies": false,
       "emailQualifies": false,
       "skipReasons": [
-        "kurs_faworyta_2.23>1.70",
-        "score_50.8<51.0"
+        "kurs_faworyta_2.18>1.63"
       ],
       "forebet": {
         "prediction": "2",
@@ -228,7 +287,7 @@
       "earlySeason": false,
       "seasonFormConflict": false,
       "staleModel": false,
-      "marketGapPp": 11.7,
+      "marketGapPp": 12.2,
       "predictionGradeRaw": null,
       "sofascore": {
         "found": null,
@@ -241,11 +300,11 @@
         "skipReason": null
       },
       "odds": {
-        "home": 1.704,
+        "home": 1.63,
         "draw": null,
-        "away": 2.23,
-        "source": "pinnacle",
-        "bookmaker": "Pinnacle",
+        "away": 2.18,
+        "source": "livesport_bulk",
+        "bookmaker": "Livesport (bukm. 1133)",
         "note": null,
         "forebet": {
           "home": 149.0,
@@ -261,13 +320,13 @@
       },
       "scoring": {
         "pick": "2",
-        "prob": 50.8,
-        "ev": 0.132,
-        "edge": 5.9,
+        "prob": 51.2,
+        "ev": 0.116,
+        "edge": 5.3,
         "sources": 2,
         "components": {
           "forebet": 0.55,
-          "odds": 0.448
+          "odds": 0.459
         }
       },
       "predictionGrade": "D",
@@ -283,7 +342,7 @@
         "form_available": false,
         "h2h_count": 0,
         "consensus_strength": "weak",
-        "market_model_gap": 5.957,
+        "market_model_gap": 5.328,
         "skip_reason": null
       },
       "sidesReversed": false,
@@ -292,7 +351,7 @@
     {
       "homeTeam": "M. Landaluce",
       "awayTeam": "R. Sakamoto",
-      "time": "19:00",
+      "time": "19:10",
       "kickoffUtc": null,
       "kickoffSource": null,
       "league": null,
@@ -304,7 +363,8 @@
       "channelQualifies": false,
       "emailQualifies": false,
       "skipReasons": [
-        "kurs_faworyta_2.30>1.53"
+        "kurs_faworyta_3.50>1.31",
+        "score_47.5<51.0"
       ],
       "forebet": {
         "prediction": "2",
@@ -318,8 +378,8 @@
         "gap": 22
       },
       "h2h": {
-        "total": 5,
-        "homeWins": 3,
+        "total": 0,
+        "homeWins": 0,
         "awayWins": 0,
         "lastDate": "11.12.26",
         "lastScore": "3-0",
@@ -379,7 +439,7 @@
           "record": "0-0-0",
           "even": true
         },
-        "line": "H2H: M. Landaluce 0-0-0 (even) (last: 2026-12-11 Landaluce M. 3-0 Cina F.)"
+        "line": "No previous meetings"
       },
       "form": {
         "home": [
@@ -455,7 +515,7 @@
       "earlySeason": false,
       "seasonFormConflict": false,
       "staleModel": true,
-      "marketGapPp": 21.1,
+      "marketGapPp": 33.8,
       "predictionGradeRaw": "C",
       "sofascore": {
         "found": true,
@@ -468,16 +528,16 @@
         "skipReason": null
       },
       "odds": {
-        "home": 1.53,
+        "home": 1.31,
         "draw": null,
-        "away": 2.3,
-        "source": "pinnacle",
-        "bookmaker": "Pinnacle",
+        "away": 3.5,
+        "source": "livesport_bulk",
+        "bookmaker": "Livesport (bukm. 1133)",
         "note": null,
         "forebet": {
-          "home": 175.0,
+          "home": 250.0,
           "draw": null,
-          "away": 125.0
+          "away": 190.0
         }
       },
       "ai": {
@@ -488,10 +548,10 @@
       },
       "scoring": {
         "pick": "2",
-        "prob": 53.2,
-        "ev": 0.223,
-        "edge": 9.7,
-        "sources": 7,
+        "prob": 47.5,
+        "ev": 0.662,
+        "edge": 18.9,
+        "sources": 2,
         "components": {
           "forebet": 0.61,
           "h2h": 0.0,
@@ -499,21 +559,21 @@
           "opponent": 0.4,
           "surface": 0.8,
           "sofascore": 0.14,
-          "odds": 0.435
+          "odds": 0.286
         }
       },
       "predictionGrade": "D",
       "dataQuality": {
-        "sources_available": 4,
-        "quality_score": 1.0,
-        "h2h_available": true,
-        "h2h_neutral": false,
+        "sources_available": 1,
+        "quality_score": 0.65,
+        "h2h_available": false,
+        "h2h_neutral": true,
         "forebet_available": true,
-        "sofascore_available": true,
-        "gemini_available": true,
+        "sofascore_available": false,
+        "gemini_available": false,
         "odds_available": true,
-        "form_available": true,
-        "h2h_count": 3,
+        "form_available": false,
+        "h2h_count": 0,
         "consensus_strength": "weak",
         "market_model_gap": 0.0,
         "skip_reason": null
@@ -524,7 +584,7 @@
     {
       "homeTeam": "J. Kumstat",
       "awayTeam": "D. Blanch",
-      "time": "20:30",
+      "time": "21:15",
       "kickoffUtc": null,
       "kickoffSource": null,
       "league": null,
@@ -532,10 +592,12 @@
       "source": "forebet",
       "matchUrl": "https://www.livesport.com/pl/mecz/tenis/blanch-darwin-67fP0sJ3/kumstat-jan-tpkd9exs/?mid=0xyP1TRq",
       "forebetUrl": "https://www.forebet.com/en/tennis/matches/atp-singles/next-gen-finals-jeddah/j-kumstat-d-blanch/364911",
-      "qualifies": true,
-      "channelQualifies": true,
-      "emailQualifies": true,
-      "skipReasons": [],
+      "qualifies": false,
+      "channelQualifies": false,
+      "emailQualifies": false,
+      "skipReasons": [
+        "kurs_ponizej_progu"
+      ],
       "forebet": {
         "prediction": "1",
         "probability": 67.0,
@@ -548,8 +610,8 @@
         "gap": 34
       },
       "h2h": {
-        "total": 4,
-        "homeWins": 3,
+        "total": 0,
+        "homeWins": 0,
         "awayWins": 0,
         "lastDate": "11.12.26",
         "lastScore": "3-0",
@@ -602,7 +664,7 @@
           "record": "0-0-0",
           "even": true
         },
-        "line": "H2H: J. Kumstat 0-0-0 (even) (last: 2026-12-11 Kumstat J. 3-0 Basile P.)"
+        "line": "No previous meetings"
       },
       "form": {
         "home": [
@@ -672,7 +734,7 @@
       "earlySeason": false,
       "seasonFormConflict": false,
       "staleModel": false,
-      "marketGapPp": 0.4,
+      "marketGapPp": -9.9,
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
@@ -685,16 +747,16 @@
         "skipReason": null
       },
       "odds": {
-        "home": 1.38,
+        "home": 1.23,
         "draw": null,
-        "away": 2.75,
-        "source": "pinnacle",
-        "bookmaker": "Pinnacle",
+        "away": 4.1,
+        "source": "livesport_bulk",
+        "bookmaker": "Livesport (bukm. 1133)",
         "note": null,
         "forebet": {
-          "home": 278.0,
+          "home": 333.0,
           "draw": null,
-          "away": 200.0
+          "away": 250.0
         }
       },
       "ai": {
@@ -705,33 +767,33 @@
       },
       "scoring": {
         "pick": "1",
-        "prob": 64.0,
-        "ev": -0.116,
-        "edge": -8.4,
-        "sources": 6,
+        "prob": 73.0,
+        "ev": -0.103,
+        "edge": -8.3,
+        "sources": 2,
         "components": {
           "forebet": 0.67,
           "h2h": 1.0,
           "form": 0.6,
           "opponent": 0.4,
           "sofascore": 0.8,
-          "odds": 0.725
+          "odds": 0.813
         }
       },
-      "predictionGrade": "B",
+      "predictionGrade": "D",
       "dataQuality": {
-        "sources_available": 4,
-        "quality_score": 1.0,
-        "h2h_available": true,
-        "h2h_neutral": false,
+        "sources_available": 1,
+        "quality_score": 0.65,
+        "h2h_available": false,
+        "h2h_neutral": true,
         "forebet_available": true,
-        "sofascore_available": true,
-        "gemini_available": true,
+        "sofascore_available": false,
+        "gemini_available": false,
         "odds_available": true,
-        "form_available": true,
-        "h2h_count": 3,
-        "consensus_strength": "strong",
-        "market_model_gap": -8.464,
+        "form_available": false,
+        "h2h_count": 0,
+        "consensus_strength": "weak",
+        "market_model_gap": -8.301,
         "skip_reason": null
       },
       "sidesReversed": false,
