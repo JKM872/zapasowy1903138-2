@@ -7,7 +7,7 @@
 
 import { Suspense, useEffect, useState } from 'react'
 import Link from 'next/link'
-import { track } from '@vercel/analytics'
+import { trackFunnelEvent } from '@/lib/analytics'
 import { useSearchParams, useRouter } from 'next/navigation'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import {
@@ -208,8 +208,12 @@ function PricingContent() {
   const gradeAHit = gradeA?.hitRate != null ? `${gradeA.hitRate.toFixed(1)}%` : '62%+'
   const settledTotal = allTop?.settled ? `${allTop.settled.toLocaleString('en-GB')}+` : '700+'
 
+  useEffect(() => {
+    trackFunnelEvent('pricing_view', {}, 'pricing')
+  }, [])
+
   const handleSubscribe = async (plan: 'weekly' | 'monthly' | 'quarterly') => {
-    track('checkout_click', { plan, signedIn: Boolean(user) })
+    trackFunnelEvent('checkout_click', { plan, signedIn: Boolean(user) }, 'pricing')
     if (!user) {
       setAuthOpen(true)
       return
@@ -238,7 +242,7 @@ function PricingContent() {
   }
 
   const handleManage = async () => {
-    track('billing_portal_click')
+    trackFunnelEvent('billing_portal_click', {}, 'pricing')
     setLoadingPlan('portal')
     try {
       const { url } = await api.openBillingPortal()

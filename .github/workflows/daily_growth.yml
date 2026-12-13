@@ -52,7 +52,7 @@ jobs:
           cache: 'pip'
 
       - name: Install dependencies
-        run: pip install -q requests cryptography
+        run: pip install -q requests cryptography Pillow
 
       - name: Run daily growth broadcaster
         env:
@@ -90,3 +90,12 @@ jobs:
           if [ -f outputs/daily_social_pack.md ]; then
             cat outputs/daily_social_pack.md >> "$GITHUB_STEP_SUMMARY"
           fi
+
+      - name: Upload daily PNG share cards (X & TikTok/Shorts)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: picklypro-daily-share-cards
+          path: outputs/share_cards/*.png
+          retention-days: 7
+          if-no-files-found: ignore

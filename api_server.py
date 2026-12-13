@@ -3273,6 +3273,81 @@ def api_internal_newsletter_subscribers():
 
 
 # ============================================================================
+# Conversion Funnel Analytics (/api/analytics/event)
+# ============================================================================
+_FUNNEL_EVENTS = {
+    'pricing_view',
+    'checkout_click',
+    'billing_portal_click',
+    'paywall_cta_click',
+    'newsletter_submit',
+    'calculator_used',
+    'league_hub_click',
+}
+
+
+@app.route('/api/analytics/event', methods=['POST'])
+@optional_auth
+def api_analytics_event():
+    """Lightweight privacy-safe conversion funnel event collector (always 204)."""
+    from datetime import timezone as _tz
+
+    payload = request.get_json(silent=True) or {}
+    event_name = str(payload.get('event') or '').strip().lower()
+    if event_name not in _FUNNEL_EVENTS:
+        return '', 204
+
+    page_path = str(payload.get('pagePath') or '').strip()[:200] or None
+    source = str(payload.get('source') or '').strip()[:60] or None
+    raw_meta = payload.get('meta')
+    clean_meta = {}
+    if isinstance(raw_meta, dict):
+        for k, v in list(raw_meta.items())[:8]:
+            key = str(k).strip()[:40]
+            if not key:
+                continue
+            if isinstance(v, (bool, int, float)):
+                clean_meta[key] = v
+            elif isinstance(v, str):
+                clean_meta[key] = v.strip()[:120]
+
+    if SUPABASE_AVAILABLE and supabase is not None:
+        try:
+            supabase.record_funnel_event(
+                event_name=event_name,
+                page_path=page_path,
+                source=source,
+                meta=clean_meta,
+            )
+        except Exception:
+            pass
+    else:
+        store_path = app.config.get('FUNNEL_STORE_PATH')
+        if store_path:
+            try:
+                rows = []
+                if os.path.isfile(store_path):
+                    with open(store_path, 'r', encoding='utf-8') as fh:
+                        loaded = json.load(fh)
+                    if isinstance(loaded, list):
+                        rows = loaded
+                rows.append({
+                    'event_name': event_name,
+                    'page_path': page_path,
+                    'source': source,
+                    'meta': clean_meta,
+                    'created_at': datetime.now(_tz.utc).isoformat(),
+                })
+                os.makedirs(os.path.dirname(os.path.abspath(store_path)), exist_ok=True)
+                with open(store_path, 'w', encoding='utf-8') as fh:
+                    json.dump(rows, fh, ensure_ascii=False, indent=2)
+            except Exception:
+                pass
+
+    return '', 204
+
+
+# ============================================================================
 # Editorial Newsroom (/api/articles — Gemini 4 + Decision 1 + Nano Banana)
 # ============================================================================
 

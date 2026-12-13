@@ -1335,6 +1335,30 @@ class SupabaseManager:
             print(f"[ERROR] Error listing newsletter subscribers: {e}")
             return []
 
+    def record_funnel_event(
+        self,
+        event_name: str,
+        page_path: Optional[str] = None,
+        source: Optional[str] = None,
+        meta: Optional[Dict[str, Any]] = None,
+    ) -> bool:
+        """Record a lightweight conversion funnel event in public.funnel_events."""
+        clean_name = (event_name or '').strip()[:60]
+        if not clean_name:
+            return False
+        try:
+            self.client.table('funnel_events').insert({
+                'event_name': clean_name,
+                'page_path': (page_path or '').strip()[:200] or None,
+                'source': (source or '').strip()[:60] or None,
+                'meta': meta if isinstance(meta, dict) else {},
+                'created_at': datetime.now(timezone.utc).isoformat(),
+            }).execute()
+            return True
+        except Exception as e:
+            print(f"[ERROR] Error recording funnel event: {e}")
+            return False
+
 
 # ============================================================================
 # DATABASE SCHEMA (SQL)

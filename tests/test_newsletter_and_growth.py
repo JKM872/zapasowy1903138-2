@@ -171,3 +171,51 @@ def test_growth_builders_never_leak_pending_grade_a_and_avoid_banned_dashes():
     assert 'https://picklypro.com/analysis/2026-12-13-football-open-fc-vs-public-united' in html_body
     assert unsub_url in text_body
     assert unsub_url in html_body
+
+
+def test_funnel_analytics_endpoint_and_share_cards_and_editorial_archive(tmp_path, monkeypatch):
+    import json
+    from PIL import Image
+    from tools import editorial_agent
+
+    # 1. Editorial archive retention scaled >= 200 to prevent indexed article 404s
+    assert editorial_agent.MAX_STORED_ARTICLES >= 200
+
+    # 2. Funnel analytics endpoint persists valid events and ignores unknown ones
+    funnel_store = tmp_path / 'funnel_events.json'
+    monkeypatch.setattr(api_server, 'SUPABASE_AVAILABLE', False)
+    monkeypatch.setattr(api_server, 'supabase', None)
+    api_server.app.config['TESTING'] = True
+    api_server.app.config['FUNNEL_STORE_PATH'] = str(funnel_store)
+    with api_server.app.test_client() as client:
+        r1 = client.post(
+            '/api/analytics/event',
+            json={'event': 'calculator_used', 'pagePath': '/tools/no-vig-calculator', 'source': 'tools', 'meta': {'tool': 'no-vig-calculator'}},
+        )
+        assert r1.status_code == 204
+        r2 = client.post('/api/analytics/event', json={'event': 'unknown_spam_event'})
+        assert r2.status_code == 204
+
+    saved = json.loads(funnel_store.read_text(encoding='utf-8'))
+    assert len(saved) == 1
+    assert saved[0]['event_name'] == 'calculator_used'
+
+    # 3. Share card PNG generator creates valid 1200x675 and 1080x1920 PNGs
+    snapshot = {
+        'date': '2026-12-13',
+        'gradeA': {'settled': 224, 'hitRate': 68.3, 'roi': 9.4, 'profitUnits': 21.15},
+        'freePicks': [
+            {'match': 'Open FC vs Public United', 'pick': 'Over 2.5', 'odds': 1.85, 'grade': 'B', 'sport': 'Football', 'locked': False}
+        ],
+        'lockedGradeAToday': 4,
+    }
+    cards = dgb.generate_share_cards(snapshot, out_dir=tmp_path / 'cards')
+    assert len(cards) == 2
+    sizes = {}
+    for p in cards:
+        assert p.is_file() and p.stat().st_size > 2000
+        with Image.open(p) as im:
+            sizes[p.name] = im.size
+    assert sizes['daily_x_card.png'] == (1200, 675)
+    assert sizes['daily_story_card.png'] == (1080, 1920)
+

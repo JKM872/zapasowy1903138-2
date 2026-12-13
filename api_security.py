@@ -63,6 +63,7 @@ _NO_STORE_PREFIXES = (
     '/api/preferences',
     '/api/newsletter',
     '/api/internal/',
+    '/api/analytics',
 )
 
 # Always open for SEO bots (Googlebot/Bingbot), Stripe webhooks, and uptime checks

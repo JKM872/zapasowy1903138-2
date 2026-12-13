@@ -58,7 +58,7 @@ DROPPING_PATH = ROOT / 'outputs' / 'dropping_odds.json'
 LINEUPS_PATH = ROOT / 'outputs' / 'lineups_latest.json'
 RESULTS_DIR = ROOT / 'results'
 SITE_URL = (os.getenv('FRONTEND_URL', '') or 'https://picklypro.com').rstrip('/')
-MAX_STORED_ARTICLES = 48
+MAX_STORED_ARTICLES = 240
 
 # Free, 0-AI-token public sports RSS feeds for real breaking news & injury headlines
 _SPORTS_RSS_FEEDS: Dict[str, List[Tuple[str, str]]] = {
@@ -594,6 +594,10 @@ def collect_story_candidates(
             'premier league', 'champions', 'europa', 'la liga', 'laliga', 'bundesliga',
             'serie a', 'ligue 1', 'nba', 'nhl', 'euroleague', 'mlb', 'ekstraklasa', 'atp', 'wta',
         )) else 0
+        tier1_search_bonus = 10 if any(k in league_l for k in (
+            'nba', 'nhl', 'premier league', 'champions league', 'la liga', 'laliga',
+            'serie a', 'bundesliga', 'atp', 'wta',
+        )) else 0
         grade_bonus = 18 if d['grade'] == 'A' else (10 if d['grade'] == 'B' else 3)
         data_bonus = (
             (8 if (d.get('coverage') or {}).get('h2hN', 0) >= 2 else 0)
@@ -603,7 +607,7 @@ def collect_story_candidates(
             + (5 if d.get('fanVote') else 0)
             + min(15.0, float(d.get('edgePct') or 0.0))
         )
-        d['_preScore'] = round(major_bonus + grade_bonus + data_bonus, 2)
+        d['_preScore'] = round(major_bonus + tier1_search_bonus + grade_bonus + data_bonus, 2)
         out.append(d)
 
     out.sort(key=lambda x: -x['_preScore'])
@@ -1359,18 +1363,18 @@ def run_editorial_pipeline(
 
 def main(argv: Optional[List[str]] = None) -> int:
     ap = argparse.ArgumentParser(description='Pickly AI Editorial Agent (Gemini 4 + Decision 1 + Nano Banana 2.1)')
-    ap.add_argument('--limit', type=int, default=6, help='Number of daily articles to publish')
+    ap.add_argument('--limit', type=int, default=10, help='Number of daily articles to publish')
     ap.add_argument('--date', default='', help='Optional minimum date YYYY-MM-DD')
     ap.add_argument('--include-past', action='store_true', help='Allow past dates when no upcoming fixtures exist')
     ap.add_argument('--no-ai-image', action='store_true', help='Use local Pillow Matchday covers only')
     ap.add_argument('--no-rss', action='store_true', help='Skip live public sports RSS news fetch')
-    ap.add_argument('--max-tokens-budget', type=int, default=45000, help='Hard per-run token budget ceiling')
+    ap.add_argument('--max-tokens-budget', type=int, default=75000, help='Hard per-run token budget ceiling')
     ap.add_argument('--max-runtime-sec', type=int, default=480, help='Hard wall-clock deadline before deterministic fallback')
     ap.add_argument('--telegram', action='store_true', help='Post teasers linking to Pickly on Telegram')
     args = ap.parse_args(argv)
 
     st = run_editorial_pipeline(
-        limit=max(1, min(12, args.limit)),
+        limit=max(1, min(16, args.limit)),
         target_date=args.date.strip() or None,
         include_past=args.include_past,
         allow_ai_image=not args.no_ai_image,

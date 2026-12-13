@@ -4,6 +4,7 @@ import { useEffect, useState, type FormEvent } from 'react'
 import { CheckCircle2, Loader2, Mail } from 'lucide-react'
 import { toast } from 'sonner'
 import { subscribeNewsletter, type NewsletterSource } from '@/lib/api'
+import { trackFunnelEvent } from '@/lib/analytics'
 import { cn } from '@/lib/utils'
 
 const STORAGE_KEY = 'picklypro_newsletter_subscribed'
@@ -44,6 +45,7 @@ export function FreePickNewsletterBox({
     setSubmitting(true)
     try {
       const res = await subscribeNewsletter(clean, source, honeypot)
+      trackFunnelEvent('newsletter_submit', { source }, source)
       setSubscribed(true)
       setEmail('')
       try {

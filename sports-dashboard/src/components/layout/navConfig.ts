@@ -4,6 +4,7 @@
 import {
   BarChart3,
   BookOpen,
+  Calculator,
   CalendarDays,
   Layers,
   LayoutGrid,
@@ -52,6 +53,7 @@ export const NAV_GROUPS: NavGroup[] = [
     items: [
       { href: '/my-bets',    label: 'My Picks',       pageTitle: 'My Picks & Coupon Tracker', icon: Ticket },
       { href: '/stats',      label: 'Stats',          pageTitle: 'Performance & Statistics',  icon: BarChart3 },
+      { href: '/tools',      label: 'Calculators',    pageTitle: 'Free Betting Calculators',  icon: Calculator, badge: 'FREE' },
       { href: '/how-to-use', label: 'How to use',     pageTitle: 'How to Use PicklyPro',         icon: BookOpen },
     ],
   },
@@ -61,6 +63,10 @@ export const ALL_NAV_ITEMS: NavItem[] = NAV_GROUPS.flatMap((g) => g.items)
 
 const EXTRA_TITLES: Record<string, string> = {
   '/pricing': 'PicklyPro Plans',
+  '/tools': 'Free Betting Calculators',
+  '/compare': 'Compare Analytics Tools',
+  '/about': 'About PicklyPro',
+  '/contact': 'Contact PicklyPro',
   '/team': 'Team History & Form',
   '/leaderboard': 'Leaderboard',
   '/responsible-gambling': 'Responsible Gambling',

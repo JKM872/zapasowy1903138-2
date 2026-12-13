@@ -38,6 +38,9 @@ export function Footer() {
           <Link href="/analysis" className="transition-colors hover:text-foreground">
             Analysis
           </Link>
+          <Link href="/tools" className="transition-colors hover:text-foreground">
+            Calculators
+          </Link>
           <Link href="/how-to-use" className="transition-colors hover:text-foreground">
             How to use our picks
           </Link>

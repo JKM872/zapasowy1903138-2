@@ -12,13 +12,13 @@ on:
   workflow_dispatch:
     inputs:
       limit:
-        description: 'Number of articles to generate (default 6)'
+        description: 'Number of articles to generate (default 10)'
         required: false
-        default: '6'
+        default: '10'
       max_tokens_budget:
-        description: 'Hard per-run token budget ceiling (default 45000)'
+        description: 'Hard per-run token budget ceiling (default 75000)'
         required: false
-        default: '45000'
+        default: '75000'
       post_telegram:
         description: 'Post article teasers to Telegram channel'
         required: false
@@ -67,9 +67,9 @@ jobs:
           FRONTEND_URL: 'https://picklypro.com'
         run: |
           LIM="${{ github.event.inputs.limit }}"
-          [ -z "$LIM" ] && LIM="6"
+          [ -z "$LIM" ] && LIM="10"
           BUDGET="${{ github.event.inputs.max_tokens_budget }}"
-          [ -z "$BUDGET" ] && BUDGET="45000"
+          [ -z "$BUDGET" ] && BUDGET="75000"
           TG=""
           if [ "${{ github.event.inputs.post_telegram }}" != "false" ]; then
             TG="--telegram"

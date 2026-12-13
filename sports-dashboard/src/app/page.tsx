@@ -158,6 +158,26 @@ export default function HomePage() {
             <Link href="/sports/rugby" className="rounded border border-border/80 px-2 py-0.5 text-muted-foreground hover:text-foreground hover:bg-accent transition-colors">Rugby</Link>
             <Link href="/sports/mma" className="rounded border border-border/80 px-2 py-0.5 text-muted-foreground hover:text-foreground hover:bg-accent transition-colors">MMA</Link>
           </div>
+          <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
+            <span className="font-medium text-muted-foreground mr-1">Popular Leagues:</span>
+            <Link href="/leagues/nba" className="rounded border border-border/80 px-2 py-0.5 text-muted-foreground hover:text-foreground hover:bg-accent transition-colors">NBA</Link>
+            <Link href="/leagues/nhl" className="rounded border border-border/80 px-2 py-0.5 text-muted-foreground hover:text-foreground hover:bg-accent transition-colors">NHL</Link>
+            <Link href="/leagues/premier-league" className="rounded border border-border/80 px-2 py-0.5 text-muted-foreground hover:text-foreground hover:bg-accent transition-colors">Premier League</Link>
+            <Link href="/leagues/champions-league" className="rounded border border-border/80 px-2 py-0.5 text-muted-foreground hover:text-foreground hover:bg-accent transition-colors">Champions League</Link>
+            <Link href="/leagues/la-liga" className="rounded border border-border/80 px-2 py-0.5 text-muted-foreground hover:text-foreground hover:bg-accent transition-colors">La Liga</Link>
+            <Link href="/leagues/serie-a" className="rounded border border-border/80 px-2 py-0.5 text-muted-foreground hover:text-foreground hover:bg-accent transition-colors">Serie A</Link>
+            <Link href="/leagues/bundesliga" className="rounded border border-border/80 px-2 py-0.5 text-muted-foreground hover:text-foreground hover:bg-accent transition-colors">Bundesliga</Link>
+            <Link href="/leagues/atp-wta" className="rounded border border-border/80 px-2 py-0.5 text-muted-foreground hover:text-foreground hover:bg-accent transition-colors">ATP &amp; WTA</Link>
+          </div>
+          <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
+            <span className="font-medium text-muted-foreground mr-1">Free Calculators:</span>
+            <Link href="/tools" className="rounded border border-emerald-500/35 bg-emerald-500/10 px-2 py-0.5 font-medium text-emerald-500 hover:bg-emerald-500/20 transition-colors">All Tools</Link>
+            <Link href="/tools/odds-converter" className="rounded border border-border/80 px-2 py-0.5 text-muted-foreground hover:text-foreground hover:bg-accent transition-colors">Odds Converter</Link>
+            <Link href="/tools/no-vig-calculator" className="rounded border border-border/80 px-2 py-0.5 text-muted-foreground hover:text-foreground hover:bg-accent transition-colors">No-Vig Fair Odds</Link>
+            <Link href="/tools/ev-calculator" className="rounded border border-border/80 px-2 py-0.5 text-muted-foreground hover:text-foreground hover:bg-accent transition-colors">+EV Calculator</Link>
+            <Link href="/tools/kelly-calculator" className="rounded border border-border/80 px-2 py-0.5 text-muted-foreground hover:text-foreground hover:bg-accent transition-colors">Kelly Criterion</Link>
+            <Link href="/tools/clv-calculator" className="rounded border border-border/80 px-2 py-0.5 text-muted-foreground hover:text-foreground hover:bg-accent transition-colors">CLV Calculator</Link>
+          </div>
         </div>
         <script
           type="application/ld+json"

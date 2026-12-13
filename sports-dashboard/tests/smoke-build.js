@@ -42,6 +42,10 @@ const requiredFiles = [
   'about.html',
   'contact.html',
   'compare.html',
+  'tools.html',
+  'tools/odds-converter.html',
+  'leagues/nba.html',
+  'leagues/premier-league.html',
   '404.html',
 ]
 for (const file of requiredFiles) {

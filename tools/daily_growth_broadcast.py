@@ -22,6 +22,7 @@ import sys
 import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
+from email.mime.image import MIMEImage
 from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
 from pathlib import Path
@@ -34,6 +35,7 @@ if str(ROOT) not in sys.path:
 SITE_URL = 'https://picklypro.com'
 DEFAULT_API_BASE = 'https://pickly-67e87ed00f70.herokuapp.com'
 SOCIAL_PACK_PATH = ROOT / 'outputs' / 'daily_social_pack.md'
+SHARE_CARDS_DIR = ROOT / 'outputs' / 'share_cards'
 
 
 def _fmt_pct(val: Any, signed: bool = False) -> str:
@@ -645,8 +647,156 @@ def send_newsletter_batch(
     return sent
 
 
-def send_owner_social_pack_email(snapshot: Dict[str, Any]) -> bool:
-    """Send daily X, Reddit, and Shorts copy-paste pack to EMAIL_RECIPIENT."""
+def _load_card_font(size: int, bold: bool = False):
+    """Load a clean sans-serif TrueType font on Linux/Windows with safe fallback."""
+    from PIL import ImageFont
+
+    candidates = (
+        [
+            '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',
+            '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf',
+            'C:/Windows/Fonts/segoeui.ttf',
+            'C:/Windows/Fonts/arialbd.ttf',
+        ]
+        if bold
+        else [
+            '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf',
+            '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf',
+            'C:/Windows/Fonts/segoeui.ttf',
+            'C:/Windows/Fonts/arial.ttf',
+        ]
+    )
+    for fp in candidates:
+        try:
+            if os.path.isfile(fp):
+                return ImageFont.truetype(fp, size)
+        except OSError:
+            continue
+    return ImageFont.load_default()
+
+
+def generate_share_cards(
+    snapshot: Dict[str, Any],
+    out_dir: Path = SHARE_CARDS_DIR,
+) -> List[Path]:
+    """Generate paywall-safe PNG share cards for X/Reddit (1200x675) and Shorts/Reels (1080x1920)."""
+    try:
+        from PIL import Image, ImageDraw
+    except Exception as exc:
+        print(f'[WARN] Pillow unavailable, skipping share card generation: {exc}')
+        return []
+
+    snap = _sanitize_snapshot_for_public(snapshot)
+    ga = snap.get('gradeA') or {}
+    free_picks = snap.get('freePicks') or []
+    lead_free = free_picks[0] if free_picks else None
+    date_str = str(snap.get('date') or '')
+
+    roi_str = _fmt_pct(ga.get('roi'), signed=True)
+    hit_str = _fmt_pct(ga.get('hitRate'))
+    units_str = _fmt_units(ga.get('profitUnits'))
+    settled_n = int(ga.get('settled') or 0)
+    locked_a = int(snap.get('lockedGradeAToday') or 0)
+
+    out_dir.mkdir(parents=True, exist_ok=True)
+    created: List[Path] = []
+
+    # 1. Landscape X / Reddit / Telegram card (1200x675)
+    x_path = out_dir / 'daily_x_card.png'
+    img = Image.new('RGB', (1200, 675), (9, 13, 18))
+    draw = ImageDraw.Draw(img)
+    draw.rectangle([(0, 0), (1200, 10)], fill=(16, 185, 129))
+    draw.rounded_rectangle([(44, 42), (1156, 632)], radius=24, fill=(16, 22, 30), outline=(38, 52, 68), width=2)
+
+    f_tag = _load_card_font(22, bold=True)
+    f_title = _load_card_font(44, bold=True)
+    f_metric = _load_card_font(56, bold=True)
+    f_label = _load_card_font(20, bold=False)
+    f_body = _load_card_font(26, bold=True)
+    f_small = _load_card_font(20, bold=False)
+
+    draw.text((84, 78), f'PICKLYPRO AUDITED RECORD  |  {date_str}', fill=(52, 211, 153), font=f_tag)
+    draw.text((84, 120), 'Verified Grade A Public Track Record', fill=(248, 250, 252), font=f_title)
+
+    # 3 metric tiles
+    tiles = [
+        ('GRADE A ROI', roi_str, (52, 211, 153)),
+        ('HIT RATE', hit_str, (248, 250, 252)),
+        ('FLAT PROFIT', f'{units_str} ({settled_n})', (52, 211, 153)),
+    ]
+    for idx, (lbl, val, col) in enumerate(tiles):
+        x0 = 84 + idx * 352
+        draw.rounded_rectangle([(x0, 204), (x0 + 332, 344)], radius=16, fill=(10, 18, 26), outline=(16, 185, 129), width=2)
+        draw.text((x0 + 24, 224), lbl, fill=(148, 163, 184), font=f_label)
+        draw.text((x0 + 24, 260), val, fill=col, font=f_metric if idx < 2 else _load_card_font(40, bold=True))
+
+    # Free read strip
+    draw.rounded_rectangle([(84, 378), (1116, 520)], radius=16, fill=(13, 30, 26), outline=(16, 185, 129), width=1)
+    if lead_free:
+        draw.text((112, 398), f"TODAY'S FREE GRADE {lead_free.get('grade', 'B')} READ ({lead_free.get('sport', '')})", fill=(110, 231, 183), font=f_label)
+        match_line = f"{lead_free.get('match', '')}"[:54]
+        pick_line = f"Pick: {lead_free.get('pick', '')} @ {_fmt_odds(lead_free.get('odds'))}"
+        draw.text((112, 430), match_line, fill=(248, 250, 252), font=f_body)
+        draw.text((112, 470), pick_line, fill=(52, 211, 153), font=f_body)
+    else:
+        draw.text((112, 404), 'PRE-MATCH TIMESTAMPED SPORTS ANALYTICS', fill=(110, 231, 183), font=f_label)
+        draw.text((112, 444), f'{locked_a} Grade A selections queued today + free B/C board live now', fill=(248, 250, 252), font=f_body)
+
+    draw.text((84, 558), 'Audit every settled pick free: picklypro.com/top', fill=(226, 232, 240), font=f_body)
+    draw.text((84, 594), '18+ statistical analytics only. Not a bookmaker.', fill=(148, 163, 184), font=f_small)
+    img.save(x_path, format='PNG', optimize=True)
+    created.append(x_path)
+
+    # 2. Vertical TikTok / Shorts / Reels card (1080x1920)
+    story_path = out_dir / 'daily_story_card.png'
+    simg = Image.new('RGB', (1080, 1920), (9, 13, 18))
+    sdraw = ImageDraw.Draw(simg)
+    sdraw.rectangle([(0, 0), (1080, 16)], fill=(16, 185, 129))
+    sdraw.rounded_rectangle([(60, 120), (1020, 1800)], radius=36, fill=(16, 22, 30), outline=(38, 52, 68), width=3)
+
+    fs_tag = _load_card_font(30, bold=True)
+    fs_head = _load_card_font(62, bold=True)
+    fs_big = _load_card_font(84, bold=True)
+    fs_lbl = _load_card_font(28, bold=False)
+    fs_body = _load_card_font(36, bold=True)
+
+    sdraw.text((110, 185), f'PICKLYPRO  |  {date_str}', fill=(52, 211, 153), font=fs_tag)
+    sdraw.text((110, 250), 'Audited Grade A\nPublic Record', fill=(248, 250, 252), font=fs_head)
+
+    story_tiles = [
+        ('VERIFIED ROI', roi_str, (52, 211, 153)),
+        ('HIT RATE', hit_str, (248, 250, 252)),
+        ('SETTLED PROFIT', f'{units_str} ({settled_n} picks)', (52, 211, 153)),
+    ]
+    for idx, (lbl, val, col) in enumerate(story_tiles):
+        y0 = 460 + idx * 240
+        sdraw.rounded_rectangle([(110, y0), (970, y0 + 205)], radius=24, fill=(10, 18, 26), outline=(16, 185, 129), width=2)
+        sdraw.text((146, y0 + 28), lbl, fill=(148, 163, 184), font=fs_lbl)
+        sdraw.text((146, y0 + 78), val, fill=col, font=fs_big if idx < 2 else _load_card_font(56, bold=True))
+
+    sdraw.rounded_rectangle([(110, 1210), (970, 1500)], radius=24, fill=(13, 30, 26), outline=(16, 185, 129), width=2)
+    if lead_free:
+        sdraw.text((146, 1245), f"FREE GRADE {lead_free.get('grade', 'B')} READ TODAY", fill=(110, 231, 183), font=fs_lbl)
+        sdraw.text((146, 1305), str(lead_free.get('match', ''))[:34], fill=(248, 250, 252), font=fs_body)
+        sdraw.text((146, 1375), f"{lead_free.get('pick', '')} @ {_fmt_odds(lead_free.get('odds'))}", fill=(52, 211, 153), font=_load_card_font(44, bold=True))
+    else:
+        sdraw.text((146, 1265), 'LIVE PUBLIC ARCHIVE', fill=(110, 231, 183), font=fs_lbl)
+        sdraw.text((146, 1335), f'{locked_a} Grade A picks queued today', fill=(248, 250, 252), font=fs_body)
+
+    sdraw.text((110, 1590), 'Verify every pick free:', fill=(148, 163, 184), font=fs_lbl)
+    sdraw.text((110, 1640), 'picklypro.com/top', fill=(52, 211, 153), font=_load_card_font(50, bold=True))
+    sdraw.text((110, 1730), '18+ statistical analytics only. Not a bookmaker.', fill=(148, 163, 184), font=_load_card_font(24, bold=False))
+    simg.save(story_path, format='PNG', optimize=True)
+    created.append(story_path)
+
+    return created
+
+
+def send_owner_social_pack_email(
+    snapshot: Dict[str, Any],
+    card_paths: Optional[List[Path]] = None,
+) -> bool:
+    """Send daily X, Reddit, and Shorts copy-paste pack (with PNG share card) to EMAIL_RECIPIENT."""
     sender = (os.environ.get('EMAIL_SENDER') or '').strip()
     password = (os.environ.get('EMAIL_PASSWORD') or '').strip()
     recipient = (os.environ.get('EMAIL_RECIPIENT') or '').strip()
@@ -656,10 +806,21 @@ def send_owner_social_pack_email(snapshot: Dict[str, Any]) -> bool:
 
     subject, body = build_owner_social_pack(snapshot)
     host = _smtp_host_for_sender(sender)
-    msg = MIMEText(body, 'plain', 'utf-8')
+    msg = MIMEMultipart('mixed')
     msg['Subject'] = subject
     msg['From'] = f'PicklyPro Growth <{sender}>'
     msg['To'] = recipient
+    msg.attach(MIMEText(body, 'plain', 'utf-8'))
+
+    for cp in (card_paths or []):
+        try:
+            if cp.is_file() and cp.name == 'daily_x_card.png':
+                img_part = MIMEImage(cp.read_bytes(), _subtype='png')
+                img_part.add_header('Content-Disposition', 'attachment', filename=cp.name)
+                msg.attach(img_part)
+        except Exception as exc:
+            print(f'[WARN] Could not attach share card {cp}: {exc}')
+
     with smtplib.SMTP(host, 587, timeout=20) as smtp:
         smtp.starttls()
         smtp.login(sender, password)
@@ -710,6 +871,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     _, pack_md = build_owner_social_pack(snapshot)
     SOCIAL_PACK_PATH.parent.mkdir(parents=True, exist_ok=True)
     SOCIAL_PACK_PATH.write_text(pack_md, encoding='utf-8')
+    card_paths = generate_share_cards(snapshot)
 
     if args.dry_run:
         subj, txt, _ = build_newsletter_email(
@@ -724,6 +886,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         print('\n=== DRY RUN: TELEGRAM ===')
         print(tg)
         print(f'\n=== DRY RUN: SOCIAL PACK WRITTEN TO {SOCIAL_PACK_PATH} ===')
+        print(f'=== DRY RUN: SHARE CARDS GENERATED: {[str(p) for p in card_paths]} ===')
         return 0
 
     if args.send_newsletter:
@@ -736,7 +899,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         print(f'[OK] Telegram broadcast sent={ok_tg}')
 
     if args.send_social_pack:
-        ok_sp = send_owner_social_pack_email(snapshot)
+        ok_sp = send_owner_social_pack_email(snapshot, card_paths=card_paths)
         print(f'[OK] Owner social pack email sent={ok_sp}')
 
     return 0
