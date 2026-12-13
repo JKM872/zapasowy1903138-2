@@ -140,6 +140,7 @@ export default function HomePage() {
             <Link href="/analysis" className="rounded-md border border-border px-2.5 py-1 text-muted-foreground hover:text-foreground hover:bg-accent transition-colors">Match Analysis</Link>
             <Link href="/stats" className="rounded-md border border-border px-2.5 py-1 text-muted-foreground hover:text-foreground hover:bg-accent transition-colors">Public Stats</Link>
             <Link href="/about" className="rounded-md border border-border px-2.5 py-1 text-muted-foreground hover:text-foreground hover:bg-accent transition-colors">About</Link>
+            <Link href="/compare" className="rounded-md border border-border px-2.5 py-1 text-muted-foreground hover:text-foreground hover:bg-accent transition-colors">Compare Tools</Link>
             <Link href="/contact" className="rounded-md border border-border px-2.5 py-1 text-muted-foreground hover:text-foreground hover:bg-accent transition-colors">Contact</Link>
             <Link href="/pricing" className="rounded-md border border-emerald-500/40 bg-emerald-500/10 px-2.5 py-1 font-medium text-emerald-500 hover:bg-emerald-500/20 transition-colors">PicklyPro Pass</Link>
           </div>

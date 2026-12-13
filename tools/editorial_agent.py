@@ -726,10 +726,15 @@ def _build_data_driven_article(d: Dict[str, Any]) -> Dict[str, Any]:
     h2h_pct = cov.get('h2hPct')
     h2h_n = cov.get('h2hN') or 0
 
+    try:
+        short_date = datetime.strptime(str(d.get('date') or '')[:10], '%Y-%m-%d').strftime('%b %d').replace(' 0', ' ')
+    except Exception:
+        short_date = ''
+    date_tag = f" ({short_date})" if short_date else ""
     headline = (
-        f"{home} vs {away} Preview: {league} Form, H2H Line Trends and Key Numbers"
+        f"{home} vs {away} Prediction, Odds & Form Trends{date_tag}"
         if not comb_pct
-        else f"{home} vs {away}: {comb_pct:.0f}% Line Coverage Trend Sets Up {league} Value Spot"
+        else f"{home} vs {away} Prediction & Odds: {comb_pct:.0f}% Line Trend{date_tag}"
     )
     deck = (
         f"{home} host {away} in {league} ({d['date']}), with the {d.get('bookmaker', 'sharp').title()} "
@@ -909,7 +914,7 @@ def write_article(d: Dict[str, Any], *, use_google_search: bool = True) -> Dict[
         + "\nRemember: ZERO em-dashes and ZERO en-dashes anywhere.\n\n"
         "Return ONLY valid JSON with these exact keys:\n"
         "{\n"
-        '  "headline": "sharp SEO headline (55-88 chars)",\n'
+        '  "headline": "click-worthy SEO headline (55-72 chars) including both team names plus Prediction, Odds, or Picks",\n'
         '  "deck": "2-sentence journalistic lead",\n'
         '  "tacticalAngle": "3-7 word angle badge",\n'
         '  "keyTakeaways": ["3 to 4 crisp factual bullet strings"],\n'

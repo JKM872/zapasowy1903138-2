@@ -21,6 +21,7 @@ import {
   staticCoverUrl,
   type StaticArticle,
 } from '@/lib/staticArticles'
+import { ArticleProofStrip } from '@/components/analysis/ArticleProofStrip'
 
 export const dynamic = 'force-static'
 export const dynamicParams = false
@@ -33,10 +34,35 @@ export async function generateStaticParams(): Promise<Array<{ slug: string }>> {
   return getStaticArticles().map((article) => ({ slug: article.slug }))
 }
 
+const MONTHS_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+
+function formatShortDate(isoDate?: string): string {
+  if (!isoDate) return ''
+  const m = isoDate.match(/^(\d{4})-(\d{2})-(\d{2})/)
+  if (!m) return ''
+  const monthIdx = Number(m[2]) - 1
+  const day = Number(m[3])
+  if (monthIdx < 0 || monthIdx > 11 || !day) return ''
+  return `${MONTHS_SHORT[monthIdx]} ${day}`
+}
+
+function buildSeoTitle(article: StaticArticle): string {
+  const matchup = `${article.home} vs ${article.away}`.trim()
+  const shortDate = formatShortDate(article.date)
+  const dateSuffix = shortDate ? ` (${shortDate})` : ''
+  if (matchup.length <= 34) {
+    return `${matchup} Prediction, Odds & Picks${dateSuffix}`
+  }
+  return `${matchup} Prediction & Odds${dateSuffix}`
+}
+
 function buildArticleDescription(article: StaticArticle): string {
-  const base = (article.deck || `${article.home} vs ${article.away} preview in ${article.league}`).trim()
-  if (base.length <= 160) return base
-  return `${base.slice(0, 157)}...`
+  const sportLabel = getSeoSport(article.sport)?.name ?? article.sport
+  const shortDate = formatShortDate(article.date)
+  const datePart = shortDate ? `, ${shortDate}` : ''
+  const candidate = `${article.home} vs ${article.away} (${sportLabel}${datePart}) prediction, sharp odds, recent form, H2H trends, and PicklyPro model read.`
+  if (candidate.length <= 160) return candidate
+  return `${candidate.slice(0, 157)}...`
 }
 
 export async function generateMetadata({ params }: ArticlePageProps): Promise<Metadata> {
@@ -52,16 +78,18 @@ export async function generateMetadata({ params }: ArticlePageProps): Promise<Me
   const canonicalPath = `/analysis/${article.slug}`
   const canonicalUrl = `${SITE_ORIGIN}${canonicalPath}`
   const coverUrl = staticCoverUrl(article.slug, article.coverPath)
+  const seoTitle = buildSeoTitle(article)
   const description = buildArticleDescription(article)
   const sportLabel = getSeoSport(article.sport)?.name ?? article.sport
 
   return {
-    title: article.headline,
+    title: seoTitle,
     description,
     keywords: [
       `${article.home} vs ${article.away}`,
-      `${article.home} ${article.away} prediction`,
-      `${article.league} match preview`,
+      `${article.home} vs ${article.away} prediction`,
+      `${article.home} vs ${article.away} odds`,
+      `${article.league} picks`,
       `${sportLabel} analytics`,
       'PicklyPro match analysis',
     ],
@@ -69,18 +97,18 @@ export async function generateMetadata({ params }: ArticlePageProps): Promise<Me
     openGraph: {
       type: 'article',
       url: canonicalUrl,
-      title: article.headline,
+      title: `${seoTitle} | PicklyPro`,
       description,
       publishedTime: article.publishedAt,
       section: article.league,
       tags: [sportLabel, article.league, article.home, article.away],
       images: coverUrl
-        ? [{ url: coverUrl, width: 1200, height: 630, alt: article.headline }]
-        : [{ url: `${SITE_ORIGIN}/og-image.png`, width: 1200, height: 630, alt: article.headline }],
+        ? [{ url: coverUrl, width: 1200, height: 630, alt: seoTitle }]
+        : [{ url: `${SITE_ORIGIN}/og-image.png`, width: 1200, height: 630, alt: seoTitle }],
     },
     twitter: {
       card: 'summary_large_image',
-      title: article.headline,
+      title: `${seoTitle} | PicklyPro`,
       description,
       images: [coverUrl || `${SITE_ORIGIN}/og-image.png`],
     },
@@ -326,6 +354,9 @@ export default async function StaticAnalysisArticlePage({ params }: ArticlePageP
           </div>
         )}
       </header>
+
+      {/* Verified Grade A Proof & Conversion Strip */}
+      <ArticleProofStrip />
 
       {/* Key Metrics */}
       {article.keyMetrics && article.keyMetrics.length > 0 && (

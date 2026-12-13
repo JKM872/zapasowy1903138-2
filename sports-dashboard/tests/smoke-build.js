@@ -39,6 +39,9 @@ const requiredFiles = [
   'weekend.html',
   'how-to-use.html',
   'team.html',
+  'about.html',
+  'contact.html',
+  'compare.html',
   '404.html',
 ]
 for (const file of requiredFiles) {
@@ -88,11 +91,11 @@ for (const { pattern, name } of newMarkers) {
 
 // ── 3b. TOP honesty / staking UI (design K5, K8) ──
 section('TOP record, staking and disclaimer')
-const DISCLAIMER = /Pickly provides statistical analysis, not guarantees/
+const DISCLAIMER = /PicklyPro provides statistical analysis, not guarantees/
 assert(DISCLAIMER.test(indexHTML), 'Footer: risk disclaimer in index.html')
 assert(/href="\/how-to-use"/.test(indexHTML), 'Footer: link to /how-to-use')
 // Media (design K7): credits in the footer, no browser calls to TheSportsDB.
-assert(/Logos via/.test(indexHTML) && /Wikimedia Commons/.test(indexHTML), 'Footer: image credits')
+assert(/data-testid="media-credits"/.test(indexHTML) && /public sports media libraries/.test(indexHTML), 'Footer: image credits')
 assert(!/searchteams\.php/.test(content), 'No client-side TheSportsDB lookups')
 const topMarkers = [
   { pattern: /Closing line value/, name: 'ClvTile' },
@@ -103,7 +106,7 @@ const topMarkers = [
   { pattern: /bet below/, name: "Don't bet below line" },
   { pattern: /Line-ups unverified/, name: 'Line-ups label' },
   { pattern: /Price includes overtime/, name: 'Hockey OT note' },
-  { pattern: /Flat 1-unit record; withdrawn picks excluded; hockey priced 2-way incl\. OT/, name: 'Methodology line' },
+  { pattern: /Flat 1-unit record, withdrawn picks excluded, hockey priced 2-way incl\. OT/, name: 'Methodology line' },
 ]
 for (const { pattern, name } of topMarkers) {
   assert(pattern.test(allJS), `Contains: ${name}`)
@@ -128,7 +131,7 @@ for (const [pattern, name] of [
 section('Team history')
 const teamFile = path.join(OUT, 'team.html')
 const teamHTML = fs.existsSync(teamFile) ? fs.readFileSync(teamFile, 'utf-8') : ''
-assert(/Team history — Pickly/.test(teamHTML), '/team: title')
+assert(/Team History &amp; Form Stats \| PicklyPro/.test(teamHTML), '/team: title')
 for (const { pattern, name } of [
   { pattern: /\/api\/teams\//, name: 'TeamHistoryPanel fetches /api/teams/' },
   { pattern: /Our Top Picks on this team/, name: 'TeamHistoryPanel: our picks block' },

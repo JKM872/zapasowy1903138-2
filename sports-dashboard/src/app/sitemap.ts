@@ -16,6 +16,7 @@ const CORE_ROUTES: Array<{
   { path: '/weekend', changeFrequency: 'daily', priority: 0.8 },
   { path: '/analysis', changeFrequency: 'hourly', priority: 0.9 },
   { path: '/pricing', changeFrequency: 'monthly', priority: 0.9 },
+  { path: '/compare', changeFrequency: 'monthly', priority: 0.85 },
   { path: '/stats', changeFrequency: 'daily', priority: 0.7 },
   { path: '/leaderboard', changeFrequency: 'daily', priority: 0.6 },
   { path: '/about', changeFrequency: 'monthly', priority: 0.7 },

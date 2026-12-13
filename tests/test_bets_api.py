@@ -39,7 +39,7 @@ class TestCreateBet:
         assert 'Missing' in resp.get_json().get('error', '')
 
     def test_create_invalid_selection_returns_400(self, client, sample_bet):
-        sample_bet['bet_selection'] = 'HOME'
+        sample_bet['bet_selection'] = 'INVALID_MARKET_XYZ'
         resp = client.post(
             '/api/bets',
             data=json.dumps(sample_bet),
