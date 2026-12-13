@@ -15,6 +15,7 @@ import { CompactFilters } from '@/components/filters/CompactFilters'
 import { TopHero } from '@/components/home/TopHero'
 import { AnalysisBasket } from '@/components/basket/AnalysisBasket'
 import { OnboardingDialog } from '@/components/shared/OnboardingDialog'
+import { FreePickNewsletterBox } from '@/components/shared/FreePickNewsletterBox'
 import { useMatches, useLiveScores } from '@/hooks/useMatches'
 import { useBasketStore } from '@/store/basketStore'
 import type { Match } from '@/lib/types'
@@ -81,7 +82,8 @@ export default function HomePage() {
         )}
       </EventsShell>
 
-      <section aria-label="About PicklyPro sports analytics" className="mx-auto max-w-[1700px] px-3 pt-8 pb-2 sm:px-4">
+      <section aria-label="About PicklyPro sports analytics" className="mx-auto max-w-[1700px] px-3 pt-8 pb-2 sm:px-4 space-y-4">
+        <FreePickNewsletterBox source="home" compact />
         <div className="rounded-xl border border-border/70 bg-card/60 p-4 sm:p-6 space-y-5">
           <div className="space-y-2">
             <h1 className="text-lg font-bold tracking-tight text-foreground sm:text-xl">

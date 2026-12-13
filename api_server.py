@@ -3106,6 +3106,173 @@ def put_preferences():
 
 
 # ============================================================================
+# Newsletter Lead Capture (/api/newsletter/*)
+# ============================================================================
+_NEWSLETTER_EMAIL_RE = _re.compile(r'^[a-z0-9._%+\-]+@[a-z0-9.\-]+\.[a-z]{2,}$')
+_NEWSLETTER_SOURCES = {'article', 'compare', 'top', 'home', 'footer', 'web'}
+_NEWSLETTER_SUCCESS_MSG = 'Subscribed! Your first Daily Free Pick arrives tomorrow morning.'
+
+
+def _newsletter_local_path() -> str:
+    return str(app.config.get('NEWSLETTER_STORE_PATH') or os.path.join(RESULTS_DIR, 'newsletter_subscribers.json'))
+
+
+def _newsletter_local_load() -> list:
+    path = _newsletter_local_path()
+    if not os.path.isfile(path):
+        return []
+    try:
+        with open(path, 'r', encoding='utf-8') as fh:
+            data = json.load(fh)
+        return data if isinstance(data, list) else []
+    except Exception:
+        return []
+
+
+def _newsletter_local_save(rows: list) -> None:
+    path = _newsletter_local_path()
+    os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
+    tmp = path + '.tmp'
+    with open(tmp, 'w', encoding='utf-8') as fh:
+        json.dump(rows, fh, ensure_ascii=False, indent=2)
+    os.replace(tmp, path)
+
+
+def _newsletter_unsub_html(title: str, body: str) -> str:
+    return (
+        '<!doctype html><html lang="en"><head><meta charset="utf-8">'
+        '<meta name="viewport" content="width=device-width,initial-scale=1">'
+        f'<title>{title} | PicklyPro</title>'
+        '<style>body{margin:0;padding:32px 16px;background:#09090b;color:#f4f4f5;'
+        'font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif;}'
+        '.card{max-width:460px;margin:48px auto;padding:28px;border-radius:14px;'
+        'border:1px solid #27272a;background:#18181b;}'
+        'h1{margin:0 0 12px;font-size:20px;line-height:1.3;}'
+        'p{margin:0 0 20px;font-size:14px;line-height:1.6;color:#a1a1aa;}'
+        'a{display:inline-block;padding:10px 16px;border-radius:8px;background:#10b981;'
+        'color:#022c22;font-weight:600;font-size:13px;text-decoration:none;}</style>'
+        f'</head><body><div class="card"><h1>{title}</h1><p>{body}</p>'
+        '<a href="https://picklypro.com/">Return to PicklyPro</a></div></body></html>'
+    )
+
+
+@app.route('/api/newsletter/subscribe', methods=['POST'])
+@optional_auth
+def api_newsletter_subscribe():
+    """Subscribe an email address to the PicklyPro Daily Free Pick morning briefing."""
+    import secrets as _secrets
+    from datetime import timezone as _tz
+
+    payload = request.get_json(silent=True) or {}
+    if str(payload.get('website') or '').strip() or str(payload.get('company') or '').strip():
+        return jsonify({'ok': True, 'message': _NEWSLETTER_SUCCESS_MSG}), 200
+
+    email = str(payload.get('email') or '').strip().lower()
+    if len(email) < 5 or len(email) > 254 or not _NEWSLETTER_EMAIL_RE.match(email):
+        return jsonify({'error': 'Please enter a valid email address.'}), 400
+
+    raw_source = str(payload.get('source') or 'web').strip().lower()
+    source = raw_source if raw_source in _NEWSLETTER_SOURCES else 'web'
+    token = _secrets.token_urlsafe(24)
+
+    if SUPABASE_AVAILABLE and supabase is not None:
+        row = supabase.upsert_newsletter_subscriber(email, source, token)
+        if not row:
+            return jsonify({'error': 'Could not save your subscription right now. Please try again.'}), 500
+    else:
+        rows = _newsletter_local_load()
+        now_iso = datetime.now(_tz.utc).isoformat()
+        found = None
+        for r in rows:
+            if isinstance(r, dict) and str(r.get('email') or '').lower() == email:
+                found = r
+                break
+        if found is not None:
+            found['status'] = 'active'
+            found['unsubscribed_at'] = None
+            found['source'] = source
+        else:
+            rows.append({
+                'email': email,
+                'source': source,
+                'status': 'active',
+                'unsubscribe_token': token,
+                'created_at': now_iso,
+                'unsubscribed_at': None,
+            })
+        _newsletter_local_save(rows)
+
+    return jsonify({'ok': True, 'message': _NEWSLETTER_SUCCESS_MSG}), 200
+
+
+@app.route('/api/newsletter/unsubscribe', methods=['GET', 'POST'])
+def api_newsletter_unsubscribe():
+    """Unsubscribe a reader from the PicklyPro Daily Free Pick email in 1 click."""
+    from datetime import timezone as _tz
+
+    if request.method == 'POST':
+        payload = request.get_json(silent=True) or {}
+        token = str(payload.get('token') or request.args.get('token') or '').strip()
+    else:
+        token = str(request.args.get('token') or '').strip()
+
+    if len(token) < 16:
+        if request.method == 'POST':
+            return jsonify({'ok': False, 'error': 'Invalid unsubscribe token.'}), 400
+        html = _newsletter_unsub_html(
+            'Invalid unsubscribe link',
+            'This unsubscribe link is missing or expired. You can reply to any PicklyPro email to be removed manually.',
+        )
+        return app.response_class(html, status=400, mimetype='text/html; charset=utf-8')
+
+    updated = False
+    if SUPABASE_AVAILABLE and supabase is not None:
+        updated = supabase.unsubscribe_newsletter_by_token(token)
+    else:
+        rows = _newsletter_local_load()
+        now_iso = datetime.now(_tz.utc).isoformat()
+        for r in rows:
+            if isinstance(r, dict) and str(r.get('unsubscribe_token') or '') == token:
+                r['status'] = 'unsubscribed'
+                r['unsubscribed_at'] = now_iso
+                updated = True
+        if updated:
+            _newsletter_local_save(rows)
+
+    if request.method == 'POST':
+        return jsonify({'ok': True, 'unsubscribed': bool(updated)}), 200
+
+    html = _newsletter_unsub_html(
+        'You are unsubscribed',
+        'You have been removed from the PicklyPro Daily Free Pick morning email list. You can re-subscribe anytime on picklypro.com.',
+    )
+    return app.response_class(html, status=200, mimetype='text/html; charset=utf-8')
+
+
+@app.route('/api/internal/newsletter/subscribers', methods=['GET'])
+def api_internal_newsletter_subscribers():
+    """Protected internal endpoint returning active newsletter subscribers for the daily broadcaster."""
+    if not api_security.is_newsletter_internal_authorized():
+        return jsonify({'error': 'Forbidden'}), 403
+
+    if SUPABASE_AVAILABLE and supabase is not None:
+        rows = supabase.list_active_newsletter_subscribers(limit=2000)
+    else:
+        rows = [
+            {
+                'email': r.get('email'),
+                'unsubscribe_token': r.get('unsubscribe_token'),
+                'source': r.get('source'),
+                'created_at': r.get('created_at'),
+            }
+            for r in _newsletter_local_load()
+            if isinstance(r, dict) and r.get('status') == 'active'
+        ]
+
+    return jsonify({'count': len(rows), 'subscribers': rows}), 200
+
+
+# ============================================================================
 # Editorial Newsroom (/api/articles — Gemini 4 + Decision 1 + Nano Banana)
 # ============================================================================
 

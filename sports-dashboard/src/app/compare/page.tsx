@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ArrowRight, Check, Crown, Minus, ShieldCheck } from 'lucide-react'
 import { ArticleProofStrip } from '@/components/analysis/ArticleProofStrip'
+import { FreePickNewsletterBox } from '@/components/shared/FreePickNewsletterBox'
 
 export const dynamic = 'force-static'
 
@@ -240,6 +241,8 @@ export default function ComparePage() {
           ))}
         </div>
       </section>
+
+      <FreePickNewsletterBox source="compare" />
 
       <section className="rounded-xl border border-border/80 bg-muted/30 p-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="space-y-1">

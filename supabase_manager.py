@@ -1245,6 +1245,96 @@ class SupabaseManager:
                 'matches': [],
             }
 
+    # ========================================================================
+    # NEWSLETTER SUBSCRIBERS METHODS
+    # ========================================================================
+
+    def upsert_newsletter_subscriber(
+        self,
+        email: str,
+        source: str,
+        unsubscribe_token: str,
+    ) -> Optional[Dict[str, Any]]:
+        """Subscribe or reactivate an email address in public.newsletter_subscribers."""
+        clean_email = (email or '').strip().lower()
+        clean_source = (source or 'web').strip()[:40] or 'web'
+        if not clean_email or not unsubscribe_token:
+            return None
+        try:
+            existing = (
+                self.client.table('newsletter_subscribers')
+                .select('id,email,unsubscribe_token,status,source,created_at')
+                .eq('email', clean_email)
+                .limit(1)
+                .execute()
+            )
+            if existing.data:
+                row = cast(Dict[str, Any], existing.data[0])
+                upd = (
+                    self.client.table('newsletter_subscribers')
+                    .update({
+                        'status': 'active',
+                        'unsubscribed_at': None,
+                        'source': clean_source,
+                    })
+                    .eq('email', clean_email)
+                    .execute()
+                )
+                return cast(Dict[str, Any], upd.data[0]) if upd.data else row
+            now_iso = datetime.now(timezone.utc).isoformat()
+            ins = (
+                self.client.table('newsletter_subscribers')
+                .insert({
+                    'email': clean_email,
+                    'source': clean_source,
+                    'status': 'active',
+                    'unsubscribe_token': unsubscribe_token,
+                    'created_at': now_iso,
+                })
+                .execute()
+            )
+            return cast(Dict[str, Any], ins.data[0]) if ins.data else None
+        except Exception as e:
+            print(f"[ERROR] Error upserting newsletter subscriber: {e}")
+            return None
+
+    def unsubscribe_newsletter_by_token(self, token: str) -> bool:
+        """Mark a newsletter subscriber unsubscribed using their opaque token."""
+        clean_token = (token or '').strip()
+        if len(clean_token) < 16:
+            return False
+        try:
+            now_iso = datetime.now(timezone.utc).isoformat()
+            resp = (
+                self.client.table('newsletter_subscribers')
+                .update({
+                    'status': 'unsubscribed',
+                    'unsubscribed_at': now_iso,
+                })
+                .eq('unsubscribe_token', clean_token)
+                .execute()
+            )
+            return bool(resp.data)
+        except Exception as e:
+            print(f"[ERROR] Error unsubscribing newsletter token: {e}")
+            return False
+
+    def list_active_newsletter_subscribers(self, limit: int = 1000) -> List[Dict[str, Any]]:
+        """Return active newsletter subscribers ordered by signup time."""
+        try:
+            resp = (
+                self.client.table('newsletter_subscribers')
+                .select('email,unsubscribe_token,source,created_at')
+                .eq('status', 'active')
+                .order('created_at', desc=False)
+                .limit(limit)
+                .execute()
+            )
+            return cast(List[Dict[str, Any]], resp.data or [])
+        except Exception as e:
+            print(f"[ERROR] Error listing newsletter subscribers: {e}")
+            return []
+
 
 # ============================================================================
 # DATABASE SCHEMA (SQL)

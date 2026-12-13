@@ -1,0 +1,92 @@
+name: Daily Growth Broadcaster (Newsletter + Telegram + Social Pack)
+
+on:
+  schedule:
+    # 07:27 UTC (08:27 CET / 09:27 CEST) - staggered off minute 0/30, after morning scrapes
+    - cron: '27 7 * * *'
+  workflow_dispatch:
+    inputs:
+      send_newsletter:
+        description: 'Send Daily Free Pick email to active newsletter subscribers'
+        required: false
+        type: boolean
+        default: true
+      post_telegram:
+        description: 'Post morning public briefing to Telegram'
+        required: false
+        type: boolean
+        default: true
+      send_social_pack:
+        description: 'Email daily X, Reddit & Shorts copy-paste pack to owner'
+        required: false
+        type: boolean
+        default: true
+      dry_run:
+        description: 'Preview all outputs in logs without sending emails or Telegram'
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: daily-growth-broadcaster
+  cancel-in-progress: false
+
+jobs:
+  broadcast:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PYTHONUNBUFFERED: '1'
+      PYTHONIOENCODING: utf-8
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: pip install -q requests cryptography
+
+      - name: Run daily growth broadcaster
+        env:
+          EMAIL_SENDER: ${{ secrets.EMAIL_SENDER }}
+          EMAIL_PASSWORD: ${{ secrets.EMAIL_PASSWORD }}
+          EMAIL_RECIPIENT: ${{ secrets.EMAIL_RECIPIENT }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TELEGRAM_PUBLIC_CHANNEL_ID: ${{ secrets.TELEGRAM_PUBLIC_CHANNEL_ID }}
+          PICKLY_DATA_KEY: ${{ secrets.PICKLY_DATA_KEY }}
+          PICKLY_INTERNAL_KEY: ${{ secrets.PICKLY_INTERNAL_KEY }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          PICKLY_API_BASE: 'https://pickly-67e87ed00f70.herokuapp.com'
+        run: |
+          FLAGS=""
+          if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
+            FLAGS="--dry-run"
+          else
+            if [ "${{ github.event.inputs.send_newsletter }}" != "false" ]; then
+              FLAGS="$FLAGS --send-newsletter"
+            fi
+            if [ "${{ github.event.inputs.post_telegram }}" != "false" ]; then
+              FLAGS="$FLAGS --post-telegram"
+            fi
+            if [ "${{ github.event.inputs.send_social_pack }}" != "false" ]; then
+              FLAGS="$FLAGS --send-social-pack"
+            fi
+          fi
+          python -u tools/daily_growth_broadcast.py $FLAGS
+
+      - name: Publish daily copy-paste pack to step summary
+        if: always()
+        run: |
+          if [ -f outputs/daily_social_pack.md ]; then
+            cat outputs/daily_social_pack.md >> "$GITHUB_STEP_SUMMARY"
+          fi

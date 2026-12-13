@@ -22,6 +22,7 @@ import {
   type StaticArticle,
 } from '@/lib/staticArticles'
 import { ArticleProofStrip } from '@/components/analysis/ArticleProofStrip'
+import { FreePickNewsletterBox } from '@/components/shared/FreePickNewsletterBox'
 
 export const dynamic = 'force-static'
 export const dynamicParams = false
@@ -480,6 +481,9 @@ export default async function StaticAnalysisArticlePage({ params }: ArticlePageP
           </section>
         )}
       </article>
+
+      {/* Daily Free Pick Lead Capture */}
+      <FreePickNewsletterBox source="article" />
 
       {/* Explore Tools CTA */}
       <section className="rounded-xl border border-border bg-card p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">

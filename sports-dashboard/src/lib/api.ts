@@ -1254,3 +1254,25 @@ export interface ProofBarResponse {
 export async function getProofBar(): Promise<ProofBarResponse> {
   return fetchApi<ProofBarResponse>('/api/proof-bar', { auth: false })
 }
+
+// ---------------------------------------------------------------------------
+// Daily Free Pick Newsletter Lead Capture
+// ---------------------------------------------------------------------------
+export type NewsletterSource = 'article' | 'compare' | 'top' | 'home' | 'footer' | 'web'
+
+export interface NewsletterSubscribeResponse {
+  ok: boolean
+  message: string
+}
+
+export async function subscribeNewsletter(
+  email: string,
+  source: NewsletterSource = 'web',
+  honeypot: string = '',
+): Promise<NewsletterSubscribeResponse> {
+  return fetchApi<NewsletterSubscribeResponse>('/api/newsletter/subscribe', {
+    method: 'POST',
+    auth: false,
+    body: JSON.stringify({ email, source, website: honeypot }),
+  })
+}

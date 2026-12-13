@@ -18,6 +18,7 @@ import { SportIcon } from '@/components/shared/SportIcon'
 import { LocalTime } from '@/components/shared/LocalTime'
 import { GlassWall } from '@/components/shared/GlassWall'
 import { ProofBar } from '@/components/shared/ProofBar'
+import { FreePickNewsletterBox } from '@/components/shared/FreePickNewsletterBox'
 import { SeoMethodologySection } from '@/components/shared/SeoMethodologySection'
 import { useOddsFormat } from '@/store/oddsFormatStore'
 import {
@@ -644,6 +645,8 @@ export default function TopPage() {
           )}
         </>
       )}
+
+      <FreePickNewsletterBox source="top" compact />
 
       <SeoMethodologySection
         title="How PicklyPro Top Picks & Grade Tiers Work"

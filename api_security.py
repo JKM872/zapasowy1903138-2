@@ -61,6 +61,8 @@ _NO_STORE_PREFIXES = (
     '/api/checkout',
     '/api/billing-portal',
     '/api/preferences',
+    '/api/newsletter',
+    '/api/internal/',
 )
 
 # Always open for SEO bots (Googlebot/Bingbot), Stripe webhooks, and uptime checks
@@ -105,6 +107,20 @@ def _is_internal_authorized() -> bool:
     if not provided or len(provided) != len(expected):
         return False
     # Constant-time comparison
+    import hmac
+    return hmac.compare_digest(provided, expected)
+
+
+def is_newsletter_internal_authorized() -> bool:
+    """Authorize internal newsletter subscriber reads via X-Pickly-Internal-Key or X-Pickly-Data-Key."""
+    if _is_internal_authorized():
+        return True
+    expected = (os.environ.get('PICKLY_DATA_KEY') or '').strip()
+    if not expected:
+        return False
+    provided = (request.headers.get('X-Pickly-Data-Key') or '').strip()
+    if not provided or len(provided) != len(expected):
+        return False
     import hmac
     return hmac.compare_digest(provided, expected)
 
@@ -211,6 +227,8 @@ def install_security(app: Flask) -> None:
         if is_exempt_endpoint(path):
             return None
         if _is_internal_authorized():
+            return None
+        if path.startswith('/api/internal/newsletter') and is_newsletter_internal_authorized():
             return None
 
         ip = get_client_ip()
