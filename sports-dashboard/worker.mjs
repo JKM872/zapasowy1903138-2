@@ -577,6 +577,11 @@ export default {
       return Response.redirect(target, 301)
     }
 
+    // 1b. Retired Weekend Slip -> Top Picks 301 redirect
+    if (url.pathname === '/weekend' || url.pathname === '/weekend/' || url.pathname === '/weekend.html') {
+      return Response.redirect(`${SITE_ORIGIN}/top`, 301)
+    }
+
     // 2. Public read-only Streamable HTTP MCP Server
     if (url.pathname === '/mcp' || url.pathname === '/mcp/') {
       return handleMcpRequest(request)

@@ -138,7 +138,6 @@ export default function HomePage() {
             <Link href="/totals" className="rounded-md border border-border px-2.5 py-1 text-muted-foreground hover:text-foreground hover:bg-accent transition-colors">Lines &amp; Totals</Link>
             <Link href="/dropping-odds" className="rounded-md border border-border px-2.5 py-1 text-muted-foreground hover:text-foreground hover:bg-accent transition-colors">Dropping Odds</Link>
             <Link href="/fan-favourites" className="rounded-md border border-border px-2.5 py-1 text-muted-foreground hover:text-foreground hover:bg-accent transition-colors">Fan Favourites</Link>
-            <Link href="/weekend" className="rounded-md border border-border px-2.5 py-1 text-muted-foreground hover:text-foreground hover:bg-accent transition-colors">Weekend Slip</Link>
             <Link href="/analysis" className="rounded-md border border-border px-2.5 py-1 text-muted-foreground hover:text-foreground hover:bg-accent transition-colors">Match Analysis</Link>
             <Link href="/stats" className="rounded-md border border-border px-2.5 py-1 text-muted-foreground hover:text-foreground hover:bg-accent transition-colors">Public Stats</Link>
             <Link href="/about" className="rounded-md border border-border px-2.5 py-1 text-muted-foreground hover:text-foreground hover:bg-accent transition-colors">About</Link>

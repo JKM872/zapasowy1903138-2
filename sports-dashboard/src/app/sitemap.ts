@@ -15,7 +15,6 @@ const CORE_ROUTES: Array<{
   { path: '/totals', changeFrequency: 'hourly', priority: 0.9 },
   { path: '/dropping-odds', changeFrequency: 'hourly', priority: 0.8 },
   { path: '/fan-favourites', changeFrequency: 'hourly', priority: 0.8 },
-  { path: '/weekend', changeFrequency: 'daily', priority: 0.8 },
   { path: '/analysis', changeFrequency: 'hourly', priority: 0.9 },
   { path: '/pricing', changeFrequency: 'monthly', priority: 0.9 },
   { path: '/compare', changeFrequency: 'monthly', priority: 0.85 },

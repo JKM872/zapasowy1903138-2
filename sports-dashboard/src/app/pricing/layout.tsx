@@ -29,7 +29,7 @@ const PRICING_FAQ_JSONLD = {
       name: 'What unlocks immediately after payment?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Within seconds of completing checkout, your account unlocks all live Grade A picks on Top Picks and Lines & Totals, full 10-match and H2H line-coverage tables, live Smart Money Dropping Odds alerts, full AI Decision Manager reasoning, and the Weekend Slip.',
+        text: 'Within seconds of completing checkout, your account unlocks all live Grade A picks on Top Picks and Lines & Totals, full 10-match and H2H line-coverage tables, live Smart Money Dropping Odds alerts, and full AI Decision Manager reasoning.',
       },
     },
     {

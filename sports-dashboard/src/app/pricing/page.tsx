@@ -71,7 +71,7 @@ const WEEKLY_FEATURES = [
   'Full 10-match & H2H line-coverage tables',
   'Live 3h Smart Money Dropping Odds (≥10%)',
   'Full AI Decision Manager reasoning & trap risk',
-  'Weekend Slip & quarter-Kelly stake sizing',
+  'Quarter-Kelly stake sizing & floor odds',
   'Flexible weekend trial, cancel in 1 click',
 ]
 
@@ -99,7 +99,7 @@ const COMPARISON_ROWS: { feature: string; free: string; pro: string; proHighligh
   { feature: 'Dropping Odds & Smart Money (≥10% drops)', free: 'Standard drops & history', pro: 'Live 3h Smart Money alerts + PicklyPro overlap', proHighlight: true },
   { feature: 'AI Decision Manager (Deep Analysis)', free: 'Headline verdict preview', pro: 'Full reasoning, trap-risk & conviction score', proHighlight: true },
   { feature: 'Saved Matches (Watchlist) & My Picks', free: 'Included + auto-settlement', pro: 'Unlimited + full coupon ROI analytics' },
-  { feature: 'Weekend Slip & Fan Favourites', free: 'Public settled archive', pro: 'Live weekend coupon before kick-off', proHighlight: true },
+  { feature: 'Fan Favourites & Consensus Board', free: 'Public board & settled archive', pro: 'Full consensus + Grade A signals', proHighlight: true },
   { feature: 'AI Newsroom match previews (/analysis)', free: '100% Free', pro: '100% Free + unlocked Grade A boxes' },
 ]
 
@@ -114,7 +114,7 @@ const FAQ_ITEMS = [
   },
   {
     q: 'What unlocks immediately after payment?',
-    a: 'Within seconds of completing checkout, your account unlocks all live Grade A picks on Top Picks and Lines & Totals, full 10-match + H2H line-coverage tables, live Smart Money Dropping Odds alerts, full AI Decision Manager reasoning, and the Weekend Slip.',
+    a: 'Within seconds of completing checkout, your account unlocks all live Grade A picks on Top Picks and Lines & Totals, full 10-match + H2H line-coverage tables, live Smart Money Dropping Odds alerts, and full AI Decision Manager reasoning.',
   },
   {
     q: 'Why a 3-Month Season Pass instead of a 12-month lock-in?',
@@ -329,7 +329,7 @@ function PricingContent() {
                   </span>
                 </div>
                 <p className="text-xs text-muted-foreground">
-                  All Grade A picks, Smart Money alerts, full 10-match tables, and Weekend Slips are unlocked
+                  All Grade A picks, Smart Money alerts, and full 10-match tables are unlocked
                   {currentPeriodEnd ? ` · renews ${new Date(currentPeriodEnd).toLocaleDateString('en-GB')}` : ''}.
                 </p>
               </div>

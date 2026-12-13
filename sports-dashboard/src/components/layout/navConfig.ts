@@ -5,7 +5,6 @@ import {
   BarChart3,
   BookOpen,
   Calculator,
-  CalendarDays,
   Layers,
   LayoutGrid,
   Newspaper,
@@ -45,7 +44,6 @@ export const NAV_GROUPS: NavGroup[] = [
     items: [
       { href: '/dropping-odds',  label: 'Dropping Odds',  pageTitle: 'Dropping Odds & Smart Money', icon: TrendingDown, liveDot: true },
       { href: '/fan-favourites', label: 'Fan Favourites', pageTitle: 'Fan Favourites',              icon: Users },
-      { href: '/weekend',        label: 'Weekend Slip',   pageTitle: 'Weekend Slip',                icon: CalendarDays },
     ],
   },
   {
