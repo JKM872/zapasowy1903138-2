@@ -1,21 +1,21 @@
 {
- "generatedAt": "2026-12-07T13:08:07Z",
+ "generatedAt": "2026-12-14T18:59:31Z",
  "rulesFallback": null,
  "tuning": {
   "start": "2026-09-12",
-  "end": "2026-11-20",
-  "halfSplit": "2026-10-31",
-  "n": 7164
+  "end": "2026-11-27",
+  "halfSplit": "2026-11-04",
+  "n": 8629
  },
  "holdout": {
-  "start": "2026-11-21",
-  "end": "2026-12-06",
-  "days": 16
+  "start": "2026-11-28",
+  "end": "2026-12-14",
+  "days": 17
  },
  "decisions": {
-  "exclude": 83,
-  "inherit": 58,
-  "allow": 8
+  "exclude": 93,
+  "inherit": 53,
+  "allow": 4
  },
  "gateMode": "shadow",
  "enforcement": {
@@ -73,15 +73,15 @@
   "candidates": {
    "twoWay": {
     "before": {
-     "n": 3357,
-     "hit": 56.0,
-     "roiRaw": -6.2,
-     "roi5": -8.1,
-     "maxDD": 284.86,
-     "perDay": 209.8,
+     "n": 3012,
+     "hit": 57.8,
+     "roiRaw": -4.1,
+     "roi5": -6.0,
+     "maxDD": 193.19,
+     "perDay": 177.2,
      "ci95": [
-      -10.7,
-      -5.3
+      -9.1,
+      -3.0
      ]
     },
     "after": {
@@ -96,12 +96,12 @@
     "perSport": {
      "baseball": {
       "before": {
-       "n": 16,
-       "hit": 37.5,
-       "roiRaw": -39.2,
-       "roi5": -40.3,
-       "maxDD": 6.45,
-       "perDay": 1.0
+       "n": 22,
+       "hit": 54.5,
+       "roiRaw": -11.1,
+       "roi5": -12.9,
+       "maxDD": 4.19,
+       "perDay": 1.3
       },
       "after": {
        "n": 0,
@@ -115,12 +115,12 @@
      },
      "basketball": {
       "before": {
-       "n": 621,
-       "hit": 63.8,
-       "roiRaw": -2.0,
-       "roi5": -3.7,
-       "maxDD": 42.02,
-       "perDay": 38.8
+       "n": 673,
+       "hit": 66.9,
+       "roiRaw": 2.7,
+       "roi5": 0.9,
+       "maxDD": 19.55,
+       "perDay": 39.6
       },
       "after": {
        "n": 0,
@@ -134,12 +134,12 @@
      },
      "football": {
       "before": {
-       "n": 1675,
-       "hit": 51.0,
-       "roiRaw": -6.1,
-       "roi5": -8.3,
-       "maxDD": 145.21,
-       "perDay": 104.7
+       "n": 1380,
+       "hit": 50.8,
+       "roiRaw": -6.6,
+       "roi5": -8.7,
+       "maxDD": 131.3,
+       "perDay": 81.2
       },
       "after": {
        "n": 0,
@@ -153,12 +153,12 @@
      },
      "handball": {
       "before": {
-       "n": 100,
-       "hit": 52.0,
-       "roiRaw": -12.4,
-       "roi5": -14.1,
-       "maxDD": 17.18,
-       "perDay": 6.2
+       "n": 116,
+       "hit": 55.2,
+       "roiRaw": -7.7,
+       "roi5": -9.6,
+       "maxDD": 15.0,
+       "perDay": 6.8
       },
       "after": {
        "n": 0,
@@ -172,12 +172,12 @@
      },
      "hockey": {
       "before": {
-       "n": 564,
-       "hit": 58.3,
-       "roiRaw": -11.2,
-       "roi5": -12.7,
-       "maxDD": 75.25,
-       "perDay": 35.2
+       "n": 488,
+       "hit": 61.1,
+       "roiRaw": -7.3,
+       "roi5": -8.8,
+       "maxDD": 50.14,
+       "perDay": 28.7
       },
       "after": {
        "n": 0,
@@ -191,12 +191,12 @@
      },
      "rugby": {
       "before": {
-       "n": 20,
-       "hit": 70.0,
-       "roiRaw": 4.7,
-       "roi5": 3.0,
-       "maxDD": 2.59,
-       "perDay": 1.2
+       "n": 19,
+       "hit": 63.2,
+       "roiRaw": -6.6,
+       "roi5": -8.2,
+       "maxDD": 4.57,
+       "perDay": 1.1
       },
       "after": {
        "n": 0,
@@ -210,12 +210,12 @@
      },
      "tennis": {
       "before": {
-       "n": 119,
-       "hit": 61.3,
-       "roiRaw": -5.8,
-       "roi5": -7.4,
-       "maxDD": 17.42,
-       "perDay": 7.4
+       "n": 85,
+       "hit": 63.5,
+       "roiRaw": -1.2,
+       "roi5": -2.9,
+       "maxDD": 6.83,
+       "perDay": 5.0
       },
       "after": {
        "n": 0,
@@ -229,12 +229,12 @@
      },
      "volleyball": {
       "before": {
-       "n": 242,
-       "hit": 64.9,
-       "roiRaw": -1.8,
-       "roi5": -3.5,
-       "maxDD": 15.07,
-       "perDay": 15.1
+       "n": 229,
+       "hit": 65.5,
+       "roiRaw": -1.1,
+       "roi5": -2.8,
+       "maxDD": 9.51,
+       "perDay": 13.5
       },
       "after": {
        "n": 0,
@@ -248,26 +248,26 @@
      }
     },
     "applied": {
-     "n": 2714,
-     "hit": 53.9,
-     "roiRaw": -7.0,
-     "roi5": -8.9,
-     "maxDD": 250.88,
-     "perDay": 169.6,
+     "n": 2337,
+     "hit": 55.0,
+     "roiRaw": -5.7,
+     "roi5": -7.7,
+     "maxDD": 191.92,
+     "perDay": 137.5,
      "ci95": [
-      -12.2,
-      -5.7
+      -11.0,
+      -4.2
      ]
     }
    },
    "asStored": {
     "before": {
-     "n": 3357,
-     "hit": 56.0,
-     "roiRaw": -2.2,
-     "roi5": -4.3,
-     "maxDD": 170.16,
-     "perDay": 209.8
+     "n": 3012,
+     "hit": 57.8,
+     "roiRaw": -0.1,
+     "roi5": -2.2,
+     "maxDD": 87.24,
+     "perDay": 177.2
     },
     "after": {
      "n": 0,
@@ -281,12 +281,12 @@
     "perSport": {
      "baseball": {
       "before": {
-       "n": 16,
-       "hit": 37.5,
-       "roiRaw": -35.2,
-       "roi5": -36.6,
-       "maxDD": 5.86,
-       "perDay": 1.0
+       "n": 22,
+       "hit": 54.5,
+       "roiRaw": -6.5,
+       "roi5": -8.5,
+       "maxDD": 3.74,
+       "perDay": 1.3
       },
       "after": {
        "n": 0,
@@ -300,12 +300,12 @@
      },
      "basketball": {
       "before": {
-       "n": 621,
-       "hit": 63.8,
-       "roiRaw": -2.0,
-       "roi5": -3.7,
-       "maxDD": 42.02,
-       "perDay": 38.8
+       "n": 673,
+       "hit": 66.9,
+       "roiRaw": 2.7,
+       "roi5": 0.9,
+       "maxDD": 19.55,
+       "perDay": 39.6
       },
       "after": {
        "n": 0,
@@ -319,12 +319,12 @@
      },
      "football": {
       "before": {
-       "n": 1675,
-       "hit": 51.0,
-       "roiRaw": -6.1,
-       "roi5": -8.3,
-       "maxDD": 145.21,
-       "perDay": 104.7
+       "n": 1380,
+       "hit": 50.8,
+       "roiRaw": -6.6,
+       "roi5": -8.7,
+       "maxDD": 131.3,
+       "perDay": 81.2
       },
       "after": {
        "n": 0,
@@ -338,12 +338,12 @@
      },
      "handball": {
       "before": {
-       "n": 100,
-       "hit": 52.0,
-       "roiRaw": -12.4,
-       "roi5": -14.1,
-       "maxDD": 17.18,
-       "perDay": 6.2
+       "n": 116,
+       "hit": 55.2,
+       "roiRaw": -7.7,
+       "roi5": -9.6,
+       "maxDD": 15.0,
+       "perDay": 6.8
       },
       "after": {
        "n": 0,
@@ -357,12 +357,12 @@
      },
      "hockey": {
       "before": {
-       "n": 564,
-       "hit": 58.3,
-       "roiRaw": 12.3,
-       "roi5": 9.6,
-       "maxDD": 13.42,
-       "perDay": 35.2
+       "n": 488,
+       "hit": 61.1,
+       "roiRaw": 17.6,
+       "roi5": 14.8,
+       "maxDD": 8.27,
+       "perDay": 28.7
       },
       "after": {
        "n": 0,
@@ -376,12 +376,12 @@
      },
      "rugby": {
       "before": {
-       "n": 20,
-       "hit": 70.0,
-       "roiRaw": 4.7,
-       "roi5": 3.0,
-       "maxDD": 2.59,
-       "perDay": 1.2
+       "n": 19,
+       "hit": 63.2,
+       "roiRaw": -6.6,
+       "roi5": -8.2,
+       "maxDD": 4.57,
+       "perDay": 1.1
       },
       "after": {
        "n": 0,
@@ -395,12 +395,12 @@
      },
      "tennis": {
       "before": {
-       "n": 119,
-       "hit": 61.3,
-       "roiRaw": -5.8,
-       "roi5": -7.4,
-       "maxDD": 17.42,
-       "perDay": 7.4
+       "n": 85,
+       "hit": 63.5,
+       "roiRaw": -1.2,
+       "roi5": -2.9,
+       "maxDD": 6.83,
+       "perDay": 5.0
       },
       "after": {
        "n": 0,
@@ -414,12 +414,12 @@
      },
      "volleyball": {
       "before": {
-       "n": 242,
-       "hit": 64.9,
-       "roiRaw": -1.8,
-       "roi5": -3.5,
-       "maxDD": 15.07,
-       "perDay": 15.1
+       "n": 229,
+       "hit": 65.5,
+       "roiRaw": -1.1,
+       "roi5": -2.8,
+       "maxDD": 9.51,
+       "perDay": 13.5
       },
       "after": {
        "n": 0,
@@ -437,15 +437,15 @@
   "topReplay": {
    "twoWay": {
     "before": {
-     "n": 440,
-     "hit": 70.5,
-     "roiRaw": 10.0,
-     "roi5": 8.0,
-     "maxDD": 25.5,
-     "perDay": 27.5,
+     "n": 445,
+     "hit": 79.3,
+     "roiRaw": 23.1,
+     "roi5": 20.9,
+     "maxDD": 10.75,
+     "perDay": 26.2,
      "ci95": [
-      1.9,
-      14.9
+      14.9,
+      27.0
      ]
     },
     "after": {
@@ -460,12 +460,12 @@
     "perSport": {
      "baseball": {
       "before": {
-       "n": 3,
-       "hit": 33.3,
-       "roiRaw": -53.5,
-       "roi5": -54.2,
+       "n": 7,
+       "hit": 71.4,
+       "roiRaw": 7.5,
+       "roi5": 5.7,
        "maxDD": 1.63,
-       "perDay": 0.2
+       "perDay": 0.4
       },
       "after": {
        "n": 0,
@@ -479,12 +479,12 @@
      },
      "basketball": {
       "before": {
-       "n": 157,
-       "hit": 74.5,
-       "roiRaw": 13.5,
-       "roi5": 11.6,
-       "maxDD": 9.87,
-       "perDay": 9.8
+       "n": 168,
+       "hit": 87.5,
+       "roiRaw": 32.8,
+       "roi5": 30.5,
+       "maxDD": 3.46,
+       "perDay": 9.9
       },
       "after": {
        "n": 0,
@@ -498,12 +498,12 @@
      },
      "football": {
       "before": {
-       "n": 65,
-       "hit": 40.0,
-       "roiRaw": -15.9,
-       "roi5": -18.1,
-       "maxDD": 16.56,
-       "perDay": 4.1
+       "n": 59,
+       "hit": 42.4,
+       "roiRaw": -9.3,
+       "roi5": -11.7,
+       "maxDD": 11.63,
+       "perDay": 3.5
       },
       "after": {
        "n": 0,
@@ -517,12 +517,12 @@
      },
      "handball": {
       "before": {
-       "n": 14,
-       "hit": 57.1,
-       "roiRaw": -7.1,
-       "roi5": -8.9,
-       "maxDD": 6.0,
-       "perDay": 0.9
+       "n": 19,
+       "hit": 84.2,
+       "roiRaw": 37.3,
+       "roi5": 34.7,
+       "maxDD": 3.0,
+       "perDay": 1.1
       },
       "after": {
        "n": 0,
@@ -536,12 +536,12 @@
      },
      "hockey": {
       "before": {
-       "n": 109,
-       "hit": 78.0,
-       "roiRaw": 16.3,
-       "roi5": 14.3,
+       "n": 98,
+       "hit": 82.7,
+       "roiRaw": 22.2,
+       "roi5": 20.2,
        "maxDD": 3.56,
-       "perDay": 6.8
+       "perDay": 5.8
       },
       "after": {
        "n": 0,
@@ -555,12 +555,12 @@
      },
      "rugby": {
       "before": {
-       "n": 3,
+       "n": 2,
        "hit": 100.0,
-       "roiRaw": 54.3,
-       "roi5": 51.6,
+       "roiRaw": 41.4,
+       "roi5": 39.3,
        "maxDD": 0.0,
-       "perDay": 0.2
+       "perDay": 0.1
       },
       "after": {
        "n": 0,
@@ -574,12 +574,12 @@
      },
      "tennis": {
       "before": {
-       "n": 40,
-       "hit": 80.0,
-       "roiRaw": 24.0,
-       "roi5": 21.8,
-       "maxDD": 2.88,
-       "perDay": 2.5
+       "n": 26,
+       "hit": 88.5,
+       "roiRaw": 35.9,
+       "roi5": 33.6,
+       "maxDD": 1.53,
+       "perDay": 1.5
       },
       "after": {
        "n": 0,
@@ -593,12 +593,12 @@
      },
      "volleyball": {
       "before": {
-       "n": 49,
-       "hit": 77.6,
-       "roiRaw": 13.7,
-       "roi5": 11.9,
-       "maxDD": 2.66,
-       "perDay": 3.1
+       "n": 66,
+       "hit": 81.8,
+       "roiRaw": 21.0,
+       "roi5": 19.0,
+       "maxDD": 3.0,
+       "perDay": 3.9
       },
       "after": {
        "n": 0,
@@ -612,26 +612,26 @@
      }
     },
     "applied": {
-     "n": 261,
-     "hit": 66.3,
-     "roiRaw": 6.7,
-     "roi5": 4.6,
-     "maxDD": 23.01,
-     "perDay": 16.3,
+     "n": 265,
+     "hit": 73.6,
+     "roiRaw": 17.7,
+     "roi5": 15.5,
+     "maxDD": 9.84,
+     "perDay": 15.6,
      "ci95": [
-      -5.3,
-      14.3
+      5.7,
+      24.1
      ]
     }
    },
    "asStored": {
     "before": {
-     "n": 440,
-     "hit": 70.5,
-     "roiRaw": 17.5,
-     "roi5": 15.2,
-     "maxDD": 13.54,
-     "perDay": 27.5
+     "n": 445,
+     "hit": 79.3,
+     "roiRaw": 30.2,
+     "roi5": 27.7,
+     "maxDD": 9.38,
+     "perDay": 26.2
     },
     "after": {
      "n": 0,
@@ -645,12 +645,12 @@
     "perSport": {
      "baseball": {
       "before": {
-       "n": 3,
-       "hit": 33.3,
-       "roiRaw": -48.3,
-       "roi5": -49.2,
+       "n": 7,
+       "hit": 71.4,
+       "roiRaw": 12.3,
+       "roi5": 10.3,
        "maxDD": 1.48,
-       "perDay": 0.2
+       "perDay": 0.4
       },
       "after": {
        "n": 0,
@@ -664,12 +664,12 @@
      },
      "basketball": {
       "before": {
-       "n": 157,
-       "hit": 74.5,
-       "roiRaw": 13.5,
-       "roi5": 11.6,
-       "maxDD": 9.87,
-       "perDay": 9.8
+       "n": 168,
+       "hit": 87.5,
+       "roiRaw": 32.8,
+       "roi5": 30.5,
+       "maxDD": 3.46,
+       "perDay": 9.9
       },
       "after": {
        "n": 0,
@@ -683,12 +683,12 @@
      },
      "football": {
       "before": {
-       "n": 65,
-       "hit": 40.0,
-       "roiRaw": -15.9,
-       "roi5": -18.1,
-       "maxDD": 16.56,
-       "perDay": 4.1
+       "n": 59,
+       "hit": 42.4,
+       "roiRaw": -9.3,
+       "roi5": -11.7,
+       "maxDD": 11.63,
+       "perDay": 3.5
       },
       "after": {
        "n": 0,
@@ -702,12 +702,12 @@
      },
      "handball": {
       "before": {
-       "n": 14,
-       "hit": 57.1,
-       "roiRaw": -7.1,
-       "roi5": -8.9,
-       "maxDD": 6.0,
-       "perDay": 0.9
+       "n": 19,
+       "hit": 84.2,
+       "roiRaw": 37.3,
+       "roi5": 34.7,
+       "maxDD": 3.0,
+       "perDay": 1.1
       },
       "after": {
        "n": 0,
@@ -721,12 +721,12 @@
      },
      "hockey": {
       "before": {
-       "n": 109,
-       "hit": 78.0,
-       "roiRaw": 46.6,
-       "roi5": 43.2,
+       "n": 98,
+       "hit": 82.7,
+       "roiRaw": 54.1,
+       "roi5": 50.5,
        "maxDD": 3.19,
-       "perDay": 6.8
+       "perDay": 5.8
       },
       "after": {
        "n": 0,
@@ -740,12 +740,12 @@
      },
      "rugby": {
       "before": {
-       "n": 3,
+       "n": 2,
        "hit": 100.0,
-       "roiRaw": 54.3,
-       "roi5": 51.6,
+       "roiRaw": 41.4,
+       "roi5": 39.3,
        "maxDD": 0.0,
-       "perDay": 0.2
+       "perDay": 0.1
       },
       "after": {
        "n": 0,
@@ -759,12 +759,12 @@
      },
      "tennis": {
       "before": {
-       "n": 40,
-       "hit": 80.0,
-       "roiRaw": 24.0,
-       "roi5": 21.8,
-       "maxDD": 2.88,
-       "perDay": 2.5
+       "n": 26,
+       "hit": 88.5,
+       "roiRaw": 35.9,
+       "roi5": 33.6,
+       "maxDD": 1.53,
+       "perDay": 1.5
       },
       "after": {
        "n": 0,
@@ -778,12 +778,12 @@
      },
      "volleyball": {
       "before": {
-       "n": 49,
-       "hit": 77.6,
-       "roiRaw": 13.7,
-       "roi5": 11.9,
-       "maxDD": 2.66,
-       "perDay": 3.1
+       "n": 66,
+       "hit": 81.8,
+       "roiRaw": 21.0,
+       "roi5": 19.0,
+       "maxDD": 3.0,
+       "perDay": 3.9
       },
       "after": {
        "n": 0,
@@ -800,81 +800,81 @@
   }
  },
  "published": {
-  "published": 216,
-  "joined": 193,
+  "published": 175,
+  "joined": 106,
   "asStored": {
-   "n": 193,
-   "hit": 58.0,
-   "roiRaw": 6.5,
-   "roi5": 4.1,
-   "maxDD": 12.11,
-   "perDay": 12.1
+   "n": 106,
+   "hit": 59.4,
+   "roiRaw": 7.9,
+   "roi5": 5.5,
+   "maxDD": 9.34,
+   "perDay": 6.2
   },
   "twoWay": {
-   "n": 193,
-   "hit": 58.0,
-   "roiRaw": -4.3,
-   "roi5": -6.2,
-   "maxDD": 22.8,
-   "perDay": 12.1
+   "n": 106,
+   "hit": 59.4,
+   "roiRaw": -1.7,
+   "roi5": -3.7,
+   "maxDD": 10.46,
+   "perDay": 6.2
   }
  },
  "livesportContext": {
   "baseball": {
-   "n": 567,
-   "hit": 57.8,
-   "roiRaw": 8.1,
-   "roi5": 5.6,
+   "n": 578,
+   "hit": 58.1,
+   "roiRaw": 8.6,
+   "roi5": 6.1,
    "maxDD": 17.26,
-   "perDay": 567.0
+   "perDay": 578.0
   },
   "basketball": {
-   "n": 4602,
-   "hit": 62.1,
+   "n": 4940,
+   "hit": 62.4,
    "roiRaw": 2.0,
-   "roi5": 0.0,
+   "roi5": -0.0,
    "maxDD": 61.87,
-   "perDay": 4602.0
+   "perDay": 4940.0
   },
   "football": {
-   "n": 15407,
-   "hit": 41.5,
+   "n": 16041,
+   "hit": 41.6,
    "roiRaw": -3.8,
    "roi5": -6.5,
-   "maxDD": 1105.12,
-   "perDay": 15407.0
+   "maxDD": 1106.96,
+   "perDay": 16041.0
   },
   "handball": {
-   "n": 1015,
-   "hit": 67.0,
-   "roiRaw": 7.5,
-   "roi5": 5.5,
-   "maxDD": 36.21,
-   "perDay": 1015.0
+   "n": 1076,
+   "hit": 66.7,
+   "roiRaw": 6.3,
+   "roi5": 4.3,
+   "maxDD": 38.04,
+   "perDay": 1076.0
   },
   "hockey": {
-   "n": 2222,
+   "n": 2435,
    "hit": 61.2,
-   "roiRaw": -3.4,
-   "roi5": -5.2,
+   "roiRaw": -3.5,
+   "roi5": -5.3,
    "maxDD": 134.96,
-   "perDay": 2222.0
+   "perDay": 2435.0
   },
   "tennis": {
-   "n": 1379,
+   "n": 1412,
    "hit": 60.8,
-   "roiRaw": -5.8,
-   "roi5": -7.5,
+   "roiRaw": -5.9,
+   "roi5": -7.6,
    "maxDD": 126.04,
-   "perDay": 1379.0
+   "perDay": 1412.0
   },
   "volleyball": {
-   "n": 1208,
-   "hit": 69.8,
-   "roiRaw": -3.7,
-   "roi5": -5.0,
+   "n": 1340,
+   "hit": 70.3,
+   "roiRaw": -3.0,
+   "roi5": -4.3,
    "maxDD": 80.98,
-   "perDay": 1208.0
+   "perDay": 1340.0
   }
  },
  "supabase": {

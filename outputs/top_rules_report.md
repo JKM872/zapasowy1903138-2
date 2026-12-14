@@ -1,8 +1,8 @@
 # TOP rules – holdout report
 
-Generated 2026-12-07T13:08:07Z. Tuning 2026-09-12..2026-11-20 (n=7164, halves split at 2026-10-31); holdout 2026-11-21..2026-12-06 (16 days). The learner never reads holdout rows. Flat 1u, draw = loss, ROI −5% = profit × 0.95; hockey/basketball/baseball 3-way quotes re-priced to the 2-way equivalent ("2-way"); "as stored" = published prices. Max DD in units at −5%. CI = bootstrap 95% (1000×) of ROI −5%.
+Generated 2026-12-14T18:59:31Z. Tuning 2026-09-12..2026-11-27 (n=8629, halves split at 2026-11-04); holdout 2026-11-28..2026-12-14 (17 days). The learner never reads holdout rows. Flat 1u, draw = loss, ROI −5% = profit × 0.95; hockey/basketball/baseball 3-way quotes re-priced to the 2-way equivalent ("2-way"); "as stored" = published prices. Max DD in units at −5%. CI = bootstrap 95% (1000×) of ROI −5%.
 
-Segment decisions: {'exclude': 83, 'inherit': 58, 'allow': 8}
+Segment decisions: {'exclude': 93, 'inherit': 53, 'allow': 4}
 
 ## Gate in use by TOP
 
@@ -29,38 +29,38 @@ Status: **NOT confirmed: picks removed by the 1.80 cut were profitable forward -
 
 | set | n | picks/day | hit | ROI raw | ROI −5% | CI ROI −5% | max DD |
 |---|---|---|---|---|---|---|---|
-| before | 3357 | 209.8 | 56.0% | -6.2% | -8.1% | -10.7 .. -5.3 | 284.86 |
+| before | 3012 | 177.2 | 57.8% | -4.1% | -6.0% | -9.1 .. -3.0 | 193.19 |
 | after (rules + floor) | 0 | 0.0 | — | — | — | — | 0.0 |
-| as applied (shadow) | 2714 | 169.6 | 53.9% | -7.0% | -8.9% | -12.2 .. -5.7 | 250.88 |
+| as applied (shadow) | 2337 | 137.5 | 55.0% | -5.7% | -7.7% | -11.0 .. -4.2 | 191.92 |
 
 | sport | before n | before hit | before ROI raw | before ROI −5% | after n | after hit | after ROI raw | after ROI −5% |
 |---|---|---|---|---|---|---|---|---|
-| baseball | 16 | 37.5% | -39.2% | -40.3% | 0 | — | — | — |
-| basketball | 621 | 63.8% | -2.0% | -3.7% | 0 | — | — | — |
-| football | 1675 | 51.0% | -6.1% | -8.3% | 0 | — | — | — |
-| handball | 100 | 52.0% | -12.4% | -14.1% | 0 | — | — | — |
-| hockey | 564 | 58.3% | -11.2% | -12.7% | 0 | — | — | — |
-| rugby | 20 | 70.0% | +4.7% | +3.0% | 0 | — | — | — |
-| tennis | 119 | 61.3% | -5.8% | -7.4% | 0 | — | — | — |
-| volleyball | 242 | 64.9% | -1.8% | -3.5% | 0 | — | — | — |
+| baseball | 22 | 54.5% | -11.1% | -12.9% | 0 | — | — | — |
+| basketball | 673 | 66.9% | +2.7% | +0.9% | 0 | — | — | — |
+| football | 1380 | 50.8% | -6.6% | -8.7% | 0 | — | — | — |
+| handball | 116 | 55.2% | -7.7% | -9.6% | 0 | — | — | — |
+| hockey | 488 | 61.1% | -7.3% | -8.8% | 0 | — | — | — |
+| rugby | 19 | 63.2% | -6.6% | -8.2% | 0 | — | — | — |
+| tennis | 85 | 63.5% | -1.2% | -2.9% | 0 | — | — | — |
+| volleyball | 229 | 65.5% | -1.1% | -2.8% | 0 | — | — | — |
 
 ### as stored
 
 | set | n | picks/day | hit | ROI raw | ROI −5% | CI ROI −5% | max DD |
 |---|---|---|---|---|---|---|---|
-| before | 3357 | 209.8 | 56.0% | -2.2% | -4.3% | — | 170.16 |
+| before | 3012 | 177.2 | 57.8% | -0.1% | -2.2% | — | 87.24 |
 | after (rules + floor) | 0 | 0.0 | — | — | — | — | 0.0 |
 
 | sport | before n | before hit | before ROI raw | before ROI −5% | after n | after hit | after ROI raw | after ROI −5% |
 |---|---|---|---|---|---|---|---|---|
-| baseball | 16 | 37.5% | -35.2% | -36.6% | 0 | — | — | — |
-| basketball | 621 | 63.8% | -2.0% | -3.7% | 0 | — | — | — |
-| football | 1675 | 51.0% | -6.1% | -8.3% | 0 | — | — | — |
-| handball | 100 | 52.0% | -12.4% | -14.1% | 0 | — | — | — |
-| hockey | 564 | 58.3% | +12.3% | +9.6% | 0 | — | — | — |
-| rugby | 20 | 70.0% | +4.7% | +3.0% | 0 | — | — | — |
-| tennis | 119 | 61.3% | -5.8% | -7.4% | 0 | — | — | — |
-| volleyball | 242 | 64.9% | -1.8% | -3.5% | 0 | — | — | — |
+| baseball | 22 | 54.5% | -6.5% | -8.5% | 0 | — | — | — |
+| basketball | 673 | 66.9% | +2.7% | +0.9% | 0 | — | — | — |
+| football | 1380 | 50.8% | -6.6% | -8.7% | 0 | — | — | — |
+| handball | 116 | 55.2% | -7.7% | -9.6% | 0 | — | — | — |
+| hockey | 488 | 61.1% | +17.6% | +14.8% | 0 | — | — | — |
+| rugby | 19 | 63.2% | -6.6% | -8.2% | 0 | — | — | — |
+| tennis | 85 | 63.5% | -1.2% | -2.9% | 0 | — | — | — |
+| volleyball | 229 | 65.5% | -1.1% | -2.8% | 0 | — | — | — |
 
 ## TOP replay (current evaluate())
 
@@ -68,143 +68,149 @@ Status: **NOT confirmed: picks removed by the 1.80 cut were profitable forward -
 
 | set | n | picks/day | hit | ROI raw | ROI −5% | CI ROI −5% | max DD |
 |---|---|---|---|---|---|---|---|
-| before | 440 | 27.5 | 70.5% | +10.0% | +8.0% | +1.9 .. +14.9 | 25.5 |
+| before | 445 | 26.2 | 79.3% | +23.1% | +20.9% | +14.9 .. +27.0 | 10.75 |
 | after (rules + floor) | 0 | 0.0 | — | — | — | — | 0.0 |
-| as applied (shadow) | 261 | 16.3 | 66.3% | +6.7% | +4.6% | -5.3 .. +14.3 | 23.01 |
+| as applied (shadow) | 265 | 15.6 | 73.6% | +17.7% | +15.5% | +5.7 .. +24.1 | 9.84 |
 
 | sport | before n | before hit | before ROI raw | before ROI −5% | after n | after hit | after ROI raw | after ROI −5% |
 |---|---|---|---|---|---|---|---|---|
-| baseball | 3 | 33.3% | -53.5% | -54.2% | 0 | — | — | — |
-| basketball | 157 | 74.5% | +13.5% | +11.6% | 0 | — | — | — |
-| football | 65 | 40.0% | -15.9% | -18.1% | 0 | — | — | — |
-| handball | 14 | 57.1% | -7.1% | -8.9% | 0 | — | — | — |
-| hockey | 109 | 78.0% | +16.3% | +14.3% | 0 | — | — | — |
-| rugby | 3 | 100.0% | +54.3% | +51.6% | 0 | — | — | — |
-| tennis | 40 | 80.0% | +24.0% | +21.8% | 0 | — | — | — |
-| volleyball | 49 | 77.6% | +13.7% | +11.9% | 0 | — | — | — |
+| baseball | 7 | 71.4% | +7.5% | +5.7% | 0 | — | — | — |
+| basketball | 168 | 87.5% | +32.8% | +30.5% | 0 | — | — | — |
+| football | 59 | 42.4% | -9.3% | -11.7% | 0 | — | — | — |
+| handball | 19 | 84.2% | +37.3% | +34.7% | 0 | — | — | — |
+| hockey | 98 | 82.7% | +22.2% | +20.2% | 0 | — | — | — |
+| rugby | 2 | 100.0% | +41.4% | +39.3% | 0 | — | — | — |
+| tennis | 26 | 88.5% | +35.9% | +33.6% | 0 | — | — | — |
+| volleyball | 66 | 81.8% | +21.0% | +19.0% | 0 | — | — | — |
 
 ### as stored
 
 | set | n | picks/day | hit | ROI raw | ROI −5% | CI ROI −5% | max DD |
 |---|---|---|---|---|---|---|---|
-| before | 440 | 27.5 | 70.5% | +17.5% | +15.2% | — | 13.54 |
+| before | 445 | 26.2 | 79.3% | +30.2% | +27.7% | — | 9.38 |
 | after (rules + floor) | 0 | 0.0 | — | — | — | — | 0.0 |
 
 | sport | before n | before hit | before ROI raw | before ROI −5% | after n | after hit | after ROI raw | after ROI −5% |
 |---|---|---|---|---|---|---|---|---|
-| baseball | 3 | 33.3% | -48.3% | -49.2% | 0 | — | — | — |
-| basketball | 157 | 74.5% | +13.5% | +11.6% | 0 | — | — | — |
-| football | 65 | 40.0% | -15.9% | -18.1% | 0 | — | — | — |
-| handball | 14 | 57.1% | -7.1% | -8.9% | 0 | — | — | — |
-| hockey | 109 | 78.0% | +46.6% | +43.2% | 0 | — | — | — |
-| rugby | 3 | 100.0% | +54.3% | +51.6% | 0 | — | — | — |
-| tennis | 40 | 80.0% | +24.0% | +21.8% | 0 | — | — | — |
-| volleyball | 49 | 77.6% | +13.7% | +11.9% | 0 | — | — | — |
+| baseball | 7 | 71.4% | +12.3% | +10.3% | 0 | — | — | — |
+| basketball | 168 | 87.5% | +32.8% | +30.5% | 0 | — | — | — |
+| football | 59 | 42.4% | -9.3% | -11.7% | 0 | — | — | — |
+| handball | 19 | 84.2% | +37.3% | +34.7% | 0 | — | — | — |
+| hockey | 98 | 82.7% | +54.1% | +50.5% | 0 | — | — | — |
+| rugby | 2 | 100.0% | +41.4% | +39.3% | 0 | — | — | — |
+| tennis | 26 | 88.5% | +35.9% | +33.6% | 0 | — | — | — |
+| volleyball | 66 | 81.8% | +21.0% | +19.0% | 0 | — | — | — |
 
 ## Published TOP files in the holdout window
 
-216 published (not withdrawn), 193 joined to settled holdout rows.
+175 published (not withdrawn), 106 joined to settled holdout rows.
 
 | set | n | picks/day | hit | ROI raw | ROI −5% | CI ROI −5% | max DD |
 |---|---|---|---|---|---|---|---|
-| as stored | 193 | 12.1 | 58.0% | +6.5% | +4.1% | — | 12.11 |
-| 2-way | 193 | 12.1 | 58.0% | -4.3% | -6.2% | — | 22.8 |
+| as stored | 106 | 6.2 | 59.4% | +7.9% | +5.5% | — | 9.34 |
+| 2-way | 106 | 6.2 | 59.4% | -1.7% | -3.7% | — | 10.46 |
 
 ## Rules (tuning window, non-inherit segments)
 
 | segment | level | n | hit | ROI −5% | H1 | H2 | decision | pCal | floor |
 |---|---|---|---|---|---|---|---|---|---|
-| baseball | sport | 120 | 60.8% | -9.1% | -9.8% | -1.4% | exclude | — | — |
-| baseball|1.4-1.6 | sport×band | 53 | 54.7% | -19.2% | -16.0% | -100.0% | exclude | — | — |
-| baseball|grade:B | sport×grade | 56 | 58.9% | -13.0% | -11.1% | -47.0% | exclude | — | — |
-| baseball|tier:T1 | sport×tier | 87 | 60.9% | -11.4% | -12.4% | +32.4% | exclude | — | — |
-| basketball | sport | 1205 | 63.1% | -4.5% | -1.9% | -7.2% | exclude | — | — |
-| basketball|1.0-1.4 | sport×band | 216 | 74.5% | -0.8% | +1.0% | -2.7% | exclude | — | — |
-| basketball|1.0-1.4|away | sport×band×side | 75 | 70.7% | -5.7% | +1.2% | -16.7% | exclude | — | — |
-| basketball|1.0-1.4|home | sport×band×side | 141 | 76.6% | +1.9% | +0.9% | +2.7% | allow | 0.766 | 1.33 |
-| basketball|1.4-1.6 | sport×band | 513 | 63.9% | -6.8% | -6.3% | -7.4% | exclude | — | — |
-| basketball|1.4-1.6|away | sport×band×side | 205 | 58.5% | -14.9% | -14.8% | -14.9% | exclude | — | — |
-| basketball|1.4-1.6|home | sport×band×side | 308 | 67.5% | -1.5% | +0.6% | -3.4% | exclude | — | — |
-| basketball|1.6-1.8 | sport×band | 323 | 58.5% | -4.2% | +3.0% | -10.5% | exclude | — | — |
-| basketball|1.6-1.8|away | sport×band×side | 148 | 60.1% | -1.4% | +9.7% | -9.0% | exclude | — | — |
-| basketball|1.6-1.8|home | sport×band×side | 175 | 57.1% | -6.5% | -1.4% | -12.1% | exclude | — | — |
-| basketball|1.8-2.0 | sport×band | 153 | 53.6% | -2.9% | -0.8% | -5.1% | exclude | — | — |
-| basketball|1.8-2.0|away | sport×band×side | 58 | 51.7% | -6.7% | +1.1% | -12.6% | exclude | — | — |
-| basketball|1.8-2.0|home | sport×band×side | 95 | 54.7% | -0.6% | -1.7% | +0.7% | exclude | — | — |
-| basketball|grade:A | sport×grade | 117 | 65.0% | +0.4% | -1.2% | +0.9% | exclude | — | — |
-| basketball|grade:B | sport×grade | 526 | 62.9% | -5.2% | +1.3% | -10.6% | exclude | — | — |
-| basketball|grade:C | sport×grade | 562 | 62.8% | -5.0% | -4.3% | -6.0% | exclude | — | — |
-| basketball|tier:T1 | sport×tier | 85 | 64.7% | -1.0% | -20.2% | +9.0% | exclude | — | — |
-| basketball|tier:T2 | sport×tier | 968 | 61.3% | -7.2% | -3.2% | -11.3% | exclude | — | — |
-| basketball|tier:T3 | sport×tier | 152 | 73.7% | +10.7% | +10.7% | +10.7% | allow | 0.735 | 1.38 |
-| football | sport | 3479 | 52.5% | -4.6% | -4.9% | -4.5% | exclude | — | — |
-| football|1.4-1.6 | sport×band | 482 | 63.9% | -3.3% | -0.4% | -5.0% | exclude | — | — |
-| football|1.4-1.6|away | sport×band×side | 171 | 67.8% | +2.5% | +2.2% | +2.7% | allow | 0.678 | 1.51 |
-| football|1.4-1.6|home | sport×band×side | 311 | 61.7% | -6.6% | -2.2% | -8.7% | exclude | — | — |
-| football|1.6-1.8 | sport×band | 992 | 55.7% | -7.8% | -8.6% | -7.4% | exclude | — | — |
-| football|1.6-1.8|away | sport×band×side | 359 | 59.9% | -1.0% | +2.6% | -3.5% | exclude | — | — |
-| football|1.6-1.8|home | sport×band×side | 633 | 53.4% | -11.7% | -16.4% | -9.3% | exclude | — | — |
-| football|1.8-2.0 | sport×band | 737 | 54.0% | -0.8% | -2.3% | -0.1% | exclude | — | — |
-| football|1.8-2.0|away | sport×band×side | 322 | 55.0% | +1.0% | -0.7% | +2.1% | exclude | — | — |
-| football|1.8-2.0|home | sport×band×side | 415 | 53.3% | -2.3% | -3.9% | -1.6% | exclude | — | — |
-| football|2.0-2.5 | sport×band | 1196 | 45.5% | -4.3% | -5.4% | -3.7% | exclude | — | — |
-| football|2.0-2.5|away | sport×band×side | 592 | 44.9% | -5.1% | -8.4% | -3.1% | exclude | — | — |
-| football|2.0-2.5|home | sport×band×side | 604 | 46.0% | -3.5% | -1.9% | -4.2% | exclude | — | — |
-| football|2.5+ | sport×band | 72 | 34.7% | -14.3% | -3.7% | -19.2% | exclude | — | — |
-| football|grade:A | sport×grade | 108 | 54.6% | -3.7% | -1.7% | -4.8% | exclude | — | — |
-| football|grade:B | sport×grade | 1107 | 55.3% | -0.8% | -1.3% | -0.5% | exclude | — | — |
-| football|grade:C | sport×grade | 2264 | 51.1% | -6.6% | -6.7% | -6.5% | exclude | — | — |
-| football|tier:T1 | sport×tier | 409 | 49.4% | -11.2% | -18.8% | -6.6% | exclude | — | — |
-| football|tier:T2 | sport×tier | 2308 | 53.4% | -3.1% | -3.2% | -3.1% | exclude | — | — |
-| football|tier:T3 | sport×tier | 762 | 51.6% | -5.6% | -1.8% | -7.3% | exclude | — | — |
-| handball | sport | 251 | 58.2% | -4.8% | +0.4% | -10.9% | exclude | — | — |
-| handball|1.4-1.6 | sport×band | 64 | 60.9% | -8.7% | -0.1% | -22.1% | exclude | — | — |
-| handball|1.6-1.8 | sport×band | 118 | 61.0% | -0.7% | +5.8% | -8.2% | exclude | — | — |
-| handball|1.6-1.8|home | sport×band×side | 80 | 61.3% | +0.1% | +6.2% | -5.1% | exclude | — | — |
-| handball|1.8-2.0 | sport×band | 64 | 53.1% | -3.9% | -6.4% | -1.6% | exclude | — | — |
-| handball|grade:B | sport×grade | 105 | 63.8% | +4.2% | +18.8% | -10.7% | exclude | — | — |
-| handball|grade:C | sport×grade | 120 | 52.5% | -13.5% | -8.4% | -21.9% | exclude | — | — |
-| handball|tier:T2 | sport×tier | 173 | 64.2% | +4.9% | +6.0% | +3.1% | allow | 0.641 | 1.59 |
-| handball|tier:T3 | sport×tier | 78 | 44.9% | -26.3% | -21.1% | -29.2% | exclude | — | — |
-| hockey | sport | 1166 | 62.4% | -7.1% | -6.6% | -8.0% | exclude | — | — |
-| hockey|1.0-1.4 | sport×band | 313 | 70.6% | -8.5% | -9.1% | -6.5% | exclude | — | — |
-| hockey|1.0-1.4|away | sport×band×side | 124 | 65.3% | -15.2% | -18.6% | -1.3% | exclude | — | — |
-| hockey|1.0-1.4|home | sport×band×side | 189 | 74.1% | -4.2% | -2.6% | -9.5% | exclude | — | — |
-| hockey|1.4-1.6 | sport×band | 412 | 62.9% | -7.4% | -7.3% | -7.7% | exclude | — | — |
-| hockey|1.4-1.6|away | sport×band×side | 161 | 56.5% | -16.6% | -14.0% | -20.6% | exclude | — | — |
-| hockey|1.4-1.6|home | sport×band×side | 251 | 66.9% | -1.6% | -3.1% | +1.1% | exclude | — | — |
-| hockey|1.6-1.8 | sport×band | 377 | 57.8% | -4.0% | -0.8% | -9.2% | exclude | — | — |
-| hockey|1.6-1.8|away | sport×band×side | 178 | 57.3% | -4.8% | +0.5% | -12.7% | exclude | — | — |
-| hockey|1.6-1.8|home | sport×band×side | 199 | 58.3% | -3.3% | -1.8% | -5.8% | exclude | — | — |
-| hockey|1.8-2.0 | sport×band | 64 | 46.9% | -15.9% | -22.6% | -6.7% | exclude | — | — |
-| hockey|grade:A | sport×grade | 144 | 67.4% | +2.3% | +0.1% | +4.2% | allow | 0.673 | 1.52 |
-| hockey|grade:B | sport×grade | 507 | 63.1% | -6.5% | -6.1% | -7.0% | exclude | — | — |
-| hockey|grade:C | sport×grade | 515 | 60.4% | -10.3% | -8.1% | -17.7% | exclude | — | — |
-| hockey|tier:T1 | sport×tier | 98 | 63.3% | -1.5% | +5.1% | -21.9% | exclude | — | — |
-| hockey|tier:T2 | sport×tier | 996 | 63.1% | -6.5% | -6.2% | -7.0% | exclude | — | — |
-| hockey|tier:T3 | sport×tier | 72 | 52.8% | -23.1% | -31.4% | -8.6% | exclude | — | — |
-| rugby | sport | 39 | 64.1% | -9.8% | -9.7% | -9.9% | exclude | — | — |
-| tennis | sport | 679 | 59.1% | -10.6% | -12.2% | -8.5% | exclude | — | — |
-| tennis|1.0-1.4 | sport×band | 83 | 67.5% | -9.3% | -16.0% | -0.1% | exclude | — | — |
-| tennis|1.4-1.6 | sport×band | 327 | 61.8% | -10.1% | -6.5% | -14.5% | exclude | — | — |
-| tennis|1.4-1.6|away | sport×band×side | 136 | 61.8% | -10.1% | -10.3% | -10.0% | exclude | — | — |
-| tennis|1.4-1.6|home | sport×band×side | 191 | 61.8% | -10.1% | -4.1% | -18.1% | exclude | — | — |
-| tennis|1.6-1.8 | sport×band | 208 | 54.8% | -10.4% | -14.7% | -5.5% | exclude | — | — |
-| tennis|1.6-1.8|away | sport×band×side | 82 | 56.1% | -8.4% | -13.0% | -2.9% | exclude | — | — |
-| tennis|1.6-1.8|home | sport×band×side | 126 | 54.0% | -11.7% | -15.8% | -7.2% | exclude | — | — |
-| tennis|1.8-2.0 | sport×band | 61 | 47.5% | -15.2% | -27.7% | +4.1% | exclude | — | — |
-| tennis|grade:A | sport×grade | 88 | 56.8% | -11.2% | -13.8% | -9.7% | exclude | — | — |
-| tennis|grade:B | sport×grade | 212 | 64.2% | -3.1% | -5.6% | -1.2% | exclude | — | — |
-| tennis|grade:C | sport×grade | 379 | 56.7% | -14.6% | -14.6% | -14.6% | exclude | — | — |
-| tennis|tier:T2 | sport×tier | 148 | 51.4% | -22.7% | -19.0% | -25.8% | exclude | — | — |
-| tennis|tier:T? | sport×tier | 494 | 60.5% | -8.3% | -10.8% | -4.8% | exclude | — | — |
-| volleyball | sport | 225 | 70.2% | +3.1% | +2.7% | +3.3% | allow | 0.701 | 1.45 |
-| volleyball|1.0-1.4 | sport×band | 77 | 68.8% | -9.3% | -0.2% | -14.8% | exclude | — | — |
-| volleyball|1.4-1.6 | sport×band | 87 | 71.3% | +3.2% | +10.5% | +0.1% | allow | 0.712 | 1.43 |
-| volleyball|grade:B | sport×grade | 112 | 67.9% | -1.0% | +4.9% | -3.4% | exclude | — | — |
-| volleyball|grade:C | sport×grade | 89 | 74.2% | +9.6% | +2.1% | +15.4% | allow | 0.741 | 1.37 |
-| volleyball|tier:T2 | sport×tier | 121 | 71.1% | +4.4% | -3.1% | +7.2% | exclude | — | — |
-| volleyball|tier:T3 | sport×tier | 104 | 69.2% | +1.6% | +7.2% | -2.4% | exclude | — | — |
+| baseball | sport | 123 | 60.2% | -10.1% | -9.4% | -17.4% | exclude | — | — |
+| baseball|1.4-1.6 | sport×band | 54 | 55.6% | -17.8% | -16.0% | -48.6% | exclude | — | — |
+| baseball|grade:B | sport×grade | 59 | 57.6% | -14.9% | -11.1% | -47.8% | exclude | — | — |
+| baseball|tier:T1 | sport×tier | 87 | 60.9% | -11.4% | -11.9% | +32.5% | exclude | — | — |
+| basketball | sport | 1458 | 62.7% | -5.1% | -1.8% | -7.8% | exclude | — | — |
+| basketball|1.0-1.4 | sport×band | 256 | 72.7% | -3.4% | -2.0% | -4.8% | exclude | — | — |
+| basketball|1.0-1.4|away | sport×band×side | 86 | 67.4% | -10.1% | -4.2% | -18.4% | exclude | — | — |
+| basketball|1.0-1.4|home | sport×band×side | 170 | 75.3% | -0.0% | -0.5% | +0.3% | exclude | — | — |
+| basketball|1.4-1.6 | sport×band | 624 | 64.7% | -5.7% | -6.6% | -4.9% | exclude | — | — |
+| basketball|1.4-1.6|away | sport×band×side | 236 | 60.2% | -12.5% | -13.8% | -11.1% | exclude | — | — |
+| basketball|1.4-1.6|home | sport×band×side | 388 | 67.5% | -1.5% | -0.8% | -2.0% | exclude | — | — |
+| basketball|1.6-1.8 | sport×band | 382 | 58.1% | -4.8% | +3.2% | -11.4% | exclude | — | — |
+| basketball|1.6-1.8|away | sport×band×side | 172 | 58.7% | -3.7% | +12.9% | -15.2% | exclude | — | — |
+| basketball|1.6-1.8|home | sport×band×side | 210 | 57.6% | -5.7% | -3.4% | -7.8% | exclude | — | — |
+| basketball|1.8-2.0 | sport×band | 196 | 52.0% | -5.9% | +4.2% | -14.0% | exclude | — | — |
+| basketball|1.8-2.0|away | sport×band×side | 72 | 50.0% | -10.0% | +8.1% | -22.9% | exclude | — | — |
+| basketball|1.8-2.0|home | sport×band×side | 124 | 53.2% | -3.6% | +2.2% | -8.4% | exclude | — | — |
+| basketball|grade:A | sport×grade | 162 | 63.0% | -2.5% | +0.9% | -3.5% | exclude | — | — |
+| basketball|grade:B | sport×grade | 635 | 63.0% | -5.2% | -0.1% | -9.0% | exclude | — | — |
+| basketball|grade:C | sport×grade | 661 | 62.3% | -5.6% | -3.3% | -8.2% | exclude | — | — |
+| basketball|tier:T1 | sport×tier | 103 | 63.1% | -3.7% | -22.5% | +6.4% | exclude | — | — |
+| basketball|tier:T2 | sport×tier | 1154 | 61.3% | -7.2% | -2.5% | -11.2% | exclude | — | — |
+| basketball|tier:T3 | sport×tier | 201 | 70.6% | +6.7% | +9.0% | +4.2% | allow | 0.706 | 1.44 |
+| football | sport | 4269 | 52.4% | -5.1% | -3.1% | -6.7% | exclude | — | — |
+| football|1.4-1.6 | sport×band | 602 | 64.0% | -3.3% | -0.7% | -5.3% | exclude | — | — |
+| football|1.4-1.6|away | sport×band×side | 218 | 67.4% | +1.8% | +2.7% | +1.1% | allow | 0.674 | 1.51 |
+| football|1.4-1.6|home | sport×band×side | 384 | 62.0% | -6.2% | -2.9% | -8.6% | exclude | — | — |
+| football|1.6-1.8 | sport×band | 1208 | 56.2% | -7.1% | -8.2% | -6.1% | exclude | — | — |
+| football|1.6-1.8|away | sport×band×side | 442 | 59.0% | -2.4% | -0.0% | -4.5% | exclude | — | — |
+| football|1.6-1.8|home | sport×band×side | 766 | 54.6% | -9.8% | -12.9% | -7.0% | exclude | — | — |
+| football|1.8-2.0 | sport×band | 914 | 53.4% | -2.0% | -0.4% | -3.3% | exclude | — | — |
+| football|1.8-2.0|away | sport×band×side | 407 | 55.3% | +1.5% | +6.9% | -2.6% | exclude | — | — |
+| football|1.8-2.0|home | sport×band×side | 507 | 51.9% | -4.8% | -6.0% | -3.8% | exclude | — | — |
+| football|2.0-2.5 | sport×band | 1450 | 45.2% | -5.0% | -1.3% | -8.2% | exclude | — | — |
+| football|2.0-2.5|away | sport×band×side | 722 | 44.6% | -5.9% | -4.5% | -7.1% | exclude | — | — |
+| football|2.0-2.5|home | sport×band×side | 728 | 45.7% | -4.2% | +1.9% | -9.4% | exclude | — | — |
+| football|2.5+ | sport×band | 95 | 31.6% | -22.2% | -5.9% | -35.0% | exclude | — | — |
+| football|2.5+|away | sport×band×side | 58 | 29.3% | -27.3% | -5.0% | -39.9% | exclude | — | — |
+| football|grade:A | sport×grade | 133 | 53.4% | -6.0% | -0.6% | -10.6% | exclude | — | — |
+| football|grade:B | sport×grade | 1391 | 54.8% | -1.9% | +4.6% | -6.3% | exclude | — | — |
+| football|grade:C | sport×grade | 2745 | 51.1% | -6.7% | -6.5% | -6.8% | exclude | — | — |
+| football|tier:T1 | sport×tier | 528 | 50.0% | -9.9% | -13.1% | -7.2% | exclude | — | — |
+| football|tier:T2 | sport×tier | 2837 | 53.4% | -3.4% | -0.1% | -6.2% | exclude | — | — |
+| football|tier:T3 | sport×tier | 904 | 50.8% | -7.6% | -7.0% | -8.1% | exclude | — | — |
+| handball | sport | 287 | 55.7% | -8.4% | -0.9% | -16.3% | exclude | — | — |
+| handball|1.4-1.6 | sport×band | 71 | 57.7% | -13.7% | -2.6% | -28.0% | exclude | — | — |
+| handball|1.6-1.8 | sport×band | 132 | 58.3% | -5.0% | +8.4% | -19.7% | exclude | — | — |
+| handball|1.6-1.8|home | sport×band×side | 89 | 59.6% | -2.6% | +8.9% | -12.8% | exclude | — | — |
+| handball|1.8-2.0 | sport×band | 79 | 51.9% | -6.1% | -14.7% | +0.4% | exclude | — | — |
+| handball|grade:B | sport×grade | 119 | 60.5% | -1.3% | +14.2% | -16.0% | exclude | — | — |
+| handball|grade:C | sport×grade | 138 | 50.7% | -15.9% | -8.9% | -25.3% | exclude | — | — |
+| handball|tier:T2 | sport×tier | 200 | 61.0% | +0.1% | +6.5% | -8.1% | exclude | — | — |
+| handball|tier:T3 | sport×tier | 87 | 43.7% | -28.0% | -25.2% | -29.8% | exclude | — | — |
+| hockey | sport | 1385 | 61.1% | -8.9% | -7.9% | -10.3% | exclude | — | — |
+| hockey|1.0-1.4 | sport×band | 349 | 70.8% | -8.3% | -8.9% | -6.8% | exclude | — | — |
+| hockey|1.0-1.4|away | sport×band×side | 135 | 66.7% | -13.3% | -17.0% | -1.3% | exclude | — | — |
+| hockey|1.0-1.4|home | sport×band×side | 214 | 73.4% | -5.2% | -3.5% | -9.8% | exclude | — | — |
+| hockey|1.4-1.6 | sport×band | 507 | 60.7% | -10.4% | -8.2% | -13.0% | exclude | — | — |
+| hockey|1.4-1.6|away | sport×band×side | 197 | 55.8% | -17.5% | -15.4% | -19.9% | exclude | — | — |
+| hockey|1.4-1.6|home | sport×band×side | 310 | 63.9% | -6.0% | -3.6% | -8.7% | exclude | — | — |
+| hockey|1.6-1.8 | sport×band | 452 | 56.6% | -6.0% | -3.7% | -8.8% | exclude | — | — |
+| hockey|1.6-1.8|away | sport×band×side | 214 | 57.5% | -4.5% | -1.6% | -8.0% | exclude | — | — |
+| hockey|1.6-1.8|home | sport×band×side | 238 | 55.9% | -7.4% | -5.5% | -9.6% | exclude | — | — |
+| hockey|1.8-2.0 | sport×band | 77 | 45.5% | -18.4% | -25.7% | -10.0% | exclude | — | — |
+| hockey|grade:A | sport×grade | 190 | 65.3% | -0.8% | -2.0% | -0.0% | exclude | — | — |
+| hockey|grade:B | sport×grade | 620 | 61.6% | -8.4% | -7.2% | -9.8% | exclude | — | — |
+| hockey|grade:C | sport×grade | 575 | 59.1% | -12.1% | -9.6% | -18.7% | exclude | — | — |
+| hockey|tier:T1 | sport×tier | 112 | 60.7% | -5.3% | +1.0% | -19.2% | exclude | — | — |
+| hockey|tier:T2 | sport×tier | 1183 | 61.8% | -8.2% | -7.4% | -9.4% | exclude | — | — |
+| hockey|tier:T3 | sport×tier | 90 | 52.2% | -22.6% | -31.4% | -13.5% | exclude | — | — |
+| rugby | sport | 42 | 64.3% | -8.8% | -6.1% | -13.6% | exclude | — | — |
+| tennis | sport | 734 | 59.4% | -10.2% | -11.6% | -7.9% | exclude | — | — |
+| tennis|1.0-1.4 | sport×band | 92 | 69.6% | -6.5% | -13.4% | +5.8% | exclude | — | — |
+| tennis|1.0-1.4|home | sport×band×side | 56 | 62.5% | -16.2% | -27.3% | +2.3% | exclude | — | — |
+| tennis|1.4-1.6 | sport×band | 352 | 61.9% | -10.0% | -9.4% | -10.8% | exclude | — | — |
+| tennis|1.4-1.6|away | sport×band×side | 156 | 60.3% | -12.5% | -14.0% | -10.8% | exclude | — | — |
+| tennis|1.4-1.6|home | sport×band×side | 196 | 63.3% | -7.9% | -6.4% | -10.9% | exclude | — | — |
+| tennis|1.6-1.8 | sport×band | 230 | 54.3% | -11.0% | -10.5% | -11.8% | exclude | — | — |
+| tennis|1.6-1.8|away | sport×band×side | 89 | 55.1% | -10.0% | -12.2% | -6.8% | exclude | — | — |
+| tennis|1.6-1.8|home | sport×band×side | 141 | 53.9% | -11.7% | -9.4% | -15.1% | exclude | — | — |
+| tennis|1.8-2.0 | sport×band | 60 | 48.3% | -13.8% | -24.3% | +7.2% | exclude | — | — |
+| tennis|grade:A | sport×grade | 97 | 60.8% | -4.2% | -9.6% | -0.3% | exclude | — | — |
+| tennis|grade:B | sport×grade | 242 | 64.5% | -3.4% | -1.1% | -5.8% | exclude | — | — |
+| tennis|grade:C | sport×grade | 395 | 55.9% | -15.8% | -16.3% | -14.2% | exclude | — | — |
+| tennis|tier:T2 | sport×tier | 170 | 51.2% | -23.3% | -20.5% | -26.0% | exclude | — | — |
+| tennis|tier:T? | sport×tier | 525 | 61.1% | -7.4% | -10.0% | -2.4% | exclude | — | — |
+| volleyball | sport | 331 | 68.9% | +1.3% | +1.2% | +1.3% | allow | 0.688 | 1.48 |
+| volleyball|1.0-1.4 | sport×band | 105 | 73.3% | -3.5% | -2.3% | -4.1% | exclude | — | — |
+| volleyball|1.0-1.4|home | sport×band×side | 60 | 76.7% | +0.8% | -10.3% | +6.0% | exclude | — | — |
+| volleyball|1.4-1.6 | sport×band | 133 | 66.2% | -3.8% | +8.3% | -7.8% | exclude | — | — |
+| volleyball|1.4-1.6|away | sport×band×side | 57 | 52.6% | -22.7% | -15.8% | -24.5% | exclude | — | — |
+| volleyball|1.4-1.6|home | sport×band×side | 76 | 76.3% | +10.4% | +22.1% | +5.9% | allow | 0.761 | 1.4 |
+| volleyball|1.6-1.8 | sport×band | 66 | 66.7% | +9.6% | -5.9% | +15.8% | exclude | — | — |
+| volleyball|grade:B | sport×grade | 159 | 67.3% | -2.1% | +2.5% | -3.7% | exclude | — | — |
+| volleyball|grade:C | sport×grade | 127 | 71.7% | +7.0% | -0.1% | +10.6% | exclude | — | — |
+| volleyball|tier:T2 | sport×tier | 185 | 70.8% | +4.4% | -4.0% | +6.6% | exclude | — | — |
+| volleyball|tier:T3 | sport×tier | 146 | 66.4% | -2.5% | +5.1% | -6.9% | exclude | — | — |
 
 ## Context (not used for decisions)
 
@@ -212,12 +218,12 @@ Livesport-era qualified graded rows up to tuning.end (older engine, grade semant
 
 | sport | n | hit | ROI −5% |
 |---|---|---|---|
-| baseball | 567 | 57.8% | +5.6% |
-| basketball | 4602 | 62.1% | +0.0% |
-| football | 15407 | 41.5% | -6.5% |
-| handball | 1015 | 67.0% | +5.5% |
-| hockey | 2222 | 61.2% | -5.2% |
-| tennis | 1379 | 60.8% | -7.5% |
-| volleyball | 1208 | 69.8% | -5.0% |
+| baseball | 578 | 58.1% | +6.1% |
+| basketball | 4940 | 62.4% | -0.0% |
+| football | 16041 | 41.6% | -6.5% |
+| handball | 1076 | 66.7% | +4.3% |
+| hockey | 2435 | 61.2% | -5.3% |
+| tennis | 1412 | 60.8% | -7.6% |
+| volleyball | 1340 | 70.3% | -4.3% |
 
 Supabase cross-check (settled predictions in tuning window): {'skipped': 'SUPABASE_URL / key not set'}
