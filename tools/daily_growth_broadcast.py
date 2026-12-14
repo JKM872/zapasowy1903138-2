@@ -606,13 +606,21 @@ def _smtp_host_for_sender(sender: str) -> str:
     }.get(domain, 'smtp.gmail.com')
 
 
+def _get_email_sender() -> str:
+    return (os.environ.get('EMAIL_SENDER') or os.environ.get('EMAIL_FROM') or '').strip()
+
+
+def _get_email_recipient() -> str:
+    return (os.environ.get('EMAIL_RECIPIENT') or os.environ.get('EMAIL_TO') or '').strip()
+
+
 def send_newsletter_batch(
     snapshot: Dict[str, Any],
     subscribers: List[Dict[str, Any]],
     api_base: str = DEFAULT_API_BASE,
 ) -> int:
     """Send personalized Daily Free Pick email to each active subscriber."""
-    sender = (os.environ.get('EMAIL_SENDER') or '').strip()
+    sender = _get_email_sender()
     password = (os.environ.get('EMAIL_PASSWORD') or '').strip()
     if not sender or not password or not subscribers:
         return 0
@@ -797,9 +805,9 @@ def send_owner_social_pack_email(
     card_paths: Optional[List[Path]] = None,
 ) -> bool:
     """Send daily X, Reddit, and Shorts copy-paste pack (with PNG share card) to EMAIL_RECIPIENT."""
-    sender = (os.environ.get('EMAIL_SENDER') or '').strip()
+    sender = _get_email_sender()
     password = (os.environ.get('EMAIL_PASSWORD') or '').strip()
-    recipient = (os.environ.get('EMAIL_RECIPIENT') or '').strip()
+    recipient = _get_email_recipient()
     if not sender or not password or not recipient:
         print('[INFO] Missing EMAIL_SENDER / EMAIL_PASSWORD / EMAIL_RECIPIENT, skipping social pack email.')
         return False
@@ -901,6 +909,9 @@ def main(argv: Optional[List[str]] = None) -> int:
     if args.send_social_pack:
         ok_sp = send_owner_social_pack_email(snapshot, card_paths=card_paths)
         print(f'[OK] Owner social pack email sent={ok_sp}')
+        if not ok_sp:
+            print('[ERROR] Owner social pack email failed to send.')
+            return 1
 
     return 0
 

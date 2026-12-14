@@ -4,6 +4,10 @@ on:
   schedule:
     # 07:27 UTC (08:27 CET / 09:27 CEST) - staggered off minute 0/30, after morning scrapes
     - cron: '27 7 * * *'
+  workflow_run:
+    workflows:
+      - 'AI Editorial Agent (Gemini 4 + Decision 1 + Nano Banana)'
+    types: [completed]
   workflow_dispatch:
     inputs:
       send_newsletter:
@@ -29,6 +33,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 concurrency:
   group: daily-growth-broadcaster
@@ -51,14 +56,71 @@ jobs:
           python-version: '3.11'
           cache: 'pip'
 
+      - name: Decide whether to send (once-per-day morning guard)
+        id: guard
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT_NAME: ${{ github.event_name }}
+          WF_CONCLUSION: ${{ github.event.workflow_run.conclusion }}
+          CURRENT_RUN_ID: ${{ github.run_id }}
+          REPO: ${{ github.repository }}
+        run: |
+          python - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os, urllib.request
+          from datetime import datetime, timezone
+
+          event = os.environ.get('EVENT_NAME', '')
+          if event == 'workflow_dispatch':
+              print('should_run=true')
+              raise SystemExit(0)
+
+          now_utc = datetime.now(timezone.utc)
+          if event == 'workflow_run':
+              if os.environ.get('WF_CONCLUSION') != 'success':
+                  print('should_run=false')
+                  raise SystemExit(0)
+              if not (6 <= now_utc.hour <= 12):
+                  print('should_run=false')
+                  raise SystemExit(0)
+
+          today_prefix = now_utc.strftime('%Y-%m-%d')
+          cur_id = str(os.environ.get('CURRENT_RUN_ID', ''))
+          repo = os.environ.get('REPO', '')
+          tok = os.environ.get('GH_TOKEN', '')
+          try:
+              url = f'https://api.github.com/repos/{repo}/actions/workflows/daily_growth.yml/runs?status=completed&per_page=10'
+              headers = {'Accept': 'application/vnd.github+json', 'User-Agent': 'PicklyPro-Guard/1.0'}
+              if tok:
+                  headers['Authorization'] = f'Bearer {tok}'
+              req = urllib.request.Request(url, headers=headers)
+              with urllib.request.urlopen(req, timeout=10) as r:
+                  runs = json.loads(r.read().decode('utf-8')).get('workflow_runs') or []
+              for run in runs:
+                  if (
+                      str(run.get('id', '')) != cur_id
+                      and run.get('conclusion') == 'success'
+                      and run.get('event') != 'workflow_dispatch'
+                      and str(run.get('created_at', '')).startswith(today_prefix)
+                  ):
+                      print('should_run=false')
+                      raise SystemExit(0)
+          except Exception:
+              pass
+          print('should_run=true')
+          PY
+
       - name: Install dependencies
+        if: steps.guard.outputs.should_run == 'true'
         run: pip install -q requests cryptography Pillow
 
       - name: Run daily growth broadcaster
+        if: steps.guard.outputs.should_run == 'true'
         env:
           EMAIL_SENDER: ${{ secrets.EMAIL_SENDER }}
+          EMAIL_FROM: ${{ secrets.EMAIL_FROM }}
           EMAIL_PASSWORD: ${{ secrets.EMAIL_PASSWORD }}
           EMAIL_RECIPIENT: ${{ secrets.EMAIL_RECIPIENT }}
+          EMAIL_TO: ${{ secrets.EMAIL_TO }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           TELEGRAM_PUBLIC_CHANNEL_ID: ${{ secrets.TELEGRAM_PUBLIC_CHANNEL_ID }}
