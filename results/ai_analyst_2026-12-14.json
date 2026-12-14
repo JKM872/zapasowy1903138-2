@@ -1,12 +1,13 @@
 [
  {
   "key": "volleyball|Lugoj W vs CSM Constanta W|CSM Constanta W",
-  "verdict": "ODPUŚĆ",
-  "confidence": 2,
-  "reason": "Mecz pucharowy w siatkówce kobiet niesie ze sobą duże ryzyko wyrównanego przebiegu. H2H jest wyrównane, a kurs 1.70 nie w pełni rekompensuje niepewność.",
+  "verdict": "OBSERWUJ",
+  "confidence": 3,
+  "reason": "CSM Constanta wygrała cztery ostatnie mecze H2H oraz trzy ostatnie spotkania ligowe po 3:0, co daje solidną przewagę przy kursie 1.70 (EV +10.1%). Ostrożność nakazuje jednak niskie prawdopodobieństwo Forebet (55%, prognoza 2:3), bilans wyjazdowy WLLWW oraz negatywna flaga modelu historycznego (exclude).",
   "risks": [
-   "Pucharowy charakter spotkania",
-   "Wyrównana historia bezpośrednich pojedynków"
+   "Forebet tylko 55% (poniżej implikowanego kursu 1.70)",
+   "Mieszana forma wyjazdowa (WLLWW)",
+   "Mała próba Fan Vote (39 głosów)"
   ],
   "match": "Lugoj W vs CSM Constanta W",
   "pick": "CSM Constanta W",
@@ -19,10 +20,11 @@
   "key": "hockey|Ottawa Senators vs Buffalo Sabres|Ottawa Senators",
   "verdict": "OBSERWUJ",
   "confidence": 3,
-  "reason": "Ottawa prezentuje lepszą formę ogólną, ale w hokeju margines błędu jest niewielki. Dodatkowo w zespole gospodarzy notuje się istotne osłabienia kadrowe.",
+  "reason": "Ottawa imponuje formą (DWWWW, 13 pkt) i wysokim poparciem kibiców (76%), a także wygrała dwa ostatnie bezpośrednie starcia z Buffalo. Typ na zwycięstwo w regulaminowym czasie po kursie 1.95 niesie jednak ryzyko wobec prognozy Forebet na poziomie 54% (3:2), przyzwoitej gry Sabres na wyjazdach (LWWDW) i zgłoszonej absencji Warrena Foegele.",
   "risks": [
-   "Kontuzje kluczowych graczy gospodarzy",
-   "Specyfika i nieprzewidywalność ligi NHL"
+   "Niski margines Forebet (54%) przy kursie 3-drogowym 1.95",
+   "Kluczowa absencja: Warren Foegele",
+   "Ujemny historyczny bilans H2H (2-0-3)"
   ],
   "match": "Ottawa Senators vs Buffalo Sabres",
   "pick": "Ottawa Senators",
@@ -35,18 +37,18 @@
   "key": "volleyball|Stilon Gorzow vs GKS Katowice|GKS Katowice",
   "verdict": "GRAJ",
   "confidence": 5,
-  "reason": "GKS Katowice znajduje się w znakomitej formie (5 zwycięstw z rzędu), podczas gdy gospodarze przegrali wszystkie 5 ostatnich spotkań. Statystyki oraz wysokie poparcie kibiców zdecydowanie przemawiają za gośćmi.",
+  "reason": "GKS Katowice ma komplet zwycięstw w tym sezonie (WWWWW), podczas gdy Stilon przegrał wszystkie pięć meczów, w tym u siebie (LLLLL). Wszystkie sygnały (6/6), Forebet (75%, prognoza 0:3), Fan Vote (87%) oraz wysokie EV (+28.2%, bestOdds 1.72) jednoznacznie wspierają typ na gości.",
   "risks": [
-   "Gra na wyjeździe",
-   "Potencjalne przebudzenie gospodarzy"
+   "Dwie porażki Katowic w starszych meczach wyjazdowych (WWLLW)",
+   "Nieaktualne H2H (ostatni mecz w 02.2025)"
   ],
   "decisionManager": {
    "source": "gemini-decision-1",
-   "approveProb": 0.477,
+   "approveProb": 0.695,
    "action": "PUBLISH_STRONG",
    "trapRisk": "medium",
-   "editorialScore": 0.358,
-   "confidence": 0.383
+   "editorialScore": 0.514,
+   "confidence": 0.531
   },
   "match": "Stilon Gorzow vs GKS Katowice",
   "pick": "GKS Katowice",
@@ -59,10 +61,11 @@
   "key": "basketball|LG Sakers vs Seoul Thunders|LG Sakers",
   "verdict": "ODPUŚĆ",
   "confidence": 2,
-  "reason": "Mimo że gospodarze są faworytem, ujemna wartość Expected Value (EV) oraz trudne mecze bezpośrednie sugerują brak opłacalności tego typu przy obecnym kursie.",
+  "reason": "Kurs 1.40 na LG Sakers jest wyraźnie nieopłacalny przy prawdopodobieństwie Forebet 61% i ujemnym EV (-10.5%, edge -7.5%). Dodatkowo Seoul Thunders wygrali oba dotychczasowe mecze H2H w bieżącym sezonie.",
   "risks": [
-   "Ujemne EV",
-   "Niejednolita forma gospodarzy"
+   "Wyraźnie ujemne EV (-10.5%) i edge (-7.5%)",
+   "Dwie porażki z Seoul Thunders w bieżącym sezonie (H2H)",
+   "Niski kurs 1.40 przy ciasnym wyniku Forebet (80:76)"
   ],
   "match": "LG Sakers vs Seoul Thunders",
   "pick": "LG Sakers",
@@ -75,10 +78,10 @@
   "key": "basketball|Kumamoto vs Kagoshima Rebnise|Kumamoto",
   "verdict": "OBSERWUJ",
   "confidence": 3,
-  "reason": "Kumamoto ma dobrą serię i przewagę w H2H, jednak niski wskaźnik edge oraz niski kurs (1.40) przy znikomym value czynią zakład mało atrakcyjnym.",
+  "reason": "Kumamoto ma wyraźną przewagę sportową nad Kagoshimą (forma WWWLW vs LLWLW, H2H 4-1 i dwa listopadowe zwycięstwa na wyjeździe) oraz 91% głosów Fan Vote. Kurs 1.40 oferuje jednak śladowe EV (+2.6%) przy prawdopodobieństwie Forebet (64%) niższym od implikowanego z kursu (71.4%).",
   "risks": [
-   "Niski kurs bazowy",
-   "Niewielkie Expected Value"
+   "Forebet (64%) poniżej implikowanego prawdopodobieństwa kursu 1.40",
+   "Minimalna wartość oczekiwana (EV +2.6%)"
   ],
   "match": "Kumamoto vs Kagoshima Rebnise",
   "pick": "Kumamoto",
@@ -91,10 +94,11 @@
   "key": "basketball|Galil Elyon vs Hapoel Beer Sheva|Galil Elyon",
   "verdict": "ODPUŚĆ",
   "confidence": 1,
-  "reason": "Ocena analityczna (grade C) oraz wyraźnie ujemne Expected Value (-0.194) wskazują na wysokie ryzyko i brak opłacalności grania na gospodarzy.",
+  "reason": "Typ na Galil Elyon po kursie 1.45 przy ocenie grade C i prognozie Forebet zaledwie 56% generuje bardzo mocno ujemne EV (-19.4%, edge -13.4%). Ponadto Hapoel Beer Sheva zdominował wcześniejsze mecze bezpośrednie (bilans H2H 4-1 na korzyść gości).",
   "risks": [
-   "Bardzo niskie i ujemne EV",
-   "Słaba ocena modelu (grade C)"
+   "Bardzo niskie EV (-19.4%) i edge (-13.4%)",
+   "Niekorzystne H2H (1-4)",
+   "Niskie prawdopodobieństwo Forebet (56%) przy kursie 1.45"
   ],
   "match": "Galil Elyon vs Hapoel Beer Sheva",
   "pick": "Galil Elyon",
