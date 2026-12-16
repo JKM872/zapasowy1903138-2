@@ -1,6 +1,6 @@
 {
   "date": "2026-12-16",
-  "generated_at": "2026-12-16T19:36:51.672543+00:00",
+  "generated_at": "2026-12-16T22:45:33.507500+00:00",
   "issues": [
     {
       "level": "ALERT",
@@ -11,16 +11,6 @@
       "meaning": "Listing Forebet prawie pusty — zła data, Cloudflare lub zmiana HTML.",
       "action": "Sprawdź log forebet_listing / zrzut HTML; uruchom ponownie sport.",
       "url": "https://github.com/JKM872/zapasowy1903138-2/actions/runs/49858391015/job/153636199476"
-    },
-    {
-      "level": "ALERT",
-      "workflow": "oddssafari_dropping.yml",
-      "sport": "",
-      "code": "run_cancelled",
-      "problem": "Run cancelled",
-      "meaning": "Run was cancelled or timed out after running for a while.",
-      "action": "Open the log; raise timeout or fix the hang; re-run.",
-      "url": "https://github.com/JKM872/zapasowy1903138-2/actions/runs/49745812932"
     },
     {
       "level": "ALERT",
@@ -72,42 +62,31 @@
       "issues": [],
       "run": {
         "databaseId": 49870984359,
-        "status": "pending",
-        "conclusion": "",
+        "status": "completed",
+        "conclusion": "success",
         "url": "https://github.com/JKM872/zapasowy1903138-2/actions/runs/49870984359"
       }
     },
     {
       "workflow": "scrape_away.yml",
-      "runs_today": 2,
+      "runs_today": 4,
       "issues": [],
       "run": {
-        "databaseId": 49738803408,
+        "databaseId": 49912264875,
         "status": "completed",
         "conclusion": "success",
-        "url": "https://github.com/JKM872/zapasowy1903138-2/actions/runs/49738803408"
+        "url": "https://github.com/JKM872/zapasowy1903138-2/actions/runs/49912264875"
       }
     },
     {
       "workflow": "oddssafari_dropping.yml",
-      "runs_today": 1,
-      "issues": [
-        {
-          "level": "ALERT",
-          "workflow": "oddssafari_dropping.yml",
-          "sport": "",
-          "code": "run_cancelled",
-          "problem": "Run cancelled",
-          "meaning": "Run was cancelled or timed out after running for a while.",
-          "action": "Open the log; raise timeout or fix the hang; re-run.",
-          "url": "https://github.com/JKM872/zapasowy1903138-2/actions/runs/49745812932"
-        }
-      ],
+      "runs_today": 2,
+      "issues": [],
       "run": {
-        "databaseId": 49745812932,
+        "databaseId": 49889712168,
         "status": "completed",
-        "conclusion": "cancelled",
-        "url": "https://github.com/JKM872/zapasowy1903138-2/actions/runs/49745812932"
+        "conclusion": "success",
+        "url": "https://github.com/JKM872/zapasowy1903138-2/actions/runs/49889712168"
       }
     },
     {
@@ -123,24 +102,24 @@
     },
     {
       "workflow": "daily_digest.yml",
-      "runs_today": 1,
+      "runs_today": 2,
       "issues": [],
       "run": {
-        "databaseId": 49731841886,
+        "databaseId": 49907986553,
         "status": "completed",
         "conclusion": "success",
-        "url": "https://github.com/JKM872/zapasowy1903138-2/actions/runs/49731841886"
+        "url": "https://github.com/JKM872/zapasowy1903138-2/actions/runs/49907986553"
       }
     },
     {
       "workflow": "fan_favourites.yml",
-      "runs_today": 6,
+      "runs_today": 8,
       "issues": [],
       "run": {
-        "databaseId": 49867497322,
+        "databaseId": 49912265075,
         "status": "completed",
         "conclusion": "success",
-        "url": "https://github.com/JKM872/zapasowy1903138-2/actions/runs/49867497322"
+        "url": "https://github.com/JKM872/zapasowy1903138-2/actions/runs/49912265075"
       }
     },
     {
@@ -167,24 +146,24 @@
     },
     {
       "workflow": "coupons.yml",
-      "runs_today": 1,
+      "runs_today": 2,
       "issues": [],
       "run": {
-        "databaseId": 49721548629,
+        "databaseId": 49891637079,
         "status": "completed",
         "conclusion": "success",
-        "url": "https://github.com/JKM872/zapasowy1903138-2/actions/runs/49721548629"
+        "url": "https://github.com/JKM872/zapasowy1903138-2/actions/runs/49891637079"
       }
     },
     {
       "workflow": "check_results.yml",
-      "runs_today": 4,
+      "runs_today": 5,
       "issues": [],
       "run": {
-        "databaseId": 49853557124,
+        "databaseId": 49917118373,
         "status": "completed",
         "conclusion": "success",
-        "url": "https://github.com/JKM872/zapasowy1903138-2/actions/runs/49853557124"
+        "url": "https://github.com/JKM872/zapasowy1903138-2/actions/runs/49917118373"
       }
     },
     {
@@ -238,7 +217,7 @@
     }
   ],
   "counts": {
-    "ALERT": 4,
+    "ALERT": 3,
     "WARN": 0
   }
 }
