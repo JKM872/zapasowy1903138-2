@@ -1,6 +1,6 @@
 {
  "basketball|FC Porto|Bnei Herzliya": {
-  "checkedAt": "2026-12-16T05:14:05.187189+00:00",
+  "checkedAt": "2026-12-16T18:08:03.270055+00:00",
   "source": "llm",
   "confirmed": false,
   "side": "home",
@@ -9,23 +9,23 @@
     "name": "Xeyrius Williams",
     "importance": "key",
     "status": "out",
-    "reason": "injury"
+    "reason": "unavailable for the match"
    }
   ],
   "away": [],
   "sources": [
-   "https://basketballsphere.com/porto-vs-bnei-herzliya-prediction-fiba-champions-league-december-16-2026/",
-   "https://basketora.app/basketball-champions-league/bnei-herzliya-vs-fc-porto/lineups",
-   "https://onefootball.com/en/news/dundao-on-porto-bnei-herzliya-ready-well-give-our-all-43966870",
-   "https://basketora.app/basketball-champions-league/bnei-herzliya-vs-fc-porto/player-stats",
-   "https://basketballpredicts.com/en/game/503305/"
+   "https://basketballsphere.com/porto-vs-bnei-herzliya-16-12-2026-analiza-i-tip-za-kladjenje/",
+   "https://basketnews.com/teams/2240-bnei-penlink-herzliya/injuries.html",
+   "http://basketball.realgm.com/international/preview/2026-12-16/Bnei-Herzelia-at-FC-Porto-Ferpinta/534197",
+   "https://sport1.maariv.co.il/israeli-basketball/%D7%A0%D7%91%D7%97%D7%A8%D7%95%D7%AA-%D7%99%D7%A9%D7%A8%D7%90%D7%9C-%D7%91%D7%9B%D7%93%D7%95%D7%A8%D7%A1%D7%9C/article/2023394/",
+   "https://basketora.app/basketball-champions-league/bnei-herzliya-vs-fc-porto/lineups"
   ],
   "lineup": null,
   "board": "ok",
   "top_block": false,
   "netStars": 0,
   "netKey": 1,
-  "llmAt": "2026-12-16T05:14:05.187189+00:00",
+  "llmAt": "2026-12-16T18:08:03.270055+00:00",
   "sport": "basketball",
   "eventId": 16611534,
   "teams": {
@@ -88,8 +88,8 @@
   },
   "signals": [],
   "status": "no_key_absence",
-  "aiSummary": "FC Porto is missing key player Xeyrius Williams due to injury, while Bnei Herzliya has no reported absences. This absence slightly weakens our pick.",
-  "aiSummarySig": "2026-12-16T05:14:05.187189+00:00|False"
+  "aiSummary": "FC Porto is missing key player Xeyrius Williams, which weakens our pick.",
+  "aiSummarySig": "2026-12-16T18:08:03.270055+00:00|False"
  },
  "basketball|Cluj-Napoca|Siauliai": {
   "checkedAt": "2026-12-16T15:57:55.501585+00:00",
@@ -184,30 +184,64 @@
   "aiSummarySig": "2026-12-16T15:57:55.501585+00:00|False"
  },
  "basketball|Barcelona|Real Sociedad": {
-  "checkedAt": "2026-12-16T05:14:05.187189+00:00",
+  "checkedAt": "2026-12-16T18:08:03.270055+00:00",
   "source": "llm",
   "confirmed": false,
   "side": "home",
-  "home": [],
+  "home": [
+   {
+    "name": "Kevin Punter",
+    "importance": "star",
+    "status": "out",
+    "reason": "Ankle injury"
+   },
+   {
+    "name": "Justin Minaya",
+    "importance": "key",
+    "status": "out",
+    "reason": "Right soleus muscle injury"
+   },
+   {
+    "name": "Yoan Makoundou",
+    "importance": "key",
+    "status": "out",
+    "reason": "Left quadriceps muscle issue"
+   },
+   {
+    "name": "Josh Nebo",
+    "importance": "key",
+    "status": "out",
+    "reason": "Knee injury"
+   }
+  ],
   "away": [],
   "sources": [
-   "https://www.rotowire.com/euro/daily-lineups.php",
-   "https://basketora.app/euroleague/barcelona-vs-baskonia/lineups",
-   "https://www.sportschau.de/live-und-ergebnisse/basketball/euroleague-basketball/ma12386075/saski-baskonia_fc-barcelona/spiel-kader",
-   "https://www.flashscore.ca/game/basketball/barcelona-EDQLcAfL/saski-baskonia-8zQPdU9R/summary/lineups/",
-   "https://www.euroleaguebasketball.net/en/euroleague/game-center/2026-27/kosner-baskonia-vitoria-gasteiz-fc-barcelona/E2026/168/"
+   "https://basketballsphere.com/en/injuries/euroleague/",
+   "https://sportando.basketball/en/barcelonas-punter-out-against-baskonia-sekulic-targets-possible-friday-return/",
+   "https://www.pirscout.com/en/injuries",
+   "https://basketballsphere.com/en/baskonia-vs-barcelona-prediction-odds-euroleague-december-16-2026/",
+   "https://basketballstats.eu/en/team/barcelona/"
   ],
   "lineup": null,
-  "board": "ok",
-  "top_block": false,
-  "netStars": 0,
-  "netKey": 0,
-  "llmAt": "2026-12-16T05:14:05.187189+00:00",
+  "board": "downgrade",
+  "top_block": true,
+  "netStars": 1,
+  "netKey": 4,
+  "llmAt": "2026-12-16T18:08:03.270055+00:00",
   "sport": "basketball",
-  "signals": [],
-  "status": "no_key_absence",
-  "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-16T05:14:05.187189+00:00|False"
+  "signals": [
+   {
+    "kind": "star_out",
+    "name": "Kevin Punter",
+    "share": null,
+    "basis": "market value",
+    "reason": "Ankle injury",
+    "source": "llm"
+   }
+  ],
+  "status": "star_out",
+  "aiSummary": "Barcelona’s key absences—Kevin Punter, Justin Minaya, Yoan Makoundou and Josh Nebo—are significant, while Real Sociedad has no reported missing players.",
+  "aiSummarySig": "2026-12-16T18:08:03.270055+00:00|False"
  },
  "basketball|Bakken Bears|Prievidza": {
   "checkedAt": "2026-12-16T05:14:05.187189+00:00",
@@ -513,29 +547,38 @@
   "aiSummarySig": "2026-12-16T05:14:05.187189+00:00|False"
  },
  "basketball|Chemnitz|Trento": {
-  "checkedAt": "2026-12-16T05:14:05.187189+00:00",
-  "source": "search",
+  "checkedAt": "2026-12-16T18:08:03.270055+00:00",
+  "source": "llm",
   "confirmed": false,
   "side": "home",
-  "home": [
+  "home": [],
+  "away": [
    {
-    "name": "Kaza Kajami-Keane",
-    "importance": "star",
+    "name": "Patrick Hassan",
+    "importance": "key",
     "status": "out",
-    "reason": "hamstring injury sustained in training, unable to travel to Italy",
-    "url": "https://www.chemnitz99.de/news/1255/niners-gastspiel-in-italien"
+    "reason": "injury (knee tendon surgery)"
+   },
+   {
+    "name": "Darius Brown",
+    "importance": "key",
+    "status": "out",
+    "reason": "injury (medial calf muscle tear)"
    }
   ],
-  "away": [],
   "sources": [
-   "https://www.chemnitz99.de/news/1255/niners-gastspiel-in-italien"
+   "https://www.pianetabasket.com/eurocup-fiba-europe-cup/trento-a-chemnitz-per-agganciare-il-quarto-posto-brown-e-hassan-ancora-out",
+   "https://basketballsphere.com/en/chemnitz-vs-trento-prediction-odds-eurocup-december-16-2026/",
+   "https://www.chemnitz99.de/news/1453/kleines-endspiel-gegen-trento",
+   "https://injuriesandsuspensions.com/matches/2714/niners-chemnitz-vs-aquila-basket-trento-2026-12-16-g10",
+   "https://sportando.basketball/niners-chemnitz-aquila-trento-eurocup-26-27/"
   ],
   "lineup": null,
-  "board": "downgrade",
-  "top_block": true,
-  "netStars": 1,
-  "netKey": 1,
-  "llmAt": "2026-12-16T05:14:05.187189+00:00",
+  "board": "ok",
+  "top_block": false,
+  "netStars": 0,
+  "netKey": -2,
+  "llmAt": "2026-12-16T18:08:03.270055+00:00",
   "sport": "basketball",
   "eventId": 16561741,
   "teams": {
@@ -598,8 +641,8 @@
   },
   "signals": [],
   "status": "no_key_absence",
-  "aiSummary": "Chemnitz will be without star Kaza Kajami-Keane due to a hamstring injury, while Trento has no reported absences. This absence weakens our pick as it removes a key player from the home team.",
-  "aiSummarySig": "2026-12-16T05:14:05.187189+00:00|False"
+  "aiSummary": "Trento is missing key players Patrick Hassan and Darius Brown due to injuries, while Chemnitz has no reported absences. This significantly weakens the away team's chances.",
+  "aiSummarySig": "2026-12-16T18:08:03.270055+00:00|False"
  },
  "basketball|Boca K|Union Florida K": {
   "checkedAt": "2026-12-16T15:57:55.501585+00:00",
@@ -676,7 +719,7 @@
   "aiSummarySig": "2026-12-16T15:57:55.501585+00:00|False"
  },
  "basketball|Liverpool|Bournemouth": {
-  "checkedAt": "2026-12-16T15:57:55.501585+00:00",
+  "checkedAt": "2026-12-16T18:08:03.270055+00:00",
   "source": null,
   "confirmed": false,
   "side": "home",
@@ -793,7 +836,7 @@
   "signals": [],
   "status": "no_key_absence",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-16T15:57:55.501585+00:00|False"
+  "aiSummarySig": "2026-12-16T18:08:03.270055+00:00|False"
  },
  "basketball|Cleveland Cavaliers|San Antonio Spurs": {
   "checkedAt": "2026-12-16T05:14:05.187189+00:00",
@@ -1341,7 +1384,7 @@
   "aiSummarySig": "2026-12-16T07:21:50.736784+00:00|False"
  },
  "football|Sant Andreu|Valencia": {
-  "checkedAt": "2026-12-16T05:14:05.187189+00:00",
+  "checkedAt": "2026-12-16T18:08:03.270055+00:00",
   "source": "sofascore",
   "confirmed": false,
   "side": "away",
@@ -1425,10 +1468,10 @@
   "signals": [],
   "status": "no_key_absence",
   "aiSummary": "Valencia is missing star player A. Dieng due to a hamstring injury, while Sant Andreu has no reported absences.",
-  "aiSummarySig": "2026-12-16T05:14:05.187189+00:00|False"
+  "aiSummarySig": "2026-12-16T18:08:03.270055+00:00|False"
  },
  "football|Napoli|Fiorentina": {
-  "checkedAt": "2026-12-16T05:14:05.187189+00:00",
+  "checkedAt": "2026-12-16T18:08:03.270055+00:00",
   "source": "sofascore",
   "confirmed": false,
   "side": "home",
@@ -1586,10 +1629,10 @@
   ],
   "status": "star_out",
   "aiSummary": "Napoli's absences include key players Vergara, Neres, and Beukema, while Fiorentina is missing star P. Gonçalves.",
-  "aiSummarySig": "2026-12-16T05:14:05.187189+00:00|False"
+  "aiSummarySig": "2026-12-16T18:08:03.270055+00:00|False"
  },
  "football|Liverpool|Bournemouth": {
-  "checkedAt": "2026-12-16T05:14:05.187189+00:00",
+  "checkedAt": "2026-12-16T18:08:03.270055+00:00",
   "source": "sofascore",
   "confirmed": false,
   "side": "home",
@@ -1617,12 +1660,20 @@
     "reason": "Physical Discomfort",
     "id": 151545,
     "source": "sofascore"
+   },
+   {
+    "name": "W. Endo",
+    "importance": "other",
+    "status": "out",
+    "reason": "Muscle Injury",
+    "id": 143040,
+    "source": "sofascore"
    }
   ],
   "away": [
    {
     "name": "A. Tóth",
-    "importance": "other",
+    "importance": "key",
     "status": "out",
     "reason": "Hamstring Injury",
     "id": 1476524,
@@ -1635,6 +1686,14 @@
     "reason": "Ankle Injury",
     "id": 1010655,
     "source": "sofascore"
+   },
+   {
+    "name": "A. Scott",
+    "importance": "star",
+    "status": "doubtful",
+    "reason": "Knock Injury",
+    "id": 1104986,
+    "source": "sofascore"
    }
   ],
   "sources": null,
@@ -1642,7 +1701,7 @@
   "board": "ok",
   "top_block": false,
   "netStars": 0,
-  "netKey": 1,
+  "netKey": 0,
   "sport": "football",
   "extra": {
    "home": [
@@ -1819,8 +1878,8 @@
    }
   ],
   "status": "star_out",
-  "aiSummary": "Liverpool's absence of key striker H. Ekitiké is significant, while Bournemouth's missing players are less impactful.",
-  "aiSummarySig": "2026-12-16T05:14:05.187189+00:00|False"
+  "aiSummary": "Liverpool's absence of key forward H. Ekitiké is a notable blow, while Bournemouth's missing key player A.",
+  "aiSummarySig": "2026-12-16T18:08:03.270055+00:00|False"
  },
  "football|Costa Adeje Tenerife K|Alaves K": {
   "checkedAt": "2026-12-16T15:57:55.501585+00:00",
@@ -2795,7 +2854,7 @@
   "aiSummarySig": "2026-12-16T05:37:57.792379+00:00|False"
  },
  "football|Koge K|Benfica K": {
-  "checkedAt": "2026-12-16T15:57:55.501585+00:00",
+  "checkedAt": "2026-12-16T18:08:03.270055+00:00",
   "source": null,
   "confirmed": false,
   "side": "away",
@@ -2829,7 +2888,7 @@
   "signals": [],
   "status": "unknown",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-16T15:57:55.501585+00:00|False"
+  "aiSummarySig": "2026-12-16T18:08:03.270055+00:00|False"
  },
  "football|Maritimo|Lusitania FC": {
   "checkedAt": "2026-12-16T15:57:55.501585+00:00",
@@ -2944,7 +3003,7 @@
   "aiSummarySig": "2026-12-16T05:14:05.187189+00:00|False"
  },
  "handball|Liverpool|Bournemouth": {
-  "checkedAt": "2026-12-16T15:57:55.501585+00:00",
+  "checkedAt": "2026-12-16T18:08:03.270055+00:00",
   "source": null,
   "confirmed": false,
   "side": "home",
@@ -2956,7 +3015,7 @@
   "signals": [],
   "status": "unknown",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-16T15:57:55.501585+00:00|False"
+  "aiSummarySig": "2026-12-16T18:08:03.270055+00:00|False"
  },
  "hockey|Abbotsford Canucks|Hamilton Hammers": {
   "checkedAt": "2026-12-16T15:57:55.501585+00:00",
@@ -4649,10 +4708,11 @@
     "eid": 16341039
    }
   },
-  "signals": [],
-  "status": "no_key_absence",
   "aiSummary": "Servette are missing star Jeremy Frick plus several other regulars, whereas Zurich only lose three non‑star players.",
-  "aiSummarySig": "2026-12-16T15:57:55.501585+00:00|False"
+  "aiSummarySig": "2026-12-16T15:57:55.501585+00:00|False",
+  "lastFailAt": "2026-12-16T18:08:03.270055+00:00",
+  "signals": [],
+  "status": "no_key_absence"
  },
  "hockey|Detroit Red Wings|Los Angeles Kings": {
   "checkedAt": "2026-12-16T05:14:05.187189+00:00",
@@ -5183,7 +5243,7 @@
   "aiSummarySig": "2026-12-16T05:14:05.187189+00:00|False"
  },
  "tennis|Alves M.|Chepelev A.": {
-  "checkedAt": "2026-12-16T15:57:55.501585+00:00",
+  "checkedAt": "2026-12-16T18:08:03.270055+00:00",
   "source": null,
   "confirmed": false,
   "side": "home",
@@ -5195,7 +5255,7 @@
   "signals": [],
   "status": "unknown",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-16T15:57:55.501585+00:00|False"
+  "aiSummarySig": "2026-12-16T18:08:03.270055+00:00|False"
  },
  "tennis|Nepliy E.|Yuhan L.": {
   "checkedAt": "2026-12-16T05:37:57.792379+00:00",
@@ -5763,7 +5823,7 @@
   "aiSummarySig": "2026-12-16T05:14:05.187189+00:00|False"
  },
  "tennis|Liverpool|Bournemouth": {
-  "checkedAt": "2026-12-16T15:57:55.501585+00:00",
+  "checkedAt": "2026-12-16T18:08:03.270055+00:00",
   "source": null,
   "confirmed": false,
   "side": "home",
@@ -5775,7 +5835,7 @@
   "signals": [],
   "status": "unknown",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-16T15:57:55.501585+00:00|False"
+  "aiSummarySig": "2026-12-16T18:08:03.270055+00:00|False"
  },
  "tennis|Chepelev A.|Fernandez B.": {
   "checkedAt": "2026-12-16T15:57:55.501585+00:00",
@@ -5928,7 +5988,7 @@
   "aiSummarySig": "2026-12-16T15:57:55.501585+00:00|False"
  },
  "tennis|Goncalves V.|Chabalgoity P. H.": {
-  "checkedAt": "2026-12-16T15:57:55.501585+00:00",
+  "checkedAt": "2026-12-16T18:08:03.270055+00:00",
   "source": null,
   "confirmed": false,
   "side": "away",
@@ -5940,7 +6000,7 @@
   "signals": [],
   "status": "unknown",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-16T15:57:55.501585+00:00|False"
+  "aiSummarySig": "2026-12-16T18:08:03.270055+00:00|False"
  },
  "tennis|Lock C.|Jones M.": {
   "checkedAt": "2026-12-16T07:21:50.736784+00:00",
@@ -6092,7 +6152,7 @@
   "aiSummarySig": "2026-12-16T15:57:55.501585+00:00|False"
  },
  "volleyball|Barcelona|Real Sociedad": {
-  "checkedAt": "2026-12-16T15:57:55.501585+00:00",
+  "checkedAt": "2026-12-16T18:08:03.270055+00:00",
   "source": null,
   "confirmed": false,
   "side": "home",
@@ -6104,10 +6164,10 @@
   "signals": [],
   "status": "unknown",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-16T15:57:55.501585+00:00|False"
+  "aiSummarySig": "2026-12-16T18:08:03.270055+00:00|False"
  },
  "volleyball|NUC Volleyball K|FC Porto K": {
-  "checkedAt": "2026-12-16T15:57:55.501585+00:00",
+  "checkedAt": "2026-12-16T18:08:03.270055+00:00",
   "source": null,
   "confirmed": false,
   "side": "away",
@@ -6141,10 +6201,10 @@
   "signals": [],
   "status": "unknown",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-16T15:57:55.501585+00:00|False"
+  "aiSummarySig": "2026-12-16T18:08:03.270055+00:00|False"
  },
  "volleyball|Liverpool|Bournemouth": {
-  "checkedAt": "2026-12-16T15:57:55.501585+00:00",
+  "checkedAt": "2026-12-16T18:08:03.270055+00:00",
   "source": null,
   "confirmed": false,
   "side": "home",
@@ -6156,7 +6216,7 @@
   "signals": [],
   "status": "unknown",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-16T15:57:55.501585+00:00|False"
+  "aiSummarySig": "2026-12-16T18:08:03.270055+00:00|False"
  },
  "volleyball|Panathinaikos|Olympiakos": {
   "checkedAt": "2026-12-16T15:57:55.501585+00:00",
@@ -6196,7 +6256,7 @@
   "aiSummarySig": "2026-12-16T15:57:55.501585+00:00|False"
  },
  "volleyball|Partizan|Crvena zvezda": {
-  "checkedAt": "2026-12-16T15:57:55.501585+00:00",
+  "checkedAt": "2026-12-16T18:08:03.270055+00:00",
   "source": null,
   "confirmed": false,
   "side": "home",
@@ -6230,7 +6290,7 @@
   "signals": [],
   "status": "unknown",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-16T15:57:55.501585+00:00|False"
+  "aiSummarySig": "2026-12-16T18:08:03.270055+00:00|False"
  },
  "basketball|Minnesota W|Mercyhurst Lakers W": {
   "checkedAt": "2026-12-16T05:37:57.792379+00:00",
@@ -7355,7 +7415,7 @@
   "status": "unknown"
  },
  "basketball|Avenir Chartres W|Charnay Bourgogne Sud W": {
-  "checkedAt": "2026-12-16T15:57:55.501585+00:00",
+  "checkedAt": "2026-12-16T18:08:03.270055+00:00",
   "source": null,
   "confirmed": false,
   "side": "away",
@@ -7427,7 +7487,7 @@
   "status": "unknown"
  },
  "basketball|Flammes Carolo W|USK Prague W": {
-  "checkedAt": "2026-12-16T15:57:55.501585+00:00",
+  "checkedAt": "2026-12-16T18:08:03.270055+00:00",
   "source": null,
   "confirmed": false,
   "side": "away",
@@ -7499,7 +7559,7 @@
   "status": "unknown"
  },
  "basketball|Lugano Tigers|Zurich": {
-  "checkedAt": "2026-12-16T15:57:55.501585+00:00",
+  "checkedAt": "2026-12-16T18:08:03.270055+00:00",
   "source": null,
   "confirmed": false,
   "side": "home",
@@ -7571,7 +7631,7 @@
   "status": "unknown"
  },
  "basketball|Landes W|Schio W": {
-  "checkedAt": "2026-12-16T15:57:55.501585+00:00",
+  "checkedAt": "2026-12-16T18:08:03.270055+00:00",
   "source": null,
   "confirmed": false,
   "side": "away",
@@ -7643,7 +7703,7 @@
   "status": "unknown"
  },
  "basketball|Toulouse W|Angers W": {
-  "checkedAt": "2026-12-16T15:57:55.501585+00:00",
+  "checkedAt": "2026-12-16T18:08:03.270055+00:00",
   "source": null,
   "confirmed": false,
   "side": "away",
@@ -7715,7 +7775,7 @@
   "status": "unknown"
  },
  "basketball|Keflavik W|Tindastoll W": {
-  "checkedAt": "2026-12-16T15:57:55.501585+00:00",
+  "checkedAt": "2026-12-16T18:08:03.270055+00:00",
   "source": null,
   "confirmed": false,
   "side": "home",
@@ -7787,7 +7847,7 @@
   "status": "unknown"
  },
  "basketball|Cento|Mestre": {
-  "checkedAt": "2026-12-16T15:57:55.501585+00:00",
+  "checkedAt": "2026-12-16T18:08:03.270055+00:00",
   "source": null,
   "confirmed": false,
   "side": "away",
@@ -7859,7 +7919,7 @@
   "status": "unknown"
  },
  "basketball|JuVi Cremona|Rimini": {
-  "checkedAt": "2026-12-16T15:57:55.501585+00:00",
+  "checkedAt": "2026-12-16T18:08:03.270055+00:00",
   "source": null,
   "confirmed": false,
   "side": "away",
@@ -7931,7 +7991,7 @@
   "status": "unknown"
  },
  "basketball|Montecatini|Ruvo Di Puglia": {
-  "checkedAt": "2026-12-16T15:57:55.501585+00:00",
+  "checkedAt": "2026-12-16T18:08:03.270055+00:00",
   "source": null,
   "confirmed": false,
   "side": "home",
@@ -8003,7 +8063,7 @@
   "status": "unknown"
  },
  "basketball|Bristol Flyers|Jonava": {
-  "checkedAt": "2026-12-16T15:57:55.501585+00:00",
+  "checkedAt": "2026-12-16T18:08:03.270055+00:00",
   "source": null,
   "confirmed": false,
   "side": "home",
@@ -8075,7 +8135,7 @@
   "status": "unknown"
  },
  "basketball|Sebastiani Rieti|Basket Torino": {
-  "checkedAt": "2026-12-16T15:57:55.501585+00:00",
+  "checkedAt": "2026-12-16T18:08:03.270055+00:00",
   "source": null,
   "confirmed": false,
   "side": "home",
@@ -8147,7 +8207,7 @@
   "status": "unknown"
  },
  "basketball|Vigevano|Caserta": {
-  "checkedAt": "2026-12-16T15:57:55.501585+00:00",
+  "checkedAt": "2026-12-16T18:08:03.270055+00:00",
   "source": null,
   "confirmed": false,
   "side": "home",
@@ -8596,7 +8656,7 @@
   "status": "unknown"
  },
  "handball|Ringsted|Kolding": {
-  "checkedAt": "2026-12-16T15:57:55.501585+00:00",
+  "checkedAt": "2026-12-16T18:08:03.270055+00:00",
   "source": null,
   "confirmed": false,
   "side": "home",
@@ -8754,13 +8814,14 @@
     "eid": 16828963
    }
   },
-  "signals": [],
-  "status": "no_key_absence",
   "aiSummary": "Alingsas are missing star Niklas Kraft due to a heart infection.",
-  "aiSummarySig": "2026-12-16T15:57:55.501585+00:00|False"
+  "aiSummarySig": "2026-12-16T15:57:55.501585+00:00|False",
+  "lastFailAt": "2026-12-16T18:08:03.270055+00:00",
+  "signals": [],
+  "status": "no_key_absence"
  },
  "handball|Tumba|Varberg": {
-  "checkedAt": "2026-12-16T15:57:55.501585+00:00",
+  "checkedAt": "2026-12-16T18:08:03.270055+00:00",
   "source": null,
   "confirmed": false,
   "side": "away",
@@ -8795,7 +8856,7 @@
   "status": "unknown"
  },
  "handball|St. Gallen|Bern": {
-  "checkedAt": "2026-12-16T15:57:55.501585+00:00",
+  "checkedAt": "2026-12-16T18:08:03.270055+00:00",
   "source": null,
   "confirmed": false,
   "side": "home",
@@ -9870,7 +9931,7 @@
   "status": "unknown"
  },
  "hockey|Lorenskog|Gruner": {
-  "checkedAt": "2026-12-16T15:57:55.501585+00:00",
+  "checkedAt": "2026-12-16T18:08:03.270055+00:00",
   "source": null,
   "confirmed": false,
   "side": "home",
@@ -9905,7 +9966,7 @@
   "status": "unknown"
  },
  "hockey|Troja/Ljungby|Tranas": {
-  "checkedAt": "2026-12-16T15:57:55.501585+00:00",
+  "checkedAt": "2026-12-16T18:08:03.270055+00:00",
   "source": null,
   "confirmed": false,
   "side": "away",
@@ -9940,7 +10001,7 @@
   "status": "unknown"
  },
  "hockey|Klagenfurt|Fehervar AV19": {
-  "checkedAt": "2026-12-16T15:57:55.501585+00:00",
+  "checkedAt": "2026-12-16T18:08:03.270055+00:00",
   "source": null,
   "confirmed": false,
   "side": "home",
@@ -9975,7 +10036,7 @@
   "status": "unknown"
  },
  "hockey|Villach|TWK Innsbruck": {
-  "checkedAt": "2026-12-16T15:57:55.501585+00:00",
+  "checkedAt": "2026-12-16T18:08:03.270055+00:00",
   "source": null,
   "confirmed": false,
   "side": "home",
@@ -10010,7 +10071,7 @@
   "status": "unknown"
  },
  "hockey|Davos|Langnau Tigers": {
-  "checkedAt": "2026-12-16T15:57:55.501585+00:00",
+  "checkedAt": "2026-12-16T18:08:03.270055+00:00",
   "source": null,
   "confirmed": false,
   "side": "home",
@@ -10058,7 +10119,7 @@
   "status": "unknown"
  },
  "hockey|EHC Kloten|Rapperswil-Jona": {
-  "checkedAt": "2026-12-16T15:57:55.501585+00:00",
+  "checkedAt": "2026-12-16T18:08:03.270055+00:00",
   "source": null,
   "confirmed": false,
   "side": "home",
@@ -10093,7 +10154,7 @@
   "status": "unknown"
  },
  "hockey|Bolzano|Ferencvaros": {
-  "checkedAt": "2026-12-16T15:57:55.501585+00:00",
+  "checkedAt": "2026-12-16T18:08:03.270055+00:00",
   "source": null,
   "confirmed": false,
   "side": "home",
@@ -10335,7 +10396,7 @@
   "status": "unknown"
  },
  "volleyball|Subotica|Vojvodina": {
-  "checkedAt": "2026-12-16T15:57:55.501585+00:00",
+  "checkedAt": "2026-12-16T18:08:03.270055+00:00",
   "source": null,
   "confirmed": false,
   "side": "home",
@@ -10370,7 +10431,7 @@
   "status": "unknown"
  },
  "volleyball|Dudingen W|Zeleznicar W": {
-  "checkedAt": "2026-12-16T15:57:55.501585+00:00",
+  "checkedAt": "2026-12-16T18:08:03.270055+00:00",
   "source": null,
   "confirmed": false,
   "side": "home",
@@ -10566,7 +10627,7 @@
   "status": "no_key_absence"
  },
  "basketball|Buducnost|Tofas": {
-  "checkedAt": "2026-12-16T06:58:24.719181+00:00",
+  "checkedAt": "2026-12-16T18:08:03.270055+00:00",
   "source": "llm",
   "confirmed": false,
   "side": "home",
@@ -10579,9 +10640,9 @@
    },
    {
     "name": "Iverson Molinar",
-    "importance": "key",
+    "importance": "star",
     "status": "doubtful",
-    "reason": "day‑to‑day"
+    "reason": "day-to-day injury"
    }
   ],
   "away": [
@@ -10594,17 +10655,17 @@
   ],
   "sources": [
    "https://basketballsphere.com/en/buducnost-vs-tofas-prediction-odds-eurocup-december-16-2026/",
-   "https://www.flashscore.in/match/basketball/buducnost-6s1E9IqE/tofas-ljIF1MyG/summary/lineups/",
    "https://basketora.app/eurocup/buducnost-vs-tofas/lineups",
    "https://www.sportschau.de/live-und-ergebnisse/basketball/uleb-euro-cup/ma12322255/kk-buducnost_tofas-sk/spiel-kader",
-   "https://www.sportytrader.com/en/results-live/buducnost-voli-tofas-bursa-8657362/"
+   "https://www.sportytrader.com/en/results-live/buducnost-voli-tofas-bursa-8657362/",
+   "https://ran.joyn.de/sports/ticker/ma12322255-kk-buducnost-tofas-sk"
   ],
   "lineup": null,
   "board": "ok",
   "top_block": false,
   "netStars": -1,
   "netKey": 0,
-  "llmAt": "2026-12-16T06:58:24.719181+00:00",
+  "llmAt": "2026-12-16T18:08:03.270055+00:00",
   "sport": "basketball",
   "eventId": 16561739,
   "teams": {
@@ -10666,28 +10727,30 @@
    }
   },
   "signals": [],
-  "status": "no_key_absence"
+  "status": "no_key_absence",
+  "aiSummary": "Buducnost faces significant absences with key player Emir Hadzifejzovic out and star Iverson Molinar doubtful, while Tofas is missing star Bryce Jones. These injuries weaken our pick by reducing the home team's depth and quality.",
+  "aiSummarySig": "2026-12-16T18:08:03.270055+00:00|False"
  },
  "basketball|Sporting CP|Gence": {
-  "checkedAt": "2026-12-16T06:58:24.719181+00:00",
+  "checkedAt": "2026-12-16T18:08:03.270055+00:00",
   "source": "llm",
   "confirmed": false,
   "side": "home",
   "home": [],
   "away": [],
   "sources": [
-   "https://sapo.pt/artigo/sporting-joga-pela-honra-na-fiba-europe-cup-deixar-para-tras-o-que-aconteceu-e-concentrar-no-presente-6b217c287663c142d78ee8b1",
-   "https://basketora.app/fiba-europe-cup/gence-vs-sporting-cp/lineups",
-   "https://www.flashscore.com/match/basketball/gence-Qc0OpNIl/sporting-cp-EPAP2dlG/summary/lineups/",
-   "https://www.flashscore.pt/equipa/sporting/EPAP2dlG/",
-   "https://www.bball.is/basketball/game/match-sporting-cp-vs-gence-bc/x7lm73t36z5yr2w"
+   "https://basketball.realgm.com/international/preview/2026-12-16/Gence-BC-at-Sporting-Clube-de-Portugal/545293",
+   "https://scores.sir.sportradar.com/en/match/75108342",
+   "https://exa.ai/library/sports/event/qlr5ghjydm3",
+   "https://www.fpb.pt/noticia/quarta-feira-europeia-para-sporting-benfica-e-fc-porto/",
+   "https://diadejogo.pt/noticias/basquetebol-sporting-gence-em-direto-2026-12-16"
   ],
   "lineup": null,
   "board": "ok",
   "top_block": false,
   "netStars": 0,
   "netKey": 0,
-  "llmAt": "2026-12-16T06:58:24.719181+00:00",
+  "llmAt": "2026-12-16T18:08:03.270055+00:00",
   "sport": "basketball",
   "eventId": 17206910,
   "teams": {
@@ -10751,7 +10814,7 @@
   "signals": [],
   "status": "no_key_absence",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-16T06:58:24.719181+00:00|False"
+  "aiSummarySig": "2026-12-16T18:08:03.270055+00:00|False"
  },
  "football|Al Akhdood|Al Jeel": {
   "checkedAt": "2026-12-16T06:58:24.719181+00:00",
@@ -10843,7 +10906,7 @@
   "aiSummarySig": "2026-12-16T06:58:24.719181+00:00|False"
  },
  "volleyball|Deya Volley|CSKA Sofia": {
-  "checkedAt": "2026-12-16T15:57:55.501585+00:00",
+  "checkedAt": "2026-12-16T18:08:03.270055+00:00",
   "source": null,
   "confirmed": false,
   "side": "away",
@@ -10877,10 +10940,10 @@
   "signals": [],
   "status": "unknown",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-16T15:57:55.501585+00:00|False"
+  "aiSummarySig": "2026-12-16T18:08:03.270055+00:00|False"
  },
  "basketball|Bonn|Joventut Badalona": {
-  "checkedAt": "2026-12-16T15:57:55.501585+00:00",
+  "checkedAt": "2026-12-16T18:08:03.270055+00:00",
   "source": null,
   "confirmed": false,
   "side": "away",
@@ -10951,10 +11014,10 @@
   "signals": [],
   "status": "unknown",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-16T15:57:55.501585+00:00|False"
+  "aiSummarySig": "2026-12-16T18:08:03.270055+00:00|False"
  },
  "basketball|Zaragoza|Barcelona": {
-  "checkedAt": "2026-12-16T15:57:55.501585+00:00",
+  "checkedAt": "2026-12-16T18:08:03.270055+00:00",
   "source": null,
   "confirmed": false,
   "side": "away",
@@ -10966,7 +11029,7 @@
   "signals": [],
   "status": "unknown",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-16T15:57:55.501585+00:00|False"
+  "aiSummarySig": "2026-12-16T18:08:03.270055+00:00|False"
  },
  "basketball|Rilski Sportist|SCM Craiova": {
   "checkedAt": "2026-12-16T15:57:55.501585+00:00",
@@ -11288,7 +11351,7 @@
   "aiSummarySig": "2026-12-16T06:58:24.719181+00:00|False"
  },
  "basketball|Maxima Roma|Tenerife": {
-  "checkedAt": "2026-12-16T15:57:55.501585+00:00",
+  "checkedAt": "2026-12-16T18:08:03.270055+00:00",
   "source": null,
   "confirmed": false,
   "side": "away",
@@ -11359,7 +11422,7 @@
   "signals": [],
   "status": "unknown",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-16T15:57:55.501585+00:00|False"
+  "aiSummarySig": "2026-12-16T18:08:03.270055+00:00|False"
  },
  "basketball|KCC Egis|Anyang JungKwanJang": {
   "checkedAt": "2026-12-16T06:58:24.719181+00:00",
@@ -11562,7 +11625,7 @@
   "aiSummarySig": "2026-12-16T06:58:24.719181+00:00|False"
  },
  "handball|Zaragoza|Barcelona": {
-  "checkedAt": "2026-12-16T15:57:55.501585+00:00",
+  "checkedAt": "2026-12-16T18:08:03.270055+00:00",
   "source": null,
   "confirmed": false,
   "side": "away",
@@ -11574,7 +11637,7 @@
   "signals": [],
   "status": "unknown",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-16T15:57:55.501585+00:00|False"
+  "aiSummarySig": "2026-12-16T18:08:03.270055+00:00|False"
  },
  "handball|Cisne|Nava": {
   "checkedAt": "2026-12-16T15:57:55.501585+00:00",
@@ -12297,7 +12360,7 @@
   "aiSummarySig": "2026-12-16T15:57:55.501585+00:00|False"
  },
  "tennis|A Coruna|Real Madryt": {
-  "checkedAt": "2026-12-16T15:57:55.501585+00:00",
+  "checkedAt": "2026-12-16T18:08:03.270055+00:00",
   "source": null,
   "confirmed": false,
   "side": "away",
@@ -12309,10 +12372,10 @@
   "signals": [],
   "status": "unknown",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-16T15:57:55.501585+00:00|False"
+  "aiSummarySig": "2026-12-16T18:08:03.270055+00:00|False"
  },
  "tennis|Zaragoza|Barcelona": {
-  "checkedAt": "2026-12-16T15:57:55.501585+00:00",
+  "checkedAt": "2026-12-16T18:08:03.270055+00:00",
   "source": null,
   "confirmed": false,
   "side": "away",
@@ -12324,7 +12387,7 @@
   "signals": [],
   "status": "unknown",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-16T15:57:55.501585+00:00|False"
+  "aiSummarySig": "2026-12-16T18:08:03.270055+00:00|False"
  },
  "tennis|L. Massard|G. Tabacco": {
   "checkedAt": "2026-12-16T06:58:24.719181+00:00",
@@ -12402,7 +12465,7 @@
   "aiSummarySig": "2026-12-16T06:58:24.719181+00:00|False"
  },
  "tennis|G. Minnen|M. Timofeeva": {
-  "checkedAt": "2026-12-16T15:57:55.501585+00:00",
+  "checkedAt": "2026-12-16T18:08:03.270055+00:00",
   "source": null,
   "confirmed": false,
   "side": "away",
@@ -12414,7 +12477,7 @@
   "signals": [],
   "status": "unknown",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-16T15:57:55.501585+00:00|False"
+  "aiSummarySig": "2026-12-16T18:08:03.270055+00:00|False"
  },
  "tennis|Bertacchi A.|Anikina E.": {
   "checkedAt": "2026-12-16T06:58:24.719181+00:00",
@@ -12469,7 +12532,7 @@
   "aiSummarySig": "2026-12-16T15:57:55.501585+00:00|False"
  },
  "volleyball|A Coruna|Real Madryt": {
-  "checkedAt": "2026-12-16T15:57:55.501585+00:00",
+  "checkedAt": "2026-12-16T18:08:03.270055+00:00",
   "source": null,
   "confirmed": false,
   "side": "away",
@@ -12481,10 +12544,10 @@
   "signals": [],
   "status": "unknown",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-16T15:57:55.501585+00:00|False"
+  "aiSummarySig": "2026-12-16T18:08:03.270055+00:00|False"
  },
  "volleyball|Zaragoza|Barcelona": {
-  "checkedAt": "2026-12-16T15:57:55.501585+00:00",
+  "checkedAt": "2026-12-16T18:08:03.270055+00:00",
   "source": null,
   "confirmed": false,
   "side": "away",
@@ -12496,7 +12559,7 @@
   "signals": [],
   "status": "unknown",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-16T15:57:55.501585+00:00|False"
+  "aiSummarySig": "2026-12-16T18:08:03.270055+00:00|False"
  },
  "volleyball|Daejeon JKJ K|Hungkuk K": {
   "checkedAt": "2026-12-16T06:58:24.719181+00:00",
@@ -14348,7 +14411,7 @@
   "aiSummarySig": "2026-12-16T15:57:55.501585+00:00|False"
  },
  "volleyball|Dudingen K|Zeleznicar K": {
-  "checkedAt": "2026-12-16T15:57:55.501585+00:00",
+  "checkedAt": "2026-12-16T18:08:03.270055+00:00",
   "source": null,
   "confirmed": false,
   "side": "home",
@@ -14382,6 +14445,288 @@
   "signals": [],
   "status": "unknown",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-16T15:57:55.501585+00:00|False"
+  "aiSummarySig": "2026-12-16T18:08:03.270055+00:00|False"
+ },
+ "baseball|Liverpool|Bournemouth": {
+  "checkedAt": "2026-12-16T18:08:03.270055+00:00",
+  "source": "llm",
+  "confirmed": false,
+  "side": "home",
+  "home": [
+   {
+    "name": "Virgil van Dijk",
+    "importance": "star",
+    "status": "out",
+    "reason": "ruled out with a knee injury"
+   },
+   {
+    "name": "Ryan Gravenberch",
+    "importance": "key",
+    "status": "out",
+    "reason": "ruled out with a heel injury"
+   },
+   {
+    "name": "Wataru Endo",
+    "importance": "key",
+    "status": "out",
+    "reason": "ruled out until January with an injury"
+   },
+   {
+    "name": "Hugo Ekitike",
+    "importance": "key",
+    "status": "out",
+    "reason": "ongoing absence"
+   }
+  ],
+  "away": [
+   {
+    "name": "Juanlu Sánchez",
+    "importance": "other",
+    "status": "out",
+    "reason": "long‑term absentee"
+   },
+   {
+    "name": "Alex Tóth",
+    "importance": "other",
+    "status": "out",
+    "reason": "long‑term absentee"
+   }
+  ],
+  "sources": [
+   "https://www.independent.co.uk/bulletin/sport/ryan-gravenberch-liverpool-bournemouth-virgil-van-dyke-b3103878.html",
+   "https://www.bournemouthecho.co.uk/sport/26819430.alex-scott-fitness-update-afc-bournemouth-v-liverpool/",
+   "https://www.bbc.com/sport/football/live/ckj0532ndnrpt",
+   "https://www.liverpool.com/liverpool-fc-news/features/liverpool-bournemouth-live-score-stream-35065273",
+   "https://www.skysports.com/football/liverpool-vs-bournemouth/579050"
+  ],
+  "lineup": null,
+  "board": "downgrade",
+  "top_block": true,
+  "netStars": 1,
+  "netKey": 4,
+  "llmAt": "2026-12-16T18:08:03.270055+00:00",
+  "sport": "baseball",
+  "signals": [
+   {
+    "kind": "star_out",
+    "name": "Virgil van Dijk",
+    "share": null,
+    "basis": "market value",
+    "reason": "ruled out with a knee injury",
+    "source": "llm"
+   }
+  ],
+  "status": "star_out"
+ },
+ "basketball|Fyllingen|Alkar": {
+  "checkedAt": "2026-12-16T18:08:03.270055+00:00",
+  "source": "llm",
+  "confirmed": false,
+  "side": "away",
+  "home": [],
+  "away": [],
+  "sources": [
+   "https://www.flashscore.com.au/match/basketball/alkar-CtsgZlbP/fyllingen-Cd4DQzCf/summary/lineups/",
+   "https://checklive.com/event-kk-alkar-sinj-fyllingen-bk",
+   "https://globalsportsarchive.com/match/basketball/2026-12-16/fyllingen-bbk-vs-kk-alkar/4532986/",
+   "https://www.fyllingenlions.no/team-roster-2026-2027",
+   "https://chatroom.bet/teams/basketball/fyllingen"
+  ],
+  "lineup": null,
+  "board": "ok",
+  "top_block": false,
+  "netStars": 0,
+  "netKey": 0,
+  "llmAt": "2026-12-16T18:08:03.270055+00:00",
+  "sport": "basketball",
+  "eventId": 17117411,
+  "teams": {
+   "home": 299015,
+   "away": 25746
+  },
+  "competition": {
+   "name": "European North Basketball League",
+   "ts": 1797444000,
+   "tier": 1
+  },
+  "keyPlayers": {
+   "away": [
+    {
+     "id": 2416944,
+     "name": "T. Burden",
+     "goalie": false,
+     "apps": 5,
+     "starts": 4,
+     "avg": 20.0,
+     "last": 16.0,
+     "share": 0.248,
+     "minutes": 28.0,
+     "unit": "pts"
+    },
+    {
+     "id": 1007757,
+     "name": "M. Jukić",
+     "goalie": false,
+     "apps": 5,
+     "starts": 3,
+     "avg": 11.6,
+     "last": 19.0,
+     "share": 0.144,
+     "minutes": 27.7,
+     "unit": "pts"
+    },
+    {
+     "id": 1150388,
+     "name": "F. Šiško",
+     "goalie": false,
+     "apps": 5,
+     "starts": 5,
+     "avg": 10.4,
+     "last": 12.0,
+     "share": 0.129,
+     "minutes": 27.8,
+     "unit": "pts"
+    }
+   ]
+  },
+  "nextFixture": {
+   "away": {
+    "ts": 1797786000,
+    "tournament": "SuperSport Premijer Liga",
+    "round": "",
+    "tier": 1,
+    "eid": 16872828
+   }
+  },
+  "signals": [],
+  "status": "no_key_absence",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-16T18:08:03.270055+00:00|False"
+ },
+ "hockey|Gap|Chamonix Mont-Blanc": {
+  "checkedAt": "2026-12-16T18:08:03.270055+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "away",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "llmAt": "2026-12-16T18:08:03.270055+00:00",
+  "sport": "hockey",
+  "eventId": 17666768,
+  "teams": {
+   "home": 36984,
+   "away": 231374
+  },
+  "competition": {
+   "name": "Coupe de France",
+   "ts": 1797452100,
+   "tier": 2
+  },
+  "keyPlayers": {
+   "away": []
+  },
+  "nextFixture": {
+   "away": {
+    "ts": 1797620700,
+    "tournament": "Ligue Magnus",
+    "round": "",
+    "tier": 1,
+    "eid": 16355349
+   }
+  },
+  "signals": [],
+  "status": "unknown",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-16T18:08:03.270055+00:00|False"
+ },
+ "hockey|BIK Karlskoga|Oskarshamn": {
+  "checkedAt": "2026-12-16T18:08:03.270055+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "home",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "llmAt": "2026-12-16T18:08:03.270055+00:00",
+  "sport": "hockey",
+  "eventId": 16298403,
+  "teams": {
+   "home": 3751,
+   "away": 3762
+  },
+  "competition": {
+   "name": "HockeyAllsvenskan",
+   "ts": 1797444000,
+   "tier": 1
+  },
+  "keyPlayers": {
+   "home": []
+  },
+  "nextFixture": {
+   "home": {
+    "ts": 1797616800,
+    "tournament": "HockeyAllsvenskan",
+    "round": "",
+    "tier": 1,
+    "eid": 16298432
+   }
+  },
+  "signals": [],
+  "status": "unknown",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-16T18:08:03.270055+00:00|False"
+ },
+ "tennis|Naito Y.|Lahey A.": {
+  "checkedAt": "2026-12-16T18:08:03.270055+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "home",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "llmAt": "2026-12-16T18:08:03.270055+00:00",
+  "sport": "tennis",
+  "signals": [],
+  "status": "unknown",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-16T18:08:03.270055+00:00|False"
+ },
+ "volleyball|Melendugno K|Costa Volpino K": {
+  "checkedAt": "2026-12-16T18:08:03.270055+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "away",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "llmAt": "2026-12-16T18:08:03.270055+00:00",
+  "sport": "volleyball",
+  "eventId": 16717546,
+  "teams": {
+   "home": 487965,
+   "away": 487964
+  },
+  "competition": {
+   "name": "Serie A2, Women",
+   "ts": 1797449400,
+   "tier": 1
+  },
+  "keyPlayers": {
+   "away": []
+  },
+  "nextFixture": {
+   "away": {
+    "ts": 1797786000,
+    "tournament": "Serie A2, Women",
+    "round": "",
+    "tier": 1,
+    "eid": 16717554
+   }
+  },
+  "signals": [],
+  "status": "unknown",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-16T18:08:03.270055+00:00|False"
  }
 }
