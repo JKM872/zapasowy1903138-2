@@ -922,9 +922,9 @@
       },
       "sofascore": {
         "home": 12,
-        "draw": null,
-        "away": 88,
-        "votes": 25
+        "draw": 5,
+        "away": 83,
+        "votes": 59
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
@@ -1657,7 +1657,7 @@
       "country": "",
       "sport": "handball",
       "matchUrl": "https://www.livesport.com/pl/mecz/pilka-reczna/fredericia-EVvlYKgU/skanderborg-agf-6wqhjtvB/?mid=StOUdwM7",
-      "qualifies": false,
+      "qualifies": true,
       "channelQualifies": false,
       "channelSkipReasons": [
         "base_qualification_failed"
@@ -1700,7 +1700,7 @@
         "L",
         "W"
       ],
-      "formAdvantage": false,
+      "formAdvantage": true,
       "earlySeason": false,
       "seasonFormConflict": false,
       "form": {
@@ -1804,21 +1804,77 @@
       },
       "category": null,
       "nationalFriendly": false,
-      "odds": null,
+      "odds": {
+        "home": 1.65,
+        "draw": 8.5,
+        "away": 2.5,
+        "bookmaker": "Pinnacle"
+      },
       "forebet": null,
-      "sofascore": null,
-      "sofascoreFound": null,
+      "sofascore": {
+        "home": 76,
+        "draw": 5,
+        "away": 19,
+        "votes": 196
+      },
+      "sofascoreFound": true,
       "sofascoreSkipReason": null,
       "focusTeam": "home",
-      "scoring": null,
+      "scoring": {
+        "pick": "1",
+        "prob": 73.2,
+        "ev": 0.208,
+        "edge": 12.6,
+        "kelly": 5.0,
+        "confidence": 70.0,
+        "dataQuality": 0.82
+      },
       "tennis": null,
       "baseball": null,
       "confidence": 0,
-      "value_bet": false,
-      "dataQuality": null,
-      "availability": null,
-      "explanation": null,
-      "predictionGrade": null
+      "value_bet": true,
+      "dataQuality": {
+        "sources_available": 3,
+        "quality_score": 0.85,
+        "h2h_available": true,
+        "h2h_neutral": false,
+        "forebet_available": false,
+        "sofascore_available": true,
+        "gemini_available": true,
+        "odds_available": true,
+        "form_available": true,
+        "h2h_count": 5,
+        "consensus_strength": "moderate",
+        "market_model_gap": 12.594,
+        "skip_reason": null
+      },
+      "availability": {
+        "home_days_since_last": null,
+        "away_days_since_last": null,
+        "home_matches_last_7d": 5,
+        "away_matches_last_7d": 5,
+        "home_retirement_flag": false,
+        "away_retirement_flag": false,
+        "schedule_density_home": "normal",
+        "schedule_density_away": "normal",
+        "fatigue_risk": "high",
+        "availability_impact": 0.0
+      },
+      "explanation": {
+        "primary_factors": [
+          "Model probability: 73%",
+          "Positive expected value: 0.21",
+          "Source consensus: moderate (2/3)"
+        ],
+        "risk_factors": [
+          "Fatigue risk: high"
+        ],
+        "data_quality_note": "3/4 sources available (quality: 85%)",
+        "availability_note": "",
+        "expected_edge": 12.6,
+        "consensus_note": "moderate (2 sources agree)"
+      },
+      "predictionGrade": "B"
     },
     {
       "id": 6174877121175372884,
@@ -2492,7 +2548,7 @@
       "country": "",
       "sport": "handball",
       "matchUrl": "https://www.livesport.com/pl/mecz/pilka-reczna/kolding-6ehBz3f5/ringsted-rBU2g4Pu/?mid=QXDOIKrR",
-      "qualifies": false,
+      "qualifies": true,
       "channelQualifies": false,
       "channelSkipReasons": [
         "base_qualification_failed"
@@ -2507,53 +2563,207 @@
         "total": 5,
         "winRate": 40
       },
-      "homeForm": [],
-      "awayForm": [],
-      "homeFormHome": [],
-      "awayFormAway": [],
-      "formAdvantage": false,
+      "homeForm": [
+        "W",
+        "W",
+        "W",
+        "D",
+        "L"
+      ],
+      "awayForm": [
+        "L",
+        "L",
+        "D",
+        "L",
+        "L"
+      ],
+      "homeFormHome": [
+        "W",
+        "W",
+        "L",
+        "L",
+        "W"
+      ],
+      "awayFormAway": [
+        "L",
+        "L",
+        "L",
+        "L",
+        "L"
+      ],
+      "formAdvantage": true,
       "earlySeason": false,
       "seasonFormConflict": false,
       "form": {
-        "home": [],
-        "away": [],
-        "homeAtHome": [],
-        "awayAtAway": [],
-        "homeClean": null,
-        "awayClean": null,
-        "homeAtHomeClean": null,
-        "awayAtAwayClean": null,
+        "home": [
+          "W",
+          "W",
+          "W",
+          "D",
+          "L"
+        ],
+        "away": [
+          "L",
+          "L",
+          "D",
+          "L",
+          "L"
+        ],
+        "homeAtHome": [
+          "W",
+          "W",
+          "L",
+          "L",
+          "W"
+        ],
+        "awayAtAway": [
+          "L",
+          "L",
+          "L",
+          "L",
+          "L"
+        ],
+        "homeClean": [
+          "W",
+          "W",
+          "W",
+          "D",
+          "L"
+        ],
+        "awayClean": [
+          "L",
+          "L",
+          "D",
+          "L",
+          "L"
+        ],
+        "homeAtHomeClean": [
+          "W",
+          "W",
+          "L",
+          "L",
+          "W"
+        ],
+        "awayAtAwayClean": [
+          "L",
+          "L",
+          "L",
+          "L",
+          "L"
+        ],
         "homeCup": null,
         "awayCup": null,
         "homeCupCompetitions": null,
         "awayCupCompetitions": null,
-        "homeCompetitions": null,
-        "awayCompetitions": null,
-        "homeSeason": null,
-        "awaySeason": null,
-        "homeAtHomeSeason": null,
-        "awayAtAwaySeason": null,
-        "homeSeasonMatches": null,
-        "awaySeasonMatches": null,
-        "friendliesExcluded": null
+        "homeCompetitions": [
+          "Herre Handbold Ligaen (Dania)"
+        ],
+        "awayCompetitions": [
+          "Herre Handbold Ligaen (Dania)"
+        ],
+        "homeSeason": [
+          "W",
+          "W",
+          "W",
+          "D",
+          "L"
+        ],
+        "awaySeason": [
+          "L",
+          "L",
+          "D",
+          "L",
+          "L"
+        ],
+        "homeAtHomeSeason": [
+          "W",
+          "W",
+          "L",
+          "L"
+        ],
+        "awayAtAwaySeason": [
+          "L",
+          "L",
+          "L",
+          "L"
+        ],
+        "homeSeasonMatches": 5,
+        "awaySeasonMatches": 5,
+        "friendliesExcluded": 0
       },
       "category": null,
       "nationalFriendly": false,
-      "odds": null,
+      "odds": {
+        "home": 1.73,
+        "draw": 8.5,
+        "away": 2.35,
+        "bookmaker": "Pinnacle"
+      },
       "forebet": null,
-      "sofascore": null,
-      "sofascoreFound": null,
+      "sofascore": {
+        "home": 50,
+        "draw": 14,
+        "away": 35,
+        "votes": 159
+      },
+      "sofascoreFound": true,
       "sofascoreSkipReason": null,
       "focusTeam": "home",
-      "scoring": null,
+      "scoring": {
+        "pick": "1",
+        "prob": 64.7,
+        "ev": 0.119,
+        "edge": 6.9,
+        "kelly": 4.1,
+        "confidence": 66.0,
+        "dataQuality": 0.73
+      },
       "tennis": null,
       "baseball": null,
       "confidence": 0,
-      "value_bet": false,
-      "dataQuality": null,
-      "availability": null,
-      "explanation": null,
-      "predictionGrade": null
+      "value_bet": true,
+      "dataQuality": {
+        "sources_available": 3,
+        "quality_score": 0.85,
+        "h2h_available": true,
+        "h2h_neutral": false,
+        "forebet_available": false,
+        "sofascore_available": true,
+        "gemini_available": true,
+        "odds_available": true,
+        "form_available": true,
+        "h2h_count": 5,
+        "consensus_strength": "weak",
+        "market_model_gap": 6.897,
+        "skip_reason": null
+      },
+      "availability": {
+        "home_days_since_last": null,
+        "away_days_since_last": null,
+        "home_matches_last_7d": 5,
+        "away_matches_last_7d": 5,
+        "home_retirement_flag": false,
+        "away_retirement_flag": false,
+        "schedule_density_home": "normal",
+        "schedule_density_away": "normal",
+        "fatigue_risk": "high",
+        "availability_impact": 0.0
+      },
+      "explanation": {
+        "primary_factors": [
+          "Positive expected value: 0.12",
+          "Form advantage confirmed"
+        ],
+        "risk_factors": [
+          "Fatigue risk: high",
+          "Sources disagree on prediction"
+        ],
+        "data_quality_note": "3/4 sources available (quality: 85%)",
+        "availability_note": "",
+        "expected_edge": 6.9,
+        "consensus_note": "weak (1 sources agree)"
+      },
+      "predictionGrade": "C"
     },
     {
       "id": -2179813769801801796,
@@ -2731,8 +2941,8 @@
       "sofascore": {
         "home": 88,
         "draw": 4,
-        "away": 8,
-        "votes": 160
+        "away": 7,
+        "votes": 161
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
@@ -9764,7 +9974,7 @@
         "W",
         "W"
       ],
-      "formAdvantage": false,
+      "formAdvantage": true,
       "earlySeason": false,
       "seasonFormConflict": false,
       "form": {
@@ -15305,10 +15515,10 @@
         "awayProb": null
       },
       "sofascore": {
-        "home": 55,
+        "home": 50,
         "draw": null,
-        "away": 45,
-        "votes": 11
+        "away": 50,
+        "votes": 12
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
@@ -17173,7 +17383,7 @@
         "home": 91,
         "draw": 4,
         "away": 5,
-        "votes": 24450
+        "votes": 24944
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
@@ -17982,7 +18192,7 @@
         "home": 10,
         "draw": 5,
         "away": 85,
-        "votes": 45921
+        "votes": 48821
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
@@ -18223,7 +18433,7 @@
         "home": 80,
         "draw": 9,
         "away": 11,
-        "votes": 13051
+        "votes": 13419
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
@@ -18690,8 +18900,8 @@
       "sofascore": {
         "home": 76,
         "draw": 11,
-        "away": 12,
-        "votes": 49328
+        "away": 13,
+        "votes": 58060
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
@@ -18967,8 +19177,8 @@
         "W",
         "W",
         "W",
-        "L",
-        "W"
+        "W",
+        "L"
       ],
       "awayForm": [
         "W",
@@ -18999,8 +19209,8 @@
           "W",
           "W",
           "W",
-          "L",
-          "W"
+          "W",
+          "L"
         ],
         "away": [
           "W",
@@ -19027,8 +19237,8 @@
           "W",
           "W",
           "W",
-          "L",
-          "W"
+          "W",
+          "L"
         ],
         "awayClean": [
           "W",
@@ -19060,8 +19270,8 @@
         ],
         "awayCupCompetitions": null,
         "homeCompetitions": [
-          "Bundesliga (Niemcy)",
-          "Puchar Niemiec (Niemcy)"
+          "Puchar Niemiec (Niemcy)",
+          "Bundesliga (Niemcy)"
         ],
         "awayCompetitions": [
           "Bundesliga (Niemcy)"
@@ -19070,8 +19280,8 @@
           "W",
           "W",
           "W",
-          "L",
-          "W"
+          "W",
+          "L"
         ],
         "awaySeason": [
           "W",
@@ -19111,7 +19321,7 @@
       "focusTeam": "away",
       "scoring": {
         "pick": "1",
-        "prob": 90.4,
+        "prob": 91.6,
         "ev": -999.0,
         "edge": 0.0,
         "kelly": 0.0,
@@ -19151,7 +19361,7 @@
       },
       "explanation": {
         "primary_factors": [
-          "Model probability: 90%",
+          "Model probability: 92%",
           "Source consensus: moderate (2/3)",
           "Form advantage confirmed"
         ],
@@ -19583,21 +19793,21 @@
         "awayProb": null
       },
       "sofascore": {
-        "home": 93,
+        "home": 94,
         "draw": 1,
         "away": 5,
-        "votes": 76
+        "votes": 81
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
       "focusTeam": "away",
       "scoring": {
         "pick": "1",
-        "prob": 80.7,
+        "prob": 82.1,
         "ev": -999.0,
         "edge": 0.0,
         "kelly": 0.0,
-        "confidence": 53.0,
+        "confidence": 54.0,
         "dataQuality": 0.82
       },
       "tennis": null,
@@ -19633,7 +19843,7 @@
       },
       "explanation": {
         "primary_factors": [
-          "Model probability: 81%",
+          "Model probability: 82%",
           "Source consensus: strong (3/4)",
           "Form advantage confirmed"
         ],
@@ -19824,14 +20034,14 @@
         "home": 91,
         "draw": 1,
         "away": 8,
-        "votes": 75
+        "votes": 79
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
       "focusTeam": "away",
       "scoring": {
         "pick": "1",
-        "prob": 89.0,
+        "prob": 89.3,
         "ev": -999.0,
         "edge": 0.0,
         "kelly": 0.0,
@@ -20056,14 +20266,14 @@
         "home": 89,
         "draw": 2,
         "away": 9,
-        "votes": 44
+        "votes": 46
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
       "focusTeam": "away",
       "scoring": {
         "pick": "1",
-        "prob": 74.6,
+        "prob": 73.3,
         "ev": -999.0,
         "edge": 0.0,
         "kelly": 0.0,
@@ -20085,7 +20295,7 @@
         "odds_available": false,
         "form_available": true,
         "h2h_count": 5,
-        "consensus_strength": "strong",
+        "consensus_strength": "moderate",
         "market_model_gap": null,
         "skip_reason": "no_odds"
       },
@@ -20103,8 +20313,8 @@
       },
       "explanation": {
         "primary_factors": [
-          "Model probability: 75%",
-          "Source consensus: strong (3/4)"
+          "Model probability: 73%",
+          "Source consensus: moderate (2/4)"
         ],
         "risk_factors": [
           "Fatigue risk: high"
@@ -20112,9 +20322,9 @@
         "data_quality_note": "4/4 sources available (quality: 80%)",
         "availability_note": "",
         "expected_edge": 0.0,
-        "consensus_note": "strong (3 sources agree)"
+        "consensus_note": "moderate (2 sources agree)"
       },
-      "predictionGrade": "B"
+      "predictionGrade": "C"
     },
     {
       "id": 8212529463495824222,
@@ -20280,12 +20490,7 @@
       },
       "category": null,
       "nationalFriendly": false,
-      "odds": {
-        "home": 1.07,
-        "draw": 17.0,
-        "away": 71.0,
-        "bookmaker": "oddssafari_coupon"
-      },
+      "odds": null,
       "forebet": {
         "prediction": "1",
         "probability": 66.0,
@@ -20300,38 +20505,38 @@
         "home": 82,
         "draw": 8,
         "away": 10,
-        "votes": 13711
+        "votes": 14121
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
       "focusTeam": "away",
       "scoring": {
-        "pick": "2",
-        "prob": 1.9,
-        "ev": 0.373,
-        "edge": 0.5,
-        "kelly": 0.1,
-        "confidence": 30.0,
-        "dataQuality": 0.91
+        "pick": "1",
+        "prob": 71.0,
+        "ev": -999.0,
+        "edge": 0.0,
+        "kelly": 0.0,
+        "confidence": 44.0,
+        "dataQuality": 0.82
       },
       "tennis": null,
       "baseball": null,
       "confidence": 0,
-      "value_bet": true,
+      "value_bet": false,
       "dataQuality": {
         "sources_available": 4,
-        "quality_score": 1.0,
+        "quality_score": 0.8,
         "h2h_available": true,
         "h2h_neutral": false,
         "forebet_available": true,
         "sofascore_available": true,
         "gemini_available": true,
-        "odds_available": true,
+        "odds_available": false,
         "form_available": true,
         "h2h_count": 5,
         "consensus_strength": "strong",
-        "market_model_gap": -91.558,
-        "skip_reason": null
+        "market_model_gap": null,
+        "skip_reason": "no_odds"
       },
       "availability": {
         "home_days_since_last": null,
@@ -20349,15 +20554,15 @@
       },
       "explanation": {
         "primary_factors": [
-          "Positive expected value: 0.37",
+          "Model probability: 71%",
           "Source consensus: strong (3/4)"
         ],
         "risk_factors": [
           "Fatigue risk: high"
         ],
-        "data_quality_note": "4/4 sources available (quality: 100%)",
+        "data_quality_note": "4/4 sources available (quality: 80%)",
         "availability_note": "",
-        "expected_edge": 0.5,
+        "expected_edge": 0.0,
         "consensus_note": "strong (3 sources agree)"
       },
       "predictionGrade": "B"
