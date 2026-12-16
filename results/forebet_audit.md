@@ -1,19 +1,21 @@
 # Audyt Forebet
 
-_wygenerowano 2026-12-16 02:43 UTC_
+_wygenerowano 2026-12-16 17:35 UTC_
 
 ## Kontrole zdrowia danych
 
-- 🟡 **UWAGA** `basketball` — 20/42 zakwalifikowanych z UJEMNYM EV
-- 🟡 **UWAGA** `football` — 19/43 zakwalifikowanych z UJEMNYM EV
-- 🟡 **UWAGA** `hockey` — 2/13 zakwalifikowanych z UJEMNYM EV
-- 🟡 **UWAGA** `tennis` — 3/5 zakwalifikowanych z UJEMNYM EV
-- 🟡 **UWAGA** `volleyball` — 3/3 zakwalifikowanych z UJEMNYM EV
-- 🟡 **UWAGA** `volleyball` — 23/32 meczów bez kursów
+- 🟡 **UWAGA** `baseball` — 2/4 zakwalifikowanych z UJEMNYM EV
+- 🟡 **UWAGA** `basketball` — 31/51 zakwalifikowanych z UJEMNYM EV
+- 🟡 **UWAGA** `football` — 3/8 zakwalifikowanych z UJEMNYM EV
+- 🟡 **UWAGA** `handball` — 3/6 zakwalifikowanych z UJEMNYM EV
+- 🟡 **UWAGA** `hockey` — 2/23 zakwalifikowanych z UJEMNYM EV
+- 🟡 **UWAGA** `tennis` — 1/2 zakwalifikowanych z UJEMNYM EV
+- 🟡 **UWAGA** `volleyball` — 10/15 zakwalifikowanych z UJEMNYM EV
+- 🟡 **UWAGA** `volleyball` — 33/77 meczów bez kursów
 
 ## Wyniki typów
 
-Rozliczanie w tym przebiegu: `{'settled': 99, 'unfinished': 20, 'mismatch': 61}`
+Rozliczanie w tym przebiegu: `{'unfinished': 8, 'mismatch': 22}`
 
 **5515 rozliczonych typów — trafność 56%, ROI -2.5%, wynik -136.0 j.** (stawka 1 j. na typ)
 
