@@ -1,60 +1,80 @@
 {
   "date": "2026-12-16",
-  "generated_at": "2026-12-16T07:27:26.620240+00:00",
+  "generated_at": "2026-12-16T19:36:51.672543+00:00",
   "issues": [
     {
       "level": "ALERT",
       "workflow": "scrape_forebet.yml",
       "sport": "football",
       "code": "forebet_low",
-      "problem": "Forebet football: 42 meczów (min 200)",
+      "problem": "Forebet football: 53 meczów (min 200)",
       "meaning": "Listing Forebet prawie pusty — zła data, Cloudflare lub zmiana HTML.",
       "action": "Sprawdź log forebet_listing / zrzut HTML; uruchom ponownie sport.",
-      "url": "https://github.com/JKM872/zapasowy1903138-2/actions/runs/49721023923/job/153164350990"
+      "url": "https://github.com/JKM872/zapasowy1903138-2/actions/runs/49858391015/job/153636199476"
     },
     {
       "level": "ALERT",
       "workflow": "oddssafari_dropping.yml",
       "sport": "",
-      "code": "no_run",
-      "problem": "Brak runu mimo harmonogramu",
-      "meaning": "Workflow zaplanowany na dziś, a nie ma żadnego runu.",
-      "action": "Sprawdź, czy workflow nie jest wyłączony; uruchom ręcznie.",
+      "code": "run_cancelled",
+      "problem": "Run cancelled",
+      "meaning": "Run was cancelled or timed out after running for a while.",
+      "action": "Open the log; raise timeout or fix the hang; re-run.",
+      "url": "https://github.com/JKM872/zapasowy1903138-2/actions/runs/49745812932"
+    },
+    {
+      "level": "ALERT",
+      "workflow": "outputs",
+      "sport": "",
+      "code": "empty_output",
+      "problem": "Empty matches_2026-12-16_football_forebet.json",
+      "meaning": "Output file exists but has no data.",
+      "action": "Check the source site / scraper log for that run; re-run it.",
+      "url": ""
+    },
+    {
+      "level": "ALERT",
+      "workflow": "outputs",
+      "sport": "",
+      "code": "empty_output",
+      "problem": "Empty matches_2026-12-16_rugby_forebet.json",
+      "meaning": "Output file exists but has no data.",
+      "action": "Check the source site / scraper log for that run; re-run it.",
       "url": ""
     }
   ],
   "workflows": [
     {
       "workflow": "scrape_forebet.yml",
-      "runs_today": 1,
+      "runs_today": 2,
       "issues": [
         {
           "level": "ALERT",
           "workflow": "scrape_forebet.yml",
           "sport": "football",
           "code": "forebet_low",
-          "problem": "Forebet football: 42 meczów (min 200)",
+          "problem": "Forebet football: 53 meczów (min 200)",
           "meaning": "Listing Forebet prawie pusty — zła data, Cloudflare lub zmiana HTML.",
           "action": "Sprawdź log forebet_listing / zrzut HTML; uruchom ponownie sport.",
-          "url": "https://github.com/JKM872/zapasowy1903138-2/actions/runs/49721023923/job/153164350990"
+          "url": "https://github.com/JKM872/zapasowy1903138-2/actions/runs/49858391015/job/153636199476"
         }
       ],
       "run": {
-        "databaseId": 49721023923,
+        "databaseId": 49858391015,
         "status": "completed",
         "conclusion": "success",
-        "url": "https://github.com/JKM872/zapasowy1903138-2/actions/runs/49721023923"
+        "url": "https://github.com/JKM872/zapasowy1903138-2/actions/runs/49858391015"
       }
     },
     {
       "workflow": "scrape.yml",
-      "runs_today": 2,
+      "runs_today": 4,
       "issues": [],
       "run": {
-        "databaseId": 49727845298,
-        "status": "completed",
-        "conclusion": "success",
-        "url": "https://github.com/JKM872/zapasowy1903138-2/actions/runs/49727845298"
+        "databaseId": 49870984359,
+        "status": "pending",
+        "conclusion": "",
+        "url": "https://github.com/JKM872/zapasowy1903138-2/actions/runs/49870984359"
       }
     },
     {
@@ -63,36 +83,42 @@
       "issues": [],
       "run": {
         "databaseId": 49738803408,
-        "status": "in_progress",
-        "conclusion": "",
+        "status": "completed",
+        "conclusion": "success",
         "url": "https://github.com/JKM872/zapasowy1903138-2/actions/runs/49738803408"
       }
     },
     {
       "workflow": "oddssafari_dropping.yml",
-      "runs_today": 0,
+      "runs_today": 1,
       "issues": [
         {
           "level": "ALERT",
           "workflow": "oddssafari_dropping.yml",
           "sport": "",
-          "code": "no_run",
-          "problem": "Brak runu mimo harmonogramu",
-          "meaning": "Workflow zaplanowany na dziś, a nie ma żadnego runu.",
-          "action": "Sprawdź, czy workflow nie jest wyłączony; uruchom ręcznie.",
-          "url": ""
+          "code": "run_cancelled",
+          "problem": "Run cancelled",
+          "meaning": "Run was cancelled or timed out after running for a while.",
+          "action": "Open the log; raise timeout or fix the hang; re-run.",
+          "url": "https://github.com/JKM872/zapasowy1903138-2/actions/runs/49745812932"
         }
-      ]
+      ],
+      "run": {
+        "databaseId": 49745812932,
+        "status": "completed",
+        "conclusion": "cancelled",
+        "url": "https://github.com/JKM872/zapasowy1903138-2/actions/runs/49745812932"
+      }
     },
     {
       "workflow": "top_picks.yml",
-      "runs_today": 2,
+      "runs_today": 4,
       "issues": [],
       "run": {
-        "databaseId": 49727845166,
+        "databaseId": 49867496758,
         "status": "completed",
         "conclusion": "success",
-        "url": "https://github.com/JKM872/zapasowy1903138-2/actions/runs/49727845166"
+        "url": "https://github.com/JKM872/zapasowy1903138-2/actions/runs/49867496758"
       }
     },
     {
@@ -108,35 +134,35 @@
     },
     {
       "workflow": "fan_favourites.yml",
-      "runs_today": 4,
+      "runs_today": 6,
       "issues": [],
       "run": {
-        "databaseId": 49738803539,
+        "databaseId": 49867497322,
         "status": "completed",
         "conclusion": "success",
-        "url": "https://github.com/JKM872/zapasowy1903138-2/actions/runs/49738803539"
+        "url": "https://github.com/JKM872/zapasowy1903138-2/actions/runs/49867497322"
       }
     },
     {
       "workflow": "scrape_table_tennis_aiscore_home.yml",
-      "runs_today": 1,
+      "runs_today": 2,
       "issues": [],
       "run": {
-        "databaseId": 49693246107,
+        "databaseId": 49844001474,
         "status": "completed",
         "conclusion": "success",
-        "url": "https://github.com/JKM872/zapasowy1903138-2/actions/runs/49693246107"
+        "url": "https://github.com/JKM872/zapasowy1903138-2/actions/runs/49844001474"
       }
     },
     {
       "workflow": "scrape_table_tennis_aiscore_away.yml",
-      "runs_today": 1,
+      "runs_today": 2,
       "issues": [],
       "run": {
-        "databaseId": 49702696721,
+        "databaseId": 49859826902,
         "status": "completed",
         "conclusion": "success",
-        "url": "https://github.com/JKM872/zapasowy1903138-2/actions/runs/49702696721"
+        "url": "https://github.com/JKM872/zapasowy1903138-2/actions/runs/49859826902"
       }
     },
     {
@@ -152,24 +178,24 @@
     },
     {
       "workflow": "check_results.yml",
-      "runs_today": 2,
+      "runs_today": 4,
       "issues": [],
       "run": {
-        "databaseId": 49739228713,
-        "status": "in_progress",
-        "conclusion": "",
-        "url": "https://github.com/JKM872/zapasowy1903138-2/actions/runs/49739228713"
+        "databaseId": 49853557124,
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/JKM872/zapasowy1903138-2/actions/runs/49853557124"
       }
     },
     {
       "workflow": "top_live.yml",
-      "runs_today": 3,
+      "runs_today": 7,
       "issues": [],
       "run": {
-        "databaseId": 49730907023,
+        "databaseId": 49869790522,
         "status": "completed",
         "conclusion": "success",
-        "url": "https://github.com/JKM872/zapasowy1903138-2/actions/runs/49730907023"
+        "url": "https://github.com/JKM872/zapasowy1903138-2/actions/runs/49869790522"
       }
     }
   ],
@@ -212,7 +238,7 @@
     }
   ],
   "counts": {
-    "ALERT": 2,
+    "ALERT": 4,
     "WARN": 0
   }
 }
