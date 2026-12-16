@@ -1,36 +1,19 @@
 [
  {
-  "key": "hockey|None|None",
-  "verdict": "ODPUŚĆ",
-  "confidence": 1,
-  "reason": "Brak szczegółowych danych meczowych i zablokowane dane uniemożliwiają przeprowadzenie analizy.",
-  "risks": [
-   "Brak danych",
-   "Rekord zablokowany"
-  ],
-  "match": null,
-  "pick": null,
-  "odds": null,
-  "sport": "hockey",
-  "source": "TOP",
-  "injuryLine": ""
- },
- {
   "key": "basketball|Boca K vs Union Florida K|Boca K",
   "verdict": "GRAJ",
   "confidence": 4,
-  "reason": "Boca K wykazuje perfekcyjną formę na własnym parkiecie (WWWWW) i ma 84% prawdopodobieństwa wygranej według modelu. Kurs 1.50 oferuje bardzo solidne wsparcie w bilansie zysku do ryzyka.",
+  "reason": "Gospodarze w doskonałej formie u siebie (WWWWW) i wysokie wsparcie Forebet (84%).",
   "risks": [
-   "Union Florida K w niezłej formie ogólnej (LWWWW)",
-   "Mała próba w bezpośrednich starciach H2H"
+   "Niski kurs (1.50) ogranicza value."
   ],
   "decisionManager": {
    "source": "gemini-decision-1",
-   "approveProb": 0.801,
-   "action": "PUBLISH_STRONG",
+   "approveProb": 0.623,
+   "action": "PUBLISH_STANDARD",
    "trapRisk": "medium",
-   "editorialScore": 0.309,
-   "confidence": 0.481
+   "editorialScore": 0.247,
+   "confidence": 0.468
   },
   "match": "Boca K vs Union Florida K",
   "pick": "Boca K",
@@ -43,10 +26,9 @@
   "key": "basketball|Charlotte vs Iona|Charlotte",
   "verdict": "ODPUŚĆ",
   "confidence": 2,
-  "reason": "Zaniżony kurs 1.12 nie oferuje wartości przy szacowanym przez Forebet prawdopodobieństwie wygranej na poziomie zaledwie 51%. Ryzyko niespodzianki jest zbyt duże jak na tak niski zysk.",
+  "reason": "Bardzo niski kurs (1.12) przy ujemnym EV i słabym wskaźniku Forebet (51%).",
   "risks": [
-   "Drastycznie ujemne EV",
-   "Wyrównane szanse według modelu Forebet (51%)"
+   "Ujemne EV (-0.26), nieadekwatna stopa zwrotu do ryzyka."
   ],
   "match": "Charlotte vs Iona",
   "pick": "Charlotte",
@@ -59,10 +41,9 @@
   "key": "basketball|East Tennessee St vs Northern Kentucky|East Tennessee St",
   "verdict": "ODPUŚĆ",
   "confidence": 2,
-  "reason": "Kurs 1.28 nie rekompensuje ryzyka przy umiarkowanym szacunku wygranej (56% Forebet). Rywale prezentują dobrą dyspozycję w ostatnich meczach.",
+  "reason": "Ujemne EV (-0.013) oraz przeciętna forma gości utrudniają pewne wskazanie.",
   "risks": [
-   "Ujemne EV ze względu na zbyt niski kurs",
-   "Northern Kentucky w solidnej formie (LDWWW)"
+   "Ujemna wartość oczekiwana (EV)."
   ],
   "match": "East Tennessee St vs Northern Kentucky",
   "pick": "East Tennessee St",
@@ -72,27 +53,12 @@
   "injuryLine": ""
  },
  {
-  "key": "basketball|High Point vs N.Carolina Central|High Point",
-  "verdict": "ODPUŚĆ",
-  "confidence": 1,
-  "reason": "Kurs 1.00 jest całkowicie pozbawiony jakiejkolwiek wartości bukmacherskiej. Mecz z kategorii niemożliwych do opłacalnego obstawienia.",
-  "risks": [
-   "Brak zysku z kursu 1.00"
-  ],
-  "match": "High Point vs N.Carolina Central",
-  "pick": "High Point",
-  "odds": 1.0,
-  "sport": "basketball",
-  "source": "Sports",
-  "injuryLine": ""
- },
- {
   "key": "basketball|Ole Miss vs Youngstown State|Ole Miss",
   "verdict": "ODPUŚĆ",
   "confidence": 1,
-  "reason": "Znikomy kurs 1.01 wyklucza opłacalność jakiegokolwiek zakładu pojedynczego.",
+  "reason": "Skrajnie niski kurs (1.01) i mocno ujemne EV (-0.046).",
   "risks": [
-   "Brak wartości kursowej"
+   "Brak opłacalności przy kursie 1.01."
   ],
   "match": "Ole Miss vs Youngstown State",
   "pick": "Ole Miss",
@@ -105,9 +71,9 @@
   "key": "basketball|VCU Rams vs Central Conn. St.|VCU Rams",
   "verdict": "ODPUŚĆ",
   "confidence": 1,
-  "reason": "Brak opłacalności ze względu na kurs równy 1.01.",
+  "reason": "Kurs 1.01 przy ujemnym EV i niezrozumiałych anomaliach w modelu scoringu.",
   "risks": [
-   "Brak wartości w kursie"
+   "Skrajnie niski kurs i ujemne EV."
   ],
   "match": "VCU Rams vs Central Conn. St.",
   "pick": "VCU Rams",
@@ -117,46 +83,13 @@
   "injuryLine": ""
  },
  {
-  "key": "hockey|Columbus Blue Jackets vs Carolina Hurricanes|Carolina Hurricanes",
-  "verdict": "GRAJ",
-  "confidence": 4,
-  "reason": "Carolina imponuje formą wyjazdową (WWWWW) i całkowicie zdominowała Columbus w meczach H2H (80% wygranych). Kurs 1.63 przy dołujących gospodarzach (LLWLD u siebie) stanowi bardzo dobrą okazję.",
-  "risks": [
-   "Specyfika wyjazdowych meczów w NHL",
-   "Ewentualny remis w czasie regulaminowym"
-  ],
-  "decisionManager": {
-   "source": "gemini-decision-1",
-   "approveProb": 0.718,
-   "action": "PUBLISH_STANDARD",
-   "trapRisk": "medium",
-   "editorialScore": 0.617,
-   "confidence": 0.434
-  },
-  "match": "Columbus Blue Jackets vs Carolina Hurricanes",
-  "pick": "Carolina Hurricanes",
-  "odds": 1.63,
-  "sport": "hockey",
-  "source": "Sports",
-  "injuryLine": ""
- },
- {
   "key": "hockey|New Jersey Devils vs New York Rangers|New Jersey Devils",
-  "verdict": "GRAJ",
+  "verdict": "OBSERWUJ",
   "confidence": 3,
-  "reason": "Devils są znakomici u siebie (LWWWW), podczas gdy Rangers wyraźnie słabną na wyjazdach (WDLLL). Kurs 1.65 dobrze oddaje przewagę własnej tafli.",
+  "reason": "Dobry bilans H2H i mocna forma gospodarzy u siebie, ale Forebet daje tylko 51% szans.",
   "risks": [
-   "Derbowy charakter meczu NHL",
-   "Model Forebet dawał tylko 51% szans"
+   "Niska pewność modelu co do zwycięstwa w regulaminowym czasie."
   ],
-  "decisionManager": {
-   "source": "gemini-decision-1",
-   "approveProb": 0.502,
-   "action": "PUBLISH_STANDARD",
-   "trapRisk": "medium",
-   "editorialScore": 0.69,
-   "confidence": 0.402
-  },
   "match": "New Jersey Devils vs New York Rangers",
   "pick": "New Jersey Devils",
   "odds": 1.65,
@@ -168,9 +101,9 @@
   "key": "basketball|Penarol vs Urunday|Penarol",
   "verdict": "ODPUŚĆ",
   "confidence": 1,
-  "reason": "Kurs 1.05 nie zapewnia żadnej opłacalności w kontekście analizy ryzyka.",
+  "reason": "Kurs 1.05 przy ujemnym EV eliminuje zakład z kalkulacji value.",
   "risks": [
-   "Bardzo niski kurs"
+   "Ujemna wartość oczekiwana."
   ],
   "match": "Penarol vs Urunday",
   "pick": "Penarol",
@@ -180,13 +113,35 @@
   "injuryLine": ""
  },
  {
+  "key": "basketball|Bauru vs Unifacisa|Unifacisa",
+  "verdict": "GRAJ",
+  "confidence": 4,
+  "reason": "Unifacisa w świetnej formie wyjazdowej, poparta dobrym EV (0.076) i wskazaniem Forebet (58%).",
+  "risks": [
+   "Bauru ma korzystny bilans H2H w przeszłości."
+  ],
+  "decisionManager": {
+   "source": "gemini-decision-1",
+   "approveProb": 0.771,
+   "action": "PUBLISH_STANDARD",
+   "trapRisk": "medium",
+   "editorialScore": 0.28,
+   "confidence": 0.455
+  },
+  "match": "Bauru vs Unifacisa",
+  "pick": "Unifacisa",
+  "odds": 1.63,
+  "sport": "basketball",
+  "source": "Forebet",
+  "injuryLine": ""
+ },
+ {
   "key": "basketball|St. Thomas (Minn.) vs UC San Diego|St. Thomas (Minn.)",
   "verdict": "OBSERWUJ",
-  "confidence": 3,
-  "reason": "Gospodarze wygrali wszystkie mecze u siebie (WWWWW), a goście przegrywają seryjnie na wyjazdach. Ujemne EV wg scoringu nakazuje jednak ostrożność przy kursie 1.38.",
+  "confidence": 2,
+  "reason": "Gospodarze wygrali bezpośredni mecz tego samego dnia, ale lekko ujemne EV studzi zapał.",
   "risks": [
-   "Lekko ujemny wskaźnik EV",
-   "Mniejsza przewidywalność rozgrywek NCAA"
+   "Możliwe zmęczenie po niedawnym spotkaniu."
   ],
   "match": "St. Thomas (Minn.) vs UC San Diego",
   "pick": "St. Thomas (Minn.)",
@@ -199,9 +154,9 @@
   "key": "basketball|Tulsa vs Jackson State|Tulsa",
   "verdict": "ODPUŚĆ",
   "confidence": 1,
-  "reason": "Kurs 1.01 jest niegrywalny ze względu na całkowity brak marży i zysku.",
+  "reason": "Kurs 1.01 przy bardzo wysokim ujemnym EV (-0.097).",
   "risks": [
-   "Brak wartości w kursie"
+   "Brak opłacalności i duże ujemne EV."
   ],
   "match": "Tulsa vs Jackson State",
   "pick": "Tulsa",
@@ -214,9 +169,9 @@
   "key": "basketball|New Mexico vs Mercer|New Mexico",
   "verdict": "ODPUŚĆ",
   "confidence": 1,
-  "reason": "Kurs 1.02 nie daje wartości i nie nadaje się do gry pojedynczej.",
+  "reason": "Kurs 1.02 z katastrofalnym EV (-0.231).",
   "risks": [
-   "Brak opłacalności kursowej"
+   "Ogromne ujemne EV przy minimalnym kursie."
   ],
   "match": "New Mexico vs Mercer",
   "pick": "New Mexico",
@@ -226,21 +181,35 @@
   "injuryLine": ""
  },
  {
+  "key": "basketball|Wake Forest vs Gardner Webb|Wake Forest",
+  "verdict": "ODPUŚĆ",
+  "confidence": 1,
+  "reason": "Kurs 1.01 i bardzo wysokie ujemne EV (-0.134).",
+  "risks": [
+   "Brak value."
+  ],
+  "match": "Wake Forest vs Gardner Webb",
+  "pick": "Wake Forest",
+  "odds": 1.01,
+  "sport": "basketball",
+  "source": "Sports",
+  "injuryLine": ""
+ },
+ {
   "key": "hockey|Dallas Stars vs Washington Capitals|Dallas Stars",
   "verdict": "GRAJ",
   "confidence": 4,
-  "reason": "Bardzo wysokie EV przy wysokim kursie 2.35. Dallas wygrało 80% ostatnich starć H2H z Capitals i zachowuje wyśmienitą formę u siebie.",
+  "reason": "Bardzo wysokie EV (0.365) oraz mocne wsparcie w h2h i profilu drużyny pomimo porażki w bezpośrednim meczu.",
   "risks": [
-   "Capitals również są w wysokiej dyspozycji (WWWWL)",
-   "Duża wyrównaność w NHL"
+   "Waszyngton jest w serii wygranych."
   ],
   "decisionManager": {
    "source": "gemini-decision-1",
-   "approveProb": 0.542,
-   "action": "PUBLISH_STANDARD",
+   "approveProb": 0.538,
+   "action": "PUBLISH_STRONG",
    "trapRisk": "medium",
-   "editorialScore": 0.66,
-   "confidence": 0.339
+   "editorialScore": 0.673,
+   "confidence": 0.487
   },
   "match": "Dallas Stars vs Washington Capitals",
   "pick": "Dallas Stars",
@@ -253,10 +222,9 @@
   "key": "basketball|Seattle vs Austin Peay|Seattle",
   "verdict": "ODPUŚĆ",
   "confidence": 1,
-  "reason": "Niezwykle niski kurs (1.06-1.10) przy szansach oszacowanych przez model na zaledwie 51% tworzy drastycznie ujemne EV.",
+  "reason": "Bardzo duże ujemne EV (-0.34) mimo niskiego kursu.",
   "risks": [
-   "Ujemne EV",
-   "Model wskazuje na wyrównany mecz (51% vs 49%)"
+   "Skrajnie niekorzystna wartość oczekiwana."
   ],
   "match": "Seattle vs Austin Peay",
   "pick": "Seattle",
@@ -268,44 +236,34 @@
  {
   "key": "basketball|Minnesota W vs Mercyhurst Lakers W|Minnesota W",
   "verdict": "GRAJ",
-  "confidence": 5,
-  "reason": "Znakomite EV (+24.4%) i świetny kurs 1.69. Minnesota jest bezbłędna u siebie (WWWWW), natomiast przeciwniczki ponoszą porażkę za porażką na wyjazdach (LWLLL).",
+  "confidence": 4,
+  "reason": "Wysokie EV (0.215), świetna forma gospodarzy i wysokie poparcie kibiców (96%).",
   "risks": [
-   "Specyfika ligi kobiet NCAA",
-   "Brak głębszej historii H2H"
+   "Niewielka próbka danych w lidze."
   ],
   "decisionManager": {
    "source": "gemini-decision-1",
-   "approveProb": 0.876,
+   "approveProb": 0.862,
    "action": "PUBLISH_STRONG",
    "trapRisk": "medium",
-   "editorialScore": 0.27,
-   "confidence": 0.641
+   "editorialScore": 0.228,
+   "confidence": 0.461
   },
   "match": "Minnesota W vs Mercyhurst Lakers W",
   "pick": "Minnesota W",
-  "odds": 1.694,
+  "odds": 1.649,
   "sport": "basketball",
   "source": "Forebet",
   "injuryLine": ""
  },
  {
   "key": "baseball|Caneros Mochis vs Mazatlan|Caneros Mochis",
-  "verdict": "GRAJ",
-  "confidence": 3,
-  "reason": "Caneros wygrali wszystkie 5 ostatnich spotkań na własnym stadionie i wyraźnie prowadzą w H2H (4-1). Kurs 1.46 stanowi rozsądną propozycję.",
+  "verdict": "OBSERWUJ",
+  "confidence": 2,
+  "reason": "Dobry bilans H2H, ale niski wskaźnik Forebet i znikome EV.",
   "risks": [
-   "Umiarkowany szacunek Forebet (52%)",
-   "Naturalna losowość wyników w bejsbolu"
+   "Niejednolita forma gospodarzy w ostatnich meczach."
   ],
-  "decisionManager": {
-   "source": "gemini-decision-1",
-   "approveProb": 0.554,
-   "action": "PUBLISH_STANDARD",
-   "trapRisk": "medium",
-   "editorialScore": 0.196,
-   "confidence": 0.519
-  },
   "match": "Caneros Mochis vs Mazatlan",
   "pick": "Caneros Mochis",
   "odds": 1.461,
@@ -314,53 +272,223 @@
   "injuryLine": ""
  },
  {
-  "key": "football|Pars Janoobi Jam vs Niroye Zamini|Pars Janoobi Jam",
-  "verdict": "GRAJ",
-  "confidence": 4,
-  "reason": "Pars Janoobi w świetnej formie u siebie i z bilansem 75% wygranych w H2H. Goście dołują w meczach wyjazdowych (WLLLL), co przy kursie 1.25 daje dodatnie EV.",
+  "key": "basketball|Guangdong K vs Wuhan K|Guangdong K",
+  "verdict": "OBSERWUJ",
+  "confidence": 3,
+  "reason": "Silna forma u siebie, jednak ujemne EV (-0.036) i słabsze mecze w pucharach/ostatnich kolejkach.",
   "risks": [
-   "Niski kurs",
-   "Specyfika defensywnej ligi irańskiej"
+   "Niewielkie ujemne EV."
   ],
-  "decisionManager": {
-   "source": "gemini-decision-1",
-   "approveProb": 0.623,
-   "action": "PUBLISH_STANDARD",
-   "trapRisk": "medium",
-   "editorialScore": 0.139,
-   "confidence": 0.44
-  },
-  "match": "Pars Janoobi Jam vs Niroye Zamini",
-  "pick": "Pars Janoobi Jam",
-  "odds": 1.25,
-  "sport": "football",
+  "match": "Guangdong K vs Wuhan K",
+  "pick": "Guangdong K",
+  "odds": 1.2,
+  "sport": "basketball",
   "source": "Sports",
+  "injuryLine": ""
+ },
+ {
+  "key": "basketball|Shanxi Zhongyu vs Tianjin|Shanxi Zhongyu",
+  "verdict": "ODPUŚĆ",
+  "confidence": 2,
+  "reason": "Kurs 1.11 przy ujemnym EV i braku szczegółowych danych o formie.",
+  "risks": [
+   "Ujemna wartość oczekiwana."
+  ],
+  "match": "Shanxi Zhongyu vs Tianjin",
+  "pick": "Shanxi Zhongyu",
+  "odds": 1.11,
+  "sport": "basketball",
+  "source": "Sports",
+  "injuryLine": ""
+ },
+ {
+  "key": "volleyball|Mes Sungun Tabriz vs Paykan|Paykan",
+  "verdict": "ODPUŚĆ",
+  "confidence": 1,
+  "reason": "Bardzo niski kurs na gości (1.04) i mocno ujemne EV (-0.276).",
+  "risks": [
+   "Brak opłacalności przy silnie ujemnym EV."
+  ],
+  "match": "Mes Sungun Tabriz vs Paykan",
+  "pick": "Paykan",
+  "odds": 1.04,
+  "sport": "volleyball",
+  "source": "Sports",
+  "injuryLine": ""
+ },
+ {
+  "key": "basketball|Ryukyu vs Utsunomiya Brex|Ryukyu",
+  "verdict": "ODPUŚĆ",
+  "confidence": 2,
+  "reason": "Ujemne EV (-0.19) oraz wyrównany bilans H2H.",
+  "risks": [
+   "Utsunomiya potrafi napsuć krwi gospodarzom w H2H."
+  ],
+  "match": "Ryukyu vs Utsunomiya Brex",
+  "pick": "Ryukyu",
+  "odds": 1.35,
+  "sport": "basketball",
+  "source": "Forebet",
+  "injuryLine": ""
+ },
+ {
+  "key": "hockey|Charlottetown Islanders vs Saint John Sea Dogs|Saint John Sea Dogs",
+  "verdict": "ODPUŚĆ",
+  "confidence": 2,
+  "reason": "Ujemne EV (-0.233) pomimo faworyzowania gości przez bukmachera.",
+  "risks": [
+   "Ujemna wartość oczekiwana."
+  ],
+  "match": "Charlottetown Islanders vs Saint John Sea Dogs",
+  "pick": "Saint John Sea Dogs",
+  "odds": 1.45,
+  "sport": "hockey",
+  "source": "Sports",
+  "injuryLine": ""
+ },
+ {
+  "key": "basketball|TTT Riga K vs Siauliai K|TTT Riga K",
+  "verdict": "ODPUŚĆ",
+  "confidence": 2,
+  "reason": "Ujemne EV (-0.09) oraz porażka gospodarzy w pucharach.",
+  "risks": [
+   "Znak zapytania po meczu pucharowym."
+  ],
+  "match": "TTT Riga K vs Siauliai K",
+  "pick": "TTT Riga K",
+  "odds": 1.25,
+  "sport": "basketball",
+  "source": "Sports",
+  "injuryLine": ""
+ },
+ {
+  "key": "basketball|Cinkarna Celje K vs Triglav K|Cinkarna Celje K",
+  "verdict": "ODPUŚĆ",
+  "confidence": 2,
+  "reason": "Niski kurs (1.07) połączony z ujemnym EV (-0.049).",
+  "risks": [
+   "Brak wartości w kursie."
+  ],
+  "match": "Cinkarna Celje K vs Triglav K",
+  "pick": "Cinkarna Celje K",
+  "odds": 1.07,
+  "sport": "basketball",
+  "source": "Sports",
+  "injuryLine": ""
+ },
+ {
+  "key": "basketball|Marshall Thundering K vs Appalachian State K|Marshall Thundering K",
+  "verdict": "ODPUŚĆ",
+  "confidence": 1,
+  "reason": "Błąd modelu w kalkulacji EV (-999.0) przy kursie 1.25.",
+  "risks": [
+   "Anomalia w danych scoringowych."
+  ],
+  "match": "Marshall Thundering K vs Appalachian State K",
+  "pick": "Marshall Thundering K",
+  "odds": 1.25,
+  "sport": "basketball",
+  "source": "Sports",
+  "injuryLine": ""
+ },
+ {
+  "key": "hockey|None|None",
+  "verdict": "ODPUŚĆ",
+  "confidence": 1,
+  "reason": "Brak danych statystycznych oraz szczegółów dotyczących spotkania w ECHL uniemożliwia rzetelną analizę.",
+  "risks": [
+   "Brak danych",
+   "Nieznane składy i forma"
+  ],
+  "match": null,
+  "pick": null,
+  "odds": null,
+  "sport": "hockey",
+  "source": "TOP",
   "injuryLine": ""
  },
  {
   "key": "football|Al Fayha vs Al Nassr Riyadh|Al Nassr Riyadh",
   "verdict": "OBSERWUJ",
-  "confidence": 3,
-  "reason": "Al Nassr ma 5 wygranych z rzędu i komplet zwycięstw w H2H, lecz prognoza Forebet nieoczekiwanie typuje gospodarzy. Wskazana ostrożność z uwagi na sprzeczność modeli.",
+  "confidence": 4,
+  "reason": "Al Nassr dominuje w H2H i utrzymuje świetną formę wyjazdową. Mimo absencji Al-Amriego, różnica klas jest zbyt duża, by gospodarze mogli nawiązać walkę.",
   "risks": [
-   "Konflikt w prognozie algorytmu Forebet",
-   "Absencja obrońcy A. Al-Amriego"
+   "Al-Amri (kluczowy obrońca) poza składem",
+   "Niskie value kursu",
+   "Decision Manager: high trap risk"
   ],
+  "decisionManager": {
+   "source": "gemini-decision-1",
+   "approveProb": 0.236,
+   "action": "SKIP_TRAP",
+   "trapRisk": "medium",
+   "editorialScore": 0.188,
+   "confidence": 0.4
+  },
   "match": "Al Fayha vs Al Nassr Riyadh",
   "pick": "Al Nassr Riyadh",
   "odds": 1.28,
   "sport": "football",
   "source": "Sports",
-  "injuryLine": "🩺 Absencje: Al Nassr Riyadh: A. Al-Amri (kontuzja)"
+  "injuryLine": "🩺 Absencje: Al Nassr Riyadh: A. Al-Amri* (kontuzja)"
+ },
+ {
+  "key": "hockey|Zhlobin vs Baranavichy|Zhlobin",
+  "verdict": "OBSERWUJ",
+  "confidence": 3,
+  "reason": "Zhlobin prezentuje stabilną formę, a rywal ma fatalne statystyki wyjazdowe. Wysokie prawdopodobieństwo Forebet potwierdza dominację gospodarzy.",
+  "risks": [
+   "Brak szczegółowych danych H2H",
+   "Niski kurs",
+   "Decision Manager: high trap risk"
+  ],
+  "decisionManager": {
+   "source": "gemini-decision-1",
+   "approveProb": 0.167,
+   "action": "SKIP_TRAP",
+   "trapRisk": "medium",
+   "editorialScore": 0.082,
+   "confidence": 0.608
+  },
+  "match": "Zhlobin vs Baranavichy",
+  "pick": "Zhlobin",
+  "odds": 1.25,
+  "sport": "hockey",
+  "source": "Sports",
+  "injuryLine": ""
+ },
+ {
+  "key": "volleyball|Pirin Razlog vs Neftohimic Burgas|Neftohimic Burgas",
+  "verdict": "OBSERWUJ",
+  "confidence": 5,
+  "reason": "Neftohimic jest w doskonałej formie wyjazdowej, podczas gdy gospodarze zawodzą w lidze. Przewaga w statystykach jest miażdżąca.",
+  "risks": [
+   "Bardzo niski kurs",
+   "Decision Manager: high trap risk"
+  ],
+  "decisionManager": {
+   "source": "gemini-decision-1",
+   "approveProb": 0.141,
+   "action": "SKIP_TRAP",
+   "trapRisk": "medium",
+   "editorialScore": 0.102,
+   "confidence": 0.59
+  },
+  "match": "Pirin Razlog vs Neftohimic Burgas",
+  "pick": "Neftohimic Burgas",
+  "odds": 1.09,
+  "sport": "volleyball",
+  "source": "Sports",
+  "injuryLine": ""
  },
  {
   "key": "basketball|Korfez Basket vs Valmiera Glass Via|Korfez Basket",
-  "verdict": "ODPUŚĆ",
-  "confidence": 1,
-  "reason": "Drastycznie ujemne EV (-24.7%) przy bardzo niskim kursie (1.11) dyskwalifikuje ten typ.",
+  "verdict": "OBSERWUJ",
+  "confidence": 2,
+  "reason": "Mimo przewagi własnego parkietu, kursy bukmacherskie sugerują wyrównane spotkanie, co stoi w sprzeczności z prognozą Forebet.",
   "risks": [
-   "Bardzo ujemne EV",
-   "Niski kurs"
+   "Konflikt między kursem a modelem",
+   "Niestabilna forma obu drużyn"
   ],
   "match": "Korfez Basket vs Valmiera Glass Via",
   "pick": "Korfez Basket",
@@ -370,20 +498,68 @@
   "injuryLine": ""
  },
  {
-  "key": "hockey|Allen Americans vs Rapid City Rush|Allen Americans",
+  "key": "hockey|Jihlava vs Zlin|Jihlava",
   "verdict": "GRAJ",
   "confidence": 5,
-  "reason": "Świetna wartość zakłady (+26.2% EV) i kurs 1.83. Allen są niepokonani od dawna u siebie i wygrali 3 ostatnie bezpośrednie starcia pod koniec listopada.",
+  "reason": "Jihlava jest bezbłędna u siebie, a Zlin notuje fatalną serię na wyjazdach. H2H zdecydowanie na korzyść gospodarzy.",
   "risks": [
-   "Liczba goli i dynamika ligi ECHL"
+   "Ryzyko rozluźnienia przy wysokim prowadzeniu"
   ],
   "decisionManager": {
    "source": "gemini-decision-1",
-   "approveProb": 0.914,
+   "approveProb": 0.858,
    "action": "PUBLISH_STRONG",
    "trapRisk": "medium",
-   "editorialScore": 0.381,
-   "confidence": 0.738
+   "editorialScore": 0.466,
+   "confidence": 0.639
+  },
+  "match": "Jihlava vs Zlin",
+  "pick": "Jihlava",
+  "odds": 1.4,
+  "sport": "hockey",
+  "source": "Sports",
+  "injuryLine": ""
+ },
+ {
+  "key": "hockey|Liepaja vs Riga Prizma|Liepaja",
+  "verdict": "OBSERWUJ",
+  "confidence": 4,
+  "reason": "Liepaja jest bardzo mocna u siebie, a Riga Prizma ma problemy z regularnością na wyjazdach.",
+  "risks": [
+   "Niski kurs",
+   "Brak danych H2H",
+   "Decision Manager: high trap risk"
+  ],
+  "decisionManager": {
+   "source": "gemini-decision-1",
+   "approveProb": 0.155,
+   "action": "SKIP_TRAP",
+   "trapRisk": "medium",
+   "editorialScore": 0.09,
+   "confidence": 0.717
+  },
+  "match": "Liepaja vs Riga Prizma",
+  "pick": "Liepaja",
+  "odds": 1.16,
+  "sport": "hockey",
+  "source": "Sports",
+  "injuryLine": ""
+ },
+ {
+  "key": "hockey|Allen Americans vs Rapid City Rush|Allen Americans",
+  "verdict": "GRAJ",
+  "confidence": 4,
+  "reason": "Allen Americans są w świetnej formie i mają korzystny bilans H2H. Wysoka pewność fanów (98%) potwierdza potencjał typu.",
+  "risks": [
+   "Rapid City potrafi sprawić niespodziankę"
+  ],
+  "decisionManager": {
+   "source": "gemini-decision-1",
+   "approveProb": 0.857,
+   "action": "PUBLISH_STRONG",
+   "trapRisk": "medium",
+   "editorialScore": 0.194,
+   "confidence": 0.658
   },
   "match": "Allen Americans vs Rapid City Rush",
   "pick": "Allen Americans",
@@ -393,13 +569,47 @@
   "injuryLine": ""
  },
  {
-  "key": "basketball|AEK vs MZT Skopje|AEK",
-  "verdict": "ODPUŚĆ",
-  "confidence": 1,
-  "reason": "Znikomy kurs 1.02 nie daje żadnej marży zysku.",
+  "key": "basketball|Basket Ostrava K vs KP Brno K|KP Brno K",
+  "verdict": "OBSERWUJ",
+  "confidence": 5,
+  "reason": "KP Brno dominuje w H2H i prezentuje znacznie wyższy poziom sportowy niż Ostrava. Statystyki wyjazdowe gości są imponujące.",
   "risks": [
-   "Brak wartości kursowej"
+   "Pucharowy charakter meczu",
+   "Decision Manager: high trap risk"
   ],
+  "decisionManager": {
+   "source": "gemini-decision-1",
+   "approveProb": 0.338,
+   "action": "SKIP_TRAP",
+   "trapRisk": "medium",
+   "editorialScore": 0.138,
+   "confidence": 0.341
+  },
+  "match": "Basket Ostrava K vs KP Brno K",
+  "pick": "KP Brno K",
+  "odds": 1.25,
+  "sport": "basketball",
+  "source": "Sports",
+  "injuryLine": ""
+ },
+ {
+  "key": "basketball|AEK vs MZT Skopje|AEK",
+  "verdict": "OBSERWUJ",
+  "confidence": 3,
+  "reason": "AEK jest bardzo silny u siebie, a MZT Skopje ma problemy z regularnością na wyjazdach. Kurs jest jednak bardzo niski.",
+  "risks": [
+   "Niskie value",
+   "Możliwa rotacja składem",
+   "Decision Manager: high trap risk"
+  ],
+  "decisionManager": {
+   "source": "gemini-decision-1",
+   "approveProb": 0.101,
+   "action": "SKIP_TRAP",
+   "trapRisk": "medium",
+   "editorialScore": 0.091,
+   "confidence": 0.643
+  },
   "match": "AEK vs MZT Skopje",
   "pick": "AEK",
   "odds": 1.02,
@@ -408,20 +618,44 @@
   "injuryLine": ""
  },
  {
-  "key": "basketball|Espoo Team K vs Kouvottaret K|Espoo Team K",
-  "verdict": "GRAJ",
+  "key": "basketball|Fenerbahce K vs Bourges K|Fenerbahce K",
+  "verdict": "OBSERWUJ",
   "confidence": 4,
-  "reason": "Espoo dysponuje u siebie bilansem 5/5 wygranych i zdominowało rywalki w H2H (5-0). Kurs 1.53 przy wyjazdowej słabości Kouvottaret (WLLLW) jest atrakcyjny.",
+  "reason": "Fenerbahce to europejska czołówka z doskonałą formą u siebie. Bourges rzadko wygrywa na wyjeździe z tak silnymi rywalami.",
   "risks": [
-   "Przelotny spadek formy Espoo w meczach wyjazdowych"
+   "Niski kurs",
+   "Decision Manager: high trap risk"
   ],
   "decisionManager": {
    "source": "gemini-decision-1",
-   "approveProb": 0.831,
-   "action": "PUBLISH_STRONG",
+   "approveProb": 0.107,
+   "action": "SKIP_TRAP",
    "trapRisk": "medium",
-   "editorialScore": 0.157,
-   "confidence": 0.455
+   "editorialScore": 0.114,
+   "confidence": 0.602
+  },
+  "match": "Fenerbahce K vs Bourges K",
+  "pick": "Fenerbahce K",
+  "odds": 1.06,
+  "sport": "basketball",
+  "source": "Sports",
+  "injuryLine": ""
+ },
+ {
+  "key": "basketball|Espoo Team K vs Kouvottaret K|Espoo Team K",
+  "verdict": "GRAJ",
+  "confidence": 4,
+  "reason": "Espoo jest niepokonane u siebie, podczas gdy Kouvottaret przegrywa większość meczów wyjazdowych.",
+  "risks": [
+   "Niestabilność w pucharach"
+  ],
+  "decisionManager": {
+   "source": "gemini-decision-1",
+   "approveProb": 0.702,
+   "action": "PUBLISH_STANDARD",
+   "trapRisk": "medium",
+   "editorialScore": 0.178,
+   "confidence": 0.462
   },
   "match": "Espoo Team K vs Kouvottaret K",
   "pick": "Espoo Team K",
@@ -431,13 +665,139 @@
   "injuryLine": ""
  },
  {
-  "key": "basketball|AZS Poznań K vs Widzew Łódź K|AZS Poznań K",
+  "key": "basketball|Gargzdai vs Nevezis|Gargzdai",
+  "verdict": "OBSERWUJ",
+  "confidence": 2,
+  "reason": "Mimo dobrej formy u siebie, model wskazuje na ujemne EV, co sugeruje, że kurs jest zbyt niski w stosunku do ryzyka.",
+  "risks": [
+   "Ujemne EV",
+   "Brak danych H2H"
+  ],
+  "match": "Gargzdai vs Nevezis",
+  "pick": "Gargzdai",
+  "odds": 1.4,
+  "sport": "basketball",
+  "source": "Sports",
+  "injuryLine": ""
+ },
+ {
+  "key": "handball|Plzen vs Zlin|Plzen",
+  "verdict": "GRAJ",
+  "confidence": 4,
+  "reason": "Plzen jest zdecydowanym faworytem z bardzo wysokim prawdopodobieństwem wygranej według modelu.",
+  "risks": [
+   "Brak oficjalnych kursów bukmacherskich"
+  ],
+  "decisionManager": {
+   "source": "gemini-decision-1",
+   "approveProb": 0.133,
+   "action": "WATCHLIST",
+   "trapRisk": "medium",
+   "editorialScore": 0.088,
+   "confidence": 0.444
+  },
+  "match": "Plzen vs Zlin",
+  "pick": "Plzen",
+  "odds": 1.01,
+  "sport": "handball",
+  "source": "Sports",
+  "injuryLine": ""
+ },
+ {
+  "key": "hockey|Decin vs Pisek|Decin",
+  "verdict": "OBSERWUJ",
+  "confidence": 2,
+  "reason": "Mimo dominacji w H2H, model wskazuje na problemy z jakością danych i ujemne EV.",
+  "risks": [
+   "Ujemne EV",
+   "Niski kurs"
+  ],
+  "match": "Decin vs Pisek",
+  "pick": "Decin",
+  "odds": 1.35,
+  "sport": "hockey",
+  "source": "Sports",
+  "injuryLine": ""
+ },
+ {
+  "key": "hockey|HV 71 K vs Frolunda K|Frolunda K",
+  "verdict": "GRAJ",
+  "confidence": 4,
+  "reason": "Frolunda jest w świetnej formie wyjazdowej, a HV 71 K notuje serię porażek.",
+  "risks": [
+   "Niski kurs"
+  ],
+  "decisionManager": {
+   "source": "gemini-decision-1",
+   "approveProb": 0.583,
+   "action": "PUBLISH_STANDARD",
+   "trapRisk": "medium",
+   "editorialScore": 0.161,
+   "confidence": 0.461
+  },
+  "match": "HV 71 K vs Frolunda K",
+  "pick": "Frolunda K",
+  "odds": 1.3,
+  "sport": "hockey",
+  "source": "Sports",
+  "injuryLine": ""
+ },
+ {
+  "key": "volleyball|Bekescsabai K vs Panionios K|Panionios K",
   "verdict": "ODPUŚĆ",
   "confidence": 1,
-  "reason": "Kurs 1.05 jest zbyt niski dla pojedynczego zakładu.",
+  "reason": "Model wskazuje na wysokie EV dla gospodarzy, co stoi w sprzeczności z prognozą Forebet i kursem. Duża niepewność.",
   "risks": [
-   "Brak opłacalności w kursie 1.05"
+   "Sprzeczne sygnały",
+   "Wysoka zmienność w siatkówce kobiet"
   ],
+  "match": "Bekescsabai K vs Panionios K",
+  "pick": "Panionios K",
+  "odds": 1.06,
+  "sport": "volleyball",
+  "source": "Sports",
+  "injuryLine": ""
+ },
+ {
+  "key": "volleyball|Palmberg Schwerin K vs Bielsko-Biała K|Palmberg Schwerin K",
+  "verdict": "GRAJ",
+  "confidence": 4,
+  "reason": "Schwerin jest niepokonany u siebie, a Bielsko-Biała ma problemy na wyjazdach w pucharach.",
+  "risks": [
+   "Bielsko-Biała może postawić opór"
+  ],
+  "decisionManager": {
+   "source": "gemini-decision-1",
+   "approveProb": 0.765,
+   "action": "PUBLISH_STANDARD",
+   "trapRisk": "medium",
+   "editorialScore": 0.271,
+   "confidence": 0.465
+  },
+  "match": "Palmberg Schwerin K vs Bielsko-Biała K",
+  "pick": "Palmberg Schwerin K",
+  "odds": 1.3,
+  "sport": "volleyball",
+  "source": "Sports",
+  "injuryLine": ""
+ },
+ {
+  "key": "basketball|AZS Poznań K vs Widzew Łódź K|AZS Poznań K",
+  "verdict": "OBSERWUJ",
+  "confidence": 5,
+  "reason": "Ogromna różnica klas i formy. Poznań u siebie jest bardzo trudny do pokonania dla drużyn z dołu tabeli.",
+  "risks": [
+   "Niski kurs",
+   "Decision Manager: high trap risk"
+  ],
+  "decisionManager": {
+   "source": "gemini-decision-1",
+   "approveProb": 0.211,
+   "action": "SKIP_TRAP",
+   "trapRisk": "medium",
+   "editorialScore": 0.108,
+   "confidence": 0.585
+  },
   "match": "AZS Poznań K vs Widzew Łódź K",
   "pick": "AZS Poznań K",
   "odds": 1.05,
@@ -446,29 +806,47 @@
   "injuryLine": ""
  },
  {
-  "key": "basketball|Slovan Bratislava K vs Piestanske Cajky K|Piestanske Cajky K",
-  "verdict": "ODPUŚĆ",
-  "confidence": 1,
-  "reason": "Kurs 1.02 całkowicie nieopłacalny do gry.",
+  "key": "handball|Aalborg vs Ribe-Esbjerg|Aalborg",
+  "verdict": "OBSERWUJ",
+  "confidence": 3,
+  "reason": "Aalborg jest znacznie silniejszy u siebie, mimo ostatniej wpadki w lidze.",
   "risks": [
-   "Brak wartości kursowej"
+   "Ujemne EV",
+   "Niski kurs",
+   "Decision Manager: high trap risk"
   ],
-  "match": "Slovan Bratislava K vs Piestanske Cajky K",
-  "pick": "Piestanske Cajky K",
-  "odds": 1.02,
-  "sport": "basketball",
+  "decisionManager": {
+   "source": "gemini-decision-1",
+   "approveProb": 0.097,
+   "action": "SKIP_TRAP",
+   "trapRisk": "medium",
+   "editorialScore": 0.126,
+   "confidence": 0.752
+  },
+  "match": "Aalborg vs Ribe-Esbjerg",
+  "pick": "Aalborg",
+  "odds": 1.08,
+  "sport": "handball",
   "source": "Sports",
   "injuryLine": ""
  },
  {
   "key": "handball|Kristianstad vs Skanela|Kristianstad",
   "verdict": "OBSERWUJ",
-  "confidence": 3,
-  "reason": "Kristianstad jest zdecydowanym faworytem spotkania z uwagi na formę domową i słabą postawę rywala na wyjazdach. Kurs 1.11 nie oferuje jednak żadnej wartości inwestycyjnej.",
+  "confidence": 4,
+  "reason": "Kristianstad u siebie jest niemal nie do zatrzymania, a Skanela przegrywa większość meczów wyjazdowych.",
   "risks": [
-   "Znikoma opłacalność kursu (1.11)",
-   "Brak bieżącego H2H w danych"
+   "Niski kurs",
+   "Decision Manager: high trap risk"
   ],
+  "decisionManager": {
+   "source": "gemini-decision-1",
+   "approveProb": 0.196,
+   "action": "SKIP_TRAP",
+   "trapRisk": "medium",
+   "editorialScore": 0.127,
+   "confidence": 0.619
+  },
   "match": "Kristianstad vs Skanela",
   "pick": "Kristianstad",
   "odds": 1.11,
@@ -477,20 +855,239 @@
   "injuryLine": ""
  },
  {
-  "key": "basketball|Espoo Team W vs Kouvottaret W|Espoo Team W",
+  "key": "handball|Savehof vs Skövde|Savehof",
   "verdict": "GRAJ",
-  "confidence": 5,
-  "reason": "Gospodynie wygrały wszystkie mecze domowe w tym sezonie i dominują w pojedynkach bezpośrednich (4-1). Kouvottaret znajduje się w kryzysie, przegrywając 4 z ostatnich 5 spotkań.",
+  "confidence": 3,
+  "reason": "Savehof wygrywa wszystkie mecze u siebie, co rekompensuje słabszą formę w pucharach.",
   "risks": [
-   "Potencjalna podatność na słabszy dzień w rozgrywkach ligowych"
+   "Skövde jest solidne na wyjazdach"
   ],
   "decisionManager": {
    "source": "gemini-decision-1",
-   "approveProb": 0.897,
+   "approveProb": 0.573,
+   "action": "PUBLISH_STANDARD",
+   "trapRisk": "medium",
+   "editorialScore": 0.196,
+   "confidence": 0.486
+  },
+  "match": "Savehof vs Skövde",
+  "pick": "Savehof",
+  "odds": 1.4,
+  "sport": "handball",
+  "source": "Sports",
+  "injuryLine": ""
+ },
+ {
+  "key": "hockey|Rungsted vs Herning|Herning",
+  "verdict": "GRAJ",
+  "confidence": 4,
+  "reason": "Herning jest w świetnej formie wyjazdowej, a Rungsted ma problemy z regularnością.",
+  "risks": [
+   "Niski kurs"
+  ],
+  "decisionManager": {
+   "source": "gemini-decision-1",
+   "approveProb": 0.339,
+   "action": "PUBLISH_STANDARD",
+   "trapRisk": "medium",
+   "editorialScore": 0.163,
+   "confidence": 0.427
+  },
+  "match": "Rungsted vs Herning",
+  "pick": "Herning",
+  "odds": 1.28,
+  "sport": "hockey",
+  "source": "Sports",
+  "injuryLine": ""
+ },
+ {
+  "key": "hockey|Gjovik vs Ski Elite|Gjovik",
+  "verdict": "OBSERWUJ",
+  "confidence": 4,
+  "reason": "Gjovik u siebie jest bardzo mocny, a Ski Elite notuje serię porażek.",
+  "risks": [
+   "Bardzo niski kurs",
+   "Decision Manager: high trap risk"
+  ],
+  "decisionManager": {
+   "source": "gemini-decision-1",
+   "approveProb": 0.108,
+   "action": "SKIP_TRAP",
+   "trapRisk": "medium",
+   "editorialScore": 0.056,
+   "confidence": 0.807
+  },
+  "match": "Gjovik vs Ski Elite",
+  "pick": "Gjovik",
+  "odds": 1.05,
+  "sport": "hockey",
+  "source": "Sports",
+  "injuryLine": ""
+ },
+ {
+  "key": "hockey|Kalmar vs Mora|Kalmar",
+  "verdict": "OBSERWUJ",
+  "confidence": 2,
+  "reason": "Kalmar jest mocny u siebie, ale kurs jest ryzykowny w stosunku do prawdopodobieństwa.",
+  "risks": [
+   "Ujemne EV"
+  ],
+  "match": "Kalmar vs Mora",
+  "pick": "Kalmar",
+  "odds": 1.55,
+  "sport": "hockey",
+  "source": "Sports",
+  "injuryLine": ""
+ },
+ {
+  "key": "basketball|Landes K vs Schio K|Schio K",
+  "verdict": "GRAJ",
+  "confidence": 4,
+  "reason": "Schio jest w świetnej formie wyjazdowej i ma korzystny bilans H2H.",
+  "risks": [
+   "Landes potrafi grać u siebie"
+  ],
+  "decisionManager": {
+   "source": "gemini-decision-1",
+   "approveProb": 0.745,
+   "action": "PUBLISH_STANDARD",
+   "trapRisk": "medium",
+   "editorialScore": 0.255,
+   "confidence": 0.467
+  },
+  "match": "Landes K vs Schio K",
+  "pick": "Schio K",
+  "odds": 1.5,
+  "sport": "basketball",
+  "source": "Sports",
+  "injuryLine": ""
+ },
+ {
+  "key": "handball|Hagen vs SC Magdeburg|SC Magdeburg",
+  "verdict": "ODPUŚĆ",
+  "confidence": 1,
+  "reason": "Kurs 1.01 jest nieopłacalny w stosunku do ryzyka w sporcie, gdzie niespodzianki się zdarzają.",
+  "risks": [
+   "brak value",
+   "niski kurs"
+  ],
+  "match": "Hagen vs SC Magdeburg",
+  "pick": "SC Magdeburg",
+  "odds": 1.01,
+  "sport": "handball",
+  "source": "Sports",
+  "injuryLine": ""
+ },
+ {
+  "key": "hockey|Bolzano vs Ferencvaros|Bolzano",
+  "verdict": "GRAJ",
+  "confidence": 4,
+  "reason": "Bolzano dominuje w H2H i utrzymuje solidną formę u siebie, podczas gdy rywal gra w kratkę.",
+  "risks": [
+   "możliwa rotacja w składzie",
+   "intensywny terminarz"
+  ],
+  "decisionManager": {
+   "source": "gemini-decision-1",
+   "approveProb": 0.788,
    "action": "PUBLISH_STRONG",
    "trapRisk": "medium",
-   "editorialScore": 0.18,
-   "confidence": 0.682
+   "editorialScore": 0.426,
+   "confidence": 0.517
+  },
+  "match": "Bolzano vs Ferencvaros",
+  "pick": "Bolzano",
+  "odds": 1.65,
+  "sport": "hockey",
+  "source": "Sports",
+  "injuryLine": ""
+ },
+ {
+  "key": "hockey|Ambri-Piotta vs Ajoie|Ambri-Piotta",
+  "verdict": "OBSERWUJ",
+  "confidence": 2,
+  "reason": "Mimo przewagi własnego lodowiska, forma Ambri-Piotta jest niestabilna.",
+  "risks": [
+   "niestabilna forma",
+   "brak danych H2H"
+  ],
+  "match": "Ambri-Piotta vs Ajoie",
+  "pick": "Ambri-Piotta",
+  "odds": 1.73,
+  "sport": "hockey",
+  "source": "Sports",
+  "injuryLine": ""
+ },
+ {
+  "key": "hockey|Zug vs Biel|Zug",
+  "verdict": "OBSERWUJ",
+  "confidence": 2,
+  "reason": "Zug jest faworytem, ale kursy nie dają wystarczającego marginesu bezpieczeństwa przy braku danych H2H.",
+  "risks": [
+   "brak danych H2H",
+   "potencjał na remis"
+  ],
+  "match": "Zug vs Biel",
+  "pick": "Zug",
+  "odds": 1.53,
+  "sport": "hockey",
+  "source": "Sports",
+  "injuryLine": ""
+ },
+ {
+  "key": "basketball|Trier vs Opawa|Trier",
+  "verdict": "ODPUŚĆ",
+  "confidence": 1,
+  "reason": "Kurs 1.01 nie oferuje żadnej wartości inwestycyjnej.",
+  "risks": [
+   "brak value"
+  ],
+  "match": "Trier vs Opawa",
+  "pick": "Trier",
+  "odds": 1.01,
+  "sport": "basketball",
+  "source": "Sports",
+  "injuryLine": ""
+ },
+ {
+  "key": "basketball|Braunschweig vs Alba Berlin|Alba Berlin",
+  "verdict": "OBSERWUJ",
+  "confidence": 4,
+  "reason": "Alba Berlin ma miażdżącą przewagę w H2H i znacznie wyższą jakość kadrową.",
+  "risks": [
+   "zmęczenie pucharami",
+   "Decision Manager: high trap risk"
+  ],
+  "decisionManager": {
+   "source": "gemini-decision-1",
+   "approveProb": 0.16,
+   "action": "SKIP_TRAP",
+   "trapRisk": "medium",
+   "editorialScore": 0.171,
+   "confidence": 0.572
+  },
+  "match": "Braunschweig vs Alba Berlin",
+  "pick": "Alba Berlin",
+  "odds": 1.13,
+  "sport": "basketball",
+  "source": "Sports",
+  "injuryLine": ""
+ },
+ {
+  "key": "basketball|Espoo Team W vs Kouvottaret W|Espoo Team W",
+  "verdict": "GRAJ",
+  "confidence": 4,
+  "reason": "Espoo Team W jest niepokonane u siebie i ma solidne wsparcie w statystykach.",
+  "risks": [
+   "presja faworyta"
+  ],
+  "decisionManager": {
+   "source": "gemini-decision-1",
+   "approveProb": 0.871,
+   "action": "PUBLISH_STRONG",
+   "trapRisk": "medium",
+   "editorialScore": 0.183,
+   "confidence": 0.702
   },
   "match": "Espoo Team W vs Kouvottaret W",
   "pick": "Espoo Team W",
@@ -501,21 +1098,12 @@
  },
  {
   "key": "basketball|Bakken Bears vs BC Prievidza|Bakken Bears",
-  "verdict": "GRAJ",
+  "verdict": "OBSERWUJ",
   "confidence": 3,
-  "reason": "Bakken Bears utrzymuje kapitalną serię wygranych u siebie i pokonał Prievidzę na wyjeździe w październiku. Rywal prezentuje jednak również bardzo dobrą formę.",
+  "reason": "Bakken Bears są w świetnej formie, ale Prievidza potrafi sprawić niespodziankę w pucharach.",
   "risks": [
-   "Prievidza wygrała 4 z ostatnich 5 meczów",
-   "Lekko ujemny wskaźnik EV przy kursie 1.40"
+   "intensywność pucharowa"
   ],
-  "decisionManager": {
-   "source": "gemini-decision-1",
-   "approveProb": 0.377,
-   "action": "WATCHLIST",
-   "trapRisk": "medium",
-   "editorialScore": 0.287,
-   "confidence": 0.437
-  },
   "match": "Bakken Bears vs BC Prievidza",
   "pick": "Bakken Bears",
   "odds": 1.4,
@@ -524,13 +1112,59 @@
   "injuryLine": ""
  },
  {
-  "key": "volleyball|Subotica vs Vojvodina|Subotica",
-  "verdict": "ODPUŚĆ",
-  "confidence": 2,
-  "reason": "Vojvodina pokonała Suboticę na jej własnym parkiecie zaledwie 5 dni temu (3-2) i ma lepszy ogólny bilans H2H. Granie na gospodarzy po kursie 1.50 niesie za sobą duże ryzyko.",
+  "key": "hockey|Engineers Prague vs BO Ostrava|Engineers Prague",
+  "verdict": "OBSERWUJ",
+  "confidence": 3,
+  "reason": "Dominacja w H2H i świetna forma u siebie czynią z nich pewnego faworyta.",
   "risks": [
-   "Niedawna porażka Suboticy z Vojvodiną u siebie",
-   "Przewaga psychologiczna i H2H po stronie gości"
+   "potencjalne rozluźnienie",
+   "Decision Manager: high trap risk"
+  ],
+  "decisionManager": {
+   "source": "gemini-decision-1",
+   "approveProb": 0.163,
+   "action": "SKIP_TRAP",
+   "trapRisk": "medium",
+   "editorialScore": 0.148,
+   "confidence": 0.694
+  },
+  "match": "Engineers Prague vs BO Ostrava",
+  "pick": "Engineers Prague",
+  "odds": 1.18,
+  "sport": "hockey",
+  "source": "Sports",
+  "injuryLine": ""
+ },
+ {
+  "key": "volleyball|Roeselare vs Maaseik|Roeselare",
+  "verdict": "GRAJ",
+  "confidence": 4,
+  "reason": "Roeselare jest w doskonałej formie i ma przewagę psychologiczną w bezpośrednich starciach.",
+  "risks": [
+   "zmęczenie pucharami"
+  ],
+  "decisionManager": {
+   "source": "gemini-decision-1",
+   "approveProb": 0.647,
+   "action": "PUBLISH_STANDARD",
+   "trapRisk": "medium",
+   "editorialScore": 0.282,
+   "confidence": 0.458
+  },
+  "match": "Roeselare vs Maaseik",
+  "pick": "Roeselare",
+  "odds": 1.35,
+  "sport": "volleyball",
+  "source": "Sports",
+  "injuryLine": ""
+ },
+ {
+  "key": "volleyball|Subotica vs Vojvodina|Subotica",
+  "verdict": "OBSERWUJ",
+  "confidence": 2,
+  "reason": "Mimo formy, H2H wskazuje na wyrównany poziom i częste zwycięstwa gości.",
+  "risks": [
+   "niekorzystne H2H"
   ],
   "match": "Subotica vs Vojvodina",
   "pick": "Subotica",
@@ -543,17 +1177,17 @@
   "key": "basketball|FC Porto vs Bnei Herzliya|FC Porto",
   "verdict": "GRAJ",
   "confidence": 4,
-  "reason": "FC Porto pewnie wygrało ostatni wyjazdowy mecz bezpośredni (86-74) i prezentuje wyższą formę. Bnei Herzliya przegrała 4 z ostatnich 5 meczów.",
+  "reason": "Porto jest silne u siebie, a Bnei Herzliya ma problemy z formą na wyjazdach.",
   "risks": [
-   "Presja i ryzyko rotacji w rozgrywkach pucharowych"
+   "krótka rotacja"
   ],
   "decisionManager": {
    "source": "gemini-decision-1",
-   "approveProb": 0.884,
+   "approveProb": 0.876,
    "action": "PUBLISH_STRONG",
    "trapRisk": "medium",
-   "editorialScore": 0.256,
-   "confidence": 0.602
+   "editorialScore": 0.319,
+   "confidence": 0.585
   },
   "match": "FC Porto vs Bnei Herzliya",
   "pick": "FC Porto",
@@ -563,51 +1197,60 @@
   "injuryLine": ""
  },
  {
-  "key": "hockey|Bolzano vs Ferencvaros|Bolzano",
-  "verdict": "GRAJ",
-  "confidence": 4,
-  "reason": "Bolzano zdominowało bilans H2H wygrywając 5 ostatnich meczów z Ferencvaros i słynie z silnej gry u siebie. Kurs 1.65 daje dobrą wartość.",
+  "key": "volleyball|Haasrode Leuven vs Brabo Antwerp|Haasrode Leuven",
+  "verdict": "OBSERWUJ",
+  "confidence": 3,
+  "reason": "Ogromna różnica w formie między zespołami; goście przegrywają wszystko.",
   "risks": [
-   "Ferencvaros wygrał 4 z ostatnich 5 pojedynków ligowych"
+   "niski kurs",
+   "Decision Manager: high trap risk"
   ],
   "decisionManager": {
    "source": "gemini-decision-1",
-   "approveProb": 0.766,
-   "action": "PUBLISH_STRONG",
+   "approveProb": 0.166,
+   "action": "SKIP_TRAP",
    "trapRisk": "medium",
-   "editorialScore": 0.478,
-   "confidence": 0.433
+   "editorialScore": 0.079,
+   "confidence": 0.735
   },
-  "match": "Bolzano vs Ferencvaros",
-  "pick": "Bolzano",
-  "odds": 1.65,
-  "sport": "hockey",
-  "source": "Forebet",
+  "match": "Haasrode Leuven vs Brabo Antwerp",
+  "pick": "Haasrode Leuven",
+  "odds": 1.03,
+  "sport": "volleyball",
+  "source": "Sports",
   "injuryLine": ""
  },
  {
-  "key": "basketball|Buducnost vs Tofas|Buducnost",
+  "key": "volleyball|Waremme vs Menen|Menen",
   "verdict": "OBSERWUJ",
-  "confidence": 2,
-  "reason": "Buducnost jest niepokonana u siebie (5/5), jednak Tofas wygrał pierwsze bezpośrednie starcie w tym sezonie. Kurs 1.40 przy lekko ujemnym EV zachęca do ostrożności.",
+  "confidence": 3,
+  "reason": "Menen jest w świetnej formie wyjazdowej i dominuje w H2H.",
   "risks": [
-   "Porażka Buducnost w pierwszym meczu z Tofas w tym sezonie",
-   "Niski kurs nie rekompensuje ryzyka"
+   "potencjał na seta dla gospodarzy",
+   "Decision Manager: high trap risk"
   ],
-  "match": "Buducnost vs Tofas",
-  "pick": "Buducnost",
-  "odds": 1.4,
-  "sport": "basketball",
-  "source": "Forebet",
+  "decisionManager": {
+   "source": "gemini-decision-1",
+   "approveProb": 0.312,
+   "action": "SKIP_TRAP",
+   "trapRisk": "medium",
+   "editorialScore": 0.144,
+   "confidence": 0.353
+  },
+  "match": "Waremme vs Menen",
+  "pick": "Menen",
+  "odds": 1.15,
+  "sport": "volleyball",
+  "source": "Sports",
   "injuryLine": ""
  },
  {
   "key": "football|Lyon K vs Hacken K|Lyon K",
   "verdict": "ODPUŚĆ",
   "confidence": 1,
-  "reason": "Z punktu widzenia sportowego Lyon jest murowanym faworytem, ale kurs 1.01 pozbawiony jest jakiejkolwiek wartości bukmacherskiej.",
+  "reason": "Kurs 1.01 jest nieakceptowalny.",
   "risks": [
-   "Brak opłacalności finansowej (kurs 1.01)"
+   "brak value"
   ],
   "match": "Lyon K vs Hacken K",
   "pick": "Lyon K",
@@ -617,20 +1260,43 @@
   "injuryLine": ""
  },
  {
-  "key": "basketball|Flammes Carolo W vs USK Prague W|USK Prague W",
+  "key": "volleyball|Nordenskov UIF vs Middelfart|Nordenskov UIF",
   "verdict": "GRAJ",
-  "confidence": 5,
-  "reason": "USK Prague notuje serię 5 zwycięstw z rzędu i zdecydowanie przeważa w starciach z Flammes Carolo. Wysokie prawdopodobieństwo powodzenia przy dobrym kursie.",
+  "confidence": 3,
+  "reason": "Nordenskov UIF jest w gazie, a Middelfart ma problemy z regularnością.",
   "risks": [
-   "Mecz wyjazdowy w rozgrywkach pucharowych"
+   "wyrównany poziom ligi"
   ],
   "decisionManager": {
    "source": "gemini-decision-1",
-   "approveProb": 0.886,
+   "approveProb": 0.507,
+   "action": "PUBLISH_STANDARD",
+   "trapRisk": "medium",
+   "editorialScore": 0.177,
+   "confidence": 0.452
+  },
+  "match": "Nordenskov UIF vs Middelfart",
+  "pick": "Nordenskov UIF",
+  "odds": 1.53,
+  "sport": "volleyball",
+  "source": "Forebet",
+  "injuryLine": ""
+ },
+ {
+  "key": "basketball|Flammes Carolo W vs USK Prague W|USK Prague W",
+  "verdict": "GRAJ",
+  "confidence": 4,
+  "reason": "USK Prague to klasa sama w sobie, potwierdzona formą w Euroleague.",
+  "risks": [
+   "wyjazdowy mecz"
+  ],
+  "decisionManager": {
+   "source": "gemini-decision-1",
+   "approveProb": 0.836,
    "action": "PUBLISH_STRONG",
    "trapRisk": "medium",
-   "editorialScore": 0.302,
-   "confidence": 0.604
+   "editorialScore": 0.362,
+   "confidence": 0.533
   },
   "match": "Flammes Carolo W vs USK Prague W",
   "pick": "USK Prague W",
@@ -642,11 +1308,10 @@
  {
   "key": "basketball|Landes W vs Schio W|Schio W",
   "verdict": "OBSERWUJ",
-  "confidence": 3,
-  "reason": "Schio wygrało wszystkie 5 ostatnich meczów wyjazdowych, podczas gdy Landes przegrało 3 z 5 meczów u siebie. Model Forebet daje jednak stosunkowo wyrównane szanse.",
+  "confidence": 2,
+  "reason": "Mecz o dużym ciężarze gatunkowym, Schio jest faworytem, ale Landes u siebie jest groźne.",
   "risks": [
-   "Lekko ujemna wartość EV",
-   "Umiarkowane szanse wg szacunków Forebet (53%)"
+   "nieprzewidywalność Landes"
   ],
   "match": "Landes W vs Schio W",
   "pick": "Schio W",
@@ -658,24 +1323,70 @@
  {
   "key": "basketball|Sebastiani Rieti vs Basket Torino|Sebastiani Rieti",
   "verdict": "GRAJ",
-  "confidence": 4,
-  "reason": "Sebastiani Rieti prezentuje bezbłędną formę na własnym parkiecie (5/5 wygranych), podczas gdy Torino gra bardzo nierówno na wyjazdach.",
+  "confidence": 3,
+  "reason": "Rieti jest niepokonane u siebie i ma korzystny bilans bezpośredni.",
   "risks": [
-   "Torino ma dodatni bilans H2H w szerszej perspektywie historycznej"
+   "zacięta końcówka"
   ],
   "decisionManager": {
    "source": "gemini-decision-1",
-   "approveProb": 0.689,
-   "action": "PUBLISH_STANDARD",
+   "approveProb": 0.812,
+   "action": "PUBLISH_STRONG",
    "trapRisk": "medium",
-   "editorialScore": 0.206,
+   "editorialScore": 0.257,
    "confidence": 0.47
   },
   "match": "Sebastiani Rieti vs Basket Torino",
   "pick": "Sebastiani Rieti",
-  "odds": 1.53,
+  "odds": 1.55,
   "sport": "basketball",
   "source": "Forebet",
+  "injuryLine": ""
+ },
+ {
+  "key": "football|UE Sant Andreu vs Valencia|Valencia",
+  "verdict": "OBSERWUJ",
+  "confidence": 2,
+  "reason": "Puchar rządzi się swoimi prawami, Valencia może rotować składem.",
+  "risks": [
+   "rotacja składu",
+   "motywacja gospodarzy"
+  ],
+  "match": "UE Sant Andreu vs Valencia",
+  "pick": "Valencia",
+  "odds": 1.73,
+  "sport": "football",
+  "source": "Forebet",
+  "injuryLine": "🩺 Absencje: Valencia: A. Dieng (kontuzja)"
+ },
+ {
+  "key": "basketball|St. Johns K vs Dartmouth K|St. Johns K",
+  "verdict": "ODPUŚĆ",
+  "confidence": 1,
+  "reason": "Kurs 1.002 jest bezużyteczny.",
+  "risks": [
+   "brak value"
+  ],
+  "match": "St. Johns K vs Dartmouth K",
+  "pick": "St. Johns K",
+  "odds": 1.002,
+  "sport": "basketball",
+  "source": "Sports",
+  "injuryLine": ""
+ },
+ {
+  "key": "basketball|Ohio State K vs Miami (Ohio) K|Ohio State K",
+  "verdict": "ODPUŚĆ",
+  "confidence": 1,
+  "reason": "Kurs 1.01 jest nieopłacalny.",
+  "risks": [
+   "brak value"
+  ],
+  "match": "Ohio State K vs Miami (Ohio) K",
+  "pick": "Ohio State K",
+  "odds": 1.01,
+  "sport": "basketball",
+  "source": "Sports",
   "injuryLine": ""
  }
 ]
