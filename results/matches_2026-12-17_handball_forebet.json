@@ -2,7 +2,7 @@
   "date": "2026-12-17",
   "sport": "handball",
   "source": "forebet",
-  "generatedAt": "2026-12-17T16:53:51.776114+00:00",
+  "generatedAt": "2026-12-17T22:25:23.589458+00:00",
   "matches": [
     {
       "homeTeam": "Vaslui",
@@ -749,7 +749,7 @@
       "earlySeason": false,
       "seasonFormConflict": false,
       "staleModel": false,
-      "marketGapPp": -10.3,
+      "marketGapPp": -26.4,
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
@@ -762,11 +762,11 @@
         "skipReason": null
       },
       "odds": {
-        "home": 4.67,
-        "draw": 8.5,
-        "away": 1.114,
-        "source": "pinnacle",
-        "bookmaker": "Pinnacle",
+        "home": 5.0,
+        "draw": 10.5,
+        "away": 1.23,
+        "source": "livesport_bulk",
+        "bookmaker": "Livesport (bukm. 1205)",
         "note": null,
         "forebet": {
           "home": null,
@@ -782,16 +782,16 @@
       },
       "scoring": {
         "pick": "2",
-        "prob": 58.2,
-        "ev": -0.352,
-        "edge": -31.6,
+        "prob": 55.9,
+        "ev": -0.312,
+        "edge": -25.4,
         "sources": 2,
         "components": {
           "forebet": 0.47,
           "h2h": 0.667,
           "form": 0.8,
           "sofascore": 0.4,
-          "odds": 0.898
+          "odds": 0.813
         }
       },
       "predictionGrade": "C",
@@ -807,7 +807,7 @@
         "form_available": false,
         "h2h_count": 0,
         "consensus_strength": "none",
-        "market_model_gap": 36.787,
+        "market_model_gap": 35.9,
         "skip_reason": null
       },
       "sidesReversed": false,
@@ -845,13 +845,20 @@
         "total": 5,
         "homeWins": 3,
         "awayWins": 2,
-        "lastDate": "11.11.26",
-        "lastScore": "20-19",
-        "effectiveTotal": 3.0,
-        "homeWinsEff": 2.0,
+        "lastDate": "17.12.26",
+        "lastScore": "33-16",
+        "effectiveTotal": 4.0,
+        "homeWinsEff": 3.0,
         "awayWinsEff": 1.0,
         "allStale": false,
         "meetings": [
+          {
+            "date": "2026-12-17",
+            "home": "Most K",
+            "away": "Poruba K",
+            "score": "33-16",
+            "winner": "Most K"
+          },
           {
             "date": "2026-11-11",
             "home": "Poruba K",
@@ -879,21 +886,14 @@
             "away": "Most K",
             "score": "25-30",
             "winner": "Most K"
-          },
-          {
-            "date": "2024-10-19",
-            "home": "Most K",
-            "away": "Poruba K",
-            "score": "38-24",
-            "winner": "Most K"
           }
         ],
         "last": {
-          "date": "2026-11-11",
-          "score": "20-19",
-          "winner": "Poruba K",
-          "home": "Poruba K",
-          "away": "Most K"
+          "date": "2026-12-17",
+          "score": "33-16",
+          "winner": "Most K",
+          "home": "Most K",
+          "away": "Poruba K"
         },
         "edge": {
           "team": "even",
@@ -903,38 +903,44 @@
           "record": "0-0-0",
           "even": true
         },
-        "line": "H2H: Most W 0-0-0 (even) (last: 2026-11-11 Poruba K 20-19 Most K)"
+        "line": "H2H: Most W 0-0-0 (even) (last: 2026-12-17 Most K 33-16 Poruba K)"
       },
       "form": {
         "home": [
           "W",
+          "W",
           "L",
           "L",
-          "L",
-          "W"
+          "L"
         ],
         "away": [
+          "L",
           "W",
           "D",
-          "L",
           "L",
           "L"
         ],
         "homeAtHome": [
           "W",
-          "L",
           "W",
+          "L",
           "W",
           "W"
         ],
         "awayAtAway": [
+          "L",
           "D",
           "L",
           "W",
-          "L",
-          "W"
+          "L"
         ],
         "homeDated": [
+          {
+            "date": "17.12.26",
+            "result": "W",
+            "score": "33-16",
+            "event": "Czech Cup Kobiety (Czechy)"
+          },
           {
             "date": "18.11.26",
             "result": "W",
@@ -958,15 +964,15 @@
             "result": "L",
             "score": "33-19",
             "event": "European League Kobiety (Europa)"
-          },
-          {
-            "date": "04.11.26",
-            "result": "W",
-            "score": "28-27",
-            "event": "Doprastav liga Women (Europa)"
           }
         ],
         "awayDated": [
+          {
+            "date": "17.12.26",
+            "result": "L",
+            "score": "33-16",
+            "event": "Czech Cup Kobiety (Czechy)"
+          },
           {
             "date": "11.11.26",
             "result": "W",
@@ -990,12 +996,6 @@
             "result": "L",
             "score": "22-30",
             "event": "Doprastav liga Women (Europa)"
-          },
-          {
-            "date": "17.10.26",
-            "result": "L",
-            "score": "31-22",
-            "event": "Doprastav liga Women (Europa)"
           }
         ],
         "surface": null,
@@ -1005,91 +1005,93 @@
         "source": null,
         "homeSeason": [
           "W",
-          "L",
-          "L",
-          "L",
-          "W"
-        ],
-        "awaySeason": [
           "W",
-          "D",
+          "L",
           "L",
           "L"
         ],
+        "awaySeason": [
+          "L"
+        ],
         "homeAtHomeSeason": [
+          "W",
           "W",
           "L",
           "W"
         ],
         "awayAtAwaySeason": [
-          "D"
+          "L"
         ],
         "homeSeasonMatches": 5,
-        "awaySeasonMatches": 4,
+        "awaySeasonMatches": 1,
         "homeSeasonStart": "2026-10-18",
-        "awaySeasonStart": "2026-10-18",
+        "awaySeasonStart": "2026-12-17",
         "homeClean": [
           "W",
+          "W",
           "L",
           "L",
-          "L",
-          "W"
+          "L"
         ],
         "awayClean": [
+          "L",
           "W",
           "D",
-          "L",
           "L",
           "L"
         ],
         "homeAtHomeClean": [
           "W",
-          "L",
           "W",
+          "L",
           "W",
           "W"
         ],
         "awayAtAwayClean": [
+          "L",
           "D",
           "L",
           "W",
-          "L",
-          "W"
+          "L"
         ],
         "homeCup": [
           "W",
-          "L",
-          "L",
-          "L",
-          "W"
-        ],
-        "awayCup": [
           "W",
-          "D",
           "L",
           "L",
           "L"
         ],
+        "awayCup": [
+          "L",
+          "W",
+          "D",
+          "L",
+          "L"
+        ],
         "homeCupCompetitions": [
+          "Czech Cup Kobiety (Czechy)",
           "Doprastav liga Women (Europa)",
           "European League Kobiety (Europa)"
         ],
         "awayCupCompetitions": [
+          "Czech Cup Kobiety (Czechy)",
           "Doprastav liga Women (Europa)"
         ],
         "homeCompetitions": [
+          "Czech Cup Kobiety (Czechy)",
           "Doprastav liga Women (Europa)",
           "European League Kobiety (Europa)"
         ],
         "awayCompetitions": [
+          "Czech Cup Kobiety (Czechy)",
           "Doprastav liga Women (Europa)"
         ],
         "friendliesExcluded": 0
       },
       "category": null,
       "nationalFriendly": false,
-      "seasonMatchCount": 4,
-      "earlySeason": false,
+      "seasonMatchCount": 1,
+      "earlySeason": true,
       "seasonFormConflict": false,
       "staleModel": false,
       "marketGapPp": null,
@@ -1125,13 +1127,13 @@
       },
       "scoring": {
         "pick": "2",
-        "prob": 52.6,
+        "prob": 50.1,
         "ev": null,
         "edge": null,
         "sources": 3,
         "components": {
           "forebet": 0.7,
-          "h2h": 0.333,
+          "h2h": 0.25,
           "form": 0.433
         }
       },
@@ -1146,7 +1148,7 @@
         "gemini_available": false,
         "odds_available": false,
         "form_available": true,
-        "h2h_count": 3,
+        "h2h_count": 4,
         "consensus_strength": "none",
         "market_model_gap": null,
         "skip_reason": "no_odds"
@@ -1186,13 +1188,20 @@
         "total": 5,
         "homeWins": 4,
         "awayWins": 1,
-        "lastDate": "21.10.26",
-        "lastScore": "23-30",
-        "effectiveTotal": 2.0,
-        "homeWinsEff": 1.5,
+        "lastDate": "17.12.26",
+        "lastScore": "30-25",
+        "effectiveTotal": 3.0,
+        "homeWinsEff": 2.5,
         "awayWinsEff": 0.5,
         "allStale": false,
         "meetings": [
+          {
+            "date": "2026-12-17",
+            "home": "Gorica",
+            "away": "Osijek",
+            "score": "30-25",
+            "winner": "Gorica"
+          },
           {
             "date": "2026-10-21",
             "home": "Osijek",
@@ -1220,62 +1229,61 @@
             "away": "Osijek",
             "score": "40-26",
             "winner": "Gorica"
-          },
-          {
-            "date": "2023-10-21",
-            "home": "Osijek",
-            "away": "Gorica",
-            "score": "27-26",
-            "winner": "Osijek"
           }
         ],
         "last": {
-          "date": "2026-10-21",
-          "score": "23-30",
+          "date": "2026-12-17",
+          "score": "30-25",
           "winner": "Gorica",
-          "home": "Osijek",
-          "away": "Gorica"
+          "home": "Gorica",
+          "away": "Osijek"
         },
         "edge": {
           "team": "Gorica",
-          "wins": 3,
+          "wins": 4,
           "draws": 0,
-          "losses": 2,
-          "record": "3-0-2",
+          "losses": 1,
+          "record": "4-0-1",
           "even": false
         },
-        "line": "H2H: Gorica 3-0-2 (last: 2026-10-21 Osijek 23-30 Gorica)"
+        "line": "H2H: Gorica 4-0-1 (last: 2026-12-17 Gorica 30-25 Osijek)"
       },
       "form": {
         "home": [
+          "W",
           "L",
           "L",
           "L",
-          "D",
-          "W"
+          "D"
         ],
         "away": [
           "L",
           "L",
+          "L",
           "W",
-          "W",
-          "L"
+          "W"
         ],
         "homeAtHome": [
+          "W",
           "L",
           "D",
           "L",
-          "W",
           "W"
         ],
         "awayAtAway": [
           "L",
           "L",
           "L",
-          "W",
-          "L"
+          "L",
+          "W"
         ],
         "homeDated": [
+          {
+            "date": "17.12.26",
+            "result": "W",
+            "score": "30-25",
+            "event": "Premijer liga (Chorwacja)"
+          },
           {
             "date": "12.12.26",
             "result": "L",
@@ -1299,15 +1307,15 @@
             "result": "D",
             "score": "33-33",
             "event": "Puchar EHF (Europa)"
-          },
-          {
-            "date": "25.11.26",
-            "result": "W",
-            "score": "24-32",
-            "event": "Premijer liga (Chorwacja)"
           }
         ],
         "awayDated": [
+          {
+            "date": "17.12.26",
+            "result": "L",
+            "score": "30-25",
+            "event": "Premijer liga (Chorwacja)"
+          },
           {
             "date": "12.12.26",
             "result": "L",
@@ -1331,12 +1339,6 @@
             "result": "W",
             "score": "25-24",
             "event": "Premijer liga (Chorwacja)"
-          },
-          {
-            "date": "15.11.26",
-            "result": "L",
-            "score": "34-25",
-            "event": "Premijer liga (Chorwacja)"
           }
         ],
         "surface": null,
@@ -1345,25 +1347,27 @@
         "surfaceIsProxy": null,
         "source": null,
         "homeSeason": [
+          "W",
           "L",
           "L",
           "L",
-          "D",
-          "W"
+          "D"
         ],
         "awaySeason": [
           "L",
           "L",
+          "L",
           "W",
-          "W",
-          "L"
+          "W"
         ],
         "homeAtHomeSeason": [
+          "W",
           "L",
           "D",
           "L"
         ],
         "awayAtAwaySeason": [
+          "L",
           "L",
           "L",
           "L"
@@ -1373,32 +1377,32 @@
         "homeSeasonStart": "2026-10-18",
         "awaySeasonStart": "2026-10-18",
         "homeClean": [
+          "W",
           "L",
           "L",
           "L",
-          "D",
-          "W"
+          "D"
         ],
         "awayClean": [
           "L",
           "L",
+          "L",
           "W",
-          "W",
-          "L"
+          "W"
         ],
         "homeAtHomeClean": [
+          "W",
           "L",
           "D",
           "L",
-          "W",
           "W"
         ],
         "awayAtAwayClean": [
           "L",
           "L",
           "L",
-          "W",
-          "L"
+          "L",
+          "W"
         ],
         "homeCup": [
           "D"
@@ -1456,20 +1460,20 @@
       },
       "scoring": {
         "pick": "1",
-        "prob": 62.2,
+        "prob": 64.7,
         "ev": null,
         "edge": null,
         "sources": 3,
         "components": {
           "forebet": 0.64,
-          "h2h": 0.75,
+          "h2h": 0.833,
           "form": 0.433
         }
       },
       "predictionGrade": "D",
       "dataQuality": {
         "sources_available": 2,
-        "quality_score": 0.5,
+        "quality_score": 0.55,
         "h2h_available": true,
         "h2h_neutral": false,
         "forebet_available": true,
@@ -1477,7 +1481,7 @@
         "gemini_available": false,
         "odds_available": false,
         "form_available": true,
-        "h2h_count": 2,
+        "h2h_count": 3,
         "consensus_strength": "weak",
         "market_model_gap": null,
         "skip_reason": "no_odds"
@@ -1513,15 +1517,22 @@
       },
       "h2h": {
         "total": 5,
-        "homeWins": 2,
-        "awayWins": 3,
-        "lastDate": "02.09.26",
-        "lastScore": "31-34",
-        "effectiveTotal": 3.5,
+        "homeWins": 1,
+        "awayWins": 4,
+        "lastDate": "17.12.26",
+        "lastScore": "27-32",
+        "effectiveTotal": 4.5,
         "homeWinsEff": 2.0,
-        "awayWinsEff": 1.5,
+        "awayWinsEff": 2.5,
         "allStale": false,
         "meetings": [
+          {
+            "date": "2026-12-17",
+            "home": "Runar",
+            "away": "Kolstad",
+            "score": "27-32",
+            "winner": "Kolstad"
+          },
           {
             "date": "2026-09-02",
             "home": "Kolstad",
@@ -1549,21 +1560,14 @@
             "away": "Runar",
             "score": "37-31",
             "winner": "Kolstad"
-          },
-          {
-            "date": "2024-12-11",
-            "home": "Kolstad",
-            "away": "Runar",
-            "score": "37-31",
-            "winner": "Kolstad"
           }
         ],
         "last": {
-          "date": "2026-09-02",
-          "score": "31-34",
-          "winner": "Runar",
-          "home": "Kolstad",
-          "away": "Runar"
+          "date": "2026-12-17",
+          "score": "27-32",
+          "winner": "Kolstad",
+          "home": "Runar",
+          "away": "Kolstad"
         },
         "edge": {
           "team": "Kolstad",
@@ -1573,15 +1577,15 @@
           "record": "2-0-3",
           "even": false
         },
-        "line": "H2H: Kolstad 3-0-2 (last: 2026-09-02 Kolstad 31-34 Runar)"
+        "line": "H2H: Kolstad 3-0-2 (last: 2026-12-17 Runar 27-32 Kolstad)"
       },
       "form": {
         "home": [
           "L",
-          "W",
-          "W",
           "L",
-          "W"
+          "W",
+          "W",
+          "L"
         ],
         "away": [
           "W",
@@ -1591,20 +1595,26 @@
           "W"
         ],
         "homeAtHome": [
-          "W",
-          "W",
-          "W",
           "L",
-          "W"
+          "W",
+          "W",
+          "W",
+          "L"
         ],
         "awayAtAway": [
           "W",
           "W",
           "W",
-          "L",
-          "W"
+          "W",
+          "L"
         ],
         "homeDated": [
+          {
+            "date": "17.12.26",
+            "result": "L",
+            "score": "27-32",
+            "event": "Elkjop-ligaen (Norwegia)"
+          },
           {
             "date": "11.12.26",
             "result": "L",
@@ -1628,15 +1638,15 @@
             "result": "L",
             "score": "33-27",
             "event": "Puchar EHF (Europa)"
-          },
-          {
-            "date": "21.11.26",
-            "result": "W",
-            "score": "32-31",
-            "event": "Puchar EHF (Europa)"
           }
         ],
         "awayDated": [
+          {
+            "date": "17.12.26",
+            "result": "W",
+            "score": "27-32",
+            "event": "Elkjop-ligaen (Norwegia)"
+          },
           {
             "date": "12.12.26",
             "result": "W",
@@ -1660,12 +1670,6 @@
             "result": "W",
             "score": "32-22",
             "event": "Elkjop-ligaen (Norwegia)"
-          },
-          {
-            "date": "15.11.26",
-            "result": "W",
-            "score": "26-28",
-            "event": "Elkjop-ligaen (Norwegia)"
           }
         ],
         "surface": null,
@@ -1675,10 +1679,10 @@
         "source": null,
         "homeSeason": [
           "L",
-          "W",
-          "W",
           "L",
-          "W"
+          "W",
+          "W",
+          "L"
         ],
         "awaySeason": [
           "W",
@@ -1688,13 +1692,14 @@
           "W"
         ],
         "homeAtHomeSeason": [
-          "W",
-          "W",
-          "W",
           "L",
-          "W"
+          "W",
+          "W",
+          "W",
+          "L"
         ],
         "awayAtAwaySeason": [
+          "W",
           "W",
           "W",
           "W",
@@ -1706,10 +1711,10 @@
         "awaySeasonStart": "2026-10-18",
         "homeClean": [
           "L",
-          "W",
-          "W",
           "L",
-          "W"
+          "W",
+          "W",
+          "L"
         ],
         "awayClean": [
           "W",
@@ -1719,22 +1724,21 @@
           "W"
         ],
         "homeAtHomeClean": [
-          "W",
-          "W",
-          "W",
           "L",
-          "W"
+          "W",
+          "W",
+          "W",
+          "L"
         ],
         "awayAtAwayClean": [
           "W",
           "W",
           "W",
-          "L",
-          "W"
+          "W",
+          "L"
         ],
         "homeCup": [
-          "L",
-          "W"
+          "L"
         ],
         "awayCup": [],
         "homeCupCompetitions": [
@@ -1756,11 +1760,11 @@
       "earlySeason": false,
       "seasonFormConflict": false,
       "staleModel": false,
-      "marketGapPp": 15.2,
+      "marketGapPp": 14.2,
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 304,
+        "votes": 324,
         "homeProb": 15,
         "awayProb": 78,
         "url": "https://www.sofascore.com/handball/match/16361590",
@@ -1769,9 +1773,9 @@
         "skipReason": null
       },
       "odds": {
-        "home": 2.15,
-        "draw": 8.0,
-        "away": 1.85,
+        "home": 2.2,
+        "draw": 8.5,
+        "away": 1.83,
         "source": "pinnacle",
         "bookmaker": "Pinnacle",
         "note": null,
@@ -1782,23 +1786,23 @@
         }
       },
       "ai": {
-        "prediction": "Kolstad's flawless overall form and higher probability models make them narrow favorites to overcome Runar away. However, expect a competitive battle given Runar's strong home record.",
-        "confidence": 62,
-        "recommendation": "MEDIUM",
+        "prediction": "Kolstad's perfect recent form (10.0/10) and dominance",
+        "confidence": 0,
+        "recommendation": "SKIP",
         "reasoning": "Head-to-head history is closely contested, with Kolstad holding a narrow edge by winning 3 of the last 5 encounters against Runar's 2, yielding a 40% home H2H win rate for Runar. Kolstad enters this fixture with a superior overall form rating of 10.0/10 compared to Runar's 6.0/10. Nevertheless, venue-specific metrics reveal a more balanced matchup, as Runar boasts an impressive 8.0/10 rating at home, matching Kolstad's 8.0/10 away performance. Bookmaker odds price Kolstad as slight favorites at 1.85 against Runar's 2.15, aligning with Forebet's statistical model which assigns a 63% probability to an away win. Overall, while Kolstad possesses the better general form and historical edge, Runar's solid home resilience introduces a moderate level of risk."
       },
       "scoring": {
         "pick": "2",
-        "prob": 60.9,
-        "ev": 0.126,
-        "edge": 6.8,
+        "prob": 65.5,
+        "ev": 0.199,
+        "edge": 10.9,
         "sources": 5,
         "components": {
           "forebet": 0.63,
-          "h2h": 0.429,
-          "form": 0.7,
+          "h2h": 0.556,
+          "form": 0.8,
           "sofascore": 0.78,
-          "odds": 0.541
+          "odds": 0.546
         }
       },
       "predictionGrade": "B",
@@ -1812,9 +1816,9 @@
         "gemini_available": true,
         "odds_available": true,
         "form_available": true,
-        "h2h_count": 3,
+        "h2h_count": 4,
         "consensus_strength": "none",
-        "market_model_gap": 14.388,
+        "market_model_gap": 20.045,
         "skip_reason": null
       },
       "sidesReversed": false,
@@ -1851,14 +1855,21 @@
       "h2h": {
         "total": 5,
         "homeWins": 3,
-        "awayWins": 1,
-        "lastDate": "19.09.26",
-        "lastScore": "36-34",
-        "effectiveTotal": 3.5,
+        "awayWins": 2,
+        "lastDate": "17.12.26",
+        "lastScore": "23-27",
+        "effectiveTotal": 4.0,
         "homeWinsEff": 0.0,
-        "awayWinsEff": 3.0,
+        "awayWinsEff": 4.0,
         "allStale": false,
         "meetings": [
+          {
+            "date": "2026-12-17",
+            "home": "Selfoss K",
+            "away": "IBV K",
+            "score": "23-27",
+            "winner": "IBV K"
+          },
           {
             "date": "2026-09-19",
             "home": "IBV K",
@@ -1886,62 +1897,61 @@
             "away": "Selfoss K",
             "score": "31-22",
             "winner": "IBV K"
-          },
-          {
-            "date": "2025-03-22",
-            "home": "IBV K",
-            "away": "Selfoss K",
-            "score": "27-27",
-            "winner": "draw"
           }
         ],
         "last": {
-          "date": "2026-09-19",
-          "score": "36-34",
+          "date": "2026-12-17",
+          "score": "23-27",
           "winner": "IBV K",
-          "home": "IBV K",
-          "away": "Selfoss K"
+          "home": "Selfoss K",
+          "away": "IBV K"
         },
         "edge": {
           "team": "even",
           "wins": 0,
-          "draws": 1,
+          "draws": 0,
           "losses": 0,
-          "record": "0-1-0",
+          "record": "0-0-0",
           "even": true
         },
-        "line": "H2H: Selfoss W 0-1-0 (even) (last: 2026-09-19 IBV K 36-34 Selfoss K)"
+        "line": "H2H: Selfoss W 0-0-0 (even) (last: 2026-12-17 Selfoss K 23-27 IBV K)"
       },
       "form": {
         "home": [
+          "L",
           "D",
           "L",
           "W",
-          "W",
-          "D"
+          "W"
         ],
         "away": [
           "W",
           "W",
-          "D",
           "W",
+          "D",
           "W"
         ],
         "homeAtHome": [
           "L",
-          "W",
-          "W",
-          "W",
-          "L"
-        ],
-        "awayAtAway": [
-          "W",
-          "D",
+          "L",
           "W",
           "W",
           "W"
         ],
+        "awayAtAway": [
+          "W",
+          "W",
+          "D",
+          "W",
+          "W"
+        ],
         "homeDated": [
+          {
+            "date": "17.12.26",
+            "result": "L",
+            "score": "23-27",
+            "event": "Olis Deild Kobiety (Islandia)"
+          },
           {
             "date": "11.12.26",
             "result": "D",
@@ -1965,15 +1975,15 @@
             "result": "W",
             "score": "26-22",
             "event": "Olis Deild Kobiety (Islandia)"
-          },
-          {
-            "date": "29.10.26",
-            "result": "D",
-            "score": "25-25",
-            "event": "Olis Deild Kobiety (Islandia)"
           }
         ],
         "awayDated": [
+          {
+            "date": "17.12.26",
+            "result": "W",
+            "score": "23-27",
+            "event": "Olis Deild Kobiety (Islandia)"
+          },
           {
             "date": "12.12.26",
             "result": "W",
@@ -1997,12 +2007,6 @@
             "result": "W",
             "score": "27-21",
             "event": "Olis Deild Kobiety (Islandia)"
-          },
-          {
-            "date": "31.10.26",
-            "result": "W",
-            "score": "24-26",
-            "event": "Olis Deild Kobiety (Islandia)"
           }
         ],
         "surface": null,
@@ -2011,25 +2015,27 @@
         "surfaceIsProxy": null,
         "source": null,
         "homeSeason": [
+          "L",
           "D",
           "L",
           "W",
-          "W",
-          "D"
+          "W"
         ],
         "awaySeason": [
           "W",
           "W",
-          "D",
           "W",
+          "D",
           "W"
         ],
         "homeAtHomeSeason": [
+          "L",
           "L",
           "W",
           "W"
         ],
         "awayAtAwaySeason": [
+          "W",
           "W",
           "D",
           "W"
@@ -2039,30 +2045,30 @@
         "homeSeasonStart": "2026-10-18",
         "awaySeasonStart": "2026-10-18",
         "homeClean": [
+          "L",
           "D",
           "L",
           "W",
-          "W",
-          "D"
+          "W"
         ],
         "awayClean": [
           "W",
           "W",
-          "D",
           "W",
+          "D",
           "W"
         ],
         "homeAtHomeClean": [
           "L",
+          "L",
           "W",
           "W",
-          "W",
-          "L"
+          "W"
         ],
         "awayAtAwayClean": [
           "W",
-          "D",
           "W",
+          "D",
           "W",
           "W"
         ],
@@ -2117,14 +2123,14 @@
       },
       "scoring": {
         "pick": "2",
-        "prob": 72.9,
+        "prob": 78.0,
         "ev": null,
         "edge": null,
         "sources": 3,
         "components": {
           "forebet": 0.68,
-          "h2h": 0.857,
-          "form": 0.667
+          "h2h": 1.0,
+          "form": 0.7
         }
       },
       "predictionGrade": "D",
@@ -2138,7 +2144,7 @@
         "gemini_available": false,
         "odds_available": false,
         "form_available": true,
-        "h2h_count": 3,
+        "h2h_count": 4,
         "consensus_strength": "none",
         "market_model_gap": null,
         "skip_reason": "no_odds"
@@ -2176,13 +2182,20 @@
         "total": 5,
         "homeWins": 3,
         "awayWins": 2,
-        "lastDate": "26.09.26",
-        "lastScore": "32-25",
-        "effectiveTotal": 3.5,
-        "homeWinsEff": 1.0,
-        "awayWinsEff": 2.5,
+        "lastDate": "17.12.26",
+        "lastScore": "32-34",
+        "effectiveTotal": 4.0,
+        "homeWinsEff": 0.5,
+        "awayWinsEff": 3.5,
         "allStale": false,
         "meetings": [
+          {
+            "date": "2026-12-17",
+            "home": "Helsingborg",
+            "away": "Malmo",
+            "score": "32-34",
+            "winner": "Malmo"
+          },
           {
             "date": "2026-09-26",
             "home": "Malmo",
@@ -2210,62 +2223,61 @@
             "away": "Malmo",
             "score": "30-23",
             "winner": "Helsingborg"
-          },
-          {
-            "date": "2025-03-31",
-            "home": "Malmo",
-            "away": "Helsingborg",
-            "score": "30-34",
-            "winner": "Helsingborg"
           }
         ],
         "last": {
-          "date": "2026-09-26",
-          "score": "32-25",
+          "date": "2026-12-17",
+          "score": "32-34",
           "winner": "Malmo",
-          "home": "Malmo",
-          "away": "Helsingborg"
+          "home": "Helsingborg",
+          "away": "Malmo"
         },
         "edge": {
           "team": "Malmo",
-          "wins": 2,
+          "wins": 1,
           "draws": 0,
-          "losses": 3,
-          "record": "2-0-3",
+          "losses": 4,
+          "record": "1-0-4",
           "even": false
         },
-        "line": "H2H: Malmo 3-0-2 (last: 2026-09-26 Malmo 32-25 Helsingborg)"
+        "line": "H2H: Malmo 4-0-1 (last: 2026-12-17 Helsingborg 32-34 Malmo)"
       },
       "form": {
         "home": [
+          "L",
           "D",
           "W",
           "D",
-          "W",
           "W"
         ],
         "away": [
+          "W",
           "L",
           "D",
           "L",
-          "L",
-          "D"
+          "L"
         ],
         "homeAtHome": [
-          "W",
-          "W",
-          "D",
-          "W",
-          "D"
-        ],
-        "awayAtAway": [
-          "D",
           "L",
+          "W",
           "W",
           "D",
           "W"
         ],
+        "awayAtAway": [
+          "W",
+          "D",
+          "L",
+          "W",
+          "D"
+        ],
         "homeDated": [
+          {
+            "date": "17.12.26",
+            "result": "L",
+            "score": "32-34",
+            "event": "Handbollsligan (Szwecja)"
+          },
           {
             "date": "11.12.26",
             "result": "D",
@@ -2289,15 +2301,15 @@
             "result": "W",
             "score": "22-29",
             "event": "Handbollsligan (Szwecja)"
-          },
-          {
-            "date": "20.11.26",
-            "result": "W",
-            "score": "30-23",
-            "event": "Handbollsligan (Szwecja)"
           }
         ],
         "awayDated": [
+          {
+            "date": "17.12.26",
+            "result": "W",
+            "score": "32-34",
+            "event": "Handbollsligan (Szwecja)"
+          },
           {
             "date": "13.12.26",
             "result": "L",
@@ -2321,12 +2333,6 @@
             "result": "L",
             "score": "30-27",
             "event": "Handbollsligan (Szwecja)"
-          },
-          {
-            "date": "15.11.26",
-            "result": "D",
-            "score": "31-31",
-            "event": "Handbollsligan (Szwecja)"
           }
         ],
         "surface": null,
@@ -2335,63 +2341,64 @@
         "surfaceIsProxy": null,
         "source": null,
         "homeSeason": [
+          "L",
           "D",
           "W",
           "D",
-          "W",
           "W"
         ],
         "awaySeason": [
+          "W",
           "L",
           "D",
           "L",
-          "L",
-          "D"
+          "L"
         ],
         "homeAtHomeSeason": [
+          "L",
           "W",
           "W",
           "D",
           "W"
         ],
         "awayAtAwaySeason": [
+          "W",
           "D",
           "L",
           "W",
-          "D",
-          "W"
+          "D"
         ],
         "homeSeasonMatches": 5,
         "awaySeasonMatches": 5,
         "homeSeasonStart": "2026-10-18",
         "awaySeasonStart": "2026-10-18",
         "homeClean": [
+          "L",
           "D",
           "W",
           "D",
-          "W",
           "W"
         ],
         "awayClean": [
+          "W",
           "L",
           "D",
           "L",
-          "L",
-          "D"
+          "L"
         ],
         "homeAtHomeClean": [
-          "W",
-          "W",
-          "D",
-          "W",
-          "D"
-        ],
-        "awayAtAwayClean": [
-          "D",
           "L",
+          "W",
           "W",
           "D",
           "W"
+        ],
+        "awayAtAwayClean": [
+          "W",
+          "D",
+          "L",
+          "W",
+          "D"
         ],
         "homeCup": [],
         "awayCup": [],
@@ -2415,9 +2422,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 216,
-        "homeProb": 47,
-        "awayProb": 44,
+        "votes": 273,
+        "homeProb": 51,
+        "awayProb": 41,
         "url": "https://www.sofascore.com/handball/match/16828956",
         "orientation": "direct",
         "unavailable": false,
@@ -2437,22 +2444,22 @@
         }
       },
       "ai": {
-        "prediction": "Helsingborg will leverage their superior current form and home advantage to defeat Malmo in a closely contested match. Statistical indicators and bookmaker odds slightly favor the hosts.",
-        "confidence": 65,
+        "prediction": "Helsingborg will leverage their superior current form and strong home venue advantage to secure a narrow victory over Malmo in this SE1 clash.",
+        "confidence": 62,
         "recommendation": "MEDIUM",
-        "reasoning": "Head-to-head history shows a slight edge for Helsingborg with 3 wins in their last 5 meetings (a 60% home win rate). The most glaring disparity lies in recent overall form, where Helsingborg boasts a strong 7.3/10 rating compared to Malmo's dismal 1.3/10. While Malmo maintains a respectable 5.3/10 rating away from home, Helsingborg matches this with an identical 7.3/10 rating at their home venue. Bookmaker odds price Helsingborg at 1.83 (translating to roughly 54.6% implied probability), aligning closely with Forebet's 51% home win prediction. Overall risk is moderate given the relatively tight odds and fan vote split (47% to 44%), but the hosts' current momentum tips the scale."
+        "reasoning": "Analyzing the head-to-head records, Helsingborg holds a favorable 60% win rate across the last 5 encounters against Malmo, giving them a psychological edge. Recent form trends heavily favor the hosts, with Helsingborg rated at 5.3/10 compared to a struggling Malmo side at just 2.7/10. Furthermore, Helsingborg improves to a 6.7/10 rating when playing at home, while Malmo's away form sits at a moderate 5.3/10. Bookmaker odds price Helsingborg as slight favorites at 1.83, reflecting a fair alignment with Forebet's 51% home win probability and the 51% fan vote. Overall, while handball can be unpredictable, the statistical convergence of home advantage and recent performance metrics makes the home win the most logical, albeit moderately risky, selection."
       },
       "scoring": {
         "pick": "1",
-        "prob": 51.2,
-        "ev": -0.064,
-        "edge": -3.5,
+        "prob": 45.2,
+        "ev": -0.173,
+        "edge": -9.5,
         "sources": 5,
         "components": {
           "forebet": 0.51,
-          "h2h": 0.286,
-          "form": 0.8,
-          "sofascore": 0.47,
+          "h2h": 0.125,
+          "form": 0.633,
+          "sofascore": 0.51,
           "odds": 0.546
         }
       },
@@ -2467,9 +2474,9 @@
         "gemini_available": true,
         "odds_available": true,
         "form_available": true,
-        "h2h_count": 3,
+        "h2h_count": 4,
         "consensus_strength": "moderate",
-        "market_model_gap": -3.445,
+        "market_model_gap": -9.445,
         "skip_reason": null
       },
       "sidesReversed": false,
@@ -2556,7 +2563,7 @@
       "earlySeason": false,
       "seasonFormConflict": false,
       "staleModel": false,
-      "marketGapPp": -10.8,
+      "marketGapPp": -10.0,
       "predictionGradeRaw": null,
       "sofascore": {
         "found": null,
@@ -2569,11 +2576,11 @@
         "skipReason": null
       },
       "odds": {
-        "home": 1.08,
+        "home": 1.12,
         "draw": 14.0,
-        "away": 8.3,
+        "away": 8.0,
         "source": "livesport_bulk",
-        "bookmaker": "Livesport (bukm. 1149)",
+        "bookmaker": "Livesport (bukm. 1205)",
         "note": null,
         "forebet": {
           "home": null,
@@ -2589,13 +2596,13 @@
       },
       "scoring": {
         "pick": "1",
-        "prob": 77.4,
-        "ev": -0.164,
-        "edge": -15.2,
+        "prob": 76.5,
+        "ev": -0.143,
+        "edge": -12.8,
         "sources": 2,
         "components": {
           "forebet": 0.72,
-          "odds": 0.926
+          "odds": 0.893
         }
       },
       "predictionGrade": "C",
@@ -2611,7 +2618,7 @@
         "form_available": false,
         "h2h_count": 0,
         "consensus_strength": "weak",
-        "market_model_gap": -15.193,
+        "market_model_gap": -12.786,
         "skip_reason": null
       },
       "sidesReversed": false,
@@ -2649,13 +2656,20 @@
         "total": 5,
         "homeWins": 3,
         "awayWins": 2,
-        "lastDate": "17.09.26",
-        "lastScore": "22-40",
-        "effectiveTotal": 3.0,
-        "homeWinsEff": 3.0,
+        "lastDate": "17.12.26",
+        "lastScore": "34-22",
+        "effectiveTotal": 4.0,
+        "homeWinsEff": 4.0,
         "awayWinsEff": 0.0,
         "allStale": false,
         "meetings": [
+          {
+            "date": "2026-12-17",
+            "home": "Oborniki Śląskie",
+            "away": "Orlik Brzeg",
+            "score": "34-22",
+            "winner": "Oborniki Śląskie"
+          },
           {
             "date": "2026-09-17",
             "home": "Orlik Brzeg",
@@ -2683,37 +2697,30 @@
             "away": "Orlik Brzeg",
             "score": "28-19",
             "winner": "Oborniki Śląskie"
-          },
-          {
-            "date": "2024-10-05",
-            "home": "Orlik Brzeg",
-            "away": "Oborniki Śląskie",
-            "score": "27-23",
-            "winner": "Orlik Brzeg"
           }
         ],
         "last": {
-          "date": "2026-09-17",
-          "score": "22-40",
+          "date": "2026-12-17",
+          "score": "34-22",
           "winner": "Oborniki Śląskie",
-          "home": "Orlik Brzeg",
-          "away": "Oborniki Śląskie"
+          "home": "Oborniki Śląskie",
+          "away": "Orlik Brzeg"
         },
         "edge": {
-          "team": "Orlik Brzeg",
+          "team": "even",
           "wins": 0,
           "draws": 0,
-          "losses": 1,
-          "record": "0-0-1",
-          "even": false
+          "losses": 0,
+          "record": "0-0-0",
+          "even": true
         },
-        "line": "H2H: Orlik Brzeg 1-0-0 (last: 2026-09-17 Orlik Brzeg 22-40 Oborniki Śląskie)"
+        "line": "H2H: Oborniki Slaskie 0-0-0 (even) (last: 2026-12-17 Oborniki Śląskie 34-22 Orlik Brzeg)"
       },
       "form": {
         "home": [
           "W",
-          "L",
           "W",
+          "L",
           "W",
           "W"
         ],
@@ -2725,8 +2732,8 @@
           "L"
         ],
         "homeAtHome": [
-          "L",
           "W",
+          "L",
           "W",
           "W",
           "W"
@@ -2739,6 +2746,12 @@
           "L"
         ],
         "homeDated": [
+          {
+            "date": "17.12.26",
+            "result": "W",
+            "score": "34-22",
+            "event": "I Liga (Polska)"
+          },
           {
             "date": "12.12.26",
             "result": "W",
@@ -2762,15 +2775,15 @@
             "result": "W",
             "score": "33-30",
             "event": "I Liga (Polska)"
-          },
-          {
-            "date": "15.11.26",
-            "result": "W",
-            "score": "26-42",
-            "event": "I Liga (Polska)"
           }
         ],
         "awayDated": [
+          {
+            "date": "17.12.26",
+            "result": "L",
+            "score": "34-22",
+            "event": "I Liga (Polska)"
+          },
           {
             "date": "12.12.26",
             "result": "L",
@@ -2794,12 +2807,6 @@
             "result": "L",
             "score": "23-42",
             "event": "I Liga (Polska)"
-          },
-          {
-            "date": "15.11.26",
-            "result": "L",
-            "score": "37-21",
-            "event": "I Liga (Polska)"
           }
         ],
         "surface": null,
@@ -2809,8 +2816,8 @@
         "source": null,
         "homeSeason": [
           "W",
-          "L",
           "W",
+          "L",
           "W",
           "W"
         ],
@@ -2822,12 +2829,14 @@
           "L"
         ],
         "homeAtHomeSeason": [
+          "W",
           "L",
           "W",
           "W",
           "W"
         ],
         "awayAtAwaySeason": [
+          "L",
           "L",
           "L",
           "L",
@@ -2839,8 +2848,8 @@
         "awaySeasonStart": "2026-10-18",
         "homeClean": [
           "W",
-          "L",
           "W",
+          "L",
           "W",
           "W"
         ],
@@ -2852,8 +2861,8 @@
           "L"
         ],
         "homeAtHomeClean": [
-          "L",
           "W",
+          "L",
           "W",
           "W",
           "W"
@@ -2937,7 +2946,7 @@
         "gemini_available": false,
         "odds_available": false,
         "form_available": true,
-        "h2h_count": 3,
+        "h2h_count": 4,
         "consensus_strength": "weak",
         "market_model_gap": null,
         "skip_reason": "no_odds"
@@ -2977,13 +2986,20 @@
         "total": 5,
         "homeWins": 3,
         "awayWins": 2,
-        "lastDate": "25.10.26",
-        "lastScore": "24-43",
-        "effectiveTotal": 2.0,
-        "homeWinsEff": 2.0,
+        "lastDate": "17.12.26",
+        "lastScore": "41-30",
+        "effectiveTotal": 3.0,
+        "homeWinsEff": 3.0,
         "awayWinsEff": 0.0,
         "allStale": false,
         "meetings": [
+          {
+            "date": "2026-12-17",
+            "home": "Nexe",
+            "away": "Vinkovci",
+            "score": "41-30",
+            "winner": "Nexe"
+          },
           {
             "date": "2026-10-25",
             "home": "Vinkovci",
@@ -3011,21 +3027,14 @@
             "away": "Nexe",
             "score": "28-27",
             "winner": "Vinkovci"
-          },
-          {
-            "date": "2024-09-14",
-            "home": "Nexe",
-            "away": "Vinkovci",
-            "score": "42-24",
-            "winner": "Nexe"
           }
         ],
         "last": {
-          "date": "2026-10-25",
-          "score": "24-43",
+          "date": "2026-12-17",
+          "score": "41-30",
           "winner": "Nexe",
-          "home": "Vinkovci",
-          "away": "Nexe"
+          "home": "Nexe",
+          "away": "Vinkovci"
         },
         "edge": {
           "team": "Nexe",
@@ -3035,12 +3044,12 @@
           "record": "4-0-1",
           "even": false
         },
-        "line": "H2H: Nexe 4-0-1 (last: 2026-10-25 Vinkovci 24-43 Nexe)"
+        "line": "H2H: Nexe 4-0-1 (last: 2026-12-17 Nexe 41-30 Vinkovci)"
       },
       "form": {
         "home": [
-          "L",
           "W",
+          "L",
           "W",
           "W",
           "W"
@@ -3048,8 +3057,8 @@
         "away": [
           "L",
           "L",
-          "W",
           "L",
+          "W",
           "L"
         ],
         "homeAtHome": [
@@ -3063,10 +3072,16 @@
           "L",
           "L",
           "L",
-          "W",
-          "L"
+          "L",
+          "W"
         ],
         "homeDated": [
+          {
+            "date": "17.12.26",
+            "result": "W",
+            "score": "41-30",
+            "event": "Premijer liga (Chorwacja)"
+          },
           {
             "date": "11.12.26",
             "result": "L",
@@ -3090,15 +3105,15 @@
             "result": "W",
             "score": "22-30",
             "event": "Premijer liga (Chorwacja)"
-          },
-          {
-            "date": "24.11.26",
-            "result": "W",
-            "score": "39-41",
-            "event": "Liga Europejska EHF (Europa)"
           }
         ],
         "awayDated": [
+          {
+            "date": "17.12.26",
+            "result": "L",
+            "score": "41-30",
+            "event": "Premijer liga (Chorwacja)"
+          },
           {
             "date": "12.12.26",
             "result": "L",
@@ -3122,12 +3137,6 @@
             "result": "L",
             "score": "30-31",
             "event": "Premijer liga (Chorwacja)"
-          },
-          {
-            "date": "14.11.26",
-            "result": "L",
-            "score": "29-25",
-            "event": "Premijer liga (Chorwacja)"
           }
         ],
         "surface": null,
@@ -3136,8 +3145,8 @@
         "surfaceIsProxy": null,
         "source": null,
         "homeSeason": [
-          "L",
           "W",
+          "L",
           "W",
           "W",
           "W"
@@ -3145,17 +3154,19 @@
         "awaySeason": [
           "L",
           "L",
-          "W",
           "L",
+          "W",
           "L"
         ],
         "homeAtHomeSeason": [
           "W",
           "W",
           "W",
+          "W",
           "W"
         ],
         "awayAtAwaySeason": [
+          "L",
           "L",
           "L"
         ],
@@ -3164,8 +3175,8 @@
         "homeSeasonStart": "2026-10-18",
         "awaySeasonStart": "2026-10-18",
         "homeClean": [
-          "L",
           "W",
+          "L",
           "W",
           "W",
           "W"
@@ -3173,8 +3184,8 @@
         "awayClean": [
           "L",
           "L",
-          "W",
           "L",
+          "W",
           "L"
         ],
         "homeAtHomeClean": [
@@ -3188,11 +3199,10 @@
           "L",
           "L",
           "L",
-          "W",
-          "L"
+          "L",
+          "W"
         ],
         "homeCup": [
-          "W",
           "W"
         ],
         "awayCup": [],
@@ -3261,7 +3271,7 @@
       "predictionGrade": "D",
       "dataQuality": {
         "sources_available": 2,
-        "quality_score": 0.5,
+        "quality_score": 0.55,
         "h2h_available": true,
         "h2h_neutral": false,
         "forebet_available": true,
@@ -3269,7 +3279,7 @@
         "gemini_available": false,
         "odds_available": false,
         "form_available": true,
-        "h2h_count": 2,
+        "h2h_count": 3,
         "consensus_strength": "weak",
         "market_model_gap": null,
         "skip_reason": "no_odds"
@@ -3292,7 +3302,7 @@
       "channelQualifies": false,
       "emailQualifies": false,
       "skipReasons": [
-        "brak_kursow"
+        "kurs_ponizej_progu"
       ],
       "forebet": {
         "prediction": "2",
@@ -3307,15 +3317,22 @@
       },
       "h2h": {
         "total": 5,
-        "homeWins": 4,
-        "awayWins": 1,
-        "lastDate": "19.09.26",
-        "lastScore": "26-23",
-        "effectiveTotal": 1.0,
+        "homeWins": 3,
+        "awayWins": 2,
+        "lastDate": "17.12.26",
+        "lastScore": "22-29",
+        "effectiveTotal": 2.0,
         "homeWinsEff": 0.0,
-        "awayWinsEff": 1.0,
+        "awayWinsEff": 2.0,
         "allStale": false,
         "meetings": [
+          {
+            "date": "2026-12-17",
+            "home": "Kopavogs K",
+            "away": "Fram K",
+            "score": "22-29",
+            "winner": "Fram K"
+          },
           {
             "date": "2026-09-19",
             "home": "Fram K",
@@ -3343,21 +3360,14 @@
             "away": "Kopavogs K",
             "score": "39-14",
             "winner": "Fram K"
-          },
-          {
-            "date": "2022-03-18",
-            "home": "Fram K",
-            "away": "Kopavogs K",
-            "score": "34-22",
-            "winner": "Fram K"
           }
         ],
         "last": {
-          "date": "2026-09-19",
-          "score": "26-23",
+          "date": "2026-12-17",
+          "score": "22-29",
           "winner": "Fram K",
-          "home": "Fram K",
-          "away": "Kopavogs K"
+          "home": "Kopavogs K",
+          "away": "Fram K"
         },
         "edge": {
           "team": "even",
@@ -3367,14 +3377,14 @@
           "record": "0-0-0",
           "even": true
         },
-        "line": "H2H: Kopavogs W 0-0-0 (even) (last: 2026-09-19 Fram K 26-23 Kopavogs K)"
+        "line": "H2H: Kopavogs W 0-0-0 (even) (last: 2026-12-17 Kopavogs K 22-29 Fram K)"
       },
       "form": {
         "home": [
           "L",
           "L",
-          "W",
           "L",
+          "W",
           "L"
         ],
         "away": [
@@ -3382,12 +3392,12 @@
           "W",
           "W",
           "W",
-          "L"
+          "W"
         ],
         "homeAtHome": [
           "L",
-          "W",
           "L",
+          "W",
           "L",
           "L"
         ],
@@ -3395,10 +3405,16 @@
           "W",
           "W",
           "W",
-          "L",
-          "W"
+          "W",
+          "L"
         ],
         "homeDated": [
+          {
+            "date": "17.12.26",
+            "result": "L",
+            "score": "22-29",
+            "event": "Olis Deild Kobiety (Islandia)"
+          },
           {
             "date": "12.12.26",
             "result": "L",
@@ -3422,15 +3438,15 @@
             "result": "L",
             "score": "27-22",
             "event": "Olis Deild Kobiety (Islandia)"
-          },
-          {
-            "date": "30.10.26",
-            "result": "L",
-            "score": "24-27",
-            "event": "Olis Deild Kobiety (Islandia)"
           }
         ],
         "awayDated": [
+          {
+            "date": "17.12.26",
+            "result": "W",
+            "score": "22-29",
+            "event": "Olis Deild Kobiety (Islandia)"
+          },
           {
             "date": "12.12.26",
             "result": "W",
@@ -3454,12 +3470,6 @@
             "result": "W",
             "score": "22-29",
             "event": "Olis Deild Kobiety (Islandia)"
-          },
-          {
-            "date": "29.10.26",
-            "result": "L",
-            "score": "26-29",
-            "event": "Olis Deild Kobiety (Islandia)"
           }
         ],
         "surface": null,
@@ -3470,8 +3480,8 @@
         "homeSeason": [
           "L",
           "L",
-          "W",
           "L",
+          "W",
           "L"
         ],
         "awaySeason": [
@@ -3479,14 +3489,16 @@
           "W",
           "W",
           "W",
-          "L"
+          "W"
         ],
         "homeAtHomeSeason": [
+          "L",
           "L",
           "W",
           "L"
         ],
         "awayAtAwaySeason": [
+          "W",
           "W",
           "W",
           "W"
@@ -3498,8 +3510,8 @@
         "homeClean": [
           "L",
           "L",
-          "W",
           "L",
+          "W",
           "L"
         ],
         "awayClean": [
@@ -3507,12 +3519,12 @@
           "W",
           "W",
           "W",
-          "L"
+          "W"
         ],
         "homeAtHomeClean": [
           "L",
-          "W",
           "L",
+          "W",
           "L",
           "L"
         ],
@@ -3520,8 +3532,8 @@
           "W",
           "W",
           "W",
-          "L",
-          "W"
+          "W",
+          "L"
         ],
         "homeCup": [],
         "awayCup": [],
@@ -3541,7 +3553,7 @@
       "earlySeason": false,
       "seasonFormConflict": false,
       "staleModel": false,
-      "marketGapPp": null,
+      "marketGapPp": -1.1,
       "predictionGradeRaw": null,
       "sofascore": {
         "found": null,
@@ -3554,11 +3566,11 @@
         "skipReason": null
       },
       "odds": {
-        "home": null,
-        "draw": null,
-        "away": null,
-        "source": null,
-        "bookmaker": null,
+        "home": 4.8,
+        "draw": 11.0,
+        "away": 1.23,
+        "source": "pinnacle",
+        "bookmaker": "Pinnacle",
         "note": "brak_kursow|sofascore_bez_kursow",
         "forebet": {
           "home": null,
@@ -3574,30 +3586,32 @@
       },
       "scoring": {
         "pick": "2",
-        "prob": 74.8,
-        "ev": null,
-        "edge": null,
-        "sources": 2,
+        "prob": 84.2,
+        "ev": 0.036,
+        "edge": 2.9,
+        "sources": 4,
         "components": {
           "forebet": 0.72,
-          "form": 0.8
+          "form": 0.9,
+          "h2h": 1.0,
+          "odds": 0.813
         }
       },
-      "predictionGrade": "D",
+      "predictionGrade": "B",
       "dataQuality": {
         "sources_available": 2,
-        "quality_score": 0.5,
+        "quality_score": 0.75,
         "h2h_available": true,
         "h2h_neutral": false,
         "forebet_available": true,
         "sofascore_available": false,
         "gemini_available": false,
-        "odds_available": false,
+        "odds_available": true,
         "form_available": true,
-        "h2h_count": 1,
+        "h2h_count": 2,
         "consensus_strength": "none",
-        "market_model_gap": null,
-        "skip_reason": "no_odds"
+        "market_model_gap": 63.367,
+        "skip_reason": null
       },
       "sidesReversed": false,
       "oddsOrientationUnknown": false
@@ -3632,15 +3646,22 @@
       },
       "h2h": {
         "total": 5,
-        "homeWins": 5,
-        "awayWins": 0,
-        "lastDate": "19.09.26",
-        "lastScore": "23-16",
-        "effectiveTotal": 3.5,
+        "homeWins": 4,
+        "awayWins": 1,
+        "lastDate": "17.12.26",
+        "lastScore": "25-27",
+        "effectiveTotal": 4.5,
         "homeWinsEff": 1.0,
-        "awayWinsEff": 2.5,
+        "awayWinsEff": 3.5,
         "allStale": false,
         "meetings": [
+          {
+            "date": "2026-12-17",
+            "home": "Ka Thor K",
+            "away": "IR Reykjavik K",
+            "score": "25-27",
+            "winner": "IR Reykjavik K"
+          },
           {
             "date": "2026-09-19",
             "home": "IR Reykjavik K",
@@ -3668,21 +3689,14 @@
             "away": "Ka Thor K",
             "score": "30-29",
             "winner": "IR Reykjavik K"
-          },
-          {
-            "date": "2024-02-10",
-            "home": "IR Reykjavik K",
-            "away": "Ka Thor K",
-            "score": "22-17",
-            "winner": "IR Reykjavik K"
           }
         ],
         "last": {
-          "date": "2026-09-19",
-          "score": "23-16",
+          "date": "2026-12-17",
+          "score": "25-27",
           "winner": "IR Reykjavik K",
-          "home": "IR Reykjavik K",
-          "away": "Ka Thor K"
+          "home": "Ka Thor K",
+          "away": "IR Reykjavik K"
         },
         "edge": {
           "team": "even",
@@ -3692,7 +3706,7 @@
           "record": "0-0-0",
           "even": true
         },
-        "line": "H2H: Ka Thor W 0-0-0 (even) (last: 2026-09-19 IR Reykjavik K 23-16 Ka Thor K)"
+        "line": "H2H: Ka Thor W 0-0-0 (even) (last: 2026-12-17 Ka Thor K 25-27 IR Reykjavik K)"
       },
       "form": {
         "home": [
@@ -3700,30 +3714,36 @@
           "L",
           "L",
           "L",
-          "W"
+          "L"
         ],
         "away": [
           "W",
           "W",
-          "L",
-          "L",
-          "D"
-        ],
-        "homeAtHome": [
-          "L",
-          "L",
           "W",
           "L",
           "L"
         ],
+        "homeAtHome": [
+          "L",
+          "L",
+          "L",
+          "W",
+          "L"
+        ],
         "awayAtAway": [
           "W",
-          "L",
-          "L",
           "W",
+          "L",
+          "L",
           "W"
         ],
         "homeDated": [
+          {
+            "date": "17.12.26",
+            "result": "L",
+            "score": "25-27",
+            "event": "Olis Deild Kobiety (Islandia)"
+          },
           {
             "date": "12.12.26",
             "result": "L",
@@ -3747,15 +3767,15 @@
             "result": "L",
             "score": "26-22",
             "event": "Olis Deild Kobiety (Islandia)"
-          },
-          {
-            "date": "30.10.26",
-            "result": "W",
-            "score": "24-27",
-            "event": "Olis Deild Kobiety (Islandia)"
           }
         ],
         "awayDated": [
+          {
+            "date": "17.12.26",
+            "result": "W",
+            "score": "25-27",
+            "event": "Olis Deild Kobiety (Islandia)"
+          },
           {
             "date": "12.12.26",
             "result": "W",
@@ -3779,12 +3799,6 @@
             "result": "L",
             "score": "22-29",
             "event": "Olis Deild Kobiety (Islandia)"
-          },
-          {
-            "date": "29.10.26",
-            "result": "D",
-            "score": "25-25",
-            "event": "Olis Deild Kobiety (Islandia)"
           }
         ],
         "surface": null,
@@ -3797,20 +3811,22 @@
           "L",
           "L",
           "L",
-          "W"
+          "L"
         ],
         "awaySeason": [
           "W",
           "W",
+          "W",
           "L",
-          "L",
-          "D"
+          "L"
         ],
         "homeAtHomeSeason": [
+          "L",
           "L",
           "L"
         ],
         "awayAtAwaySeason": [
+          "W",
           "W",
           "L"
         ],
@@ -3823,27 +3839,27 @@
           "L",
           "L",
           "L",
-          "W"
+          "L"
         ],
         "awayClean": [
           "W",
           "W",
-          "L",
-          "L",
-          "D"
-        ],
-        "homeAtHomeClean": [
-          "L",
-          "L",
           "W",
           "L",
           "L"
         ],
+        "homeAtHomeClean": [
+          "L",
+          "L",
+          "L",
+          "W",
+          "L"
+        ],
         "awayAtAwayClean": [
           "W",
-          "L",
-          "L",
           "W",
+          "L",
+          "L",
           "W"
         ],
         "homeCup": [],
@@ -3897,14 +3913,14 @@
       },
       "scoring": {
         "pick": "2",
-        "prob": 65.1,
+        "prob": 71.1,
         "ev": null,
         "edge": null,
         "sources": 3,
         "components": {
           "forebet": 0.62,
-          "h2h": 0.714,
-          "form": 0.633
+          "h2h": 0.778,
+          "form": 0.8
         }
       },
       "predictionGrade": "D",
@@ -3918,7 +3934,7 @@
         "gemini_available": false,
         "odds_available": false,
         "form_available": true,
-        "h2h_count": 3,
+        "h2h_count": 4,
         "consensus_strength": "none",
         "market_model_gap": null,
         "skip_reason": "no_odds"
@@ -3956,15 +3972,22 @@
       },
       "h2h": {
         "total": 5,
-        "homeWins": 1,
-        "awayWins": 4,
-        "lastDate": "19.09.26",
-        "lastScore": "27-32",
+        "homeWins": 2,
+        "awayWins": 3,
+        "lastDate": "17.12.26",
+        "lastScore": "26-22",
         "effectiveTotal": 5.0,
         "homeWinsEff": 4.0,
         "awayWinsEff": 1.0,
         "allStale": false,
         "meetings": [
+          {
+            "date": "2026-12-17",
+            "home": "Stjarnan K",
+            "away": "Grotta K",
+            "score": "26-22",
+            "winner": "Stjarnan K"
+          },
           {
             "date": "2026-09-19",
             "home": "Grotta K",
@@ -3992,21 +4015,14 @@
             "away": "Grotta K",
             "score": "26-35",
             "winner": "Grotta K"
-          },
-          {
-            "date": "2026-04-19",
-            "home": "Grotta K",
-            "away": "Stjarnan K",
-            "score": "22-26",
-            "winner": "Stjarnan K"
           }
         ],
         "last": {
-          "date": "2026-09-19",
-          "score": "27-32",
+          "date": "2026-12-17",
+          "score": "26-22",
           "winner": "Stjarnan K",
-          "home": "Grotta K",
-          "away": "Stjarnan K"
+          "home": "Stjarnan K",
+          "away": "Grotta K"
         },
         "edge": {
           "team": "even",
@@ -4016,25 +4032,25 @@
           "record": "0-0-0",
           "even": true
         },
-        "line": "H2H: Stjarnan W 0-0-0 (even) (last: 2026-09-19 Grotta K 27-32 Stjarnan K)"
+        "line": "H2H: Stjarnan W 0-0-0 (even) (last: 2026-12-17 Stjarnan K 26-22 Grotta K)"
       },
       "form": {
         "home": [
-          "L",
+          "W",
           "L",
           "L",
           "L",
           "L"
         ],
         "away": [
-          "D",
           "L",
+          "D",
           "L",
           "L",
           "L"
         ],
         "homeAtHome": [
-          "L",
+          "W",
           "L",
           "L",
           "L",
@@ -4044,10 +4060,16 @@
           "L",
           "L",
           "L",
-          "W",
-          "L"
+          "L",
+          "W"
         ],
         "homeDated": [
+          {
+            "date": "17.12.26",
+            "result": "W",
+            "score": "26-22",
+            "event": "Olis Deild Kobiety (Islandia)"
+          },
           {
             "date": "12.12.26",
             "result": "L",
@@ -4071,15 +4093,15 @@
             "result": "L",
             "score": "27-21",
             "event": "Olis Deild Kobiety (Islandia)"
-          },
-          {
-            "date": "30.10.26",
-            "result": "L",
-            "score": "25-34",
-            "event": "Olis Deild Kobiety (Islandia)"
           }
         ],
         "awayDated": [
+          {
+            "date": "17.12.26",
+            "result": "L",
+            "score": "26-22",
+            "event": "Olis Deild Kobiety (Islandia)"
+          },
           {
             "date": "11.12.26",
             "result": "D",
@@ -4103,12 +4125,6 @@
             "result": "L",
             "score": "27-22",
             "event": "Olis Deild Kobiety (Islandia)"
-          },
-          {
-            "date": "31.10.26",
-            "result": "L",
-            "score": "24-26",
-            "event": "Olis Deild Kobiety (Islandia)"
           }
         ],
         "surface": null,
@@ -4117,24 +4133,26 @@
         "surfaceIsProxy": null,
         "source": null,
         "homeSeason": [
-          "L",
+          "W",
           "L",
           "L",
           "L",
           "L"
         ],
         "awaySeason": [
-          "D",
           "L",
+          "D",
           "L",
           "L",
           "L"
         ],
         "homeAtHomeSeason": [
+          "W",
           "L",
           "L"
         ],
         "awayAtAwaySeason": [
+          "L",
           "L",
           "L"
         ],
@@ -4143,21 +4161,21 @@
         "homeSeasonStart": "2026-10-18",
         "awaySeasonStart": "2026-10-18",
         "homeClean": [
-          "L",
+          "W",
           "L",
           "L",
           "L",
           "L"
         ],
         "awayClean": [
-          "D",
           "L",
+          "D",
           "L",
           "L",
           "L"
         ],
         "homeAtHomeClean": [
-          "L",
+          "W",
           "L",
           "L",
           "L",
@@ -4167,8 +4185,8 @@
           "L",
           "L",
           "L",
-          "W",
-          "L"
+          "L",
+          "W"
         ],
         "homeCup": [],
         "awayCup": [],
@@ -4221,14 +4239,14 @@
       },
       "scoring": {
         "pick": "2",
-        "prob": 43.7,
+        "prob": 41.3,
         "ev": null,
         "edge": null,
         "sources": 3,
         "components": {
           "forebet": 0.54,
           "h2h": 0.2,
-          "form": 0.533
+          "form": 0.433
         }
       },
       "predictionGrade": "F",
@@ -4280,15 +4298,22 @@
       },
       "h2h": {
         "total": 5,
-        "homeWins": 3,
-        "awayWins": 2,
-        "lastDate": "13.09.26",
-        "lastScore": "37-26",
-        "effectiveTotal": 3.0,
+        "homeWins": 2,
+        "awayWins": 3,
+        "lastDate": "17.12.26",
+        "lastScore": "34-38",
+        "effectiveTotal": 4.0,
         "homeWinsEff": 0.0,
-        "awayWinsEff": 3.0,
+        "awayWinsEff": 4.0,
         "allStale": false,
         "meetings": [
+          {
+            "date": "2026-12-17",
+            "home": "SMS Kielce II",
+            "away": "Viret Zawiercie",
+            "score": "34-38",
+            "winner": "Viret Zawiercie"
+          },
           {
             "date": "2026-09-13",
             "home": "Viret Zawiercie",
@@ -4316,21 +4341,14 @@
             "away": "Viret Zawiercie",
             "score": "23-32",
             "winner": "Viret Zawiercie"
-          },
-          {
-            "date": "2024-09-15",
-            "home": "Viret Zawiercie",
-            "away": "SMS Kielce II",
-            "score": "38-29",
-            "winner": "Viret Zawiercie"
           }
         ],
         "last": {
-          "date": "2026-09-13",
-          "score": "37-26",
+          "date": "2026-12-17",
+          "score": "34-38",
           "winner": "Viret Zawiercie",
-          "home": "Viret Zawiercie",
-          "away": "SMS Kielce II"
+          "home": "SMS Kielce II",
+          "away": "Viret Zawiercie"
         },
         "edge": {
           "team": "Viret Zawiercie",
@@ -4340,14 +4358,14 @@
           "record": "0-0-5",
           "even": false
         },
-        "line": "H2H: Viret Zawiercie 5-0-0 (last: 2026-09-13 Viret Zawiercie 37-26 SMS Kielce II)"
+        "line": "H2H: Viret Zawiercie 5-0-0 (last: 2026-12-17 SMS Kielce II 34-38 Viret Zawiercie)"
       },
       "form": {
         "home": [
           "L",
           "L",
-          "W",
           "L",
+          "W",
           "L"
         ],
         "away": [
@@ -4360,7 +4378,7 @@
         "homeAtHome": [
           "L",
           "L",
-          "W",
+          "L",
           "W",
           "W"
         ],
@@ -4372,6 +4390,12 @@
           "W"
         ],
         "homeDated": [
+          {
+            "date": "17.12.26",
+            "result": "L",
+            "score": "34-38",
+            "event": "I Liga (Polska)"
+          },
           {
             "date": "12.12.26",
             "result": "L",
@@ -4395,15 +4419,15 @@
             "result": "L",
             "score": "23-29",
             "event": "I Liga (Polska)"
-          },
-          {
-            "date": "14.11.26",
-            "result": "L",
-            "score": "37-29",
-            "event": "I Liga (Polska)"
           }
         ],
         "awayDated": [
+          {
+            "date": "17.12.26",
+            "result": "W",
+            "score": "34-38",
+            "event": "I Liga (Polska)"
+          },
           {
             "date": "12.12.26",
             "result": "W",
@@ -4427,12 +4451,6 @@
             "result": "W",
             "score": "51-24",
             "event": "I Liga (Polska)"
-          },
-          {
-            "date": "14.11.26",
-            "result": "W",
-            "score": "23-37",
-            "event": "I Liga (Polska)"
           }
         ],
         "surface": null,
@@ -4443,8 +4461,8 @@
         "homeSeason": [
           "L",
           "L",
-          "W",
           "L",
+          "W",
           "L"
         ],
         "awaySeason": [
@@ -4456,9 +4474,11 @@
         ],
         "homeAtHomeSeason": [
           "L",
+          "L",
           "L"
         ],
         "awayAtAwaySeason": [
+          "W",
           "W",
           "W",
           "W",
@@ -4471,8 +4491,8 @@
         "homeClean": [
           "L",
           "L",
-          "W",
           "L",
+          "W",
           "L"
         ],
         "awayClean": [
@@ -4485,7 +4505,7 @@
         "homeAtHomeClean": [
           "L",
           "L",
-          "W",
+          "L",
           "W",
           "W"
         ],
@@ -4568,7 +4588,7 @@
         "gemini_available": false,
         "odds_available": false,
         "form_available": true,
-        "h2h_count": 3,
+        "h2h_count": 4,
         "consensus_strength": "none",
         "market_model_gap": null,
         "skip_reason": "no_odds"
@@ -4591,7 +4611,7 @@
       "channelQualifies": false,
       "emailQualifies": false,
       "skipReasons": [
-        "brak_kursow"
+        "kurs_faworyta_2.35>1.75"
       ],
       "forebet": {
         "prediction": "1",
@@ -4606,15 +4626,22 @@
       },
       "h2h": {
         "total": 5,
-        "homeWins": 3,
-        "awayWins": 2,
-        "lastDate": "20.09.26",
-        "lastScore": "28-24",
-        "effectiveTotal": 3.5,
-        "homeWinsEff": 2.0,
-        "awayWinsEff": 1.5,
+        "homeWins": 2,
+        "awayWins": 3,
+        "lastDate": "17.12.26",
+        "lastScore": "23-25",
+        "effectiveTotal": 4.0,
+        "homeWinsEff": 1.5,
+        "awayWinsEff": 2.5,
         "allStale": false,
         "meetings": [
+          {
+            "date": "2026-12-17",
+            "home": "Valur K",
+            "away": "Haukar K",
+            "score": "23-25",
+            "winner": "Haukar K"
+          },
           {
             "date": "2026-09-20",
             "home": "Haukar K",
@@ -4642,21 +4669,14 @@
             "away": "Haukar K",
             "score": "21-24",
             "winner": "Haukar K"
-          },
-          {
-            "date": "2025-05-26",
-            "home": "Valur K",
-            "away": "Haukar K",
-            "score": "30-25",
-            "winner": "Valur K"
           }
         ],
         "last": {
-          "date": "2026-09-20",
-          "score": "28-24",
+          "date": "2026-12-17",
+          "score": "23-25",
           "winner": "Haukar K",
-          "home": "Haukar K",
-          "away": "Valur K"
+          "home": "Valur K",
+          "away": "Haukar K"
         },
         "edge": {
           "team": "even",
@@ -4666,12 +4686,12 @@
           "record": "0-0-0",
           "even": true
         },
-        "line": "H2H: Valur W 0-0-0 (even) (last: 2026-09-20 Haukar K 28-24 Valur K)"
+        "line": "H2H: Valur W 0-0-0 (even) (last: 2026-12-17 Valur K 23-25 Haukar K)"
       },
       "form": {
         "home": [
           "L",
-          "W",
+          "L",
           "W",
           "W",
           "W"
@@ -4679,25 +4699,31 @@
         "away": [
           "W",
           "W",
+          "W",
           "D",
-          "L",
-          "W"
+          "L"
         ],
         "homeAtHome": [
+          "L",
           "W",
           "W",
           "W",
-          "W",
-          "L"
+          "W"
         ],
         "awayAtAway": [
           "W",
-          "L",
           "W",
+          "L",
           "W",
           "W"
         ],
         "homeDated": [
+          {
+            "date": "17.12.26",
+            "result": "L",
+            "score": "23-25",
+            "event": "Olis Deild Kobiety (Islandia)"
+          },
           {
             "date": "12.12.26",
             "result": "L",
@@ -4721,15 +4747,15 @@
             "result": "W",
             "score": "27-22",
             "event": "Olis Deild Kobiety (Islandia)"
-          },
-          {
-            "date": "30.10.26",
-            "result": "W",
-            "score": "25-34",
-            "event": "Olis Deild Kobiety (Islandia)"
           }
         ],
         "awayDated": [
+          {
+            "date": "17.12.26",
+            "result": "W",
+            "score": "23-25",
+            "event": "Olis Deild Kobiety (Islandia)"
+          },
           {
             "date": "12.12.26",
             "result": "W",
@@ -4753,12 +4779,6 @@
             "result": "L",
             "score": "27-24",
             "event": "Puchar EHF Kobiety (Europa)"
-          },
-          {
-            "date": "08.11.26",
-            "result": "W",
-            "score": "42-24",
-            "event": "Puchar EHF Kobiety (Europa)"
           }
         ],
         "surface": null,
@@ -4768,7 +4788,7 @@
         "source": null,
         "homeSeason": [
           "L",
-          "W",
+          "L",
           "W",
           "W",
           "W"
@@ -4776,15 +4796,17 @@
         "awaySeason": [
           "W",
           "W",
+          "W",
           "D",
-          "L",
-          "W"
+          "L"
         ],
         "homeAtHomeSeason": [
+          "L",
           "W",
           "W"
         ],
         "awayAtAwaySeason": [
+          "W",
           "W",
           "L",
           "W"
@@ -4795,7 +4817,7 @@
         "awaySeasonStart": "2026-10-18",
         "homeClean": [
           "L",
-          "W",
+          "L",
           "W",
           "W",
           "W"
@@ -4803,28 +4825,27 @@
         "awayClean": [
           "W",
           "W",
+          "W",
           "D",
-          "L",
-          "W"
+          "L"
         ],
         "homeAtHomeClean": [
+          "L",
           "W",
           "W",
           "W",
-          "W",
-          "L"
+          "W"
         ],
         "awayAtAwayClean": [
           "W",
-          "L",
           "W",
+          "L",
           "W",
           "W"
         ],
         "homeCup": [],
         "awayCup": [
-          "L",
-          "W"
+          "L"
         ],
         "homeCupCompetitions": [],
         "awayCupCompetitions": [
@@ -4844,25 +4865,25 @@
       "seasonMatchCount": 5,
       "earlySeason": false,
       "seasonFormConflict": false,
-      "staleModel": false,
-      "marketGapPp": null,
-      "predictionGradeRaw": null,
+      "staleModel": true,
+      "marketGapPp": 20.1,
+      "predictionGradeRaw": "C",
       "sofascore": {
-        "found": null,
-        "votes": null,
-        "homeProb": null,
-        "awayProb": null,
-        "url": null,
-        "orientation": null,
-        "unavailable": null,
+        "found": true,
+        "votes": 129,
+        "homeProb": 88,
+        "awayProb": 9,
+        "url": "https://www.sofascore.com/handball/match/17005670",
+        "orientation": "direct",
+        "unavailable": false,
         "skipReason": null
       },
       "odds": {
-        "home": null,
-        "draw": null,
-        "away": null,
-        "source": null,
-        "bookmaker": null,
+        "home": 2.35,
+        "draw": 8.0,
+        "away": 1.75,
+        "source": "pinnacle",
+        "bookmaker": "Pinnacle",
         "note": "brak_kursow|sofascore_bez_kursow",
         "forebet": {
           "home": null,
@@ -4871,38 +4892,40 @@
         }
       },
       "ai": {
-        "prediction": null,
-        "confidence": null,
-        "recommendation": null,
-        "reasoning": null
+        "prediction": "Valur W will leverage their formidable 8.0/10 home form to overcome Haukar W, supported by algorithmic models that heavily favor the hosts. Despite trailing in recent H2H encounters, Valur's exceptional venue-specific dominance provides the edge at tempting underdog odds of 2.35.",
+        "confidence": 68,
+        "recommendation": "MEDIUM",
+        "reasoning": "Analyzing the head-to-head patterns, Haukar W holds a slight historical edge with 3 wins in the last 5 meetings, leaving Valur W with a 40% home H2H win rate. However, recent overall form tilts slightly toward Haukar (6.7/10) compared to Valur (6.0/10). The decisive factor lies in the venue-specific form, where both teams boast an identical, stellar 8.0/10 rating for home and away splits respectively. The bookmaker odds offer Valur W at 2.35 and Haukar W at 1.75, which creates intriguing value on the hosts when paired with the Forebet prediction giving Valur a 58% win probability (a 17 percentage point edge over implied market probabilities). Furthermore, the fan vote heavily backs Valur at 88%, reflecting strong public confidence despite the bookmakers installing Haukar as favorites. Overall, this presents a calculated risk where backing the home underdog yields high potential value."
       },
       "scoring": {
         "pick": "1",
-        "prob": 57.4,
-        "ev": null,
-        "edge": null,
-        "sources": 3,
+        "prob": 53.8,
+        "ev": 0.264,
+        "edge": 11.2,
+        "sources": 5,
         "components": {
           "forebet": 0.58,
-          "h2h": 0.571,
-          "form": 0.567
+          "h2h": 0.375,
+          "form": 0.467,
+          "sofascore": 0.88,
+          "odds": 0.426
         }
       },
       "predictionGrade": "D",
       "dataQuality": {
-        "sources_available": 2,
-        "quality_score": 0.55,
+        "sources_available": 4,
+        "quality_score": 1.0,
         "h2h_available": true,
         "h2h_neutral": false,
         "forebet_available": true,
-        "sofascore_available": false,
-        "gemini_available": false,
-        "odds_available": false,
+        "sofascore_available": true,
+        "gemini_available": true,
+        "odds_available": true,
         "form_available": true,
-        "h2h_count": 3,
-        "consensus_strength": "weak",
-        "market_model_gap": null,
-        "skip_reason": "no_odds"
+        "h2h_count": 4,
+        "consensus_strength": "moderate",
+        "market_model_gap": 0.0,
+        "skip_reason": null
       },
       "sidesReversed": false,
       "oddsOrientationUnknown": false
@@ -4939,13 +4962,20 @@
         "total": 5,
         "homeWins": 3,
         "awayWins": 1,
-        "lastDate": "24.10.26",
-        "lastScore": "37-29",
-        "effectiveTotal": 4.0,
-        "homeWinsEff": 0.5,
+        "lastDate": "17.12.26",
+        "lastScore": "35-31",
+        "effectiveTotal": 4.5,
+        "homeWinsEff": 1.0,
         "awayWinsEff": 3.0,
         "allStale": false,
         "meetings": [
+          {
+            "date": "2026-12-17",
+            "home": "Standard",
+            "away": "Kaerjeng",
+            "score": "35-31",
+            "winner": "Standard"
+          },
           {
             "date": "2026-10-24",
             "home": "Kaerjeng",
@@ -4973,21 +5003,14 @@
             "away": "Standard",
             "score": "30-30",
             "winner": "draw"
-          },
-          {
-            "date": "2025-09-06",
-            "home": "Standard",
-            "away": "Kaerjeng",
-            "score": "26-24",
-            "winner": "Standard"
           }
         ],
         "last": {
-          "date": "2026-10-24",
-          "score": "37-29",
-          "winner": "Kaerjeng",
-          "home": "Kaerjeng",
-          "away": "Standard"
+          "date": "2026-12-17",
+          "score": "35-31",
+          "winner": "Standard",
+          "home": "Standard",
+          "away": "Kaerjeng"
         },
         "edge": {
           "team": "Kaerjeng",
@@ -4997,38 +5020,44 @@
           "record": "1-1-3",
           "even": false
         },
-        "line": "H2H: Kaerjeng 3-1-1 (last: 2026-10-24 Kaerjeng 37-29 Standard)"
+        "line": "H2H: Kaerjeng 3-1-1 (last: 2026-12-17 Standard 35-31 Kaerjeng)"
       },
       "form": {
         "home": [
-          "L",
           "W",
           "L",
+          "W",
           "L",
           "L"
         ],
         "away": [
-          "W",
-          "L",
           "L",
           "W",
-          "L"
-        ],
-        "homeAtHome": [
-          "W",
-          "L",
-          "L",
-          "W",
-          "L"
-        ],
-        "awayAtAway": [
-          "W",
-          "L",
           "L",
           "L",
           "W"
         ],
+        "homeAtHome": [
+          "W",
+          "W",
+          "L",
+          "L",
+          "W"
+        ],
+        "awayAtAway": [
+          "L",
+          "W",
+          "L",
+          "L",
+          "L"
+        ],
         "homeDated": [
+          {
+            "date": "17.12.26",
+            "result": "W",
+            "score": "35-31",
+            "event": "AXA League (Luksemburg)"
+          },
           {
             "date": "12.12.26",
             "result": "L",
@@ -5052,15 +5081,15 @@
             "result": "L",
             "score": "17-26",
             "event": "AXA League (Luksemburg)"
-          },
-          {
-            "date": "21.11.26",
-            "result": "L",
-            "score": "44-28",
-            "event": "AXA League (Luksemburg)"
           }
         ],
         "awayDated": [
+          {
+            "date": "17.12.26",
+            "result": "L",
+            "score": "35-31",
+            "event": "AXA League (Luksemburg)"
+          },
           {
             "date": "12.12.26",
             "result": "W",
@@ -5084,12 +5113,6 @@
             "result": "W",
             "score": "42-33",
             "event": "AXA League (Luksemburg)"
-          },
-          {
-            "date": "21.11.26",
-            "result": "L",
-            "score": "42-30",
-            "event": "AXA League (Luksemburg)"
           }
         ],
         "surface": null,
@@ -5098,25 +5121,27 @@
         "surfaceIsProxy": null,
         "source": null,
         "homeSeason": [
-          "L",
           "W",
           "L",
+          "W",
           "L",
           "L"
         ],
         "awaySeason": [
+          "L",
           "W",
           "L",
           "L",
-          "W",
-          "L"
+          "W"
         ],
         "homeAtHomeSeason": [
+          "W",
           "W",
           "L",
           "L"
         ],
         "awayAtAwaySeason": [
+          "L",
           "W",
           "L",
           "L"
@@ -5126,32 +5151,32 @@
         "homeSeasonStart": "2026-10-18",
         "awaySeasonStart": "2026-10-18",
         "homeClean": [
-          "L",
           "W",
           "L",
+          "W",
           "L",
           "L"
         ],
         "awayClean": [
-          "W",
-          "L",
           "L",
           "W",
-          "L"
-        ],
-        "homeAtHomeClean": [
-          "W",
-          "L",
-          "L",
-          "W",
-          "L"
-        ],
-        "awayAtAwayClean": [
-          "W",
-          "L",
           "L",
           "L",
           "W"
+        ],
+        "homeAtHomeClean": [
+          "W",
+          "W",
+          "L",
+          "L",
+          "W"
+        ],
+        "awayAtAwayClean": [
+          "L",
+          "W",
+          "L",
+          "L",
+          "L"
         ],
         "homeCup": [],
         "awayCup": [],
@@ -5204,14 +5229,14 @@
       },
       "scoring": {
         "pick": "2",
-        "prob": 63.1,
+        "prob": 58.2,
         "ev": null,
         "edge": null,
         "sources": 3,
         "components": {
           "forebet": 0.57,
-          "h2h": 0.75,
-          "form": 0.6
+          "h2h": 0.667,
+          "form": 0.5
         }
       },
       "predictionGrade": "F",
@@ -5554,6 +5579,147 @@
         "odds_available": false,
         "form_available": true,
         "h2h_count": 4,
+        "consensus_strength": "none",
+        "market_model_gap": null,
+        "skip_reason": "no_odds"
+      },
+      "sidesReversed": false,
+      "oddsOrientationUnknown": false
+    },
+    {
+      "homeTeam": "Vikingur W",
+      "awayTeam": "IBV W",
+      "time": "19:45",
+      "kickoffUtc": null,
+      "kickoffSource": null,
+      "league": "ISW",
+      "country": null,
+      "source": "forebet",
+      "matchUrl": null,
+      "forebetUrl": "https://www.forebet.com/en/handball/matches/olis-deild-women/vikingur-w-ibv-w/185560",
+      "qualifies": false,
+      "channelQualifies": false,
+      "emailQualifies": false,
+      "skipReasons": [
+        "brak_kursow"
+      ],
+      "forebet": {
+        "prediction": "2",
+        "probability": 80.0,
+        "homeProb": 17,
+        "drawProb": 3,
+        "awayProb": 80,
+        "exactScore": "24-28",
+        "avgGoals": 52.4,
+        "favorite": "away",
+        "gap": 63
+      },
+      "h2h": {
+        "total": 0,
+        "homeWins": 0,
+        "awayWins": 0,
+        "lastDate": null,
+        "lastScore": null,
+        "effectiveTotal": null,
+        "homeWinsEff": null,
+        "awayWinsEff": null,
+        "allStale": null,
+        "meetings": [],
+        "last": null,
+        "edge": null,
+        "line": "No previous meetings"
+      },
+      "form": {
+        "home": [],
+        "away": [],
+        "homeAtHome": [],
+        "awayAtAway": [],
+        "homeDated": [],
+        "awayDated": [],
+        "surface": null,
+        "homeSurface": null,
+        "awaySurface": null,
+        "surfaceIsProxy": null,
+        "source": null,
+        "homeSeason": null,
+        "awaySeason": null,
+        "homeAtHomeSeason": null,
+        "awayAtAwaySeason": null,
+        "homeSeasonMatches": null,
+        "awaySeasonMatches": null,
+        "homeSeasonStart": null,
+        "awaySeasonStart": null,
+        "homeClean": [],
+        "awayClean": [],
+        "homeAtHomeClean": [],
+        "awayAtAwayClean": [],
+        "homeCup": [],
+        "awayCup": [],
+        "homeCupCompetitions": [],
+        "awayCupCompetitions": [],
+        "homeCompetitions": [],
+        "awayCompetitions": [],
+        "friendliesExcluded": 0
+      },
+      "category": null,
+      "nationalFriendly": false,
+      "seasonMatchCount": null,
+      "earlySeason": false,
+      "seasonFormConflict": false,
+      "staleModel": false,
+      "marketGapPp": null,
+      "predictionGradeRaw": null,
+      "sofascore": {
+        "found": null,
+        "votes": null,
+        "homeProb": null,
+        "awayProb": null,
+        "url": null,
+        "orientation": null,
+        "unavailable": null,
+        "skipReason": null
+      },
+      "odds": {
+        "home": null,
+        "draw": null,
+        "away": null,
+        "source": null,
+        "bookmaker": null,
+        "note": "brak_kursow|sofascore_zle_dopasowanie",
+        "forebet": {
+          "home": null,
+          "draw": null,
+          "away": null
+        }
+      },
+      "ai": {
+        "prediction": null,
+        "confidence": null,
+        "recommendation": null,
+        "reasoning": null
+      },
+      "scoring": {
+        "pick": "2",
+        "prob": 80.0,
+        "ev": null,
+        "edge": null,
+        "sources": 1,
+        "components": {
+          "forebet": 0.8
+        }
+      },
+      "predictionGrade": "D",
+      "dataQuality": {
+        "sources_available": 1,
+        "quality_score": 0.4,
+        "h2h_available": false,
+        "h2h_neutral": true,
+        "forebet_available": true,
+        "sofascore_available": false,
+        "gemini_available": false,
+        "odds_available": false,
+        "form_available": false,
+        "h2h_count": 0,
         "consensus_strength": "none",
         "market_model_gap": null,
         "skip_reason": "no_odds"
