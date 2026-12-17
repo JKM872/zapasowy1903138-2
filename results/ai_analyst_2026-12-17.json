@@ -3,10 +3,10 @@
   "key": "hockey|Vegas Golden Knights vs San Jose Sharks|Vegas Golden Knights",
   "verdict": "ODPUŚĆ",
   "confidence": 2,
-  "reason": "Vegas jest w kratkę, a San Jose niedawno wygrało bezpośrednie starcie 4-1. Kurs 1.70 przy takich wahaniach formy nie rekompensuje ryzyka.",
+  "reason": "Vegas ma korzystne statystyki domowe, ale kurs 1.70 przy ostatniej porażce H2H z Sharks nie daje dobrej wartości.",
   "risks": [
-   "Ostatni bezpośredni mecz wygrany przez San Jose",
-   "Nierówna forma gospodarzy"
+   "Niedawna porażka H2H",
+   "Zbyt niski kurs jak na ryzyko"
   ],
   "match": "Vegas Golden Knights vs San Jose Sharks",
   "pick": "Vegas Golden Knights",
@@ -19,17 +19,17 @@
   "key": "tennis|B. Harris vs O. Milic|B. Harris",
   "verdict": "GRAJ",
   "confidence": 4,
-  "reason": "Harris jest w znakomitej dyspozycji na twardej nawierzchni i ma wysokie poparcie modeli oraz analityków (grade A).",
+  "reason": "Harris znajduje się w znakomitej formie na twardej nawierzchni i dominuje w statystykach oraz typach bukmacherskich.",
   "risks": [
-   "Potencjalna zmęczenie po ostatnich długich turniejach"
+   "Potencjalny opór ze strony Milica"
   ],
   "decisionManager": {
    "source": "gemini-decision-1",
-   "approveProb": 0.505,
+   "approveProb": 0.595,
    "action": "PUBLISH_STRONG",
    "trapRisk": "medium",
-   "editorialScore": 0.216,
-   "confidence": 0.39
+   "editorialScore": 0.225,
+   "confidence": 0.418
   },
   "match": "B. Harris vs O. Milic",
   "pick": "B. Harris",
@@ -40,21 +40,13 @@
  },
  {
   "key": "hockey|Beibarys Atyrau vs Almaty|Almaty",
-  "verdict": "GRAJ",
+  "verdict": "OBSERWUJ",
   "confidence": 3,
-  "reason": "Almaty wygrało bezpośredni pojedynek zaledwie dzień temu i prezentuje stabilniejszą formę wyjazdową. Kurs 1.88 na gości wygląda obiecująco.",
+  "reason": "Almaty wygrało wczoraj bezpośrednie starcie i ma świetną serię wyjazdową, jednak kurs na gości zdążył już spaść.",
   "risks": [
-   "Mecz dzień po dniu niesie ryzyko zmęczenia",
-   "Gospodarze potrafią zaskoczyć u siebie"
+   "Back-to-back mecze H2H",
+   "Możliwa rotacja w składach"
   ],
-  "decisionManager": {
-   "source": "gemini-decision-1",
-   "approveProb": 0.448,
-   "action": "PUBLISH_STANDARD",
-   "trapRisk": "medium",
-   "editorialScore": 0.148,
-   "confidence": 0.408
-  },
   "match": "Beibarys Atyrau vs Almaty",
   "pick": "Almaty",
   "odds": 1.88,
@@ -66,18 +58,18 @@
   "key": "hockey|Vitkovice vs Kladno|Kladno",
   "verdict": "GRAJ",
   "confidence": 4,
-  "reason": "Kladno dominuje w historii H2H przeciwko Vitkovicom i złapało serię trzech wygranych z rzędu. Wysoki wskaźnik score i grade A potwierdzają typ.",
+  "reason": "Kladno ma świetną serię zwycięstw oraz komplet wygranych w bezpośrednich pojedynkach z Vitkovicami.",
   "risks": [
-   "Kladno słabo radzi sobie tradycyjnie w delegacjach, mimo ostatnich wygranych",
-   "Zgłoszone drobne absencje w zespole"
+   "Słaba forma gospodarzy w ostatnich meczach u siebie",
+   "Potencjalne absencje w kadrze"
   ],
   "decisionManager": {
    "source": "gemini-decision-1",
-   "approveProb": 0.455,
+   "approveProb": 0.419,
    "action": "PUBLISH_STANDARD",
    "trapRisk": "medium",
-   "editorialScore": 0.488,
-   "confidence": 0.337
+   "editorialScore": 0.464,
+   "confidence": 0.345
   },
   "match": "Vitkovice vs Kladno",
   "pick": "Kladno",
@@ -90,18 +82,18 @@
   "key": "hockey|Molodechno vs Neman Grodno|Molodechno",
   "verdict": "GRAJ",
   "confidence": 3,
-  "reason": "Molodechno pokonało Neman Grodno w bezpośrednim meczu kilka dni temu i dominuje w H2H. Świetna forma gospodarzy na własnym lodowisku przemawia za typem.",
+  "reason": "Molodechno wygrało niedawno bezpośredni mecz i prezentuje bardzo solidną formę na własnym lodowisku.",
   "risks": [
-   "Neman Grodno potrafi być niewygodnym rywalem",
-   "Hokej bywa niezwykle zmienny w końcówkach"
+   "Wysoki kurs na gospodarzy sugeruje wyrównany bój",
+   "Neman potrafi zaskoczyć na wyjeździe"
   ],
   "decisionManager": {
    "source": "gemini-decision-1",
-   "approveProb": 0.542,
+   "approveProb": 0.495,
    "action": "PUBLISH_STANDARD",
    "trapRisk": "medium",
-   "editorialScore": 0.15,
-   "confidence": 0.403
+   "editorialScore": 0.143,
+   "confidence": 0.444
   },
   "match": "Molodechno vs Neman Grodno",
   "pick": "Molodechno",
@@ -114,17 +106,18 @@
   "key": "hockey|DVTK vs Brasov|Brasov",
   "verdict": "GRAJ",
   "confidence": 5,
-  "reason": "Brasov ma miażdżącą przewagę w H2H (komplet zwycięstw) i znacznie lepszą aktualną serię wygraną. Wysoki score (77.7) oraz grade A dają mocne podstawy.",
+  "reason": "Brasov dominuje w historii spotkań z DVTK i prezentuje znacznie lepszą formę w ostatnich tygodniach.",
   "risks": [
-   "DVTK gra u siebie i potrzebuje przełamania"
+   "DVTK gra u siebie",
+   "Mogą wystąpić zmęczenia podróżą gości"
   ],
   "decisionManager": {
    "source": "gemini-decision-1",
-   "approveProb": 0.552,
+   "approveProb": 0.55,
    "action": "PUBLISH_STRONG",
    "trapRisk": "medium",
-   "editorialScore": 0.338,
-   "confidence": 0.416
+   "editorialScore": 0.216,
+   "confidence": 0.381
   },
   "match": "DVTK vs Brasov",
   "pick": "Brasov",
@@ -135,12 +128,12 @@
  },
  {
   "key": "hockey|Skellefteå vs Vaxjo|Skellefteå",
-  "verdict": "OBSERWUJ",
+  "verdict": "ODPUŚĆ",
   "confidence": 2,
-  "reason": "Skellefteå ma dobrą historię H2H, ale gra na dwa fronty (również Puchar), co może wpłynąć na rotację i zmęczenie. Kurs 1.75 nie jest w pełni przekonujący.",
+  "reason": "Skellefteå ma dobre H2H, ale kurs 1.75 przy graniu na dwa fronty (puchar i liga) niesie za sobą spore ryzyko.",
   "risks": [
-   "Gra w europejskich pucharach mogła osłabić zespół fizycznie",
-   "Vaxjo potrafi urwać punkty silnym rywalom"
+   "Gra w pucharach",
+   "Wyrównany poziom w lidze SHL"
   ],
   "match": "Skellefteå vs Vaxjo",
   "pick": "Skellefteå",
@@ -153,18 +146,18 @@
   "key": "baseball|Caneros Mochis vs Mazatlan|Caneros Mochis",
   "verdict": "GRAJ",
   "confidence": 4,
-  "reason": "Caneros Mochis są bezwzględni u siebie (seria wygranych) i zdominowali Mazatlan w ostatnim meczu 12-3. Statystyki i Fan Vote mocno po stronie gospodarzy.",
+  "reason": "Caneros Mochis są niezwykle silni u siebie i zdominowali Mazatlan w bezpośrednich spotkaniach.",
   "risks": [
-   "Baseball bywa nieprzewidywalny pod kątem ofensywy miotaczy",
-   "Mazatlan desperacko szuka przełamania"
+   "Niski kurs na gospodarzy",
+   "Specyfika ligi baseballowej w Meksyku"
   ],
   "decisionManager": {
    "source": "gemini-decision-1",
-   "approveProb": 0.73,
+   "approveProb": 0.612,
    "action": "PUBLISH_STANDARD",
    "trapRisk": "medium",
-   "editorialScore": 0.279,
-   "confidence": 0.454
+   "editorialScore": 0.166,
+   "confidence": 0.439
   },
   "match": "Caneros Mochis vs Mazatlan",
   "pick": "Caneros Mochis",
@@ -175,12 +168,12 @@
  },
  {
   "key": "volleyball|Eczacibasi W vs Scandicci W|Eczacibasi W",
-  "verdict": "OBSERWUJ",
+  "verdict": "ODPUŚĆ",
   "confidence": 2,
-  "reason": "Mecz na szczycie siatkarskim, gdzie Eczacibasi gra u siebie, ale rywal potrafi sprawić niespodzianki w pucharach. EV wynosi zero, co czyni zakład mało opłacalnym matematycznie.",
+  "reason": "Mecz na szczycie siatkarskim z silnym rywalem; kurs 1.48 nie odzwierciedla w pełni trudności spotkania.",
   "risks": [
-   "Scandicci ma bardzo mocny skład na wyjazdach",
-   "Niska wartość EV"
+   "Scandicci to niezwykle wymagający przeciwnik",
+   "Niska opłacalność przy tym kursie"
   ],
   "match": "Eczacibasi W vs Scandicci W",
   "pick": "Eczacibasi W",
@@ -191,12 +184,12 @@
  },
  {
   "key": "volleyball|VK Lvi Prague vs Karlovarsko|VK Lvi Prague",
-  "verdict": "ODPUŚĆ",
-  "confidence": 2,
-  "reason": "Kursy są niemal wyrównane, a prognoza Forebet daje zaledwie 51% szans gospodarzom. Mimo dobrego H2H, spotkanie zapowiada się niezwykle wyrównanie.",
+  "verdict": "OBSERWUJ",
+  "confidence": 3,
+  "reason": "Praga gra u siebie i ma przewagę psychologiczną w H2H, jednak Karlovarsko notuje ostatnio równe i mocne występy.",
   "risks": [
-   "Karlovarsko jest w dobrej formie i wygrywa w pucharach",
-   "Niski wskaźnik przewagi w modelach"
+   "Wysoka forma gości",
+   "Możliwy tie-break"
   ],
   "match": "VK Lvi Prague vs Karlovarsko",
   "pick": "VK Lvi Prague",
@@ -209,10 +202,10 @@
   "key": "basketball|Real Madrid vs Valencia|Real Madrid",
   "verdict": "ODPUŚĆ",
   "confidence": 2,
-  "reason": "Real Madryt grał niedawno ciężki mecz w Eurolidze i może odczuwać zmęczenie. Kurs 1.45 jest zbyt niski jak na derby z Valencią przy natłoku spotkań.",
+  "reason": "Real po trudnym meczu w Eurolidze może odczuwać zmęczenie, a Valencia potrafi grać ambitnie na wyjazdach.",
   "risks": [
-   "Napięty terminarz Realu (Euroleague)",
-   "Valencia potrafi zaskoczyć silnych rywali na wyjazdach"
+   "Napięty terminarz Realu",
+   "Niski kurs na gospodarzy przy braku pełnej dominacji formy"
   ],
   "match": "Real Madrid vs Valencia",
   "pick": "Real Madrid",
@@ -224,11 +217,11 @@
  {
   "key": "volleyball|Sesi vs Suzano Volei|Sesi",
   "verdict": "ODPUŚĆ",
-  "confidence": 1,
-  "reason": "Ujemne EV (-0.197) oraz słabe statystyki H2H przeciwko Suzano Volei odradzają granie na gospodarzy po niskim kursie 1.35.",
+  "confidence": 2,
+  "reason": "Mimo świetnej serii Sesi, statystyki H2H wskazują na trudne mecze z Suzano, a ujemne EV odradza ten typ.",
   "risks": [
-   "Suzano Volei ma korzystny bilans bezpośrednich starć",
-   "Ujemna wartość Expected Value (EV)"
+   "Słabe statystyki H2H dla Sesi",
+   "Ujemna wartość oczekiwana (EV)"
   ],
   "match": "Sesi vs Suzano Volei",
   "pick": "Sesi",
