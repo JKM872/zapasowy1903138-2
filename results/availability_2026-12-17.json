@@ -1106,11 +1106,12 @@
     "eid": 17543288
    }
   },
+  "lastFailAt": "2026-12-17T11:39:50.813822+00:00",
   "signals": [],
   "status": "no_key_absence"
  },
  "basketball|Fujian|Beijing Royal Fighters": {
-  "checkedAt": "2026-12-17T00:54:10.985319+00:00",
+  "checkedAt": "2026-12-17T11:39:50.813822+00:00",
   "source": "search",
   "confirmed": false,
   "side": "away",
@@ -1118,7 +1119,7 @@
    {
     "name": "Fang Weibobo",
     "importance": "other",
-    "status": "doubtful",
+    "status": "out",
     "reason": "foot injury",
     "url": "https://www.protipster.com/betting-tips/fujian-sturgeons-beijing-royal-fighters/100171679"
    }
@@ -1132,7 +1133,7 @@
   "top_block": false,
   "netStars": 0,
   "netKey": 0,
-  "llmAt": "2026-12-17T00:54:10.985319+00:00",
+  "llmAt": "2026-12-17T11:39:50.813822+00:00",
   "sport": "basketball",
   "eventId": 17183761,
   "teams": {
@@ -1195,8 +1196,8 @@
   },
   "signals": [],
   "status": "no_key_absence",
-  "aiSummary": "Fujian has one doubtful player due to a foot injury, while Beijing Royal Fighters have no reported absences. This gives the away team a slight edge in squad availability.",
-  "aiSummarySig": "2026-12-17T00:54:10.985319+00:00|False"
+  "aiSummary": "Fujian is missing Fang Weibobo due to a foot injury, while Beijing Royal Fighters have no reported absences. This absence does not weaken our pick.",
+  "aiSummarySig": "2026-12-17T11:39:50.813822+00:00|False"
  },
  "basketball|Atlas|Chabeb Batroun": {
   "checkedAt": "2026-12-17T09:01:07.374514+00:00",
@@ -1412,7 +1413,9 @@
    }
   },
   "signals": [],
-  "status": "unknown"
+  "status": "unknown",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-17T09:01:07.374514+00:00|False"
  },
  "basketball|Real Madrid|Valencia": {
   "checkedAt": "2026-12-17T09:01:07.374514+00:00",
@@ -1655,7 +1658,9 @@
    }
   },
   "signals": [],
-  "status": "unknown"
+  "status": "unknown",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-17T09:01:07.374514+00:00|False"
  },
  "football|PSM Makassar|Garudayaksa FC": {
   "checkedAt": "2026-12-17T00:54:10.985319+00:00",
@@ -1853,69 +1858,477 @@
   "aiSummarySig": "2026-12-17T09:01:07.374514+00:00|False"
  },
  "football|Mumbai City|Mohun Bagan AC": {
-  "checkedAt": "2026-12-17T09:01:07.374514+00:00",
-  "source": "llm",
-  "confirmed": false,
+  "checkedAt": "2026-12-17T11:39:50.813822+00:00",
+  "source": "sofascore",
+  "confirmed": true,
   "side": "away",
   "home": [
    {
-    "name": "Leandro Otormin",
-    "importance": "key",
+    "name": "B. Fernandes",
+    "importance": "star",
     "status": "out",
-    "reason": "recovering from injury"
-   },
-   {
-    "name": "Vikram Partap Singh",
-    "importance": "other",
-    "status": "out",
-    "reason": "recovering from injury"
+    "reason": "on the bench (confirmed line-up)",
+    "id": 822433,
+    "source": "sofascore"
    }
   ],
   "away": [
    {
-    "name": "Apuia",
+    "name": "M. Figueira",
     "importance": "star",
-    "status": "doubtful",
-    "reason": "fitness concerns"
-   },
-   {
-    "name": "Asish Rai",
-    "importance": "key",
     "status": "out",
-    "reason": "hamstring injury"
-   },
-   {
-    "name": "Alberto Rodriguez",
-    "importance": "key",
-    "status": "out",
-    "reason": "right‑thigh injury"
-   },
-   {
-    "name": "Rahul Bheke",
-    "importance": "key",
-    "status": "out",
-    "reason": "hamstring injury"
-   },
-   {
-    "name": "Sahal Abdul Samad",
-    "importance": "key",
-    "status": "doubtful",
-    "reason": "injury doubt"
+    "reason": "on the bench (confirmed line-up)",
+    "id": 931795,
+    "source": "sofascore"
    }
   ],
-  "sources": [
-   "https://khelangan.com/article/mumbai-city-fc-host-mohun-bagan-at-mumbai-football-arena-in-isl-clash-on-17-december-2026",
-   "https://sportslightmedia.com/miguel-set-to-feature-apuia-asish-rai-doubtful-as-mohun-bagan-sg-face-mumbai-city-fc/",
-   "https://rashtrix.live/en/article/mohun-bagan-faces-mumbai-city-fc-without-apuia-eyes-three-points",
-   "https://www.dainikstatesmannews.com/sports/both-kolkata-giants-take-the-field-in-isl-today-star-players-return-from-injury-as-coach-panos-and-habas-remain-optimistic/208045",
-   "https://khelnow.com/football/indian-football-isl-2026-27-mumbai-city-fc-vs-mohun-bagan-preview"
-  ],
-  "lineup": null,
-  "board": "downgrade",
-  "top_block": true,
+  "sources": null,
+  "lineup": {
+   "home": [
+    {
+     "name": "A. Sibi",
+     "id": 1098379,
+     "star": false
+    },
+    {
+     "name": "L. Ćirković",
+     "id": 254907,
+     "star": false
+    },
+    {
+     "name": "S. Panwar",
+     "id": 917425,
+     "star": false
+    },
+    {
+     "name": "A. Mishra",
+     "id": 1000137,
+     "star": true
+    },
+    {
+     "name": "F. Choudhary",
+     "id": 911664,
+     "star": false
+    },
+    {
+     "name": "L. Bawitlung",
+     "id": 925532,
+     "star": false
+    },
+    {
+     "name": "S. Llamas",
+     "id": 268351,
+     "star": false
+    },
+    {
+     "name": "Zothanpuia",
+     "id": 1587473,
+     "star": false
+    },
+    {
+     "name": "N. PN",
+     "id": 1432026,
+     "star": false
+    },
+    {
+     "name": "L. Majcen",
+     "id": 41266,
+     "star": false
+    },
+    {
+     "name": "W. Jordán",
+     "id": 336429,
+     "star": true
+    }
+   ],
+   "away": [
+    {
+     "name": "V. Kaith",
+     "id": 856045,
+     "star": false
+    },
+    {
+     "name": "M. Singh",
+     "id": 914289,
+     "star": false
+    },
+    {
+     "name": "A. Saji",
+     "id": 1097462,
+     "star": false
+    },
+    {
+     "name": "A. Rodríguez",
+     "id": 1011180,
+     "star": false
+    },
+    {
+     "name": "S. Bose",
+     "id": 870050,
+     "star": false
+    },
+    {
+     "name": "S. Zeljković",
+     "id": 948887,
+     "star": false
+    },
+    {
+     "name": "A. Thapa",
+     "id": 860596,
+     "star": false
+    },
+    {
+     "name": "L. Chhangte",
+     "id": 827824,
+     "star": false
+    },
+    {
+     "name": "D. Dražić",
+     "id": 363778,
+     "star": true
+    },
+    {
+     "name": "D. Tangri",
+     "id": 1000736,
+     "star": false
+    },
+    {
+     "name": "J. MacLaren",
+     "id": 333143,
+     "star": true
+    }
+   ]
+  },
+  "board": "ok",
+  "top_block": false,
   "netStars": 0,
-  "netKey": 2,
+  "netKey": 0,
   "llmAt": "2026-12-17T09:01:07.374514+00:00",
+  "lineupInfo": {
+   "confirmed": true,
+   "lineup": {
+    "home": [
+     {
+      "name": "A. Sibi",
+      "id": 1098379,
+      "star": false
+     },
+     {
+      "name": "L. Ćirković",
+      "id": 254907,
+      "star": false
+     },
+     {
+      "name": "S. Panwar",
+      "id": 917425,
+      "star": false
+     },
+     {
+      "name": "A. Mishra",
+      "id": 1000137,
+      "star": true
+     },
+     {
+      "name": "F. Choudhary",
+      "id": 911664,
+      "star": false
+     },
+     {
+      "name": "L. Bawitlung",
+      "id": 925532,
+      "star": false
+     },
+     {
+      "name": "S. Llamas",
+      "id": 268351,
+      "star": false
+     },
+     {
+      "name": "Zothanpuia",
+      "id": 1587473,
+      "star": false
+     },
+     {
+      "name": "N. PN",
+      "id": 1432026,
+      "star": false
+     },
+     {
+      "name": "L. Majcen",
+      "id": 41266,
+      "star": false
+     },
+     {
+      "name": "W. Jordán",
+      "id": 336429,
+      "star": true
+     }
+    ],
+    "away": [
+     {
+      "name": "V. Kaith",
+      "id": 856045,
+      "star": false
+     },
+     {
+      "name": "M. Singh",
+      "id": 914289,
+      "star": false
+     },
+     {
+      "name": "A. Saji",
+      "id": 1097462,
+      "star": false
+     },
+     {
+      "name": "A. Rodríguez",
+      "id": 1011180,
+      "star": false
+     },
+     {
+      "name": "S. Bose",
+      "id": 870050,
+      "star": false
+     },
+     {
+      "name": "S. Zeljković",
+      "id": 948887,
+      "star": false
+     },
+     {
+      "name": "A. Thapa",
+      "id": 860596,
+      "star": false
+     },
+     {
+      "name": "L. Chhangte",
+      "id": 827824,
+      "star": false
+     },
+     {
+      "name": "D. Dražić",
+      "id": 363778,
+      "star": true
+     },
+     {
+      "name": "D. Tangri",
+      "id": 1000736,
+      "star": false
+     },
+     {
+      "name": "J. MacLaren",
+      "id": 333143,
+      "star": true
+     }
+    ]
+   },
+   "squad": {
+    "home": [
+     {
+      "id": 1098379,
+      "name": "A. Sibi",
+      "sub": false
+     },
+     {
+      "id": 254907,
+      "name": "L. Ćirković",
+      "sub": false
+     },
+     {
+      "id": 917425,
+      "name": "S. Panwar",
+      "sub": false
+     },
+     {
+      "id": 1000137,
+      "name": "A. Mishra",
+      "sub": false
+     },
+     {
+      "id": 911664,
+      "name": "F. Choudhary",
+      "sub": false
+     },
+     {
+      "id": 925532,
+      "name": "L. Bawitlung",
+      "sub": false
+     },
+     {
+      "id": 268351,
+      "name": "S. Llamas",
+      "sub": false
+     },
+     {
+      "id": 1587473,
+      "name": "Zothanpuia",
+      "sub": false
+     },
+     {
+      "id": 1432026,
+      "name": "N. PN",
+      "sub": false
+     },
+     {
+      "id": 41266,
+      "name": "L. Majcen",
+      "sub": false
+     },
+     {
+      "id": 336429,
+      "name": "W. Jordán",
+      "sub": false
+     },
+     {
+      "id": 755576,
+      "name": "T. Rehnesh",
+      "sub": true
+     },
+     {
+      "id": 2332282,
+      "name": "D. Alva",
+      "sub": true
+     },
+     {
+      "id": 1532537,
+      "name": "N. Rodrigues",
+      "sub": true
+     },
+     {
+      "id": 1009969,
+      "name": "B. Chhetri",
+      "sub": true
+     },
+     {
+      "id": 146452,
+      "name": "C. Delgado",
+      "sub": true
+     },
+     {
+      "id": 869686,
+      "name": "Hadrian",
+      "sub": true
+     },
+     {
+      "id": 822433,
+      "name": "B. Fernandes",
+      "sub": true
+     },
+     {
+      "id": 2001583,
+      "name": "J. Hridaya",
+      "sub": true
+     },
+     {
+      "id": 1397656,
+      "name": "M. Ajsal",
+      "sub": true
+     }
+    ],
+    "away": [
+     {
+      "id": 856045,
+      "name": "V. Kaith",
+      "sub": false
+     },
+     {
+      "id": 914289,
+      "name": "M. Singh",
+      "sub": false
+     },
+     {
+      "id": 1097462,
+      "name": "A. Saji",
+      "sub": false
+     },
+     {
+      "id": 1011180,
+      "name": "A. Rodríguez",
+      "sub": false
+     },
+     {
+      "id": 870050,
+      "name": "S. Bose",
+      "sub": false
+     },
+     {
+      "id": 948887,
+      "name": "S. Zeljković",
+      "sub": false
+     },
+     {
+      "id": 860596,
+      "name": "A. Thapa",
+      "sub": false
+     },
+     {
+      "id": 827824,
+      "name": "L. Chhangte",
+      "sub": false
+     },
+     {
+      "id": 363778,
+      "name": "D. Dražić",
+      "sub": false
+     },
+     {
+      "id": 1000736,
+      "name": "D. Tangri",
+      "sub": false
+     },
+     {
+      "id": 333143,
+      "name": "J. MacLaren",
+      "sub": false
+     },
+     {
+      "id": 1100517,
+      "name": "S. Zahid",
+      "sub": true
+     },
+     {
+      "id": 1441761,
+      "name": "T. A. Singh",
+      "sub": true
+     },
+     {
+      "id": 931795,
+      "name": "M. Figueira",
+      "sub": true
+     },
+     {
+      "id": 904789,
+      "name": "M. Singh",
+      "sub": true
+     },
+     {
+      "id": 911574,
+      "name": "L. Colaco",
+      "sub": true
+     },
+     {
+      "id": 1135174,
+      "name": "A. Suryavanshi",
+      "sub": true
+     },
+     {
+      "id": 1022150,
+      "name": "K. Nassiri",
+      "sub": true
+     },
+     {
+      "id": 134224,
+      "name": "L. Erwin",
+      "sub": true
+     },
+     {
+      "id": 1518394,
+      "name": "S. A. Bhatt",
+      "sub": true
+     }
+    ]
+   }
+  },
   "sport": "football",
   "eventId": 17212474,
   "teams": {
@@ -1976,10 +2389,14 @@
     "eid": 17212486
    }
   },
-  "signals": [],
-  "status": "no_key_absence",
-  "aiSummary": "Mumbai City and Mohun Bagan AC face absences in their upcoming match.",
-  "aiSummarySig": "2026-12-17T09:01:07.374514+00:00|False"
+  "signals": [
+   {
+    "kind": "lineups_ok"
+   }
+  ],
+  "status": "lineups_ok",
+  "aiSummary": "Both teams have a star player on the bench, but Mumbai City's B. Fernandes is absent from the starting lineup.",
+  "aiSummarySig": "2026-12-17T11:39:50.813822+00:00|True"
  },
  "football|Pharco|Tanta FC": {
   "checkedAt": "2026-12-17T09:01:07.374514+00:00",
@@ -2024,10 +2441,11 @@
     "eid": 16601395
    }
   },
-  "signals": [],
-  "status": "no_key_absence",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-17T09:01:07.374514+00:00|False"
+  "aiSummarySig": "2026-12-17T09:01:07.374514+00:00|False",
+  "lastFailAt": "2026-12-17T11:39:50.813822+00:00",
+  "signals": [],
+  "status": "no_key_absence"
  },
  "football|Maleyeit Kafr El Zayiat|Al Intagh Al Harbi": {
   "checkedAt": "2026-12-17T09:01:07.374514+00:00",
@@ -2072,10 +2490,11 @@
     "eid": 16601389
    }
   },
-  "signals": [],
-  "status": "no_key_absence",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-17T09:01:07.374514+00:00|False"
+  "aiSummarySig": "2026-12-17T09:01:07.374514+00:00|False",
+  "lastFailAt": "2026-12-17T11:39:50.813822+00:00",
+  "signals": [],
+  "status": "no_key_absence"
  },
  "football|Cape Town City|Pretoria University": {
   "checkedAt": "2026-12-17T09:01:07.374514+00:00",
@@ -2120,10 +2539,11 @@
     "eid": 16917251
    }
   },
-  "signals": [],
-  "status": "no_key_absence",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-17T09:01:07.374514+00:00|False"
+  "aiSummarySig": "2026-12-17T09:01:07.374514+00:00|False",
+  "lastFailAt": "2026-12-17T11:39:50.813822+00:00",
+  "signals": [],
+  "status": "no_key_absence"
  },
  "football|Bengaluru FC|East Bengal": {
   "checkedAt": "2026-12-17T09:01:07.374514+00:00",
@@ -5433,7 +5853,7 @@
   "aiSummarySig": "2026-12-17T00:54:10.985319+00:00|False"
  },
  "tennis|J. C. Martin Manzano|A. Deckers": {
-  "checkedAt": "2026-12-17T09:01:07.374514+00:00",
+  "checkedAt": "2026-12-17T11:39:50.813822+00:00",
   "source": null,
   "confirmed": false,
   "side": "away",
@@ -5446,7 +5866,7 @@
   "status": "unknown"
  },
  "tennis|S. Travaglia|O. Bonding": {
-  "checkedAt": "2026-12-17T09:01:07.374514+00:00",
+  "checkedAt": "2026-12-17T11:39:50.813822+00:00",
   "source": null,
   "confirmed": false,
   "side": "home",
@@ -5458,7 +5878,7 @@
   "signals": [],
   "status": "unknown",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-17T09:01:07.374514+00:00|False"
+  "aiSummarySig": "2026-12-17T11:39:50.813822+00:00|False"
  },
  "volleyball|Eczacibasi W|Scandicci W": {
   "checkedAt": "2026-12-17T09:01:07.374514+00:00",
@@ -8214,7 +8634,7 @@
   "aiSummarySig": "2026-12-17T09:01:07.374514+00:00|False"
  },
  "football|Cape Town City|Pretoria U.": {
-  "checkedAt": "2026-12-17T09:01:07.374514+00:00",
+  "checkedAt": "2026-12-17T11:39:50.813822+00:00",
   "source": null,
   "confirmed": false,
   "side": "home",
@@ -8248,7 +8668,7 @@
   "signals": [],
   "status": "unknown",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-17T09:01:07.374514+00:00|False"
+  "aiSummarySig": "2026-12-17T11:39:50.813822+00:00|False"
  },
  "football|MOIK Baku|Xankəndi FK": {
   "checkedAt": "2026-12-17T09:01:07.374514+00:00",
@@ -8374,7 +8794,9 @@
    }
   },
   "signals": [],
-  "status": "no_key_absence"
+  "status": "no_key_absence",
+  "aiSummary": "CSKA Sofia (home) faces Thun (away) in a football match.",
+  "aiSummarySig": "2026-12-17T09:01:07.374514+00:00|False"
  },
  "football|Brighton U21|FC Porto U21": {
   "checkedAt": "2026-12-17T09:01:07.374514+00:00",
@@ -8708,7 +9130,9 @@
    }
   },
   "signals": [],
-  "status": "no_key_absence"
+  "status": "no_key_absence",
+  "aiSummary": "Midtjylland vs Hajduk Split football match. Our pick: Midtjylland (home).",
+  "aiSummarySig": "2026-12-17T09:01:07.374514+00:00|False"
  },
  "football|Al Arabi|Al Salmiya": {
   "checkedAt": "2026-12-17T09:01:07.374514+00:00",
@@ -9426,7 +9850,7 @@
   "aiSummarySig": "2026-12-17T09:01:07.374514+00:00|False"
  },
  "tennis|Travaglia S.|Bonding O.": {
-  "checkedAt": "2026-12-17T09:01:07.374514+00:00",
+  "checkedAt": "2026-12-17T11:39:50.813822+00:00",
   "source": null,
   "confirmed": false,
   "side": "home",
@@ -9438,7 +9862,7 @@
   "signals": [],
   "status": "unknown",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-17T09:01:07.374514+00:00|False"
+  "aiSummarySig": "2026-12-17T11:39:50.813822+00:00|False"
  },
  "tennis|Ganesan A.|Magadan A.": {
   "checkedAt": "2026-12-17T09:01:07.374514+00:00",
@@ -9471,7 +9895,7 @@
   "aiSummarySig": "2026-12-17T09:01:07.374514+00:00|False"
  },
  "tennis|Zapp L.|Fernandez Flores D.": {
-  "checkedAt": "2026-12-17T09:01:07.374514+00:00",
+  "checkedAt": "2026-12-17T11:39:50.813822+00:00",
   "source": null,
   "confirmed": false,
   "side": "away",
@@ -9483,7 +9907,7 @@
   "signals": [],
   "status": "unknown",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-17T09:01:07.374514+00:00|False"
+  "aiSummarySig": "2026-12-17T11:39:50.813822+00:00|False"
  },
  "tennis|A. Hernandez|J. S. Osorio": {
   "checkedAt": "2026-12-17T09:01:07.374514+00:00",
@@ -9501,7 +9925,7 @@
   "aiSummarySig": "2026-12-17T09:01:07.374514+00:00|False"
  },
  "tennis|Khramtsova J.|Kartseva A.": {
-  "checkedAt": "2026-12-17T09:01:07.374514+00:00",
+  "checkedAt": "2026-12-17T11:39:50.813822+00:00",
   "source": null,
   "confirmed": false,
   "side": "away",
@@ -9513,7 +9937,7 @@
   "signals": [],
   "status": "unknown",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-17T09:01:07.374514+00:00|False"
+  "aiSummarySig": "2026-12-17T11:39:50.813822+00:00|False"
  },
  "tennis|Buchnik M.|Arakawa N.": {
   "checkedAt": "2026-12-17T09:01:07.374514+00:00",
@@ -9752,7 +10176,7 @@
   "aiSummarySig": "2026-12-17T09:01:07.374514+00:00|False"
  },
  "tennis|Lopez Morillo I.|Duncan S.": {
-  "checkedAt": "2026-12-17T09:01:07.374514+00:00",
+  "checkedAt": "2026-12-17T11:39:50.813822+00:00",
   "source": null,
   "confirmed": false,
   "side": "away",
@@ -9764,7 +10188,7 @@
   "signals": [],
   "status": "unknown",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-17T09:01:07.374514+00:00|False"
+  "aiSummarySig": "2026-12-17T11:39:50.813822+00:00|False"
  },
  "tennis|Uchijima M.|Danilova O.": {
   "checkedAt": "2026-12-17T09:01:07.374514+00:00",
@@ -9917,7 +10341,7 @@
   "aiSummarySig": "2026-12-17T09:01:07.374514+00:00|False"
  },
  "tennis|Garnevska V.|Brotea A. M.": {
-  "checkedAt": "2026-12-17T09:01:07.374514+00:00",
+  "checkedAt": "2026-12-17T11:39:50.813822+00:00",
   "source": null,
   "confirmed": false,
   "side": "home",
@@ -9929,7 +10353,7 @@
   "signals": [],
   "status": "unknown",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-17T09:01:07.374514+00:00|False"
+  "aiSummarySig": "2026-12-17T11:39:50.813822+00:00|False"
  },
  "tennis|J. Ponchet|A-L. Friedsam": {
   "checkedAt": "2026-12-17T09:01:07.374514+00:00",
@@ -9947,7 +10371,7 @@
   "aiSummarySig": "2026-12-17T09:01:07.374514+00:00|False"
  },
  "tennis|Ponchet J.|Friedsam A-L.": {
-  "checkedAt": "2026-12-17T09:01:07.374514+00:00",
+  "checkedAt": "2026-12-17T11:39:50.813822+00:00",
   "source": null,
   "confirmed": false,
   "side": "home",
@@ -9959,7 +10383,7 @@
   "signals": [],
   "status": "unknown",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-17T09:01:07.374514+00:00|False"
+  "aiSummarySig": "2026-12-17T11:39:50.813822+00:00|False"
  },
  "tennis|Wan I W.|Ivanov V.": {
   "checkedAt": "2026-12-17T09:01:07.374514+00:00",
@@ -10198,5 +10622,777 @@
   "status": "unknown",
   "aiSummary": "No confirmed team news yet",
   "aiSummarySig": "2026-12-17T09:01:07.374514+00:00|False"
+ },
+ "baseball|Perth|Brisbane": {
+  "checkedAt": "2026-12-17T11:39:50.813822+00:00",
+  "source": "llm",
+  "confirmed": false,
+  "side": "home",
+  "home": [],
+  "away": [
+   {
+    "name": "Hiro Wyatt",
+    "importance": "key",
+    "status": "out",
+    "reason": "needs to fly back to America"
+   },
+   {
+    "name": "Theo Hardy",
+    "importance": "key",
+    "status": "out",
+    "reason": "concussed, missed six games"
+   },
+   {
+    "name": "George Callil",
+    "importance": "key",
+    "status": "doubtful",
+    "reason": "shoulder injury, not at 100 %"
+   },
+   {
+    "name": "Liam MacDonald",
+    "importance": "key",
+    "status": "out",
+    "reason": "groin strain, listed as reserve"
+   }
+  ],
+  "sources": [
+   "https://brisbanebandits.com.au/news/westward-bound-bandits-and-heat-battle-for-second-place/",
+   "https://theabl.com.au/news/round-5-preview-2/",
+   "https://www.xscores.com/baseball/match/perth-heat-vs-brisbane-bandits/17-12-2026/2956477",
+   "https://scores24.live/en/baseball/m-17-12-2026-perth-brisbane-prediction",
+   "https://scores.sir.sportradar.com/en/match/73668862/statistics"
+  ],
+  "lineup": null,
+  "board": "ok",
+  "top_block": false,
+  "netStars": 0,
+  "netKey": -3,
+  "llmAt": "2026-12-17T11:39:50.813822+00:00",
+  "sport": "baseball",
+  "signals": [],
+  "status": "no_key_absence",
+  "aiSummary": "Brisbane is missing four key players, including Hiro Wyatt and Theo Hardy, while Perth has no reported absences. This significantly weakens the away team's chances against our pick.",
+  "aiSummarySig": "2026-12-17T11:39:50.813822+00:00|False"
+ },
+ "basketball|Toledo|Oakland": {
+  "checkedAt": "2026-12-17T11:39:50.813822+00:00",
+  "source": "llm",
+  "confirmed": false,
+  "side": "home",
+  "home": [],
+  "away": [],
+  "sources": [
+   "https://www.covers.com/sport/basketball/ncaab/teams/main/toledo-rockets/injuries",
+   "https://www.covers.com/sport/basketball/ncaab/teams/main/oakland-golden-grizzlies/injuries",
+   "https://getthebreakdown.com/games/2026-12-16/378250/",
+   "https://www.teamrankings.com/ncaa-basketball/matchup/golden-grizzlies-rockets-2026-12-16/injuries",
+   "https://www.sportsline.com/college-basketball/game-forecast/NCAAB_20261216_OAK@TOLEDO/daily-fantasy-projections/"
+  ],
+  "lineup": null,
+  "board": "ok",
+  "top_block": false,
+  "netStars": 0,
+  "netKey": 0,
+  "llmAt": "2026-12-17T11:39:50.813822+00:00",
+  "lineupInfo": {
+   "confirmed": true,
+   "lineup": {
+    "home": [],
+    "away": []
+   },
+   "squad": {
+    "home": [
+     {
+      "id": 1431069,
+      "name": "A. Montas",
+      "sub": true
+     },
+     {
+      "id": 1908708,
+      "name": "J. Ouwinga",
+      "sub": true
+     },
+     {
+      "id": 1599278,
+      "name": "R. Barron",
+      "sub": true
+     },
+     {
+      "id": 2802083,
+      "name": "R. Porter",
+      "sub": true
+     },
+     {
+      "id": 2802084,
+      "name": "J. Allen",
+      "sub": true
+     },
+     {
+      "id": 2343190,
+      "name": "M. Strong",
+      "sub": true
+     },
+     {
+      "id": 1433923,
+      "name": "S. Jones",
+      "sub": true
+     },
+     {
+      "id": 1599125,
+      "name": "A. Parks",
+      "sub": true
+     },
+     {
+      "id": 2342902,
+      "name": "W. James Jr.",
+      "sub": true
+     }
+    ],
+    "away": [
+     {
+      "id": 1602087,
+      "name": "R. Taylor",
+      "sub": true
+     },
+     {
+      "id": 1960113,
+      "name": "N. Mashhour",
+      "sub": true
+     },
+     {
+      "id": 2343017,
+      "name": "H. Mashhour",
+      "sub": true
+     },
+     {
+      "id": 1600289,
+      "name": "C. Fields",
+      "sub": true
+     },
+     {
+      "id": 2342371,
+      "name": "W. Kassi",
+      "sub": true
+     },
+     {
+      "id": 2881082,
+      "name": "R. Bradley",
+      "sub": true
+     },
+     {
+      "id": 2879560,
+      "name": "I. Theodile",
+      "sub": true
+     },
+     {
+      "id": 1908390,
+      "name": "W. Marshall",
+      "sub": true
+     },
+     {
+      "id": 1600300,
+      "name": "B. E. Shakery",
+      "sub": true
+     }
+    ]
+   }
+  },
+  "sport": "basketball",
+  "eventId": 17460647,
+  "teams": {
+   "home": 87820,
+   "away": 41217
+  },
+  "competition": {
+   "name": "NCAA Men's Division I",
+   "ts": 1797465600,
+   "tier": 1
+  },
+  "keyPlayers": {
+   "home": [
+    {
+     "id": 2343190,
+     "name": "M. Strong",
+     "goalie": false,
+     "apps": 5,
+     "starts": 0,
+     "avg": 12.8,
+     "last": 15.0,
+     "share": 0.173,
+     "minutes": 33.8,
+     "unit": "pts"
+    },
+    {
+     "id": 2342902,
+     "name": "W. James Jr.",
+     "goalie": false,
+     "apps": 5,
+     "starts": 0,
+     "avg": 12.4,
+     "last": 19.0,
+     "share": 0.167,
+     "minutes": 27.4,
+     "unit": "pts"
+    },
+    {
+     "id": 1433923,
+     "name": "S. Jones",
+     "goalie": false,
+     "apps": 5,
+     "starts": 0,
+     "avg": 12.0,
+     "last": 17.0,
+     "share": 0.162,
+     "minutes": 34.6,
+     "unit": "pts"
+    }
+   ]
+  },
+  "nextFixture": {
+   "home": {
+    "ts": 1798650000,
+    "tournament": "NCAA Men's Division I",
+    "round": "",
+    "tier": 1,
+    "eid": 17461171
+   }
+  },
+  "signals": [
+   {
+    "kind": "lineups_ok"
+   }
+  ],
+  "status": "lineups_ok",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-17T11:39:50.813822+00:00|False"
+ },
+ "basketball|Tamis|Dynamic": {
+  "checkedAt": "2026-12-17T11:39:50.813822+00:00",
+  "source": "llm",
+  "confirmed": false,
+  "side": "home",
+  "home": [],
+  "away": [],
+  "sources": [
+   "https://exa.ai/library/sports/event/b74ky0bkm2l",
+   "https://www.xscores.com/basketball/match/tamis-vs-kk-dynamic/17-12-2026/3002140",
+   "https://365sport.tv/sport/basketball/m-17-12-2026-tamis-vs-dynamic-524148/",
+   "https://pro-basket.com/en/game/286440/",
+   "https://scores.sir.sportradar.com/en/sport/2/team/38321?seasonId=134819&tournamentId=754"
+  ],
+  "lineup": null,
+  "board": "ok",
+  "top_block": false,
+  "netStars": 0,
+  "netKey": 0,
+  "llmAt": "2026-12-17T11:39:50.813822+00:00",
+  "sport": "basketball",
+  "eventId": 17245128,
+  "teams": {
+   "home": 38321,
+   "away": 233175
+  },
+  "competition": {
+   "name": "Košarkaška liga Srbije",
+   "ts": 1797526800,
+   "tier": 1
+  },
+  "keyPlayers": {
+   "home": [
+    {
+     "id": 2348371,
+     "name": "A. Vargas",
+     "goalie": false,
+     "apps": 5,
+     "starts": 5,
+     "avg": 18.0,
+     "last": 9.0,
+     "share": 0.197,
+     "minutes": 27.8,
+     "unit": "pts"
+    },
+    {
+     "id": 2019464,
+     "name": "L. Cvetkovic",
+     "goalie": false,
+     "apps": 5,
+     "starts": 3,
+     "avg": 14.0,
+     "last": 14.0,
+     "share": 0.154,
+     "minutes": 31.9,
+     "unit": "pts"
+    },
+    {
+     "id": 1599687,
+     "name": "N. Shelton",
+     "goalie": false,
+     "apps": 3,
+     "starts": 0,
+     "avg": 17.0,
+     "last": 30.0,
+     "share": 0.112,
+     "minutes": 21.7,
+     "unit": "pts"
+    }
+   ]
+  },
+  "nextFixture": {
+   "home": {
+    "ts": 1797868800,
+    "tournament": "Košarkaška liga Srbije",
+    "round": "",
+    "tier": 1,
+    "eid": 17245140
+   }
+  },
+  "signals": [],
+  "status": "no_key_absence",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-17T11:39:50.813822+00:00|False"
+ },
+ "basketball|Guangdong|Zhejiang Chouzhou": {
+  "checkedAt": "2026-12-17T11:39:50.813822+00:00",
+  "source": "llm",
+  "confirmed": false,
+  "side": "away",
+  "home": [
+   {
+    "name": "Kel Ferg",
+    "importance": "key",
+    "status": "out",
+    "reason": "脚踝伤势未愈，无法上场【10†L7-L12】"
+   },
+   {
+    "name": "Zhou Peng",
+    "importance": "star",
+    "status": "out",
+    "reason": "腹股沟问题大概率缺席，已连续缺阵【10†L11-L12】"
+   }
+  ],
+  "away": [
+   {
+    "name": "Li Yuezhou",
+    "importance": "star",
+    "status": "out",
+    "reason": "伤停缺席比赛【10†L13-L14】"
+   }
+  ],
+  "sources": [
+   "https://www.163.com/dy/article/LEBNHN7M0549O5C4.html",
+   "https://www.163.com/dy/article/LE96PDDD0549O5BX.html",
+   "https://news.zhibo8.com/nba/2026-12-17/6b23bb19163d6native.htm",
+   "https://bbs.hupu.com/644720775.html",
+   "https://bbs.hupu.com/644720819-2.html"
+  ],
+  "lineup": null,
+  "board": "ok",
+  "top_block": false,
+  "netStars": 0,
+  "netKey": -1,
+  "llmAt": "2026-12-17T11:39:50.813822+00:00",
+  "sport": "basketball",
+  "eventId": 17183762,
+  "teams": {
+   "home": 130098,
+   "away": 130096
+  },
+  "competition": {
+   "name": "China CBA",
+   "ts": 1797507300,
+   "tier": 1
+  },
+  "keyPlayers": {
+   "away": [
+    {
+     "id": 861550,
+     "name": "J. Nunnally",
+     "goalie": false,
+     "apps": 4,
+     "starts": 4,
+     "avg": 22.2,
+     "last": 0.0,
+     "share": 0.191,
+     "minutes": 28.5,
+     "unit": "pts"
+    },
+    {
+     "id": 1191699,
+     "name": "A. Žagars",
+     "goalie": false,
+     "apps": 5,
+     "starts": 5,
+     "avg": 11.2,
+     "last": 13.0,
+     "share": 0.12,
+     "minutes": 19.4,
+     "unit": "pts"
+    },
+    {
+     "id": 1188470,
+     "name": "D. Johnson",
+     "goalie": false,
+     "apps": 5,
+     "starts": 0,
+     "avg": 10.8,
+     "last": 14.0,
+     "share": 0.116,
+     "minutes": 15.0,
+     "unit": "pts"
+    }
+   ]
+  },
+  "nextFixture": {
+   "away": {
+    "ts": 1797680100,
+    "tournament": "China CBA",
+    "round": "",
+    "tier": 1,
+    "eid": 17183770
+   }
+  },
+  "signals": [],
+  "status": "no_key_absence",
+  "aiSummary": "Guangdong's Kel Ferg and Zhou Peng are key players absent due to injury.",
+  "aiSummarySig": "2026-12-17T11:39:50.813822+00:00|False"
+ },
+ "tennis|Elamin A.|Doig C.": {
+  "checkedAt": "2026-12-17T11:39:50.813822+00:00",
+  "source": "llm",
+  "confirmed": false,
+  "side": "home",
+  "home": [],
+  "away": [],
+  "sources": [
+   "https://www.live-result.com/tennis/matches/match579881_Ammar_Elamin_-_Adam_Nagoudi-Amine_Jamji_-_Connor_Doig-online",
+   "https://www.livetennistv.com/matches/elamin-nagoudi-doig-jamji/LWPE6Pk8/",
+   "https://odds.observer/tennis/tunisia/itf-m25-monastir-doubles/elamin-a-nagoudi-a-vs-doig-c-jamji-a-281248",
+   "https://www.tennisexplorer.com/match-detail/?id=3404720",
+   "https://kalshi.com/markets/kxitfdoubles/elamin--nagoudi-vs-doig--jamji/kxitfdoubles-26dec17elanagdoijam"
+  ],
+  "lineup": null,
+  "board": "ok",
+  "top_block": false,
+  "netStars": 0,
+  "netKey": 0,
+  "llmAt": "2026-12-17T11:39:50.813822+00:00",
+  "sport": "tennis",
+  "signals": [],
+  "status": "no_key_absence",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-17T11:39:50.813822+00:00|False"
+ },
+ "tennis|Valente R.|St. Hilaire M.": {
+  "checkedAt": "2026-12-17T11:39:50.813822+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "home",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "llmAt": "2026-12-17T11:39:50.813822+00:00",
+  "sport": "tennis",
+  "signals": [],
+  "status": "unknown",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-17T11:39:50.813822+00:00|False"
+ },
+ "tennis|Alvarado Berrospi A. O.|Barreiros Reyes M.": {
+  "checkedAt": "2026-12-17T11:39:50.813822+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "away",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "llmAt": "2026-12-17T11:39:50.813822+00:00",
+  "sport": "tennis",
+  "signals": [],
+  "status": "unknown",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-17T11:39:50.813822+00:00|False"
+ },
+ "tennis|Fabre A.|Tavarez J.": {
+  "checkedAt": "2026-12-17T11:39:50.813822+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "home",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "llmAt": "2026-12-17T11:39:50.813822+00:00",
+  "sport": "tennis",
+  "signals": [],
+  "status": "unknown",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-17T11:39:50.813822+00:00|False"
+ },
+ "tennis|Alonso J.|Barrett H.": {
+  "checkedAt": "2026-12-17T11:39:50.813822+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "away",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "llmAt": "2026-12-17T11:39:50.813822+00:00",
+  "sport": "tennis",
+  "signals": [],
+  "status": "unknown",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-17T11:39:50.813822+00:00|False"
+ },
+ "tennis|Bouchelaghem C.|Nurlanuly Z.": {
+  "checkedAt": "2026-12-17T11:39:50.813822+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "home",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "llmAt": "2026-12-17T11:39:50.813822+00:00",
+  "sport": "tennis",
+  "signals": [],
+  "status": "unknown",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-17T11:39:50.813822+00:00|False"
+ },
+ "tennis|Grasso F.|Collignon K.": {
+  "checkedAt": "2026-12-17T11:39:50.813822+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "away",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "llmAt": "2026-12-17T11:39:50.813822+00:00",
+  "sport": "tennis",
+  "signals": [],
+  "status": "unknown",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-17T11:39:50.813822+00:00|False"
+ },
+ "tennis|Niemeier J.|Pedretti T.": {
+  "checkedAt": "2026-12-17T11:39:50.813822+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "home",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "llmAt": "2026-12-17T11:39:50.813822+00:00",
+  "sport": "tennis",
+  "signals": [],
+  "status": "unknown",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-17T11:39:50.813822+00:00|False"
+ },
+ "tennis|Rocha L.|Branchetti G.": {
+  "checkedAt": "2026-12-17T11:39:50.813822+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "home",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "llmAt": "2026-12-17T11:39:50.813822+00:00",
+  "sport": "tennis",
+  "signals": [],
+  "status": "unknown",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-17T11:39:50.813822+00:00|False"
+ },
+ "tennis|Gabriel A.|Tran D.": {
+  "checkedAt": "2026-12-17T11:39:50.813822+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "away",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "llmAt": "2026-12-17T11:39:50.813822+00:00",
+  "sport": "tennis",
+  "signals": [],
+  "status": "unknown",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-17T11:39:50.813822+00:00|False"
+ },
+ "tennis|De La Pena B.|Gay F.": {
+  "checkedAt": "2026-12-17T11:39:50.813822+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "home",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "llmAt": "2026-12-17T11:39:50.813822+00:00",
+  "sport": "tennis",
+  "signals": [],
+  "status": "unknown",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-17T11:39:50.813822+00:00|False"
+ },
+ "tennis|Bartashevich Y.|Mettraux M.": {
+  "checkedAt": "2026-12-17T11:39:50.813822+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "away",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "llmAt": "2026-12-17T11:39:50.813822+00:00",
+  "sport": "tennis",
+  "signals": [],
+  "status": "unknown",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-17T11:39:50.813822+00:00|False"
+ },
+ "volleyball|Aluron CMC Warta (POL)|Volei Renata (BRA)": {
+  "checkedAt": "2026-12-17T11:39:50.813822+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "home",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "llmAt": "2026-12-17T11:39:50.813822+00:00",
+  "sport": "volleyball",
+  "eventId": 17511119,
+  "teams": {
+   "home": 209571,
+   "away": 262435
+  },
+  "competition": {
+   "name": "Club World Championships",
+   "ts": 1797532200,
+   "tier": 1
+  },
+  "keyPlayers": {
+   "home": []
+  },
+  "nextFixture": {
+   "home": {
+    "ts": 1798304400,
+    "tournament": "TAURON Liga",
+    "round": "",
+    "tier": 1,
+    "eid": 16501447
+   }
+  },
+  "signals": [],
+  "status": "unknown",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-17T11:39:50.813822+00:00|False"
+ },
+ "volleyball|Zawiercie (Pol)|Volei Renata": {
+  "checkedAt": "2026-12-17T11:39:50.813822+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "home",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "llmAt": "2026-12-17T11:39:50.813822+00:00",
+  "sport": "volleyball",
+  "eventId": 17511119,
+  "teams": {
+   "home": 209571,
+   "away": 262435
+  },
+  "competition": {
+   "name": "Club World Championships",
+   "ts": 1797532200,
+   "tier": 1
+  },
+  "keyPlayers": {
+   "home": []
+  },
+  "nextFixture": {
+   "home": {
+    "ts": 1798304400,
+    "tournament": "TAURON Liga",
+    "round": "",
+    "tier": 1,
+    "eid": 16501447
+   }
+  },
+  "signals": [],
+  "status": "unknown",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-17T11:39:50.813822+00:00|False"
+ },
+ "volleyball|Toulouse|Poitiers": {
+  "checkedAt": "2026-12-17T11:39:50.813822+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "home",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "llmAt": "2026-12-17T11:39:50.813822+00:00",
+  "sport": "volleyball",
+  "eventId": 16898323,
+  "teams": {
+   "home": 44674,
+   "away": 43356
+  },
+  "competition": {
+   "name": "Ligue A",
+   "ts": 1797534000,
+   "tier": 1
+  },
+  "keyPlayers": {
+   "home": []
+  },
+  "nextFixture": {
+   "home": {
+    "ts": 1797966000,
+    "tournament": "Ligue A",
+    "round": "",
+    "tier": 1,
+    "eid": 16898336
+   }
+  },
+  "signals": [],
+  "status": "unknown",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-17T11:39:50.813822+00:00|False"
+ },
+ "volleyball|Ujpest K|Thira K": {
+  "checkedAt": "2026-12-17T11:39:50.813822+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "home",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "llmAt": "2026-12-17T11:39:50.813822+00:00",
+  "sport": "volleyball",
+  "eventId": 17688280,
+  "teams": {
+   "home": 57421,
+   "away": 178296
+  },
+  "competition": {
+   "name": "Challenge Cup, Women",
+   "ts": 1797526800,
+   "tier": 1
+  },
+  "keyPlayers": {
+   "home": []
+  },
+  "nextFixture": {
+   "home": {
+    "ts": 1799517600,
+    "tournament": "Extraliga, Women",
+    "round": "",
+    "tier": 1,
+    "eid": 16683845
+   }
+  },
+  "signals": [],
+  "status": "unknown",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-17T11:39:50.813822+00:00|False"
  }
 }
