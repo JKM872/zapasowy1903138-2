@@ -182,10 +182,10 @@
         "awayProb": null
       },
       "sofascore": {
-        "home": 14,
+        "home": 12,
         "draw": null,
-        "away": 86,
-        "votes": 114
+        "away": 88,
+        "votes": 243
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
@@ -1656,10 +1656,10 @@
         "awayProb": null
       },
       "sofascore": {
-        "home": 18,
+        "home": 15,
         "draw": null,
-        "away": 82,
-        "votes": 205
+        "away": 85,
+        "votes": 344
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
@@ -1894,10 +1894,10 @@
         "awayProb": null
       },
       "sofascore": {
-        "home": 44,
+        "home": 48,
         "draw": null,
-        "away": 56,
-        "votes": 222
+        "away": 52,
+        "votes": 349
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
@@ -3807,10 +3807,10 @@
         "awayProb": null
       },
       "sofascore": {
-        "home": 9,
+        "home": 8,
         "draw": null,
-        "away": 91,
-        "votes": 53
+        "away": 92,
+        "votes": 75
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
@@ -6543,10 +6543,10 @@
         "awayProb": null
       },
       "sofascore": {
-        "home": 10,
+        "home": 15,
         "draw": null,
-        "away": 90,
-        "votes": 50
+        "away": 85,
+        "votes": 74
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
@@ -7492,10 +7492,10 @@
         "awayProb": null
       },
       "sofascore": {
-        "home": 39,
+        "home": 46,
         "draw": null,
-        "away": 61,
-        "votes": 36
+        "away": 54,
+        "votes": 50
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
@@ -11476,10 +11476,10 @@
         "awayProb": null
       },
       "sofascore": {
-        "home": 8,
+        "home": 13,
         "draw": null,
-        "away": 92,
-        "votes": 39
+        "away": 87,
+        "votes": 63
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
@@ -11951,10 +11951,10 @@
         "awayProb": null
       },
       "sofascore": {
-        "home": 7,
+        "home": 9,
         "draw": null,
-        "away": 93,
-        "votes": 69
+        "away": 91,
+        "votes": 86
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
@@ -12425,10 +12425,10 @@
         "awayProb": null
       },
       "sofascore": {
-        "home": 9,
+        "home": 10,
         "draw": null,
-        "away": 91,
-        "votes": 100
+        "away": 90,
+        "votes": 156
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
@@ -12972,7 +12972,7 @@
       "country": "",
       "sport": "hockey",
       "matchUrl": "https://www.livesport.com/pl/mecz/hokej/slowacja-v9Cuvajh/spartak-dubnica-dY16usoc/?mid=txGcCg5d",
-      "qualifies": false,
+      "qualifies": true,
       "channelQualifies": false,
       "channelSkipReasons": [
         "base_qualification_failed",
@@ -13016,7 +13016,7 @@
         "L",
         "W"
       ],
-      "formAdvantage": false,
+      "formAdvantage": true,
       "earlySeason": true,
       "seasonFormConflict": false,
       "form": {
@@ -13109,21 +13109,86 @@
       },
       "category": null,
       "nationalFriendly": false,
-      "odds": null,
-      "forebet": null,
-      "sofascore": null,
-      "sofascoreFound": null,
+      "odds": {
+        "home": 15.0,
+        "draw": 9.0,
+        "away": 1.08,
+        "bookmaker": "Pinnacle"
+      },
+      "forebet": {
+        "prediction": "1",
+        "probability": 55.0,
+        "exactScore": "4-3",
+        "overUnder": "Over 5.5",
+        "btts": "Yes",
+        "homeProb": null,
+        "drawProb": null,
+        "awayProb": null
+      },
+      "sofascore": {
+        "home": 12,
+        "draw": null,
+        "away": 88,
+        "votes": 43
+      },
+      "sofascoreFound": true,
       "sofascoreSkipReason": null,
       "focusTeam": "away",
-      "scoring": null,
+      "scoring": {
+        "pick": "1",
+        "prob": 9.0,
+        "ev": 0.345,
+        "edge": 2.3,
+        "kelly": 0.6,
+        "confidence": 26.0,
+        "dataQuality": 0.91
+      },
       "tennis": null,
       "baseball": null,
       "confidence": 0,
-      "value_bet": false,
-      "dataQuality": null,
-      "availability": null,
-      "explanation": null,
-      "predictionGrade": null
+      "value_bet": true,
+      "dataQuality": {
+        "sources_available": 4,
+        "quality_score": 1.0,
+        "h2h_available": true,
+        "h2h_neutral": false,
+        "forebet_available": true,
+        "sofascore_available": true,
+        "gemini_available": true,
+        "odds_available": true,
+        "form_available": true,
+        "h2h_count": 5,
+        "consensus_strength": "moderate",
+        "market_model_gap": -83.593,
+        "skip_reason": null
+      },
+      "availability": {
+        "home_days_since_last": null,
+        "away_days_since_last": null,
+        "home_matches_last_7d": 5,
+        "away_matches_last_7d": 5,
+        "home_retirement_flag": false,
+        "away_retirement_flag": false,
+        "schedule_density_home": "normal",
+        "schedule_density_away": "normal",
+        "fatigue_risk": "high",
+        "availability_impact": 0.0
+      },
+      "explanation": {
+        "primary_factors": [
+          "Positive expected value: 0.34",
+          "Source consensus: moderate (2/4)",
+          "Form advantage confirmed"
+        ],
+        "risk_factors": [
+          "Fatigue risk: high"
+        ],
+        "data_quality_note": "4/4 sources available (quality: 100%)",
+        "availability_note": "",
+        "expected_edge": 2.3,
+        "consensus_note": "moderate (2 sources agree)"
+      },
+      "predictionGrade": "C"
     },
     {
       "id": 1559764545945321438,
@@ -13302,7 +13367,7 @@
         "home": 5,
         "draw": null,
         "away": 95,
-        "votes": 42
+        "votes": 58
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
@@ -18673,10 +18738,10 @@
         "awayProb": null
       },
       "sofascore": {
-        "home": 7,
+        "home": 6,
         "draw": null,
-        "away": 93,
-        "votes": 44
+        "away": 94,
+        "votes": 67
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
@@ -21421,10 +21486,10 @@
         "awayProb": null
       },
       "sofascore": {
-        "home": 37,
+        "home": 36,
         "draw": null,
-        "away": 63,
-        "votes": 186
+        "away": 64,
+        "votes": 207
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
@@ -21886,10 +21951,10 @@
         "awayProb": null
       },
       "sofascore": {
-        "home": 28,
+        "home": 27,
         "draw": null,
-        "away": 72,
-        "votes": 58
+        "away": 73,
+        "votes": 59
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
@@ -22751,10 +22816,10 @@
       },
       "forebet": null,
       "sofascore": {
-        "home": 33,
+        "home": 32,
         "draw": null,
-        "away": 67,
-        "votes": 67
+        "away": 68,
+        "votes": 68
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
