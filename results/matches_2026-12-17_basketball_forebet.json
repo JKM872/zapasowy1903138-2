@@ -2,7 +2,7 @@
   "date": "2026-12-17",
   "sport": "basketball",
   "source": "forebet",
-  "generatedAt": "2026-12-17T00:42:53.596649+00:00",
+  "generatedAt": "2026-12-17T08:57:34.133660+00:00",
   "matches": [
     {
       "homeTeam": "Louisiana Lafayette",
@@ -85,7 +85,7 @@
       "earlySeason": false,
       "seasonFormConflict": false,
       "staleModel": false,
-      "marketGapPp": -9.0,
+      "marketGapPp": -9.8,
       "predictionGradeRaw": null,
       "sofascore": {
         "found": null,
@@ -98,11 +98,11 @@
         "skipReason": null
       },
       "odds": {
-        "home": 1.188,
+        "home": 1.17,
         "draw": null,
-        "away": 5.08,
-        "source": "pinnacle",
-        "bookmaker": "Pinnacle",
+        "away": 5.25,
+        "source": "livesport_bulk",
+        "bookmaker": "Livesport (bukm. 549)",
         "note": null,
         "forebet": {
           "home": 455.0,
@@ -118,13 +118,13 @@
       },
       "scoring": {
         "pick": "1",
-        "prob": 75.2,
-        "ev": -0.107,
-        "edge": -9.0,
+        "prob": 75.5,
+        "ev": -0.116,
+        "edge": -10.0,
         "sources": 2,
         "components": {
           "forebet": 0.72,
-          "odds": 0.842
+          "odds": 0.855
         }
       },
       "predictionGrade": "C",
@@ -140,7 +140,7 @@
         "form_available": false,
         "h2h_count": 0,
         "consensus_strength": "weak",
-        "market_model_gap": -8.975,
+        "market_model_gap": -9.97,
         "skip_reason": null
       },
       "sidesReversed": false,
@@ -176,13 +176,20 @@
         "total": 5,
         "homeWins": 2,
         "awayWins": 3,
-        "lastDate": "14.02.26",
-        "lastScore": "88-92",
-        "effectiveTotal": 3.5,
-        "homeWinsEff": 0.5,
-        "awayWinsEff": 3.0,
+        "lastDate": "17.12.26",
+        "lastScore": "83-53",
+        "effectiveTotal": 4.0,
+        "homeWinsEff": 1.5,
+        "awayWinsEff": 2.5,
         "allStale": false,
         "meetings": [
+          {
+            "date": "2026-12-17",
+            "home": "Arkansas State",
+            "away": "South Alabama",
+            "score": "83-53",
+            "winner": "Arkansas State"
+          },
           {
             "date": "2026-02-14",
             "home": "Arkansas State",
@@ -210,62 +217,61 @@
             "away": "South Alabama",
             "score": "56-60",
             "winner": "South Alabama"
-          },
-          {
-            "date": "2025-01-10",
-            "home": "South Alabama",
-            "away": "Arkansas State",
-            "score": "76-62",
-            "winner": "South Alabama"
           }
         ],
         "last": {
-          "date": "2026-02-14",
-          "score": "88-92",
-          "winner": "South Alabama",
+          "date": "2026-12-17",
+          "score": "83-53",
+          "winner": "Arkansas State",
           "home": "Arkansas State",
           "away": "South Alabama"
         },
         "edge": {
           "team": "South Alabama",
-          "wins": 1,
+          "wins": 2,
           "draws": 0,
-          "losses": 4,
-          "record": "1-0-4",
+          "losses": 3,
+          "record": "2-0-3",
           "even": false
         },
-        "line": "H2H: South Alabama 4-0-1 (last: 2026-02-14 Arkansas State 88-92 South Alabama)"
+        "line": "H2H: South Alabama 3-0-2 (last: 2026-12-17 Arkansas State 83-53 South Alabama)"
       },
       "form": {
         "home": [
+          "W",
           "L",
           "W",
           "W",
-          "D",
-          "W"
+          "D"
         ],
         "away": [
+          "L",
           "W",
           "W",
           "L",
-          "W",
           "W"
         ],
         "homeAtHome": [
           "W",
           "W",
-          "D",
           "W",
+          "D",
           "W"
         ],
         "awayAtAway": [
-          "W",
           "L",
+          "W",
           "L",
           "L",
           "L"
         ],
         "homeDated": [
+          {
+            "date": "17.12.26",
+            "result": "W",
+            "score": "83-53",
+            "event": "NCAA (USA)"
+          },
           {
             "date": "12.12.26",
             "result": "L",
@@ -289,15 +295,15 @@
             "result": "D",
             "score": "118-115",
             "event": "NCAA (USA)"
-          },
-          {
-            "date": "25.11.26",
-            "result": "W",
-            "score": "88-92",
-            "event": "NCAA (USA)"
           }
         ],
         "awayDated": [
+          {
+            "date": "17.12.26",
+            "result": "L",
+            "score": "83-53",
+            "event": "NCAA (USA)"
+          },
           {
             "date": "05.12.26",
             "result": "W",
@@ -321,12 +327,6 @@
             "result": "W",
             "score": "74-49",
             "event": "NCAA (USA)"
-          },
-          {
-            "date": "22.11.26",
-            "result": "W",
-            "score": "79-66",
-            "event": "NCAA (USA)"
           }
         ],
         "surface": null,
@@ -335,27 +335,28 @@
         "surfaceIsProxy": null,
         "source": null,
         "homeSeason": [
+          "W",
           "L",
           "W",
           "W",
-          "D",
-          "W"
+          "D"
         ],
         "awaySeason": [
+          "L",
           "W",
           "W",
           "L",
-          "W",
           "W"
         ],
         "homeAtHomeSeason": [
           "W",
           "W",
-          "D",
           "W",
+          "D",
           "W"
         ],
         "awayAtAwaySeason": [
+          "L",
           "W",
           "L",
           "L",
@@ -366,29 +367,29 @@
         "homeSeasonStart": "2026-10-18",
         "awaySeasonStart": "2026-10-18",
         "homeClean": [
+          "W",
           "L",
           "W",
           "W",
-          "D",
-          "W"
+          "D"
         ],
         "awayClean": [
+          "L",
           "W",
           "W",
           "L",
-          "W",
           "W"
         ],
         "homeAtHomeClean": [
           "W",
           "W",
-          "D",
           "W",
+          "D",
           "W"
         ],
         "awayAtAwayClean": [
-          "W",
           "L",
+          "W",
           "L",
           "L",
           "L"
@@ -411,11 +412,11 @@
       "earlySeason": false,
       "seasonFormConflict": false,
       "staleModel": false,
-      "marketGapPp": -14.0,
+      "marketGapPp": -15.5,
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 136,
+        "votes": 148,
         "homeProb": 63,
         "awayProb": 37,
         "url": "https://www.sofascore.com/basketball/match/16748047",
@@ -424,9 +425,9 @@
         "skipReason": null
       },
       "odds": {
-        "home": 1.33,
+        "home": 1.3,
         "draw": null,
-        "away": 3.6,
+        "away": 3.8,
         "source": "pinnacle",
         "bookmaker": "Pinnacle",
         "note": null,
@@ -444,32 +445,32 @@
       },
       "scoring": {
         "pick": "1",
-        "prob": 48.8,
-        "ev": -0.35,
-        "edge": -26.3,
+        "prob": 56.0,
+        "ev": -0.273,
+        "edge": -21.0,
         "sources": 5,
         "components": {
           "forebet": 0.59,
-          "h2h": 0.143,
-          "form": 0.433,
+          "h2h": 0.375,
+          "form": 0.533,
           "sofascore": 0.63,
-          "odds": 0.752
+          "odds": 0.769
         }
       },
-      "predictionGrade": "B",
+      "predictionGrade": "C",
       "dataQuality": {
-        "sources_available": 4,
-        "quality_score": 1.0,
+        "sources_available": 3,
+        "quality_score": 0.95,
         "h2h_available": true,
         "h2h_neutral": false,
         "forebet_available": true,
         "sofascore_available": true,
-        "gemini_available": true,
+        "gemini_available": false,
         "odds_available": true,
         "form_available": true,
-        "h2h_count": 3,
-        "consensus_strength": "strong",
-        "market_model_gap": -26.388,
+        "h2h_count": 4,
+        "consensus_strength": "moderate",
+        "market_model_gap": -20.923,
         "skip_reason": null
       },
       "sidesReversed": false,
@@ -490,7 +491,7 @@
       "channelQualifies": false,
       "emailQualifies": false,
       "skipReasons": [
-        "kurs_faworyta_2.11>1.77"
+        "kurs_faworyta_2.10>1.77"
       ],
       "forebet": {
         "prediction": "1",
@@ -556,7 +557,7 @@
       "earlySeason": false,
       "seasonFormConflict": false,
       "staleModel": false,
-      "marketGapPp": 8.4,
+      "marketGapPp": 8.3,
       "predictionGradeRaw": null,
       "sofascore": {
         "found": null,
@@ -569,11 +570,11 @@
         "skipReason": null
       },
       "odds": {
-        "home": 2.11,
+        "home": 2.1,
         "draw": null,
-        "away": 1.769,
-        "source": "pinnacle",
-        "bookmaker": "Pinnacle",
+        "away": 1.77,
+        "source": "livesport_bulk",
+        "bookmaker": "Livesport (bukm. 549)",
         "note": null,
         "forebet": {
           "home": 121.0,
@@ -590,12 +591,12 @@
       "scoring": {
         "pick": "1",
         "prob": 52.3,
-        "ev": 0.103,
-        "edge": 4.9,
+        "ev": 0.099,
+        "edge": 4.7,
         "sources": 2,
         "components": {
           "forebet": 0.54,
-          "odds": 0.474
+          "odds": 0.476
         }
       },
       "predictionGrade": "D",
@@ -611,7 +612,7 @@
         "form_available": false,
         "h2h_count": 0,
         "consensus_strength": "weak",
-        "market_model_gap": 4.907,
+        "market_model_gap": 4.681,
         "skip_reason": null
       },
       "sidesReversed": false,
@@ -698,7 +699,7 @@
       "earlySeason": false,
       "seasonFormConflict": false,
       "staleModel": false,
-      "marketGapPp": -12.2,
+      "marketGapPp": -11.2,
       "predictionGradeRaw": null,
       "sofascore": {
         "found": null,
@@ -711,11 +712,11 @@
         "skipReason": null
       },
       "odds": {
-        "home": 1.132,
+        "home": 1.13,
         "draw": null,
-        "away": 7.06,
-        "source": "pinnacle",
-        "bookmaker": "Pinnacle",
+        "away": 6.5,
+        "source": "livesport_bulk",
+        "bookmaker": "Livesport (bukm. 549)",
         "note": null,
         "forebet": {
           "home": null,
@@ -731,13 +732,13 @@
       },
       "scoring": {
         "pick": "1",
-        "prob": 77.7,
-        "ev": -0.12,
-        "edge": -10.6,
+        "prob": 77.8,
+        "ev": -0.121,
+        "edge": -10.7,
         "sources": 2,
         "components": {
           "forebet": 0.74,
-          "odds": 0.883
+          "odds": 0.885
         }
       },
       "predictionGrade": "C",
@@ -753,7 +754,7 @@
         "form_available": false,
         "h2h_count": 0,
         "consensus_strength": "weak",
-        "market_model_gap": -10.639,
+        "market_model_gap": -10.696,
         "skip_reason": null
       },
       "sidesReversed": false,
@@ -840,7 +841,7 @@
       "earlySeason": false,
       "seasonFormConflict": false,
       "staleModel": false,
-      "marketGapPp": -22.5,
+      "marketGapPp": -22.8,
       "predictionGradeRaw": null,
       "sofascore": {
         "found": null,
@@ -853,11 +854,11 @@
         "skipReason": null
       },
       "odds": {
-        "home": 1.064,
+        "home": 1.06,
         "draw": null,
-        "away": 10.16,
-        "source": "pinnacle",
-        "bookmaker": "Pinnacle",
+        "away": 10.5,
+        "source": "livesport_bulk",
+        "bookmaker": "Livesport (bukm. 549)",
         "note": null,
         "forebet": {
           "home": null,
@@ -873,13 +874,13 @@
       },
       "scoring": {
         "pick": "1",
-        "prob": 74.8,
-        "ev": -0.204,
-        "edge": -19.2,
+        "prob": 74.9,
+        "ev": -0.206,
+        "edge": -19.5,
         "sources": 2,
         "components": {
           "forebet": 0.68,
-          "odds": 0.94
+          "odds": 0.943
         }
       },
       "predictionGrade": "D",
@@ -895,7 +896,7 @@
         "form_available": false,
         "h2h_count": 0,
         "consensus_strength": "weak",
-        "market_model_gap": -19.185,
+        "market_model_gap": -19.44,
         "skip_reason": null
       },
       "sidesReversed": false,
@@ -931,13 +932,20 @@
         "total": 5,
         "homeWins": 2,
         "awayWins": 3,
-        "lastDate": "24.03.26",
-        "lastScore": "121-116",
-        "effectiveTotal": 2.5,
+        "lastDate": "17.12.26",
+        "lastScore": "113-114",
+        "effectiveTotal": 3.5,
         "homeWinsEff": 0.0,
-        "awayWinsEff": 2.5,
+        "awayWinsEff": 3.5,
         "allStale": false,
         "meetings": [
+          {
+            "date": "2026-12-17",
+            "home": "New Orleans Pelicans",
+            "away": "New York Knicks",
+            "score": "113-114",
+            "winner": "New York Knicks"
+          },
           {
             "date": "2026-03-24",
             "home": "New York Knicks",
@@ -965,62 +973,61 @@
             "away": "New Orleans Pelicans",
             "score": "118-85",
             "winner": "New York Knicks"
-          },
-          {
-            "date": "2024-02-28",
-            "home": "New York Knicks",
-            "away": "New Orleans Pelicans",
-            "score": "92-115",
-            "winner": "New Orleans Pelicans"
           }
         ],
         "last": {
-          "date": "2026-03-24",
-          "score": "121-116",
+          "date": "2026-12-17",
+          "score": "113-114",
           "winner": "New York Knicks",
-          "home": "New York Knicks",
-          "away": "New Orleans Pelicans"
+          "home": "New Orleans Pelicans",
+          "away": "New York Knicks"
         },
         "edge": {
           "team": "New York Knicks",
-          "wins": 1,
+          "wins": 0,
           "draws": 0,
-          "losses": 4,
-          "record": "1-0-4",
+          "losses": 5,
+          "record": "0-0-5",
           "even": false
         },
-        "line": "H2H: New York Knicks 4-0-1 (last: 2026-03-24 New York Knicks 121-116 New Orleans Pelicans)"
+        "line": "H2H: New York Knicks 5-0-0 (last: 2026-12-17 New Orleans Pelicans 113-114 New York Knicks)"
       },
       "form": {
         "home": [
           "L",
+          "L",
           "W",
           "D",
-          "L",
           "L"
         ],
         "away": [
           "W",
-          "L",
           "W",
           "L",
+          "W",
           "L"
         ],
         "homeAtHome": [
           "L",
           "L",
-          "D",
           "L",
-          "W"
+          "D",
+          "L"
         ],
         "awayAtAway": [
           "W",
-          "L",
           "W",
           "L",
+          "W",
           "L"
         ],
         "homeDated": [
+          {
+            "date": "17.12.26",
+            "result": "L",
+            "score": "113-114",
+            "event": "NBA (USA)"
+          },
           {
             "date": "15.12.26",
             "result": "L",
@@ -1044,15 +1051,15 @@
             "result": "L",
             "score": "119-120",
             "event": "NBA (USA)"
-          },
-          {
-            "date": "03.12.26",
-            "result": "L",
-            "score": "123-129",
-            "event": "NBA (USA)"
           }
         ],
         "awayDated": [
+          {
+            "date": "17.12.26",
+            "result": "W",
+            "score": "113-114",
+            "event": "NBA (USA)"
+          },
           {
             "date": "15.12.26",
             "result": "W",
@@ -1076,12 +1083,6 @@
             "result": "L",
             "score": "112-115",
             "event": "NBA (USA)"
-          },
-          {
-            "date": "03.12.26",
-            "result": "L",
-            "score": "114-103",
-            "event": "NBA (USA)"
           }
         ],
         "surface": null,
@@ -1091,30 +1092,30 @@
         "source": null,
         "homeSeason": [
           "L",
+          "L",
           "W",
           "D",
-          "L",
           "L"
         ],
         "awaySeason": [
           "W",
-          "L",
           "W",
           "L",
+          "W",
           "L"
         ],
         "homeAtHomeSeason": [
           "L",
           "L",
-          "D",
           "L",
-          "W"
+          "D",
+          "L"
         ],
         "awayAtAwaySeason": [
           "W",
-          "L",
           "W",
           "L",
+          "W",
           "L"
         ],
         "homeSeasonMatches": 5,
@@ -1123,30 +1124,30 @@
         "awaySeasonStart": "2026-10-18",
         "homeClean": [
           "L",
+          "L",
           "W",
           "D",
-          "L",
           "L"
         ],
         "awayClean": [
           "W",
-          "L",
           "W",
           "L",
+          "W",
           "L"
         ],
         "homeAtHomeClean": [
           "L",
           "L",
-          "D",
           "L",
-          "W"
+          "D",
+          "L"
         ],
         "awayAtAwayClean": [
           "W",
-          "L",
           "W",
           "L",
+          "W",
           "L"
         ],
         "homeCup": [],
@@ -1171,7 +1172,7 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 9257,
+        "votes": 9745,
         "homeProb": 11,
         "awayProb": 89,
         "url": "https://www.sofascore.com/basketball/match/16825014",
@@ -1200,32 +1201,32 @@
       },
       "scoring": {
         "pick": "2",
-        "prob": 74.0,
-        "ev": 0.073,
-        "edge": 5.1,
+        "prob": 75.8,
+        "ev": 0.099,
+        "edge": 6.9,
         "sources": 5,
         "components": {
           "forebet": 0.62,
           "h2h": 1.0,
-          "form": 0.567,
+          "form": 0.667,
           "sofascore": 0.89,
           "odds": 0.69
         }
       },
       "predictionGrade": "B",
       "dataQuality": {
-        "sources_available": 4,
-        "quality_score": 1.0,
+        "sources_available": 3,
+        "quality_score": 0.95,
         "h2h_available": true,
         "h2h_neutral": false,
         "forebet_available": true,
         "sofascore_available": true,
-        "gemini_available": true,
+        "gemini_available": false,
         "odds_available": true,
         "form_available": true,
-        "h2h_count": 2,
+        "h2h_count": 3,
         "consensus_strength": "none",
-        "market_model_gap": 40.102,
+        "market_model_gap": 41.902,
         "skip_reason": null
       },
       "sidesReversed": false,
@@ -1312,7 +1313,7 @@
       "earlySeason": false,
       "seasonFormConflict": false,
       "staleModel": false,
-      "marketGapPp": -27.7,
+      "marketGapPp": -28.9,
       "predictionGradeRaw": null,
       "sofascore": {
         "found": null,
@@ -1325,11 +1326,11 @@
         "skipReason": null
       },
       "odds": {
-        "home": 1.086,
+        "home": 1.07,
         "draw": null,
-        "away": 8.52,
-        "source": "pinnacle",
-        "bookmaker": "Pinnacle",
+        "away": 9.5,
+        "source": "livesport_bulk",
+        "bookmaker": "Livesport (bukm. 549)",
         "note": null,
         "forebet": {
           "home": null,
@@ -1345,13 +1346,13 @@
       },
       "scoring": {
         "pick": "1",
-        "prob": 69.1,
-        "ev": -0.249,
-        "edge": -23.0,
+        "prob": 69.5,
+        "ev": -0.257,
+        "edge": -24.0,
         "sources": 2,
         "components": {
           "forebet": 0.61,
-          "odds": 0.921
+          "odds": 0.935
         }
       },
       "predictionGrade": "D",
@@ -1367,7 +1368,7 @@
         "form_available": false,
         "h2h_count": 0,
         "consensus_strength": "weak",
-        "market_model_gap": -22.981,
+        "market_model_gap": -23.958,
         "skip_reason": null
       },
       "sidesReversed": false,
@@ -1401,15 +1402,22 @@
       },
       "h2h": {
         "total": 5,
-        "homeWins": 4,
-        "awayWins": 1,
-        "lastDate": "14.07.26",
-        "lastScore": "80-63",
-        "effectiveTotal": 3.5,
-        "homeWinsEff": 2.0,
+        "homeWins": 5,
+        "awayWins": 0,
+        "lastDate": "17.12.26",
+        "lastScore": "131-96",
+        "effectiveTotal": 4.0,
+        "homeWinsEff": 2.5,
         "awayWinsEff": 1.5,
         "allStale": false,
         "meetings": [
+          {
+            "date": "2026-12-17",
+            "home": "Chicago Bulls",
+            "away": "Utah Jazz",
+            "score": "131-96",
+            "winner": "Chicago Bulls"
+          },
           {
             "date": "2026-07-14",
             "home": "Utah Jazz",
@@ -1437,21 +1445,14 @@
             "away": "Utah Jazz",
             "score": "105-92",
             "winner": "Chicago Bulls"
-          },
-          {
-            "date": "2025-03-18",
-            "home": "Utah Jazz",
-            "away": "Chicago Bulls",
-            "score": "97-111",
-            "winner": "Chicago Bulls"
           }
         ],
         "last": {
-          "date": "2026-07-14",
-          "score": "80-63",
-          "winner": "Utah Jazz",
-          "home": "Utah Jazz",
-          "away": "Chicago Bulls"
+          "date": "2026-12-17",
+          "score": "131-96",
+          "winner": "Chicago Bulls",
+          "home": "Chicago Bulls",
+          "away": "Utah Jazz"
         },
         "edge": {
           "team": "Chicago Bulls",
@@ -1461,38 +1462,44 @@
           "record": "3-0-2",
           "even": false
         },
-        "line": "H2H: Chicago Bulls 3-0-2 (last: 2026-07-14 Utah Jazz 80-63 Chicago Bulls)"
+        "line": "H2H: Chicago Bulls 3-0-2 (last: 2026-12-17 Chicago Bulls 131-96 Utah Jazz)"
       },
       "form": {
         "home": [
+          "W",
           "L",
           "W",
           "W",
-          "L",
           "L"
         ],
         "away": [
           "L",
           "L",
+          "L",
           "W",
+          "W"
+        ],
+        "homeAtHome": [
+          "W",
+          "L",
+          "W",
+          "L",
+          "L"
+        ],
+        "awayAtAway": [
+          "L",
+          "W",
+          "L",
           "W",
           "L"
         ],
-        "homeAtHome": [
-          "L",
-          "W",
-          "L",
-          "L",
-          "W"
-        ],
-        "awayAtAway": [
-          "W",
-          "L",
-          "W",
-          "L",
-          "W"
-        ],
         "homeDated": [
+          {
+            "date": "17.12.26",
+            "result": "W",
+            "score": "131-96",
+            "event": "NBA (USA)"
+          },
           {
             "date": "15.12.26",
             "result": "L",
@@ -1516,15 +1523,15 @@
             "result": "L",
             "score": "91-118",
             "event": "NBA (USA)"
-          },
-          {
-            "date": "04.12.26",
-            "result": "L",
-            "score": "104-116",
-            "event": "NBA (USA)"
           }
         ],
         "awayDated": [
+          {
+            "date": "17.12.26",
+            "result": "L",
+            "score": "131-96",
+            "event": "NBA (USA)"
+          },
           {
             "date": "15.12.26",
             "result": "L",
@@ -1548,12 +1555,6 @@
             "result": "W",
             "score": "136-109",
             "event": "NBA (USA)"
-          },
-          {
-            "date": "04.12.26",
-            "result": "L",
-            "score": "118-109",
-            "event": "NBA (USA)"
           }
         ],
         "surface": null,
@@ -1562,64 +1563,64 @@
         "surfaceIsProxy": null,
         "source": null,
         "homeSeason": [
+          "W",
           "L",
           "W",
           "W",
-          "L",
           "L"
         ],
         "awaySeason": [
           "L",
           "L",
+          "L",
           "W",
-          "W",
-          "L"
+          "W"
         ],
         "homeAtHomeSeason": [
+          "W",
           "L",
           "W",
           "L",
-          "L",
-          "W"
+          "L"
         ],
         "awayAtAwaySeason": [
-          "W",
           "L",
           "W",
           "L",
-          "W"
+          "W",
+          "L"
         ],
         "homeSeasonMatches": 5,
         "awaySeasonMatches": 5,
         "homeSeasonStart": "2026-10-18",
         "awaySeasonStart": "2026-10-18",
         "homeClean": [
+          "W",
           "L",
           "W",
           "W",
-          "L",
           "L"
         ],
         "awayClean": [
           "L",
           "L",
+          "L",
           "W",
-          "W",
-          "L"
+          "W"
         ],
         "homeAtHomeClean": [
+          "W",
           "L",
           "W",
           "L",
-          "L",
-          "W"
+          "L"
         ],
         "awayAtAwayClean": [
-          "W",
           "L",
           "W",
           "L",
-          "W"
+          "W",
+          "L"
         ],
         "homeCup": [],
         "awayCup": [],
@@ -1643,7 +1644,7 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 8795,
+        "votes": 9320,
         "homeProb": 79,
         "awayProb": 21,
         "url": "https://www.sofascore.com/basketball/match/16825011",
@@ -1672,32 +1673,32 @@
       },
       "scoring": {
         "pick": "1",
-        "prob": 58.7,
-        "ev": 0.104,
-        "edge": 5.5,
+        "prob": 61.7,
+        "ev": 0.16,
+        "edge": 8.5,
         "sources": 5,
         "components": {
           "forebet": 0.58,
-          "h2h": 0.571,
-          "form": 0.5,
+          "h2h": 0.625,
+          "form": 0.6,
           "sofascore": 0.79,
           "odds": 0.532
         }
       },
       "predictionGrade": "B",
       "dataQuality": {
-        "sources_available": 4,
-        "quality_score": 1.0,
+        "sources_available": 3,
+        "quality_score": 0.95,
         "h2h_available": true,
         "h2h_neutral": false,
         "forebet_available": true,
         "sofascore_available": true,
-        "gemini_available": true,
+        "gemini_available": false,
         "odds_available": true,
         "form_available": true,
-        "h2h_count": 3,
+        "h2h_count": 4,
         "consensus_strength": "moderate",
-        "market_model_gap": 5.509,
+        "market_model_gap": 8.509,
         "skip_reason": null
       },
       "sidesReversed": false,
@@ -1718,7 +1719,7 @@
       "channelQualifies": false,
       "emailQualifies": false,
       "skipReasons": [
-        "kurs_faworyta_2.11>1.83"
+        "kurs_faworyta_2.06>1.79"
       ],
       "forebet": {
         "prediction": "1",
@@ -1797,11 +1798,11 @@
         "skipReason": null
       },
       "odds": {
-        "home": 2.11,
+        "home": 2.06,
         "draw": null,
-        "away": 1.833,
-        "source": "pinnacle",
-        "bookmaker": "Pinnacle",
+        "away": 1.79,
+        "source": "livesport_bulk",
+        "bookmaker": "Livesport (bukm. 549)",
         "note": null,
         "forebet": {
           "home": null,
@@ -1817,13 +1818,13 @@
       },
       "scoring": {
         "pick": "1",
-        "prob": 50.1,
-        "ev": 0.056,
-        "edge": 2.7,
+        "prob": 50.4,
+        "ev": 0.037,
+        "edge": 1.8,
         "sources": 2,
         "components": {
           "forebet": 0.51,
-          "odds": 0.474
+          "odds": 0.485
         }
       },
       "predictionGrade": "D",
@@ -1839,7 +1840,7 @@
         "form_available": false,
         "h2h_count": 0,
         "consensus_strength": "weak",
-        "market_model_gap": 2.707,
+        "market_model_gap": 1.856,
         "skip_reason": null
       },
       "sidesReversed": false,
@@ -1926,7 +1927,7 @@
       "earlySeason": false,
       "seasonFormConflict": false,
       "staleModel": false,
-      "marketGapPp": -16.3,
+      "marketGapPp": -15.8,
       "predictionGradeRaw": null,
       "sofascore": {
         "found": null,
@@ -1941,9 +1942,9 @@
       "odds": {
         "home": 1.01,
         "draw": null,
-        "away": 26.0,
+        "away": 23.0,
         "source": "livesport_bulk",
-        "bookmaker": "Livesport (bukm. 1149)",
+        "bookmaker": "Livesport (bukm. 1133)",
         "note": null,
         "forebet": {
           "home": null,
@@ -2016,16 +2017,23 @@
         "gap": 56
       },
       "h2h": {
-        "total": 1,
-        "homeWins": 1,
+        "total": 2,
+        "homeWins": 2,
         "awayWins": 0,
-        "lastDate": "16.12.25",
-        "lastScore": "95-53",
-        "effectiveTotal": 0.5,
-        "homeWinsEff": 0.5,
+        "lastDate": "17.12.26",
+        "lastScore": "92-46",
+        "effectiveTotal": 1.5,
+        "homeWinsEff": 1.5,
         "awayWinsEff": 0.0,
         "allStale": false,
         "meetings": [
+          {
+            "date": "2026-12-17",
+            "home": "Northern Arizona K",
+            "away": "Gilbert Buccaneers K",
+            "score": "92-46",
+            "winner": "Northern Arizona K"
+          },
           {
             "date": "2025-12-16",
             "home": "Northern Arizona K",
@@ -2035,8 +2043,8 @@
           }
         ],
         "last": {
-          "date": "2025-12-16",
-          "score": "95-53",
+          "date": "2026-12-17",
+          "score": "92-46",
           "winner": "Northern Arizona K",
           "home": "Northern Arizona K",
           "away": "Gilbert Buccaneers K"
@@ -2049,11 +2057,11 @@
           "record": "0-0-0",
           "even": true
         },
-        "line": "H2H: Northern Arizona W 0-0-0 (even) (last: 2025-12-16 Northern Arizona K 95-53 Gilbert Buccaneers K)"
+        "line": "H2H: Northern Arizona W 0-0-0 (even) (last: 2026-12-17 Northern Arizona K 92-46 Gilbert Buccaneers K)"
       },
       "form": {
         "home": [
-          "L",
+          "W",
           "L",
           "L",
           "L",
@@ -2067,9 +2075,9 @@
           "L"
         ],
         "homeAtHome": [
-          "L",
           "W",
           "L",
+          "W",
           "L",
           "L"
         ],
@@ -2081,6 +2089,12 @@
           "L"
         ],
         "homeDated": [
+          {
+            "date": "17.12.26",
+            "result": "W",
+            "score": "92-46",
+            "event": "NCAA Kobiety (USA)"
+          },
           {
             "date": "13.12.26",
             "result": "L",
@@ -2104,15 +2118,15 @@
             "result": "L",
             "score": "69-97",
             "event": "NCAA Kobiety (USA)"
-          },
-          {
-            "date": "24.11.26",
-            "result": "L",
-            "score": "100-52",
-            "event": "NCAA Kobiety (USA)"
           }
         ],
         "awayDated": [
+          {
+            "date": "17.12.26",
+            "result": "L",
+            "score": "92-46",
+            "event": "NCAA Kobiety (USA)"
+          },
           {
             "date": "01.12.26",
             "result": "L",
@@ -2136,12 +2150,6 @@
             "result": "L",
             "score": "95-53",
             "event": "NCAA Kobiety (USA)"
-          },
-          {
-            "date": "04.11.25",
-            "result": "L",
-            "score": "103-55",
-            "event": "NCAA Kobiety (USA)"
           }
         ],
         "surface": null,
@@ -2150,7 +2158,7 @@
         "surfaceIsProxy": null,
         "source": null,
         "homeSeason": [
-          "L",
+          "W",
           "L",
           "L",
           "L",
@@ -2159,9 +2167,11 @@
         "awaySeason": [
           "L",
           "L",
+          "L",
           "L"
         ],
         "homeAtHomeSeason": [
+          "W",
           "L",
           "W",
           "L"
@@ -2169,14 +2179,15 @@
         "awayAtAwaySeason": [
           "L",
           "L",
+          "L",
           "L"
         ],
         "homeSeasonMatches": 5,
-        "awaySeasonMatches": 3,
+        "awaySeasonMatches": 4,
         "homeSeasonStart": "2026-10-18",
         "awaySeasonStart": "2026-11-04",
         "homeClean": [
-          "L",
+          "W",
           "L",
           "L",
           "L",
@@ -2190,9 +2201,9 @@
           "L"
         ],
         "homeAtHomeClean": [
-          "L",
           "W",
           "L",
+          "W",
           "L",
           "L"
         ],
@@ -2217,8 +2228,8 @@
       },
       "category": null,
       "nationalFriendly": false,
-      "seasonMatchCount": 3,
-      "earlySeason": true,
+      "seasonMatchCount": 4,
+      "earlySeason": false,
       "seasonFormConflict": false,
       "staleModel": false,
       "marketGapPp": null,
@@ -2254,27 +2265,28 @@
       },
       "scoring": {
         "pick": "1",
-        "prob": 68.3,
+        "prob": 80.2,
         "ev": null,
         "edge": null,
-        "sources": 2,
+        "sources": 3,
         "components": {
           "forebet": 0.78,
-          "form": 0.5
+          "form": 0.6,
+          "h2h": 1.0
         }
       },
       "predictionGrade": "D",
       "dataQuality": {
         "sources_available": 2,
         "quality_score": 0.5,
-        "h2h_available": false,
-        "h2h_neutral": true,
+        "h2h_available": true,
+        "h2h_neutral": false,
         "forebet_available": true,
         "sofascore_available": false,
         "gemini_available": false,
         "odds_available": false,
         "form_available": true,
-        "h2h_count": 0,
+        "h2h_count": 1,
         "consensus_strength": "weak",
         "market_model_gap": null,
         "skip_reason": "no_odds"
@@ -2311,8 +2323,8 @@
         "gap": 54
       },
       "h2h": {
-        "total": 1,
-        "homeWins": 1,
+        "total": 0,
+        "homeWins": 0,
         "awayWins": 0,
         "lastDate": "24.12.13",
         "lastScore": "82-67",
@@ -2344,7 +2356,7 @@
           "record": "1-0-0",
           "even": false
         },
-        "line": "H2H: Tennessee 1-0-0 (last: 2013-12-24 Tennessee 82-67 Morehead State)"
+        "line": "No previous meetings"
       },
       "form": {
         "home": [
@@ -2538,8 +2550,8 @@
         "home": 1.01,
         "draw": null,
         "away": 20.0,
-        "source": "sofascore",
-        "bookmaker": "SofaScore",
+        "source": "livesport_bulk",
+        "bookmaker": "Livesport (bukm. 549)",
         "note": null,
         "forebet": {
           "home": null,
@@ -2555,10 +2567,10 @@
       },
       "scoring": {
         "pick": "1",
-        "prob": 73.5,
-        "ev": -0.257,
-        "edge": -25.5,
-        "sources": 3,
+        "prob": 82.7,
+        "ev": -0.164,
+        "edge": -16.3,
+        "sources": 2,
         "components": {
           "forebet": 0.77,
           "form": 0.5,
@@ -2567,18 +2579,18 @@
       },
       "predictionGrade": "C",
       "dataQuality": {
-        "sources_available": 2,
-        "quality_score": 0.75,
+        "sources_available": 1,
+        "quality_score": 0.65,
         "h2h_available": false,
         "h2h_neutral": true,
         "forebet_available": true,
         "sofascore_available": false,
         "gemini_available": false,
         "odds_available": true,
-        "form_available": true,
+        "form_available": false,
         "h2h_count": 0,
         "consensus_strength": "weak",
-        "market_model_gap": -25.51,
+        "market_model_gap": -16.31,
         "skip_reason": null
       },
       "sidesReversed": false,
@@ -2614,15 +2626,22 @@
       },
       "h2h": {
         "total": 5,
-        "homeWins": 3,
-        "awayWins": 2,
-        "lastDate": "15.12.26",
-        "lastScore": "100-107",
-        "effectiveTotal": 4.0,
-        "homeWinsEff": 2.5,
+        "homeWins": 4,
+        "awayWins": 1,
+        "lastDate": "17.12.26",
+        "lastScore": "115-102",
+        "effectiveTotal": 4.5,
+        "homeWinsEff": 3.0,
         "awayWinsEff": 1.5,
         "allStale": false,
         "meetings": [
+          {
+            "date": "2026-12-17",
+            "home": "Austin Toros Spurs",
+            "away": "Texas Legends",
+            "score": "115-102",
+            "winner": "Austin Toros Spurs"
+          },
           {
             "date": "2026-12-15",
             "home": "Austin Toros Spurs",
@@ -2650,19 +2669,12 @@
             "away": "Austin Toros Spurs",
             "score": "126-122",
             "winner": "Texas Legends"
-          },
-          {
-            "date": "2025-12-13",
-            "home": "Texas Legends",
-            "away": "Austin Toros Spurs",
-            "score": "132-138",
-            "winner": "Austin Toros Spurs"
           }
         ],
         "last": {
-          "date": "2026-12-15",
-          "score": "100-107",
-          "winner": "Texas Legends",
+          "date": "2026-12-17",
+          "score": "115-102",
+          "winner": "Austin Toros Spurs",
           "home": "Austin Toros Spurs",
           "away": "Texas Legends"
         },
@@ -2674,38 +2686,44 @@
           "record": "3-0-2",
           "even": false
         },
-        "line": "H2H: Austin Toros Spurs 3-0-2 (last: 2026-12-15 Austin Toros Spurs 100-107 Texas Legends)"
+        "line": "H2H: Austin Toros Spurs 3-0-2 (last: 2026-12-17 Austin Toros Spurs 115-102 Texas Legends)"
       },
       "form": {
         "home": [
-          "L",
           "W",
           "L",
           "W",
+          "L",
           "W"
         ],
         "away": [
-          "W",
-          "W",
-          "W",
           "L",
+          "W",
+          "W",
+          "W",
           "L"
         ],
         "homeAtHome": [
-          "L",
           "W",
+          "L",
           "W",
           "W",
           "W"
         ],
         "awayAtAway": [
+          "L",
           "W",
           "L",
           "L",
-          "W",
-          "L"
+          "W"
         ],
         "homeDated": [
+          {
+            "date": "17.12.26",
+            "result": "W",
+            "score": "115-102",
+            "event": "NBA G League (USA)"
+          },
           {
             "date": "15.12.26",
             "result": "L",
@@ -2729,15 +2747,15 @@
             "result": "W",
             "score": "90-99",
             "event": "NBA G League (USA)"
-          },
-          {
-            "date": "29.11.26",
-            "result": "W",
-            "score": "116-82",
-            "event": "NBA G League (USA)"
           }
         ],
         "awayDated": [
+          {
+            "date": "17.12.26",
+            "result": "L",
+            "score": "115-102",
+            "event": "NBA G League (USA)"
+          },
           {
             "date": "15.12.26",
             "result": "W",
@@ -2761,12 +2779,6 @@
             "result": "L",
             "score": "104-93",
             "event": "NBA G League (USA)"
-          },
-          {
-            "date": "06.12.26",
-            "result": "L",
-            "score": "98-92",
-            "event": "NBA G League (USA)"
           }
         ],
         "surface": null,
@@ -2775,64 +2787,64 @@
         "surfaceIsProxy": null,
         "source": null,
         "homeSeason": [
-          "L",
           "W",
           "L",
           "W",
+          "L",
           "W"
         ],
         "awaySeason": [
-          "W",
-          "W",
-          "W",
           "L",
+          "W",
+          "W",
+          "W",
           "L"
         ],
         "homeAtHomeSeason": [
-          "L",
           "W",
+          "L",
           "W",
           "W",
           "W"
         ],
         "awayAtAwaySeason": [
+          "L",
           "W",
           "L",
           "L",
-          "W",
-          "L"
+          "W"
         ],
         "homeSeasonMatches": 5,
         "awaySeasonMatches": 5,
         "homeSeasonStart": "2026-10-18",
         "awaySeasonStart": "2026-10-18",
         "homeClean": [
-          "L",
           "W",
           "L",
           "W",
+          "L",
           "W"
         ],
         "awayClean": [
-          "W",
-          "W",
-          "W",
           "L",
+          "W",
+          "W",
+          "W",
           "L"
         ],
         "homeAtHomeClean": [
-          "L",
           "W",
+          "L",
           "W",
           "W",
           "W"
         ],
         "awayAtAwayClean": [
+          "L",
           "W",
           "L",
           "L",
-          "W",
-          "L"
+          "W"
         ],
         "homeCup": [],
         "awayCup": [],
@@ -2885,13 +2897,13 @@
       },
       "scoring": {
         "pick": "1",
-        "prob": 60.6,
+        "prob": 61.8,
         "ev": null,
         "edge": null,
         "sources": 3,
         "components": {
           "forebet": 0.65,
-          "h2h": 0.625,
+          "h2h": 0.667,
           "form": 0.5
         }
       },
@@ -2929,7 +2941,7 @@
       "channelQualifies": false,
       "emailQualifies": false,
       "skipReasons": [
-        "brak_kursow"
+        "kurs_ponizej_progu"
       ],
       "forebet": {
         "prediction": "1",
@@ -2943,9 +2955,9 @@
         "gap": 30
       },
       "h2h": {
-        "total": 5,
-        "homeWins": 3,
-        "awayWins": 2,
+        "total": 0,
+        "homeWins": 0,
+        "awayWins": 0,
         "lastDate": "13.12.26",
         "lastScore": "105-62",
         "effectiveTotal": 5.0,
@@ -3004,7 +3016,7 @@
           "record": "0-0-0",
           "even": true
         },
-        "line": "H2H: Arizona Wildcats W 0-0-0 (even) (last: 2026-12-13 Arizona Wildcats K 105-62 Northern Arizona K)"
+        "line": "No previous meetings"
       },
       "form": {
         "home": [
@@ -3182,7 +3194,7 @@
       "earlySeason": false,
       "seasonFormConflict": false,
       "staleModel": false,
-      "marketGapPp": null,
+      "marketGapPp": -27.1,
       "predictionGradeRaw": null,
       "sofascore": {
         "found": null,
@@ -3195,11 +3207,11 @@
         "skipReason": null
       },
       "odds": {
-        "home": null,
+        "home": 1.03,
         "draw": null,
-        "away": null,
-        "source": null,
-        "bookmaker": null,
+        "away": 12.0,
+        "source": "livesport_bulk",
+        "bookmaker": "Livesport (bukm. 1149)",
         "note": "brak_kursow|sofascore_bez_kursow",
         "forebet": {
           "home": null,
@@ -3215,31 +3227,32 @@
       },
       "scoring": {
         "pick": "1",
-        "prob": 77.4,
-        "ev": null,
-        "edge": null,
-        "sources": 3,
+        "prob": 73.4,
+        "ev": -0.244,
+        "edge": -23.7,
+        "sources": 2,
         "components": {
           "forebet": 0.65,
           "h2h": 1.0,
-          "form": 0.733
+          "form": 0.733,
+          "odds": 0.971
         }
       },
       "predictionGrade": "D",
       "dataQuality": {
-        "sources_available": 2,
-        "quality_score": 0.55,
-        "h2h_available": true,
-        "h2h_neutral": false,
+        "sources_available": 1,
+        "quality_score": 0.65,
+        "h2h_available": false,
+        "h2h_neutral": true,
         "forebet_available": true,
         "sofascore_available": false,
         "gemini_available": false,
-        "odds_available": false,
-        "form_available": true,
-        "h2h_count": 5,
+        "odds_available": true,
+        "form_available": false,
+        "h2h_count": 0,
         "consensus_strength": "weak",
-        "market_model_gap": null,
-        "skip_reason": "no_odds"
+        "market_model_gap": -23.687,
+        "skip_reason": null
       },
       "sidesReversed": false,
       "oddsOrientationUnknown": false
@@ -3273,16 +3286,23 @@
         "gap": 8
       },
       "h2h": {
-        "total": 2,
+        "total": 3,
         "homeWins": 1,
-        "awayWins": 1,
-        "lastDate": "20.12.25",
-        "lastScore": "74-80",
-        "effectiveTotal": 1.0,
+        "awayWins": 2,
+        "lastDate": "17.12.26",
+        "lastScore": "74-83",
+        "effectiveTotal": 2.0,
         "homeWinsEff": 1.0,
-        "awayWinsEff": 0.0,
+        "awayWinsEff": 1.0,
         "allStale": false,
         "meetings": [
+          {
+            "date": "2026-12-17",
+            "home": "St. Louis Billikens K",
+            "away": "Ohio Bobcats K",
+            "score": "74-83",
+            "winner": "Ohio Bobcats K"
+          },
           {
             "date": "2025-12-20",
             "home": "Ohio Bobcats K",
@@ -3299,11 +3319,11 @@
           }
         ],
         "last": {
-          "date": "2025-12-20",
-          "score": "74-80",
-          "winner": "St. Louis Billikens K",
-          "home": "Ohio Bobcats K",
-          "away": "St. Louis Billikens K"
+          "date": "2026-12-17",
+          "score": "74-83",
+          "winner": "Ohio Bobcats K",
+          "home": "St. Louis Billikens K",
+          "away": "Ohio Bobcats K"
         },
         "edge": {
           "team": "even",
@@ -3313,38 +3333,44 @@
           "record": "0-0-0",
           "even": true
         },
-        "line": "H2H: St. Louis Billikens W 0-0-0 (even) (last: 2025-12-20 Ohio Bobcats K 74-80 St. Louis Billikens K)"
+        "line": "H2H: St. Louis Billikens W 0-0-0 (even) (last: 2026-12-17 St. Louis Billikens K 74-83 Ohio Bobcats K)"
       },
       "form": {
         "home": [
           "L",
-          "W",
+          "L",
           "W",
           "W",
           "W"
         ],
         "away": [
-          "L",
-          "L",
-          "L",
           "W",
+          "L",
+          "L",
+          "L",
           "W"
         ],
         "homeAtHome": [
-          "W",
-          "W",
           "L",
+          "W",
+          "W",
           "L",
           "L"
         ],
         "awayAtAway": [
+          "W",
           "L",
           "L",
           "W",
-          "L",
-          "W"
+          "L"
         ],
         "homeDated": [
+          {
+            "date": "17.12.26",
+            "result": "L",
+            "score": "74-83",
+            "event": "NCAA Kobiety (USA)"
+          },
           {
             "date": "13.12.26",
             "result": "L",
@@ -3368,15 +3394,15 @@
             "result": "W",
             "score": "77-64",
             "event": "NCAA Kobiety (USA)"
-          },
-          {
-            "date": "27.11.26",
-            "result": "W",
-            "score": "66-70",
-            "event": "NCAA Kobiety (USA)"
           }
         ],
         "awayDated": [
+          {
+            "date": "17.12.26",
+            "result": "W",
+            "score": "74-83",
+            "event": "NCAA Kobiety (USA)"
+          },
           {
             "date": "14.12.26",
             "result": "L",
@@ -3400,12 +3426,6 @@
             "result": "W",
             "score": "71-62",
             "event": "NCAA Kobiety (USA)"
-          },
-          {
-            "date": "19.11.26",
-            "result": "W",
-            "score": "74-76",
-            "event": "NCAA Kobiety (USA)"
           }
         ],
         "surface": null,
@@ -3415,26 +3435,27 @@
         "source": null,
         "homeSeason": [
           "L",
-          "W",
+          "L",
           "W",
           "W",
           "W"
         ],
         "awaySeason": [
-          "L",
-          "L",
-          "L",
           "W",
+          "L",
+          "L",
+          "L",
           "W"
         ],
         "homeAtHomeSeason": [
-          "W",
-          "W",
           "L",
+          "W",
+          "W",
           "L",
           "L"
         ],
         "awayAtAwaySeason": [
+          "W",
           "L",
           "L",
           "W"
@@ -3445,31 +3466,31 @@
         "awaySeasonStart": "2026-10-18",
         "homeClean": [
           "L",
-          "W",
+          "L",
           "W",
           "W",
           "W"
         ],
         "awayClean": [
-          "L",
-          "L",
-          "L",
           "W",
+          "L",
+          "L",
+          "L",
           "W"
         ],
         "homeAtHomeClean": [
-          "W",
-          "W",
           "L",
+          "W",
+          "W",
           "L",
           "L"
         ],
         "awayAtAwayClean": [
+          "W",
           "L",
           "L",
           "W",
-          "L",
-          "W"
+          "L"
         ],
         "homeCup": [],
         "awayCup": [],
@@ -3522,16 +3543,17 @@
       },
       "scoring": {
         "pick": "1",
-        "prob": 59.5,
+        "prob": 54.3,
         "ev": null,
         "edge": null,
-        "sources": 2,
+        "sources": 3,
         "components": {
           "forebet": 0.54,
-          "form": 0.7
+          "form": 0.6,
+          "h2h": 0.5
         }
       },
-      "predictionGrade": "D",
+      "predictionGrade": "F",
       "dataQuality": {
         "sources_available": 2,
         "quality_score": 0.5,
@@ -3542,7 +3564,7 @@
         "gemini_available": false,
         "odds_available": false,
         "form_available": true,
-        "h2h_count": 1,
+        "h2h_count": 2,
         "consensus_strength": "weak",
         "market_model_gap": null,
         "skip_reason": "no_odds"
@@ -3580,13 +3602,20 @@
         "total": 5,
         "homeWins": 4,
         "awayWins": 1,
-        "lastDate": "18.03.26",
-        "lastScore": "86-70",
-        "effectiveTotal": 2.0,
-        "homeWinsEff": 0.5,
+        "lastDate": "17.12.26",
+        "lastScore": "86-82",
+        "effectiveTotal": 3.0,
+        "homeWinsEff": 1.5,
         "awayWinsEff": 1.5,
         "allStale": false,
         "meetings": [
+          {
+            "date": "2026-12-17",
+            "home": "Penarol",
+            "away": "Boca Juniors",
+            "score": "86-82",
+            "winner": "Penarol"
+          },
           {
             "date": "2026-03-18",
             "home": "Boca Juniors",
@@ -3614,62 +3643,61 @@
             "away": "Penarol",
             "score": "83-81",
             "winner": "Boca Juniors"
-          },
-          {
-            "date": "2024-04-30",
-            "home": "Boca Juniors",
-            "away": "Penarol",
-            "score": "87-83",
-            "winner": "Boca Juniors"
           }
         ],
         "last": {
-          "date": "2026-03-18",
-          "score": "86-70",
-          "winner": "Boca Juniors",
-          "home": "Boca Juniors",
-          "away": "Penarol"
+          "date": "2026-12-17",
+          "score": "86-82",
+          "winner": "Penarol",
+          "home": "Penarol",
+          "away": "Boca Juniors"
         },
         "edge": {
           "team": "Boca Juniors",
-          "wins": 1,
+          "wins": 2,
           "draws": 0,
-          "losses": 4,
-          "record": "1-0-4",
+          "losses": 3,
+          "record": "2-0-3",
           "even": false
         },
-        "line": "H2H: Boca Juniors 4-0-1 (last: 2026-03-18 Boca Juniors 86-70 Penarol)"
+        "line": "H2H: Boca Juniors 3-0-2 (last: 2026-12-17 Penarol 86-82 Boca Juniors)"
       },
       "form": {
         "home": [
+          "W",
           "L",
           "W",
+          "W",
+          "W"
+        ],
+        "away": [
+          "L",
+          "W",
+          "L",
+          "L",
+          "D"
+        ],
+        "homeAtHome": [
+          "W",
+          "L",
           "W",
           "W",
           "L"
         ],
-        "away": [
-          "W",
-          "L",
-          "L",
-          "D",
-          "W"
-        ],
-        "homeAtHome": [
-          "L",
-          "W",
-          "W",
-          "L",
-          "W"
-        ],
         "awayAtAway": [
+          "L",
           "W",
           "L",
           "D",
-          "W",
           "W"
         ],
         "homeDated": [
+          {
+            "date": "17.12.26",
+            "result": "W",
+            "score": "86-82",
+            "event": "Liga A (Argentyna)"
+          },
           {
             "date": "14.12.26",
             "result": "L",
@@ -3693,15 +3721,15 @@
             "result": "W",
             "score": "74-87",
             "event": "Liga A (Argentyna)"
-          },
-          {
-            "date": "31.10.26",
-            "result": "L",
-            "score": "78-73",
-            "event": "Liga A (Argentyna)"
           }
         ],
         "awayDated": [
+          {
+            "date": "17.12.26",
+            "result": "L",
+            "score": "86-82",
+            "event": "Liga A (Argentyna)"
+          },
           {
             "date": "12.12.26",
             "result": "W",
@@ -3725,12 +3753,6 @@
             "result": "D",
             "score": "90-92",
             "event": "Liga Ameryki Południowej (Ameryka Południowa)"
-          },
-          {
-            "date": "13.11.26",
-            "result": "W",
-            "score": "74-76",
-            "event": "Liga Ameryki Południowej (Ameryka Południowa)"
           }
         ],
         "surface": null,
@@ -3739,28 +3761,29 @@
         "surfaceIsProxy": null,
         "source": null,
         "homeSeason": [
-          "L",
-          "W",
-          "W",
-          "W",
-          "L"
-        ],
-        "awaySeason": [
           "W",
           "L",
-          "L",
-          "D",
+          "W",
+          "W",
           "W"
         ],
+        "awaySeason": [
+          "L",
+          "W",
+          "L",
+          "L",
+          "D"
+        ],
         "homeAtHomeSeason": [
+          "W",
           "L",
           "W"
         ],
         "awayAtAwaySeason": [
+          "L",
           "W",
           "L",
           "D",
-          "W",
           "W"
         ],
         "homeSeasonMatches": 5,
@@ -3768,31 +3791,31 @@
         "homeSeasonStart": "2026-10-18",
         "awaySeasonStart": "2026-10-18",
         "homeClean": [
+          "W",
           "L",
           "W",
+          "W",
+          "W"
+        ],
+        "awayClean": [
+          "L",
+          "W",
+          "L",
+          "L",
+          "D"
+        ],
+        "homeAtHomeClean": [
+          "W",
+          "L",
           "W",
           "W",
           "L"
         ],
-        "awayClean": [
-          "W",
-          "L",
-          "L",
-          "D",
-          "W"
-        ],
-        "homeAtHomeClean": [
-          "L",
-          "W",
-          "W",
-          "L",
-          "W"
-        ],
         "awayAtAwayClean": [
+          "L",
           "W",
           "L",
           "D",
-          "W",
           "W"
         ],
         "homeCup": [],
@@ -3818,7 +3841,7 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 329,
+        "votes": 345,
         "homeProb": 32,
         "awayProb": 68,
         "url": "https://www.sofascore.com/basketball/match/17388330",
@@ -3847,32 +3870,32 @@
       },
       "scoring": {
         "pick": "1",
-        "prob": 44.2,
-        "ev": -0.205,
-        "edge": -11.4,
+        "prob": 53.3,
+        "ev": -0.041,
+        "edge": -2.3,
         "sources": 5,
         "components": {
           "forebet": 0.51,
-          "h2h": 0.25,
-          "form": 0.567,
+          "h2h": 0.5,
+          "form": 0.767,
           "sofascore": 0.32,
           "odds": 0.556
         }
       },
-      "predictionGrade": "C",
+      "predictionGrade": "D",
       "dataQuality": {
-        "sources_available": 4,
-        "quality_score": 1.0,
+        "sources_available": 3,
+        "quality_score": 0.95,
         "h2h_available": true,
         "h2h_neutral": false,
         "forebet_available": true,
         "sofascore_available": true,
-        "gemini_available": true,
+        "gemini_available": false,
         "odds_available": true,
         "form_available": true,
-        "h2h_count": 2,
+        "h2h_count": 3,
         "consensus_strength": "weak",
-        "market_model_gap": -11.356,
+        "market_model_gap": -2.256,
         "skip_reason": null
       },
       "sidesReversed": false,
@@ -3887,7 +3910,7 @@
       "league": "NCAA",
       "country": null,
       "source": "forebet",
-      "matchUrl": null,
+      "matchUrl": "https://www.livesport.com/pl/mecz/koszykowka/san-francisco-CCc1NBP2/texas-state-ns68nPHi/?mid=hKXsbah4",
       "forebetUrl": "https://www.forebet.com/en/basketball/matches/ncaa/texas-state-san-francisco/312779",
       "qualifies": false,
       "channelQualifies": false,
@@ -3907,59 +3930,224 @@
         "gap": 46
       },
       "h2h": {
-        "total": 0,
+        "total": 2,
         "homeWins": 0,
-        "awayWins": 0,
-        "lastDate": null,
-        "lastScore": null,
-        "effectiveTotal": null,
-        "homeWinsEff": null,
-        "awayWinsEff": null,
-        "allStale": null,
-        "meetings": [],
-        "last": null,
-        "edge": null,
-        "line": "No previous meetings"
+        "awayWins": 2,
+        "lastDate": "17.12.26",
+        "lastScore": "52-64",
+        "effectiveTotal": 1.0,
+        "homeWinsEff": 0.0,
+        "awayWinsEff": 1.0,
+        "allStale": false,
+        "meetings": [
+          {
+            "date": "2026-12-17",
+            "home": "Texas State",
+            "away": "San Francisco",
+            "score": "52-64",
+            "winner": "San Francisco"
+          },
+          {
+            "date": "2008-11-16",
+            "home": "Texas State",
+            "away": "San Francisco",
+            "score": "74-88",
+            "winner": "San Francisco"
+          }
+        ],
+        "last": {
+          "date": "2026-12-17",
+          "score": "52-64",
+          "winner": "San Francisco",
+          "home": "Texas State",
+          "away": "San Francisco"
+        },
+        "edge": {
+          "team": "San Francisco",
+          "wins": 0,
+          "draws": 0,
+          "losses": 2,
+          "record": "0-0-2",
+          "even": false
+        },
+        "line": "H2H: San Francisco 2-0-0 (last: 2026-12-17 Texas State 52-64 San Francisco)"
       },
       "form": {
-        "home": [],
-        "away": [],
-        "homeAtHome": [],
-        "awayAtAway": [],
-        "homeDated": [],
-        "awayDated": [],
+        "home": [
+          "L",
+          "W",
+          "W",
+          "L",
+          "W"
+        ],
+        "away": [
+          "W",
+          "W",
+          "W",
+          "W",
+          "L"
+        ],
+        "homeAtHome": [
+          "L",
+          "W",
+          "W",
+          "W",
+          "W"
+        ],
+        "awayAtAway": [
+          "W",
+          "W",
+          "L",
+          "L",
+          "L"
+        ],
+        "homeDated": [
+          {
+            "date": "17.12.26",
+            "result": "L",
+            "score": "52-64",
+            "event": "NCAA (USA)"
+          },
+          {
+            "date": "13.12.26",
+            "result": "W",
+            "score": "73-83",
+            "event": "NCAA (USA)"
+          },
+          {
+            "date": "09.12.26",
+            "result": "W",
+            "score": "57-51",
+            "event": "NCAA (USA)"
+          },
+          {
+            "date": "05.12.26",
+            "result": "L",
+            "score": "73-51",
+            "event": "NCAA (USA)"
+          },
+          {
+            "date": "03.12.26",
+            "result": "W",
+            "score": "82-54",
+            "event": "NCAA (USA)"
+          }
+        ],
+        "awayDated": [
+          {
+            "date": "17.12.26",
+            "result": "W",
+            "score": "52-64",
+            "event": "NCAA (USA)"
+          },
+          {
+            "date": "12.12.26",
+            "result": "W",
+            "score": "52-64",
+            "event": "NCAA (USA)"
+          },
+          {
+            "date": "09.12.26",
+            "result": "W",
+            "score": "111-50",
+            "event": "NCAA (USA)"
+          },
+          {
+            "date": "06.12.26",
+            "result": "W",
+            "score": "79-58",
+            "event": "NCAA (USA)"
+          },
+          {
+            "date": "03.12.26",
+            "result": "L",
+            "score": "58-75",
+            "event": "NCAA (USA)"
+          }
+        ],
         "surface": null,
         "homeSurface": null,
         "awaySurface": null,
         "surfaceIsProxy": null,
         "source": null,
-        "homeSeason": null,
-        "awaySeason": null,
-        "homeAtHomeSeason": null,
-        "awayAtAwaySeason": null,
-        "homeSeasonMatches": null,
-        "awaySeasonMatches": null,
-        "homeSeasonStart": null,
-        "awaySeasonStart": null,
-        "homeClean": [],
-        "awayClean": [],
-        "homeAtHomeClean": [],
-        "awayAtAwayClean": [],
+        "homeSeason": [
+          "L",
+          "W",
+          "W",
+          "L",
+          "W"
+        ],
+        "awaySeason": [
+          "W",
+          "W",
+          "W",
+          "W",
+          "L"
+        ],
+        "homeAtHomeSeason": [
+          "L",
+          "W",
+          "W",
+          "W",
+          "W"
+        ],
+        "awayAtAwaySeason": [
+          "W",
+          "W",
+          "L",
+          "L"
+        ],
+        "homeSeasonMatches": 5,
+        "awaySeasonMatches": 5,
+        "homeSeasonStart": "2026-10-18",
+        "awaySeasonStart": "2026-10-18",
+        "homeClean": [
+          "L",
+          "W",
+          "W",
+          "L",
+          "W"
+        ],
+        "awayClean": [
+          "W",
+          "W",
+          "W",
+          "W",
+          "L"
+        ],
+        "homeAtHomeClean": [
+          "L",
+          "W",
+          "W",
+          "W",
+          "W"
+        ],
+        "awayAtAwayClean": [
+          "W",
+          "W",
+          "L",
+          "L",
+          "L"
+        ],
         "homeCup": [],
         "awayCup": [],
         "homeCupCompetitions": [],
         "awayCupCompetitions": [],
-        "homeCompetitions": [],
-        "awayCompetitions": [],
+        "homeCompetitions": [
+          "NCAA (USA)"
+        ],
+        "awayCompetitions": [
+          "NCAA (USA)"
+        ],
         "friendliesExcluded": 0
       },
       "category": null,
       "nationalFriendly": false,
-      "seasonMatchCount": null,
+      "seasonMatchCount": 5,
       "earlySeason": false,
       "seasonFormConflict": false,
       "staleModel": false,
-      "marketGapPp": -3.9,
+      "marketGapPp": -4.9,
       "predictionGradeRaw": null,
       "sofascore": {
         "found": null,
@@ -3972,9 +4160,9 @@
         "skipReason": null
       },
       "odds": {
-        "home": 1.253,
+        "home": 1.25,
         "draw": null,
-        "away": 4.17,
+        "away": 4.4,
         "source": "pinnacle",
         "bookmaker": "Pinnacle",
         "note": null,
@@ -3992,29 +4180,30 @@
       },
       "scoring": {
         "pick": "1",
-        "prob": 74.8,
-        "ev": -0.063,
-        "edge": -5.0,
-        "sources": 2,
+        "prob": 65.0,
+        "ev": -0.187,
+        "edge": -15.0,
+        "sources": 3,
         "components": {
           "forebet": 0.73,
-          "odds": 0.798
+          "odds": 0.8,
+          "form": 0.4
         }
       },
-      "predictionGrade": "D",
+      "predictionGrade": "C",
       "dataQuality": {
-        "sources_available": 1,
-        "quality_score": 0.65,
-        "h2h_available": false,
-        "h2h_neutral": true,
+        "sources_available": 2,
+        "quality_score": 0.75,
+        "h2h_available": true,
+        "h2h_neutral": false,
         "forebet_available": true,
         "sofascore_available": false,
         "gemini_available": false,
         "odds_available": true,
-        "form_available": false,
-        "h2h_count": 0,
+        "form_available": true,
+        "h2h_count": 1,
         "consensus_strength": "weak",
-        "market_model_gap": -5.008,
+        "market_model_gap": -15.0,
         "skip_reason": null
       },
       "sidesReversed": false,
@@ -4035,7 +4224,7 @@
       "channelQualifies": false,
       "emailQualifies": false,
       "skipReasons": [
-        "kurs_faworyta_2.31>1.65"
+        "kurs_faworyta_2.38>1.61"
       ],
       "forebet": {
         "prediction": "1",
@@ -4101,7 +4290,7 @@
       "earlySeason": false,
       "seasonFormConflict": false,
       "staleModel": false,
-      "marketGapPp": 9.3,
+      "marketGapPp": 10.6,
       "predictionGradeRaw": null,
       "sofascore": {
         "found": null,
@@ -4114,11 +4303,11 @@
         "skipReason": null
       },
       "odds": {
-        "home": 2.31,
+        "home": 2.38,
         "draw": null,
-        "away": 1.649,
-        "source": "pinnacle",
-        "bookmaker": "Pinnacle",
+        "away": 1.61,
+        "source": "livesport_bulk",
+        "bookmaker": "Livesport (bukm. 549)",
         "note": null,
         "forebet": {
           "home": 123.0,
@@ -4134,13 +4323,13 @@
       },
       "scoring": {
         "pick": "1",
-        "prob": 49.0,
-        "ev": 0.132,
-        "edge": 5.7,
+        "prob": 48.7,
+        "ev": 0.158,
+        "edge": 6.6,
         "sources": 2,
         "components": {
           "forebet": 0.51,
-          "odds": 0.433
+          "odds": 0.42
         }
       },
       "predictionGrade": "D",
@@ -4156,7 +4345,7 @@
         "form_available": false,
         "h2h_count": 0,
         "consensus_strength": "weak",
-        "market_model_gap": 5.71,
+        "market_model_gap": 6.683,
         "skip_reason": null
       },
       "sidesReversed": false,
@@ -4243,7 +4432,7 @@
       "earlySeason": false,
       "seasonFormConflict": false,
       "staleModel": false,
-      "marketGapPp": -18.7,
+      "marketGapPp": -20.0,
       "predictionGradeRaw": null,
       "sofascore": {
         "found": null,
@@ -4256,11 +4445,11 @@
         "skipReason": null
       },
       "odds": {
-        "home": 1.111,
+        "home": 1.09,
         "draw": null,
-        "away": 7.23,
-        "source": "pinnacle",
-        "bookmaker": "Pinnacle",
+        "away": 8.0,
+        "source": "livesport_bulk",
+        "bookmaker": "Livesport (bukm. 549)",
         "note": null,
         "forebet": {
           "home": null,
@@ -4276,13 +4465,13 @@
       },
       "scoring": {
         "pick": "1",
-        "prob": 73.7,
-        "ev": -0.181,
-        "edge": -16.3,
+        "prob": 74.2,
+        "ev": -0.191,
+        "edge": -17.5,
         "sources": 2,
         "components": {
           "forebet": 0.68,
-          "odds": 0.9
+          "odds": 0.917
         }
       },
       "predictionGrade": "D",
@@ -4298,7 +4487,7 @@
         "form_available": false,
         "h2h_count": 0,
         "consensus_strength": "weak",
-        "market_model_gap": -16.309,
+        "market_model_gap": -17.543,
         "skip_reason": null
       },
       "sidesReversed": false,
@@ -4333,8 +4522,8 @@
         "gap": 48
       },
       "h2h": {
-        "total": 1,
-        "homeWins": 1,
+        "total": 0,
+        "homeWins": 0,
         "awayWins": 0,
         "lastDate": "14.12.25",
         "lastScore": "89-53",
@@ -4366,7 +4555,7 @@
           "record": "1-0-0",
           "even": false
         },
-        "line": "H2H: Minnesota 1-0-0 (last: 2025-12-14 Minnesota 89-53 Texas Southern)"
+        "line": "No previous meetings"
       },
       "form": {
         "home": [
@@ -4544,7 +4733,7 @@
       "earlySeason": false,
       "seasonFormConflict": false,
       "staleModel": false,
-      "marketGapPp": null,
+      "marketGapPp": -22.3,
       "predictionGradeRaw": null,
       "sofascore": {
         "found": null,
@@ -4557,11 +4746,11 @@
         "skipReason": null
       },
       "odds": {
-        "home": 1.0,
+        "home": 1.01,
         "draw": null,
-        "away": 19.0,
-        "source": "pinnacle",
-        "bookmaker": "Pinnacle",
+        "away": 26.0,
+        "source": "livesport_bulk",
+        "bookmaker": "Livesport (bukm. 549)",
         "note": null,
         "forebet": {
           "home": null,
@@ -4577,30 +4766,31 @@
       },
       "scoring": {
         "pick": "1",
-        "prob": 70.3,
-        "ev": -0.297,
-        "edge": 70.3,
+        "prob": 80.5,
+        "ev": -0.187,
+        "edge": -18.5,
         "sources": 2,
         "components": {
           "forebet": 0.74,
-          "form": 0.633
+          "form": 0.633,
+          "odds": 0.99
         }
       },
-      "predictionGrade": "D",
+      "predictionGrade": "C",
       "dataQuality": {
-        "sources_available": 2,
-        "quality_score": 0.5,
+        "sources_available": 1,
+        "quality_score": 0.65,
         "h2h_available": false,
         "h2h_neutral": true,
         "forebet_available": true,
         "sofascore_available": false,
         "gemini_available": false,
-        "odds_available": false,
-        "form_available": true,
+        "odds_available": true,
+        "form_available": false,
         "h2h_count": 0,
         "consensus_strength": "weak",
-        "market_model_gap": null,
-        "skip_reason": "no_odds"
+        "market_model_gap": -18.51,
+        "skip_reason": null
       },
       "sidesReversed": false,
       "oddsOrientationUnknown": false
@@ -4621,7 +4811,7 @@
       "emailQualifies": false,
       "skipReasons": [
         "kurs_ponizej_progu",
-        "kurs_faworyta_6.17>1.14"
+        "kurs_faworyta_6.00>1.14"
       ],
       "forebet": {
         "prediction": "2",
@@ -4687,7 +4877,7 @@
       "earlySeason": false,
       "seasonFormConflict": false,
       "staleModel": true,
-      "marketGapPp": 47.4,
+      "marketGapPp": 47.0,
       "predictionGradeRaw": null,
       "sofascore": {
         "found": null,
@@ -4700,11 +4890,11 @@
         "skipReason": null
       },
       "odds": {
-        "home": 1.141,
+        "home": 1.14,
         "draw": null,
-        "away": 6.17,
-        "source": "pinnacle",
-        "bookmaker": "Pinnacle",
+        "away": 6.0,
+        "source": "livesport_bulk",
+        "bookmaker": "Livesport (bukm. 549)",
         "note": null,
         "forebet": {
           "home": 588.0,
@@ -4720,13 +4910,13 @@
       },
       "scoring": {
         "pick": "2",
-        "prob": 50.8,
-        "ev": 2.134,
-        "edge": 34.6,
+        "prob": 50.9,
+        "ev": 2.055,
+        "edge": 34.2,
         "sources": 2,
         "components": {
           "forebet": 0.63,
-          "odds": 0.162
+          "odds": 0.167
         }
       },
       "predictionGrade": "F",
@@ -4742,7 +4932,7 @@
         "form_available": false,
         "h2h_count": 0,
         "consensus_strength": "none",
-        "market_model_gap": -36.842,
+        "market_model_gap": -36.819,
         "skip_reason": null
       },
       "sidesReversed": false,
@@ -4829,7 +5019,7 @@
       "earlySeason": false,
       "seasonFormConflict": false,
       "staleModel": false,
-      "marketGapPp": -12.1,
+      "marketGapPp": -12.3,
       "predictionGradeRaw": null,
       "sofascore": {
         "found": null,
@@ -4842,11 +5032,11 @@
         "skipReason": null
       },
       "odds": {
-        "home": 1.057,
+        "home": 1.05,
         "draw": null,
-        "away": 10.8,
-        "source": "pinnacle",
-        "bookmaker": "Pinnacle",
+        "away": 11.0,
+        "source": "livesport_bulk",
+        "bookmaker": "Livesport (bukm. 549)",
         "note": null,
         "forebet": {
           "home": null,
@@ -4862,13 +5052,13 @@
       },
       "scoring": {
         "pick": "1",
-        "prob": 83.1,
-        "ev": -0.122,
-        "edge": -11.5,
+        "prob": 83.2,
+        "ev": -0.126,
+        "edge": -12.0,
         "sources": 2,
         "components": {
           "forebet": 0.79,
-          "odds": 0.946
+          "odds": 0.952
         }
       },
       "predictionGrade": "C",
@@ -4884,7 +5074,7 @@
         "form_available": false,
         "h2h_count": 0,
         "consensus_strength": "weak",
-        "market_model_gap": -11.507,
+        "market_model_gap": -12.038,
         "skip_reason": null
       },
       "sidesReversed": false,
@@ -4917,16 +5107,23 @@
         "gap": 44
       },
       "h2h": {
-        "total": 1,
+        "total": 2,
         "homeWins": 1,
-        "awayWins": 0,
-        "lastDate": "06.11.25",
-        "lastScore": "64-51",
-        "effectiveTotal": 0.5,
+        "awayWins": 1,
+        "lastDate": "17.12.26",
+        "lastScore": "70-72",
+        "effectiveTotal": 1.5,
         "homeWinsEff": 0.0,
-        "awayWinsEff": 0.5,
+        "awayWinsEff": 1.5,
         "allStale": false,
         "meetings": [
+          {
+            "date": "2026-12-17",
+            "home": "Washington State K",
+            "away": "UNLV Lady Rebels K",
+            "score": "70-72",
+            "winner": "UNLV Lady Rebels K"
+          },
           {
             "date": "2025-11-06",
             "home": "UNLV Lady Rebels K",
@@ -4936,11 +5133,11 @@
           }
         ],
         "last": {
-          "date": "2025-11-06",
-          "score": "64-51",
+          "date": "2026-12-17",
+          "score": "70-72",
           "winner": "UNLV Lady Rebels K",
-          "home": "UNLV Lady Rebels K",
-          "away": "Washington State K"
+          "home": "Washington State K",
+          "away": "UNLV Lady Rebels K"
         },
         "edge": {
           "team": "even",
@@ -4950,38 +5147,44 @@
           "record": "0-0-0",
           "even": true
         },
-        "line": "H2H: Washington State W 0-0-0 (even) (last: 2025-11-06 UNLV Lady Rebels K 64-51 Washington State K)"
+        "line": "H2H: Washington State W 0-0-0 (even) (last: 2026-12-17 Washington State K 70-72 UNLV Lady Rebels K)"
       },
       "form": {
         "home": [
-          "W",
           "L",
-          "L",
-          "W",
-          "L"
-        ],
-        "away": [
-          "W",
           "W",
           "L",
           "L",
           "W"
         ],
+        "away": [
+          "W",
+          "W",
+          "W",
+          "L",
+          "L"
+        ],
         "homeAtHome": [
           "L",
           "L",
-          "W",
           "L",
+          "W",
           "L"
         ],
         "awayAtAway": [
           "W",
-          "L",
           "W",
           "L",
+          "W",
           "L"
         ],
         "homeDated": [
+          {
+            "date": "17.12.26",
+            "result": "L",
+            "score": "70-72",
+            "event": "NCAA Kobiety (USA)"
+          },
           {
             "date": "13.12.26",
             "result": "W",
@@ -5005,15 +5208,15 @@
             "result": "W",
             "score": "68-64",
             "event": "NCAA Kobiety (USA)"
-          },
-          {
-            "date": "02.12.26",
-            "result": "L",
-            "score": "57-56",
-            "event": "NCAA Kobiety (USA)"
           }
         ],
         "awayDated": [
+          {
+            "date": "17.12.26",
+            "result": "W",
+            "score": "70-72",
+            "event": "NCAA Kobiety (USA)"
+          },
           {
             "date": "13.12.26",
             "result": "W",
@@ -5037,12 +5240,6 @@
             "result": "L",
             "score": "54-72",
             "event": "NCAA Kobiety (USA)"
-          },
-          {
-            "date": "25.11.26",
-            "result": "W",
-            "score": "75-67",
-            "event": "NCAA Kobiety (USA)"
           }
         ],
         "surface": null,
@@ -5051,27 +5248,28 @@
         "surfaceIsProxy": null,
         "source": null,
         "homeSeason": [
-          "W",
           "L",
-          "L",
-          "W",
-          "L"
-        ],
-        "awaySeason": [
-          "W",
           "W",
           "L",
           "L",
           "W"
         ],
-        "homeAtHomeSeason": [
-          "L",
-          "L",
+        "awaySeason": [
+          "W",
+          "W",
           "W",
           "L",
           "L"
         ],
+        "homeAtHomeSeason": [
+          "L",
+          "L",
+          "L",
+          "W",
+          "L"
+        ],
         "awayAtAwaySeason": [
+          "W",
           "W",
           "L"
         ],
@@ -5080,31 +5278,31 @@
         "homeSeasonStart": "2026-10-18",
         "awaySeasonStart": "2026-10-18",
         "homeClean": [
-          "W",
           "L",
-          "L",
-          "W",
-          "L"
-        ],
-        "awayClean": [
-          "W",
           "W",
           "L",
           "L",
           "W"
         ],
-        "homeAtHomeClean": [
-          "L",
-          "L",
+        "awayClean": [
+          "W",
+          "W",
           "W",
           "L",
           "L"
         ],
+        "homeAtHomeClean": [
+          "L",
+          "L",
+          "L",
+          "W",
+          "L"
+        ],
         "awayAtAwayClean": [
           "W",
-          "L",
           "W",
           "L",
+          "W",
           "L"
         ],
         "homeCup": [],
@@ -5125,22 +5323,22 @@
       "earlySeason": false,
       "seasonFormConflict": false,
       "staleModel": false,
-      "marketGapPp": 5.3,
+      "marketGapPp": 3.1,
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 53,
-        "homeProb": 17,
-        "awayProb": 83,
+        "votes": 65,
+        "homeProb": 22,
+        "awayProb": 78,
         "url": "https://www.sofascore.com/basketball/match/16716062",
         "orientation": "direct",
         "unavailable": false,
         "skipReason": null
       },
       "odds": {
-        "home": 2.9,
+        "home": 3.1,
         "draw": null,
-        "away": 1.45,
+        "away": 1.4,
         "source": "pinnacle",
         "bookmaker": "Pinnacle",
         "note": null,
@@ -5158,31 +5356,32 @@
       },
       "scoring": {
         "pick": "2",
-        "prob": 70.7,
-        "ev": 0.026,
-        "edge": 1.8,
-        "sources": 4,
+        "prob": 76.8,
+        "ev": 0.075,
+        "edge": 5.3,
+        "sources": 5,
         "components": {
           "forebet": 0.72,
           "form": 0.6,
-          "sofascore": 0.83,
-          "odds": 0.69
+          "sofascore": 0.78,
+          "odds": 0.714,
+          "h2h": 1.0
         }
       },
       "predictionGrade": "B",
       "dataQuality": {
         "sources_available": 3,
         "quality_score": 0.9,
-        "h2h_available": false,
-        "h2h_neutral": true,
+        "h2h_available": true,
+        "h2h_neutral": false,
         "forebet_available": true,
         "sofascore_available": true,
         "gemini_available": false,
         "odds_available": true,
         "form_available": true,
-        "h2h_count": 0,
+        "h2h_count": 1,
         "consensus_strength": "none",
-        "market_model_gap": 36.217,
+        "market_model_gap": 44.542,
         "skip_reason": null
       },
       "sidesReversed": false,
@@ -5269,7 +5468,7 @@
       "earlySeason": false,
       "seasonFormConflict": false,
       "staleModel": false,
-      "marketGapPp": -36.3,
+      "marketGapPp": -24.5,
       "predictionGradeRaw": null,
       "sofascore": {
         "found": null,
@@ -5282,11 +5481,11 @@
         "skipReason": null
       },
       "odds": {
-        "home": 1.06,
+        "home": 1.226,
         "draw": null,
-        "away": 9.9,
-        "source": "livesport_bulk",
-        "bookmaker": "Livesport (bukm. 1149)",
+        "away": 4.48,
+        "source": "pinnacle",
+        "bookmaker": "Pinnacle",
         "note": null,
         "forebet": {
           "home": null,
@@ -5302,13 +5501,13 @@
       },
       "scoring": {
         "pick": "1",
-        "prob": 64.5,
-        "ev": -0.316,
-        "edge": -29.8,
+        "prob": 61.2,
+        "ev": -0.25,
+        "edge": -20.4,
         "sources": 2,
         "components": {
           "forebet": 0.54,
-          "odds": 0.943
+          "odds": 0.816
         }
       },
       "predictionGrade": "D",
@@ -5324,7 +5523,7 @@
         "form_available": false,
         "h2h_count": 0,
         "consensus_strength": "weak",
-        "market_model_gap": -29.84,
+        "market_model_gap": -20.366,
         "skip_reason": null
       },
       "sidesReversed": false,
@@ -5359,16 +5558,23 @@
         "gap": 84
       },
       "h2h": {
-        "total": 2,
-        "homeWins": 2,
+        "total": 3,
+        "homeWins": 3,
         "awayWins": 0,
-        "lastDate": "13.12.25",
-        "lastScore": "80-73",
-        "effectiveTotal": 0.5,
-        "homeWinsEff": 0.0,
+        "lastDate": "17.12.26",
+        "lastScore": "78-64",
+        "effectiveTotal": 1.5,
+        "homeWinsEff": 1.0,
         "awayWinsEff": 0.5,
         "allStale": false,
         "meetings": [
+          {
+            "date": "2026-12-17",
+            "home": "Idaho Vandals K",
+            "away": "Utah State K",
+            "score": "78-64",
+            "winner": "Idaho Vandals K"
+          },
           {
             "date": "2025-12-13",
             "home": "Utah State K",
@@ -5385,11 +5591,11 @@
           }
         ],
         "last": {
-          "date": "2025-12-13",
-          "score": "80-73",
-          "winner": "Utah State K",
-          "home": "Utah State K",
-          "away": "Idaho Vandals K"
+          "date": "2026-12-17",
+          "score": "78-64",
+          "winner": "Idaho Vandals K",
+          "home": "Idaho Vandals K",
+          "away": "Utah State K"
         },
         "edge": {
           "team": "even",
@@ -5399,7 +5605,7 @@
           "record": "0-0-0",
           "even": true
         },
-        "line": "H2H: Idaho Vandals W 0-0-0 (even) (last: 2025-12-13 Utah State K 80-73 Idaho Vandals K)"
+        "line": "H2H: Idaho Vandals W 0-0-0 (even) (last: 2026-12-17 Idaho Vandals K 78-64 Utah State K)"
       },
       "form": {
         "home": [
@@ -5432,6 +5638,12 @@
         ],
         "homeDated": [
           {
+            "date": "17.12.26",
+            "result": "W",
+            "score": "78-64",
+            "event": "NCAA Kobiety (USA)"
+          },
+          {
             "date": "12.12.26",
             "result": "W",
             "score": "64-70",
@@ -5454,15 +5666,15 @@
             "result": "W",
             "score": "74-60",
             "event": "NCAA Kobiety (USA)"
-          },
-          {
-            "date": "28.11.26",
-            "result": "W",
-            "score": "88-50",
-            "event": "NCAA Kobiety (USA)"
           }
         ],
         "awayDated": [
+          {
+            "date": "17.12.26",
+            "result": "L",
+            "score": "78-64",
+            "event": "NCAA Kobiety (USA)"
+          },
           {
             "date": "12.12.26",
             "result": "L",
@@ -5485,12 +5697,6 @@
             "date": "02.12.26",
             "result": "L",
             "score": "76-53",
-            "event": "NCAA Kobiety (USA)"
-          },
-          {
-            "date": "29.11.26",
-            "result": "L",
-            "score": "74-62",
             "event": "NCAA Kobiety (USA)"
           }
         ],
@@ -5610,27 +5816,28 @@
       },
       "scoring": {
         "pick": "1",
-        "prob": 94.8,
+        "prob": 86.4,
         "ev": null,
         "edge": null,
-        "sources": 2,
+        "sources": 3,
         "components": {
           "forebet": 0.92,
-          "form": 1.0
+          "form": 1.0,
+          "h2h": 0.667
         }
       },
       "predictionGrade": "D",
       "dataQuality": {
         "sources_available": 2,
         "quality_score": 0.5,
-        "h2h_available": false,
-        "h2h_neutral": true,
+        "h2h_available": true,
+        "h2h_neutral": false,
         "forebet_available": true,
         "sofascore_available": false,
         "gemini_available": false,
         "odds_available": false,
         "form_available": true,
-        "h2h_count": 0,
+        "h2h_count": 1,
         "consensus_strength": "weak",
         "market_model_gap": null,
         "skip_reason": "no_odds"
@@ -5667,16 +5874,23 @@
         "gap": 68
       },
       "h2h": {
-        "total": 4,
-        "homeWins": 4,
+        "total": 5,
+        "homeWins": 5,
         "awayWins": 0,
-        "lastDate": "10.12.25",
-        "lastScore": "95-59",
-        "effectiveTotal": 0.5,
-        "homeWinsEff": 0.5,
+        "lastDate": "17.12.26",
+        "lastScore": "71-40",
+        "effectiveTotal": 1.5,
+        "homeWinsEff": 1.5,
         "awayWinsEff": 0.0,
         "allStale": false,
         "meetings": [
+          {
+            "date": "2026-12-17",
+            "home": "Denver",
+            "away": "Colorado Christian",
+            "score": "71-40",
+            "winner": "Denver"
+          },
           {
             "date": "2025-12-10",
             "home": "Denver",
@@ -5707,29 +5921,29 @@
           }
         ],
         "last": {
-          "date": "2025-12-10",
-          "score": "95-59",
+          "date": "2026-12-17",
+          "score": "71-40",
           "winner": "Denver",
           "home": "Denver",
           "away": "Colorado Christian"
         },
         "edge": {
           "team": "Denver",
-          "wins": 4,
+          "wins": 5,
           "draws": 0,
           "losses": 0,
-          "record": "4-0-0",
+          "record": "5-0-0",
           "even": false
         },
-        "line": "H2H: Denver 4-0-0 (last: 2025-12-10 Denver 95-59 Colorado Christian)"
+        "line": "H2H: Denver 5-0-0 (last: 2026-12-17 Denver 71-40 Colorado Christian)"
       },
       "form": {
         "home": [
-          "L",
           "W",
           "L",
           "W",
-          "L"
+          "L",
+          "W"
         ],
         "away": [
           "L",
@@ -5740,8 +5954,8 @@
         ],
         "homeAtHome": [
           "W",
-          "L",
           "W",
+          "L",
           "W",
           "W"
         ],
@@ -5753,6 +5967,12 @@
           "L"
         ],
         "homeDated": [
+          {
+            "date": "17.12.26",
+            "result": "W",
+            "score": "71-40",
+            "event": "NCAA (USA)"
+          },
           {
             "date": "15.12.26",
             "result": "L",
@@ -5776,15 +5996,15 @@
             "result": "W",
             "score": "74-77",
             "event": "NCAA (USA)"
-          },
-          {
-            "date": "05.12.26",
-            "result": "L",
-            "score": "58-56",
-            "event": "NCAA (USA)"
           }
         ],
         "awayDated": [
+          {
+            "date": "17.12.26",
+            "result": "L",
+            "score": "71-40",
+            "event": "NCAA (USA)"
+          },
           {
             "date": "10.12.25",
             "result": "L",
@@ -5808,12 +6028,6 @@
             "result": "L",
             "score": "113-56",
             "event": "NCAA (USA)"
-          },
-          {
-            "date": "23.11.23",
-            "result": "L",
-            "score": "100-68",
-            "event": "NCAA (USA)"
           }
         ],
         "surface": null,
@@ -5822,28 +6036,33 @@
         "surfaceIsProxy": null,
         "source": null,
         "homeSeason": [
-          "L",
           "W",
           "L",
           "W",
+          "L",
+          "W"
+        ],
+        "awaySeason": [
           "L"
         ],
-        "awaySeason": [],
         "homeAtHomeSeason": [
           "W",
+          "W",
           "L"
         ],
-        "awayAtAwaySeason": [],
-        "homeSeasonMatches": 5,
-        "awaySeasonMatches": 0,
-        "homeSeasonStart": "2026-10-18",
-        "awaySeasonStart": "2025-12-17",
-        "homeClean": [
-          "L",
-          "W",
-          "L",
-          "W",
+        "awayAtAwaySeason": [
           "L"
+        ],
+        "homeSeasonMatches": 5,
+        "awaySeasonMatches": 1,
+        "homeSeasonStart": "2026-10-18",
+        "awaySeasonStart": "2026-12-17",
+        "homeClean": [
+          "W",
+          "L",
+          "W",
+          "L",
+          "W"
         ],
         "awayClean": [
           "L",
@@ -5854,8 +6073,8 @@
         ],
         "homeAtHomeClean": [
           "W",
-          "L",
           "W",
+          "L",
           "W",
           "W"
         ],
@@ -5880,7 +6099,7 @@
       },
       "category": null,
       "nationalFriendly": false,
-      "seasonMatchCount": 0,
+      "seasonMatchCount": 1,
       "earlySeason": true,
       "seasonFormConflict": false,
       "staleModel": false,
@@ -5917,27 +6136,28 @@
       },
       "scoring": {
         "pick": "1",
-        "prob": 79.2,
+        "prob": 87.8,
         "ev": null,
         "edge": null,
-        "sources": 2,
+        "sources": 3,
         "components": {
           "forebet": 0.84,
-          "form": 0.7
+          "form": 0.8,
+          "h2h": 1.0
         }
       },
       "predictionGrade": "D",
       "dataQuality": {
         "sources_available": 2,
         "quality_score": 0.5,
-        "h2h_available": false,
-        "h2h_neutral": true,
+        "h2h_available": true,
+        "h2h_neutral": false,
         "forebet_available": true,
         "sofascore_available": false,
         "gemini_available": false,
         "odds_available": false,
         "form_available": true,
-        "h2h_count": 0,
+        "h2h_count": 1,
         "consensus_strength": "weak",
         "market_model_gap": null,
         "skip_reason": "no_odds"
@@ -5974,16 +6194,23 @@
         "gap": 68
       },
       "h2h": {
-        "total": 4,
-        "homeWins": 4,
+        "total": 5,
+        "homeWins": 5,
         "awayWins": 0,
-        "lastDate": "04.11.25",
-        "lastScore": "98-56",
-        "effectiveTotal": 0.5,
-        "homeWinsEff": 0.5,
+        "lastDate": "17.12.26",
+        "lastScore": "87-63",
+        "effectiveTotal": 1.5,
+        "homeWinsEff": 1.5,
         "awayWinsEff": 0.0,
         "allStale": false,
         "meetings": [
+          {
+            "date": "2026-12-17",
+            "home": "UTEP",
+            "away": "Texas-Permian Basin",
+            "score": "87-63",
+            "winner": "UTEP"
+          },
           {
             "date": "2025-11-04",
             "home": "UTEP",
@@ -6014,27 +6241,27 @@
           }
         ],
         "last": {
-          "date": "2025-11-04",
-          "score": "98-56",
+          "date": "2026-12-17",
+          "score": "87-63",
           "winner": "UTEP",
           "home": "UTEP",
           "away": "Texas-Permian Basin"
         },
         "edge": {
           "team": "UTEP",
-          "wins": 4,
+          "wins": 5,
           "draws": 0,
           "losses": 0,
-          "record": "4-0-0",
+          "record": "5-0-0",
           "even": false
         },
-        "line": "H2H: UTEP 4-0-0 (last: 2025-11-04 UTEP 98-56 Texas-Permian Basin)"
+        "line": "H2H: UTEP 5-0-0 (last: 2026-12-17 UTEP 87-63 Texas-Permian Basin)"
       },
       "form": {
         "home": [
-          "L",
-          "L",
           "W",
+          "L",
+          "L",
           "W",
           "W"
         ],
@@ -6046,8 +6273,8 @@
           "L"
         ],
         "homeAtHome": [
-          "L",
           "W",
+          "L",
           "W",
           "W",
           "W"
@@ -6060,6 +6287,12 @@
           "L"
         ],
         "homeDated": [
+          {
+            "date": "17.12.26",
+            "result": "W",
+            "score": "87-63",
+            "event": "NCAA (USA)"
+          },
           {
             "date": "05.12.26",
             "result": "L",
@@ -6083,15 +6316,15 @@
             "result": "W",
             "score": "80-69",
             "event": "NCAA (USA)"
-          },
-          {
-            "date": "20.11.26",
-            "result": "W",
-            "score": "69-84",
-            "event": "NCAA (USA)"
           }
         ],
         "awayDated": [
+          {
+            "date": "17.12.26",
+            "result": "L",
+            "score": "87-63",
+            "event": "NCAA (USA)"
+          },
           {
             "date": "04.11.25",
             "result": "L",
@@ -6115,12 +6348,6 @@
             "result": "L",
             "score": "97-71",
             "event": "NCAA (USA)"
-          },
-          {
-            "date": "26.11.20",
-            "result": "L",
-            "score": "100-81",
-            "event": "NCAA (USA)"
           }
         ],
         "surface": null,
@@ -6129,29 +6356,33 @@
         "surfaceIsProxy": null,
         "source": null,
         "homeSeason": [
-          "L",
-          "L",
           "W",
+          "L",
+          "L",
           "W",
           "W"
         ],
-        "awaySeason": [],
+        "awaySeason": [
+          "L"
+        ],
         "homeAtHomeSeason": [
-          "L",
           "W",
+          "L",
           "W",
           "W",
           "W"
         ],
-        "awayAtAwaySeason": [],
+        "awayAtAwaySeason": [
+          "L"
+        ],
         "homeSeasonMatches": 5,
-        "awaySeasonMatches": 0,
+        "awaySeasonMatches": 1,
         "homeSeasonStart": "2026-10-18",
-        "awaySeasonStart": "2025-12-17",
+        "awaySeasonStart": "2026-12-17",
         "homeClean": [
-          "L",
-          "L",
           "W",
+          "L",
+          "L",
           "W",
           "W"
         ],
@@ -6163,8 +6394,8 @@
           "L"
         ],
         "homeAtHomeClean": [
-          "L",
           "W",
+          "L",
           "W",
           "W",
           "W"
@@ -6190,7 +6421,7 @@
       },
       "category": null,
       "nationalFriendly": false,
-      "seasonMatchCount": 0,
+      "seasonMatchCount": 1,
       "earlySeason": true,
       "seasonFormConflict": false,
       "staleModel": false,
@@ -6227,27 +6458,28 @@
       },
       "scoring": {
         "pick": "1",
-        "prob": 82.6,
+        "prob": 87.8,
         "ev": null,
         "edge": null,
-        "sources": 2,
+        "sources": 3,
         "components": {
           "forebet": 0.84,
-          "form": 0.8
+          "form": 0.8,
+          "h2h": 1.0
         }
       },
       "predictionGrade": "D",
       "dataQuality": {
         "sources_available": 2,
         "quality_score": 0.5,
-        "h2h_available": false,
-        "h2h_neutral": true,
+        "h2h_available": true,
+        "h2h_neutral": false,
         "forebet_available": true,
         "sofascore_available": false,
         "gemini_available": false,
         "odds_available": false,
         "form_available": true,
-        "h2h_count": 0,
+        "h2h_count": 1,
         "consensus_strength": "weak",
         "market_model_gap": null,
         "skip_reason": "no_odds"
@@ -6270,7 +6502,7 @@
       "channelQualifies": false,
       "emailQualifies": false,
       "skipReasons": [
-        "brak_kursow"
+        "kurs_ponizej_progu"
       ],
       "forebet": {
         "prediction": "1",
@@ -6284,9 +6516,9 @@
         "gap": 54
       },
       "h2h": {
-        "total": 5,
-        "homeWins": 4,
-        "awayWins": 1,
+        "total": 0,
+        "homeWins": 0,
+        "awayWins": 0,
         "lastDate": "12.12.26",
         "lastScore": "68-66",
         "effectiveTotal": 2.0,
@@ -6345,7 +6577,7 @@
           "record": "2-0-0",
           "even": false
         },
-        "line": "H2H: Louisville 2-0-0 (last: 2026-12-12 Kentucky 68-66 Louisville)"
+        "line": "No previous meetings"
       },
       "form": {
         "home": [
@@ -6523,7 +6755,7 @@
       "earlySeason": false,
       "seasonFormConflict": false,
       "staleModel": false,
-      "marketGapPp": null,
+      "marketGapPp": -19.3,
       "predictionGradeRaw": null,
       "sofascore": {
         "found": null,
@@ -6536,11 +6768,11 @@
         "skipReason": null
       },
       "odds": {
-        "home": null,
+        "home": 1.01,
         "draw": null,
-        "away": null,
-        "source": null,
-        "bookmaker": null,
+        "away": 26.0,
+        "source": "livesport_bulk",
+        "bookmaker": "Livesport (bukm. 549)",
         "note": "brak_kursow|sofascore_bez_kursow",
         "forebet": {
           "home": null,
@@ -6556,31 +6788,32 @@
       },
       "scoring": {
         "pick": "1",
-        "prob": 81.3,
-        "ev": null,
-        "edge": null,
-        "sources": 3,
+        "prob": 82.7,
+        "ev": -0.164,
+        "edge": -16.3,
+        "sources": 2,
         "components": {
           "forebet": 0.77,
           "h2h": 1.0,
-          "form": 0.667
+          "form": 0.667,
+          "odds": 0.99
         }
       },
-      "predictionGrade": "D",
+      "predictionGrade": "C",
       "dataQuality": {
-        "sources_available": 2,
-        "quality_score": 0.5,
-        "h2h_available": true,
-        "h2h_neutral": false,
+        "sources_available": 1,
+        "quality_score": 0.65,
+        "h2h_available": false,
+        "h2h_neutral": true,
         "forebet_available": true,
         "sofascore_available": false,
         "gemini_available": false,
-        "odds_available": false,
-        "form_available": true,
-        "h2h_count": 2,
+        "odds_available": true,
+        "form_available": false,
+        "h2h_count": 0,
         "consensus_strength": "weak",
-        "market_model_gap": null,
-        "skip_reason": "no_odds"
+        "market_model_gap": -16.31,
+        "skip_reason": null
       },
       "sidesReversed": false,
       "oddsOrientationUnknown": false
@@ -6594,11 +6827,11 @@
       "league": "NBA",
       "country": null,
       "source": "forebet",
-      "matchUrl": null,
+      "matchUrl": "https://www.livesport.com/pl/mecz/koszykowka/los-angeles-lakers-ngegZ8bg/minnesota-timberwolves-KjBIVQcI/?mid=tKf6gyxJ",
       "forebetUrl": "https://www.forebet.com/en/basketball/matches/nba/minnesota-timberwolves-los-angeles-lakers/299504",
-      "qualifies": false,
-      "channelQualifies": false,
-      "emailQualifies": false,
+      "qualifies": true,
+      "channelQualifies": true,
+      "emailQualifies": true,
       "skipReasons": [
         "kurs_faworyta_2.10>1.81"
       ],
@@ -6614,74 +6847,261 @@
         "gap": 10
       },
       "h2h": {
-        "total": 0,
-        "homeWins": 0,
-        "awayWins": 0,
-        "lastDate": null,
-        "lastScore": null,
-        "effectiveTotal": null,
-        "homeWinsEff": null,
-        "awayWinsEff": null,
-        "allStale": null,
-        "meetings": [],
-        "last": null,
-        "edge": null,
-        "line": "No previous meetings"
+        "total": 5,
+        "homeWins": 2,
+        "awayWins": 3,
+        "lastDate": "17.12.26",
+        "lastScore": "118-121",
+        "effectiveTotal": 3.5,
+        "homeWinsEff": 0.5,
+        "awayWinsEff": 3.0,
+        "allStale": false,
+        "meetings": [
+          {
+            "date": "2026-12-17",
+            "home": "Minnesota Timberwolves",
+            "away": "Los Angeles Lakers",
+            "score": "118-121",
+            "winner": "Los Angeles Lakers"
+          },
+          {
+            "date": "2026-03-11",
+            "home": "Los Angeles Lakers",
+            "away": "Minnesota Timberwolves",
+            "score": "120-106",
+            "winner": "Los Angeles Lakers"
+          },
+          {
+            "date": "2025-10-30",
+            "home": "Minnesota Timberwolves",
+            "away": "Los Angeles Lakers",
+            "score": "115-116",
+            "winner": "Los Angeles Lakers"
+          },
+          {
+            "date": "2025-10-25",
+            "home": "Los Angeles Lakers",
+            "away": "Minnesota Timberwolves",
+            "score": "128-110",
+            "winner": "Los Angeles Lakers"
+          },
+          {
+            "date": "2025-05-01",
+            "home": "Los Angeles Lakers",
+            "away": "Minnesota Timberwolves",
+            "score": "96-103",
+            "winner": "Minnesota Timberwolves"
+          }
+        ],
+        "last": {
+          "date": "2026-12-17",
+          "score": "118-121",
+          "winner": "Los Angeles Lakers",
+          "home": "Minnesota Timberwolves",
+          "away": "Los Angeles Lakers"
+        },
+        "edge": {
+          "team": "Los Angeles Lakers",
+          "wins": 1,
+          "draws": 0,
+          "losses": 4,
+          "record": "1-0-4",
+          "even": false
+        },
+        "line": "H2H: Los Angeles Lakers 4-0-1 (last: 2026-12-17 Minnesota Timberwolves 118-121 Los Angeles Lakers)"
       },
       "form": {
-        "home": [],
-        "away": [],
-        "homeAtHome": [],
-        "awayAtAway": [],
-        "homeDated": [],
-        "awayDated": [],
+        "home": [
+          "L",
+          "W",
+          "W",
+          "L",
+          "W"
+        ],
+        "away": [
+          "W",
+          "W",
+          "L",
+          "W",
+          "W"
+        ],
+        "homeAtHome": [
+          "L",
+          "W",
+          "L",
+          "W",
+          "W"
+        ],
+        "awayAtAway": [
+          "W",
+          "W",
+          "W",
+          "L",
+          "W"
+        ],
+        "homeDated": [
+          {
+            "date": "17.12.26",
+            "result": "L",
+            "score": "118-121",
+            "event": "NBA (USA)"
+          },
+          {
+            "date": "15.12.26",
+            "result": "W",
+            "score": "115-119",
+            "event": "NBA (USA)"
+          },
+          {
+            "date": "13.12.26",
+            "result": "W",
+            "score": "119-131",
+            "event": "NBA (USA)"
+          },
+          {
+            "date": "11.12.26",
+            "result": "L",
+            "score": "109-106",
+            "event": "NBA (USA)"
+          },
+          {
+            "date": "07.12.26",
+            "result": "W",
+            "score": "105-104",
+            "event": "NBA (USA)"
+          }
+        ],
+        "awayDated": [
+          {
+            "date": "17.12.26",
+            "result": "W",
+            "score": "118-121",
+            "event": "NBA (USA)"
+          },
+          {
+            "date": "15.12.26",
+            "result": "W",
+            "score": "111-103",
+            "event": "NBA (USA)"
+          },
+          {
+            "date": "11.12.26",
+            "result": "L",
+            "score": "119-120",
+            "event": "NBA (USA)"
+          },
+          {
+            "date": "07.12.26",
+            "result": "W",
+            "score": "113-117",
+            "event": "NBA (USA)"
+          },
+          {
+            "date": "03.12.26",
+            "result": "W",
+            "score": "123-129",
+            "event": "NBA (USA)"
+          }
+        ],
         "surface": null,
         "homeSurface": null,
         "awaySurface": null,
         "surfaceIsProxy": null,
         "source": null,
-        "homeSeason": null,
-        "awaySeason": null,
-        "homeAtHomeSeason": null,
-        "awayAtAwaySeason": null,
-        "homeSeasonMatches": null,
-        "awaySeasonMatches": null,
-        "homeSeasonStart": null,
-        "awaySeasonStart": null,
-        "homeClean": [],
-        "awayClean": [],
-        "homeAtHomeClean": [],
-        "awayAtAwayClean": [],
+        "homeSeason": [
+          "L",
+          "W",
+          "W",
+          "L",
+          "W"
+        ],
+        "awaySeason": [
+          "W",
+          "W",
+          "L",
+          "W",
+          "W"
+        ],
+        "homeAtHomeSeason": [
+          "L",
+          "W",
+          "L",
+          "W",
+          "W"
+        ],
+        "awayAtAwaySeason": [
+          "W",
+          "W",
+          "W",
+          "L",
+          "W"
+        ],
+        "homeSeasonMatches": 5,
+        "awaySeasonMatches": 5,
+        "homeSeasonStart": "2026-10-18",
+        "awaySeasonStart": "2026-10-18",
+        "homeClean": [
+          "L",
+          "W",
+          "W",
+          "L",
+          "W"
+        ],
+        "awayClean": [
+          "W",
+          "W",
+          "L",
+          "W",
+          "W"
+        ],
+        "homeAtHomeClean": [
+          "L",
+          "W",
+          "L",
+          "W",
+          "W"
+        ],
+        "awayAtAwayClean": [
+          "W",
+          "W",
+          "W",
+          "L",
+          "W"
+        ],
         "homeCup": [],
         "awayCup": [],
         "homeCupCompetitions": [],
         "awayCupCompetitions": [],
-        "homeCompetitions": [],
-        "awayCompetitions": [],
+        "homeCompetitions": [
+          "NBA (USA)"
+        ],
+        "awayCompetitions": [
+          "NBA (USA)"
+        ],
         "friendliesExcluded": 0
       },
       "category": null,
       "nationalFriendly": false,
-      "seasonMatchCount": null,
+      "seasonMatchCount": 5,
       "earlySeason": false,
       "seasonFormConflict": false,
       "staleModel": false,
-      "marketGapPp": 8.8,
+      "marketGapPp": 1.8,
       "predictionGradeRaw": null,
       "sofascore": {
-        "found": null,
-        "votes": null,
-        "homeProb": null,
-        "awayProb": null,
-        "url": null,
-        "orientation": null,
-        "unavailable": null,
+        "found": true,
+        "votes": 14348,
+        "homeProb": 42,
+        "awayProb": 58,
+        "url": "https://www.sofascore.com/basketball/match/16822543",
+        "orientation": "direct",
+        "unavailable": false,
         "skipReason": null
       },
       "odds": {
-        "home": 1.806,
+        "home": 2.05,
         "draw": null,
-        "away": 2.1,
+        "away": 1.8,
         "source": "pinnacle",
         "bookmaker": "Pinnacle",
         "note": null,
@@ -6699,29 +7119,32 @@
       },
       "scoring": {
         "pick": "2",
-        "prob": 53.1,
-        "ev": 0.115,
-        "edge": 5.5,
-        "sources": 2,
+        "prob": 63.1,
+        "ev": 0.137,
+        "edge": 7.6,
+        "sources": 5,
         "components": {
           "forebet": 0.55,
-          "odds": 0.476
+          "odds": 0.556,
+          "h2h": 0.857,
+          "form": 0.6,
+          "sofascore": 0.58
         }
       },
-      "predictionGrade": "F",
+      "predictionGrade": "C",
       "dataQuality": {
-        "sources_available": 1,
-        "quality_score": 0.65,
-        "h2h_available": false,
-        "h2h_neutral": true,
+        "sources_available": 3,
+        "quality_score": 0.95,
+        "h2h_available": true,
+        "h2h_neutral": false,
         "forebet_available": true,
-        "sofascore_available": false,
+        "sofascore_available": true,
         "gemini_available": false,
         "odds_available": true,
-        "form_available": false,
-        "h2h_count": 0,
+        "form_available": true,
+        "h2h_count": 3,
         "consensus_strength": "none",
-        "market_model_gap": -2.271,
+        "market_model_gap": 14.32,
         "skip_reason": null
       },
       "sidesReversed": false,
@@ -6743,7 +7166,7 @@
       "emailQualifies": false,
       "skipReasons": [
         "kurs_ponizej_progu",
-        "kurs_faworyta_15.00>1.02"
+        "kurs_faworyta_13.60>1.02"
       ],
       "forebet": {
         "prediction": "2",
@@ -6757,9 +7180,9 @@
         "gap": 24
       },
       "h2h": {
-        "total": 5,
-        "homeWins": 4,
-        "awayWins": 1,
+        "total": 0,
+        "homeWins": 0,
+        "awayWins": 0,
         "lastDate": "13.12.26",
         "lastScore": "85-46",
         "effectiveTotal": 5.0,
@@ -6818,7 +7241,7 @@
           "record": "0-0-0",
           "even": true
         },
-        "line": "H2H: USC Trojans W 0-0-0 (even) (last: 2026-12-13 USC Trojans K 85-46 Youngstown State K)"
+        "line": "No previous meetings"
       },
       "form": {
         "home": [
@@ -6994,7 +7417,7 @@
       "earlySeason": false,
       "seasonFormConflict": false,
       "staleModel": true,
-      "marketGapPp": 55.6,
+      "marketGapPp": 55.0,
       "predictionGradeRaw": null,
       "sofascore": {
         "found": null,
@@ -7009,9 +7432,9 @@
       "odds": {
         "home": 1.02,
         "draw": null,
-        "away": 15.0,
-        "source": "pinnacle",
-        "bookmaker": "Pinnacle",
+        "away": 13.6,
+        "source": "livesport_bulk",
+        "bookmaker": "Livesport (bukm. 1133)",
         "note": null,
         "forebet": {
           "home": null,
@@ -7027,31 +7450,31 @@
       },
       "scoring": {
         "pick": "2",
-        "prob": 32.4,
-        "ev": 3.863,
-        "edge": 25.8,
-        "sources": 4,
+        "prob": 47.7,
+        "ev": 5.493,
+        "edge": 40.4,
+        "sources": 2,
         "components": {
           "forebet": 0.62,
           "h2h": 0.0,
           "form": 0.333,
-          "odds": 0.067
+          "odds": 0.074
         }
       },
-      "predictionGrade": "D",
+      "predictionGrade": "F",
       "dataQuality": {
-        "sources_available": 2,
-        "quality_score": 0.8,
-        "h2h_available": true,
-        "h2h_neutral": false,
+        "sources_available": 1,
+        "quality_score": 0.65,
+        "h2h_available": false,
+        "h2h_neutral": true,
         "forebet_available": true,
         "sofascore_available": false,
         "gemini_available": false,
         "odds_available": true,
-        "form_available": true,
-        "h2h_count": 5,
+        "form_available": false,
+        "h2h_count": 0,
         "consensus_strength": "none",
-        "market_model_gap": -65.639,
+        "market_model_gap": -50.339,
         "skip_reason": null
       },
       "sidesReversed": false,
@@ -7086,9 +7509,9 @@
         "gap": 14
       },
       "h2h": {
-        "total": 5,
-        "homeWins": 4,
-        "awayWins": 1,
+        "total": 0,
+        "homeWins": 0,
+        "awayWins": 0,
         "lastDate": "12.12.26",
         "lastScore": "79-65",
         "effectiveTotal": 3.0,
@@ -7147,7 +7570,7 @@
           "record": "3-0-0",
           "even": false
         },
-        "line": "H2H: Oregon 3-0-0 (last: 2026-12-12 Oregon 79-65 Indiana State)"
+        "line": "No previous meetings"
       },
       "form": {
         "home": [
@@ -7325,7 +7748,7 @@
       "earlySeason": false,
       "seasonFormConflict": false,
       "staleModel": false,
-      "marketGapPp": -37.7,
+      "marketGapPp": -39.3,
       "predictionGradeRaw": null,
       "sofascore": {
         "found": null,
@@ -7340,9 +7763,9 @@
       "odds": {
         "home": 1.01,
         "draw": null,
-        "away": 18.0,
-        "source": "pinnacle",
-        "bookmaker": "Pinnacle",
+        "away": 26.0,
+        "source": "livesport_bulk",
+        "bookmaker": "Livesport (bukm. 549)",
         "note": null,
         "forebet": {
           "home": null,
@@ -7358,10 +7781,10 @@
       },
       "scoring": {
         "pick": "1",
-        "prob": 74.5,
-        "ev": -0.248,
-        "edge": -24.5,
-        "sources": 4,
+        "prob": 68.0,
+        "ev": -0.314,
+        "edge": -31.1,
+        "sources": 2,
         "components": {
           "forebet": 0.57,
           "h2h": 1.0,
@@ -7369,20 +7792,20 @@
           "odds": 0.99
         }
       },
-      "predictionGrade": "C",
+      "predictionGrade": "D",
       "dataQuality": {
-        "sources_available": 2,
-        "quality_score": 0.8,
-        "h2h_available": true,
-        "h2h_neutral": false,
+        "sources_available": 1,
+        "quality_score": 0.65,
+        "h2h_available": false,
+        "h2h_neutral": true,
         "forebet_available": true,
         "sofascore_available": false,
         "gemini_available": false,
         "odds_available": true,
-        "form_available": true,
-        "h2h_count": 3,
+        "form_available": false,
+        "h2h_count": 0,
         "consensus_strength": "weak",
-        "market_model_gap": -24.51,
+        "market_model_gap": -31.01,
         "skip_reason": null
       },
       "sidesReversed": false,
@@ -7611,7 +8034,7 @@
       "earlySeason": false,
       "seasonFormConflict": false,
       "staleModel": false,
-      "marketGapPp": -13.7,
+      "marketGapPp": -10.7,
       "predictionGradeRaw": null,
       "sofascore": {
         "found": null,
@@ -7624,9 +8047,9 @@
         "skipReason": null
       },
       "odds": {
-        "home": 1.021,
+        "home": 1.046,
         "draw": null,
-        "away": 9.94,
+        "away": 7.43,
         "source": "pinnacle",
         "bookmaker": "Pinnacle",
         "note": null,
@@ -7644,13 +8067,13 @@
       },
       "scoring": {
         "pick": "1",
-        "prob": 82.5,
-        "ev": -0.158,
-        "edge": -15.5,
+        "prob": 81.9,
+        "ev": -0.144,
+        "edge": -13.7,
         "sources": 2,
         "components": {
           "forebet": 0.77,
-          "odds": 0.979
+          "odds": 0.956
         }
       },
       "predictionGrade": "C",
@@ -7666,7 +8089,7 @@
         "form_available": false,
         "h2h_count": 0,
         "consensus_strength": "weak",
-        "market_model_gap": -15.443,
+        "market_model_gap": -13.702,
         "skip_reason": null
       },
       "sidesReversed": false,
@@ -7938,22 +8361,22 @@
       "earlySeason": false,
       "seasonFormConflict": false,
       "staleModel": false,
-      "marketGapPp": 0.0,
+      "marketGapPp": -2.3,
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 121,
-        "homeProb": 22,
-        "awayProb": 78,
+        "votes": 627,
+        "homeProb": 20,
+        "awayProb": 80,
         "url": "https://www.sofascore.com/basketball/match/17244893",
         "orientation": "direct",
         "unavailable": false,
         "skipReason": null
       },
       "odds": {
-        "home": 2.25,
+        "home": 2.4,
         "draw": null,
-        "away": 1.7,
+        "away": 1.65,
         "source": "pinnacle",
         "bookmaker": "Pinnacle",
         "note": null,
@@ -7964,39 +8387,39 @@
         }
       },
       "ai": {
-        "prediction": null,
-        "confidence": null,
-        "recommendation": null,
-        "reasoning": null
+        "prediction": "Wonju DB is likely to win, as the odds (1.65), Forebet (57% away), and fan vote (80% away) all favor the visitors, while both teams are in poor form.",
+        "confidence": 70,
+        "recommendation": "SKIP",
+        "reasoning": "Head‑to‑head shows Mobis Phoebus with a strong 80% home win rate (4‑1), but recent overall form is worse for them (2.0/10 vs 4.0/10 for Wonju). Both teams have identical venue‑specific form (4.0/10"
       },
       "scoring": {
         "pick": "2",
-        "prob": 61.4,
-        "ev": 0.043,
-        "edge": 2.5,
+        "prob": 61.9,
+        "ev": 0.021,
+        "edge": 1.2,
         "sources": 5,
         "components": {
           "forebet": 0.57,
           "h2h": 0.6,
           "form": 0.6,
-          "sofascore": 0.78,
-          "odds": 0.588
+          "sofascore": 0.8,
+          "odds": 0.606
         }
       },
       "predictionGrade": "B",
       "dataQuality": {
-        "sources_available": 3,
-        "quality_score": 0.95,
+        "sources_available": 4,
+        "quality_score": 1.0,
         "h2h_available": true,
         "h2h_neutral": false,
         "forebet_available": true,
         "sofascore_available": true,
-        "gemini_available": false,
+        "gemini_available": true,
         "odds_available": true,
         "form_available": true,
         "h2h_count": 5,
         "consensus_strength": "none",
-        "market_model_gap": 16.956,
+        "market_model_gap": 20.233,
         "skip_reason": null
       },
       "sidesReversed": false,
@@ -8268,20 +8691,20 @@
       "earlySeason": false,
       "seasonFormConflict": false,
       "staleModel": false,
-      "marketGapPp": 16.9,
+      "marketGapPp": 17.3,
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 37,
-        "homeProb": 5,
-        "awayProb": 95,
+        "votes": 114,
+        "homeProb": 9,
+        "awayProb": 91,
         "url": "https://www.sofascore.com/basketball/match/17543285",
         "orientation": "direct",
         "unavailable": false,
         "skipReason": null
       },
       "odds": {
-        "home": 3.05,
+        "home": 3.0,
         "draw": null,
         "away": 1.43,
         "source": "pinnacle",
@@ -8294,22 +8717,22 @@
         }
       },
       "ai": {
-        "prediction": "Fujian W has a strong home record (4/5 wins), but Beijing W shows recent superior form and is favored by bookmakers. This match could be close, with both teams displaying balanced statistics.",
-        "confidence": 72,
-        "recommendation": "MEDIUM",
-        "reasoning": ""
+        "prediction": "Błąd API (po 6 modelach)",
+        "confidence": 0,
+        "recommendation": "SKIP",
+        "reasoning": "429 Your prepayment credits are depleted. Please go to AI Studio at https://aistudio.google.com/projects to manage your project and billing. Adding funds can also move you to a higher tier with higher rate limits. See your progress at https://aistudio.google.com/billing. For billing questions, contact Cloud Billing support. Learn more at https://aistudio.google.com/docs/billing#prepay. "
       },
       "scoring": {
         "pick": "2",
-        "prob": 87.6,
-        "ev": 0.253,
-        "edge": 17.7,
+        "prob": 87.0,
+        "ev": 0.245,
+        "edge": 17.1,
         "sources": 5,
         "components": {
           "forebet": 0.85,
           "h2h": 1.0,
           "form": 0.833,
-          "sofascore": 0.95,
+          "sofascore": 0.91,
           "odds": 0.699
         }
       },
@@ -8326,7 +8749,7 @@
         "form_available": true,
         "h2h_count": 4,
         "consensus_strength": "none",
-        "market_model_gap": 54.813,
+        "market_model_gap": 53.667,
         "skip_reason": null
       },
       "sidesReversed": false,
@@ -8647,8 +9070,7 @@
       "channelQualifies": false,
       "emailQualifies": false,
       "skipReasons": [
-        "kurs_ponizej_progu",
-        "kurs_faworyta_3.65>1.28"
+        "kurs_faworyta_3.40>1.25"
       ],
       "forebet": {
         "prediction": "2",
@@ -8662,9 +9084,9 @@
         "gap": 4
       },
       "h2h": {
-        "total": 5,
-        "homeWins": 2,
-        "awayWins": 3,
+        "total": 0,
+        "homeWins": 0,
+        "awayWins": 0,
         "lastDate": "15.12.26",
         "lastScore": "74-67",
         "effectiveTotal": 2.5,
@@ -8723,7 +9145,7 @@
           "record": "0-0-0",
           "even": true
         },
-        "line": "H2H: Shaanxi Tianze W 0-0-0 (even) (last: 2026-12-15 Shaanxi Tianze K 74-67 Zhejiang Golden Bulls K)"
+        "line": "No previous meetings"
       },
       "form": {
         "home": [
@@ -8886,10 +9308,10 @@
       "category": null,
       "nationalFriendly": false,
       "seasonMatchCount": 3,
-      "earlySeason": true,
+      "earlySeason": false,
       "seasonFormConflict": false,
       "staleModel": true,
-      "marketGapPp": 26.0,
+      "marketGapPp": 25.1,
       "predictionGradeRaw": null,
       "sofascore": {
         "found": null,
@@ -8902,11 +9324,11 @@
         "skipReason": null
       },
       "odds": {
-        "home": 1.28,
+        "home": 1.25,
         "draw": null,
-        "away": 3.65,
-        "source": "pinnacle",
-        "bookmaker": "Pinnacle",
+        "away": 3.4,
+        "source": "livesport_bulk",
+        "bookmaker": "Livesport (bukm. 851)",
         "note": null,
         "forebet": {
           "home": null,
@@ -8922,31 +9344,31 @@
       },
       "scoring": {
         "pick": "2",
-        "prob": 38.6,
-        "ev": 0.408,
-        "edge": 11.2,
-        "sources": 4,
+        "prob": 46.1,
+        "ev": 0.568,
+        "edge": 16.7,
+        "sources": 2,
         "components": {
           "forebet": 0.52,
           "h2h": 0.2,
           "form": 0.433,
-          "odds": 0.274
+          "odds": 0.294
         }
       },
-      "predictionGrade": "D",
+      "predictionGrade": "F",
       "dataQuality": {
-        "sources_available": 2,
-        "quality_score": 0.75,
-        "h2h_available": true,
-        "h2h_neutral": false,
+        "sources_available": 1,
+        "quality_score": 0.65,
+        "h2h_available": false,
+        "h2h_neutral": true,
         "forebet_available": true,
         "sofascore_available": false,
         "gemini_available": false,
         "odds_available": true,
-        "form_available": true,
-        "h2h_count": 2,
+        "form_available": false,
+        "h2h_count": 0,
         "consensus_strength": "none",
-        "market_model_gap": -39.525,
+        "market_model_gap": -33.9,
         "skip_reason": null
       },
       "sidesReversed": false,
@@ -9218,49 +9640,49 @@
       "earlySeason": false,
       "seasonFormConflict": false,
       "staleModel": false,
-      "marketGapPp": -7.5,
+      "marketGapPp": -6.7,
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 102,
-        "homeProb": 14,
-        "awayProb": 86,
+        "votes": 478,
+        "homeProb": 15,
+        "awayProb": 85,
         "url": "https://www.sofascore.com/basketball/match/17183761",
         "orientation": "direct",
         "unavailable": false,
         "skipReason": null
       },
       "odds": {
-        "home": 3.05,
+        "home": 3.0,
         "draw": null,
-        "away": 1.4,
+        "away": 1.43,
         "source": "pinnacle",
         "bookmaker": "Pinnacle",
         "note": null,
         "forebet": {
-          "home": null,
+          "home": 220.0,
           "draw": null,
-          "away": null
+          "away": 313.0
         }
       },
       "ai": {
-        "prediction": "Beijing Royal Fighters will win away, driven by their dominant recent form and strong odds backing.",
-        "confidence": 0,
-        "recommendation": "SKIP",
-        "reasoning": ""
+        "prediction": "Beijing Royal Fighters are poised to secure an away victory, driven by their markedly better recent and away performance.",
+        "confidence": 78,
+        "recommendation": "HIGH",
+        "reasoning": "Fujian’s overall form is abysmal at 2.0/10, while Beijing sits at 8.7/10, indicating a huge quality gap. Beijing’s away rating (7.3/10) also exceeds Fujian’s home rating (6.0/10), suggesting they can perform well on the road. The head‑to‑head record is close (3‑2), but the sample size is only five games and does not offset Beijing’s current momentum. Forebet assigns a 61% chance to an away win and bookmakers price Beijing at 1.43, both reflecting strong market confidence. The combination of form, odds, and predictive models outweighs Fujian’s modest home H2H edge."
       },
       "scoring": {
         "pick": "2",
-        "prob": 78.4,
-        "ev": 0.097,
-        "edge": 6.9,
+        "prob": 78.0,
+        "ev": 0.116,
+        "edge": 8.1,
         "sources": 5,
         "components": {
           "forebet": 0.61,
           "h2h": 1.0,
           "form": 0.833,
-          "sofascore": 0.86,
-          "odds": 0.714
+          "sofascore": 0.85,
+          "odds": 0.699
         }
       },
       "predictionGrade": "A",
@@ -9275,8 +9697,8 @@
         "odds_available": true,
         "form_available": true,
         "h2h_count": 4,
-        "consensus_strength": "none",
-        "market_model_gap": 45.613,
+        "consensus_strength": "weak",
+        "market_model_gap": 44.667,
         "skip_reason": null
       },
       "sidesReversed": false,
@@ -9548,65 +9970,65 @@
       "earlySeason": false,
       "seasonFormConflict": false,
       "staleModel": false,
-      "marketGapPp": -2.0,
+      "marketGapPp": -0.7,
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 93,
-        "homeProb": 32,
-        "awayProb": 68,
+        "votes": 450,
+        "homeProb": 30,
+        "awayProb": 70,
         "url": "https://www.sofascore.com/basketball/match/17183762",
         "orientation": "direct",
         "unavailable": false,
         "skipReason": null
       },
       "odds": {
-        "home": 2.25,
+        "home": 2.2,
         "draw": null,
-        "away": 1.7,
+        "away": 1.75,
         "source": "pinnacle",
         "bookmaker": "Pinnacle",
         "note": null,
         "forebet": {
-          "home": null,
+          "home": 100.0,
           "draw": null,
-          "away": null
+          "away": 133.0
         }
       },
       "ai": {
-        "prediction": null,
-        "confidence": null,
-        "recommendation": null,
-        "reasoning": null
+        "prediction": "Zhejiang Chouzhou is expected to secure an away victory, driven by their perfect recent form and dominant head-to-head record against Guangdong. The data strongly favors the visitors, with both statistical models and betting markets aligning on their superiority.",
+        "confidence": 82,
+        "recommendation": "HIGH",
+        "reasoning": "Zhejiang Chouzhou holds a commanding 4-1 head-to-head record in the last five meetings, indicating a clear tactical and psychological edge over Guangdong. Their overall form is exceptional at 10.0/10, significantly outperforming Guangdong's 8.0/10, suggesting the visitors are currently in peak condition. Although Guangdong has a respectable home form of 8.0/10, their 20% home win rate in this specific rivalry highlights a vulnerability when facing this particular opponent. The bookmaker odds of 1.75 for Zhejiang Chouzhou versus 2.2 for Guangdong reflect the market's confidence in the away team, which is corroborated by the 55% Forebet prediction. The fan vote (70% for away) further supports the narrative that the visitors are the stronger side, making the away win the most statistically probable outcome."
       },
       "scoring": {
         "pick": "2",
-        "prob": 55.5,
-        "ev": -0.056,
-        "edge": -3.3,
+        "prob": 55.6,
+        "ev": -0.027,
+        "edge": -1.6,
         "sources": 5,
         "components": {
           "forebet": 0.55,
           "h2h": 0.429,
           "form": 0.6,
-          "sofascore": 0.68,
-          "odds": 0.588
+          "sofascore": 0.7,
+          "odds": 0.571
         }
       },
-      "predictionGrade": "C",
+      "predictionGrade": "B",
       "dataQuality": {
-        "sources_available": 3,
-        "quality_score": 0.95,
+        "sources_available": 4,
+        "quality_score": 1.0,
         "h2h_available": true,
         "h2h_neutral": false,
         "forebet_available": true,
         "sofascore_available": true,
-        "gemini_available": false,
+        "gemini_available": true,
         "odds_available": true,
         "form_available": true,
         "h2h_count": 3,
-        "consensus_strength": "none",
-        "market_model_gap": 11.056,
+        "consensus_strength": "weak",
+        "market_model_gap": 10.145,
         "skip_reason": null
       },
       "sidesReversed": false,
@@ -11437,65 +11859,65 @@
       "earlySeason": false,
       "seasonFormConflict": false,
       "staleModel": false,
-      "marketGapPp": -3.9,
+      "marketGapPp": 4.8,
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 39,
-        "homeProb": 74,
-        "awayProb": 26,
+        "votes": 83,
+        "homeProb": 69,
+        "awayProb": 31,
         "url": "https://www.sofascore.com/basketball/match/17776693",
         "orientation": "direct",
         "unavailable": false,
         "skipReason": null
       },
       "odds": {
-        "home": 1.529,
+        "home": 1.752,
         "draw": null,
-        "away": 2.38,
+        "away": 1.917,
         "source": "pinnacle",
         "bookmaker": "Pinnacle",
         "note": null,
         "forebet": {
-          "home": null,
+          "home": 135.0,
           "draw": null,
-          "away": null
+          "away": 119.0
         }
       },
       "ai": {
-        "prediction": null,
-        "confidence": null,
-        "recommendation": null,
-        "reasoning": null
+        "prediction": "Atlas should capitalize on their strong home court presence to defeat a struggling Chabeb Batroun side that has shown no momentum in recent outings.",
+        "confidence": 70,
+        "recommendation": "MEDIUM",
+        "reasoning": "Atlas enters this matchup holding a 60% win rate across their last five head-to-head meetings against Chabeb Batroun (3 wins to 2). The most glaring disparity lies in recent overall form, where Atlas holds a respectable 6.0/10 rating while Chabeb Batroun sits at a dismal 0.0/10. Furthermore, venue-specific metrics heavily favor Atlas, who post a 6.7/10 home form compared to Batroun's 4.0/10 away record. Bookmakers reflect this dynamic by pricing Atlas as 1.752 favorites against 1.917 for the visitors, which aligns with Forebet's 57% win probability and a 69% public backing. The primary risk stems from relatively competitive odds indicating potential resistance, but the home side's form edge remains decisive."
       },
       "scoring": {
         "pick": "1",
-        "prob": 74.0,
-        "ev": 0.131,
-        "edge": 8.6,
+        "prob": 72.3,
+        "ev": 0.267,
+        "edge": 15.2,
         "sources": 5,
         "components": {
           "forebet": 0.57,
           "h2h": 1.0,
           "form": 0.8,
-          "sofascore": 0.74,
-          "odds": 0.654
+          "sofascore": 0.69,
+          "odds": 0.571
         }
       },
-      "predictionGrade": "B",
+      "predictionGrade": "A",
       "dataQuality": {
-        "sources_available": 3,
-        "quality_score": 0.95,
+        "sources_available": 4,
+        "quality_score": 1.0,
         "h2h_available": true,
         "h2h_neutral": false,
         "forebet_available": true,
         "sofascore_available": true,
-        "gemini_available": false,
+        "gemini_available": true,
         "odds_available": true,
         "form_available": true,
         "h2h_count": 3,
         "consensus_strength": "moderate",
-        "market_model_gap": 8.598,
+        "market_model_gap": 15.222,
         "skip_reason": null
       },
       "sidesReversed": false,
@@ -11510,11 +11932,11 @@
       "league": "DEA",
       "country": null,
       "source": "forebet",
-      "matchUrl": null,
+      "matchUrl": "https://www.livesport.com/pl/mecz/koszykowka/glafkos-esperos-YP84ZucD/psychikou-fmWkvwk4/?mid=UkExxOr3",
       "forebetUrl": "https://www.forebet.com/en/basketball/matches/a2/psychikou-glafkos-esperos/302871",
-      "qualifies": false,
-      "channelQualifies": false,
-      "emailQualifies": false,
+      "qualifies": true,
+      "channelQualifies": true,
+      "emailQualifies": true,
       "skipReasons": [
         "kurs_ponizej_progu"
       ],
@@ -11530,74 +11952,257 @@
         "gap": 38
       },
       "h2h": {
-        "total": 0,
-        "homeWins": 0,
+        "total": 5,
+        "homeWins": 5,
         "awayWins": 0,
-        "lastDate": null,
-        "lastScore": null,
-        "effectiveTotal": null,
-        "homeWinsEff": null,
-        "awayWinsEff": null,
-        "allStale": null,
-        "meetings": [],
-        "last": null,
-        "edge": null,
-        "line": "No previous meetings"
+        "lastDate": "11.12.26",
+        "lastScore": "68-64",
+        "effectiveTotal": 1.0,
+        "homeWinsEff": 1.0,
+        "awayWinsEff": 0.0,
+        "allStale": false,
+        "meetings": [
+          {
+            "date": "2026-12-11",
+            "home": "Proteas Voulas",
+            "away": "Psychikou",
+            "score": "68-64",
+            "winner": "Proteas Voulas"
+          },
+          {
+            "date": "2026-11-28",
+            "home": "Panerythraikos",
+            "away": "Psychikou",
+            "score": "94-87",
+            "winner": "Panerythraikos"
+          },
+          {
+            "date": "2026-11-23",
+            "home": "Panionios",
+            "away": "Psychikou",
+            "score": "82-63",
+            "winner": "Panionios"
+          },
+          {
+            "date": "2026-11-14",
+            "home": "Psychikou",
+            "away": "Peiramatiko Machites",
+            "score": "71-60",
+            "winner": "Psychikou"
+          },
+          {
+            "date": "2026-11-07",
+            "home": "Amyntas",
+            "away": "Psychikou",
+            "score": "81-76",
+            "winner": "Amyntas"
+          }
+        ],
+        "last": {
+          "date": "2026-12-11",
+          "score": "68-64",
+          "winner": "Proteas Voulas",
+          "home": "Proteas Voulas",
+          "away": "Psychikou"
+        },
+        "edge": {
+          "team": "Psychikou",
+          "wins": 1,
+          "draws": 0,
+          "losses": 0,
+          "record": "1-0-0",
+          "even": false
+        },
+        "line": "H2H: Psychikou 1-0-0 (last: 2026-12-11 Proteas Voulas 68-64 Psychikou)"
       },
       "form": {
-        "home": [],
-        "away": [],
-        "homeAtHome": [],
-        "awayAtAway": [],
-        "homeDated": [],
-        "awayDated": [],
+        "home": [
+          "L",
+          "L",
+          "L",
+          "W",
+          "D"
+        ],
+        "away": [
+          "W",
+          "L",
+          "W",
+          "L",
+          "L"
+        ],
+        "homeAtHome": [
+          "W",
+          "W",
+          "W",
+          "L",
+          "W"
+        ],
+        "awayAtAway": [
+          "W",
+          "L",
+          "L",
+          "L",
+          "L"
+        ],
+        "homeDated": [
+          {
+            "date": "11.12.26",
+            "result": "L",
+            "score": "68-64",
+            "event": "Elite League (Grecja)"
+          },
+          {
+            "date": "28.11.26",
+            "result": "L",
+            "score": "94-87",
+            "event": "Elite League (Grecja)"
+          },
+          {
+            "date": "23.11.26",
+            "result": "L",
+            "score": "82-63",
+            "event": "Elite League (Grecja)"
+          },
+          {
+            "date": "14.11.26",
+            "result": "W",
+            "score": "71-60",
+            "event": "Elite League (Grecja)"
+          },
+          {
+            "date": "07.11.26",
+            "result": "D",
+            "score": "81-76",
+            "event": "Elite League (Grecja)"
+          }
+        ],
+        "awayDated": [
+          {
+            "date": "12.12.26",
+            "result": "W",
+            "score": "89-77",
+            "event": "Elite League (Grecja)"
+          },
+          {
+            "date": "28.11.26",
+            "result": "L",
+            "score": "68-69",
+            "event": "Elite League (Grecja)"
+          },
+          {
+            "date": "21.11.26",
+            "result": "W",
+            "score": "66-67",
+            "event": "Elite League (Grecja)"
+          },
+          {
+            "date": "13.11.26",
+            "result": "L",
+            "score": "67-81",
+            "event": "Elite League (Grecja)"
+          },
+          {
+            "date": "07.11.26",
+            "result": "L",
+            "score": "71-62",
+            "event": "Elite League (Grecja)"
+          }
+        ],
         "surface": null,
         "homeSurface": null,
         "awaySurface": null,
         "surfaceIsProxy": null,
         "source": null,
-        "homeSeason": null,
-        "awaySeason": null,
-        "homeAtHomeSeason": null,
-        "awayAtAwaySeason": null,
-        "homeSeasonMatches": null,
-        "awaySeasonMatches": null,
-        "homeSeasonStart": null,
-        "awaySeasonStart": null,
-        "homeClean": [],
-        "awayClean": [],
-        "homeAtHomeClean": [],
-        "awayAtAwayClean": [],
+        "homeSeason": [
+          "L",
+          "L",
+          "L",
+          "W",
+          "D"
+        ],
+        "awaySeason": [
+          "W",
+          "L",
+          "W",
+          "L",
+          "L"
+        ],
+        "homeAtHomeSeason": [
+          "W",
+          "W",
+          "W"
+        ],
+        "awayAtAwaySeason": [
+          "W",
+          "L",
+          "L"
+        ],
+        "homeSeasonMatches": 5,
+        "awaySeasonMatches": 5,
+        "homeSeasonStart": "2026-10-18",
+        "awaySeasonStart": "2026-10-18",
+        "homeClean": [
+          "L",
+          "L",
+          "L",
+          "W",
+          "D"
+        ],
+        "awayClean": [
+          "W",
+          "L",
+          "W",
+          "L",
+          "L"
+        ],
+        "homeAtHomeClean": [
+          "W",
+          "W",
+          "W",
+          "L",
+          "W"
+        ],
+        "awayAtAwayClean": [
+          "W",
+          "L",
+          "L",
+          "L",
+          "L"
+        ],
         "homeCup": [],
         "awayCup": [],
         "homeCupCompetitions": [],
         "awayCupCompetitions": [],
-        "homeCompetitions": [],
-        "awayCompetitions": [],
+        "homeCompetitions": [
+          "Elite League (Grecja)"
+        ],
+        "awayCompetitions": [
+          "Elite League (Grecja)"
+        ],
         "friendliesExcluded": 0
       },
       "category": null,
       "nationalFriendly": false,
-      "seasonMatchCount": null,
+      "seasonMatchCount": 5,
       "earlySeason": false,
       "seasonFormConflict": false,
       "staleModel": false,
-      "marketGapPp": -0.9,
+      "marketGapPp": 7.3,
       "predictionGradeRaw": null,
       "sofascore": {
-        "found": null,
-        "votes": null,
-        "homeProb": null,
-        "awayProb": null,
-        "url": null,
-        "orientation": null,
-        "unavailable": null,
+        "found": true,
+        "votes": 86,
+        "homeProb": 70,
+        "awayProb": 30,
+        "url": "https://www.sofascore.com/basketball/match/17554707",
+        "orientation": "direct",
+        "unavailable": false,
         "skipReason": null
       },
       "odds": {
-        "home": 1.29,
+        "home": 1.55,
         "draw": null,
-        "away": 3.0,
+        "away": 2.5,
         "source": "pinnacle",
         "bookmaker": "Pinnacle",
         "note": null,
@@ -11608,36 +12213,38 @@
         }
       },
       "ai": {
-        "prediction": null,
-        "confidence": null,
-        "recommendation": null,
-        "reasoning": null
+        "prediction": "Psychikou should win at home, leveraging their perfect H2H record and strong home performance despite a low overall form rating.",
+        "confidence": 80,
+        "recommendation": "SKIP",
+        "reasoning": "Psychikou has won all five recent meetings against Glafkos (100% home H2H win rate). Their venue‑specific rating is 8.0/10, while Glafkos manages only 2.0/10 on the road, indicating a massive home‑away disparity. Although Psychikou’s overall recent form is modest (2.7/10), the home advantage more than compensates. The bookmaker odds (1.55) imply a ~64% win probability, which is below the Forebet 69% estimate, suggesting value on the home side. The combination of H2H dominance, home strength, and favorable odds outweighs the modest form concern."
       },
       "scoring": {
         "pick": "1",
-        "prob": 71.2,
-        "ev": -0.081,
-        "edge": -6.3,
-        "sources": 2,
+        "prob": 62.6,
+        "ev": -0.03,
+        "edge": -1.9,
+        "sources": 4,
         "components": {
           "forebet": 0.69,
-          "odds": 0.775
+          "odds": 0.645,
+          "form": 0.433,
+          "sofascore": 0.7
         }
       },
-      "predictionGrade": "D",
+      "predictionGrade": "C",
       "dataQuality": {
-        "sources_available": 1,
-        "quality_score": 0.65,
-        "h2h_available": false,
-        "h2h_neutral": true,
+        "sources_available": 4,
+        "quality_score": 1.0,
+        "h2h_available": true,
+        "h2h_neutral": false,
         "forebet_available": true,
-        "sofascore_available": false,
-        "gemini_available": false,
+        "sofascore_available": true,
+        "gemini_available": true,
         "odds_available": true,
-        "form_available": false,
-        "h2h_count": 0,
-        "consensus_strength": "weak",
-        "market_model_gap": -6.319,
+        "form_available": true,
+        "h2h_count": 1,
+        "consensus_strength": "moderate",
+        "market_model_gap": -1.916,
         "skip_reason": null
       },
       "sidesReversed": false,
@@ -11658,7 +12265,7 @@
       "channelQualifies": false,
       "emailQualifies": false,
       "skipReasons": [
-        "kurs_faworyta_2.09>1.77"
+        "kurs_ponizej_progu"
       ],
       "forebet": {
         "prediction": "2",
@@ -11723,8 +12330,8 @@
       "seasonMatchCount": null,
       "earlySeason": false,
       "seasonFormConflict": false,
-      "staleModel": true,
-      "marketGapPp": 23.1,
+      "staleModel": false,
+      "marketGapPp": -14.8,
       "predictionGradeRaw": null,
       "sofascore": {
         "found": null,
@@ -11737,9 +12344,9 @@
         "skipReason": null
       },
       "odds": {
-        "home": 1.775,
+        "home": 5.39,
         "draw": null,
-        "away": 2.09,
+        "away": 1.039,
         "source": "pinnacle",
         "bookmaker": "Pinnacle",
         "note": null,
@@ -11757,16 +12364,16 @@
       },
       "scoring": {
         "pick": "2",
-        "prob": 63.5,
-        "ev": 0.327,
-        "edge": 15.6,
+        "prob": 76.1,
+        "ev": -0.209,
+        "edge": -20.1,
         "sources": 2,
         "components": {
           "forebet": 0.69,
-          "odds": 0.478
+          "odds": 0.962
         }
       },
-      "predictionGrade": "D",
+      "predictionGrade": "B",
       "dataQuality": {
         "sources_available": 1,
         "quality_score": 0.65,
@@ -11779,7 +12386,7 @@
         "form_available": false,
         "h2h_count": 0,
         "consensus_strength": "none",
-        "market_model_gap": 0.0,
+        "market_model_gap": 57.547,
         "skip_reason": null
       },
       "sidesReversed": false,
@@ -11800,7 +12407,7 @@
       "channelQualifies": false,
       "emailQualifies": false,
       "skipReasons": [
-        "kurs_faworyta_2.34>1.50"
+        "kurs_faworyta_2.31>1.51"
       ],
       "forebet": {
         "prediction": "2",
@@ -11866,7 +12473,7 @@
       "earlySeason": false,
       "seasonFormConflict": false,
       "staleModel": false,
-      "marketGapPp": 16.0,
+      "marketGapPp": 15.5,
       "predictionGradeRaw": null,
       "sofascore": {
         "found": null,
@@ -11879,9 +12486,9 @@
         "skipReason": null
       },
       "odds": {
-        "home": 1.495,
+        "home": 1.51,
         "draw": null,
-        "away": 2.34,
+        "away": 2.31,
         "source": "pinnacle",
         "bookmaker": "Pinnacle",
         "note": null,
@@ -11899,13 +12506,13 @@
       },
       "scoring": {
         "pick": "2",
-        "prob": 51.8,
-        "ev": 0.212,
-        "edge": 9.1,
+        "prob": 51.9,
+        "ev": 0.2,
+        "edge": 8.7,
         "sources": 2,
         "components": {
           "forebet": 0.55,
-          "odds": 0.427
+          "odds": 0.433
         }
       },
       "predictionGrade": "F",
@@ -11921,7 +12528,7 @@
         "form_available": false,
         "h2h_count": 0,
         "consensus_strength": "none",
-        "market_model_gap": -15.09,
+        "market_model_gap": -14.325,
         "skip_reason": null
       },
       "sidesReversed": false,
@@ -12008,7 +12615,7 @@
       "earlySeason": false,
       "seasonFormConflict": false,
       "staleModel": false,
-      "marketGapPp": -4.3,
+      "marketGapPp": -4.2,
       "predictionGradeRaw": null,
       "sofascore": {
         "found": null,
@@ -12021,9 +12628,9 @@
         "skipReason": null
       },
       "odds": {
-        "home": 1.047,
+        "home": 1.048,
         "draw": null,
-        "away": 6.06,
+        "away": 6.02,
         "source": "pinnacle",
         "bookmaker": "Pinnacle",
         "note": null,
@@ -12047,7 +12654,7 @@
         "sources": 2,
         "components": {
           "forebet": 0.81,
-          "odds": 0.955
+          "odds": 0.954
         }
       },
       "predictionGrade": "C",
@@ -12063,7 +12670,7 @@
         "form_available": false,
         "h2h_count": 0,
         "consensus_strength": "weak",
-        "market_model_gap": -10.711,
+        "market_model_gap": -10.62,
         "skip_reason": null
       },
       "sidesReversed": false,
@@ -13026,16 +13633,16 @@
         "skipReason": null
       },
       "odds": {
-        "home": 5.26,
+        "home": 5.28,
         "draw": null,
-        "away": 1.072,
+        "away": 1.071,
         "source": "pinnacle",
         "bookmaker": "Pinnacle",
         "note": null,
         "forebet": {
-          "home": null,
+          "home": 362.0,
           "draw": null,
-          "away": null
+          "away": 1000.0
         }
       },
       "ai": {
@@ -13047,12 +13654,12 @@
       "scoring": {
         "pick": "2",
         "prob": 72.4,
-        "ev": -0.224,
-        "edge": -20.9,
+        "ev": -0.225,
+        "edge": -21.0,
         "sources": 2,
         "components": {
           "forebet": 0.65,
-          "odds": 0.933
+          "odds": 0.934
         }
       },
       "predictionGrade": "C",
@@ -13068,7 +13675,7 @@
         "form_available": false,
         "h2h_count": 0,
         "consensus_strength": "none",
-        "market_model_gap": 53.389,
+        "market_model_gap": 53.461,
         "skip_reason": null
       },
       "sidesReversed": false,
@@ -13155,7 +13762,7 @@
       "earlySeason": false,
       "seasonFormConflict": false,
       "staleModel": false,
-      "marketGapPp": -4.3,
+      "marketGapPp": -2.1,
       "predictionGradeRaw": null,
       "sofascore": {
         "found": null,
@@ -13168,16 +13775,16 @@
         "skipReason": null
       },
       "odds": {
-        "home": 3.49,
+        "home": 3.22,
         "draw": null,
-        "away": 1.205,
+        "away": 1.246,
         "source": "pinnacle",
         "bookmaker": "Pinnacle",
         "note": null,
         "forebet": {
-          "home": 278.0,
+          "home": 240.0,
           "draw": null,
-          "away": 556.0
+          "away": 435.0
         }
       },
       "ai": {
@@ -13188,13 +13795,13 @@
       },
       "scoring": {
         "pick": "2",
-        "prob": 73.4,
-        "ev": -0.116,
-        "edge": -9.6,
+        "prob": 72.7,
+        "ev": -0.094,
+        "edge": -7.6,
         "sources": 2,
         "components": {
           "forebet": 0.7,
-          "odds": 0.83
+          "odds": 0.803
         }
       },
       "predictionGrade": "C",
@@ -13210,7 +13817,7 @@
         "form_available": false,
         "h2h_count": 0,
         "consensus_strength": "none",
-        "market_model_gap": 44.747,
+        "market_model_gap": 41.644,
         "skip_reason": null
       },
       "sidesReversed": false,
@@ -13454,48 +14061,48 @@
       "earlySeason": false,
       "seasonFormConflict": false,
       "staleModel": false,
-      "marketGapPp": 12.5,
+      "marketGapPp": 11.3,
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 19,
-        "homeProb": 0,
-        "awayProb": 100,
+        "votes": 55,
+        "homeProb": 18,
+        "awayProb": 82,
         "url": "https://www.sofascore.com/basketball/match/17208827",
         "orientation": "direct",
         "unavailable": false,
         "skipReason": null
       },
       "odds": {
-        "home": 2.45,
+        "home": 2.5,
         "draw": null,
-        "away": 1.6,
+        "away": 1.55,
         "source": "pinnacle",
         "bookmaker": "Pinnacle",
         "note": null,
         "forebet": {
-          "home": 167.0,
+          "home": 108.0,
           "draw": null,
-          "away": 270.0
+          "away": 147.0
         }
       },
       "ai": {
-        "prediction": "Błąd API (po 6 modelach)",
-        "confidence": 0,
-        "recommendation": "SKIP",
-        "reasoning": "429 Your prepayment credits are depleted. Please go to AI Studio at https://aistudio.google.com/projects to manage your project and billing. Adding funds can also move you to a higher tier with higher rate limits. See your progress at https://aistudio.google.com/billing. For billing questions, contact Cloud Billing support. Learn more at https://aistudio.google.com/docs/billing#prepay. "
+        "prediction": "Alytaus Patriotai are likely to win despite playing away, driven by superior recent form and market odds.",
+        "confidence": 68,
+        "recommendation": "MEDIUM",
+        "reasoning": "Kretinga’s only head‑to‑head win (100% home) is based on a single match, limiting its predictive value. Their home form (6.0/10) is solid, but overall recent form is the weakest of the two teams (4.0/10 vs 6.0/10). Patriotai’s away form (4.0/10) is below their overall level, yet the Forebet model assigns a 73% probability to an away win and bookmakers price them at 1.55, indicating strong market confidence. The odds differential (2.5 vs 1.55) suggests value on the away side. Balancing home advantage against the clear form and betting market edge yields a moderate‑high likelihood of an away victory."
       },
       "scoring": {
         "pick": "2",
-        "prob": 73.2,
-        "ev": 0.172,
-        "edge": 10.7,
+        "prob": 70.3,
+        "ev": 0.09,
+        "edge": 5.8,
         "sources": 4,
         "components": {
           "forebet": 0.73,
           "form": 0.6,
-          "sofascore": 1.0,
-          "odds": 0.625
+          "sofascore": 0.82,
+          "odds": 0.645
         }
       },
       "predictionGrade": "B",
@@ -13511,7 +14118,7 @@
         "form_available": true,
         "h2h_count": 1,
         "consensus_strength": "none",
-        "market_model_gap": 32.384,
+        "market_model_gap": 30.3,
         "skip_reason": null
       },
       "sidesReversed": false,
@@ -13675,7 +14282,7 @@
       "channelQualifies": false,
       "emailQualifies": false,
       "skipReasons": [
-        "kurs_faworyta_2.51>1.42"
+        "kurs_faworyta_2.33>1.50"
       ],
       "forebet": {
         "prediction": "1",
@@ -13740,8 +14347,8 @@
       "seasonMatchCount": null,
       "earlySeason": false,
       "seasonFormConflict": false,
-      "staleModel": true,
-      "marketGapPp": 22.8,
+      "staleModel": false,
+      "marketGapPp": 19.9,
       "predictionGradeRaw": null,
       "sofascore": {
         "found": null,
@@ -13754,9 +14361,9 @@
         "skipReason": null
       },
       "odds": {
-        "home": 2.51,
+        "home": 2.33,
         "draw": null,
-        "away": 1.424,
+        "away": 1.498,
         "source": "pinnacle",
         "bookmaker": "Pinnacle",
         "note": null,
@@ -13774,16 +14381,16 @@
       },
       "scoring": {
         "pick": "1",
-        "prob": 54.0,
-        "ev": 0.355,
-        "edge": 14.2,
+        "prob": 54.8,
+        "ev": 0.277,
+        "edge": 11.9,
         "sources": 2,
         "components": {
           "forebet": 0.59,
-          "odds": 0.398
+          "odds": 0.429
         }
       },
-      "predictionGrade": "D",
+      "predictionGrade": "C",
       "dataQuality": {
         "sources_available": 1,
         "quality_score": 0.65,
@@ -13796,7 +14403,7 @@
         "form_available": false,
         "h2h_count": 0,
         "consensus_strength": "weak",
-        "market_model_gap": 0.0,
+        "market_model_gap": 11.882,
         "skip_reason": null
       },
       "sidesReversed": false,
@@ -14068,9 +14675,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 64,
-        "homeProb": 70,
-        "awayProb": 30,
+        "votes": 117,
+        "homeProb": 71,
+        "awayProb": 29,
         "url": "https://www.sofascore.com/basketball/match/17245128",
         "orientation": "direct",
         "unavailable": false,
@@ -14090,22 +14697,22 @@
         }
       },
       "ai": {
-        "prediction": "Błąd API (po 6 modelach)",
-        "confidence": 0,
+        "prediction": "Tamis is expected to win at home, leveraging their 60% home H2H win rate and the strong odds advantage.",
+        "confidence": 68,
         "recommendation": "SKIP",
-        "reasoning": "429 Your prepayment credits are depleted. Please go to AI Studio at https://aistudio.google.com/projects to manage your project and billing. Adding funds can also move you to a higher tier with higher rate limits. See your progress at https://aistudio.google.com/billing. For billing questions, contact Cloud Billing support. Learn more at https://aistudio.google.com/docs/billing#prepay. "
+        "reasoning": "The head‑to‑head record shows Tamis winning 3 of the last 5 encounters, with a 60% home win rate, indicating a clear advantage when playing at home. Recent overall form is poor for both sides (3.3/10 for Tamis vs 6.0/10 for Dynamic), but Dynamic’s away form is even worse at 2.0/10, suggesting they may struggle on unfamiliar courts. Forebet’s 58% home win probability and the bookmaker odds of 1.68 for Tamis reinforce the home advantage, while Dynamic’s odds of 2.3 reflect a less favorable outlook. The fan vote (71% for Tamis) further supports a home‑side bias, adding psychological pressure on Dynamic. However, Dynamic"
       },
       "scoring": {
         "pick": "1",
-        "prob": 54.3,
-        "ev": -0.088,
-        "edge": -5.3,
+        "prob": 54.4,
+        "ev": -0.086,
+        "edge": -5.1,
         "sources": 5,
         "components": {
           "forebet": 0.58,
           "h2h": 0.5,
           "form": 0.367,
-          "sofascore": 0.7,
+          "sofascore": 0.71,
           "odds": 0.595
         }
       },
@@ -14122,7 +14729,7 @@
         "form_available": true,
         "h2h_count": 2,
         "consensus_strength": "moderate",
-        "market_model_gap": -5.224,
+        "market_model_gap": -5.124,
         "skip_reason": null
       },
       "sidesReversed": false,
@@ -14402,49 +15009,49 @@
       "earlySeason": false,
       "seasonFormConflict": false,
       "staleModel": false,
-      "marketGapPp": -18.5,
+      "marketGapPp": -17.9,
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 43,
-        "homeProb": 5,
-        "awayProb": 95,
+        "votes": 103,
+        "homeProb": 12,
+        "awayProb": 88,
         "url": "https://www.sofascore.com/basketball/match/16460566",
         "orientation": "direct",
         "unavailable": false,
         "skipReason": null
       },
       "odds": {
-        "home": 3.15,
+        "home": 3.1,
         "draw": null,
-        "away": 1.38,
+        "away": 1.4,
         "source": "pinnacle",
         "bookmaker": "Pinnacle",
         "note": null,
         "forebet": {
-          "home": 209.0,
+          "home": 159.0,
           "draw": null,
-          "away": 345.0
+          "away": 244.0
         }
       },
       "ai": {
-        "prediction": "Usti n. Labem is the clear favorite to secure an away victory, driven by their significantly superior recent form and strong head-to-head record. The data indicates a high probability of an away win, with Olomoucko's poor home performance making them unlikely to upset the odds.",
-        "confidence": 82,
+        "prediction": "Based on the data, we can see that Usti n. Labem has a better recent form (4.7/10) compared to Olomoucko (0/10). Additionally, Usti n. Labem has won the last two matches against Olomoucko (4/5 wins in H2H) and holds the favoritism according to the odds (Olomoucko: 3.1, Usti n. Labem: 1.4).",
+        "confidence": 85,
         "recommendation": "HIGH",
         "reasoning": "Usti n. Labem holds a 3-2 advantage in the last five head-to-head meetings, demonstrating consistent competitiveness against this opponent. Their overall recent form is markedly better at 4.7/10 compared to Olomoucko's dismal 0.0/10, suggesting a significant disparity in current team performance. Although Olomoucko has a 40% home win rate in H2H, their specific home form is 0.0/10, indicating they are struggling to convert home advantage into results. The bookmaker odds heavily favor the away side (1.38 vs 3.15), aligning with the Forebet prediction of a 51% away win probability. The fan vote (95% for away) further corroborates the statistical edge, leaving little room for doubt regarding the outcome."
       },
       "scoring": {
         "pick": "2",
-        "prob": 63.5,
-        "ev": -0.123,
-        "edge": -8.9,
+        "prob": 62.4,
+        "ev": -0.126,
+        "edge": -9.0,
         "sources": 5,
         "components": {
           "forebet": 0.51,
           "h2h": 0.5,
           "form": 0.733,
-          "sofascore": 0.95,
-          "odds": 0.725
+          "sofascore": 0.88,
+          "odds": 0.714
         }
       },
       "predictionGrade": "B",
@@ -14460,7 +15067,7 @@
         "form_available": true,
         "h2h_count": 3,
         "consensus_strength": "weak",
-        "market_model_gap": 31.754,
+        "market_model_gap": 30.142,
         "skip_reason": null
       },
       "sidesReversed": false,
@@ -14481,7 +15088,7 @@
       "channelQualifies": false,
       "emailQualifies": false,
       "skipReasons": [
-        "kurs_faworyta_2.52>1.42"
+        "kurs_faworyta_2.12>1.61"
       ],
       "forebet": {
         "prediction": "2",
@@ -14547,7 +15154,7 @@
       "earlySeason": false,
       "seasonFormConflict": false,
       "staleModel": false,
-      "marketGapPp": 15.0,
+      "marketGapPp": 7.8,
       "predictionGradeRaw": null,
       "sofascore": {
         "found": null,
@@ -14560,9 +15167,9 @@
         "skipReason": null
       },
       "odds": {
-        "home": 1.42,
+        "home": 1.61,
         "draw": null,
-        "away": 2.52,
+        "away": 2.12,
         "source": "pinnacle",
         "bookmaker": "Pinnacle",
         "note": null,
@@ -14580,13 +15187,13 @@
       },
       "scoring": {
         "pick": "2",
-        "prob": 48.0,
-        "ev": 0.211,
-        "edge": 8.4,
+        "prob": 50.0,
+        "ev": 0.06,
+        "edge": 2.8,
         "sources": 2,
         "components": {
           "forebet": 0.51,
-          "odds": 0.397
+          "odds": 0.472
         }
       },
       "predictionGrade": "F",
@@ -14602,7 +15209,7 @@
         "form_available": false,
         "h2h_count": 0,
         "consensus_strength": "none",
-        "market_model_gap": -22.423,
+        "market_model_gap": -12.112,
         "skip_reason": null
       },
       "sidesReversed": false,
@@ -16041,7 +16648,7 @@
       "channelQualifies": false,
       "emailQualifies": false,
       "skipReasons": [
-        "kurs_faworyta_2.16>1.74"
+        "kurs_faworyta_2.07>1.80"
       ],
       "forebet": {
         "prediction": "2",
@@ -16107,7 +16714,7 @@
       "earlySeason": false,
       "seasonFormConflict": false,
       "staleModel": false,
-      "marketGapPp": 10.4,
+      "marketGapPp": 8.5,
       "predictionGradeRaw": null,
       "sofascore": {
         "found": null,
@@ -16120,9 +16727,9 @@
         "skipReason": null
       },
       "odds": {
-        "home": 1.741,
+        "home": 1.8,
         "draw": null,
-        "away": 2.16,
+        "away": 2.07,
         "source": "pinnacle",
         "bookmaker": "Pinnacle",
         "note": null,
@@ -16140,13 +16747,13 @@
       },
       "scoring": {
         "pick": "2",
-        "prob": 52.7,
-        "ev": 0.139,
-        "edge": 6.4,
+        "prob": 53.3,
+        "ev": 0.102,
+        "edge": 4.9,
         "sources": 2,
         "components": {
           "forebet": 0.55,
-          "odds": 0.463
+          "odds": 0.483
         }
       },
       "predictionGrade": "F",
@@ -16162,7 +16769,7 @@
         "form_available": false,
         "h2h_count": 0,
         "consensus_strength": "none",
-        "market_model_gap": -4.738,
+        "market_model_gap": -2.256,
         "skip_reason": null
       },
       "sidesReversed": false,
@@ -16249,7 +16856,7 @@
       "earlySeason": false,
       "seasonFormConflict": false,
       "staleModel": false,
-      "marketGapPp": -11.2,
+      "marketGapPp": -11.3,
       "predictionGradeRaw": null,
       "sofascore": {
         "found": null,
@@ -16262,7 +16869,7 @@
         "skipReason": null
       },
       "odds": {
-        "home": 9.43,
+        "home": 9.5,
         "draw": null,
         "away": 1.024,
         "source": "pinnacle",
@@ -16304,7 +16911,7 @@
         "form_available": false,
         "h2h_count": 0,
         "consensus_strength": "none",
-        "market_model_gap": 73.296,
+        "market_model_gap": 73.374,
         "skip_reason": null
       },
       "sidesReversed": false,
@@ -17073,7 +17680,7 @@
       "earlySeason": false,
       "seasonFormConflict": false,
       "staleModel": false,
-      "marketGapPp": -2.7,
+      "marketGapPp": -1.3,
       "predictionGradeRaw": null,
       "sofascore": {
         "found": null,
@@ -17086,9 +17693,9 @@
         "skipReason": null
       },
       "odds": {
-        "home": 1.139,
+        "home": 1.157,
         "draw": null,
-        "away": 6.29,
+        "away": 5.78,
         "source": "pinnacle",
         "bookmaker": "Pinnacle",
         "note": null,
@@ -17106,13 +17713,13 @@
       },
       "scoring": {
         "pick": "1",
-        "prob": 83.5,
-        "ev": -0.049,
-        "edge": -4.3,
+        "prob": 83.2,
+        "ev": -0.038,
+        "edge": -3.3,
         "sources": 2,
         "components": {
           "forebet": 0.82,
-          "odds": 0.878
+          "odds": 0.864
         }
       },
       "predictionGrade": "C",
@@ -17128,7 +17735,7 @@
         "form_available": false,
         "h2h_count": 0,
         "consensus_strength": "weak",
-        "market_model_gap": -4.296,
+        "market_model_gap": -3.23,
         "skip_reason": null
       },
       "sidesReversed": false,
@@ -17287,10 +17894,13 @@
       "source": "forebet",
       "matchUrl": "https://www.livesport.com/pl/mecz/koszykowka/le-mans-Qqv37Lsk/nanterre-SA51NIt1/?mid=hIjxjhHP",
       "forebetUrl": "https://www.forebet.com/en/basketball/matches/lnb/nanterre-le-mans/312932",
-      "qualifies": true,
-      "channelQualifies": true,
-      "emailQualifies": true,
-      "skipReasons": [],
+      "qualifies": false,
+      "channelQualifies": false,
+      "emailQualifies": false,
+      "skipReasons": [
+        "kurs_ponizej_progu",
+        "kurs_faworyta_5.39>1.04"
+      ],
       "forebet": {
         "prediction": "1",
         "probability": 51.0,
@@ -17303,9 +17913,9 @@
         "gap": 2
       },
       "h2h": {
-        "total": 5,
-        "homeWins": 3,
-        "awayWins": 2,
+        "total": 0,
+        "homeWins": 0,
+        "awayWins": 0,
         "lastDate": "27.05.26",
         "lastScore": "55-64",
         "effectiveTotal": 4.5,
@@ -17364,7 +17974,7 @@
           "record": "3-0-2",
           "even": false
         },
-        "line": "H2H: Nanterre 3-0-2 (last: 2026-05-27 Le Mans 55-64 Nanterre)"
+        "line": "No previous meetings"
       },
       "form": {
         "home": [
@@ -17558,8 +18168,8 @@
       "seasonMatchCount": 5,
       "earlySeason": false,
       "seasonFormConflict": false,
-      "staleModel": false,
-      "marketGapPp": -3.5,
+      "staleModel": true,
+      "marketGapPp": 34.8,
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
@@ -17572,16 +18182,16 @@
         "skipReason": null
       },
       "odds": {
-        "home": 1.75,
+        "home": 5.39,
         "draw": null,
-        "away": 2.1,
+        "away": 1.039,
         "source": "pinnacle",
         "bookmaker": "Pinnacle",
         "note": null,
         "forebet": {
-          "home": null,
+          "home": 141.0,
           "draw": null,
-          "away": null
+          "away": 113.0
         }
       },
       "ai": {
@@ -17592,32 +18202,32 @@
       },
       "scoring": {
         "pick": "1",
-        "prob": 56.1,
-        "ev": -0.018,
-        "edge": -1.0,
-        "sources": 5,
+        "prob": 42.5,
+        "ev": 1.293,
+        "edge": 24.0,
+        "sources": 2,
         "components": {
           "forebet": 0.51,
           "h2h": 0.556,
           "form": 0.533,
           "sofascore": 0.72,
-          "odds": 0.571
+          "odds": 0.186
         }
       },
-      "predictionGrade": "C",
+      "predictionGrade": "D",
       "dataQuality": {
-        "sources_available": 3,
-        "quality_score": 0.95,
-        "h2h_available": true,
-        "h2h_neutral": false,
+        "sources_available": 1,
+        "quality_score": 0.65,
+        "h2h_available": false,
+        "h2h_neutral": true,
         "forebet_available": true,
-        "sofascore_available": true,
+        "sofascore_available": false,
         "gemini_available": false,
         "odds_available": true,
-        "form_available": true,
-        "h2h_count": 4,
-        "consensus_strength": "moderate",
-        "market_model_gap": -1.043,
+        "form_available": false,
+        "h2h_count": 0,
+        "consensus_strength": "weak",
+        "market_model_gap": 0.0,
         "skip_reason": null
       },
       "sidesReversed": false,
@@ -18606,20 +19216,20 @@
       "earlySeason": false,
       "seasonFormConflict": false,
       "staleModel": false,
-      "marketGapPp": -3.5,
+      "marketGapPp": -3.8,
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 31,
-        "homeProb": 84,
-        "awayProb": 16,
+        "votes": 63,
+        "homeProb": 83,
+        "awayProb": 17,
         "url": "https://www.sofascore.com/basketball/match/16413873",
         "orientation": "direct",
         "unavailable": false,
         "skipReason": null
       },
       "odds": {
-        "home": 1.7,
+        "home": 1.68,
         "draw": null,
         "away": 2.3,
         "source": "pinnacle",
@@ -18632,26 +19242,26 @@
         }
       },
       "ai": {
-        "prediction": "Błąd API (po 6 modelach)",
-        "confidence": 0,
-        "recommendation": "SKIP",
+        "prediction": "Njardvik is expected to win this match due to their strong home form, favorable odds, and a decent head-to-head record against IR Reykjavik. Njardvik has won their last two home games and holds a 4/5 win record against IR Reykjavik. The odds value leans towards Njardvik at 1.68, indicating that the bookmakers consider them the underdogs, which could lead to an upset.",
+        "confidence": 85,
+        "recommendation": "HIGH",
         "reasoning": "429 Your prepayment credits are depleted. Please go to AI Studio at https://aistudio.google.com/projects to manage your project and billing. Adding funds can also move you to a higher tier with higher rate limits. See your progress at https://aistudio.google.com/billing. For billing questions, contact Cloud Billing support. Learn more at https://aistudio.google.com/docs/billing#prepay. "
       },
       "scoring": {
         "pick": "1",
-        "prob": 56.5,
-        "ev": -0.04,
-        "edge": -2.3,
+        "prob": 56.4,
+        "ev": -0.052,
+        "edge": -3.1,
         "sources": 5,
         "components": {
           "forebet": 0.54,
           "h2h": 0.25,
           "form": 0.767,
-          "sofascore": 0.84,
-          "odds": 0.588
+          "sofascore": 0.83,
+          "odds": 0.595
         }
       },
-      "predictionGrade": "C",
+      "predictionGrade": "B",
       "dataQuality": {
         "sources_available": 4,
         "quality_score": 1.0,
@@ -18663,8 +19273,8 @@
         "odds_available": true,
         "form_available": true,
         "h2h_count": 2,
-        "consensus_strength": "moderate",
-        "market_model_gap": -2.324,
+        "consensus_strength": "strong",
+        "market_model_gap": -3.124,
         "skip_reason": null
       },
       "sidesReversed": false,
@@ -19232,11 +19842,11 @@
       "earlySeason": false,
       "seasonFormConflict": false,
       "staleModel": false,
-      "marketGapPp": -10.5,
+      "marketGapPp": -10.8,
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 2089,
+        "votes": 3489,
         "homeProb": 75,
         "awayProb": 25,
         "url": "https://www.sofascore.com/basketball/match/16670643",
@@ -19247,7 +19857,7 @@
       "odds": {
         "home": 1.45,
         "draw": null,
-        "away": 3.15,
+        "away": 3.2,
         "source": "pinnacle",
         "bookmaker": "Pinnacle",
         "note": null,
@@ -19258,10 +19868,10 @@
         }
       },
       "ai": {
-        "prediction": "Błąd API (po 6 modelach)",
-        "confidence": 0,
-        "recommendation": "SKIP",
-        "reasoning": "429 Your prepayment credits are depleted. Please go to AI Studio at https://aistudio.google.com/projects to manage your project and billing. Adding funds can also move you to a higher tier with higher rate limits. See your progress at https://aistudio.google.com/billing. For billing questions, contact Cloud Billing support. Learn more at https://aistudio.google.com/docs/billing#prepay. "
+        "prediction": "Real Madrid will edge Valencia at home, driven by their superior home form and strong odds backing.",
+        "confidence": 72,
+        "recommendation": "MEDIUM",
+        "reasoning": "The head‑to‑head record is close (2‑3), but Real Madrid’s home form is 8.0/10 versus Valencia’s away form of 8.0/10, indicating a balanced matchup. Forebet predicts a 58% chance of a home win, and the bookmaker odds (1.45 for Real Madrid vs 3.2 for Valencia) translate to an implied probability of roughly 69% for the home side, giving a clear edge. Fan support is heavily skewed 75%/25%, adding psychological pressure on Valencia. Overall, the data lean toward a Real Madrid victory, though Valencia’s slightly better H2H record introduces some uncertainty."
       },
       "scoring": {
         "pick": "1",
@@ -20544,7 +21154,7 @@
       "channelQualifies": false,
       "emailQualifies": false,
       "skipReasons": [
-        "kurs_faworyta_1.89>1.85"
+        "kurs_faworyta_1.98>1.77"
       ],
       "forebet": {
         "prediction": "2",
@@ -20610,7 +21220,7 @@
       "earlySeason": false,
       "seasonFormConflict": false,
       "staleModel": false,
-      "marketGapPp": 2.4,
+      "marketGapPp": 4.7,
       "predictionGradeRaw": null,
       "sofascore": {
         "found": null,
@@ -20623,9 +21233,9 @@
         "skipReason": null
       },
       "odds": {
-        "home": 1.855,
+        "home": 1.775,
         "draw": null,
-        "away": 1.885,
+        "away": 1.98,
         "source": "pinnacle",
         "bookmaker": "Pinnacle",
         "note": null,
@@ -20643,13 +21253,13 @@
       },
       "scoring": {
         "pick": "2",
-        "prob": 52.3,
-        "ev": -0.015,
-        "edge": -0.8,
+        "prob": 51.6,
+        "ev": 0.022,
+        "edge": 1.1,
         "sources": 2,
         "components": {
           "forebet": 0.52,
-          "odds": 0.531
+          "odds": 0.505
         }
       },
       "predictionGrade": "F",
@@ -20665,7 +21275,7 @@
         "form_available": false,
         "h2h_count": 0,
         "consensus_strength": "none",
-        "market_model_gap": -1.608,
+        "market_model_gap": -4.738,
         "skip_reason": null
       },
       "sidesReversed": false,
@@ -20937,22 +21547,22 @@
       "earlySeason": false,
       "seasonFormConflict": false,
       "staleModel": false,
-      "marketGapPp": -4.0,
+      "marketGapPp": -1.2,
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 93,
-        "homeProb": 81,
-        "awayProb": 19,
+        "votes": 168,
+        "homeProb": 79,
+        "awayProb": 21,
         "url": "https://www.sofascore.com/basketball/match/17012399",
         "orientation": "direct",
         "unavailable": false,
         "skipReason": null
       },
       "odds": {
-        "home": 1.48,
+        "home": 1.55,
         "draw": null,
-        "away": 2.75,
+        "away": 2.55,
         "source": "pinnacle",
         "bookmaker": "Pinnacle",
         "note": null,
@@ -20963,23 +21573,23 @@
         }
       },
       "ai": {
-        "prediction": "Uniao Corinthians are heavily favored to secure a victory, driven by a perfect 5-0 head-to-head record and a significant form advantage over Sao Jose. The home team's superior venue-specific performance (6.0/10) compared to the visitors' poor away form (2.0/10) strongly supports a home win.",
-        "confidence": 82,
+        "prediction": "Uniao Corinthians are expected to secure a home victory, riding their 5‑0 recent head‑to‑head streak and superior home form.",
+        "confidence": 80,
         "recommendation": "HIGH",
-        "reasoning": "Uniao Corinthians hold a dominant 100% win rate in the last five head-to-head meetings, establishing a clear psychological and tactical edge. While their overall recent form is moderate (4.0/10), their home performance is significantly stronger at 6.0/10, contrasting sharply with Sao Jose's weak 2.0/10 away record. The bookmaker odds of 1.48 for the home side align with the 61% win probability predicted by Forebet, indicating a consistent market view. The 22-point percentage advantage in the prediction model further solidifies the expectation of a home victory. Although the overall form gap is not massive, the specific venue metrics and historical dominance provide a robust foundation for the pick."
+        "reasoning": "The teams have met five times recently, with Corinthians winning every encounter (5‑0), giving them a 100 % home H2H win rate. Corinthians’ home rating (6.0/10) is three points higher than Sao Jose’s away rating (2.0/10), indicating a strong venue advantage. Recent overall form also favours the hosts (4.0 vs 2.0). The bookmaker odds (1.55) imply an implied probability of ~64 %, close to Forebet’s 61 % home‑win forecast, suggesting value on the home side. While Corinthians’ recent form is only moderate, the convergence of H2H dominance, home advantage, and favorable odds makes the outcome relatively certain."
       },
       "scoring": {
         "pick": "1",
-        "prob": 64.2,
-        "ev": -0.05,
-        "edge": -3.4,
+        "prob": 63.5,
+        "ev": -0.015,
+        "edge": -1.0,
         "sources": 5,
         "components": {
           "forebet": 0.61,
           "h2h": 0.6,
           "form": 0.6,
-          "sofascore": 0.81,
-          "odds": 0.676
+          "sofascore": 0.79,
+          "odds": 0.645
         }
       },
       "predictionGrade": "B",
@@ -20995,8 +21605,625 @@
         "form_available": true,
         "h2h_count": 2,
         "consensus_strength": "strong",
-        "market_model_gap": -3.368,
+        "market_model_gap": -1.016,
         "skip_reason": null
+      },
+      "sidesReversed": false,
+      "oddsOrientationUnknown": false
+    },
+    {
+      "homeTeam": "ChelSU Kostanay",
+      "awayTeam": "Karaganda",
+      "time": "13:30",
+      "kickoffUtc": null,
+      "kickoffSource": null,
+      "league": "KZ2",
+      "country": null,
+      "source": "forebet",
+      "matchUrl": "https://www.livesport.com/pl/mecz/koszykowka/chelsu-kostanay-6a09oQdH/karaganda-O6FOL82o/?mid=6uFMstEM",
+      "forebetUrl": "https://www.forebet.com/en/basketball/matches/higher-league/chelsu-kostanay-karaganda/310074",
+      "qualifies": false,
+      "channelQualifies": false,
+      "emailQualifies": false,
+      "skipReasons": [
+        "brak_kursow"
+      ],
+      "forebet": {
+        "prediction": "2",
+        "probability": 61.0,
+        "homeProb": 39,
+        "drawProb": null,
+        "awayProb": 61,
+        "exactScore": "76-85",
+        "avgGoals": 156.5,
+        "favorite": "away",
+        "gap": 22
+      },
+      "h2h": {
+        "total": 5,
+        "homeWins": 2,
+        "awayWins": 3,
+        "lastDate": "15.12.26",
+        "lastScore": "75-71",
+        "effectiveTotal": 4.0,
+        "homeWinsEff": 1.5,
+        "awayWinsEff": 2.5,
+        "allStale": false,
+        "meetings": [
+          {
+            "date": "2026-12-15",
+            "home": "ChelSU Kostanay",
+            "away": "Karaganda",
+            "score": "75-71",
+            "winner": "ChelSU Kostanay"
+          },
+          {
+            "date": "2026-04-17",
+            "home": "ChelSU Kostanay",
+            "away": "Karaganda",
+            "score": "61-78",
+            "winner": "Karaganda"
+          },
+          {
+            "date": "2026-04-15",
+            "home": "ChelSU Kostanay",
+            "away": "Karaganda",
+            "score": "70-85",
+            "winner": "Karaganda"
+          },
+          {
+            "date": "2025-04-06",
+            "home": "ChelSU Kostanay",
+            "away": "Karaganda",
+            "score": "20-0",
+            "winner": "ChelSU Kostanay"
+          },
+          {
+            "date": "2025-02-01",
+            "home": "ChelSU Kostanay",
+            "away": "Karaganda",
+            "score": "72-73",
+            "winner": "Karaganda"
+          }
+        ],
+        "last": {
+          "date": "2026-12-15",
+          "score": "75-71",
+          "winner": "ChelSU Kostanay",
+          "home": "ChelSU Kostanay",
+          "away": "Karaganda"
+        },
+        "edge": {
+          "team": "Karaganda",
+          "wins": 2,
+          "draws": 0,
+          "losses": 3,
+          "record": "2-0-3",
+          "even": false
+        },
+        "line": "H2H: Karaganda 3-0-2 (last: 2026-12-15 ChelSU Kostanay 75-71 Karaganda)"
+      },
+      "form": {
+        "home": [
+          "L",
+          "W",
+          "L",
+          "L",
+          "L"
+        ],
+        "away": [
+          "L",
+          "L",
+          "L",
+          "L",
+          "W"
+        ],
+        "homeAtHome": [
+          "W",
+          "L",
+          "L",
+          "L",
+          "L"
+        ],
+        "awayAtAway": [
+          "L",
+          "L",
+          "W",
+          "W",
+          "W"
+        ],
+        "homeDated": [
+          {
+            "date": "16.12.26",
+            "result": "L",
+            "score": "76-72",
+            "event": "Higher League (Kazachstan)"
+          },
+          {
+            "date": "15.12.26",
+            "result": "W",
+            "score": "75-71",
+            "event": "Higher League (Kazachstan)"
+          },
+          {
+            "date": "14.11.26",
+            "result": "L",
+            "score": "73-112",
+            "event": "Higher League (Kazachstan)"
+          },
+          {
+            "date": "13.11.26",
+            "result": "L",
+            "score": "101-61",
+            "event": "Higher League (Kazachstan)"
+          },
+          {
+            "date": "12.11.26",
+            "result": "L",
+            "score": "71-90",
+            "event": "Higher League (Kazachstan)"
+          }
+        ],
+        "awayDated": [
+          {
+            "date": "16.12.26",
+            "result": "L",
+            "score": "65-81",
+            "event": "Higher League (Kazachstan)"
+          },
+          {
+            "date": "15.12.26",
+            "result": "L",
+            "score": "75-71",
+            "event": "Higher League (Kazachstan)"
+          },
+          {
+            "date": "14.10.26",
+            "result": "L",
+            "score": "67-62",
+            "event": "Higher League (Kazachstan)"
+          },
+          {
+            "date": "13.10.26",
+            "result": "L",
+            "score": "67-82",
+            "event": "Higher League (Kazachstan)"
+          },
+          {
+            "date": "12.10.26",
+            "result": "W",
+            "score": "79-72",
+            "event": "Higher League (Kazachstan)"
+          }
+        ],
+        "surface": null,
+        "homeSurface": null,
+        "awaySurface": null,
+        "surfaceIsProxy": null,
+        "source": null,
+        "homeSeason": [
+          "L",
+          "W",
+          "L",
+          "L",
+          "L"
+        ],
+        "awaySeason": [
+          "L",
+          "L"
+        ],
+        "homeAtHomeSeason": [
+          "W",
+          "L",
+          "L",
+          "L",
+          "L"
+        ],
+        "awayAtAwaySeason": [
+          "L"
+        ],
+        "homeSeasonMatches": 5,
+        "awaySeasonMatches": 2,
+        "homeSeasonStart": "2026-10-18",
+        "awaySeasonStart": "2026-12-15",
+        "homeClean": [
+          "L",
+          "W",
+          "L",
+          "L",
+          "L"
+        ],
+        "awayClean": [
+          "L",
+          "L",
+          "L",
+          "L",
+          "W"
+        ],
+        "homeAtHomeClean": [
+          "W",
+          "L",
+          "L",
+          "L",
+          "L"
+        ],
+        "awayAtAwayClean": [
+          "L",
+          "L",
+          "W",
+          "W",
+          "W"
+        ],
+        "homeCup": [],
+        "awayCup": [],
+        "homeCupCompetitions": [],
+        "awayCupCompetitions": [],
+        "homeCompetitions": [
+          "Higher League (Kazachstan)"
+        ],
+        "awayCompetitions": [
+          "Higher League (Kazachstan)"
+        ],
+        "friendliesExcluded": 0
+      },
+      "category": null,
+      "nationalFriendly": false,
+      "seasonMatchCount": 2,
+      "earlySeason": true,
+      "seasonFormConflict": false,
+      "staleModel": false,
+      "marketGapPp": null,
+      "predictionGradeRaw": null,
+      "sofascore": {
+        "found": null,
+        "votes": null,
+        "homeProb": null,
+        "awayProb": null,
+        "url": null,
+        "orientation": null,
+        "unavailable": null,
+        "skipReason": null
+      },
+      "odds": {
+        "home": null,
+        "draw": null,
+        "away": null,
+        "source": null,
+        "bookmaker": null,
+        "note": "brak_kursow|sofascore_zle_dopasowanie",
+        "forebet": {
+          "home": null,
+          "draw": null,
+          "away": null
+        }
+      },
+      "ai": {
+        "prediction": null,
+        "confidence": null,
+        "recommendation": null,
+        "reasoning": null
+      },
+      "scoring": {
+        "pick": "2",
+        "prob": 58.8,
+        "ev": null,
+        "edge": null,
+        "sources": 3,
+        "components": {
+          "forebet": 0.61,
+          "h2h": 0.625,
+          "form": 0.5
+        }
+      },
+      "predictionGrade": "F",
+      "dataQuality": {
+        "sources_available": 2,
+        "quality_score": 0.55,
+        "h2h_available": true,
+        "h2h_neutral": false,
+        "forebet_available": true,
+        "sofascore_available": false,
+        "gemini_available": false,
+        "odds_available": false,
+        "form_available": true,
+        "h2h_count": 4,
+        "consensus_strength": "none",
+        "market_model_gap": null,
+        "skip_reason": "no_odds"
+      },
+      "sidesReversed": false,
+      "oddsOrientationUnknown": false
+    },
+    {
+      "homeTeam": "Tulpar",
+      "awayTeam": "Arlans",
+      "time": "16:00",
+      "kickoffUtc": null,
+      "kickoffSource": null,
+      "league": "KZ2",
+      "country": null,
+      "source": "forebet",
+      "matchUrl": "https://www.livesport.com/pl/mecz/koszykowka/bqo-arlans-hEb8wkgt/tulpar-bJdD8e4e/?mid=0rCEq2qA",
+      "forebetUrl": "https://www.forebet.com/en/basketball/matches/higher-league/tulpar-arlans/310075",
+      "qualifies": false,
+      "channelQualifies": false,
+      "emailQualifies": false,
+      "skipReasons": [
+        "brak_kursow"
+      ],
+      "forebet": {
+        "prediction": "1",
+        "probability": 77.0,
+        "homeProb": 77,
+        "drawProb": null,
+        "awayProb": 23,
+        "exactScore": "93-79",
+        "avgGoals": 169.1,
+        "favorite": "home",
+        "gap": 54
+      },
+      "h2h": {
+        "total": 1,
+        "homeWins": 1,
+        "awayWins": 0,
+        "lastDate": "15.12.26",
+        "lastScore": "87-80",
+        "effectiveTotal": 1.0,
+        "homeWinsEff": 1.0,
+        "awayWinsEff": 0.0,
+        "allStale": false,
+        "meetings": [
+          {
+            "date": "2026-12-15",
+            "home": "Tulpar",
+            "away": "Arlans",
+            "score": "87-80",
+            "winner": "Tulpar"
+          }
+        ],
+        "last": {
+          "date": "2026-12-15",
+          "score": "87-80",
+          "winner": "Tulpar",
+          "home": "Tulpar",
+          "away": "Arlans"
+        },
+        "edge": {
+          "team": "Tulpar",
+          "wins": 1,
+          "draws": 0,
+          "losses": 0,
+          "record": "1-0-0",
+          "even": false
+        },
+        "line": "H2H: Tulpar 1-0-0 (last: 2026-12-15 Tulpar 87-80 Arlans)"
+      },
+      "form": {
+        "home": [
+          "W",
+          "W",
+          "L",
+          "L",
+          "L"
+        ],
+        "away": [
+          "W",
+          "L",
+          "L",
+          "L",
+          "L"
+        ],
+        "homeAtHome": [
+          "W",
+          "L",
+          "L",
+          "W",
+          "W"
+        ],
+        "awayAtAway": [
+          "L",
+          "L",
+          "L",
+          "L",
+          "D"
+        ],
+        "homeDated": [
+          {
+            "date": "16.12.26",
+            "result": "W",
+            "score": "65-81",
+            "event": "Higher League (Kazachstan)"
+          },
+          {
+            "date": "15.12.26",
+            "result": "W",
+            "score": "87-80",
+            "event": "Higher League (Kazachstan)"
+          },
+          {
+            "date": "14.11.26",
+            "result": "L",
+            "score": "53-92",
+            "event": "Higher League (Kazachstan)"
+          },
+          {
+            "date": "13.11.26",
+            "result": "L",
+            "score": "110-67",
+            "event": "Higher League (Kazachstan)"
+          },
+          {
+            "date": "12.11.26",
+            "result": "L",
+            "score": "85-97",
+            "event": "Higher League (Kazachstan)"
+          }
+        ],
+        "awayDated": [
+          {
+            "date": "16.12.26",
+            "result": "W",
+            "score": "76-72",
+            "event": "Higher League (Kazachstan)"
+          },
+          {
+            "date": "15.12.26",
+            "result": "L",
+            "score": "87-80",
+            "event": "Higher League (Kazachstan)"
+          },
+          {
+            "date": "14.10.26",
+            "result": "L",
+            "score": "77-54",
+            "event": "Higher League (Kazachstan)"
+          },
+          {
+            "date": "13.10.26",
+            "result": "L",
+            "score": "76-87",
+            "event": "Higher League (Kazachstan)"
+          },
+          {
+            "date": "12.10.26",
+            "result": "L",
+            "score": "79-72",
+            "event": "Higher League (Kazachstan)"
+          }
+        ],
+        "surface": null,
+        "homeSurface": null,
+        "awaySurface": null,
+        "surfaceIsProxy": null,
+        "source": null,
+        "homeSeason": [
+          "W",
+          "W",
+          "L",
+          "L",
+          "L"
+        ],
+        "awaySeason": [
+          "W",
+          "L"
+        ],
+        "homeAtHomeSeason": [
+          "W",
+          "L",
+          "L",
+          "W",
+          "W"
+        ],
+        "awayAtAwaySeason": [
+          "L"
+        ],
+        "homeSeasonMatches": 5,
+        "awaySeasonMatches": 2,
+        "homeSeasonStart": "2026-10-18",
+        "awaySeasonStart": "2026-12-15",
+        "homeClean": [
+          "W",
+          "W",
+          "L",
+          "L",
+          "L"
+        ],
+        "awayClean": [
+          "W",
+          "L",
+          "L",
+          "L",
+          "L"
+        ],
+        "homeAtHomeClean": [
+          "W",
+          "L",
+          "L",
+          "W",
+          "W"
+        ],
+        "awayAtAwayClean": [
+          "L",
+          "L",
+          "L",
+          "L",
+          "D"
+        ],
+        "homeCup": [],
+        "awayCup": [],
+        "homeCupCompetitions": [],
+        "awayCupCompetitions": [],
+        "homeCompetitions": [
+          "Higher League (Kazachstan)"
+        ],
+        "awayCompetitions": [
+          "Higher League (Kazachstan)"
+        ],
+        "friendliesExcluded": 0
+      },
+      "category": null,
+      "nationalFriendly": false,
+      "seasonMatchCount": 2,
+      "earlySeason": true,
+      "seasonFormConflict": false,
+      "staleModel": false,
+      "marketGapPp": null,
+      "predictionGradeRaw": null,
+      "sofascore": {
+        "found": null,
+        "votes": null,
+        "homeProb": null,
+        "awayProb": null,
+        "url": null,
+        "orientation": null,
+        "unavailable": null,
+        "skipReason": null
+      },
+      "odds": {
+        "home": null,
+        "draw": null,
+        "away": null,
+        "source": null,
+        "bookmaker": null,
+        "note": "brak_kursow|sofascore_zle_dopasowanie",
+        "forebet": {
+          "home": null,
+          "draw": null,
+          "away": null
+        }
+      },
+      "ai": {
+        "prediction": null,
+        "confidence": null,
+        "recommendation": null,
+        "reasoning": null
+      },
+      "scoring": {
+        "pick": "1",
+        "prob": 71.1,
+        "ev": null,
+        "edge": null,
+        "sources": 2,
+        "components": {
+          "forebet": 0.77,
+          "form": 0.6
+        }
+      },
+      "predictionGrade": "D",
+      "dataQuality": {
+        "sources_available": 2,
+        "quality_score": 0.5,
+        "h2h_available": true,
+        "h2h_neutral": false,
+        "forebet_available": true,
+        "sofascore_available": false,
+        "gemini_available": false,
+        "odds_available": false,
+        "form_available": true,
+        "h2h_count": 1,
+        "consensus_strength": "weak",
+        "market_model_gap": null,
+        "skip_reason": "no_odds"
       },
       "sidesReversed": false,
       "oddsOrientationUnknown": false
