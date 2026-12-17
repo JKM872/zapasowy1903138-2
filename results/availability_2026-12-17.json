@@ -1433,63 +1433,45 @@
   "aiSummarySig": "2026-12-17T17:08:26.460796+00:00|False"
  },
  "basketball|Real Madrid|Valencia": {
-  "checkedAt": "2026-12-17T09:01:07.374514+00:00",
+  "checkedAt": "2026-12-17T18:57:43.396619+00:00",
   "source": "llm",
   "confirmed": false,
   "side": "home",
   "home": [
    {
-    "name": "Alberto Abalde",
-    "importance": "star",
+    "name": "Gabriel Deck",
+    "importance": "other",
     "status": "out",
-    "reason": "still out, not 100% fit"
+    "reason": "left shoulder surgery, out until mid‑February to mid‑March"
    },
    {
-    "name": "Mikael Jantunen",
+    "name": "Olivier Sarr",
     "importance": "key",
     "status": "out",
-    "reason": "still out, not 100% fit"
-   },
-   {
-    "name": "Usman Sarr",
-    "importance": "key",
-    "status": "doubtful",
-    "reason": "minor injury, availability uncertain"
+    "reason": "foot problem, undergoing tests, return unknown"
    }
   ],
   "away": [
    {
-    "name": "Lucas Marí",
-    "importance": "star",
-    "status": "out",
-    "reason": "injury"
-   },
-   {
-    "name": "Nate Reuvers",
+    "name": "Nathan Reuvers",
     "importance": "key",
     "status": "out",
-    "reason": "injury"
-   },
-   {
-    "name": "Mo Gueye",
-    "importance": "other",
-    "status": "out",
-    "reason": "technical discard (suspension)"
+    "reason": "fracture surgery, out for months"
    }
   ],
   "sources": [
-   "https://www.larazon.es/compras/real-madrid-valencia-basket-blancos-reciben-taronja-abalde-jantunen-sarr-algodones-3v3r_202612176b2239de5f2d1a5f7142098b.html",
-   "https://actualidadvalencia.com/valencia-real-madrid-euroliga-pedro-martinez/",
    "https://basketballstats.eu/en/game/real-madrid-valencia-18/",
-   "https://dailyil.com/en/league/euroleague/",
-   "https://eurofantasyhoops.com/injuries/"
+   "https://basketguru.eu/injuries",
+   "https://sportando.basketball/en/euroleague-injury-report-round-18-december-17-games/",
+   "https://eurofantasyhoops.com/match/E2026-174/",
+   "https://dailyil.com/en/league/euroleague/"
   ],
   "lineup": null,
   "board": "ok",
   "top_block": false,
   "netStars": 0,
   "netKey": 0,
-  "llmAt": "2026-12-17T09:01:07.374514+00:00",
+  "llmAt": "2026-12-17T18:57:43.396619+00:00",
   "sport": "basketball",
   "extra": {
    "home": [
@@ -1516,6 +1498,22 @@
      "source": "rotowire",
      "url": "https://www.rotowire.com/euro/injury-report.php",
      "position": "C"
+    },
+    {
+     "name": "Timothe Luwawu-Cabarrot",
+     "status": "out",
+     "reason": "OUT (Ankle)",
+     "source": "rotowire",
+     "url": "https://www.rotowire.com/euro/injury-report.php",
+     "position": "F"
+    },
+    {
+     "name": "Gabriele Procida",
+     "status": "doubtful",
+     "reason": "Game Time Decision (Undisclosed)",
+     "source": "rotowire",
+     "url": "https://www.rotowire.com/euro/injury-report.php",
+     "position": "F"
     },
     {
      "name": "Olivier Sarr",
@@ -1600,8 +1598,8 @@
   },
   "signals": [],
   "status": "no_key_absence",
-  "aiSummary": "Real Madrid is missing star Alberto Abalde and key player Mikael Jantunen, while Usman Sarr is doubtful. Valencia is also missing star Lucas Marí and key player Nate Reuvers, but the home team's absences are more significant.",
-  "aiSummarySig": "2026-12-17T09:01:07.374514+00:00|False"
+  "aiSummary": "Real Madrid is missing key player Olivier Sarr due to a foot problem, while Valencia is without key player Nathan Reuvers due to a fracture. The absence of Sarr weakens our pick, though Valencia also suffers a significant loss.",
+  "aiSummarySig": "2026-12-17T18:57:43.396619+00:00|False"
  },
  "basketball|Uniao Corinthians|Sao Jose": {
   "checkedAt": "2026-12-17T17:21:34.246794+00:00",
@@ -2652,14 +2650,22 @@
   "aiSummarySig": "2026-12-17T09:01:07.374514+00:00|False"
  },
  "football|Wisla Plock|Lech Poznan": {
-  "checkedAt": "2026-12-17T17:21:34.246794+00:00",
+  "checkedAt": "2026-12-17T18:57:43.396619+00:00",
   "source": "sofascore",
-  "confirmed": false,
+  "confirmed": true,
   "side": "away",
   "home": [
    {
-    "name": "J. Pršir",
+    "name": "D. Gallapeni",
     "importance": "star",
+    "status": "out",
+    "reason": "on the bench (confirmed line-up)",
+    "id": 1499083,
+    "source": "sofascore"
+   },
+   {
+    "name": "J. Pršir",
+    "importance": "key",
     "status": "out",
     "reason": "yellow_card_accumulation_suspension",
     "id": 880745,
@@ -2669,7 +2675,7 @@
   "away": [
    {
     "name": "A. Douglas",
-    "importance": "star",
+    "importance": "other",
     "status": "out",
     "reason": "Broken Rib",
     "id": 909618,
@@ -2677,7 +2683,7 @@
    },
    {
     "name": "A. Gholizadeh",
-    "importance": "star",
+    "importance": "other",
     "status": "out",
     "reason": "Cruciate Ligament Injury",
     "id": 359350,
@@ -2709,11 +2715,471 @@
    }
   ],
   "sources": null,
-  "lineup": null,
-  "board": "drop",
-  "top_block": true,
-  "netStars": 2,
-  "netKey": 2,
+  "lineup": {
+   "home": [
+    {
+     "name": "R. Leszczyński",
+     "id": 72255,
+     "star": false
+    },
+    {
+     "name": "F. Hiszpański",
+     "id": 158085,
+     "star": false
+    },
+    {
+     "name": "M. Haglind Sangre",
+     "id": 181613,
+     "star": false
+    },
+    {
+     "name": "M. Kamiński",
+     "id": 73980,
+     "star": false
+    },
+    {
+     "name": "A. Silva",
+     "id": 1523663,
+     "star": true
+    },
+    {
+     "name": "P. Kun",
+     "id": 281307,
+     "star": false
+    },
+    {
+     "name": "Ž. Rogelj",
+     "id": 888605,
+     "star": false
+    },
+    {
+     "name": "A. Radwanski",
+     "id": 796980,
+     "star": false
+    },
+    {
+     "name": "S. Tavares",
+     "id": 989889,
+     "star": true
+    },
+    {
+     "name": "S. Akere",
+     "id": 1387184,
+     "star": false
+    },
+    {
+     "name": "D. Jurić",
+     "id": 855970,
+     "star": false
+    }
+   ],
+   "away": [
+    {
+     "name": "M. Lis",
+     "id": 798375,
+     "star": false
+    },
+    {
+     "name": "J. Pereira",
+     "id": 809489,
+     "star": false
+    },
+    {
+     "name": "M. Skrzypczak",
+     "id": 981527,
+     "star": false
+    },
+    {
+     "name": "R. Gumny",
+     "id": 834986,
+     "star": false
+    },
+    {
+     "name": "M. Gurgul",
+     "id": 1423459,
+     "star": true
+    },
+    {
+     "name": "R. Murawski",
+     "id": 227440,
+     "star": false
+    },
+    {
+     "name": "K. Delikat",
+     "id": 1931487,
+     "star": false
+    },
+    {
+     "name": "P. Wålemark",
+     "id": 1014588,
+     "star": true
+    },
+    {
+     "name": "P. Rodríguez",
+     "id": 1014682,
+     "star": false
+    },
+    {
+     "name": "L. Palma",
+     "id": 905421,
+     "star": false
+    },
+    {
+     "name": "M. Ishak",
+     "id": 114062,
+     "star": false
+    }
+   ]
+  },
+  "board": "ok",
+  "top_block": false,
+  "netStars": 0,
+  "netKey": -1,
+  "lineupInfo": {
+   "confirmed": true,
+   "lineup": {
+    "home": [
+     {
+      "name": "R. Leszczyński",
+      "id": 72255,
+      "star": false
+     },
+     {
+      "name": "F. Hiszpański",
+      "id": 158085,
+      "star": false
+     },
+     {
+      "name": "M. Haglind Sangre",
+      "id": 181613,
+      "star": false
+     },
+     {
+      "name": "M. Kamiński",
+      "id": 73980,
+      "star": false
+     },
+     {
+      "name": "A. Silva",
+      "id": 1523663,
+      "star": true
+     },
+     {
+      "name": "P. Kun",
+      "id": 281307,
+      "star": false
+     },
+     {
+      "name": "Ž. Rogelj",
+      "id": 888605,
+      "star": false
+     },
+     {
+      "name": "A. Radwanski",
+      "id": 796980,
+      "star": false
+     },
+     {
+      "name": "S. Tavares",
+      "id": 989889,
+      "star": true
+     },
+     {
+      "name": "S. Akere",
+      "id": 1387184,
+      "star": false
+     },
+     {
+      "name": "D. Jurić",
+      "id": 855970,
+      "star": false
+     }
+    ],
+    "away": [
+     {
+      "name": "M. Lis",
+      "id": 798375,
+      "star": false
+     },
+     {
+      "name": "J. Pereira",
+      "id": 809489,
+      "star": false
+     },
+     {
+      "name": "M. Skrzypczak",
+      "id": 981527,
+      "star": false
+     },
+     {
+      "name": "R. Gumny",
+      "id": 834986,
+      "star": false
+     },
+     {
+      "name": "M. Gurgul",
+      "id": 1423459,
+      "star": true
+     },
+     {
+      "name": "R. Murawski",
+      "id": 227440,
+      "star": false
+     },
+     {
+      "name": "K. Delikat",
+      "id": 1931487,
+      "star": false
+     },
+     {
+      "name": "P. Wålemark",
+      "id": 1014588,
+      "star": true
+     },
+     {
+      "name": "P. Rodríguez",
+      "id": 1014682,
+      "star": false
+     },
+     {
+      "name": "L. Palma",
+      "id": 905421,
+      "star": false
+     },
+     {
+      "name": "M. Ishak",
+      "id": 114062,
+      "star": false
+     }
+    ]
+   },
+   "squad": {
+    "home": [
+     {
+      "id": 72255,
+      "name": "R. Leszczyński",
+      "sub": false
+     },
+     {
+      "id": 158085,
+      "name": "F. Hiszpański",
+      "sub": false
+     },
+     {
+      "id": 181613,
+      "name": "M. Haglind Sangre",
+      "sub": false
+     },
+     {
+      "id": 73980,
+      "name": "M. Kamiński",
+      "sub": false
+     },
+     {
+      "id": 1523663,
+      "name": "A. Silva",
+      "sub": false
+     },
+     {
+      "id": 281307,
+      "name": "P. Kun",
+      "sub": false
+     },
+     {
+      "id": 888605,
+      "name": "Ž. Rogelj",
+      "sub": false
+     },
+     {
+      "id": 796980,
+      "name": "A. Radwanski",
+      "sub": false
+     },
+     {
+      "id": 989889,
+      "name": "S. Tavares",
+      "sub": false
+     },
+     {
+      "id": 1387184,
+      "name": "S. Akere",
+      "sub": false
+     },
+     {
+      "id": 855970,
+      "name": "D. Jurić",
+      "sub": false
+     },
+     {
+      "id": 1513575,
+      "name": "J. Burek",
+      "sub": true
+     },
+     {
+      "id": 1148154,
+      "name": "P. Misiak",
+      "sub": true
+     },
+     {
+      "id": 138596,
+      "name": "M. Flis",
+      "sub": true
+     },
+     {
+      "id": 1885391,
+      "name": "M. Więckowski",
+      "sub": true
+     },
+     {
+      "id": 338225,
+      "name": "K. Pomorski",
+      "sub": true
+     },
+     {
+      "id": 1436340,
+      "name": "G. Kuchko",
+      "sub": true
+     },
+     {
+      "id": 1499083,
+      "name": "D. Gallapeni",
+      "sub": true
+     },
+     {
+      "id": 1016016,
+      "name": "O. Kobacki",
+      "sub": true
+     },
+     {
+      "id": 1106808,
+      "name": "S. Hamulić",
+      "sub": true
+     },
+     {
+      "id": 2038840,
+      "name": "K. Błaszkiewicz",
+      "sub": true
+     }
+    ],
+    "away": [
+     {
+      "id": 798375,
+      "name": "M. Lis",
+      "sub": false
+     },
+     {
+      "id": 809489,
+      "name": "J. Pereira",
+      "sub": false
+     },
+     {
+      "id": 981527,
+      "name": "M. Skrzypczak",
+      "sub": false
+     },
+     {
+      "id": 834986,
+      "name": "R. Gumny",
+      "sub": false
+     },
+     {
+      "id": 1423459,
+      "name": "M. Gurgul",
+      "sub": false
+     },
+     {
+      "id": 227440,
+      "name": "R. Murawski",
+      "sub": false
+     },
+     {
+      "id": 1931487,
+      "name": "K. Delikat",
+      "sub": false
+     },
+     {
+      "id": 1014588,
+      "name": "P. Wålemark",
+      "sub": false
+     },
+     {
+      "id": 1014682,
+      "name": "P. Rodríguez",
+      "sub": false
+     },
+     {
+      "id": 905421,
+      "name": "L. Palma",
+      "sub": false
+     },
+     {
+      "id": 114062,
+      "name": "M. Ishak",
+      "sub": false
+     },
+     {
+      "id": 40973,
+      "name": "K. Johnsson",
+      "sub": true
+     },
+     {
+      "id": 2451076,
+      "name": "W. Obremski",
+      "sub": true
+     },
+     {
+      "id": 1200442,
+      "name": "T. Yegbe",
+      "sub": true
+     },
+     {
+      "id": 2260508,
+      "name": "P. Bartczak",
+      "sub": true
+     },
+     {
+      "id": 2183992,
+      "name": "H. Janyszka",
+      "sub": true
+     },
+     {
+      "id": 905474,
+      "name": "A. Sayyad",
+      "sub": true
+     },
+     {
+      "id": 860157,
+      "name": "L. Bengtsson",
+      "sub": true
+     },
+     {
+      "id": 981192,
+      "name": "D. Håkans",
+      "sub": true
+     },
+     {
+      "id": 791953,
+      "name": "G. Berggren",
+      "sub": true
+     },
+     {
+      "id": 335887,
+      "name": "F. Jagiełło",
+      "sub": true
+     },
+     {
+      "id": 1548943,
+      "name": "K. Jakóbczyk",
+      "sub": true
+     },
+     {
+      "id": 1945577,
+      "name": "W. Szymczak",
+      "sub": true
+     }
+    ]
+   }
+  },
   "sport": "football",
   "eventId": 17711252,
   "teams": {
@@ -2774,27 +3240,30 @@
     "eid": 16945031
    }
   },
-  "signals": [],
-  "status": "no_key_absence",
-  "aiSummary": "Wisla Plock misses star player J. Pršir due to suspension, while Lech Poznan is missing several key players including A.",
-  "aiSummarySig": "2026-12-17T17:21:34.246794+00:00|False"
- },
- "football|CSKA-Sofia|FC Thun": {
-  "checkedAt": "2026-12-17T00:54:10.985319+00:00",
-  "source": "sofascore",
-  "confirmed": false,
-  "side": "home",
-  "home": [
+  "signals": [
    {
-    "name": "S. Sensi",
-    "importance": "key",
-    "status": "doubtful",
-    "reason": "Thigh Injury",
-    "id": 294313,
-    "source": "sofascore"
+    "kind": "lineups_ok"
    }
   ],
+  "status": "lineups_ok",
+  "aiSummary": "Wisla Plock is missing D. Gallapeni (on the bench) and J.",
+  "aiSummarySig": "2026-12-17T18:57:43.396619+00:00|True"
+ },
+ "football|CSKA-Sofia|FC Thun": {
+  "checkedAt": "2026-12-17T18:57:43.396619+00:00",
+  "source": "sofascore",
+  "confirmed": true,
+  "side": "home",
+  "home": [],
   "away": [
+   {
+    "name": "N. Steffen",
+    "importance": "star",
+    "status": "out",
+    "reason": "on the bench (confirmed line-up)",
+    "id": 909982,
+    "source": "sofascore"
+   },
    {
     "name": "F. Saiz",
     "importance": "other",
@@ -2813,7 +3282,7 @@
    },
    {
     "name": "J. Bamert",
-    "importance": "star",
+    "importance": "key",
     "status": "out",
     "reason": "Muscle Injury",
     "id": 814022,
@@ -2828,6 +3297,14 @@
     "source": "sofascore"
    },
    {
+    "name": "M. Käit",
+    "importance": "key",
+    "status": "out",
+    "reason": "Muscle Injury",
+    "id": 354052,
+    "source": "sofascore"
+   },
+   {
     "name": "N. Christoffersson",
     "importance": "key",
     "status": "out",
@@ -2837,11 +3314,471 @@
    }
   ],
   "sources": null,
-  "lineup": null,
+  "lineup": {
+   "home": [
+    {
+     "name": "F. Lapoukhov",
+     "id": 1028839,
+     "star": true
+    },
+    {
+     "name": "T. Ouorou",
+     "id": 1397744,
+     "star": false
+    },
+    {
+     "name": "D. Almeida",
+     "id": 811562,
+     "star": false
+    },
+    {
+     "name": "J. Gbamin",
+     "id": 326343,
+     "star": true
+    },
+    {
+     "name": "F. Rodríguez",
+     "id": 980485,
+     "star": false
+    },
+    {
+     "name": "Á. Martino",
+     "id": 860046,
+     "star": false
+    },
+    {
+     "name": "M. Ebong",
+     "id": 889009,
+     "star": false
+    },
+    {
+     "name": "B. Jordão",
+     "id": 845791,
+     "star": false
+    },
+    {
+     "name": "S. Sensi",
+     "id": 294313,
+     "star": false
+    },
+    {
+     "name": "I. Pittas",
+     "id": 794659,
+     "star": false
+    },
+    {
+     "name": "L. Godoy",
+     "id": 1065972,
+     "star": true
+    }
+   ],
+   "away": [
+    {
+     "name": "T. Spycher",
+     "id": 1130617,
+     "star": false
+    },
+    {
+     "name": "F. Fehr",
+     "id": 1009784,
+     "star": true
+    },
+    {
+     "name": "N. Bürgy",
+     "id": 580368,
+     "star": false
+    },
+    {
+     "name": "M. Bürki",
+     "id": 234956,
+     "star": false
+    },
+    {
+     "name": "T. Strannegård",
+     "id": 1001702,
+     "star": false
+    },
+    {
+     "name": "N. Maier",
+     "id": 966661,
+     "star": false
+    },
+    {
+     "name": "N. Zoukit",
+     "id": 1143179,
+     "star": false
+    },
+    {
+     "name": "J. Roth",
+     "id": 927739,
+     "star": false
+    },
+    {
+     "name": "P. Kristal",
+     "id": 1188582,
+     "star": false
+    },
+    {
+     "name": "R. Braschi",
+     "id": 1526932,
+     "star": true
+    },
+    {
+     "name": "F. Dursun",
+     "id": 1149221,
+     "star": false
+    }
+   ]
+  },
   "board": "ok",
   "top_block": false,
   "netStars": -1,
-  "netKey": -3,
+  "netKey": -5,
+  "lineupInfo": {
+   "confirmed": true,
+   "lineup": {
+    "home": [
+     {
+      "name": "F. Lapoukhov",
+      "id": 1028839,
+      "star": true
+     },
+     {
+      "name": "T. Ouorou",
+      "id": 1397744,
+      "star": false
+     },
+     {
+      "name": "D. Almeida",
+      "id": 811562,
+      "star": false
+     },
+     {
+      "name": "J. Gbamin",
+      "id": 326343,
+      "star": true
+     },
+     {
+      "name": "F. Rodríguez",
+      "id": 980485,
+      "star": false
+     },
+     {
+      "name": "Á. Martino",
+      "id": 860046,
+      "star": false
+     },
+     {
+      "name": "M. Ebong",
+      "id": 889009,
+      "star": false
+     },
+     {
+      "name": "B. Jordão",
+      "id": 845791,
+      "star": false
+     },
+     {
+      "name": "S. Sensi",
+      "id": 294313,
+      "star": false
+     },
+     {
+      "name": "I. Pittas",
+      "id": 794659,
+      "star": false
+     },
+     {
+      "name": "L. Godoy",
+      "id": 1065972,
+      "star": true
+     }
+    ],
+    "away": [
+     {
+      "name": "T. Spycher",
+      "id": 1130617,
+      "star": false
+     },
+     {
+      "name": "F. Fehr",
+      "id": 1009784,
+      "star": true
+     },
+     {
+      "name": "N. Bürgy",
+      "id": 580368,
+      "star": false
+     },
+     {
+      "name": "M. Bürki",
+      "id": 234956,
+      "star": false
+     },
+     {
+      "name": "T. Strannegård",
+      "id": 1001702,
+      "star": false
+     },
+     {
+      "name": "N. Maier",
+      "id": 966661,
+      "star": false
+     },
+     {
+      "name": "N. Zoukit",
+      "id": 1143179,
+      "star": false
+     },
+     {
+      "name": "J. Roth",
+      "id": 927739,
+      "star": false
+     },
+     {
+      "name": "P. Kristal",
+      "id": 1188582,
+      "star": false
+     },
+     {
+      "name": "R. Braschi",
+      "id": 1526932,
+      "star": true
+     },
+     {
+      "name": "F. Dursun",
+      "id": 1149221,
+      "star": false
+     }
+    ]
+   },
+   "squad": {
+    "home": [
+     {
+      "id": 1028839,
+      "name": "F. Lapoukhov",
+      "sub": false
+     },
+     {
+      "id": 1397744,
+      "name": "T. Ouorou",
+      "sub": false
+     },
+     {
+      "id": 811562,
+      "name": "D. Almeida",
+      "sub": false
+     },
+     {
+      "id": 326343,
+      "name": "J. Gbamin",
+      "sub": false
+     },
+     {
+      "id": 980485,
+      "name": "F. Rodríguez",
+      "sub": false
+     },
+     {
+      "id": 860046,
+      "name": "Á. Martino",
+      "sub": false
+     },
+     {
+      "id": 889009,
+      "name": "M. Ebong",
+      "sub": false
+     },
+     {
+      "id": 845791,
+      "name": "B. Jordão",
+      "sub": false
+     },
+     {
+      "id": 294313,
+      "name": "S. Sensi",
+      "sub": false
+     },
+     {
+      "id": 794659,
+      "name": "I. Pittas",
+      "sub": false
+     },
+     {
+      "id": 1065972,
+      "name": "L. Godoy",
+      "sub": false
+     },
+     {
+      "id": 94686,
+      "name": "D. Evtimov",
+      "sub": true
+     },
+     {
+      "id": 1046354,
+      "name": "Pastor",
+      "sub": true
+     },
+     {
+      "id": 1381595,
+      "name": "T. Ivanov",
+      "sub": true
+     },
+     {
+      "id": 978199,
+      "name": "A. Yordanov",
+      "sub": true
+     },
+     {
+      "id": 1049003,
+      "name": "M. Brahimi",
+      "sub": true
+     },
+     {
+      "id": 1866051,
+      "name": "P. Panayotov",
+      "sub": true
+     },
+     {
+      "id": 1587296,
+      "name": "V. Kaymakanov",
+      "sub": true
+     },
+     {
+      "id": 982211,
+      "name": "C. Itu",
+      "sub": true
+     },
+     {
+      "id": 1606478,
+      "name": "I. Solet",
+      "sub": true
+     },
+     {
+      "id": 1046596,
+      "name": "J. Eto'o",
+      "sub": true
+     },
+     {
+      "id": 907476,
+      "name": "J. Zwarts",
+      "sub": true
+     }
+    ],
+    "away": [
+     {
+      "id": 1130617,
+      "name": "T. Spycher",
+      "sub": false
+     },
+     {
+      "id": 1009784,
+      "name": "F. Fehr",
+      "sub": false
+     },
+     {
+      "id": 580368,
+      "name": "N. Bürgy",
+      "sub": false
+     },
+     {
+      "id": 234956,
+      "name": "M. Bürki",
+      "sub": false
+     },
+     {
+      "id": 1001702,
+      "name": "T. Strannegård",
+      "sub": false
+     },
+     {
+      "id": 966661,
+      "name": "N. Maier",
+      "sub": false
+     },
+     {
+      "id": 1143179,
+      "name": "N. Zoukit",
+      "sub": false
+     },
+     {
+      "id": 927739,
+      "name": "J. Roth",
+      "sub": false
+     },
+     {
+      "id": 1188582,
+      "name": "P. Kristal",
+      "sub": false
+     },
+     {
+      "id": 1526932,
+      "name": "R. Braschi",
+      "sub": false
+     },
+     {
+      "id": 1149221,
+      "name": "F. Dursun",
+      "sub": false
+     },
+     {
+      "id": 909982,
+      "name": "N. Steffen",
+      "sub": true
+     },
+     {
+      "id": 1926084,
+      "name": "O. Mambwa",
+      "sub": true
+     },
+     {
+      "id": 1405639,
+      "name": "M. Seiler",
+      "sub": true
+     },
+     {
+      "id": 1014357,
+      "name": "A. Balaruban",
+      "sub": true
+     },
+     {
+      "id": 1974256,
+      "name": "L. Passavant ",
+      "sub": true
+     },
+     {
+      "id": 1417042,
+      "name": "D. Derbaci",
+      "sub": true
+     },
+     {
+      "id": 1036153,
+      "name": "N. Reichmuth",
+      "sub": true
+     },
+     {
+      "id": 1926113,
+      "name": "A. Ilic",
+      "sub": true
+     },
+     {
+      "id": 886289,
+      "name": "B. Labeau",
+      "sub": true
+     },
+     {
+      "id": 2316106,
+      "name": "S. Lengen",
+      "sub": true
+     },
+     {
+      "id": 1408521,
+      "name": "M. Gutbub",
+      "sub": true
+     }
+    ]
+   }
+  },
   "sport": "football",
   "eventId": 16945714,
   "teams": {
@@ -2865,15 +3802,19 @@
     "eid": 17120953
    }
   },
-  "signals": [],
-  "status": "no_key_absence",
-  "aiSummary": "CSKA-Sofia (home) faces FC Thun (away) in a football match.",
-  "aiSummarySig": "2026-12-17T00:54:10.985319+00:00|False"
+  "signals": [
+   {
+    "kind": "lineups_ok"
+   }
+  ],
+  "status": "lineups_ok",
+  "aiSummary": "FC Thun is missing several key players – Montolio, Bamert, Käit and Christoffersson – which weakens their squad.",
+  "aiSummarySig": "2026-12-17T18:57:43.396619+00:00|True"
  },
  "football|Panathinaikos|Brighton": {
-  "checkedAt": "2026-12-17T00:54:10.985319+00:00",
+  "checkedAt": "2026-12-17T18:57:43.396619+00:00",
   "source": "sofascore",
-  "confirmed": false,
+  "confirmed": true,
   "side": "away",
   "home": [
    {
@@ -2904,7 +3845,7 @@
   "away": [
    {
     "name": "K. Mitoma",
-    "importance": "other",
+    "importance": "key",
     "status": "out",
     "reason": "Hamstring Injury",
     "id": 936849,
@@ -2925,22 +3866,464 @@
     "reason": "Appendicitis",
     "id": 1568186,
     "source": "sofascore"
-   },
-   {
-    "name": "S. Tzimas",
-    "importance": "other",
-    "status": "out",
-    "reason": "Cruciate Ligament Injury",
-    "id": 1155321,
-    "source": "sofascore"
    }
   ],
   "sources": null,
-  "lineup": null,
+  "lineup": {
+   "home": [
+    {
+     "name": "I. Peña",
+     "id": 794949,
+     "star": false
+    },
+    {
+     "name": "D. Calabria",
+     "id": 318607,
+     "star": false
+    },
+    {
+     "name": "S. de Vrij",
+     "id": 91046,
+     "star": false
+    },
+    {
+     "name": "E. Palmer Brown",
+     "id": 540112,
+     "star": false
+    },
+    {
+     "name": "V. Kristiansen",
+     "id": 1092409,
+     "star": true
+    },
+    {
+     "name": "I. Louza",
+     "id": 965943,
+     "star": true
+    },
+    {
+     "name": "K. Kangwa",
+     "id": 986253,
+     "star": false
+    },
+    {
+     "name": "V. Taborda",
+     "id": 1131037,
+     "star": false
+    },
+    {
+     "name": "A. Jagušić",
+     "id": 1495717,
+     "star": false
+    },
+    {
+     "name": "F. Pellistri",
+     "id": 989803,
+     "star": false
+    },
+    {
+     "name": "E. Rastoder",
+     "id": 1084939,
+     "star": false
+    }
+   ],
+   "away": [
+    {
+     "name": "B. Verbruggen",
+     "id": 994363,
+     "star": false
+    },
+    {
+     "name": "Costinha",
+     "id": 988333,
+     "star": false
+    },
+    {
+     "name": "O. Boscagli",
+     "id": 788784,
+     "star": false
+    },
+    {
+     "name": "L. Vušković",
+     "id": 1405212,
+     "star": true
+    },
+    {
+     "name": "J. Hadjam",
+     "id": 1049534,
+     "star": false
+    },
+    {
+     "name": "C. Andrés",
+     "id": 1464641,
+     "star": false
+    },
+    {
+     "name": "P. Groß",
+     "id": 48480,
+     "star": false
+    },
+    {
+     "name": "G. Rutter",
+     "id": 946695,
+     "star": false
+    },
+    {
+     "name": "Y. Ayari",
+     "id": 1036269,
+     "star": true
+    },
+    {
+     "name": "I. Osman",
+     "id": 1471095,
+     "star": false
+    },
+    {
+     "name": "C. Kostoulas",
+     "id": 1416535,
+     "star": true
+    }
+   ]
+  },
   "board": "ok",
   "top_block": false,
   "netStars": -1,
-  "netKey": -1,
+  "netKey": 0,
+  "lineupInfo": {
+   "confirmed": true,
+   "lineup": {
+    "home": [
+     {
+      "name": "I. Peña",
+      "id": 794949,
+      "star": false
+     },
+     {
+      "name": "D. Calabria",
+      "id": 318607,
+      "star": false
+     },
+     {
+      "name": "S. de Vrij",
+      "id": 91046,
+      "star": false
+     },
+     {
+      "name": "E. Palmer Brown",
+      "id": 540112,
+      "star": false
+     },
+     {
+      "name": "V. Kristiansen",
+      "id": 1092409,
+      "star": true
+     },
+     {
+      "name": "I. Louza",
+      "id": 965943,
+      "star": true
+     },
+     {
+      "name": "K. Kangwa",
+      "id": 986253,
+      "star": false
+     },
+     {
+      "name": "V. Taborda",
+      "id": 1131037,
+      "star": false
+     },
+     {
+      "name": "A. Jagušić",
+      "id": 1495717,
+      "star": false
+     },
+     {
+      "name": "F. Pellistri",
+      "id": 989803,
+      "star": false
+     },
+     {
+      "name": "E. Rastoder",
+      "id": 1084939,
+      "star": false
+     }
+    ],
+    "away": [
+     {
+      "name": "B. Verbruggen",
+      "id": 994363,
+      "star": false
+     },
+     {
+      "name": "Costinha",
+      "id": 988333,
+      "star": false
+     },
+     {
+      "name": "O. Boscagli",
+      "id": 788784,
+      "star": false
+     },
+     {
+      "name": "L. Vušković",
+      "id": 1405212,
+      "star": true
+     },
+     {
+      "name": "J. Hadjam",
+      "id": 1049534,
+      "star": false
+     },
+     {
+      "name": "C. Andrés",
+      "id": 1464641,
+      "star": false
+     },
+     {
+      "name": "P. Groß",
+      "id": 48480,
+      "star": false
+     },
+     {
+      "name": "G. Rutter",
+      "id": 946695,
+      "star": false
+     },
+     {
+      "name": "Y. Ayari",
+      "id": 1036269,
+      "star": true
+     },
+     {
+      "name": "I. Osman",
+      "id": 1471095,
+      "star": false
+     },
+     {
+      "name": "C. Kostoulas",
+      "id": 1416535,
+      "star": true
+     }
+    ]
+   },
+   "squad": {
+    "home": [
+     {
+      "id": 794949,
+      "name": "I. Peña",
+      "sub": false
+     },
+     {
+      "id": 318607,
+      "name": "D. Calabria",
+      "sub": false
+     },
+     {
+      "id": 91046,
+      "name": "S. de Vrij",
+      "sub": false
+     },
+     {
+      "id": 540112,
+      "name": "E. Palmer Brown",
+      "sub": false
+     },
+     {
+      "id": 1092409,
+      "name": "V. Kristiansen",
+      "sub": false
+     },
+     {
+      "id": 965943,
+      "name": "I. Louza",
+      "sub": false
+     },
+     {
+      "id": 986253,
+      "name": "K. Kangwa",
+      "sub": false
+     },
+     {
+      "id": 1131037,
+      "name": "V. Taborda",
+      "sub": false
+     },
+     {
+      "id": 1495717,
+      "name": "A. Jagušić",
+      "sub": false
+     },
+     {
+      "id": 989803,
+      "name": "F. Pellistri",
+      "sub": false
+     },
+     {
+      "id": 1084939,
+      "name": "E. Rastoder",
+      "sub": false
+     },
+     {
+      "id": 280543,
+      "name": "K. Kotsaris",
+      "sub": true
+     },
+     {
+      "id": 2331642,
+      "name": "C. Gitonas",
+      "sub": true
+     },
+     {
+      "id": 1406066,
+      "name": "G. M. Katris",
+      "sub": true
+     },
+     {
+      "id": 1009065,
+      "name": "T. Tsapras",
+      "sub": true
+     },
+     {
+      "id": 377302,
+      "name": "G. Kyriakopoulos",
+      "sub": true
+     },
+     {
+      "id": 799216,
+      "name": "P. Chirivella",
+      "sub": true
+     },
+     {
+      "id": 1524207,
+      "name": "S. Kontouris",
+      "sub": true
+     },
+     {
+      "id": 1165457,
+      "name": "A. Tetteh",
+      "sub": true
+     },
+     {
+      "id": 541464,
+      "name": "C. Dessers",
+      "sub": true
+     },
+     {
+      "id": 1990907,
+      "name": "I. Nempis",
+      "sub": true
+     },
+     {
+      "id": 803483,
+      "name": "L. García",
+      "sub": true
+     }
+    ],
+    "away": [
+     {
+      "id": 994363,
+      "name": "B. Verbruggen",
+      "sub": false
+     },
+     {
+      "id": 988333,
+      "name": "Costinha",
+      "sub": false
+     },
+     {
+      "id": 788784,
+      "name": "O. Boscagli",
+      "sub": false
+     },
+     {
+      "id": 1405212,
+      "name": "L. Vušković",
+      "sub": false
+     },
+     {
+      "id": 1049534,
+      "name": "J. Hadjam",
+      "sub": false
+     },
+     {
+      "id": 1464641,
+      "name": "C. Andrés",
+      "sub": false
+     },
+     {
+      "id": 48480,
+      "name": "P. Groß",
+      "sub": false
+     },
+     {
+      "id": 946695,
+      "name": "G. Rutter",
+      "sub": false
+     },
+     {
+      "id": 1036269,
+      "name": "Y. Ayari",
+      "sub": false
+     },
+     {
+      "id": 1471095,
+      "name": "I. Osman",
+      "sub": false
+     },
+     {
+      "id": 1416535,
+      "name": "C. Kostoulas",
+      "sub": false
+     },
+     {
+      "id": 31867,
+      "name": "J. Steele",
+      "sub": true
+     },
+     {
+      "id": 1007073,
+      "name": "T. McGill",
+      "sub": true
+     },
+     {
+      "id": 825844,
+      "name": "F. Kadıoğlu",
+      "sub": true
+     },
+     {
+      "id": 997152,
+      "name": "M. De Cuyper",
+      "sub": true
+     },
+     {
+      "id": 888340,
+      "name": "M. Svoboda",
+      "sub": true
+     },
+     {
+      "id": 1142315,
+      "name": "J. Hinshelwood",
+      "sub": true
+     },
+     {
+      "id": 891829,
+      "name": "M. O'Riley",
+      "sub": true
+     },
+     {
+      "id": 1007093,
+      "name": "F. Azeez",
+      "sub": true
+     },
+     {
+      "id": 1119328,
+      "name": "P. David",
+      "sub": true
+     }
+    ]
+   }
+  },
   "sport": "football",
   "extra": {
    "home": [],
@@ -3065,13 +4448,20 @@
     "eid": 16363724
    }
   },
-  "signals": [],
-  "status": "no_key_absence",
-  "aiSummary": "Panathinaikos and Brighton have several key players absent for their upcoming match. Panathinaikos misses A.",
-  "aiSummarySig": "2026-12-17T00:54:10.985319+00:00|False"
+  "signals": [
+   {
+    "kind": "star_out",
+    "name": "D. Gómez",
+    "share": 0.25,
+    "unit": "G+A",
+    "reason": "not in the matchday squad",
+    "source": "sofascore"
+   }
+  ],
+  "status": "star_out"
  },
  "football|Granada|Athletic Bilbao": {
-  "checkedAt": "2026-12-17T00:54:10.985319+00:00",
+  "checkedAt": "2026-12-17T18:57:43.396619+00:00",
   "source": "sofascore",
   "confirmed": false,
   "side": "away",
@@ -3170,9 +4560,7 @@
    }
   },
   "signals": [],
-  "status": "no_key_absence",
-  "aiSummary": "Granada's S. Rodelas and P.",
-  "aiSummarySig": "2026-12-17T00:54:10.985319+00:00|False"
+  "status": "no_key_absence"
  },
  "handball|Steaua Bucuresti|Timisoara": {
   "checkedAt": "2026-12-17T09:01:07.374514+00:00",
@@ -3289,8 +4677,8 @@
     "eid": 16361596
    }
   },
-  "aiSummary": "Match: Runar vs Kolstad (handball). Our pick: Kolstad (away).",
-  "aiSummarySig": "2026-12-17T00:54:10.985319+00:00|False",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-17T17:08:26.460796+00:00|False",
   "lastFailAt": "2026-12-17T17:21:34.246794+00:00",
   "signals": [],
   "status": "no_key_absence"
@@ -6018,7 +7406,7 @@
   "status": "unknown"
  },
  "volleyball|VK Lvi Prague|Karlovarsko": {
-  "checkedAt": "2026-12-17T17:21:34.246794+00:00",
+  "checkedAt": "2026-12-17T18:57:43.396619+00:00",
   "source": null,
   "confirmed": false,
   "side": "home",
@@ -6052,7 +7440,7 @@
   "signals": [],
   "status": "unknown",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-17T17:21:34.246794+00:00|False"
+  "aiSummarySig": "2026-12-17T18:57:43.396619+00:00|False"
  },
  "volleyball|Sesi|Suzano Volei": {
   "checkedAt": "2026-12-17T17:21:34.246794+00:00",
@@ -8603,7 +9991,7 @@
   "aiSummarySig": "2026-12-17T17:21:34.246794+00:00|False"
  },
  "basketball|Nanterre|Le Mans": {
-  "checkedAt": "2026-12-17T17:21:34.246794+00:00",
+  "checkedAt": "2026-12-17T18:57:43.396619+00:00",
   "source": null,
   "confirmed": false,
   "side": "home",
@@ -8674,7 +10062,7 @@
   "signals": [],
   "status": "unknown",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-17T17:21:34.246794+00:00|False"
+  "aiSummarySig": "2026-12-17T18:57:43.396619+00:00|False"
  },
  "football|Cape Town City|Pretoria U.": {
   "checkedAt": "2026-12-17T11:39:50.813822+00:00",
@@ -9350,11 +10738,19 @@
   "aiSummarySig": "2026-12-17T09:01:07.374514+00:00|False"
  },
  "football|Gent|Brann": {
-  "checkedAt": "2026-12-17T09:01:07.374514+00:00",
+  "checkedAt": "2026-12-17T18:57:43.396619+00:00",
   "source": "sofascore",
-  "confirmed": false,
+  "confirmed": true,
   "side": "home",
   "home": [
+   {
+    "name": "J. Vergara",
+    "importance": "star",
+    "status": "out",
+    "reason": "on the bench (confirmed line-up)",
+    "id": 1916618,
+    "source": "sofascore"
+   },
    {
     "name": "C. Burgess",
     "importance": "other",
@@ -9415,11 +10811,478 @@
    }
   ],
   "sources": null,
-  "lineup": null,
-  "board": "downgrade",
-  "top_block": true,
-  "netStars": 1,
-  "netKey": 1,
+  "lineup": {
+   "home": [
+    {
+     "name": "D. Roef",
+     "id": 156663,
+     "star": false
+    },
+    {
+     "name": "M. Volckaert",
+     "id": 2213526,
+     "star": false
+    },
+    {
+     "name": "M. Paskotsi",
+     "id": 954621,
+     "star": false
+    },
+    {
+     "name": "S. Van Der Heyden",
+     "id": 842164,
+     "star": false
+    },
+    {
+     "name": "T. Araújo",
+     "id": 997024,
+     "star": false
+    },
+    {
+     "name": "H. Goore",
+     "id": 2048955,
+     "star": false
+    },
+    {
+     "name": "L. Lopes",
+     "id": 783478,
+     "star": false
+    },
+    {
+     "name": "M. Delorge",
+     "id": 1124749,
+     "star": true
+    },
+    {
+     "name": "A. Omgba",
+     "id": 1459382,
+     "star": false
+    },
+    {
+     "name": "I. Cisse",
+     "id": 2445106,
+     "star": false
+    },
+    {
+     "name": "M. Sonko",
+     "id": 1135616,
+     "star": false
+    }
+   ],
+   "away": [
+    {
+     "name": "S. V. Nilsen",
+     "id": 1015406,
+     "star": false
+    },
+    {
+     "name": "L. Cornic",
+     "id": 934774,
+     "star": false
+    },
+    {
+     "name": "F. Pallesen Knudsen",
+     "id": 779064,
+     "star": false
+    },
+    {
+     "name": "N. Kasanwirjo",
+     "id": 961678,
+     "star": false
+    },
+    {
+     "name": "V. Dragsnes",
+     "id": 548640,
+     "star": false
+    },
+    {
+     "name": "U. Mathisen",
+     "id": 936340,
+     "star": false
+    },
+    {
+     "name": "N. Jensen Wassberg",
+     "id": 1104167,
+     "star": false
+    },
+    {
+     "name": "Eggert Aron Guðmundsson",
+     "id": 1025990,
+     "star": true
+    },
+    {
+     "name": "K. Mani Ingason",
+     "id": 885172,
+     "star": true
+    },
+    {
+     "name": "N. Holm",
+     "id": 944208,
+     "star": true
+    },
+    {
+     "name": "N. Castro",
+     "id": 823726,
+     "star": false
+    }
+   ]
+  },
+  "board": "ok",
+  "top_block": false,
+  "netStars": 2,
+  "netKey": 2,
+  "lineupInfo": {
+   "confirmed": true,
+   "lineup": {
+    "home": [
+     {
+      "name": "D. Roef",
+      "id": 156663,
+      "star": false
+     },
+     {
+      "name": "M. Volckaert",
+      "id": 2213526,
+      "star": false
+     },
+     {
+      "name": "M. Paskotsi",
+      "id": 954621,
+      "star": false
+     },
+     {
+      "name": "S. Van Der Heyden",
+      "id": 842164,
+      "star": false
+     },
+     {
+      "name": "T. Araújo",
+      "id": 997024,
+      "star": false
+     },
+     {
+      "name": "H. Goore",
+      "id": 2048955,
+      "star": false
+     },
+     {
+      "name": "L. Lopes",
+      "id": 783478,
+      "star": false
+     },
+     {
+      "name": "M. Delorge",
+      "id": 1124749,
+      "star": true
+     },
+     {
+      "name": "A. Omgba",
+      "id": 1459382,
+      "star": false
+     },
+     {
+      "name": "I. Cisse",
+      "id": 2445106,
+      "star": false
+     },
+     {
+      "name": "M. Sonko",
+      "id": 1135616,
+      "star": false
+     }
+    ],
+    "away": [
+     {
+      "name": "S. V. Nilsen",
+      "id": 1015406,
+      "star": false
+     },
+     {
+      "name": "L. Cornic",
+      "id": 934774,
+      "star": false
+     },
+     {
+      "name": "F. Pallesen Knudsen",
+      "id": 779064,
+      "star": false
+     },
+     {
+      "name": "N. Kasanwirjo",
+      "id": 961678,
+      "star": false
+     },
+     {
+      "name": "V. Dragsnes",
+      "id": 548640,
+      "star": false
+     },
+     {
+      "name": "U. Mathisen",
+      "id": 936340,
+      "star": false
+     },
+     {
+      "name": "N. Jensen Wassberg",
+      "id": 1104167,
+      "star": false
+     },
+     {
+      "name": "Eggert Aron Guðmundsson",
+      "id": 1025990,
+      "star": true
+     },
+     {
+      "name": "K. Mani Ingason",
+      "id": 885172,
+      "star": true
+     },
+     {
+      "name": "N. Holm",
+      "id": 944208,
+      "star": true
+     },
+     {
+      "name": "N. Castro",
+      "id": 823726,
+      "star": false
+     }
+    ]
+   },
+   "squad": {
+    "home": [
+     {
+      "id": 156663,
+      "name": "D. Roef",
+      "sub": false
+     },
+     {
+      "id": 2213526,
+      "name": "M. Volckaert",
+      "sub": false
+     },
+     {
+      "id": 954621,
+      "name": "M. Paskotsi",
+      "sub": false
+     },
+     {
+      "id": 842164,
+      "name": "S. Van Der Heyden",
+      "sub": false
+     },
+     {
+      "id": 997024,
+      "name": "T. Araújo",
+      "sub": false
+     },
+     {
+      "id": 2048955,
+      "name": "H. Goore",
+      "sub": false
+     },
+     {
+      "id": 783478,
+      "name": "L. Lopes",
+      "sub": false
+     },
+     {
+      "id": 1124749,
+      "name": "M. Delorge",
+      "sub": false
+     },
+     {
+      "id": 1459382,
+      "name": "A. Omgba",
+      "sub": false
+     },
+     {
+      "id": 2445106,
+      "name": "I. Cisse",
+      "sub": false
+     },
+     {
+      "id": 1135616,
+      "name": "M. Sonko",
+      "sub": false
+     },
+     {
+      "id": 1119871,
+      "name": "K. Peersman",
+      "sub": true
+     },
+     {
+      "id": 1046245,
+      "name": "M. Samoise",
+      "sub": true
+     },
+     {
+      "id": 1425339,
+      "name": "G. D. Meyer",
+      "sub": true
+     },
+     {
+      "id": 2399613,
+      "name": "A. Ayinde",
+      "sub": true
+     },
+     {
+      "id": 1542782,
+      "name": "M. Diallo",
+      "sub": true
+     },
+     {
+      "id": 2215911,
+      "name": "P. Blondeel",
+      "sub": true
+     },
+     {
+      "id": 354558,
+      "name": "L. Bénes",
+      "sub": true
+     },
+     {
+      "id": 1400426,
+      "name": "K. Wilson",
+      "sub": true
+     },
+     {
+      "id": 1591025,
+      "name": "M. E. Âdfaoui",
+      "sub": true
+     },
+     {
+      "id": 1007528,
+      "name": "A. Kadri",
+      "sub": true
+     },
+     {
+      "id": 1916618,
+      "name": "J. Vergara",
+      "sub": true
+     },
+     {
+      "id": 2213490,
+      "name": "E. H. Seck",
+      "sub": true
+     }
+    ],
+    "away": [
+     {
+      "id": 1015406,
+      "name": "S. V. Nilsen",
+      "sub": false
+     },
+     {
+      "id": 934774,
+      "name": "L. Cornic",
+      "sub": false
+     },
+     {
+      "id": 779064,
+      "name": "F. Pallesen Knudsen",
+      "sub": false
+     },
+     {
+      "id": 961678,
+      "name": "N. Kasanwirjo",
+      "sub": false
+     },
+     {
+      "id": 548640,
+      "name": "V. Dragsnes",
+      "sub": false
+     },
+     {
+      "id": 936340,
+      "name": "U. Mathisen",
+      "sub": false
+     },
+     {
+      "id": 1104167,
+      "name": "N. Jensen Wassberg",
+      "sub": false
+     },
+     {
+      "id": 1025990,
+      "name": "Eggert Aron Guðmundsson",
+      "sub": false
+     },
+     {
+      "id": 885172,
+      "name": "K. Mani Ingason",
+      "sub": false
+     },
+     {
+      "id": 944208,
+      "name": "N. Holm",
+      "sub": false
+     },
+     {
+      "id": 823726,
+      "name": "N. Castro",
+      "sub": false
+     },
+     {
+      "id": 242497,
+      "name": "M. Dyngeland",
+      "sub": true
+     },
+     {
+      "id": 2324952,
+      "name": "H. M. Hellesøy",
+      "sub": true
+     },
+     {
+      "id": 563908,
+      "name": "J. Soltvedt",
+      "sub": true
+     },
+     {
+      "id": 1396055,
+      "name": "J. Torsvik",
+      "sub": true
+     },
+     {
+      "id": 2587307,
+      "name": "T. Ø. Mellingen",
+      "sub": true
+     },
+     {
+      "id": 551358,
+      "name": "K. Eriksen",
+      "sub": true
+     },
+     {
+      "id": 1931553,
+      "name": "S. B. Vindenes",
+      "sub": true
+     },
+     {
+      "id": 2536833,
+      "name": "B. B. Haugen",
+      "sub": true
+     },
+     {
+      "id": 181893,
+      "name": "B. Finne",
+      "sub": true
+     },
+     {
+      "id": 863589,
+      "name": "S. A. Magnússon",
+      "sub": true
+     },
+     {
+      "id": 1931534,
+      "name": "J. Lægreid",
+      "sub": true
+     }
+    ]
+   }
+  },
+  "infoOnly": true,
+  "infoVerdict": "drop",
   "sport": "football",
   "eventId": 16945641,
   "teams": {
@@ -9480,10 +11343,12 @@
     "eid": 16397799
    }
   },
-  "signals": [],
-  "status": "no_key_absence",
-  "aiSummary": "Gent misses key player M. Ngom and star T.",
-  "aiSummarySig": "2026-12-17T09:01:07.374514+00:00|False"
+  "signals": [
+   {
+    "kind": "lineups_ok"
+   }
+  ],
+  "status": "lineups_ok"
  },
  "hockey|HV 71|Brynas": {
   "checkedAt": "2026-12-17T17:21:34.246794+00:00",
@@ -9904,7 +11769,7 @@
   "aiSummarySig": "2026-12-17T17:21:34.246794+00:00|False"
  },
  "rugby|US Dax|Grenoble FC": {
-  "checkedAt": "2026-12-17T17:21:34.246794+00:00",
+  "checkedAt": "2026-12-17T18:57:43.396619+00:00",
   "source": null,
   "confirmed": false,
   "side": "away",
@@ -9916,7 +11781,7 @@
   "signals": [],
   "status": "unknown",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-17T17:21:34.246794+00:00|False"
+  "aiSummarySig": "2026-12-17T18:57:43.396619+00:00|False"
  },
  "tennis|Travaglia S.|Bonding O.": {
   "checkedAt": "2026-12-17T11:39:50.813822+00:00",
@@ -10275,7 +12140,7 @@
   "aiSummarySig": "2026-12-17T17:21:34.246794+00:00|False"
  },
  "tennis|Covato M.|Brown P.": {
-  "checkedAt": "2026-12-17T17:21:34.246794+00:00",
+  "checkedAt": "2026-12-17T18:57:43.396619+00:00",
   "source": null,
   "confirmed": false,
   "side": "home",
@@ -10287,7 +12152,7 @@
   "signals": [],
   "status": "unknown",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-17T17:21:34.246794+00:00|False"
+  "aiSummarySig": "2026-12-17T18:57:43.396619+00:00|False"
  },
  "tennis|McKenzie N.|Kosaka R.": {
   "checkedAt": "2026-12-17T17:21:34.246794+00:00",
@@ -11392,7 +13257,7 @@
   "aiSummarySig": "2026-12-17T17:08:26.460796+00:00|False"
  },
  "volleyball|Toulouse|Poitiers": {
-  "checkedAt": "2026-12-17T17:21:34.246794+00:00",
+  "checkedAt": "2026-12-17T18:57:43.396619+00:00",
   "source": null,
   "confirmed": false,
   "side": "home",
@@ -11426,7 +13291,7 @@
   "signals": [],
   "status": "unknown",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-17T17:21:34.246794+00:00|False"
+  "aiSummarySig": "2026-12-17T18:57:43.396619+00:00|False"
  },
  "volleyball|Ujpest K|Thira K": {
   "checkedAt": "2026-12-17T17:08:26.460796+00:00",
@@ -11463,10 +13328,10 @@
   "signals": [],
   "status": "unknown",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-17T11:39:50.813822+00:00|False"
+  "aiSummarySig": "2026-12-17T17:08:26.460796+00:00|False"
  },
  "basketball|Njardvik|IR Reykjavik": {
-  "checkedAt": "2026-12-17T17:21:34.246794+00:00",
+  "checkedAt": "2026-12-17T18:57:43.396619+00:00",
   "source": null,
   "confirmed": false,
   "side": "home",
@@ -11537,10 +13402,10 @@
   "signals": [],
   "status": "unknown",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-17T17:21:34.246794+00:00|False"
+  "aiSummarySig": "2026-12-17T18:57:43.396619+00:00|False"
  },
  "basketball|Armann|Hottur": {
-  "checkedAt": "2026-12-17T17:21:34.246794+00:00",
+  "checkedAt": "2026-12-17T18:57:43.396619+00:00",
   "source": null,
   "confirmed": false,
   "side": "away",
@@ -11611,7 +13476,7 @@
   "signals": [],
   "status": "unknown",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-17T17:21:34.246794+00:00|False"
+  "aiSummarySig": "2026-12-17T18:57:43.396619+00:00|False"
  },
  "basketball|Brooklyn Nets|Dallas Mavericks": {
   "checkedAt": "2026-12-17T17:21:34.246794+00:00",
@@ -12136,7 +14001,7 @@
   "aiSummarySig": "2026-12-17T17:21:34.246794+00:00|False"
  },
  "volleyball|Croatia|Sisak": {
-  "checkedAt": "2026-12-17T17:21:34.246794+00:00",
+  "checkedAt": "2026-12-17T18:57:43.396619+00:00",
   "source": null,
   "confirmed": false,
   "side": "home",
@@ -12170,7 +14035,7 @@
   "signals": [],
   "status": "unknown",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-17T17:21:34.246794+00:00|False"
+  "aiSummarySig": "2026-12-17T18:57:43.396619+00:00|False"
  },
  "baseball|Yaquis de Obregon|Hermosillo": {
   "checkedAt": "2026-12-17T17:21:34.246794+00:00",
@@ -12234,7 +14099,7 @@
   "status": "unknown"
  },
  "volleyball|VBC Cremonese W|Marsala W": {
-  "checkedAt": "2026-12-17T17:21:34.246794+00:00",
+  "checkedAt": "2026-12-17T18:57:43.396619+00:00",
   "source": null,
   "confirmed": false,
   "side": "away",
@@ -12748,7 +14613,7 @@
   "status": "lineups_ok"
  },
  "football|FK Jablonec|Saburtalo": {
-  "checkedAt": "2026-12-17T17:21:34.246794+00:00",
+  "checkedAt": "2026-12-17T18:57:43.396619+00:00",
   "source": null,
   "confirmed": false,
   "side": "home",
@@ -12956,7 +14821,7 @@
   "status": "unknown"
  },
  "hockey|Unterland|Vipiteno": {
-  "checkedAt": "2026-12-17T17:21:34.246794+00:00",
+  "checkedAt": "2026-12-17T18:57:43.396619+00:00",
   "source": null,
   "confirmed": false,
   "side": "home",
@@ -12970,7 +14835,7 @@
   "status": "unknown"
  },
  "tennis|L. J. Rodriguez|A. Guillen Meza": {
-  "checkedAt": "2026-12-17T17:21:34.246794+00:00",
+  "checkedAt": "2026-12-17T18:57:43.396619+00:00",
   "source": null,
   "confirmed": false,
   "side": "away",
@@ -12984,7 +14849,7 @@
   "status": "unknown"
  },
  "volleyball|Vero Volley W|Fenerbahce W": {
-  "checkedAt": "2026-12-17T17:21:34.246794+00:00",
+  "checkedAt": "2026-12-17T18:57:43.396619+00:00",
   "source": null,
   "confirmed": false,
   "side": "away",
@@ -13018,5 +14883,50 @@
   },
   "signals": [],
   "status": "unknown"
+ },
+ "table_tennis|Levytskyi O.|Matviichuk V.": {
+  "checkedAt": "2026-12-17T18:57:43.396619+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "home",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "llmAt": "2026-12-17T18:57:43.396619+00:00",
+  "sport": "table_tennis",
+  "signals": [],
+  "status": "unknown",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-17T18:57:43.396619+00:00|False"
+ },
+ "table_tennis|Merzlikin V.|Hrytsenko E.": {
+  "checkedAt": "2026-12-17T18:57:43.396619+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "away",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "llmAt": "2026-12-17T18:57:43.396619+00:00",
+  "sport": "table_tennis",
+  "signals": [],
+  "status": "unknown",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-17T18:57:43.396619+00:00|False"
+ },
+ "table_tennis|Savoliuk V.|Strutinskiy O.": {
+  "checkedAt": "2026-12-17T18:57:43.396619+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "away",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "llmAt": "2026-12-17T18:57:43.396619+00:00",
+  "sport": "table_tennis",
+  "signals": [],
+  "status": "unknown",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-17T18:57:43.396619+00:00|False"
  }
 }
