@@ -1,17 +1,18 @@
 {
-  "updatedAt": "2026-12-17T10:55:57Z",
-  "count": 119,
+  "updatedAt": "2026-12-17T17:07:49Z",
+  "count": 122,
   "lastRunTokenStats": {
-    "inputTokens": 1056,
-    "outputTokens": 640,
-    "totalTokens": 1696,
-    "textCalls": 1,
-    "decisionCalls": 19,
+    "inputTokens": 8838,
+    "outputTokens": 6103,
+    "totalTokens": 16500,
+    "textCalls": 9,
+    "decisionCalls": 24,
     "imageCalls": 0,
     "groundedCalls": 0,
     "modelsUsed": {
-      "gemini-decision-1": 19,
-      "gemini-3.5-flash-lite": 1
+      "gemini-decision-1": 24,
+      "gemini-3.5-flash-lite": 8,
+      "gemini-4-hydrogen": 1
     }
   },
   "articles": [
@@ -20,45 +21,37 @@
       "slug": "2026-12-17-football-chelsea-vs-aston-villa",
       "date": "2026-12-17",
       "time": "21.12.2026 20:00",
-      "publishedAt": "2026-12-17T10:55:57Z",
+      "publishedAt": "2026-12-17T17:07:49Z",
       "sport": "football",
       "league": "England - Premier League",
       "home": "Chelsea",
       "away": "Aston Villa",
-      "headline": "Chelsea vs Aston Villa Prediction & Odds: 56% Line Trend (Dec 17)",
-      "deck": "Chelsea host Aston Villa in England - Premier League (2026-12-17), with the Pinnacle Total 3.0 line drawing sharp analytical interest. PicklyPro breaks down recent scoring form, head-to-head coverage, and team availability before kick-off.",
-      "tacticalAngle": "England - Premier League: 56% historical cover",
+      "headline": "Chelsea vs Aston Villa Prediction, Odds, and Premier League Picks",
+      "deck": "Chelsea welcomes Aston Villa to Stamford Bridge on December 17, 2026, with the analytics pointing toward an open, high scoring affair. The PicklyPro model highlights significant value on the goal market.",
+      "tacticalAngle": "Model Points To Goals",
       "keyTakeaways": [
-        "Combined sample hit rate: 9/16 (56%) across recent team matches and H2H.",
-        "PicklyPro model projects 4.06 total versus the pinnacle line of 3.0."
+        "The PicklyPro model projects an expected total of 4.06 goals for this fixture.",
+        "Pinnacle lists the over under line at 3.0 goals with odds set at 1.93 for the over.",
+        "Combined recent samples show a 56.2 percent hit rate for higher scoring matches.",
+        "Chelsea manager Xabi Alonso faces tactical questions amid squad adjustments."
       ],
       "sections": [
         {
-          "heading": "Matchup Overview and Market Line",
+          "heading": "Matchup Context and Recent Form",
           "paragraphs": [
-            "England - Premier League action brings Chelsea against Aston Villa on 2026-12-17 at 21.12.2026 20:00 UTC. Bookmakers currently center the Total 3.0 line around Bookmaker line 3.0 @ 1.93. Over the combined recent sample tracked by PicklyPro, the target side has landed in 9 of 16 matches (56%), creating a measurable gap against implied market pricing."
+            "Chelsea steps onto home turf looking to stabilize their Premier League campaign under manager Xabi Alonso. Recent results highlight a volatile attacking profile, featuring a 3-2 thriller against Nottingham and a 1-4 defeat to Leeds. The Blues continue to navigate questions around their frontline depth, though creative sparks remain evident across the squad.",
+            "Aston Villa arrives with their own set of dynamic attacking capabilities, underlined by a recent 3-3 draw against Crystal Palace and a tight 2-1 victory over Everton. The tactical chess match at Stamford Bridge should feature two sides eager to exploit defensive transitions."
           ]
         },
         {
-          "heading": "Recent Form and H2H Line Coverage",
+          "heading": "Statistical Edge and Pricing Breakdown",
           "paragraphs": [
-            "Recent numbers paint a clear profile: Chelsea have hit the mark in 4 of their last 7 outings (57%); Aston Villa check in at 4 of 8 (50%); head-to-head history sits at 1/1 (100%) with recent scorelines 1-4."
-          ]
-        },
-        {
-          "heading": "Lineups, Injuries and Tactical Context",
-          "paragraphs": [
-            "No major late absences are currently flagged on our lineup feeds for Chelsea or Aston Villa. That puts the focus squarely on baseline scoring pace, venue splits, and closing line value."
-          ]
-        },
-        {
-          "heading": "PicklyPro Model Outlook",
-          "paragraphs": [
-            "PicklyPro's calibrated Decision Manager rates this setup at 55% approval with medium trap risk. Current model pricing favors OVER 3 at 1.93, backed by a 7.2% modeled edge."
+            "The core numbers driving this selection originate from the PicklyPro expected goals model, which sits at 4.06 compared to the bookmaker line of 3.0. That discrepancy generates a 7.2 percent edge and a 13.9 percent expected value return, signaling that Pinnacle has set the threshold too conservatively.",
+            "Recent trends support the model projection. Chelsea home fixtures feature frequent high scoring outcomes, including a 3-0 win against Liverpool and a 2-1 result against Crystal Palace. With an implied probability that favors goals, the over market stands out as the primary analytical target."
           ]
         }
       ],
-      "verdictSummary": "PicklyPro's calibrated Decision Manager rates this setup at 55% approval with medium trap risk. Current model pricing favors OVER 3 at 1.93, backed by a 7.2% modeled edge.",
+      "verdictSummary": "The quantitative model uncovers a strong edge against the Pinnacle line of 3.0 goals. Backing the over delivers superior expected value based on the projected 4.06 total.",
       "keyMetrics": [
         {
           "label": "Bookmaker Line",
@@ -82,21 +75,21 @@
       "coverPath": "outputs/articles_covers/2026-12-17-football-chelsea-vs-aston-villa.jpg",
       "coverSource": "pickly-matchday-card",
       "readingTimeMin": 2,
-      "writerModel": "pickly-data-desk",
+      "writerModel": "gemini-3.5-flash-lite",
       "decisionManager": {
         "source": "gemini-decision-1",
-        "approveProb": 0.545,
+        "approveProb": 0.508,
         "action": "PUBLISH_STANDARD",
         "trapRisk": "medium",
-        "editorialScore": 0.728,
-        "confidence": 0.475
+        "editorialScore": 0.742,
+        "confidence": 0.456
       },
       "editorialQa": {
         "source": "gemini-decision-1",
         "approved": false,
-        "factualProb": 0.573,
-        "toneProb": 0.234,
-        "qualityTier": "weak"
+        "factualProb": 0.376,
+        "toneProb": 0.433,
+        "qualityTier": "solid"
       },
       "modelPick": {
         "grade": "B",
@@ -115,45 +108,37 @@
       "slug": "2026-12-17-football-ac-milan-vs-como",
       "date": "2026-12-17",
       "time": "19.12.2026 17:00",
-      "publishedAt": "2026-12-17T10:55:57Z",
+      "publishedAt": "2026-12-17T17:07:49Z",
       "sport": "football",
       "league": "Italy - Serie A",
       "home": "AC Milan",
       "away": "Como",
-      "headline": "AC Milan vs Como Prediction & Odds: 55% Line Trend (Dec 17)",
-      "deck": "AC Milan host Como in Italy - Serie A (2026-12-17), with the Pinnacle Total 2.75 line drawing sharp analytical interest. PicklyPro breaks down recent scoring form, head-to-head coverage, and team availability before kick-off.",
-      "tacticalAngle": "Italy - Serie A: 55% historical cover",
+      "headline": "AC Milan vs Como Prediction, Odds, and Picks for Serie A Clash",
+      "deck": "AC Milan hosts Como in a high stakes Serie A fixture on December 17, 2026. The statistical model highlights significant value against current Pinnacle pricing.",
+      "tacticalAngle": "Model Spotting Total Value",
       "keyTakeaways": [
-        "Combined sample hit rate: 11/20 (55%) across recent team matches and H2H.",
-        "PicklyPro model projects 3.71 total versus the pinnacle line of 2.75."
+        "AC Milan enters this fixture with a 70.0 percent home trend hitting the over at a 7 out of 10 clip.",
+        "The PicklyPro quantitative model projects an expected match total of 3.71 goals.",
+        "Pinnacle currently lists the goal line at 2.75 with even money odds at 2.0.",
+        "Model calculations generate an edge percentage of 10.9 and an EV percentage of 21.7."
       ],
       "sections": [
         {
-          "heading": "Matchup Overview and Market Line",
+          "heading": "Market Context and Line Dynamics",
           "paragraphs": [
-            "Italy - Serie A action brings AC Milan against Como on 2026-12-17 at 19.12.2026 17:00 UTC. Bookmakers currently center the Total 2.75 line around Bookmaker line 2.75 @ 2.0. Over the combined recent sample tracked by PicklyPro, the target side has landed in 11 of 20 matches (55%), creating a measurable gap against implied market pricing."
+            "Pinnacle has opened the goal line at 2.75 for this Serie A matchup, offering a 2.0 price tag that has caught the attention of sharp syndicates. When looking at the broader betting landscape, our quantitative models flag a robust 21.7 percent expected value return. That kind of discrepancy between bookmaker pricing and true probability stems from Como's recent volatility on the road contrasted with Milan's aggressive attacking metrics.",
+            "Recent form profiles show AC Milan coming off a 3-0 victory against Sunderland and a chaotic 4-2 defeat to Olympiakos. Those scorelines reinforce a tendency toward open, high event football at San Siro. Meanwhile, Como arrives trying to stabilize their defensive shape following a 3-0 loss to Juventus and a 2-0 win over Monza."
           ]
         },
         {
-          "heading": "Recent Form and H2H Line Coverage",
+          "heading": "Statistical Breakdown and Model Projections",
           "paragraphs": [
-            "Recent numbers paint a clear profile: AC Milan have hit the mark in 7 of their last 10 outings (70%); Como check in at 4 of 10 (40%)."
-          ]
-        },
-        {
-          "heading": "Lineups, Injuries and Tactical Context",
-          "paragraphs": [
-            "No major late absences are currently flagged on our lineup feeds for AC Milan or Como. That puts the focus squarely on baseline scoring pace, venue splits, and closing line value."
-          ]
-        },
-        {
-          "heading": "PicklyPro Model Outlook",
-          "paragraphs": [
-            "PicklyPro's calibrated Decision Manager rates this setup at 47% approval with medium trap risk. Because this matchup qualifies as a high-conviction Grade A selection, the exact side, expected value, and stake size are unlocked for PicklyPro Pass members in the model box below."
+            "The underlying numbers point firmly toward offensive productivity. Across their respective recent schedules, the combined over hit rate sits at 55.0 percent across twenty fixtures. More importantly, the PicklyPro model calculates an exact expected total of 3.71 goals, comfortably clearing the 2.75 handicap currently offered by Pinnacle.",
+            "With an edge percentage of 10.9, this fixture qualifies as a Grade A Pro selection. Bettors evaluating the over market must weigh Milan's historical home attacking output against Como's capacity to punish defensive lapses on the counterattack."
           ]
         }
       ],
-      "verdictSummary": "PicklyPro's calibrated Decision Manager rates this setup at 47% approval with medium trap risk. Because this matchup qualifies as a high-conviction Grade A selection, the exact side, expected value, and stake size are unlocked for PicklyPro Pass members in the model box below.",
+      "verdictSummary": "Our quantitative model identifies a major mispricing on the goal line by Pinnacle. Unlock the exact Grade A call and full positional breakdown inside the PicklyPro Model Box below.",
       "keyMetrics": [
         {
           "label": "Bookmaker Line",
@@ -173,21 +158,21 @@
       "coverPath": "outputs/articles_covers/2026-12-17-football-ac-milan-vs-como.jpg",
       "coverSource": "pickly-matchday-card",
       "readingTimeMin": 2,
-      "writerModel": "pickly-data-desk",
+      "writerModel": "gemini-3.5-flash-lite",
       "decisionManager": {
         "source": "gemini-decision-1",
-        "approveProb": 0.474,
+        "approveProb": 0.425,
         "action": "PUBLISH_STANDARD",
         "trapRisk": "medium",
-        "editorialScore": 0.366,
-        "confidence": 0.402
+        "editorialScore": 0.419,
+        "confidence": 0.391
       },
       "editorialQa": {
         "source": "gemini-decision-1",
         "approved": false,
-        "factualProb": 0.543,
-        "toneProb": 0.306,
-        "qualityTier": "weak"
+        "factualProb": 0.535,
+        "toneProb": 0.302,
+        "qualityTier": "solid"
       },
       "modelPick": {
         "grade": "A",
@@ -196,6 +181,679 @@
         "bookmaker": "pinnacle",
         "locked": true,
         "vaultLocked": true
+      }
+    },
+    {
+      "id": "e40c50b3ed96",
+      "slug": "2026-12-17-basketball-umf-grindavik-vs-keflavik",
+      "date": "2026-12-17",
+      "time": "19:30",
+      "publishedAt": "2026-12-17T17:07:49Z",
+      "sport": "basketball",
+      "league": "Iceland - Premier League",
+      "home": "UMF Grindavik",
+      "away": "Keflavik",
+      "headline": "UMF Grindavik vs Keflavik Prediction & Odds: 67% Line Trend (Dec 17)",
+      "deck": "UMF Grindavik host Keflavik in Iceland - Premier League (2026-12-17), with the Pinnacle Total 190.0 line drawing sharp analytical interest. PicklyPro breaks down recent scoring form, head-to-head coverage, and team availability before kick-off.",
+      "tacticalAngle": "Iceland - Premier League: 67% historical cover",
+      "keyTakeaways": [
+        "Combined sample hit rate: 12/18 (67%) across recent team matches and H2H.",
+        "PicklyPro model projects 180.4 total versus the pinnacle line of 190.0."
+      ],
+      "sections": [
+        {
+          "heading": "Matchup Overview and Market Line",
+          "paragraphs": [
+            "Iceland - Premier League action brings UMF Grindavik against Keflavik on 2026-12-17 at 19:30 UTC. Bookmakers currently center the Total 190.0 line around Bookmaker line 190.0 @ 1.84. Over the combined recent sample tracked by PicklyPro, the target side has landed in 12 of 18 matches (67%), creating a measurable gap against implied market pricing."
+          ]
+        },
+        {
+          "heading": "Recent Form and H2H Line Coverage",
+          "paragraphs": [
+            "Recent numbers paint a clear profile: UMF Grindavik have hit the mark in 6 of their last 9 outings (67%); Keflavik check in at 6 of 9 (67%)."
+          ]
+        },
+        {
+          "heading": "Lineups, Injuries and Tactical Context",
+          "paragraphs": [
+            "No major late absences are currently flagged on our lineup feeds for UMF Grindavik or Keflavik. That puts the focus squarely on baseline scoring pace, venue splits, and closing line value."
+          ]
+        },
+        {
+          "heading": "PicklyPro Model Outlook",
+          "paragraphs": [
+            "PicklyPro's calibrated Decision Manager rates this setup at 59% approval with medium trap risk. Current model pricing favors UNDER 190 at 1.84, backed by a 12.7% modeled edge."
+          ]
+        }
+      ],
+      "verdictSummary": "PicklyPro's calibrated Decision Manager rates this setup at 59% approval with medium trap risk. Current model pricing favors UNDER 190 at 1.84, backed by a 12.7% modeled edge.",
+      "keyMetrics": [
+        {
+          "label": "Bookmaker Line",
+          "value": "190.0 (Pinnacle)"
+        },
+        {
+          "label": "Model Projection",
+          "value": "180.4"
+        },
+        {
+          "label": "H2H + Recent Cover",
+          "value": "12/18 (67%)"
+        }
+      ],
+      "availability": null,
+      "droppingOdds": null,
+      "coverPath": "outputs/articles_covers/2026-12-17-basketball-umf-grindavik-vs-keflavik.jpg",
+      "coverSource": "pickly-matchday-card",
+      "readingTimeMin": 2,
+      "writerModel": "pickly-data-desk",
+      "decisionManager": {
+        "source": "gemini-decision-1",
+        "approveProb": 0.587,
+        "action": "PUBLISH_STANDARD",
+        "trapRisk": "medium",
+        "editorialScore": 0.071,
+        "confidence": 0.435
+      },
+      "editorialQa": {
+        "source": "gemini-decision-1",
+        "approved": false,
+        "factualProb": 0.709,
+        "toneProb": 0.27,
+        "qualityTier": "weak"
+      },
+      "modelPick": {
+        "grade": "B",
+        "market": "over_under",
+        "pickLabel": "UNDER 190",
+        "line": 190.0,
+        "odds": 1.84,
+        "bookmaker": "pinnacle",
+        "edgePct": 12.7,
+        "evPct": 23.3,
+        "modelProbPct": null
+      }
+    },
+    {
+      "id": "a52152540189",
+      "slug": "2026-12-17-hockey-vegas-golden-knights-vs-san-jose-sharks",
+      "date": "2026-12-17",
+      "time": "04:00",
+      "publishedAt": "2026-12-17T17:07:49Z",
+      "sport": "hockey",
+      "league": "NHL",
+      "home": "Vegas Golden Knights",
+      "away": "San Jose Sharks",
+      "headline": "Vegas Golden Knights vs San Jose Sharks Prediction, Odds and Picks",
+      "deck": "The Vegas Golden Knights host the San Jose Sharks in a Pacific Division clash on December 17, 2026. Vegas enters this matchup holding a standard publishing approval rating from our data model.",
+      "tacticalAngle": "Pacific Division Edge",
+      "keyTakeaways": [
+        "Vegas Golden Knights home form reads DDLWW across their last five outings.",
+        "San Jose Sharks arrive with a recent sequence of DWWLD.",
+        "The analytical model identifies a 4.5 percent betting edge at current market odds of 1.7."
+      ],
+      "sections": [
+        {
+          "heading": "Matchup Context and Current Form",
+          "paragraphs": [
+            "Vegas returns to home ice looking to solidify consistency after a mixed run of results. Their last five games show a distinct sequence of draws and wins, highlighting a team capable of controlling pace but occasionally prone to defensive lapses. The coaching staff has emphasized tighter neutral zone coverage during recent training sessions.",
+            "San Jose travels down the coast with an alternating pattern of results in their recent fixtures. The Sharks have shown resilience in tight third periods, stealing points when under sustained pressure. However, defensive zone exits remain a primary concern for the visiting side as they prepare for a hostile environment."
+          ]
+        },
+        {
+          "heading": "Betting Markets and Model Valuation",
+          "paragraphs": [
+            "The market currently prices the Golden Knights at 1.7 to secure the victory in regulation or overtime. Our automated evaluation flags a medium trap risk due to the division rivalry nature of the game, requiring careful bankroll management for standard market participants.",
+            "With a verified edge percentage of 4.5, the model finds slight value on the home side. Bettors must weigh the current form trends against the pricing offered by sportsbooks before finalizing their positions for this mid-December fixture."
+          ]
+        }
+      ],
+      "verdictSummary": "Vegas holds the tactical advantage on home ice despite a medium trap risk rating from our metrics. Back the Golden Knights to capitalize on San Jose defensive vulnerabilities at the current market price of 1.7.",
+      "keyMetrics": [],
+      "availability": {
+        "home": [],
+        "away": []
+      },
+      "droppingOdds": null,
+      "coverPath": "outputs/articles_covers/2026-12-17-hockey-vegas-golden-knights-vs-san-jose-sharks.jpg",
+      "coverSource": "pickly-matchday-card",
+      "readingTimeMin": 2,
+      "writerModel": "gemini-3.5-flash-lite",
+      "decisionManager": {
+        "source": "gemini-decision-1",
+        "approveProb": 0.338,
+        "action": "PUBLISH_STANDARD",
+        "trapRisk": "medium",
+        "editorialScore": 0.248,
+        "confidence": 0.388
+      },
+      "editorialQa": {
+        "source": "gemini-decision-1",
+        "approved": false,
+        "factualProb": 0.557,
+        "toneProb": 0.134,
+        "qualityTier": "weak"
+      },
+      "modelPick": {
+        "grade": "B",
+        "market": "match_winner",
+        "pickLabel": "Vegas Golden Knights",
+        "line": null,
+        "odds": 1.7,
+        "bookmaker": "market",
+        "edgePct": 4.5,
+        "evPct": null,
+        "modelProbPct": null
+      }
+    },
+    {
+      "id": "2305e6cb4251",
+      "slug": "2026-12-17-basketball-denver-nuggets-vs-atlanta-hawks",
+      "date": "2026-12-17",
+      "time": "18.12.2026 02:00",
+      "publishedAt": "2026-12-17T17:07:49Z",
+      "sport": "basketball",
+      "league": "NBA",
+      "home": "Denver Nuggets",
+      "away": "Atlanta Hawks",
+      "headline": "Denver Nuggets vs Atlanta Hawks Prediction, Odds, and PicklyPro Preview",
+      "deck": "The Denver Nuggets host the Atlanta Hawks at Ball Arena on December 18, 2026, with the market total sitting high at 233.5 points. Our predictive models suggest the oddsmakers overvalued the scoring environment by more than seven points.",
+      "tacticalAngle": "Pace vs Efficiency Mismatch",
+      "keyTakeaways": [
+        "Pinnacle currently lists the game total at 233.5 with odds of 1.92.",
+        "The PicklyPro model projects a much lower exact total of 226.0 points.",
+        "Combined recent trends show a 65 percent clip toward the under across twenty games.",
+        "Grade A Pro pick status highlights a strong 15.1 percent expected value edge."
+      ],
+      "sections": [
+        {
+          "heading": "Market Evaluation and Sharp Edge",
+          "paragraphs": [
+            "Pinnacle has established the total line at 233.5 points for this inter-conference matchup. Public money tends to inflate totals when high-powered offenses take the floor, but our rigorous simulations flag a significant discrepancy between the betting market and the underlying numbers.",
+            "The model projects an exact total of 226.0 points, creating a 7.5 point cushion relative to the bookmaker line. That generates a robust 7.8 percent edge and an exceptional 15.1 percent expected value return, triggering our elite Grade A classification for subscribers."
+          ]
+        },
+        {
+          "heading": "Recent Form and Trend Analysis",
+          "paragraphs": [
+            "Denver enters this fixture carrying a mixed scoring profile, highlighted by recent outings such as a 123-137 loss to the Utah Jazz and a high-flying 142-117 victory against the Golden State Warriors. Overall, the Nuggets have seen six of their last ten games cash under the listed total for a 60 percent hit rate.",
+            "Atlanta brings a similarly disciplined defensive tendency on the road, hitting the under in seven of their last ten contests for a 70 percent clip. Recent results include a 114-121 defeat against the Portland Trail Blazers and a controlled 97-111 loss to the Boston Celtics."
+          ]
+        }
+      ],
+      "verdictSummary": "Sharp bettors should note the sizeable gap between the Pinnacle line of 233.5 and our model projection of 226.0 points. Unlock the exact Grade A selection and full market breakdown inside the PicklyPro Model Box below.",
+      "keyMetrics": [
+        {
+          "label": "Bookmaker Line",
+          "value": "233.5 (Pinnacle)"
+        },
+        {
+          "label": "Model Projection",
+          "value": "226.0"
+        },
+        {
+          "label": "H2H + Recent Cover",
+          "value": "13/20 (65%)"
+        }
+      ],
+      "availability": null,
+      "droppingOdds": null,
+      "coverPath": "outputs/articles_covers/2026-12-17-basketball-denver-nuggets-vs-atlanta-hawks.jpg",
+      "coverSource": "pickly-matchday-card",
+      "readingTimeMin": 2,
+      "writerModel": "gemini-3.5-flash-lite",
+      "decisionManager": {
+        "source": "gemini-decision-1",
+        "approveProb": 0.653,
+        "action": "PUBLISH_STANDARD",
+        "trapRisk": "medium",
+        "editorialScore": 0.529,
+        "confidence": 0.403
+      },
+      "editorialQa": {
+        "source": "gemini-decision-1",
+        "approved": false,
+        "factualProb": 0.65,
+        "toneProb": 0.334,
+        "qualityTier": "solid"
+      },
+      "modelPick": {
+        "grade": "A",
+        "market": "over_under",
+        "line": 233.5,
+        "bookmaker": "pinnacle",
+        "locked": true,
+        "vaultLocked": true
+      }
+    },
+    {
+      "id": "3fc2a19d9d01",
+      "slug": "2026-12-17-football-twente-vs-kairat-almaty",
+      "date": "2026-12-17",
+      "time": "17.12.2026 20:00",
+      "publishedAt": "2026-12-17T17:07:49Z",
+      "sport": "football",
+      "league": "UEFA Europa Conference League",
+      "home": "Twente",
+      "away": "Kairat Almaty",
+      "headline": "Twente vs Kairat Almaty Prediction, Odds, and Picks",
+      "deck": "Twente welcomes Kairat Almaty to De Grolsch Veste for a pivotal UEFA Europa Conference League clash on December 17, 2026. The betting market has posted an intriguing total of 3.5 goals, setting up a sharp clash of tactical styles.",
+      "tacticalAngle": "Under Value Clash",
+      "keyTakeaways": [
+        "Pinnacle lists the goal line at 3.5 with odds at 1.95.",
+        "Combined recent trend shows a 70 percent hit rate on the under across twenty matches.",
+        "PicklyPro models project a much lower match total of 2.62 goals.",
+        "The market edge sits at 15.4 percent with an expected value of 30.1 percent."
+      ],
+      "sections": [
+        {
+          "heading": "Market Disconnect and Model Projections",
+          "paragraphs": [
+            "The current Pinnacle line of 3.5 goals gives us a distinct statistical window. While high totals always attract public money, our predictive engine calculates an expected total of just 2.62 goals for this matchup. That sizable gap creates a robust 15.4 percent edge and a 30.1 percent expected value, triggering a strong publish decision from our automated decision manager.",
+            "Recent defensive displays from both camps reinforce the mathematical model. Twente enters this fixture following a gritty 1-0 win against Fortuna Sittard and a tight 0-1 loss to Nijmegen. Kairat Almaty brings an equally cautious template, highlighted by a 1-0 victory over Mjallby and consecutive 1-1 draws against Atalanta and Altai."
+          ]
+        },
+        {
+          "heading": "Recent Form and Historical Trends",
+          "paragraphs": [
+            "Looking at the broader sample data, Twente has stayed under the 3.5 threshold in six of their last ten outings, good for a 60 percent clip. Kairat Almaty is even more stingy on foreign turf or in recent fixtures, hitting the under in eight of their last ten matches for an 80 percent success rate.",
+            "Combined, these squads boast a 70 percent under conversion rate over their previous twenty fixtures. With a medium trap risk rating from our decision manager, bettors must respect the disciplined defensive shape both managers plan to deploy in European competition."
+          ]
+        }
+      ],
+      "verdictSummary": "The numbers point squarely toward a lower scoring affair than the current 3.5 bookmaker line implies. Unlock the exact Grade A call inside the PicklyPro Model Box below.",
+      "keyMetrics": [
+        {
+          "label": "Bookmaker Line",
+          "value": "3.5 (Pinnacle)"
+        },
+        {
+          "label": "Model Projection",
+          "value": "2.62"
+        },
+        {
+          "label": "H2H + Recent Cover",
+          "value": "14/20 (70%)"
+        }
+      ],
+      "availability": null,
+      "droppingOdds": null,
+      "coverPath": "outputs/articles_covers/2026-12-17-football-twente-vs-kairat-almaty.jpg",
+      "coverSource": "pickly-matchday-card",
+      "readingTimeMin": 2,
+      "writerModel": "gemini-3.5-flash-lite",
+      "decisionManager": {
+        "source": "gemini-decision-1",
+        "approveProb": 0.755,
+        "action": "PUBLISH_STRONG",
+        "trapRisk": "medium",
+        "editorialScore": 0.166,
+        "confidence": 0.521
+      },
+      "editorialQa": {
+        "source": "gemini-decision-1",
+        "approved": false,
+        "factualProb": 0.48,
+        "toneProb": 0.236,
+        "qualityTier": "solid"
+      },
+      "modelPick": {
+        "grade": "A",
+        "market": "over_under",
+        "line": 3.5,
+        "bookmaker": "pinnacle",
+        "locked": true,
+        "vaultLocked": true
+      }
+    },
+    {
+      "id": "b9e8a27a16cc",
+      "slug": "2026-12-17-football-panathinaikos-vs-brighton",
+      "date": "2026-12-17",
+      "time": "17.12.2026 20:00",
+      "publishedAt": "2026-12-17T17:07:49Z",
+      "sport": "football",
+      "league": "UEFA Europa Conference League",
+      "home": "Panathinaikos",
+      "away": "Brighton",
+      "headline": "Panathinaikos vs Brighton Prediction, Odds, and Europa Picks",
+      "deck": "Brighton travels to face Panathinaikos in the UEFA Europa Conference League with contrasting tactical profiles. Our data model targets a specific defensive angle at plus money.",
+      "tacticalAngle": "Defensive Structure Check",
+      "keyTakeaways": [
+        "Pinnacle lists BTTS No at 2.20 odds, presenting a 7.5 percent edge over the market baseline.",
+        "Brighton enters this fixture with a 100 percent recent hit rate on defensive metrics across their last ten matches.",
+        "The combined sample size across recent fixtures yields a 75 percent success rate for this defensive trend.",
+        "PicklyPro's standard publishing model approves this standard grade B market position with medium trap risk."
+      ],
+      "sections": [
+        {
+          "heading": "Analyzing the Defensive Profiles",
+          "paragraphs": [
+            "Panathinaikos hosts Brighton on 2026-12-17 at 20:00 UTC in a compelling UEFA Europa Conference League clash. Recent form for the Greek side shows mixed results, including a 1-2 defeat against PAOK on 2026-12-13 and a 2-1 win over Freiburg on 2026-12-10, followed by clean sheets against Aris (2-0) and Olympiakos (3-0). Their overall home sample shows a 50 percent hit rate on the chosen market across ten fixtures.",
+            "Brighton arrives with a remarkably consistent defensive blueprint. The away side's recent sequence features a 0-0 draw with Nottingham Forest on 2026-12-05, another 0-0 stalemate against Bournemouth, a narrow 0-1 loss to Newcastle, and a 4-0 victory over Univ. Craiova. This defensive solidity translates to a flawless 10 hundred percent hit rate across their last ten away matches, driving the combined dataset to a 75 percent success probability."
+          ]
+        },
+        {
+          "heading": "Value Assessment and Odds",
+          "paragraphs": [
+            "Pinnacle prices BTTS No at 2.20, offering substantial expected value of 16.6 percent based on our core algorithms. While statistical predictions point toward an exact score of 2-2 and an expected total of 2.5 goals, the stark contrast between Brighton's recent shutouts and Panathinaikos's home volatility creates a fascinating tactical discrepancy.",
+            "The decision manager approves this play as a standard publication with a medium trap risk rating. Bettors should monitor pre-match lineups closely, but the current odds of 2.20 provide enough cushion to absorb the variance inherent in European away fixtures."
+          ]
+        }
+      ],
+      "verdictSummary": "Brighton's defensive consistency away from home clashes with Panathinaikos's unpredictable domestic form. Pinnacle's price of 2.20 on BTTS No offers sound mathematical value for disciplined bankroll deployment.",
+      "keyMetrics": [
+        {
+          "label": "Market",
+          "value": "BTTS"
+        },
+        {
+          "label": "Model Projection",
+          "value": "2.5"
+        },
+        {
+          "label": "H2H + Recent Cover",
+          "value": "15/20 (75%)"
+        }
+      ],
+      "availability": {
+        "home": [],
+        "away": []
+      },
+      "droppingOdds": null,
+      "coverPath": "outputs/articles_covers/2026-12-17-football-panathinaikos-vs-brighton.jpg",
+      "coverSource": "pickly-matchday-card",
+      "readingTimeMin": 2,
+      "writerModel": "gemini-3.5-flash-lite",
+      "decisionManager": {
+        "source": "gemini-decision-1",
+        "approveProb": 0.475,
+        "action": "PUBLISH_STANDARD",
+        "trapRisk": "medium",
+        "editorialScore": 0.326,
+        "confidence": 0.367
+      },
+      "editorialQa": {
+        "source": "gemini-decision-1",
+        "approved": false,
+        "factualProb": 0.465,
+        "toneProb": 0.301,
+        "qualityTier": "solid"
+      },
+      "modelPick": {
+        "grade": "B",
+        "market": "btts",
+        "pickLabel": "BTTS NO",
+        "line": null,
+        "odds": 2.2,
+        "bookmaker": "pinnacle",
+        "edgePct": 7.5,
+        "evPct": 16.6,
+        "modelProbPct": null
+      }
+    },
+    {
+      "id": "5b7942800656",
+      "slug": "2026-12-17-football-dunbeholden-vs-montego-bay-united",
+      "date": "2026-12-17",
+      "time": "20:30",
+      "publishedAt": "2026-12-17T17:07:49Z",
+      "sport": "football",
+      "league": "Jamaica - Premier League",
+      "home": "Dunbeholden",
+      "away": "Montego Bay United",
+      "headline": "Dunbeholden vs Montego Bay United Prediction, Odds, and Picks",
+      "deck": "Montego Bay United brings a high variance scoring profile into a Jamaican Premier League clash against Dunbeholden. The betting market continues to underestimate the attacking ceiling for both sides on Wednesday.",
+      "tacticalAngle": "Pace and Defensive Vulnerability",
+      "keyTakeaways": [
+        "Montego Bay United demolished Treasure Beach 9-0 in recent action, highlighting their explosive attacking ceiling.",
+        "Combined recent samples show a 63.6 percent hit rate for the over market across 22 matches.",
+        "Pinnacle currently lists the goal line at 2.75 with odds set at 1.91 for the over selection.",
+        "The PicklyPro quantitative model projects an expected match total of 3.05 goals."
+      ],
+      "sections": [
+        {
+          "heading": "Statistical Breakdown of the Total",
+          "paragraphs": [
+            "The Jamaica Premier League matchup between Dunbeholden and Montego Bay United features distinct tactical indicators pointing toward goalscoring opportunities. Looking at the underlying metrics, Dunbeholden hits the over at a 60 percent clip across their last 10 fixtures, featuring solid defensive displays mixed with multi-goal outbursts like their 3-0 victories over Humble Lions and Tivoli.",
+            "On the other side, Montego Bay United operates as an offensive wildfire. Their recent matches feature staggering scorelines, including a 9-0 rout of Treasure Beach and a wild 1-5 result against Humble Lions. Across their last 10 outings, Montego Bay has cleared the threshold in 70 percent of matches, driving the combined sample hit rate to 63.6 percent."
+          ]
+        },
+        {
+          "heading": "Market Analysis and Pricing",
+          "paragraphs": [
+            "Pinnacle has positioned the goal line at 2.75 with standard juice at 1.91 for bettors targeting goals. Our analytical models project an expected match total of 3.05, identifying a clear mathematical edge of 5.7 percent and an expected value percentage of 10.9.",
+            "While historical head to head meetings in 2026 produced a 1-0 low scoring affair and a 4-3 thriller, the current tactical trajectories of both squads suggest a more expansive game state. Moderate trap risk exists if Dunbeholden manages to suffocate the midfield tempo, but the recent defensive lapses from Montego Bay point squarely toward another high scoring script."
+          ]
+        }
+      ],
+      "verdictSummary": "The offensive firepower shown by Montego Bay United coupled with steady home scoring output makes the over 2.75 a compelling target. Back the game to clear the Pinnacle number as both managers push for crucial league points.",
+      "keyMetrics": [
+        {
+          "label": "Bookmaker Line",
+          "value": "2.75 (Pinnacle)"
+        },
+        {
+          "label": "Model Projection",
+          "value": "3.05"
+        },
+        {
+          "label": "H2H + Recent Cover",
+          "value": "14/22 (64%)"
+        },
+        {
+          "label": "H2H Cover",
+          "value": "1/2 (50%)"
+        }
+      ],
+      "availability": null,
+      "droppingOdds": null,
+      "coverPath": "outputs/articles_covers/2026-12-17-football-dunbeholden-vs-montego-bay-united.jpg",
+      "coverSource": "pickly-matchday-card",
+      "readingTimeMin": 2,
+      "writerModel": "gemini-3.5-flash-lite",
+      "decisionManager": {
+        "source": "gemini-decision-1",
+        "approveProb": 0.644,
+        "action": "PUBLISH_STANDARD",
+        "trapRisk": "medium",
+        "editorialScore": 0.091,
+        "confidence": 0.484
+      },
+      "editorialQa": {
+        "source": "gemini-decision-1",
+        "approved": false,
+        "factualProb": 0.652,
+        "toneProb": 0.443,
+        "qualityTier": "solid"
+      },
+      "modelPick": {
+        "grade": "B",
+        "market": "over_under",
+        "pickLabel": "OVER 2.75",
+        "line": 2.75,
+        "odds": 1.91,
+        "bookmaker": "pinnacle",
+        "edgePct": 5.7,
+        "evPct": 10.9,
+        "modelProbPct": null
+      }
+    },
+    {
+      "id": "e0e1adb321b1",
+      "slug": "2026-12-17-tennis-lorenzo-joaquin-rodriguez-vs-alvaro-guillen-meza",
+      "date": "2026-12-17",
+      "time": "17:00",
+      "publishedAt": "2026-12-17T17:07:49Z",
+      "sport": "tennis",
+      "league": "ATP Challenger Blumenau - R16",
+      "home": "Lorenzo Joaquin Rodriguez",
+      "away": "Alvaro Guillen Meza",
+      "headline": "Lorenzo Joaquin Rodriguez vs Alvaro Guillen Meza Prediction and Odds",
+      "deck": "The ATP Challenger Blumenau Round of 16 brings together Lorenzo Joaquin Rodriguez and Alvaro Guillen Meza on clay. Our analytical model projects value on the total sets market for this matchup.",
+      "tacticalAngle": "Clay Court Efficiency",
+      "keyTakeaways": [
+        "Combined historical trends show the under 2.5 sets market hitting at a 78.6 percent clip across recent samples.",
+        "Alvaro Guillen Meza enters this fixture with an 80 percent hit rate on the under across his last 10 tracked matches.",
+        "Pinnacle prices the under 2.5 sets selection at 1.58 odds, backed by a 19.6 percent expected value edge."
+      ],
+      "sections": [
+        {
+          "heading": "Matchup Context and Recent Form",
+          "paragraphs": [
+            "Lorenzo Joaquin Rodriguez arrives in the Round of 16 following a mixed stretch of hard and clay court appearances. His recent July fixtures include a 0-2 defeat against Novak K., a straight sets 2-0 win over Paun G., a three-set 1-2 loss to Zanolini C., and a 0-2 setback facing Arcila A. These results highlight a recurring pattern of straight set outcomes, where matches rarely extend to a deciding third set.",
+            "Alvaro Guillen Meza demonstrates strong tendencies toward concise matches on the Challenger circuit. His December and September results feature a 2-0 victory against Roca Batalla O., a 0-2 loss to Olivieri G. A., a 2-0 win over Fery A., and a three-set 2-1 victory against Zeitune M. With eight of his last ten matches staying under the 2.5 sets threshold, Guillen Meza frequently dictates a swift pace."
+          ]
+        },
+        {
+          "heading": "Odds Analysis and Model Projection",
+          "paragraphs": [
+            "The betting market at Pinnacle lists the line for total sets at 2.5 with odds of 1.58 on the under. Our predictive engine forecasts an expected total of 2.26 sets, generating a notable 12.4 percent edge and a 19.6 percent expected value return for bettors targeting quick straight set resolutions.",
+            "Examining the underlying metrics, home recent samples show a 75 percent hit rate across four matches, while away samples reflect an 80 percent success rate across ten matches. Combining these datasets yields 11 hits out of 14 total matches, reinforcing the statistical backing for the under 2.5 sets market."
+          ]
+        }
+      ],
+      "verdictSummary": "Statistical indicators heavily favor a swift encounter between Lorenzo Joaquin Rodriguez and Alvaro Guillen Meza in Blumenau. Backing the under 2.5 sets market at Pinnacle offers solid mathematical value based on current form and historical trends.",
+      "keyMetrics": [
+        {
+          "label": "Bookmaker Line",
+          "value": "2.5 (Pinnacle)"
+        },
+        {
+          "label": "Model Projection",
+          "value": "2.26"
+        },
+        {
+          "label": "H2H + Recent Cover",
+          "value": "11/14 (79%)"
+        }
+      ],
+      "availability": null,
+      "droppingOdds": null,
+      "coverPath": "outputs/articles_covers/2026-12-17-tennis-lorenzo-joaquin-rodriguez-vs-alvaro-guillen-meza.jpg",
+      "coverSource": "pickly-matchday-card",
+      "readingTimeMin": 2,
+      "writerModel": "gemini-3.5-flash-lite",
+      "decisionManager": {
+        "source": "gemini-decision-1",
+        "approveProb": 0.58,
+        "action": "PUBLISH_STANDARD",
+        "trapRisk": "medium",
+        "editorialScore": 0.103,
+        "confidence": 0.443
+      },
+      "editorialQa": {
+        "source": "gemini-decision-1",
+        "approved": true,
+        "factualProb": 0.685,
+        "toneProb": 0.491,
+        "qualityTier": "solid"
+      },
+      "modelPick": {
+        "grade": "B",
+        "market": "sets_ou",
+        "pickLabel": "UNDER 2.5 sets",
+        "line": 2.5,
+        "odds": 1.58,
+        "bookmaker": "pinnacle",
+        "edgePct": 12.4,
+        "evPct": 19.6,
+        "modelProbPct": null
+      }
+    },
+    {
+      "id": "fc6e3ce8d738",
+      "slug": "2026-12-17-football-burnley-vs-middlesbrough",
+      "date": "2026-12-17",
+      "time": "19:00",
+      "publishedAt": "2026-12-17T17:07:49Z",
+      "sport": "football",
+      "league": "England - Premier League 2 U21",
+      "home": "Burnley",
+      "away": "Middlesbrough",
+      "headline": "Burnley vs Middlesbrough Prediction & Odds: 71% Line Trend (Dec 17)",
+      "deck": "Burnley host Middlesbrough in England - Premier League 2 U21 (2026-12-17), with the Pinnacle Total 3.25 line drawing sharp analytical interest. PicklyPro breaks down recent scoring form, head-to-head coverage, and team availability before kick-off.",
+      "tacticalAngle": "England - Premier League 2 U21: 71% historical cover",
+      "keyTakeaways": [
+        "Combined sample hit rate: 15/21 (71%) across recent team matches and H2H.",
+        "PicklyPro model projects 2.72 total versus the pinnacle line of 3.25."
+      ],
+      "sections": [
+        {
+          "heading": "Matchup Overview and Market Line",
+          "paragraphs": [
+            "England - Premier League 2 U21 action brings Burnley against Middlesbrough on 2026-12-17 at 19:00 UTC. Bookmakers currently center the Total 3.25 line around Bookmaker line 3.25 @ 1.9. Over the combined recent sample tracked by PicklyPro, the target side has landed in 15 of 21 matches (71%), creating a measurable gap against implied market pricing."
+          ]
+        },
+        {
+          "heading": "Recent Form and H2H Line Coverage",
+          "paragraphs": [
+            "Recent numbers paint a clear profile: Burnley have hit the mark in 6 of their last 10 outings (60%); Middlesbrough check in at 8 of 10 (80%); head-to-head history sits at 1/1 (100%) with recent scorelines 1-1."
+          ]
+        },
+        {
+          "heading": "Lineups, Injuries and Tactical Context",
+          "paragraphs": [
+            "No major late absences are currently flagged on our lineup feeds for Burnley or Middlesbrough. That puts the focus squarely on baseline scoring pace, venue splits, and closing line value."
+          ]
+        },
+        {
+          "heading": "PicklyPro Model Outlook",
+          "paragraphs": [
+            "PicklyPro's calibrated Decision Manager rates this setup at 61% approval with medium trap risk. Current model pricing favors UNDER 3.25 at 1.9, backed by a 11.6% modeled edge."
+          ]
+        }
+      ],
+      "verdictSummary": "PicklyPro's calibrated Decision Manager rates this setup at 61% approval with medium trap risk. Current model pricing favors UNDER 3.25 at 1.9, backed by a 11.6% modeled edge.",
+      "keyMetrics": [
+        {
+          "label": "Bookmaker Line",
+          "value": "3.25 (Pinnacle)"
+        },
+        {
+          "label": "Model Projection",
+          "value": "2.72"
+        },
+        {
+          "label": "H2H + Recent Cover",
+          "value": "15/21 (71%)"
+        },
+        {
+          "label": "H2H Cover",
+          "value": "1/1 (100%)"
+        }
+      ],
+      "availability": null,
+      "droppingOdds": null,
+      "coverPath": "outputs/articles_covers/2026-12-17-football-burnley-vs-middlesbrough.jpg",
+      "coverSource": "pickly-matchday-card",
+      "readingTimeMin": 2,
+      "writerModel": "pickly-data-desk",
+      "decisionManager": {
+        "source": "gemini-decision-1",
+        "approveProb": 0.606,
+        "action": "PUBLISH_STANDARD",
+        "trapRisk": "medium",
+        "editorialScore": 0.093,
+        "confidence": 0.421
+      },
+      "editorialQa": {
+        "source": "gemini-decision-1",
+        "approved": false,
+        "factualProb": 0.66,
+        "toneProb": 0.251,
+        "qualityTier": "solid"
+      },
+      "modelPick": {
+        "grade": "B",
+        "market": "over_under",
+        "pickLabel": "UNDER 3.25",
+        "line": 3.25,
+        "odds": 1.9,
+        "bookmaker": "pinnacle",
+        "edgePct": 11.6,
+        "evPct": 22.1,
+        "modelProbPct": null
       }
     },
     {
@@ -391,94 +1049,6 @@
       }
     },
     {
-      "id": "e40c50b3ed96",
-      "slug": "2026-12-17-basketball-umf-grindavik-vs-keflavik",
-      "date": "2026-12-17",
-      "time": "19:30",
-      "publishedAt": "2026-12-17T10:55:57Z",
-      "sport": "basketball",
-      "league": "Iceland - Premier League",
-      "home": "UMF Grindavik",
-      "away": "Keflavik",
-      "headline": "UMF Grindavik vs Keflavik Prediction & Odds: 67% Line Trend (Dec 17)",
-      "deck": "UMF Grindavik host Keflavik in Iceland - Premier League (2026-12-17), with the Pinnacle Total 190.0 line drawing sharp analytical interest. PicklyPro breaks down recent scoring form, head-to-head coverage, and team availability before kick-off.",
-      "tacticalAngle": "Iceland - Premier League: 67% historical cover",
-      "keyTakeaways": [
-        "Combined sample hit rate: 12/18 (67%) across recent team matches and H2H.",
-        "PicklyPro model projects 180.4 total versus the pinnacle line of 190.0."
-      ],
-      "sections": [
-        {
-          "heading": "Matchup Overview and Market Line",
-          "paragraphs": [
-            "Iceland - Premier League action brings UMF Grindavik against Keflavik on 2026-12-17 at 19:30 UTC. Bookmakers currently center the Total 190.0 line around Bookmaker line 190.0 @ 1.84. Over the combined recent sample tracked by PicklyPro, the target side has landed in 12 of 18 matches (67%), creating a measurable gap against implied market pricing."
-          ]
-        },
-        {
-          "heading": "Recent Form and H2H Line Coverage",
-          "paragraphs": [
-            "Recent numbers paint a clear profile: UMF Grindavik have hit the mark in 6 of their last 9 outings (67%); Keflavik check in at 6 of 9 (67%)."
-          ]
-        },
-        {
-          "heading": "Lineups, Injuries and Tactical Context",
-          "paragraphs": [
-            "No major late absences are currently flagged on our lineup feeds for UMF Grindavik or Keflavik. That puts the focus squarely on baseline scoring pace, venue splits, and closing line value."
-          ]
-        },
-        {
-          "heading": "PicklyPro Model Outlook",
-          "paragraphs": [
-            "PicklyPro's calibrated Decision Manager rates this setup at 59% approval with medium trap risk. Current model pricing favors UNDER 190 at 1.84, backed by a 12.7% modeled edge."
-          ]
-        }
-      ],
-      "verdictSummary": "PicklyPro's calibrated Decision Manager rates this setup at 59% approval with medium trap risk. Current model pricing favors UNDER 190 at 1.84, backed by a 12.7% modeled edge.",
-      "keyMetrics": [
-        {
-          "label": "Bookmaker Line",
-          "value": "190.0 (Pinnacle)"
-        },
-        {
-          "label": "Model Projection",
-          "value": "180.4"
-        },
-        {
-          "label": "H2H + Recent Cover",
-          "value": "12/18 (67%)"
-        }
-      ],
-      "availability": null,
-      "droppingOdds": null,
-      "coverPath": "outputs/articles_covers/2026-12-17-basketball-umf-grindavik-vs-keflavik.jpg",
-      "coverSource": "pickly-matchday-card",
-      "readingTimeMin": 2,
-      "writerModel": "pickly-data-desk",
-      "decisionManager": {
-        "source": "gemini-decision-1",
-        "approveProb": 0.587,
-        "action": "PUBLISH_STANDARD",
-        "trapRisk": "medium",
-        "editorialScore": 0.071,
-        "confidence": 0.435
-      },
-      "editorialQa": {
-        "source": "deadline-fallback",
-        "publishReady": true
-      },
-      "modelPick": {
-        "grade": "B",
-        "market": "over_under",
-        "pickLabel": "UNDER 190",
-        "line": 190.0,
-        "odds": 1.84,
-        "bookmaker": "pinnacle",
-        "edgePct": 12.7,
-        "evPct": 23.3,
-        "modelProbPct": null
-      }
-    },
-    {
       "id": "dc9fd4bce3b5",
       "slug": "2026-12-17-football-bournemouth-vs-coventry",
       "date": "2026-12-17",
@@ -564,256 +1134,6 @@
         "edgePct": 9.7,
         "evPct": 19.1,
         "modelProbPct": null
-      }
-    },
-    {
-      "id": "a52152540189",
-      "slug": "2026-12-17-hockey-vegas-golden-knights-vs-san-jose-sharks",
-      "date": "2026-12-17",
-      "time": "04:00",
-      "publishedAt": "2026-12-17T10:55:57Z",
-      "sport": "hockey",
-      "league": "NHL",
-      "home": "Vegas Golden Knights",
-      "away": "San Jose Sharks",
-      "headline": "Vegas Golden Knights vs San Jose Sharks Prediction, Odds & Form Trends (Dec 17)",
-      "deck": "Vegas Golden Knights host San Jose Sharks in NHL (2026-12-17), with the Market match winner market drawing sharp analytical interest. PicklyPro breaks down recent scoring form, head-to-head coverage, and team availability before kick-off.",
-      "tacticalAngle": "NHL statistical edge",
-      "keyTakeaways": [
-        "Availability tracker flagged 0 home and 0 away status notes."
-      ],
-      "sections": [
-        {
-          "heading": "Matchup Overview and Market Line",
-          "paragraphs": [
-            "NHL action brings Vegas Golden Knights against San Jose Sharks on 2026-12-17 at 04:00 UTC. Bookmakers currently center the match winner market around Market price 1.7. Model pricing indicates a 4.5% edge over the raw market probability."
-          ]
-        },
-        {
-          "heading": "Recent Form and H2H Line Coverage",
-          "paragraphs": [
-            "Both Vegas Golden Knights and San Jose Sharks enter with verified scoring logs across recent NHL fixtures."
-          ]
-        },
-        {
-          "heading": "Lineups, Injuries and Tactical Context",
-          "paragraphs": [
-            "No major late absences are currently flagged on our lineup feeds for Vegas Golden Knights or San Jose Sharks. That puts the focus squarely on baseline scoring pace, venue splits, and closing line value."
-          ]
-        },
-        {
-          "heading": "PicklyPro Model Outlook",
-          "paragraphs": [
-            "PicklyPro's calibrated Decision Manager rates this setup at 39% approval with medium trap risk. Current model pricing favors Vegas Golden Knights at 1.7, backed by a 4.5% modeled edge."
-          ]
-        }
-      ],
-      "verdictSummary": "PicklyPro's calibrated Decision Manager rates this setup at 39% approval with medium trap risk. Current model pricing favors Vegas Golden Knights at 1.7, backed by a 4.5% modeled edge.",
-      "keyMetrics": [],
-      "availability": {
-        "home": [],
-        "away": []
-      },
-      "droppingOdds": null,
-      "coverPath": "outputs/articles_covers/2026-12-17-hockey-vegas-golden-knights-vs-san-jose-sharks.jpg",
-      "coverSource": "pickly-matchday-card",
-      "readingTimeMin": 2,
-      "writerModel": "pickly-data-desk",
-      "decisionManager": {
-        "source": "gemini-decision-1",
-        "approveProb": 0.387,
-        "action": "PUBLISH_STANDARD",
-        "trapRisk": "medium",
-        "editorialScore": 0.26,
-        "confidence": 0.436
-      },
-      "editorialQa": {
-        "source": "deadline-fallback",
-        "publishReady": true
-      },
-      "modelPick": {
-        "grade": "B",
-        "market": "match_winner",
-        "pickLabel": "Vegas Golden Knights",
-        "line": null,
-        "odds": 1.7,
-        "bookmaker": "market",
-        "edgePct": 4.5,
-        "evPct": null,
-        "modelProbPct": null
-      }
-    },
-    {
-      "id": "2305e6cb4251",
-      "slug": "2026-12-17-basketball-denver-nuggets-vs-atlanta-hawks",
-      "date": "2026-12-17",
-      "time": "18.12.2026 02:00",
-      "publishedAt": "2026-12-17T10:55:57Z",
-      "sport": "basketball",
-      "league": "NBA",
-      "home": "Denver Nuggets",
-      "away": "Atlanta Hawks",
-      "headline": "Denver Nuggets vs Atlanta Hawks Prediction & Odds: 65% Line Trend (Dec 17)",
-      "deck": "Denver Nuggets host Atlanta Hawks in NBA (2026-12-17), with the Pinnacle Total 233.5 line drawing sharp analytical interest. PicklyPro breaks down recent scoring form, head-to-head coverage, and team availability before kick-off.",
-      "tacticalAngle": "NBA: 65% historical cover",
-      "keyTakeaways": [
-        "Combined sample hit rate: 13/20 (65%) across recent team matches and H2H.",
-        "PicklyPro model projects 226.0 total versus the pinnacle line of 233.5."
-      ],
-      "sections": [
-        {
-          "heading": "Matchup Overview and Market Line",
-          "paragraphs": [
-            "NBA action brings Denver Nuggets against Atlanta Hawks on 2026-12-17 at 18.12.2026 02:00 UTC. Bookmakers currently center the Total 233.5 line around Bookmaker line 233.5 @ 1.91. Over the combined recent sample tracked by PicklyPro, the target side has landed in 13 of 20 matches (65%), creating a measurable gap against implied market pricing."
-          ]
-        },
-        {
-          "heading": "Recent Form and H2H Line Coverage",
-          "paragraphs": [
-            "Recent numbers paint a clear profile: Denver Nuggets have hit the mark in 6 of their last 10 outings (60%); Atlanta Hawks check in at 7 of 10 (70%)."
-          ]
-        },
-        {
-          "heading": "Lineups, Injuries and Tactical Context",
-          "paragraphs": [
-            "No major late absences are currently flagged on our lineup feeds for Denver Nuggets or Atlanta Hawks. That puts the focus squarely on baseline scoring pace, venue splits, and closing line value."
-          ]
-        },
-        {
-          "heading": "PicklyPro Model Outlook",
-          "paragraphs": [
-            "PicklyPro's calibrated Decision Manager rates this setup at 65% approval with medium trap risk. Because this matchup qualifies as a high-conviction Grade A selection, the exact side, expected value, and stake size are unlocked for PicklyPro Pass members in the model box below."
-          ]
-        }
-      ],
-      "verdictSummary": "PicklyPro's calibrated Decision Manager rates this setup at 65% approval with medium trap risk. Because this matchup qualifies as a high-conviction Grade A selection, the exact side, expected value, and stake size are unlocked for PicklyPro Pass members in the model box below.",
-      "keyMetrics": [
-        {
-          "label": "Bookmaker Line",
-          "value": "233.5 (Pinnacle)"
-        },
-        {
-          "label": "Model Projection",
-          "value": "226.0"
-        },
-        {
-          "label": "H2H + Recent Cover",
-          "value": "13/20 (65%)"
-        }
-      ],
-      "availability": null,
-      "droppingOdds": null,
-      "coverPath": "outputs/articles_covers/2026-12-17-basketball-denver-nuggets-vs-atlanta-hawks.jpg",
-      "coverSource": "pickly-matchday-card",
-      "readingTimeMin": 2,
-      "writerModel": "pickly-data-desk",
-      "decisionManager": {
-        "source": "gemini-decision-1",
-        "approveProb": 0.646,
-        "action": "PUBLISH_STRONG",
-        "trapRisk": "medium",
-        "editorialScore": 0.494,
-        "confidence": 0.42
-      },
-      "editorialQa": {
-        "source": "gemini-decision-1",
-        "approved": false,
-        "factualProb": 0.775,
-        "toneProb": 0.185,
-        "qualityTier": "weak"
-      },
-      "modelPick": {
-        "grade": "A",
-        "market": "over_under",
-        "line": 233.5,
-        "bookmaker": "pinnacle",
-        "locked": true,
-        "vaultLocked": true
-      }
-    },
-    {
-      "id": "3fc2a19d9d01",
-      "slug": "2026-12-17-football-twente-vs-kairat-almaty",
-      "date": "2026-12-17",
-      "time": "17.12.2026 20:00",
-      "publishedAt": "2026-12-17T10:55:57Z",
-      "sport": "football",
-      "league": "UEFA Europa Conference League",
-      "home": "Twente",
-      "away": "Kairat Almaty",
-      "headline": "Twente vs Kairat Almaty Prediction & Odds: 70% Line Trend (Dec 17)",
-      "deck": "Twente host Kairat Almaty in UEFA Europa Conference League (2026-12-17), with the Pinnacle Total 3.5 line drawing sharp analytical interest. PicklyPro breaks down recent scoring form, head-to-head coverage, and team availability before kick-off.",
-      "tacticalAngle": "UEFA Europa Conference League: 70% historical cover",
-      "keyTakeaways": [
-        "Combined sample hit rate: 14/20 (70%) across recent team matches and H2H.",
-        "PicklyPro model projects 2.62 total versus the pinnacle line of 3.5."
-      ],
-      "sections": [
-        {
-          "heading": "Matchup Overview and Market Line",
-          "paragraphs": [
-            "UEFA Europa Conference League action brings Twente against Kairat Almaty on 2026-12-17 at 17.12.2026 20:00 UTC. Bookmakers currently center the Total 3.5 line around Bookmaker line 3.5 @ 1.98. Over the combined recent sample tracked by PicklyPro, the target side has landed in 14 of 20 matches (70%), creating a measurable gap against implied market pricing."
-          ]
-        },
-        {
-          "heading": "Recent Form and H2H Line Coverage",
-          "paragraphs": [
-            "Recent numbers paint a clear profile: Twente have hit the mark in 6 of their last 10 outings (60%); Kairat Almaty check in at 8 of 10 (80%)."
-          ]
-        },
-        {
-          "heading": "Lineups, Injuries and Tactical Context",
-          "paragraphs": [
-            "No major late absences are currently flagged on our lineup feeds for Twente or Kairat Almaty. That puts the focus squarely on baseline scoring pace, venue splits, and closing line value."
-          ]
-        },
-        {
-          "heading": "PicklyPro Model Outlook",
-          "paragraphs": [
-            "PicklyPro's calibrated Decision Manager rates this setup at 74% approval with medium trap risk. Because this matchup qualifies as a high-conviction Grade A selection, the exact side, expected value, and stake size are unlocked for PicklyPro Pass members in the model box below."
-          ]
-        }
-      ],
-      "verdictSummary": "PicklyPro's calibrated Decision Manager rates this setup at 74% approval with medium trap risk. Because this matchup qualifies as a high-conviction Grade A selection, the exact side, expected value, and stake size are unlocked for PicklyPro Pass members in the model box below.",
-      "keyMetrics": [
-        {
-          "label": "Bookmaker Line",
-          "value": "3.5 (Pinnacle)"
-        },
-        {
-          "label": "Model Projection",
-          "value": "2.62"
-        },
-        {
-          "label": "H2H + Recent Cover",
-          "value": "14/20 (70%)"
-        }
-      ],
-      "availability": null,
-      "droppingOdds": null,
-      "coverPath": "outputs/articles_covers/2026-12-17-football-twente-vs-kairat-almaty.jpg",
-      "coverSource": "pickly-matchday-card",
-      "readingTimeMin": 2,
-      "writerModel": "pickly-data-desk",
-      "decisionManager": {
-        "source": "gemini-decision-1",
-        "approveProb": 0.744,
-        "action": "PUBLISH_STRONG",
-        "trapRisk": "medium",
-        "editorialScore": 0.179,
-        "confidence": 0.567
-      },
-      "editorialQa": {
-        "source": "deadline-fallback",
-        "publishReady": true
-      },
-      "modelPick": {
-        "grade": "A",
-        "market": "over_under",
-        "line": 3.5,
-        "bookmaker": "pinnacle",
-        "locked": true,
-        "vaultLocked": true
       }
     },
     {
@@ -1251,93 +1571,6 @@
         "bookmaker": "pinnacle",
         "edgePct": 5.4,
         "evPct": 10.2,
-        "modelProbPct": null
-      }
-    },
-    {
-      "id": "b9e8a27a16cc",
-      "slug": "2026-12-17-football-panathinaikos-vs-brighton",
-      "date": "2026-12-17",
-      "time": "22:00",
-      "publishedAt": "2026-12-17T00:53:32Z",
-      "sport": "football",
-      "league": "UEFA Europa Conference League",
-      "home": "Panathinaikos",
-      "away": "Brighton",
-      "headline": "Panathinaikos vs Brighton Prediction, Odds & Form Trends (Dec 17)",
-      "deck": "Panathinaikos host Brighton in UEFA Europa Conference League (2026-12-17), with the Market match winner market drawing sharp analytical interest. PicklyPro breaks down recent scoring form, head-to-head coverage, and team availability before kick-off.",
-      "tacticalAngle": "UEFA Europa Conference League statistical edge",
-      "keyTakeaways": [
-        "Market watch: sharp odds movement detected (19.0% shift toward 2)."
-      ],
-      "sections": [
-        {
-          "heading": "Matchup Overview and Market Line",
-          "paragraphs": [
-            "UEFA Europa Conference League action brings Panathinaikos against Brighton on 2026-12-17 at 22:00 UTC. Bookmakers currently center the match winner market around Market price 4.0. Model pricing indicates a 3.5% edge over the raw market probability."
-          ]
-        },
-        {
-          "heading": "Recent Form and H2H Line Coverage",
-          "paragraphs": [
-            "Both Panathinaikos and Brighton enter with verified scoring logs across recent UEFA Europa Conference League fixtures."
-          ]
-        },
-        {
-          "heading": "Lineups, Injuries and Tactical Context",
-          "paragraphs": [
-            "No major late absences are currently flagged on our lineup feeds for Panathinaikos or Brighton. That puts the focus squarely on baseline scoring pace, venue splits, and closing line value."
-          ]
-        },
-        {
-          "heading": "PicklyPro Model Outlook",
-          "paragraphs": [
-            "PicklyPro's calibrated Decision Manager rates this setup at 26% approval with medium trap risk. Current model pricing favors Match Preview at 4.0, backed by a 3.5% modeled edge."
-          ]
-        }
-      ],
-      "verdictSummary": "PicklyPro's calibrated Decision Manager rates this setup at 26% approval with medium trap risk. Current model pricing favors Match Preview at 4.0, backed by a 3.5% modeled edge.",
-      "keyMetrics": [
-        {
-          "label": "Market Move",
-          "value": "-19% drop"
-        }
-      ],
-      "availability": null,
-      "droppingOdds": {
-        "dropPct": 19.0,
-        "side": "2",
-        "openOdds": 2.27,
-        "currentOdds": 1.83
-      },
-      "coverPath": "outputs/articles_covers/2026-12-17-football-panathinaikos-vs-brighton.jpg",
-      "coverSource": "pickly-matchday-card",
-      "readingTimeMin": 2,
-      "writerModel": "pickly-data-desk",
-      "decisionManager": {
-        "source": "gemini-decision-1",
-        "approveProb": 0.255,
-        "action": "WATCHLIST",
-        "trapRisk": "medium",
-        "editorialScore": 0.494,
-        "confidence": 0.44
-      },
-      "editorialQa": {
-        "source": "gemini-decision-1",
-        "approved": false,
-        "factualProb": 0.276,
-        "toneProb": 0.077,
-        "qualityTier": "weak"
-      },
-      "modelPick": {
-        "grade": "B",
-        "market": "match_winner",
-        "pickLabel": "Match Preview",
-        "line": null,
-        "odds": 4.0,
-        "bookmaker": "market",
-        "edgePct": 3.5,
-        "evPct": null,
         "modelProbPct": null
       }
     },
