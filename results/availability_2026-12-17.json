@@ -1108,7 +1108,9 @@
   },
   "lastFailAt": "2026-12-17T11:39:50.813822+00:00",
   "signals": [],
-  "status": "no_key_absence"
+  "status": "no_key_absence",
+  "aiSummary": "Fujian W vs Beijing W (basketball) match data.",
+  "aiSummarySig": "2026-12-17T09:01:07.374514+00:00|False"
  },
  "basketball|Fujian|Beijing Royal Fighters": {
   "checkedAt": "2026-12-17T11:39:50.813822+00:00",
@@ -1272,14 +1274,14 @@
   "status": "unknown"
  },
  "basketball|Kretinga|Alytaus Patriotai": {
-  "checkedAt": "2026-12-17T09:01:07.374514+00:00",
+  "checkedAt": "2026-12-17T17:08:26.460796+00:00",
   "source": null,
   "confirmed": false,
   "side": "away",
   "board": "ok",
   "top_block": false,
   "unknown": true,
-  "llmAt": "2026-12-17T09:01:07.374514+00:00",
+  "llmAt": "2026-12-17T17:08:26.460796+00:00",
   "sport": "basketball",
   "eventId": 17208827,
   "teams": {
@@ -1344,14 +1346,25 @@
   "status": "unknown"
  },
  "basketball|Olomoucko|Usti n. Labem": {
-  "checkedAt": "2026-12-17T09:01:07.374514+00:00",
-  "source": null,
+  "checkedAt": "2026-12-17T17:08:26.460796+00:00",
+  "source": "llm",
   "confirmed": false,
   "side": "away",
+  "home": [],
+  "away": [],
+  "sources": [
+   "https://prostejovsky.denik.cz/basketbal/novy-system-ani-posily-zatim-nepomohly-olomoucko-opet-prohralo/",
+   "https://hanackyvecernik.cz/sport/ostatni/basketbaliste-bk-olomoucko-maji-doma-usti",
+   "https://www.flashscore.com.au/match/basketball/bk-olomoucko-fXnv6Lwb/usti-nad-labem-2cjn4a8A/summary/lineups/",
+   "https://cz.basketball/duel-hledacu-vitezneho-lektvaru-na-prima-sport/a23915",
+   "https://www.smoance.com/basketball/olomoucko-vs-usti-n-labem-czech-republic-nbl-2026-12-17"
+  ],
+  "lineup": null,
   "board": "ok",
   "top_block": false,
-  "unknown": true,
-  "llmAt": "2026-12-17T09:01:07.374514+00:00",
+  "netStars": 0,
+  "netKey": 0,
+  "llmAt": "2026-12-17T17:08:26.460796+00:00",
   "sport": "basketball",
   "eventId": 16460566,
   "teams": {
@@ -1413,9 +1426,9 @@
    }
   },
   "signals": [],
-  "status": "unknown",
+  "status": "no_key_absence",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-17T09:01:07.374514+00:00|False"
+  "aiSummarySig": "2026-12-17T17:08:26.460796+00:00|False"
  },
  "basketball|Real Madrid|Valencia": {
   "checkedAt": "2026-12-17T09:01:07.374514+00:00",
@@ -1589,14 +1602,32 @@
   "aiSummarySig": "2026-12-17T09:01:07.374514+00:00|False"
  },
  "basketball|Uniao Corinthians|Sao Jose": {
-  "checkedAt": "2026-12-17T09:01:07.374514+00:00",
-  "source": null,
+  "checkedAt": "2026-12-17T17:08:26.460796+00:00",
+  "source": "llm",
   "confirmed": false,
   "side": "home",
+  "home": [
+   {
+    "name": "Caio Oliveira (Caião)",
+    "importance": "other",
+    "status": "out",
+    "reason": "Dispensa oficial pelo clube"
+   }
+  ],
+  "away": [],
+  "sources": [
+   "https://www.gaz.com.br/ceisc-uniao-corinthians-recebe-o-sao-jose-em-busca-de-uma-vitoria-no-nbb-2026-2027/",
+   "https://lnb.com.br/noticias/ceisc-uniao-corinthians-mexe-no-elenco-e-anuncia-contratacao-do-ala-pivo-neto-para-o-nbb-caixa/",
+   "https://ge.globo.com/sp/vale-do-paraiba-regiao/basquete/nbb/noticia/2026/12/17/animado-apos-vitoria-sobre-o-flamengo-sao-jose-visita-uniao-corinthians-pelo-nbb.ghtml",
+   "https://www.cbb.com.br/pre-partida/as-518868?s=n",
+   "https://expansao.co/ceisc-uniao-corinthians-recebe-o-sao-jose-em-busca-de-uma-vitoria/"
+  ],
+  "lineup": null,
   "board": "ok",
   "top_block": false,
-  "unknown": true,
-  "llmAt": "2026-12-17T09:01:07.374514+00:00",
+  "netStars": 0,
+  "netKey": 0,
+  "llmAt": "2026-12-17T17:08:26.460796+00:00",
   "sport": "basketball",
   "eventId": 17012399,
   "teams": {
@@ -1658,9 +1689,9 @@
    }
   },
   "signals": [],
-  "status": "unknown",
-  "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-17T09:01:07.374514+00:00|False"
+  "status": "no_key_absence",
+  "aiSummary": "Uniao Corinthians will be missing Caio Oliveira due to an official club release, while Sao Jose has no reported absences. This absence does not weaken our home pick.",
+  "aiSummarySig": "2026-12-17T17:08:26.460796+00:00|False"
  },
  "football|PSM Makassar|Garudayaksa FC": {
   "checkedAt": "2026-12-17T00:54:10.985319+00:00",
@@ -2620,15 +2651,24 @@
   "aiSummarySig": "2026-12-17T09:01:07.374514+00:00|False"
  },
  "football|Wisla Plock|Lech Poznan": {
-  "checkedAt": "2026-12-17T00:54:10.985319+00:00",
+  "checkedAt": "2026-12-17T17:08:26.460796+00:00",
   "source": "sofascore",
   "confirmed": false,
   "side": "away",
-  "home": [],
+  "home": [
+   {
+    "name": "J. Pršir",
+    "importance": "star",
+    "status": "out",
+    "reason": "yellow_card_accumulation_suspension",
+    "id": 880745,
+    "source": "sofascore"
+   }
+  ],
   "away": [
    {
     "name": "A. Douglas",
-    "importance": "key",
+    "importance": "star",
     "status": "out",
     "reason": "Broken Rib",
     "id": 909618,
@@ -2659,14 +2699,6 @@
     "source": "sofascore"
    },
    {
-    "name": "P. Wålemark",
-    "importance": "star",
-    "status": "out",
-    "reason": "Muscle Injury",
-    "id": 1014588,
-    "source": "sofascore"
-   },
-   {
     "name": "W. Mońka",
     "importance": "star",
     "status": "out",
@@ -2679,8 +2711,8 @@
   "lineup": null,
   "board": "drop",
   "top_block": true,
-  "netStars": 3,
-  "netKey": 4,
+  "netStars": 2,
+  "netKey": 2,
   "sport": "football",
   "eventId": 17711252,
   "teams": {
@@ -2743,8 +2775,8 @@
   },
   "signals": [],
   "status": "no_key_absence",
-  "aiSummary": "Match: Wisla Plock vs Lech Poznan (football). Our pick: Lech Poznan (away).",
-  "aiSummarySig": "2026-12-17T00:54:10.985319+00:00|False"
+  "aiSummary": "Wisla Plock misses star player J. Pršir due to suspension, while Lech Poznan is heavily depleted by long-term injuries to key stars A.",
+  "aiSummarySig": "2026-12-17T17:08:26.460796+00:00|False"
  },
  "football|CSKA-Sofia|FC Thun": {
   "checkedAt": "2026-12-17T00:54:10.985319+00:00",
@@ -3177,37 +3209,25 @@
   "status": "unknown"
  },
  "handball|Runar|Kolstad": {
-  "checkedAt": "2026-12-17T00:54:10.985319+00:00",
-  "source": "search",
+  "checkedAt": "2026-12-17T17:08:26.460796+00:00",
+  "source": "llm",
   "confirmed": false,
   "side": "away",
-  "home": [
-   {
-    "name": "Kolstad IL",
-    "importance": "other",
-    "status": "out",
-    "reason": "injury",
-    "url": "https://www.playmakerstats.com/jogo.php?id=11334231"
-   }
-  ],
-  "away": [
-   {
-    "name": "IL Runar",
-    "importance": "other",
-    "status": "out",
-    "reason": "injury",
-    "url": "https://www.playmakerstats.com/jogo.php?id=11334231"
-   }
-  ],
+  "home": [],
+  "away": [],
   "sources": [
-   "https://www.playmakerstats.com/jogo.php?id=11334231"
+   "https://www.tv2.no/livesport/fotball/kamper/runar-handball-elite-kolstad/4ece9404-85fd-5031-8cd5-04ecd9720880/oppstilling",
+   "https://www.runarhandball.no/kamp/?match_id=8387467&v=upcoming",
+   "https://www.runarhandball.no/2026/12/16/vi-skal-holde-kolstad-bak-oss-i-toppkampen-i-runarhallen-ab/",
+   "https://handball-hub.com/match/runar-vs-kolstad-2026-12-17/gp5eEALXfjh94okp",
+   "https://scores.sir.sportradar.com/en/match/72206450"
   ],
   "lineup": null,
   "board": "ok",
   "top_block": false,
   "netStars": 0,
   "netKey": 0,
-  "llmAt": "2026-12-17T00:54:10.985319+00:00",
+  "llmAt": "2026-12-17T17:08:26.460796+00:00",
   "sport": "handball",
   "eventId": 16361590,
   "teams": {
@@ -3270,8 +3290,8 @@
   },
   "signals": [],
   "status": "no_key_absence",
-  "aiSummary": "Match: Runar vs Kolstad (handball). Our pick: Kolstad (away).",
-  "aiSummarySig": "2026-12-17T00:54:10.985319+00:00|False"
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-17T17:08:26.460796+00:00|False"
  },
  "hockey|Colorado Avalanche|New York Islanders": {
   "checkedAt": "2026-12-17T09:01:07.374514+00:00",
@@ -4442,14 +4462,14 @@
   "status": "star_doubtful"
  },
  "hockey|Bakersfield Condors|Henderson Silver Knights": {
-  "checkedAt": "2026-12-17T09:01:07.374514+00:00",
+  "checkedAt": "2026-12-17T17:08:26.460796+00:00",
   "source": null,
   "confirmed": false,
   "side": "away",
   "board": "ok",
   "top_block": false,
   "unknown": true,
-  "llmAt": "2026-12-17T09:01:07.374514+00:00",
+  "llmAt": "2026-12-17T17:08:26.460796+00:00",
   "sport": "hockey",
   "eventId": 16500193,
   "teams": {
@@ -4750,14 +4770,14 @@
   "status": "star_doubtful"
  },
  "hockey|Coachella Valley Firebirds|San Jose Barracuda": {
-  "checkedAt": "2026-12-17T09:01:07.374514+00:00",
+  "checkedAt": "2026-12-17T17:08:26.460796+00:00",
   "source": null,
   "confirmed": false,
   "side": "home",
   "board": "ok",
   "top_block": false,
   "unknown": true,
-  "llmAt": "2026-12-17T09:01:07.374514+00:00",
+  "llmAt": "2026-12-17T17:08:26.460796+00:00",
   "sport": "hockey",
   "eventId": 16500194,
   "teams": {
@@ -4784,17 +4804,17 @@
   "signals": [],
   "status": "unknown",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-17T09:01:07.374514+00:00|False"
+  "aiSummarySig": "2026-12-17T17:08:26.460796+00:00|False"
  },
  "hockey|Everett Silvertips|Calgary Hitmen": {
-  "checkedAt": "2026-12-17T09:01:07.374514+00:00",
+  "checkedAt": "2026-12-17T17:08:26.460796+00:00",
   "source": null,
   "confirmed": false,
   "side": "away",
   "board": "ok",
   "top_block": false,
   "unknown": true,
-  "llmAt": "2026-12-17T09:01:07.374514+00:00",
+  "llmAt": "2026-12-17T17:08:26.460796+00:00",
   "sport": "hockey",
   "eventId": 16492613,
   "teams": {
@@ -5242,14 +5262,14 @@
   "status": "star_out"
  },
  "hockey|Mlada Boleslav U20|Mountfield HK U20": {
-  "checkedAt": "2026-12-17T09:01:07.374514+00:00",
+  "checkedAt": "2026-12-17T17:08:26.460796+00:00",
   "source": null,
   "confirmed": false,
   "side": "home",
   "board": "ok",
   "top_block": false,
   "unknown": true,
-  "llmAt": "2026-12-17T09:01:07.374514+00:00",
+  "llmAt": "2026-12-17T17:08:26.460796+00:00",
   "sport": "hockey",
   "eventId": 16339111,
   "teams": {
@@ -5277,27 +5297,27 @@
   "status": "unknown"
  },
  "hockey|Molodechno|Neman Grodno": {
-  "checkedAt": "2026-12-17T09:01:07.374514+00:00",
+  "checkedAt": "2026-12-17T17:08:26.460796+00:00",
   "source": null,
   "confirmed": false,
   "side": "home",
   "board": "ok",
   "top_block": false,
   "unknown": true,
-  "llmAt": "2026-12-17T09:01:07.374514+00:00",
+  "llmAt": "2026-12-17T17:08:26.460796+00:00",
   "sport": "hockey",
   "signals": [],
   "status": "unknown"
  },
  "hockey|DVTK|Brasov": {
-  "checkedAt": "2026-12-17T09:01:07.374514+00:00",
+  "checkedAt": "2026-12-17T17:08:26.460796+00:00",
   "source": null,
   "confirmed": false,
   "side": "away",
   "board": "ok",
   "top_block": false,
   "unknown": true,
-  "llmAt": "2026-12-17T09:01:07.374514+00:00",
+  "llmAt": "2026-12-17T17:08:26.460796+00:00",
   "sport": "hockey",
   "eventId": 16836920,
   "teams": {
@@ -5325,14 +5345,14 @@
   "status": "unknown"
  },
  "hockey|Stavanger|Stjernen": {
-  "checkedAt": "2026-12-17T09:01:07.374514+00:00",
+  "checkedAt": "2026-12-17T17:08:26.460796+00:00",
   "source": null,
   "confirmed": false,
   "side": "home",
   "board": "ok",
   "top_block": false,
   "unknown": true,
-  "llmAt": "2026-12-17T09:01:07.374514+00:00",
+  "llmAt": "2026-12-17T17:08:26.460796+00:00",
   "sport": "hockey",
   "eventId": 16341338,
   "teams": {
@@ -5360,14 +5380,14 @@
   "status": "unknown"
  },
  "hockey|Ceske Budejovice U20|Sparta Prague U20": {
-  "checkedAt": "2026-12-17T09:01:07.374514+00:00",
+  "checkedAt": "2026-12-17T17:08:26.460796+00:00",
   "source": null,
   "confirmed": false,
   "side": "away",
   "board": "ok",
   "top_block": false,
   "unknown": true,
-  "llmAt": "2026-12-17T09:01:07.374514+00:00",
+  "llmAt": "2026-12-17T17:08:26.460796+00:00",
   "sport": "hockey",
   "eventId": 16339113,
   "teams": {
@@ -5395,14 +5415,14 @@
   "status": "unknown"
  },
  "hockey|Farjestad|Orebro": {
-  "checkedAt": "2026-12-17T09:01:07.374514+00:00",
+  "checkedAt": "2026-12-17T17:08:26.460796+00:00",
   "source": null,
   "confirmed": false,
   "side": "home",
   "board": "ok",
   "top_block": false,
   "unknown": true,
-  "llmAt": "2026-12-17T09:01:07.374514+00:00",
+  "llmAt": "2026-12-17T17:08:26.460796+00:00",
   "sport": "hockey",
   "eventId": 16230862,
   "teams": {
@@ -5479,14 +5499,14 @@
   "status": "unknown"
  },
  "hockey|IF Bjorkloven|Rögle": {
-  "checkedAt": "2026-12-17T09:01:07.374514+00:00",
+  "checkedAt": "2026-12-17T17:08:26.460796+00:00",
   "source": null,
   "confirmed": false,
   "side": "away",
   "board": "ok",
   "top_block": false,
   "unknown": true,
-  "llmAt": "2026-12-17T09:01:07.374514+00:00",
+  "llmAt": "2026-12-17T17:08:26.460796+00:00",
   "sport": "hockey",
   "eventId": 16230859,
   "teams": {
@@ -5562,17 +5582,17 @@
   "signals": [],
   "status": "unknown",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-17T09:01:07.374514+00:00|False"
+  "aiSummarySig": "2026-12-17T17:08:26.460796+00:00|False"
  },
  "hockey|Skellefteå|Vaxjo": {
-  "checkedAt": "2026-12-17T09:01:07.374514+00:00",
+  "checkedAt": "2026-12-17T17:08:26.460796+00:00",
   "source": null,
   "confirmed": false,
   "side": "home",
   "board": "ok",
   "top_block": false,
   "unknown": true,
-  "llmAt": "2026-12-17T09:01:07.374514+00:00",
+  "llmAt": "2026-12-17T17:08:26.460796+00:00",
   "sport": "hockey",
   "eventId": 16230858,
   "teams": {
@@ -5649,14 +5669,14 @@
   "status": "unknown"
  },
  "hockey|Timrå|Malmo": {
-  "checkedAt": "2026-12-17T09:01:07.374514+00:00",
+  "checkedAt": "2026-12-17T17:08:26.460796+00:00",
   "source": null,
   "confirmed": false,
   "side": "home",
   "board": "ok",
   "top_block": false,
   "unknown": true,
-  "llmAt": "2026-12-17T09:01:07.374514+00:00",
+  "llmAt": "2026-12-17T17:08:26.460796+00:00",
   "sport": "hockey",
   "eventId": 16230865,
   "teams": {
@@ -5733,14 +5753,14 @@
   "status": "unknown"
  },
  "hockey|Klagenfurt II|Gherdeina": {
-  "checkedAt": "2026-12-17T09:01:07.374514+00:00",
+  "checkedAt": "2026-12-17T17:08:26.460796+00:00",
   "source": null,
   "confirmed": false,
   "side": "away",
   "board": "ok",
   "top_block": false,
   "unknown": true,
-  "llmAt": "2026-12-17T09:01:07.374514+00:00",
+  "llmAt": "2026-12-17T17:08:26.460796+00:00",
   "sport": "hockey",
   "eventId": 16775964,
   "teams": {
@@ -5768,14 +5788,14 @@
   "status": "unknown"
  },
  "hockey|MODO W|Farjestad W": {
-  "checkedAt": "2026-12-17T09:01:07.374514+00:00",
+  "checkedAt": "2026-12-17T17:08:26.460796+00:00",
   "source": null,
   "confirmed": false,
   "side": "home",
   "board": "ok",
   "top_block": false,
   "unknown": true,
-  "llmAt": "2026-12-17T09:01:07.374514+00:00",
+  "llmAt": "2026-12-17T17:08:26.460796+00:00",
   "sport": "hockey",
   "eventId": 16338776,
   "teams": {
@@ -5803,14 +5823,14 @@
   "status": "unknown"
  },
  "hockey|AIK U20|Sollentuna U20": {
-  "checkedAt": "2026-12-17T09:01:07.374514+00:00",
+  "checkedAt": "2026-12-17T17:08:26.460796+00:00",
   "source": null,
   "confirmed": false,
   "side": "home",
   "board": "ok",
   "top_block": false,
   "unknown": true,
-  "llmAt": "2026-12-17T09:01:07.374514+00:00",
+  "llmAt": "2026-12-17T17:08:26.460796+00:00",
   "sport": "hockey",
   "eventId": 16339346,
   "teams": {
@@ -5881,14 +5901,14 @@
   "aiSummarySig": "2026-12-17T11:39:50.813822+00:00|False"
  },
  "volleyball|Eczacibasi W|Scandicci W": {
-  "checkedAt": "2026-12-17T09:01:07.374514+00:00",
+  "checkedAt": "2026-12-17T17:08:26.460796+00:00",
   "source": null,
   "confirmed": false,
   "side": "home",
   "board": "ok",
   "top_block": false,
   "unknown": true,
-  "llmAt": "2026-12-17T09:01:07.374514+00:00",
+  "llmAt": "2026-12-17T17:08:26.460796+00:00",
   "sport": "volleyball",
   "eventId": 17314426,
   "teams": {
@@ -5915,17 +5935,17 @@
   "signals": [],
   "status": "unknown",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-17T09:01:07.374514+00:00|False"
+  "aiSummarySig": "2026-12-17T17:08:26.460796+00:00|False"
  },
  "volleyball|Ujpest W|Thira W": {
-  "checkedAt": "2026-12-17T09:01:07.374514+00:00",
+  "checkedAt": "2026-12-17T17:08:26.460796+00:00",
   "source": null,
   "confirmed": false,
   "side": "home",
   "board": "ok",
   "top_block": false,
   "unknown": true,
-  "llmAt": "2026-12-17T09:01:07.374514+00:00",
+  "llmAt": "2026-12-17T17:08:26.460796+00:00",
   "sport": "volleyball",
   "eventId": 17688280,
   "teams": {
@@ -5953,14 +5973,14 @@
   "status": "unknown"
  },
  "volleyball|Olympiacos Piraeus W|Le Cannet W": {
-  "checkedAt": "2026-12-17T09:01:07.374514+00:00",
+  "checkedAt": "2026-12-17T17:08:26.460796+00:00",
   "source": null,
   "confirmed": false,
   "side": "home",
   "board": "ok",
   "top_block": false,
   "unknown": true,
-  "llmAt": "2026-12-17T09:01:07.374514+00:00",
+  "llmAt": "2026-12-17T17:08:26.460796+00:00",
   "sport": "volleyball",
   "eventId": 17683741,
   "teams": {
@@ -5987,17 +6007,17 @@
   "signals": [],
   "status": "unknown",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-17T09:01:07.374514+00:00|False"
+  "aiSummarySig": "2026-12-17T17:08:26.460796+00:00|False"
  },
  "volleyball|VK Lvi Prague|Karlovarsko": {
-  "checkedAt": "2026-12-17T09:01:07.374514+00:00",
+  "checkedAt": "2026-12-17T17:08:26.460796+00:00",
   "source": null,
   "confirmed": false,
   "side": "home",
   "board": "ok",
   "top_block": false,
   "unknown": true,
-  "llmAt": "2026-12-17T09:01:07.374514+00:00",
+  "llmAt": "2026-12-17T17:08:26.460796+00:00",
   "sport": "volleyball",
   "eventId": 17693760,
   "teams": {
@@ -6024,17 +6044,17 @@
   "signals": [],
   "status": "unknown",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-17T09:01:07.374514+00:00|False"
+  "aiSummarySig": "2026-12-17T17:08:26.460796+00:00|False"
  },
  "volleyball|Sesi|Suzano Volei": {
-  "checkedAt": "2026-12-17T09:01:07.374514+00:00",
+  "checkedAt": "2026-12-17T17:08:26.460796+00:00",
   "source": null,
   "confirmed": false,
   "side": "home",
   "board": "ok",
   "top_block": false,
   "unknown": true,
-  "llmAt": "2026-12-17T09:01:07.374514+00:00",
+  "llmAt": "2026-12-17T17:08:26.460796+00:00",
   "sport": "volleyball",
   "eventId": 17276095,
   "teams": {
@@ -6061,7 +6081,7 @@
   "signals": [],
   "status": "unknown",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-17T09:01:07.374514+00:00|False"
+  "aiSummarySig": "2026-12-17T17:08:26.460796+00:00|False"
  },
  "hockey||": {
   "checkedAt": "2026-12-17T09:01:07.374514+00:00",
@@ -6307,14 +6327,14 @@
   "aiSummarySig": "2026-12-17T09:01:07.374514+00:00|False"
  },
  "basketball|La Union|Quimsa": {
-  "checkedAt": "2026-12-17T09:01:07.374514+00:00",
+  "checkedAt": "2026-12-17T17:08:26.460796+00:00",
   "source": null,
   "confirmed": false,
   "side": "away",
   "board": "ok",
   "top_block": false,
   "unknown": true,
-  "llmAt": "2026-12-17T09:01:07.374514+00:00",
+  "llmAt": "2026-12-17T17:08:26.460796+00:00",
   "sport": "basketball",
   "eventId": 17388338,
   "teams": {
@@ -6378,7 +6398,7 @@
   "signals": [],
   "status": "unknown",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-17T09:01:07.374514+00:00|False"
+  "aiSummarySig": "2026-12-17T17:08:26.460796+00:00|False"
  },
  "basketball|North Florida|Charleston Southern": {
   "checkedAt": "2026-12-17T09:01:07.374514+00:00",
@@ -8486,14 +8506,14 @@
   "aiSummarySig": "2026-12-17T09:01:07.374514+00:00|True"
  },
  "basketball|Real Madryt|Valencia": {
-  "checkedAt": "2026-12-17T09:01:07.374514+00:00",
+  "checkedAt": "2026-12-17T17:08:26.460796+00:00",
   "source": null,
   "confirmed": false,
   "side": "home",
   "board": "ok",
   "top_block": false,
   "unknown": true,
-  "llmAt": "2026-12-17T09:01:07.374514+00:00",
+  "llmAt": "2026-12-17T17:08:26.460796+00:00",
   "sport": "basketball",
   "eventId": 16670643,
   "teams": {
@@ -8557,7 +8577,7 @@
   "signals": [],
   "status": "unknown",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-17T09:01:07.374514+00:00|False"
+  "aiSummarySig": "2026-12-17T17:08:26.460796+00:00|False"
  },
  "basketball|Nanterre|Le Mans": {
   "checkedAt": "2026-12-17T09:01:07.374514+00:00",
@@ -8708,7 +8728,7 @@
   "aiSummarySig": "2026-12-17T09:01:07.374514+00:00|False"
  },
  "football|CSKA Sofia|Thun": {
-  "checkedAt": "2026-12-17T09:01:07.374514+00:00",
+  "checkedAt": "2026-12-17T17:08:26.460796+00:00",
   "source": "sofascore",
   "confirmed": false,
   "side": "home",
@@ -8723,6 +8743,14 @@
    }
   ],
   "away": [
+   {
+    "name": "A. Balaruban",
+    "importance": "other",
+    "status": "out",
+    "reason": "Illness",
+    "id": 1014357,
+    "source": "sofascore"
+   },
    {
     "name": "F. Saiz",
     "importance": "other",
@@ -8741,10 +8769,18 @@
    },
    {
     "name": "J. Bamert",
-    "importance": "star",
+    "importance": "key",
     "status": "out",
     "reason": "Muscle Injury",
     "id": 814022,
+    "source": "sofascore"
+   },
+   {
+    "name": "J. Roth",
+    "importance": "key",
+    "status": "out",
+    "reason": "Knock Injury",
+    "id": 927739,
     "source": "sofascore"
    },
    {
@@ -8753,6 +8789,14 @@
     "status": "out",
     "reason": "Muscle Injury",
     "id": 1171456,
+    "source": "sofascore"
+   },
+   {
+    "name": "M. Käit",
+    "importance": "star",
+    "status": "out",
+    "reason": "Muscle Injury",
+    "id": 354052,
     "source": "sofascore"
    },
    {
@@ -8769,7 +8813,7 @@
   "board": "ok",
   "top_block": false,
   "netStars": -1,
-  "netKey": -3,
+  "netKey": -5,
   "sport": "football",
   "eventId": 16945714,
   "teams": {
@@ -8795,18 +8839,18 @@
   },
   "signals": [],
   "status": "no_key_absence",
-  "aiSummary": "CSKA Sofia (home) faces Thun (away) in a football match.",
-  "aiSummarySig": "2026-12-17T09:01:07.374514+00:00|False"
+  "aiSummary": "CSKA Sofia face a potential blow with key midfielder S. Sensi doubtful due to a thigh injury, while Thun are heavily depleted by the absence of several key and star players including G.",
+  "aiSummarySig": "2026-12-17T17:08:26.460796+00:00|False"
  },
  "football|Brighton U21|FC Porto U21": {
-  "checkedAt": "2026-12-17T09:01:07.374514+00:00",
+  "checkedAt": "2026-12-17T17:08:26.460796+00:00",
   "source": null,
   "confirmed": false,
   "side": "home",
   "board": "ok",
   "top_block": false,
   "unknown": true,
-  "llmAt": "2026-12-17T09:01:07.374514+00:00",
+  "llmAt": "2026-12-17T17:08:26.460796+00:00",
   "sport": "football",
   "extra": {
    "home": [
@@ -8910,7 +8954,7 @@
   "signals": [],
   "status": "no_key_absence",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-17T09:01:07.374514+00:00|False"
+  "aiSummarySig": "2026-12-17T17:08:26.460796+00:00|False"
  },
  "football|Inter d'Escaldes|AGF Aarhus": {
   "checkedAt": "2026-12-17T09:01:07.374514+00:00",
@@ -9008,7 +9052,7 @@
   "aiSummarySig": "2026-12-17T09:01:07.374514+00:00|False"
  },
  "football|Midtjylland|Hajduk Split": {
-  "checkedAt": "2026-12-17T09:01:07.374514+00:00",
+  "checkedAt": "2026-12-17T17:08:26.460796+00:00",
   "source": "sofascore",
   "confirmed": false,
   "side": "home",
@@ -9131,8 +9175,8 @@
   },
   "signals": [],
   "status": "no_key_absence",
-  "aiSummary": "Midtjylland vs Hajduk Split football match. Our pick: Midtjylland (home).",
-  "aiSummarySig": "2026-12-17T09:01:07.374514+00:00|False"
+  "aiSummary": "Hajduk Split is severely weakened by the absences of key players D. Hadžikadunić due to suspension and M.",
+  "aiSummarySig": "2026-12-17T17:08:26.460796+00:00|False"
  },
  "football|Al Arabi|Al Salmiya": {
   "checkedAt": "2026-12-17T09:01:07.374514+00:00",
@@ -9414,17 +9458,19 @@
    }
   },
   "signals": [],
-  "status": "no_key_absence"
+  "status": "no_key_absence",
+  "aiSummary": "Gent misses key player M. Ngom and star T.",
+  "aiSummarySig": "2026-12-17T09:01:07.374514+00:00|False"
  },
  "hockey|HV 71|Brynas": {
-  "checkedAt": "2026-12-17T09:01:07.374514+00:00",
+  "checkedAt": "2026-12-17T17:08:26.460796+00:00",
   "source": null,
   "confirmed": false,
   "side": "away",
   "board": "ok",
   "top_block": false,
   "unknown": true,
-  "llmAt": "2026-12-17T09:01:07.374514+00:00",
+  "llmAt": "2026-12-17T17:08:26.460796+00:00",
   "sport": "hockey",
   "eventId": 16230856,
   "teams": {
@@ -9500,7 +9546,7 @@
   "signals": [],
   "status": "unknown",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-17T09:01:07.374514+00:00|False"
+  "aiSummarySig": "2026-12-17T17:08:26.460796+00:00|False"
  },
  "hockey|Karpat|Kiekko-Espoo": {
   "checkedAt": "2026-12-17T09:01:07.374514+00:00",
@@ -9675,14 +9721,14 @@
   "aiSummarySig": "2026-12-17T09:01:07.374514+00:00|False"
  },
  "hockey|Rochester Americans|Syracuse Crunch": {
-  "checkedAt": "2026-12-17T09:01:07.374514+00:00",
+  "checkedAt": "2026-12-17T17:08:26.460796+00:00",
   "source": null,
   "confirmed": false,
   "side": "home",
   "board": "ok",
   "top_block": false,
   "unknown": true,
-  "llmAt": "2026-12-17T09:01:07.374514+00:00",
+  "llmAt": "2026-12-17T17:08:26.460796+00:00",
   "sport": "hockey",
   "eventId": 16500189,
   "teams": {
@@ -9709,17 +9755,17 @@
   "signals": [],
   "status": "unknown",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-17T09:01:07.374514+00:00|False"
+  "aiSummarySig": "2026-12-17T17:08:26.460796+00:00|False"
  },
  "hockey|IF Bjorkloven|Rogle": {
-  "checkedAt": "2026-12-17T09:01:07.374514+00:00",
+  "checkedAt": "2026-12-17T17:08:26.460796+00:00",
   "source": null,
   "confirmed": false,
   "side": "away",
   "board": "ok",
   "top_block": false,
   "unknown": true,
-  "llmAt": "2026-12-17T09:01:07.374514+00:00",
+  "llmAt": "2026-12-17T17:08:26.460796+00:00",
   "sport": "hockey",
   "eventId": 16230859,
   "teams": {
@@ -9795,17 +9841,17 @@
   "signals": [],
   "status": "unknown",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-17T09:01:07.374514+00:00|False"
+  "aiSummarySig": "2026-12-17T17:08:26.460796+00:00|False"
  },
  "hockey|Springfield Thunderbirds|Providence Bruins": {
-  "checkedAt": "2026-12-17T09:01:07.374514+00:00",
+  "checkedAt": "2026-12-17T17:08:26.460796+00:00",
   "source": null,
   "confirmed": false,
   "side": "away",
   "board": "ok",
   "top_block": false,
   "unknown": true,
-  "llmAt": "2026-12-17T09:01:07.374514+00:00",
+  "llmAt": "2026-12-17T17:08:26.460796+00:00",
   "sport": "hockey",
   "eventId": 16500188,
   "teams": {
@@ -9832,22 +9878,22 @@
   "signals": [],
   "status": "unknown",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-17T09:01:07.374514+00:00|False"
+  "aiSummarySig": "2026-12-17T17:08:26.460796+00:00|False"
  },
  "rugby|US Dax|Grenoble FC": {
-  "checkedAt": "2026-12-17T09:01:07.374514+00:00",
+  "checkedAt": "2026-12-17T17:08:26.460796+00:00",
   "source": null,
   "confirmed": false,
   "side": "away",
   "board": "ok",
   "top_block": false,
   "unknown": true,
-  "llmAt": "2026-12-17T09:01:07.374514+00:00",
+  "llmAt": "2026-12-17T17:08:26.460796+00:00",
   "sport": "rugby",
   "signals": [],
   "status": "unknown",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-17T09:01:07.374514+00:00|False"
+  "aiSummarySig": "2026-12-17T17:08:26.460796+00:00|False"
  },
  "tennis|Travaglia S.|Bonding O.": {
   "checkedAt": "2026-12-17T11:39:50.813822+00:00",
@@ -9865,34 +9911,34 @@
   "aiSummarySig": "2026-12-17T11:39:50.813822+00:00|False"
  },
  "tennis|Ganesan A.|Magadan A.": {
-  "checkedAt": "2026-12-17T09:01:07.374514+00:00",
+  "checkedAt": "2026-12-17T17:08:26.460796+00:00",
   "source": null,
   "confirmed": false,
   "side": "away",
   "board": "ok",
   "top_block": false,
   "unknown": true,
-  "llmAt": "2026-12-17T09:01:07.374514+00:00",
+  "llmAt": "2026-12-17T17:08:26.460796+00:00",
   "sport": "tennis",
   "signals": [],
   "status": "unknown",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-17T09:01:07.374514+00:00|False"
+  "aiSummarySig": "2026-12-17T17:08:26.460796+00:00|False"
  },
  "tennis|A. Ganesan|A. Magadan": {
-  "checkedAt": "2026-12-17T09:01:07.374514+00:00",
+  "checkedAt": "2026-12-17T17:08:26.460796+00:00",
   "source": null,
   "confirmed": false,
   "side": "away",
   "board": "ok",
   "top_block": false,
   "unknown": true,
-  "llmAt": "2026-12-17T09:01:07.374514+00:00",
+  "llmAt": "2026-12-17T17:08:26.460796+00:00",
   "sport": "tennis",
   "signals": [],
   "status": "unknown",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-17T09:01:07.374514+00:00|False"
+  "aiSummarySig": "2026-12-17T17:08:26.460796+00:00|False"
  },
  "tennis|Zapp L.|Fernandez Flores D.": {
   "checkedAt": "2026-12-17T11:39:50.813822+00:00",
@@ -9910,19 +9956,19 @@
   "aiSummarySig": "2026-12-17T11:39:50.813822+00:00|False"
  },
  "tennis|A. Hernandez|J. S. Osorio": {
-  "checkedAt": "2026-12-17T09:01:07.374514+00:00",
+  "checkedAt": "2026-12-17T17:08:26.460796+00:00",
   "source": null,
   "confirmed": false,
   "side": "home",
   "board": "ok",
   "top_block": false,
   "unknown": true,
-  "llmAt": "2026-12-17T09:01:07.374514+00:00",
+  "llmAt": "2026-12-17T17:08:26.460796+00:00",
   "sport": "tennis",
   "signals": [],
   "status": "unknown",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-17T09:01:07.374514+00:00|False"
+  "aiSummarySig": "2026-12-17T17:08:26.460796+00:00|False"
  },
  "tennis|Khramtsova J.|Kartseva A.": {
   "checkedAt": "2026-12-17T11:39:50.813822+00:00",
@@ -9940,19 +9986,19 @@
   "aiSummarySig": "2026-12-17T11:39:50.813822+00:00|False"
  },
  "tennis|Buchnik M.|Arakawa N.": {
-  "checkedAt": "2026-12-17T09:01:07.374514+00:00",
+  "checkedAt": "2026-12-17T17:08:26.460796+00:00",
   "source": null,
   "confirmed": false,
   "side": "away",
   "board": "ok",
   "top_block": false,
   "unknown": true,
-  "llmAt": "2026-12-17T09:01:07.374514+00:00",
+  "llmAt": "2026-12-17T17:08:26.460796+00:00",
   "sport": "tennis",
   "signals": [],
   "status": "unknown",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-17T09:01:07.374514+00:00|False"
+  "aiSummarySig": "2026-12-17T17:08:26.460796+00:00|False"
  },
  "tennis|S. Rodriguez Taverna|F. Aguilar Cardozo": {
   "checkedAt": "2026-12-17T09:01:07.374514+00:00",
@@ -9970,29 +10016,29 @@
   "aiSummarySig": "2026-12-17T09:01:07.374514+00:00|False"
  },
  "tennis|Dong C.|Crowther C.": {
-  "checkedAt": "2026-12-17T09:01:07.374514+00:00",
+  "checkedAt": "2026-12-17T17:08:26.460796+00:00",
   "source": null,
   "confirmed": false,
   "side": "home",
   "board": "ok",
   "top_block": false,
   "unknown": true,
-  "llmAt": "2026-12-17T09:01:07.374514+00:00",
+  "llmAt": "2026-12-17T17:08:26.460796+00:00",
   "sport": "tennis",
   "signals": [],
   "status": "unknown",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-17T09:01:07.374514+00:00|False"
+  "aiSummarySig": "2026-12-17T17:08:26.460796+00:00|False"
  },
  "tennis|Lahey A.|Simes A.": {
-  "checkedAt": "2026-12-17T09:01:07.374514+00:00",
+  "checkedAt": "2026-12-17T17:08:26.460796+00:00",
   "source": null,
   "confirmed": false,
   "side": "home",
   "board": "ok",
   "top_block": false,
   "unknown": true,
-  "llmAt": "2026-12-17T09:01:07.374514+00:00",
+  "llmAt": "2026-12-17T17:08:26.460796+00:00",
   "sport": "tennis",
   "extra": {
    "home": [],
@@ -10013,7 +10059,7 @@
   "signals": [],
   "status": "no_key_absence",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-17T09:01:07.374514+00:00|False"
+  "aiSummarySig": "2026-12-17T17:08:26.460796+00:00|False"
  },
  "tennis|Rodriguez Taverna S.|Aguilar Cardozo F.": {
   "checkedAt": "2026-12-17T09:01:07.374514+00:00",
@@ -10031,19 +10077,19 @@
   "aiSummarySig": "2026-12-17T09:01:07.374514+00:00|False"
  },
  "tennis|Dutra Da Silva D.|Aguilar Cardozo F.": {
-  "checkedAt": "2026-12-17T09:01:07.374514+00:00",
+  "checkedAt": "2026-12-17T17:08:26.460796+00:00",
   "source": null,
   "confirmed": false,
   "side": "home",
   "board": "ok",
   "top_block": false,
   "unknown": true,
-  "llmAt": "2026-12-17T09:01:07.374514+00:00",
+  "llmAt": "2026-12-17T17:08:26.460796+00:00",
   "sport": "tennis",
   "signals": [],
   "status": "unknown",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-17T09:01:07.374514+00:00|False"
+  "aiSummarySig": "2026-12-17T17:08:26.460796+00:00|False"
  },
  "tennis|Teixido Garcia M.|Valente D.": {
   "checkedAt": "2026-12-17T09:01:07.374514+00:00",
@@ -10101,19 +10147,19 @@
   "aiSummarySig": "2026-12-17T09:01:07.374514+00:00|False"
  },
  "tennis|Hernandez A.|Osorio J. S.": {
-  "checkedAt": "2026-12-17T09:01:07.374514+00:00",
+  "checkedAt": "2026-12-17T17:08:26.460796+00:00",
   "source": null,
   "confirmed": false,
   "side": "home",
   "board": "ok",
   "top_block": false,
   "unknown": true,
-  "llmAt": "2026-12-17T09:01:07.374514+00:00",
+  "llmAt": "2026-12-17T17:08:26.460796+00:00",
   "sport": "tennis",
   "signals": [],
   "status": "unknown",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-17T09:01:07.374514+00:00|False"
+  "aiSummarySig": "2026-12-17T17:08:26.460796+00:00|False"
  },
  "tennis|Sancilio R.|Noce G. M.": {
   "checkedAt": "2026-12-17T09:01:07.374514+00:00",
@@ -10131,49 +10177,49 @@
   "aiSummarySig": "2026-12-17T09:01:07.374514+00:00|False"
  },
  "tennis|Naito Y.|Lahey A.": {
-  "checkedAt": "2026-12-17T09:01:07.374514+00:00",
+  "checkedAt": "2026-12-17T17:08:26.460796+00:00",
   "source": null,
   "confirmed": false,
   "side": "home",
   "board": "ok",
   "top_block": false,
   "unknown": true,
-  "llmAt": "2026-12-17T09:01:07.374514+00:00",
+  "llmAt": "2026-12-17T17:08:26.460796+00:00",
   "sport": "tennis",
   "signals": [],
   "status": "unknown",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-17T09:01:07.374514+00:00|False"
+  "aiSummarySig": "2026-12-17T17:08:26.460796+00:00|False"
  },
  "tennis|Anghel A. I.|Dias S.": {
-  "checkedAt": "2026-12-17T09:01:07.374514+00:00",
+  "checkedAt": "2026-12-17T17:08:26.460796+00:00",
   "source": null,
   "confirmed": false,
   "side": "home",
   "board": "ok",
   "top_block": false,
   "unknown": true,
-  "llmAt": "2026-12-17T09:01:07.374514+00:00",
+  "llmAt": "2026-12-17T17:08:26.460796+00:00",
   "sport": "tennis",
   "signals": [],
   "status": "unknown",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-17T09:01:07.374514+00:00|False"
+  "aiSummarySig": "2026-12-17T17:08:26.460796+00:00|False"
  },
  "tennis|Hong Y.|Sun Y.": {
-  "checkedAt": "2026-12-17T09:01:07.374514+00:00",
+  "checkedAt": "2026-12-17T17:08:26.460796+00:00",
   "source": null,
   "confirmed": false,
   "side": "away",
   "board": "ok",
   "top_block": false,
   "unknown": true,
-  "llmAt": "2026-12-17T09:01:07.374514+00:00",
+  "llmAt": "2026-12-17T17:08:26.460796+00:00",
   "sport": "tennis",
   "signals": [],
   "status": "unknown",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-17T09:01:07.374514+00:00|False"
+  "aiSummarySig": "2026-12-17T17:08:26.460796+00:00|False"
  },
  "tennis|Lopez Morillo I.|Duncan S.": {
   "checkedAt": "2026-12-17T11:39:50.813822+00:00",
@@ -10191,64 +10237,64 @@
   "aiSummarySig": "2026-12-17T11:39:50.813822+00:00|False"
  },
  "tennis|Uchijima M.|Danilova O.": {
-  "checkedAt": "2026-12-17T09:01:07.374514+00:00",
+  "checkedAt": "2026-12-17T17:08:26.460796+00:00",
   "source": null,
   "confirmed": false,
   "side": "away",
   "board": "ok",
   "top_block": false,
   "unknown": true,
-  "llmAt": "2026-12-17T09:01:07.374514+00:00",
+  "llmAt": "2026-12-17T17:08:26.460796+00:00",
   "sport": "tennis",
   "signals": [],
   "status": "unknown",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-17T09:01:07.374514+00:00|False"
+  "aiSummarySig": "2026-12-17T17:08:26.460796+00:00|False"
  },
  "tennis|Covato M.|Brown P.": {
-  "checkedAt": "2026-12-17T09:01:07.374514+00:00",
+  "checkedAt": "2026-12-17T17:08:26.460796+00:00",
   "source": null,
   "confirmed": false,
   "side": "home",
   "board": "ok",
   "top_block": false,
   "unknown": true,
-  "llmAt": "2026-12-17T09:01:07.374514+00:00",
+  "llmAt": "2026-12-17T17:08:26.460796+00:00",
   "sport": "tennis",
   "signals": [],
   "status": "unknown",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-17T09:01:07.374514+00:00|False"
+  "aiSummarySig": "2026-12-17T17:08:26.460796+00:00|False"
  },
  "tennis|McKenzie N.|Kosaka R.": {
-  "checkedAt": "2026-12-17T09:01:07.374514+00:00",
+  "checkedAt": "2026-12-17T17:08:26.460796+00:00",
   "source": null,
   "confirmed": false,
   "side": "home",
   "board": "ok",
   "top_block": false,
   "unknown": true,
-  "llmAt": "2026-12-17T09:01:07.374514+00:00",
+  "llmAt": "2026-12-17T17:08:26.460796+00:00",
   "sport": "tennis",
   "signals": [],
   "status": "unknown",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-17T09:01:07.374514+00:00|False"
+  "aiSummarySig": "2026-12-17T17:08:26.460796+00:00|False"
  },
  "tennis|Lee G. S.|Chanta A.": {
-  "checkedAt": "2026-12-17T09:01:07.374514+00:00",
+  "checkedAt": "2026-12-17T17:08:26.460796+00:00",
   "source": null,
   "confirmed": false,
   "side": "home",
   "board": "ok",
   "top_block": false,
   "unknown": true,
-  "llmAt": "2026-12-17T09:01:07.374514+00:00",
+  "llmAt": "2026-12-17T17:08:26.460796+00:00",
   "sport": "tennis",
   "signals": [],
   "status": "unknown",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-17T09:01:07.374514+00:00|False"
+  "aiSummarySig": "2026-12-17T17:08:26.460796+00:00|False"
  },
  "tennis|F. Iannaccone|A. Sanchez Quilez": {
   "checkedAt": "2026-12-17T09:01:07.374514+00:00",
@@ -10311,34 +10357,34 @@
   "aiSummarySig": "2026-12-17T09:01:07.374514+00:00|False"
  },
  "tennis|Chang A.|Mueller C.": {
-  "checkedAt": "2026-12-17T09:01:07.374514+00:00",
+  "checkedAt": "2026-12-17T17:08:26.460796+00:00",
   "source": null,
   "confirmed": false,
   "side": "away",
   "board": "ok",
   "top_block": false,
   "unknown": true,
-  "llmAt": "2026-12-17T09:01:07.374514+00:00",
+  "llmAt": "2026-12-17T17:08:26.460796+00:00",
   "sport": "tennis",
   "signals": [],
   "status": "unknown",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-17T09:01:07.374514+00:00|False"
+  "aiSummarySig": "2026-12-17T17:08:26.460796+00:00|False"
  },
  "tennis|Hoedt M.|Yoshida S.": {
-  "checkedAt": "2026-12-17T09:01:07.374514+00:00",
+  "checkedAt": "2026-12-17T17:08:26.460796+00:00",
   "source": null,
   "confirmed": false,
   "side": "home",
   "board": "ok",
   "top_block": false,
   "unknown": true,
-  "llmAt": "2026-12-17T09:01:07.374514+00:00",
+  "llmAt": "2026-12-17T17:08:26.460796+00:00",
   "sport": "tennis",
   "signals": [],
   "status": "unknown",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-17T09:01:07.374514+00:00|False"
+  "aiSummarySig": "2026-12-17T17:08:26.460796+00:00|False"
  },
  "tennis|Garnevska V.|Brotea A. M.": {
   "checkedAt": "2026-12-17T11:39:50.813822+00:00",
@@ -10386,34 +10432,34 @@
   "aiSummarySig": "2026-12-17T11:39:50.813822+00:00|False"
  },
  "tennis|Wan I W.|Ivanov V.": {
-  "checkedAt": "2026-12-17T09:01:07.374514+00:00",
+  "checkedAt": "2026-12-17T17:08:26.460796+00:00",
   "source": null,
   "confirmed": false,
   "side": "away",
   "board": "ok",
   "top_block": false,
   "unknown": true,
-  "llmAt": "2026-12-17T09:01:07.374514+00:00",
+  "llmAt": "2026-12-17T17:08:26.460796+00:00",
   "sport": "tennis",
   "signals": [],
   "status": "unknown",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-17T09:01:07.374514+00:00|False"
+  "aiSummarySig": "2026-12-17T17:08:26.460796+00:00|False"
  },
  "tennis|Lin Y. J.|Apisah V.": {
-  "checkedAt": "2026-12-17T09:01:07.374514+00:00",
+  "checkedAt": "2026-12-17T17:08:26.460796+00:00",
   "source": null,
   "confirmed": false,
   "side": "home",
   "board": "ok",
   "top_block": false,
   "unknown": true,
-  "llmAt": "2026-12-17T09:01:07.374514+00:00",
+  "llmAt": "2026-12-17T17:08:26.460796+00:00",
   "sport": "tennis",
   "signals": [],
   "status": "unknown",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-17T09:01:07.374514+00:00|False"
+  "aiSummarySig": "2026-12-17T17:08:26.460796+00:00|False"
  },
  "tennis|Kucmova A.|Lim J.": {
   "checkedAt": "2026-12-17T09:01:07.374514+00:00",
@@ -10461,14 +10507,14 @@
   "aiSummarySig": "2026-12-17T09:01:07.374514+00:00|False"
  },
  "volleyball|Prague|Karlovarsko": {
-  "checkedAt": "2026-12-17T09:01:07.374514+00:00",
+  "checkedAt": "2026-12-17T17:08:26.460796+00:00",
   "source": null,
   "confirmed": false,
   "side": "home",
   "board": "ok",
   "top_block": false,
   "unknown": true,
-  "llmAt": "2026-12-17T09:01:07.374514+00:00",
+  "llmAt": "2026-12-17T17:08:26.460796+00:00",
   "sport": "volleyball",
   "eventId": 17693760,
   "teams": {
@@ -10495,32 +10541,32 @@
   "signals": [],
   "status": "unknown",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-17T09:01:07.374514+00:00|False"
+  "aiSummarySig": "2026-12-17T17:08:26.460796+00:00|False"
  },
  "volleyball|UPCN|Ciudad Voley": {
-  "checkedAt": "2026-12-17T09:01:07.374514+00:00",
+  "checkedAt": "2026-12-17T17:08:26.460796+00:00",
   "source": null,
   "confirmed": false,
   "side": "home",
   "board": "ok",
   "top_block": false,
   "unknown": true,
-  "llmAt": "2026-12-17T09:01:07.374514+00:00",
+  "llmAt": "2026-12-17T17:08:26.460796+00:00",
   "sport": "volleyball",
   "signals": [],
   "status": "unknown",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-17T09:01:07.374514+00:00|False"
+  "aiSummarySig": "2026-12-17T17:08:26.460796+00:00|False"
  },
  "volleyball|Eczacibasi K|Scandicci K": {
-  "checkedAt": "2026-12-17T09:01:07.374514+00:00",
+  "checkedAt": "2026-12-17T17:08:26.460796+00:00",
   "source": null,
   "confirmed": false,
   "side": "home",
   "board": "ok",
   "top_block": false,
   "unknown": true,
-  "llmAt": "2026-12-17T09:01:07.374514+00:00",
+  "llmAt": "2026-12-17T17:08:26.460796+00:00",
   "sport": "volleyball",
   "eventId": 17314426,
   "teams": {
@@ -10547,17 +10593,17 @@
   "signals": [],
   "status": "unknown",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-17T09:01:07.374514+00:00|False"
+  "aiSummarySig": "2026-12-17T17:08:26.460796+00:00|False"
  },
  "volleyball|Olympiakos K|Le Cannet K": {
-  "checkedAt": "2026-12-17T09:01:07.374514+00:00",
+  "checkedAt": "2026-12-17T17:08:26.460796+00:00",
   "source": null,
   "confirmed": false,
   "side": "home",
   "board": "ok",
   "top_block": false,
   "unknown": true,
-  "llmAt": "2026-12-17T09:01:07.374514+00:00",
+  "llmAt": "2026-12-17T17:08:26.460796+00:00",
   "sport": "volleyball",
   "eventId": 17683741,
   "teams": {
@@ -10584,7 +10630,7 @@
   "signals": [],
   "status": "unknown",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-17T09:01:07.374514+00:00|False"
+  "aiSummarySig": "2026-12-17T17:08:26.460796+00:00|False"
  },
  "volleyball|Emalsa Gran Canaria K|Zeren Spor K": {
   "checkedAt": "2026-12-17T09:01:07.374514+00:00",
@@ -10885,7 +10931,7 @@
   "top_block": false,
   "netStars": 0,
   "netKey": 0,
-  "llmAt": "2026-12-17T11:39:50.813822+00:00",
+  "llmAt": "2026-12-17T17:08:26.460796+00:00",
   "sport": "basketball",
   "eventId": 17245128,
   "teams": {
@@ -10946,10 +10992,11 @@
     "eid": 17245140
    }
   },
-  "signals": [],
-  "status": "no_key_absence",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-17T11:39:50.813822+00:00|False"
+  "aiSummarySig": "2026-12-17T11:39:50.813822+00:00|False",
+  "lastFailAt": "2026-12-17T17:08:26.460796+00:00",
+  "signals": [],
+  "status": "no_key_absence"
  },
  "basketball|Guangdong|Zhejiang Chouzhou": {
   "checkedAt": "2026-12-17T11:39:50.813822+00:00",
@@ -11248,14 +11295,14 @@
   "aiSummarySig": "2026-12-17T11:39:50.813822+00:00|False"
  },
  "volleyball|Aluron CMC Warta (POL)|Volei Renata (BRA)": {
-  "checkedAt": "2026-12-17T11:39:50.813822+00:00",
+  "checkedAt": "2026-12-17T17:08:26.460796+00:00",
   "source": null,
   "confirmed": false,
   "side": "home",
   "board": "ok",
   "top_block": false,
   "unknown": true,
-  "llmAt": "2026-12-17T11:39:50.813822+00:00",
+  "llmAt": "2026-12-17T17:08:26.460796+00:00",
   "sport": "volleyball",
   "eventId": 17511119,
   "teams": {
@@ -11282,17 +11329,17 @@
   "signals": [],
   "status": "unknown",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-17T11:39:50.813822+00:00|False"
+  "aiSummarySig": "2026-12-17T17:08:26.460796+00:00|False"
  },
  "volleyball|Zawiercie (Pol)|Volei Renata": {
-  "checkedAt": "2026-12-17T11:39:50.813822+00:00",
+  "checkedAt": "2026-12-17T17:08:26.460796+00:00",
   "source": null,
   "confirmed": false,
   "side": "home",
   "board": "ok",
   "top_block": false,
   "unknown": true,
-  "llmAt": "2026-12-17T11:39:50.813822+00:00",
+  "llmAt": "2026-12-17T17:08:26.460796+00:00",
   "sport": "volleyball",
   "eventId": 17511119,
   "teams": {
@@ -11319,17 +11366,17 @@
   "signals": [],
   "status": "unknown",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-17T11:39:50.813822+00:00|False"
+  "aiSummarySig": "2026-12-17T17:08:26.460796+00:00|False"
  },
  "volleyball|Toulouse|Poitiers": {
-  "checkedAt": "2026-12-17T11:39:50.813822+00:00",
+  "checkedAt": "2026-12-17T17:08:26.460796+00:00",
   "source": null,
   "confirmed": false,
   "side": "home",
   "board": "ok",
   "top_block": false,
   "unknown": true,
-  "llmAt": "2026-12-17T11:39:50.813822+00:00",
+  "llmAt": "2026-12-17T17:08:26.460796+00:00",
   "sport": "volleyball",
   "eventId": 16898323,
   "teams": {
@@ -11356,17 +11403,17 @@
   "signals": [],
   "status": "unknown",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-17T11:39:50.813822+00:00|False"
+  "aiSummarySig": "2026-12-17T17:08:26.460796+00:00|False"
  },
  "volleyball|Ujpest K|Thira K": {
-  "checkedAt": "2026-12-17T11:39:50.813822+00:00",
+  "checkedAt": "2026-12-17T17:08:26.460796+00:00",
   "source": null,
   "confirmed": false,
   "side": "home",
   "board": "ok",
   "top_block": false,
   "unknown": true,
-  "llmAt": "2026-12-17T11:39:50.813822+00:00",
+  "llmAt": "2026-12-17T17:08:26.460796+00:00",
   "sport": "volleyball",
   "eventId": 17688280,
   "teams": {
@@ -11393,6 +11440,688 @@
   "signals": [],
   "status": "unknown",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-17T11:39:50.813822+00:00|False"
+  "aiSummarySig": "2026-12-17T17:08:26.460796+00:00|False"
+ },
+ "basketball|Brooklyn Nets|Dallas Mavericks": {
+  "checkedAt": "2026-12-17T17:08:26.460796+00:00",
+  "source": "sofascore",
+  "confirmed": true,
+  "side": "away",
+  "home": [
+   {
+    "name": "M. Wagner",
+    "importance": "other",
+    "status": "out",
+    "reason": "1",
+    "id": 940759,
+    "source": "sofascore"
+   },
+   {
+    "name": "N. Traore",
+    "importance": "other",
+    "status": "out",
+    "reason": "1",
+    "id": 1436219,
+    "source": "sofascore"
+   }
+  ],
+  "away": [
+   {
+    "name": "D. Lively II",
+    "importance": "other",
+    "status": "out",
+    "reason": "1",
+    "id": 1430916,
+    "source": "sofascore"
+   },
+   {
+    "name": "P. Washington",
+    "importance": "other",
+    "status": "out",
+    "reason": "1",
+    "id": 987613,
+    "source": "sofascore"
+   },
+   {
+    "name": "T. Biberović",
+    "importance": "other",
+    "status": "out",
+    "reason": "1",
+    "id": 975506,
+    "source": "sofascore"
+   },
+   {
+    "name": "J. Howard",
+    "importance": "other",
+    "status": "doubtful",
+    "reason": "1",
+    "id": 1433907,
+    "source": "sofascore"
+   },
+   {
+    "name": "S. D. Larrea",
+    "importance": "other",
+    "status": "doubtful",
+    "reason": "1",
+    "id": 1413189,
+    "source": "sofascore"
+   },
+   {
+    "name": "T. Lawal",
+    "importance": "other",
+    "status": "doubtful",
+    "reason": "1",
+    "id": 1430927,
+    "source": "sofascore"
+   }
+  ],
+  "sources": null,
+  "lineup": {
+   "home": [
+    {
+     "name": "J. Randle",
+     "id": 817338,
+     "star": false
+    },
+    {
+     "name": "D. Sharpe",
+     "id": 1134015,
+     "star": false
+    },
+    {
+     "name": "T. Murphy",
+     "id": 1133923,
+     "star": false
+    },
+    {
+     "name": "D. Wolf",
+     "id": 1510215,
+     "star": false
+    },
+    {
+     "name": "M. Brown Jr.",
+     "id": 1870211,
+     "star": false
+    }
+   ],
+   "away": [
+    {
+     "name": "K. Irving",
+     "id": 817177,
+     "star": false
+    },
+    {
+     "name": "C. Martin",
+     "id": 990763,
+     "star": false
+    },
+    {
+     "name": "D. Gafford",
+     "id": 989026,
+     "star": false
+    },
+    {
+     "name": "C. Flagg",
+     "id": 1908739,
+     "star": false
+    },
+    {
+     "name": "M. Johnson",
+     "id": 1958823,
+     "star": false
+    }
+   ]
+  },
+  "board": "ok",
+  "top_block": false,
+  "netStars": 0,
+  "netKey": 0,
+  "lineupInfo": {
+   "confirmed": true,
+   "lineup": {
+    "home": [
+     {
+      "name": "J. Randle",
+      "id": 817338,
+      "star": false
+     },
+     {
+      "name": "D. Sharpe",
+      "id": 1134015,
+      "star": false
+     },
+     {
+      "name": "T. Murphy",
+      "id": 1133923,
+      "star": false
+     },
+     {
+      "name": "D. Wolf",
+      "id": 1510215,
+      "star": false
+     },
+     {
+      "name": "M. Brown Jr.",
+      "id": 1870211,
+      "star": false
+     }
+    ],
+    "away": [
+     {
+      "name": "K. Irving",
+      "id": 817177,
+      "star": false
+     },
+     {
+      "name": "C. Martin",
+      "id": 990763,
+      "star": false
+     },
+     {
+      "name": "D. Gafford",
+      "id": 989026,
+      "star": false
+     },
+     {
+      "name": "C. Flagg",
+      "id": 1908739,
+      "star": false
+     },
+     {
+      "name": "M. Johnson",
+      "id": 1958823,
+      "star": false
+     }
+    ]
+   },
+   "squad": {
+    "home": [
+     {
+      "id": 817338,
+      "name": "J. Randle",
+      "sub": false
+     },
+     {
+      "id": 989024,
+      "name": "J. Poole",
+      "sub": true
+     },
+     {
+      "id": 1179991,
+      "name": "K. Ellis",
+      "sub": true
+     },
+     {
+      "id": 1134015,
+      "name": "D. Sharpe",
+      "sub": false
+     },
+     {
+      "id": 1182389,
+      "name": "G. Nelson",
+      "sub": true
+     },
+     {
+      "id": 1133923,
+      "name": "T. Murphy",
+      "sub": false
+     },
+     {
+      "id": 1457792,
+      "name": "N. Clowney",
+      "sub": true
+     },
+     {
+      "id": 1510215,
+      "name": "D. Wolf",
+      "sub": false
+     },
+     {
+      "id": 1602181,
+      "name": "C. Johnson",
+      "sub": true
+     },
+     {
+      "id": 1492436,
+      "name": "E. Demin",
+      "sub": true
+     },
+     {
+      "id": 1870211,
+      "name": "M. Brown Jr.",
+      "sub": false
+     }
+    ],
+    "away": [
+     {
+      "id": 817177,
+      "name": "K. Irving",
+      "sub": false
+     },
+     {
+      "id": 990763,
+      "name": "C. Martin",
+      "sub": false
+     },
+     {
+      "id": 989026,
+      "name": "D. Gafford",
+      "sub": false
+     },
+     {
+      "id": 1133988,
+      "name": "S. Aldama",
+      "sub": true
+     },
+     {
+      "id": 1093316,
+      "name": "N. Marshall",
+      "sub": true
+     },
+     {
+      "id": 1178651,
+      "name": "M. Christie",
+      "sub": true
+     },
+     {
+      "id": 1182375,
+      "name": "W. Clayton Jr",
+      "sub": true
+     },
+     {
+      "id": 1163019,
+      "name": "Z. Risacher",
+      "sub": true
+     },
+     {
+      "id": 1908739,
+      "name": "C. Flagg",
+      "sub": false
+     },
+     {
+      "id": 1958823,
+      "name": "M. Johnson",
+      "sub": false
+     }
+    ]
+   }
+  },
+  "sport": "basketball",
+  "eventId": 16825009,
+  "teams": {
+   "home": 3436,
+   "away": 3411
+  },
+  "competition": {
+   "name": "NBA",
+   "ts": 1797467400,
+   "tier": 1
+  },
+  "keyPlayers": {
+   "away": [
+    {
+     "id": 1908739,
+     "name": "C. Flagg",
+     "goalie": false,
+     "apps": 5,
+     "starts": 5,
+     "avg": 32.2,
+     "last": 35.0,
+     "share": 0.273,
+     "minutes": 39.6,
+     "unit": "pts"
+    },
+    {
+     "id": 989026,
+     "name": "D. Gafford",
+     "goalie": false,
+     "apps": 5,
+     "starts": 5,
+     "avg": 16.8,
+     "last": 9.0,
+     "share": 0.142,
+     "minutes": 31.1,
+     "unit": "pts"
+    },
+    {
+     "id": 987613,
+     "name": "P. Washington",
+     "goalie": false,
+     "apps": 4,
+     "starts": 4,
+     "avg": 16.5,
+     "last": 0.0,
+     "share": 0.112,
+     "minutes": 34.4,
+     "unit": "pts"
+    }
+   ]
+  },
+  "nextFixture": {
+   "away": {
+    "ts": 1797552000,
+    "tournament": "NBA",
+    "round": "",
+    "tier": 1,
+    "eid": 16822546
+   }
+  },
+  "signals": [
+   {
+    "kind": "lineups_ok"
+   }
+  ],
+  "status": "lineups_ok",
+  "aiSummary": "The Dallas Mavericks have multiple absences including D. Lively II and P.",
+  "aiSummarySig": "2026-12-17T17:08:26.460796+00:00|True"
+ },
+ "basketball|Hapoel Rishon LeZion W|Elitzur Ramla W": {
+  "checkedAt": "2026-12-17T17:08:26.460796+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "away",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "llmAt": "2026-12-17T17:08:26.460796+00:00",
+  "sport": "basketball",
+  "eventId": 17778370,
+  "teams": {
+   "home": 269872,
+   "away": 269368
+  },
+  "competition": {
+   "name": "Israeli Women Basketball Premier League",
+   "ts": 1797526800,
+   "tier": 1
+  },
+  "keyPlayers": {
+   "away": [
+    {
+     "id": 1206667,
+     "name": "I. Thomas",
+     "goalie": false,
+     "apps": 4,
+     "starts": 4,
+     "avg": 20.2,
+     "last": 14.0,
+     "share": 0.222,
+     "minutes": 29.8,
+     "unit": "pts"
+    },
+    {
+     "id": 1202792,
+     "name": "A. Powers",
+     "goalie": false,
+     "apps": 4,
+     "starts": 4,
+     "avg": 12.0,
+     "last": 9.0,
+     "share": 0.132,
+     "minutes": 22.0,
+     "unit": "pts"
+    },
+    {
+     "id": 1202887,
+     "name": "M. Harrigan",
+     "goalie": false,
+     "apps": 4,
+     "starts": 0,
+     "avg": 11.8,
+     "last": 10.0,
+     "share": 0.129,
+     "minutes": 18.1,
+     "unit": "pts"
+    }
+   ]
+  },
+  "nextFixture": {
+   "away": {
+    "ts": 1797782400,
+    "tournament": "Israeli Women Basketball Premier League",
+    "round": "",
+    "tier": 1,
+    "eid": 17165997
+   }
+  },
+  "signals": [],
+  "status": "unknown",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-17T17:08:26.460796+00:00|False"
+ },
+ "basketball|Plunges Olimpas|Mazeikiai": {
+  "checkedAt": "2026-12-17T17:08:26.460796+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "home",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "llmAt": "2026-12-17T17:08:26.460796+00:00",
+  "sport": "basketball",
+  "eventId": 17208854,
+  "teams": {
+   "home": 923876,
+   "away": 176112
+  },
+  "competition": {
+   "name": "URBO-NKL",
+   "ts": 1797526800,
+   "tier": 1
+  },
+  "keyPlayers": {
+   "home": [
+    {
+     "id": 2292333,
+     "name": "T. Miles",
+     "goalie": false,
+     "apps": 5,
+     "starts": 3,
+     "avg": 20.0,
+     "last": 15.0,
+     "share": 0.236,
+     "minutes": 32.3,
+     "unit": "pts"
+    },
+    {
+     "id": 2853096,
+     "name": "E. Byrd",
+     "goalie": false,
+     "apps": 5,
+     "starts": 5,
+     "avg": 13.4,
+     "last": 24.0,
+     "share": 0.158,
+     "minutes": 31.8,
+     "unit": "pts"
+    },
+    {
+     "id": 1957060,
+     "name": "V. Mustiatsa",
+     "goalie": false,
+     "apps": 5,
+     "starts": 5,
+     "avg": 13.2,
+     "last": 11.0,
+     "share": 0.156,
+     "minutes": 29.6,
+     "unit": "pts"
+    }
+   ]
+  },
+  "nextFixture": {
+   "home": {
+    "ts": 1797682200,
+    "tournament": "URBO-NKL",
+    "round": "",
+    "tier": 1,
+    "eid": 17208879
+   }
+  },
+  "signals": [],
+  "status": "unknown",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-17T17:08:26.460796+00:00|False"
+ },
+ "hockey|Lulea|Frolunda": {
+  "checkedAt": "2026-12-17T17:08:26.460796+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "away",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "llmAt": "2026-12-17T17:08:26.460796+00:00",
+  "sport": "hockey",
+  "eventId": 16230860,
+  "teams": {
+   "home": 3729,
+   "away": 3734
+  },
+  "competition": {
+   "name": "SHL",
+   "ts": 1797530400,
+   "tier": 1
+  },
+  "keyPlayers": {
+   "away": [
+    {
+     "id": 911714,
+     "name": "S. Fagemo",
+     "goalie": false,
+     "apps": 4,
+     "starts": 4,
+     "avg": 1.8,
+     "last": 2.0,
+     "share": 0.159,
+     "minutes": 0.0,
+     "unit": "pts"
+    },
+    {
+     "id": 1138961,
+     "name": "J. Peterson",
+     "goalie": false,
+     "apps": 3,
+     "starts": 3,
+     "avg": 2.0,
+     "last": 0.0,
+     "share": 0.136,
+     "minutes": 0.0,
+     "unit": "pts"
+    },
+    {
+     "id": 959808,
+     "name": "P. Puistola",
+     "goalie": false,
+     "apps": 3,
+     "starts": 3,
+     "avg": 1.7,
+     "last": 2.0,
+     "share": 0.114,
+     "minutes": 0.0,
+     "unit": "pts"
+    },
+    {
+     "id": 29965,
+     "name": "L. Johansson",
+     "goalie": true,
+     "apps": 3,
+     "starts": 3,
+     "avg": 18.7,
+     "last": 23.0,
+     "share": 0.528,
+     "minutes": 0.0,
+     "unit": "saves"
+    }
+   ]
+  },
+  "nextFixture": {
+   "away": {
+    "ts": 1797689700,
+    "tournament": "SHL",
+    "round": "",
+    "tier": 1,
+    "eid": 16230866
+   }
+  },
+  "signals": [],
+  "status": "unknown",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-17T17:08:26.460796+00:00|False"
+ },
+ "table_tennis|Danylo Us.|Hrynenko K.": {
+  "checkedAt": "2026-12-17T17:08:26.460796+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "away",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "llmAt": "2026-12-17T17:08:26.460796+00:00",
+  "sport": "table_tennis",
+  "signals": [],
+  "status": "unknown",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-17T17:08:26.460796+00:00|False"
+ },
+ "tennis|Jones H.|Jovanovski D.": {
+  "checkedAt": "2026-12-17T17:08:26.460796+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "home",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "llmAt": "2026-12-17T17:08:26.460796+00:00",
+  "sport": "tennis",
+  "signals": [],
+  "status": "unknown",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-17T17:08:26.460796+00:00|False"
+ },
+ "tennis|Lu J.|Yang V.": {
+  "checkedAt": "2026-12-17T17:08:26.460796+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "home",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "llmAt": "2026-12-17T17:08:26.460796+00:00",
+  "sport": "tennis",
+  "signals": [],
+  "status": "unknown",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-17T17:08:26.460796+00:00|False"
+ },
+ "tennis|Cinalli L. M.|Xu A.": {
+  "checkedAt": "2026-12-17T17:08:26.460796+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "home",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "llmAt": "2026-12-17T17:08:26.460796+00:00",
+  "sport": "tennis",
+  "signals": [],
+  "status": "unknown",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-17T17:08:26.460796+00:00|False"
+ },
+ "tennis|Van Sambeek F.|Brown O.": {
+  "checkedAt": "2026-12-17T17:08:26.460796+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "away",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "llmAt": "2026-12-17T17:08:26.460796+00:00",
+  "sport": "tennis",
+  "signals": [],
+  "status": "unknown",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-17T17:08:26.460796+00:00|False"
  }
 }
