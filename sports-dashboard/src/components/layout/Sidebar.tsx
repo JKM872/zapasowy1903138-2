@@ -10,6 +10,7 @@ import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
 import { PicklyLogo, PicklyMark } from '@/components/shared/PicklyLogo'
 import { useSubscription } from '@/hooks/useSubscription'
+import { FESTIVE_HOLIDAY_ENABLED } from '@/lib/festive'
 import { NAV_GROUPS } from './navConfig'
 
 export function SidebarNavContent({
@@ -122,12 +123,26 @@ export function SidebarNavContent({
             </div>
           </Link>
         ) : (
-          <div className="relative overflow-hidden rounded-xl border border-emerald-500/35 bg-gradient-to-br from-emerald-500/[0.14] via-card to-teal-500/[0.06] p-3 space-y-2 shadow-[0_0_24px_-10px_rgba(16,185,129,0.45)]">
+          <div
+            className={cn(
+              'relative overflow-hidden rounded-xl border p-3 space-y-2',
+              FESTIVE_HOLIDAY_ENABLED
+                ? 'border-amber-400/40 bg-gradient-to-br from-emerald-500/[0.15] via-card to-amber-500/[0.10] shadow-[0_0_24px_-10px_rgba(251,191,36,0.45)]'
+                : 'border-emerald-500/35 bg-gradient-to-br from-emerald-500/[0.14] via-card to-teal-500/[0.06] shadow-[0_0_24px_-10px_rgba(16,185,129,0.45)]',
+            )}
+          >
             <div className="flex items-center gap-1.5 text-xs font-bold text-foreground">
-              <Sparkles className="h-3.5 w-3.5 text-emerald-400" />
+              <Sparkles className={cn('h-3.5 w-3.5', FESTIVE_HOLIDAY_ENABLED ? 'text-amber-400' : 'text-emerald-400')} />
               <span>PicklyPro Pass</span>
-              <span className="ml-auto rounded-full bg-emerald-500/20 px-1.5 py-0.5 font-mono text-[9px] font-bold text-emerald-400">
-                SAVE 50%
+              <span
+                className={cn(
+                  'ml-auto rounded-full px-1.5 py-0.5 font-mono text-[9px] font-bold',
+                  FESTIVE_HOLIDAY_ENABLED
+                    ? 'bg-amber-400/20 text-amber-300'
+                    : 'bg-emerald-500/20 text-emerald-400',
+                )}
+              >
+                {FESTIVE_HOLIDAY_ENABLED ? 'HOLIDAY -50%' : 'SAVE 50%'}
               </span>
             </div>
             <p className="text-[11px] leading-snug text-muted-foreground">

@@ -8,6 +8,10 @@ import { Sidebar } from './Sidebar'
 import { Header } from './Header'
 import { LiveHeartbeatBar } from './LiveHeartbeatBar'
 import { Footer } from './Footer'
+import { FestiveOverlay } from '@/components/shared/FestiveOverlay'
+import { FestiveBanner } from '@/components/shared/FestiveBanner'
+import { FESTIVE_HOLIDAY_ENABLED } from '@/lib/festive'
+import { cn } from '@/lib/utils'
 
 const STORAGE_KEY = 'pickly-sidebar-collapsed'
 const CHANGE_EVENT = 'pickly-sidebar-change'
@@ -51,10 +55,12 @@ export function AppShell({ children }: { children: ReactNode }) {
   }
 
   return (
-    <div className="relative flex min-h-screen w-full overflow-x-clip">
+    <div className={cn('relative flex min-h-screen w-full overflow-x-clip', FESTIVE_HOLIDAY_ENABLED && 'festive-ambient')}>
+      <FestiveOverlay />
       <Sidebar collapsed={collapsed} onToggle={toggleSidebar} />
       <div className="flex min-w-0 flex-1 flex-col">
         <Header collapsed={collapsed} onToggleSidebar={toggleSidebar} />
+        <FestiveBanner />
         <LiveHeartbeatBar />
         <main className="min-w-0 flex-1">{children}</main>
         <Footer />

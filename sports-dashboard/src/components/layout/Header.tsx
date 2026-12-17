@@ -18,7 +18,9 @@ import {
 } from '@/components/ui/select'
 import { AuthDialog } from '@/components/auth/AuthDialog'
 import { PicklyLogo } from '@/components/shared/PicklyLogo'
+import { FestiveSnowToggleButton } from '@/components/shared/FestiveOverlay'
 import { WatchlistDrawer } from '@/components/shared/WatchlistDrawer'
+import { FESTIVE_HOLIDAY_ENABLED } from '@/lib/festive'
 import { SupportButton } from '@/components/shared/SupportFeedbackDialog'
 import { useAuthStore } from '@/store/authStore'
 import { ODDS_FORMAT_OPTIONS, useOddsFormat, type OddsFormat } from '@/store/oddsFormatStore'
@@ -95,6 +97,7 @@ export function Header({
                 </SelectContent>
               </Select>
               <div className="flex items-center gap-1">
+                <FestiveSnowToggleButton />
                 <SupportButton />
                 <Button
                   variant="ghost"
@@ -229,6 +232,9 @@ export function Header({
           </Button>
         )}
 
+        {/* Festive snow pause/play toggle (desktop/tablet) */}
+        <FestiveSnowToggleButton className="hidden sm:inline-flex" />
+
         {/* Theme toggle (desktop/tablet; on mobile inside navigation drawer) */}
         <Button
           variant="ghost"
@@ -241,6 +247,30 @@ export function Header({
           <span className="sr-only">Toggle theme</span>
         </Button>
       </div>
+
+      {/* Subtle holiday shimmer hairline + micro-lights along header seam */}
+      {FESTIVE_HOLIDAY_ENABLED && (
+        <div aria-hidden="true" className="pointer-events-none relative h-[2px] w-full festive-garland-line">
+          <div className="mx-auto flex max-w-[1700px] items-center justify-between px-6 sm:px-14">
+            {[
+              { cls: 'bg-amber-300 shadow-[0_0_8px_rgba(251,191,36,0.9)]', delay: '0s' },
+              { cls: 'bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.9)]', delay: '0.6s' },
+              { cls: 'bg-rose-400 shadow-[0_0_8px_rgba(251,113,133,0.9)]', delay: '1.2s' },
+              { cls: 'bg-sky-200 shadow-[0_0_8px_rgba(186,230,253,0.9)]', delay: '1.8s' },
+              { cls: 'bg-amber-300 shadow-[0_0_8px_rgba(251,191,36,0.9)]', delay: '2.4s' },
+              { cls: 'bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.9)]', delay: '0.9s' },
+              { cls: 'bg-rose-400 shadow-[0_0_8px_rgba(251,113,133,0.9)]', delay: '1.5s' },
+              { cls: 'bg-amber-300 shadow-[0_0_8px_rgba(251,191,36,0.9)]', delay: '2.1s' },
+            ].map((b, idx) => (
+              <span
+                key={idx}
+                className={cn('festive-bulb -mt-[1px] h-[4px] w-[4px] rounded-full', b.cls)}
+                style={{ animationDelay: b.delay }}
+              />
+            ))}
+          </div>
+        </div>
+      )}
 
       <AuthDialog open={authOpen} onOpenChange={setAuthOpen} />
     </header>

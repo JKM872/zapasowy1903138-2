@@ -209,3 +209,74 @@ a, button {
 .scrollbar-thin::-webkit-scrollbar-thumb:hover {
   background: hsl(0 0% 50% / 0.4);
 }
+
+/* ── Winter Holiday Edition (toggleable via FESTIVE_HOLIDAY_ENABLED) ── */
+@keyframes festive-snow-fall {
+  0% {
+    transform: translate3d(0, -10vh, 0);
+  }
+  50% {
+    transform: translate3d(var(--snow-drift, 18px), 50vh, 0);
+  }
+  100% {
+    transform: translate3d(calc(var(--snow-drift, 18px) * -0.5), 110vh, 0);
+  }
+}
+
+@keyframes festive-twinkle {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+.festive-ambient {
+  background-image:
+    radial-gradient(960px 380px at 14% 0%, rgba(16, 185, 129, 0.09), transparent 64%),
+    radial-gradient(760px 340px at 86% 0%, rgba(251, 191, 36, 0.07), transparent 62%),
+    radial-gradient(640px 280px at 50% 0%, rgba(225, 29, 72, 0.035), transparent 60%);
+  background-repeat: no-repeat;
+}
+
+.festive-snowflake {
+  position: absolute;
+  top: -12px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.95) 0%, rgba(226, 232, 240, 0.5) 65%, transparent 100%);
+  will-change: transform;
+  animation-name: festive-snow-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.festive-garland-line {
+  background: linear-gradient(
+    90deg,
+    rgba(16, 185, 129, 0.45) 0%,
+    rgba(251, 191, 36, 0.65) 28%,
+    rgba(225, 29, 72, 0.55) 52%,
+    rgba(251, 191, 36, 0.65) 76%,
+    rgba(16, 185, 129, 0.45) 100%
+  );
+}
+
+.festive-bulb {
+  animation-name: festive-twinkle;
+  animation-duration: 3.4s;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .festive-snowflake,
+  .festive-bulb {
+    animation: none !important;
+  }
+  .festive-snowflake {
+    display: none !important;
+  }
+}
