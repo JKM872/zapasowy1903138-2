@@ -1,13 +1,22 @@
 [
  {
   "key": "hockey|Tychy vs Sanok|Tychy",
-  "verdict": "ODPUŚĆ",
-  "confidence": 1,
-  "reason": "W danych źródłowych występuje krytyczny błąd mapowania – dołączone mecze i H2H pochodzą z fińskiej Liigi. Brak rzetelnych podstaw statystycznych do weryfikacji formy w polskich rozgrywkach.",
+  "verdict": "OBSERWUJ",
+  "confidence": 4,
+  "reason": "Tychy jest w bardzo dobrej formie (WWWLW) i solidnie punktuje u siebie. Forebet (91%) oraz kibice (93%) zdecydowanie wskazują na zwycięstwo gospodarzy.",
   "risks": [
-   "Błąd w danych źródłowych (dane z fińskiej Liigi)",
-   "Zniekształcone statystyki H2H i formy"
+   "Niejasności w zmapowanych danych H2H",
+   "Sanok wygrał 2 z ostatnich 3 meczów",
+   "Decision Manager: high trap risk"
   ],
+  "decisionManager": {
+   "source": "gemini-decision-1",
+   "approveProb": 0.319,
+   "action": "SKIP_TRAP",
+   "trapRisk": "medium",
+   "editorialScore": 0.265,
+   "confidence": 0.323
+  },
   "match": "Tychy vs Sanok",
   "pick": "Tychy",
   "odds": 1.58,
@@ -19,17 +28,17 @@
   "key": "volleyball|Prerov W vs Prostejov W|Prostejov W",
   "verdict": "GRAJ",
   "confidence": 4,
-  "reason": "Prostejov dominuje rywalki w bezpośrednich starciach i znajduje się w znacznie lepszej dyspozycji sezonowej. Wysokie poparcie modelu oraz wysoka wartość oczekiwana uzasadniają ten typ.",
+  "reason": "Prostejov W zdominował Prerov W w bezpośrednich pojedynkach i prezentuje wyraźnie wyższą formę w sezonie. 92% poparcia kibiców i dodatnie EV dodatkowo wzmacniają ten typ.",
   "risks": [
-   "Mecz wyjazdowy",
-   "Gospodynie wygrały 2 z ostatnich 3 spotkań ligowych"
+   "Mecz na wyjeździe",
+   "Prerov wygrał 2 z ostatnich 3 meczów u siebie"
   ],
   "decisionManager": {
    "source": "gemini-decision-1",
-   "approveProb": 0.56,
-   "action": "PUBLISH_STANDARD",
+   "approveProb": 0.624,
+   "action": "PUBLISH_STRONG",
    "trapRisk": "medium",
-   "editorialScore": 0.239,
+   "editorialScore": 0.196,
    "confidence": 0.401
   },
   "match": "Prerov W vs Prostejov W",
@@ -43,18 +52,18 @@
   "key": "hockey|Hermes vs TUTO|TUTO",
   "verdict": "GRAJ",
   "confidence": 4,
-  "reason": "TUTO wygrało 4 z ostatnich 5 meczów z Hermesem, w tym rozbiło rywali 6:1 zaledwie kilka dni temu. Gospodarze są w głębokim dołku formy (4 porażki w 5 meczach).",
+  "reason": "TUTO pokonało Hermes aż 6-1 zaledwie kilka dni temu i wygrało 4 z ostatnich 5 meczów H2H. Gospodarze są w głębokim dołku z 4 porażkami w 5 ostatnich spotkaniach.",
   "risks": [
-   "Mecz wyjazdowy",
-   "Hermes sporadycznie potrafi urwać punkty faworytom u siebie"
+   "TUTO gra na wyjeździe",
+   "Forebet daje umiarkowane 54% szans"
   ],
   "decisionManager": {
    "source": "gemini-decision-1",
-   "approveProb": 0.533,
+   "approveProb": 0.428,
    "action": "PUBLISH_STANDARD",
    "trapRisk": "medium",
-   "editorialScore": 0.207,
-   "confidence": 0.412
+   "editorialScore": 0.143,
+   "confidence": 0.418
   },
   "match": "Hermes vs TUTO",
   "pick": "TUTO",
@@ -65,13 +74,21 @@
  },
  {
   "key": "hockey|Fenestela vs Feha19|Fenestela",
-  "verdict": "ODPUŚĆ",
-  "confidence": 1,
-  "reason": "Kandydat zawiera błędne dane źródłowe – mecze i historia spotkań przypisane są do niemieckiej ligi DEL zamiast ligi węgierskiej. Typowanie w oparciu o fałszywe statystyki niesie zbyt duże ryzyko.",
+  "verdict": "GRAJ",
+  "confidence": 4,
+  "reason": "Fenestela gra pewnie u siebie i według modelu ma 73% szans na zwycięstwo. Kurs 1.95 generuje znakomitą wartość oczekiwaną przy 97% poparcia w głosowaniu fanów.",
   "risks": [
-   "Błąd danych źródłowych (statystyki z ligi DEL)",
-   "Brak wiarygodnych wskaźników formy obu zespołów"
+   "Zamienniki danych H2H w systemie",
+   "Feha19 zremisowała 3 z 5 ostatnich meczów"
   ],
+  "decisionManager": {
+   "source": "gemini-decision-1",
+   "approveProb": 0.36,
+   "action": "PUBLISH_STANDARD",
+   "trapRisk": "medium",
+   "editorialScore": 0.284,
+   "confidence": 0.301
+  },
   "match": "Fenestela vs Feha19",
   "pick": "Fenestela",
   "odds": 1.95,
@@ -81,12 +98,13 @@
  },
  {
   "key": "hockey|Unia Oswiecim vs Torun|Unia Oswiecim",
-  "verdict": "ODPUŚĆ",
-  "confidence": 1,
-  "reason": "Kolejny mecz ze skażonymi danymi statystycznymi pobranymi z niemieckiej ligi DEL zamiast PLH. Nie da się wiarygodnie ocenić przewagi Unii na podstawie tego profilu.",
+  "verdict": "OBSERWUJ",
+  "confidence": 2,
+  "reason": "Mimo udanych ostatnich meczów Unii, Forebet daje jedynie 52% szans na wygraną przy minimalnym marginesie przewagi. Lepiej poczekać na ruchy kursów na żywo.",
   "risks": [
-   "Błąd danych (niemiecka liga DEL zamiast polskiej)",
-   "Niewiarygodny model predykcyjny"
+   "Niska przewaga według modelu (52%)",
+   "Częste remisy w meczach Torunia",
+   "Brak precyzyjnych danych H2H"
   ],
   "match": "Unia Oswiecim vs Torun",
   "pick": "Unia Oswiecim",
@@ -99,18 +117,18 @@
   "key": "hockey|Sollentuna vs Enkoping|Sollentuna",
   "verdict": "GRAJ",
   "confidence": 4,
-  "reason": "Sollentuna prezentuje znakomitą formę domową i podejmuje najsłabszą drużynę w lidze, która przegrywa mecz za meczem. Różnica klas i parametrów bieżącej dyspozycji jest olbrzymia.",
+  "reason": "Sollentuna wygrała 4 z ostatnich 5 meczów i znakomicie spisuje się u siebie, podczas gdy Enkoping nie wygrało od 5 spotkań. Przy 95% poparciu kibiców typ wygląda pewnie.",
   "risks": [
-   "Enkoping zdołał wygrać bezpośredni mecz rok temu",
-   "Ryzyko dogrywki w hokeju na lodzie"
+   "Ostatni mecz bezpośredni wygrało Enkoping",
+   "Porażka Sollentuny w ostatniej kolejce"
   ],
   "decisionManager": {
    "source": "gemini-decision-1",
-   "approveProb": 0.424,
+   "approveProb": 0.389,
    "action": "PUBLISH_STANDARD",
    "trapRisk": "medium",
-   "editorialScore": 0.313,
-   "confidence": 0.341
+   "editorialScore": 0.202,
+   "confidence": 0.338
   },
   "match": "Sollentuna vs Enkoping",
   "pick": "Sollentuna",
@@ -122,19 +140,19 @@
  {
   "key": "hockey|Lindloven vs Sundsvall|Lindloven",
   "verdict": "GRAJ",
-  "confidence": 3,
-  "reason": "Lindloven jest niepokonane w 5 ostatnich meczach i niedawno pewnie ograło Sundsvall na ich lodowisku. Kurs 2.25 oferuje znakomite value, choć rywal potrafi być groźny.",
+  "confidence": 4,
+  "reason": "Lindloven prezentuje znakomitą formę (WWWDW) i wygrało z Sundsvall na wyjeździe kilkanaście dni temu. Kurs 2.25 oferuje ogromne value przy wysokim wskaźniku oczekiwanym.",
   "risks": [
-   "Wysoki kurs obarczony ryzykiem remisu",
-   "Sundsvall to solidna ekipa z górnej części tabeli"
+   "Wyższy kurs oznacza większą wariancję",
+   "Sundsvall nieźle punktuje na wyjazdach"
   ],
   "decisionManager": {
    "source": "gemini-decision-1",
-   "approveProb": 0.545,
-   "action": "PUBLISH_STANDARD",
+   "approveProb": 0.512,
+   "action": "PUBLISH_STRONG",
    "trapRisk": "medium",
-   "editorialScore": 0.504,
-   "confidence": 0.383
+   "editorialScore": 0.596,
+   "confidence": 0.378
   },
   "match": "Lindloven vs Sundsvall",
   "pick": "Lindloven",
@@ -145,13 +163,21 @@
  },
  {
   "key": "hockey|Timrå U20 vs Brynas U20|Brynas U20",
-  "verdict": "ODPUŚĆ",
-  "confidence": 1,
-  "reason": "Profil spotkania zawiera fałszywe dane z niemieckiej ekstraklasy DEL zamiast szwedzkiej ligi juniorów U20. Brak wiarygodnych danych uniemożliwia ocenę szans.",
+  "verdict": "GRAJ",
+  "confidence": 4,
+  "reason": "Brynas U20 idzie jak burza, wygrywając 5 ostatnich meczów z rzędu, w przeciwieństwie do Timrå U20, które ma tylko 1 wygraną w tym czasie. Forma wyjazdowa gości gwarantuje solidność.",
   "risks": [
-   "Błąd danych źródłowych",
-   "Brak rzetelnych statystyk ligi SEU"
+   "Timrå U20 nie przegrało u siebie w ostatnich 5 meczach",
+   "Zastępcze dane H2H"
   ],
+  "decisionManager": {
+   "source": "gemini-decision-1",
+   "approveProb": 0.333,
+   "action": "PUBLISH_STANDARD",
+   "trapRisk": "medium",
+   "editorialScore": 0.226,
+   "confidence": 0.324
+  },
   "match": "Timrå U20 vs Brynas U20",
   "pick": "Brynas U20",
   "odds": 1.75,
@@ -163,10 +189,11 @@
   "key": "volleyball|Karlsruhe vs Giesen|Giesen",
   "verdict": "ODPUŚĆ",
   "confidence": 2,
-  "reason": "Zakład przy kursie 1.30 wykazuje ujemną wartość oczekiwaną (EV -8.2%), a baza SofaScore zgłasza błąd dopasowania meczu. Niewspółmiernie niski zysk do ryzyka ligowej wpadki.",
+  "reason": "Niski kurs 1.30 przekłada się na ujemną wartość oczekiwaną (EV -0.082) w modelu. Mimo świetnego bilansu H2H dla Giesen, zakłady bez wartości należy pomijać.",
   "risks": [
-   "Ujemne EV przy niskim kursie",
-   "Brak weryfikacji ze strony SofaScore (mismatch)"
+   "Ujemna wartość oczekiwana (EV)",
+   "Porażka Giesen w ostatnim meczu pucharowym",
+   "Brak zweryfikowanego SofaScore Fan Vote"
   ],
   "match": "Karlsruhe vs Giesen",
   "pick": "Giesen",
@@ -178,19 +205,19 @@
  {
   "key": "football|Ibiza-Eivissa vs Real Murcia|Ibiza-Eivissa",
   "verdict": "GRAJ",
-  "confidence": 3,
-  "reason": "Ibiza ma doskonały bilans bezpośrednich starć z Murcią (3 kolejne zwycięstwa bez straty gola) i mocną dyspozycję u siebie. Kurs powyżej 2.00 w połączeniu z pozytywnym EV daje zadowalający profil.",
+  "confidence": 4,
+  "reason": "Ibiza wygrała 3 ostatnie mecze bezpośrednie z Murcią bez straty gola i prezentuje mocną formę domową. Kurs 2.10 generuje bardzo wysoką wartość oczekiwaną.",
   "risks": [
-   "Tradycyjnie wysoka skłonność do remisów w lidze hiszpańskiej",
-   "Porażka Ibizy w ostatnim meczu ligowym"
+   "Przegrana Ibizy w poprzednim meczu ligowym",
+   "Wyższa podatność na remisy w piłce nożnej"
   ],
   "decisionManager": {
    "source": "gemini-decision-1",
-   "approveProb": 0.537,
+   "approveProb": 0.546,
    "action": "PUBLISH_STANDARD",
    "trapRisk": "medium",
-   "editorialScore": 0.182,
-   "confidence": 0.454
+   "editorialScore": 0.167,
+   "confidence": 0.387
   },
   "match": "Ibiza-Eivissa vs Real Murcia",
   "pick": "Ibiza-Eivissa",
@@ -202,19 +229,19 @@
  {
   "key": "basketball|Minas vs Mogi|Minas",
   "verdict": "GRAJ",
-  "confidence": 4,
-  "reason": "Minas to dominator na własnym parkiecie z kompletem zwycięstw, dodatkowo posiadający bardzo korzystny bilans H2H z Mogi. Kurs 1.65 jest bardzo dobrze skalkulowany pod względem bezpieczeństwa.",
+  "confidence": 3,
+  "reason": "Minas posiada komplet wygranych u siebie (WWWWW) oraz przewagę 4-1 w ostatnich starciach H2H. Poparcie kibiców na poziomie 83% potwierdza dominację gospodarzy.",
   "risks": [
-   "Mogi ma świetną serię na wyjazdach",
-   "Niewielka przewaga kursowa (edge 4.2%)"
+   "Mogi wygrało ostatnie starcie H2H",
+   "Dobra seria wyjazdowa Mogi"
   ],
   "decisionManager": {
    "source": "gemini-decision-1",
-   "approveProb": 0.728,
+   "approveProb": 0.721,
    "action": "PUBLISH_STANDARD",
    "trapRisk": "medium",
-   "editorialScore": 0.288,
-   "confidence": 0.507
+   "editorialScore": 0.277,
+   "confidence": 0.509
   },
   "match": "Minas vs Mogi",
   "pick": "Minas",
@@ -227,10 +254,10 @@
   "key": "basketball|Franca vs Unifacisa|Franca",
   "verdict": "OBSERWUJ",
   "confidence": 2,
-  "reason": "Unifacisa przyjeżdża w znakomitej dyspozycji z 5 kolejnymi zwycięstwami, a kurs 1.45 na Francę nie generuje niemal żadnej wartości dodatniej (EV +0.4%). Lepiej odpuścić przy tak małym marginesie błędu.",
+  "reason": "Franca zdominowała ostatnie starcia H2H i jest bezbłędna u siebie, ale Unifacisa wygrała 5 ostatnich meczów w lidze. Znikoma marża EV przy kursie 1.45 nakazuje ostrożność.",
   "risks": [
-   "Świetna forma rywali (5 wygranych z rzędu)",
-   "Znikoma wartość oczekiwana przy niskim kursie"
+   "Seria 5 wygranych z rzędu Unifacisa",
+   "Brak dodatniego EV (~0.004)"
   ],
   "match": "Franca vs Unifacisa",
   "pick": "Franca",
@@ -243,11 +270,11 @@
   "key": "hockey|Utah Mammoth vs Carolina Hurricanes|Carolina Hurricanes",
   "verdict": "OBSERWUJ",
   "confidence": 2,
-  "reason": "Hurricanes przegrali z Utah 0:1 zaledwie dzień wcześniej, a gra dzień po dniu na wyjeździe rzadko bywa optymalna. Mimo wyższej klasy zespołu z Karoliny, lepiej wstrzymać się po świeżej porażce.",
+  "reason": "Carolina ma wysokie wsparcie modelu, ale niespełna dobę wcześniej przegrała z Utah 0-1. Rewanże b2b w NHL są obarczone dużą losowością.",
   "risks": [
-   "Świeża porażka z Utah 0:1",
-   "Gra w formacie back-to-back",
-   "Mocna postawa Utah w defensywie"
+   "Porażka Caroliny z Utah 0-1 zaledwie dzień wcześniej",
+   "Zmęczenie meczem back-to-back",
+   "Utah bez porażki w 5 ostatnich meczach"
   ],
   "match": "Utah Mammoth vs Carolina Hurricanes",
   "pick": "Carolina Hurricanes",
@@ -260,18 +287,18 @@
   "key": "baseball|Algodoneros vs Jaguares de Nayarit|Algodoneros",
   "verdict": "GRAJ",
   "confidence": 4,
-  "reason": "Algodoneros są na fali 5 zwycięstw z rzędu, podczas gdy Jaguares przegrali wszystkie 5 ostatnich spotkań. Seria bezpośrednia potwierdza wyraźną dominację gospodarzy.",
+  "reason": "Algodoneros ma serię 5 wygranych z rzędu, podczas gdy Jaguares poniosło 5 porażek. Wyniki bezpośrednie z ostatnich 3 dni zdecydowanie przemawiają za gospodarzami.",
   "risks": [
-   "Ostatnie mecze w serii były bardzo wyrównane (o 1 punkt)",
-   "Ryzyko przełamania w dłuższych seriach baseballowych"
+   "Ciasne wyniki w ostatnich meczach (np. 6-5, 3-2)",
+   "Wysoka wariancja w baseballu"
   ],
   "decisionManager": {
    "source": "gemini-decision-1",
-   "approveProb": 0.693,
+   "approveProb": 0.713,
    "action": "PUBLISH_STANDARD",
    "trapRisk": "medium",
-   "editorialScore": 0.23,
-   "confidence": 0.455
+   "editorialScore": 0.324,
+   "confidence": 0.465
   },
   "match": "Algodoneros vs Jaguares de Nayarit",
   "pick": "Algodoneros",
@@ -283,19 +310,18 @@
  {
   "key": "baseball|Caneros Mochis vs Mazatlan|Caneros Mochis",
   "verdict": "GRAJ",
-  "confidence": 4,
-  "reason": "Caneros wygrali wszystkie 5 ostatnich meczów z Mazatlanem, w tym komplet w trwającej serii. Gospodarze na własnym boisku grają bezbłędnie, a goście notują serię 5 porażek.",
+  "confidence": 5,
+  "reason": "Caneros Mochis wygrali 5 ostatnich meczów H2H z Mazatlan (w tym 3 z rzędu w ostatnich dniach). Bezbłędna forma domowa gospodarzy i zła seria rywala dają mocny typ.",
   "risks": [
-   "Rotacje w formacji miotaczy",
-   "Ryzyko rozprężenia po pewnych zwycięstwach w serii"
+   "Ryzyko przełamania serii w gęstym terminarzu pojedynków H2H"
   ],
   "decisionManager": {
    "source": "gemini-decision-1",
-   "approveProb": 0.833,
+   "approveProb": 0.885,
    "action": "PUBLISH_STRONG",
    "trapRisk": "medium",
-   "editorialScore": 0.291,
-   "confidence": 0.58
+   "editorialScore": 0.448,
+   "confidence": 0.63
   },
   "match": "Caneros Mochis vs Mazatlan",
   "pick": "Caneros Mochis",
@@ -308,18 +334,18 @@
   "key": "basketball|Maccabi Petah Tikva vs Ironi Nahariya|Ironi Nahariya",
   "verdict": "GRAJ",
   "confidence": 4,
-  "reason": "Nahariya gra wyśmienicie na wyjazdach i wygrała wszystkie dotychczasowe pojedynki H2H z Petah Tikva. Gospodarze zawodzą w obecnym sezonie, wygrywając zaledwie raz w ostatnich 5 kolejkach.",
+  "reason": "Ironi Nahariya wygrała wszystkie 4 dotychczasowe starcia H2H i kapitalnie gra na wyjazdach (WWWDW). Forebet szacuje szanse gości na aż 76%.",
   "risks": [
-   "Zaskakująca porażka Nahariyi w ostatniej kolejce",
-   "Mecz wyjazdowy"
+   "Ironi przegrało swój ostatni mecz ligowy",
+   "Maccabi wygrało w poprzedniej kolejce"
   ],
   "decisionManager": {
    "source": "gemini-decision-1",
-   "approveProb": 0.807,
+   "approveProb": 0.777,
    "action": "PUBLISH_STRONG",
    "trapRisk": "medium",
-   "editorialScore": 0.198,
-   "confidence": 0.507
+   "editorialScore": 0.162,
+   "confidence": 0.501
   },
   "match": "Maccabi Petah Tikva vs Ironi Nahariya",
   "pick": "Ironi Nahariya",
@@ -332,10 +358,10 @@
   "key": "basketball|SCM Timisoara vs Valcea|Valcea",
   "verdict": "OBSERWUJ",
   "confidence": 2,
-  "reason": "Według modelu Forebet szanse obu drużyn są niemal identyczne (51% do 49%), co przy kursie 1.55 daje zerowe value. Mimo gorszej formy Timisoary, margines bezpieczeństwa jest za mały.",
+  "reason": "Valcea wygrała 2 ostatnie mecze H2H, jednak model Forebet daje jej zaledwie 51% szans na wygraną. Brak zysku w wartości oczekiwanej skłania do obserwacji.",
   "risks": [
-   "Minimalny margines błędu wg modelu (gap 2%)",
-   "Brak wartości oczekiwanej przy obecnym kursie"
+   "Niska przewaga Forebet (51%)",
+   "EV bliskie zeru (0.001)"
   ],
   "match": "SCM Timisoara vs Valcea",
   "pick": "Valcea",
@@ -348,18 +374,18 @@
   "key": "basketball|FCC ICIM Arad W vs Municipal Targoviste W|FCC ICIM Arad W",
   "verdict": "GRAJ",
   "confidence": 4,
-  "reason": "Arad wygrał 3 ostatnie bezpośrednie starcia z Targoviste i jest drużyną zdecydowanie lepiej zorganizowaną na własnym parkiecie. Kurs 1.75 oferuje solidne value.",
+  "reason": "Arad W wygrała 3 ostatnie mecze H2H i jest bardzo groźna na własnym parkiecie. Kurs 1.75 generuje wysokie EV przy 91% poparcia kibiców.",
   "risks": [
-   "Niedawna porażka w pucharze krajowym",
-   "Wyrównany poziom rumuńskiej ligi kobiecej"
+   "Niedawna porażka Arad W w pucharze",
+   "Wygrana Targoviste w ostatnim meczu ligowym"
   ],
   "decisionManager": {
    "source": "gemini-decision-1",
-   "approveProb": 0.774,
-   "action": "PUBLISH_STANDARD",
+   "approveProb": 0.772,
+   "action": "PUBLISH_STRONG",
    "trapRisk": "medium",
-   "editorialScore": 0.209,
-   "confidence": 0.436
+   "editorialScore": 0.229,
+   "confidence": 0.465
   },
   "match": "FCC ICIM Arad W vs Municipal Targoviste W",
   "pick": "FCC ICIM Arad W",
@@ -371,11 +397,12 @@
  {
   "key": "hockey|Kiekko-Espoo U20 vs Tappara U20|Kiekko-Espoo U20",
   "verdict": "ODPUŚĆ",
-  "confidence": 1,
-  "reason": "Kandydat ma pomieszane dane (czeska Extraliga zamiast fińskiej ligi U20) oraz ujemne EV i słabą ocenę Grade C. Brak przesłanek analitycznych do gry.",
+  "confidence": 2,
+  "reason": "Zakład charakteryzuje ujemne EV (-0.03), a Tappara U20 jest niepokonana od 5 spotkań ligowych. Kurs 1.55 nie oferuje opłacalnej wartości przy tak trudnym rywalu.",
   "risks": [
-   "Skażone dane ligowe",
-   "Ujemna wartość oczekiwana"
+   "Ujemna wartość oczekiwana (EV)",
+   "Świetna forma Tappara U20 (brak porażki w 5 meczach)",
+   "Niska klasa prognozy (Grade C)"
   ],
   "match": "Kiekko-Espoo U20 vs Tappara U20",
   "pick": "Kiekko-Espoo U20",
@@ -387,37 +414,44 @@
  {
   "key": "football|Frosinone vs Lazio|Lazio",
   "verdict": "GRAJ",
-  "confidence": 3,
-  "reason": "Lazio wygrało wszystkie 5 ostatnich potyczek z Frosinone i imponuje serią wyjazdową bez porażki. Pomimo braku Šutalo w obronie, kurs 2.10 generuje atrakcyjną wartość oczekiwaną.",
+  "confidence": 4,
+  "reason": "Lazio wygrało 5 ostatnich pojedynków z Frosinone i wyśmienicie spisuje się na wyjazdach (WDWWW). Kurs 2.10 jest mocno atrakcyjny w stosunku do potencjału gości.",
   "risks": [
-   "Absencja kluczowego stopera J. Šutalo",
-   "Solidna forma Frosinone na własnym stadionie",
-   "Ryzyko podziału punktów"
+   "Frosinone nie przegrało u siebie w 5 ostatnich meczach",
+   "Wyższy remisowy profil meczów piłkarskich"
   ],
   "decisionManager": {
    "source": "gemini-decision-1",
-   "approveProb": 0.859,
-   "action": "PUBLISH_STANDARD",
+   "approveProb": 0.793,
+   "action": "PUBLISH_STRONG",
    "trapRisk": "medium",
-   "editorialScore": 0.653,
-   "confidence": 0.5
+   "editorialScore": 0.66,
+   "confidence": 0.454
   },
   "match": "Frosinone vs Lazio",
   "pick": "Lazio",
   "odds": 2.1,
   "sport": "football",
   "source": "Forebet",
-  "injuryLine": "🩺 Absencje: Frosinone: I. Monterisi (zawieszenie), D. Bîrligea (kontuzja); Lazio: A. Pedraza (kontuzja), J. Šutalo* (kontuzja), M. Zaccagni (wątpliwy)"
+  "injuryLine": ""
  },
  {
   "key": "basketball|Nassjo vs Jamtland|Jamtland",
-  "verdict": "OBSERWUJ",
-  "confidence": 2,
-  "reason": "Jamtland jest faworytem, ale Nassjo wygrało 2 ostatnie spotkania ligowe, a kurs 1.48 nie daje niemal żadnego edge'a (EV +0.7%). Ryzyko niespodzianki przewyższa skromny zysk.",
+  "verdict": "GRAJ",
+  "confidence": 3,
+  "reason": "Jamtland prezentuje perfekcyjną formę wyjazdową (5 wygranych z rzędu) i pokonało Nassjo w 3 ostatnich starciach bezpośrednich.",
   "risks": [
-   "Zwyżkująca dyspozycja gospodarzy",
-   "Brak wyraźnego value przy kursie 1.48"
+   "Znikoma marża EV (0.007)",
+   "Nassjo wygrało 2 ostatnie mecze ligowe"
   ],
+  "decisionManager": {
+   "source": "gemini-decision-1",
+   "approveProb": 0.485,
+   "action": "PUBLISH_STANDARD",
+   "trapRisk": "medium",
+   "editorialScore": 0.261,
+   "confidence": 0.45
+  },
   "match": "Nassjo vs Jamtland",
   "pick": "Jamtland",
   "odds": 1.48,
@@ -429,10 +463,11 @@
   "key": "basketball|Roanne vs Nancy|Roanne",
   "verdict": "OBSERWUJ",
   "confidence": 2,
-  "reason": "Mecze H2H są przestarzałe i nie odzwierciedlają obecnych składów, a Nancy regularnie punktuje na arenie międzynarodowej. Kurs 1.50 oferuje jedynie marginalne value.",
+  "reason": "Roanne nieźle punktuje u siebie, ale dane H2H są przestarzałe, a wyliczone EV przy kursie 1.50 jest minimalne. Warto poczekać na zaoferowanie wyższych kursów live.",
   "risks": [
-   "Zdezaktualizowana historia H2H (brak meczów z 2025/2026)",
-   "Groźna ofensywa Nancy grającego w pucharach"
+   "Przestarzałe dane H2H (ponad 2 lata)",
+   "Znikoma marża EV (0.01)",
+   "Nancy wygrało mecze pucharowe"
   ],
   "match": "Roanne vs Nancy",
   "pick": "Roanne",
@@ -445,11 +480,11 @@
   "key": "basketball|Bayern vs Panathinaikos|Panathinaikos",
   "verdict": "ODPUŚĆ",
   "confidence": 2,
-  "reason": "Zakład posiada wyraźnie ujemną wartość oczekiwaną (EV -8.1%), a Bayern w hali w Monachium potrafi pokonać każdego w Eurolidze (co udowodnił w ostatnim H2H). Kurs 1.50 na wyjeździe jest nieopłacalny.",
+  "reason": "Typ na Panathinaikos wykazuje ujemne EV (-0.081), a Bayern wygrał ostatnie starcie z Grekami i jest groźny u siebie w Eurolidze.",
   "risks": [
-   "Ujemne EV (-8.1%)",
-   "Bayern wygrał ostatni mecz bezpośredni u siebie",
-   "Porażka Panathinaikosu w ostatniej kolejce euroligowej"
+   "Ujemna wartość oczekiwana (EV)",
+   "Bayern wygrał ostatni mecz H2H w 2026 roku",
+   "Porażka Panathinaikosu w ostatniej kolejce Euroligi"
   ],
   "match": "Bayern vs Panathinaikos",
   "pick": "Panathinaikos",
