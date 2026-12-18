@@ -3372,7 +3372,7 @@
   "aiSummarySig": "2026-12-18T16:56:15.088517+00:00|False"
  },
  "basketball|Minas|Mogi": {
-  "checkedAt": "2026-12-18T16:56:15.088517+00:00",
+  "checkedAt": "2026-12-18T21:09:28.632686+00:00",
   "source": "llm",
   "confirmed": false,
   "side": "home",
@@ -3380,24 +3380,24 @@
   "away": [
    {
     "name": "Dikembe André",
-    "importance": "key",
+    "importance": "star",
     "status": "out",
-    "reason": "muscle injury in left adductor of thigh"
+    "reason": "lesão muscular no adutor da coxa esquerda"
    }
   ],
   "sources": [
+   "https://www.canalestado.com.br/noticia/mogi-basquete-enfrenta-cruzeiro-e-minas-storm-em-minas-gerais-d78b7864",
    "https://www.odiariodemogi.net.br/esportes/mogi-basquete-vai-a-minas-gerais-para-duas-partidas-pelo-nbb-nesta-semana/",
-   "https://www.flashscore.com/match/basketball/minas-pSzay44H/mogi-AVKTsfyF/summary/lineups/",
-   "https://basketora.app/brazil-nbb/minas-vs-mogi/lineups",
-   "https://www.cbb.com.br/pre-partida/as-518871?s=n",
-   "https://lnb.com.br/partidas/nbb-2026-2027-minas-x-mogi-basquete-18122026-1900/"
+   "https://fofoqueimogi.com.br/2026/12/15/mogi-basquete-encara-cruzeiro-e-minas-em-rodada-dupla-fora-de-casa-pelo-nbb/mogidascruzes/",
+   "https://noticiasdemogi.com.br/mogi-basquete-enfrenta-cruzeiro-e-minas-fora-de-casa-nesta-semana-pelo-nbb/",
+   "https://minastenisclube.com.br/noticias/pelo-nbb-caixa-minas-recebe-mogi-na-arena-puc-minas/"
   ],
   "lineup": null,
   "board": "ok",
   "top_block": false,
-  "netStars": 0,
+  "netStars": -1,
   "netKey": -1,
-  "llmAt": "2026-12-18T16:56:15.088517+00:00",
+  "llmAt": "2026-12-18T21:09:28.632686+00:00",
   "sport": "basketball",
   "eventId": 17012402,
   "teams": {
@@ -3460,18 +3460,29 @@
   },
   "signals": [],
   "status": "no_key_absence",
-  "aiSummary": "Mogi will be without key player Dikembe André due to a muscle injury, while Minas reports no absences. This situation strengthens the case for our pick.",
-  "aiSummarySig": "2026-12-18T16:56:15.088517+00:00|False"
+  "aiSummary": "Mogi's star player Dikembe André is out with a muscle injury, while Minas has no reported absences. This absence weakens the away team, strengthening our pick for Minas.",
+  "aiSummarySig": "2026-12-18T21:09:28.632686+00:00|False"
  },
  "basketball|Franca|Unifacisa": {
-  "checkedAt": "2026-12-18T16:56:15.088517+00:00",
-  "source": null,
+  "checkedAt": "2026-12-18T21:09:28.632686+00:00",
+  "source": "llm",
   "confirmed": false,
   "side": "home",
+  "home": [],
+  "away": [],
+  "sources": [
+   "https://ge.globo.com/sp/ribeirao-preto-e-regiao/basquete/nbb/noticia/2026/12/18/helinho-celebra-elenco-completo-no-franca-para-duelo-direto-no-g-4-do-nbb-contra-unifacisa.ghtml",
+   "https://ge.globo.com/sp/tem-esporte/basquete/nbb/noticia/2026/12/16/unifacisa-vence-bauru-basket-e-chega-a-setima-vitoria-seguida-no-nbb.ghtml",
+   "https://betbrothers.ai/basketball/match/franca-vs-unifacisa",
+   "https://www.jornaldafranca.com.br/sesi-franca-esta-pronto-para-duelo-direto-contra-o-unifacisa-no-pedrocao/",
+   "https://basketora.app/brazil-nbb/franca-vs-unifacisa/lineups"
+  ],
+  "lineup": null,
   "board": "ok",
   "top_block": false,
-  "unknown": true,
-  "llmAt": "2026-12-18T16:56:15.088517+00:00",
+  "netStars": 0,
+  "netKey": 0,
+  "llmAt": "2026-12-18T21:09:28.632686+00:00",
   "sport": "basketball",
   "eventId": 17012404,
   "teams": {
@@ -3533,9 +3544,9 @@
    }
   },
   "signals": [],
-  "status": "unknown",
+  "status": "no_key_absence",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-18T16:56:15.088517+00:00|False"
+  "aiSummarySig": "2026-12-18T21:09:28.632686+00:00|False"
  },
  "football|Al Hamriyah|Emirates Club": {
   "checkedAt": "2026-12-18T11:16:41.875731+00:00",
@@ -8052,7 +8063,9 @@
     "kind": "lineups_ok"
    }
   ],
-  "status": "lineups_ok"
+  "status": "lineups_ok",
+  "aiSummary": "Both teams have a star player on the bench, so the absences are minimal. This does not weaken our pick for Raith Rovers.",
+  "aiSummarySig": "2026-12-18T18:47:48.943983+00:00|True"
  },
  "football|Airbus UK|Llandudno": {
   "checkedAt": "2026-12-18T18:47:48.943983+00:00",
@@ -19891,7 +19904,9 @@
     "kind": "lineups_ok"
    }
   ],
-  "status": "lineups_ok"
+  "status": "lineups_ok",
+  "aiSummary": "Scafatese has no reported absences, while FC Savoia is missing star player G. Patrignani, who is confirmed to be on the bench.",
+  "aiSummarySig": "2026-12-18T19:39:16.572102+00:00|True"
  },
  "football|Gzira|Victoria Wanderers": {
   "checkedAt": "2026-12-18T11:16:41.875731+00:00",
@@ -22243,19 +22258,30 @@
   "aiSummarySig": "2026-12-18T11:16:41.875731+00:00|False"
  },
  "tennis|Matsuoka H.|Moriya H.": {
-  "checkedAt": "2026-12-18T16:56:15.088517+00:00",
-  "source": null,
+  "checkedAt": "2026-12-18T21:09:28.632686+00:00",
+  "source": "llm",
   "confirmed": false,
   "side": "home",
+  "home": [],
+  "away": [],
+  "sources": [
+   "https://theoddsboard.com/picks/hayato-matsuoka-vs-hiroki-moriya-dec-17-2026/",
+   "https://www.atptour.com/es/scores/current-challenger/nonthaburi/2939/daily-schedule",
+   "https://results.tennisdata.com/en/results/9aee169b-ee02-410c-aa30-9c1be0388ae3",
+   "https://livescore.tennis365.com/Thailand-Challenger-Nonthaburi-4-Matsuoka,-Hayato-vs-Moriya,Hiroki-3406814",
+   "https://www.xscores.com/tennis/match/hayato-matsuoka-vs-hiroki-moriya/18-12-2026/3038642"
+  ],
+  "lineup": null,
   "board": "ok",
   "top_block": false,
-  "unknown": true,
-  "llmAt": "2026-12-18T16:56:15.088517+00:00",
+  "netStars": 0,
+  "netKey": 0,
+  "llmAt": "2026-12-18T21:09:28.632686+00:00",
   "sport": "tennis",
   "signals": [],
-  "status": "unknown",
+  "status": "no_key_absence",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-18T16:56:15.088517+00:00|False"
+  "aiSummarySig": "2026-12-18T21:09:28.632686+00:00|False"
  },
  "tennis|Roca Batalla O.|Ribeiro E.": {
   "checkedAt": "2026-12-18T16:56:15.088517+00:00",
@@ -22273,19 +22299,19 @@
   "aiSummarySig": "2026-12-18T16:56:15.088517+00:00|False"
  },
  "tennis|Covato M.|Dickerson R.": {
-  "checkedAt": "2026-12-18T19:39:16.572102+00:00",
+  "checkedAt": "2026-12-18T21:09:28.632686+00:00",
   "source": null,
   "confirmed": false,
   "side": "home",
   "board": "ok",
   "top_block": false,
   "unknown": true,
-  "llmAt": "2026-12-18T16:56:15.088517+00:00",
+  "llmAt": "2026-12-18T21:09:28.632686+00:00",
   "sport": "tennis",
   "signals": [],
   "status": "unknown",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-18T19:39:16.572102+00:00|False"
+  "aiSummarySig": "2026-12-18T21:09:28.632686+00:00|False"
  },
  "tennis|Gachow I.|Ahouda W.": {
   "checkedAt": "2026-12-18T11:16:41.875731+00:00",
@@ -22303,49 +22329,49 @@
   "aiSummarySig": "2026-12-18T11:16:41.875731+00:00|False"
  },
  "tennis|Maduzzi G.|Efremova K.": {
-  "checkedAt": "2026-12-18T16:56:15.088517+00:00",
+  "checkedAt": "2026-12-18T21:09:28.632686+00:00",
   "source": null,
   "confirmed": false,
   "side": "home",
   "board": "ok",
   "top_block": false,
   "unknown": true,
-  "llmAt": "2026-12-18T16:56:15.088517+00:00",
+  "llmAt": "2026-12-18T21:09:28.632686+00:00",
   "sport": "tennis",
   "signals": [],
   "status": "unknown",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-18T16:56:15.088517+00:00|False"
+  "aiSummarySig": "2026-12-18T21:09:28.632686+00:00|False"
  },
  "tennis|Hou Y.|Ito A.": {
-  "checkedAt": "2026-12-18T16:56:15.088517+00:00",
+  "checkedAt": "2026-12-18T21:09:28.632686+00:00",
   "source": null,
   "confirmed": false,
   "side": "away",
   "board": "ok",
   "top_block": false,
   "unknown": true,
-  "llmAt": "2026-12-18T16:56:15.088517+00:00",
+  "llmAt": "2026-12-18T21:09:28.632686+00:00",
   "sport": "tennis",
   "signals": [],
   "status": "unknown",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-18T16:56:15.088517+00:00|False"
+  "aiSummarySig": "2026-12-18T21:09:28.632686+00:00|False"
  },
  "tennis|Yodpetch K.|Wang J.": {
-  "checkedAt": "2026-12-18T16:56:15.088517+00:00",
+  "checkedAt": "2026-12-18T21:09:28.632686+00:00",
   "source": null,
   "confirmed": false,
   "side": "away",
   "board": "ok",
   "top_block": false,
   "unknown": true,
-  "llmAt": "2026-12-18T16:56:15.088517+00:00",
+  "llmAt": "2026-12-18T21:09:28.632686+00:00",
   "sport": "tennis",
   "signals": [],
   "status": "unknown",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-18T16:56:15.088517+00:00|False"
+  "aiSummarySig": "2026-12-18T21:09:28.632686+00:00|False"
  },
  "tennis|Bayern Monachium|Werder Brema": {
   "checkedAt": "2026-12-18T19:39:16.572102+00:00",
@@ -22378,19 +22404,19 @@
   "aiSummarySig": "2026-12-18T11:16:41.875731+00:00|False"
  },
  "tennis|Aikawa M.|Shao Y.": {
-  "checkedAt": "2026-12-18T16:56:15.088517+00:00",
+  "checkedAt": "2026-12-18T21:09:28.632686+00:00",
   "source": null,
   "confirmed": false,
   "side": "away",
   "board": "ok",
   "top_block": false,
   "unknown": true,
-  "llmAt": "2026-12-18T16:56:15.088517+00:00",
+  "llmAt": "2026-12-18T21:09:28.632686+00:00",
   "sport": "tennis",
   "signals": [],
   "status": "unknown",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-18T16:56:15.088517+00:00|False"
+  "aiSummarySig": "2026-12-18T21:09:28.632686+00:00|False"
  },
  "tennis|Garland J.|Ponchet J.": {
   "checkedAt": "2026-12-18T11:16:41.875731+00:00",
@@ -22468,19 +22494,19 @@
   "aiSummarySig": "2026-12-18T11:16:41.875731+00:00|False"
  },
  "tennis|McLeod A.|Arcon A.": {
-  "checkedAt": "2026-12-18T16:56:15.088517+00:00",
+  "checkedAt": "2026-12-18T21:09:28.632686+00:00",
   "source": null,
   "confirmed": false,
   "side": "away",
   "board": "ok",
   "top_block": false,
   "unknown": true,
-  "llmAt": "2026-12-18T16:56:15.088517+00:00",
+  "llmAt": "2026-12-18T21:09:28.632686+00:00",
   "sport": "tennis",
   "signals": [],
   "status": "unknown",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-18T16:56:15.088517+00:00|False"
+  "aiSummarySig": "2026-12-18T21:09:28.632686+00:00|False"
  },
  "tennis|Guillen Meza A.|Rodriguez Taverna S.": {
   "checkedAt": "2026-12-18T11:16:41.875731+00:00",
@@ -22624,34 +22650,34 @@
   "status": "unknown"
  },
  "table_tennis|Volkov Y.|Zaika B.": {
-  "checkedAt": "2026-12-18T16:56:15.088517+00:00",
+  "checkedAt": "2026-12-18T21:09:28.632686+00:00",
   "source": null,
   "confirmed": false,
   "side": "home",
   "board": "ok",
   "top_block": false,
   "unknown": true,
-  "llmAt": "2026-12-18T16:56:15.088517+00:00",
+  "llmAt": "2026-12-18T21:09:28.632686+00:00",
   "sport": "table_tennis",
   "signals": [],
   "status": "unknown",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-18T16:56:15.088517+00:00|False"
+  "aiSummarySig": "2026-12-18T21:09:28.632686+00:00|False"
  },
  "table_tennis|Stetsenko M.|Vasil Smyk": {
-  "checkedAt": "2026-12-18T16:56:15.088517+00:00",
+  "checkedAt": "2026-12-18T21:09:28.632686+00:00",
   "source": null,
   "confirmed": false,
   "side": "home",
   "board": "ok",
   "top_block": false,
   "unknown": true,
-  "llmAt": "2026-12-18T16:56:15.088517+00:00",
+  "llmAt": "2026-12-18T21:09:28.632686+00:00",
   "sport": "table_tennis",
   "signals": [],
   "status": "unknown",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-18T16:56:15.088517+00:00|False"
+  "aiSummarySig": "2026-12-18T21:09:28.632686+00:00|False"
  },
  "basketball|A Coruna|Real Madryt": {
   "checkedAt": "2026-12-18T17:10:44.473861+00:00",
@@ -22669,14 +22695,25 @@
   "aiSummarySig": "2026-12-18T17:10:44.473861+00:00|False"
  },
  "basketball|Instituto de Cordoba|Platense": {
-  "checkedAt": "2026-12-18T19:39:16.572102+00:00",
-  "source": null,
+  "checkedAt": "2026-12-18T21:09:28.632686+00:00",
+  "source": "llm",
   "confirmed": false,
   "side": "home",
+  "home": [],
+  "away": [],
+  "sources": [
+   "https://canalshowsport.com.ar/lnb-instituto-se-presenta-en-el-angel-sandrin-para-jugar-ante-platense/",
+   "https://www.lavoz.com.ar/deportes/instituto-juega-viernes-platense-quiere-extender-racha-ganadora-hora-tv_0_fUD6uarzpW.html",
+   "https://www.sportsgambler.com/betting-tips/basketball/instituto-cordoba-vs-platense-prediction-odds-2026-12-18/",
+   "https://www.cadena3.com/noticia/deportes/instituto-recibe-a-platense-en-alta-cordoba-y-busca-seguir-de-cerca-a-quimsa_622907",
+   "https://www.flashscore.com/match/basketball/ca-platense-SIolf8Y3/instituto-de-cordoba-rJPlbMMq/?mid=hK7nZON0"
+  ],
+  "lineup": null,
   "board": "ok",
   "top_block": false,
-  "unknown": true,
-  "llmAt": "2026-12-18T16:56:15.088517+00:00",
+  "netStars": 0,
+  "netKey": 0,
+  "llmAt": "2026-12-18T21:09:28.632686+00:00",
   "sport": "basketball",
   "eventId": 17388325,
   "teams": {
@@ -22738,9 +22775,9 @@
    }
   },
   "signals": [],
-  "status": "unknown",
+  "status": "no_key_absence",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-18T19:39:16.572102+00:00|False"
+  "aiSummarySig": "2026-12-18T21:09:28.632686+00:00|False"
  },
  "basketball|UAB|Middle Tenn. St.": {
   "checkedAt": "2026-12-18T16:56:15.088517+00:00",
@@ -22939,14 +22976,25 @@
   "aiSummarySig": "2026-12-18T16:56:15.088517+00:00|False"
  },
  "basketball|Brasilia|Pinheiros": {
-  "checkedAt": "2026-12-18T19:39:16.572102+00:00",
-  "source": null,
+  "checkedAt": "2026-12-18T21:09:28.632686+00:00",
+  "source": "llm",
   "confirmed": false,
   "side": "away",
+  "home": [],
+  "away": [],
+  "sources": [
+   "https://basketora.app/brazil-nbb/brasilia-vs-pinheiros/lineups",
+   "https://www.portalpinheiros.com.br/noticias/esportes/basquete/brasilia-x-pinheiros-nbb-dezembro-2026/",
+   "https://www.flashscore.com/match/basketball/brasilia-23ofxpkB/pinheiros-KfOswQZ4/summary/lineups/",
+   "https://basketballpredicts.com/en/game/518874/",
+   "https://betbrothers.ai/basketball/match/brasilia-vs-pinheiros"
+  ],
+  "lineup": null,
   "board": "ok",
   "top_block": false,
-  "unknown": true,
-  "llmAt": "2026-12-18T16:56:15.088517+00:00",
+  "netStars": 0,
+  "netKey": 0,
+  "llmAt": "2026-12-18T21:09:28.632686+00:00",
   "sport": "basketball",
   "eventId": 17012405,
   "teams": {
@@ -23008,9 +23056,9 @@
    }
   },
   "signals": [],
-  "status": "unknown",
+  "status": "no_key_absence",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-18T19:39:16.572102+00:00|False"
+  "aiSummarySig": "2026-12-18T21:09:28.632686+00:00|False"
  },
  "football|A Coruna|Real Madryt": {
   "checkedAt": "2026-12-18T17:10:44.473861+00:00",
@@ -23907,19 +23955,30 @@
   "aiSummarySig": "2026-12-18T17:10:44.473861+00:00|False"
  },
  "tennis|Naito Y.|Lu J.": {
-  "checkedAt": "2026-12-18T16:56:15.088517+00:00",
-  "source": null,
+  "checkedAt": "2026-12-18T21:09:28.632686+00:00",
+  "source": "llm",
   "confirmed": false,
   "side": "home",
+  "home": [],
+  "away": [],
+  "sources": [
+   "https://scores24.live/pl/tennis/m-18-12-2026-y-naito-j-lu",
+   "https://tenisradar.cz/en/match/2026-12-18-yuki-naito-jia-jing-lu/",
+   "https://kalshi.com/markets/kxitfwmatch/naito-vs-lu/kxitfwmatch-26dec18nailux",
+   "https://www.live-result.com/tennis/matches/match580254_Yuki_Naito-Jia-Jing_Lu-online",
+   "https://www.oddsator.com/tennis/world/eves-open-2026/jia-jing-lu-vs-yuki-naito-2026-12-18"
+  ],
+  "lineup": null,
   "board": "ok",
   "top_block": false,
-  "unknown": true,
-  "llmAt": "2026-12-18T16:56:15.088517+00:00",
+  "netStars": 0,
+  "netKey": 0,
+  "llmAt": "2026-12-18T21:09:28.632686+00:00",
   "sport": "tennis",
   "signals": [],
-  "status": "unknown",
+  "status": "no_key_absence",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-18T16:56:15.088517+00:00|False"
+  "aiSummarySig": "2026-12-18T21:09:28.632686+00:00|False"
  },
  "tennis|A Coruna|Real Madryt": {
   "checkedAt": "2026-12-18T19:39:16.572102+00:00",
@@ -24788,7 +24847,7 @@
   },
   "aiSummary": "No confirmed team news yet",
   "aiSummarySig": "2026-12-18T18:47:48.943983+00:00|False",
-  "lastFailAt": "2026-12-18T19:39:16.572102+00:00",
+  "lastFailAt": "2026-12-18T21:09:28.632686+00:00",
   "signals": [],
   "status": "no_key_absence"
  },
