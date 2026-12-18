@@ -18,8 +18,8 @@
       "country": "",
       "sport": "handball",
       "matchUrl": "https://www.livesport.com/pl/mecz/pilka-reczna/granollers-f7aaGVoN/torrelavega-AmUsJnvn/?mid=00cOxNSg",
-      "qualifies": false,
-      "channelQualifies": false,
+      "qualifies": true,
+      "channelQualifies": true,
       "channelSkipReasons": [
         "base_qualification_failed",
         "match_already_started"
@@ -62,7 +62,7 @@
         "W",
         "W"
       ],
-      "formAdvantage": false,
+      "formAdvantage": true,
       "earlySeason": false,
       "seasonFormConflict": false,
       "form": {
@@ -178,21 +178,76 @@
       },
       "category": null,
       "nationalFriendly": false,
-      "odds": null,
+      "odds": {
+        "home": 1.78,
+        "draw": 8.5,
+        "away": 2.3,
+        "bookmaker": "Pinnacle"
+      },
       "forebet": null,
-      "sofascore": null,
-      "sofascoreFound": null,
+      "sofascore": {
+        "home": 82,
+        "draw": 5,
+        "away": 13,
+        "votes": 242
+      },
+      "sofascoreFound": true,
       "sofascoreSkipReason": null,
       "focusTeam": "away",
-      "scoring": null,
+      "scoring": {
+        "pick": "2",
+        "prob": 44.5,
+        "ev": 0.023,
+        "edge": 1.0,
+        "kelly": 0.4,
+        "confidence": 31.0,
+        "dataQuality": 0.82
+      },
       "tennis": null,
       "baseball": null,
       "confidence": 0,
-      "value_bet": false,
-      "dataQuality": null,
-      "availability": null,
-      "explanation": null,
-      "predictionGrade": null
+      "value_bet": true,
+      "dataQuality": {
+        "sources_available": 3,
+        "quality_score": 0.85,
+        "h2h_available": true,
+        "h2h_neutral": false,
+        "forebet_available": false,
+        "sofascore_available": true,
+        "gemini_available": true,
+        "odds_available": true,
+        "form_available": true,
+        "h2h_count": 5,
+        "consensus_strength": "none",
+        "market_model_gap": 1.022,
+        "skip_reason": null
+      },
+      "availability": {
+        "home_days_since_last": null,
+        "away_days_since_last": null,
+        "home_matches_last_7d": 5,
+        "away_matches_last_7d": 5,
+        "home_retirement_flag": false,
+        "away_retirement_flag": false,
+        "schedule_density_home": "normal",
+        "schedule_density_away": "normal",
+        "fatigue_risk": "high",
+        "availability_impact": 0.0
+      },
+      "explanation": {
+        "primary_factors": [
+          "Form advantage confirmed"
+        ],
+        "risk_factors": [
+          "Fatigue risk: high",
+          "Sources disagree on prediction"
+        ],
+        "data_quality_note": "3/4 sources available (quality: 85%)",
+        "availability_note": "",
+        "expected_edge": 1.0,
+        "consensus_note": "none (0 sources agree)"
+      },
+      "predictionGrade": "D"
     },
     {
       "id": -3675729474614632747,
@@ -2674,10 +2729,10 @@
       },
       "forebet": null,
       "sofascore": {
-        "home": 50,
+        "home": 33,
         "draw": null,
-        "away": 50,
-        "votes": 2
+        "away": 67,
+        "votes": 3
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
@@ -4282,10 +4337,10 @@
         "awayProb": null
       },
       "sofascore": {
-        "home": 10,
+        "home": 11,
         "draw": 1,
-        "away": 89,
-        "votes": 83
+        "away": 88,
+        "votes": 84
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
@@ -5405,11 +5460,15 @@
           "L",
           "L"
         ],
-        "awayCup": null,
+        "awayCup": [
+          "L"
+        ],
         "homeCupCompetitions": [
           "Liga Europejska EHF (Europa)"
         ],
-        "awayCupCompetitions": null,
+        "awayCupCompetitions": [
+          "Coupe de France (Francja)"
+        ],
         "homeCompetitions": [
           "Starligue (Francja)",
           "Liga Europejska EHF (Europa)"
@@ -5470,7 +5529,7 @@
         "home": 7,
         "draw": 3,
         "away": 90,
-        "votes": 376
+        "votes": 383
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
@@ -5541,7 +5600,7 @@
       "country": "",
       "sport": "handball",
       "matchUrl": "https://www.livesport.com/pl/mecz/pilka-reczna/nantes-UilkyNKm/toulouse-rcueYjW3/?mid=EsI6lI8m",
-      "qualifies": false,
+      "qualifies": true,
       "channelQualifies": false,
       "channelSkipReasons": [
         "base_qualification_failed",
@@ -5585,7 +5644,7 @@
         "L",
         "W"
       ],
-      "formAdvantage": false,
+      "formAdvantage": true,
       "earlySeason": false,
       "seasonFormConflict": false,
       "form": {
@@ -5645,10 +5704,18 @@
           "L",
           "W"
         ],
-        "homeCup": null,
-        "awayCup": null,
-        "homeCupCompetitions": null,
-        "awayCupCompetitions": null,
+        "homeCup": [
+          "L"
+        ],
+        "awayCup": [
+          "W"
+        ],
+        "homeCupCompetitions": [
+          "Coupe de France (Francja)"
+        ],
+        "awayCupCompetitions": [
+          "Coupe de France (Francja)"
+        ],
         "homeCompetitions": [
           "Starligue (Francja)"
         ],
@@ -5687,21 +5754,77 @@
       },
       "category": null,
       "nationalFriendly": false,
-      "odds": null,
+      "odds": {
+        "home": 3.6,
+        "draw": 10.0,
+        "away": 1.35,
+        "bookmaker": "Pinnacle"
+      },
       "forebet": null,
-      "sofascore": null,
-      "sofascoreFound": null,
+      "sofascore": {
+        "home": 9,
+        "draw": 3,
+        "away": 88,
+        "votes": 411
+      },
+      "sofascoreFound": true,
       "sofascoreSkipReason": null,
       "focusTeam": "away",
-      "scoring": null,
+      "scoring": {
+        "pick": "2",
+        "prob": 81.9,
+        "ev": 0.105,
+        "edge": 7.8,
+        "kelly": 5.0,
+        "confidence": 68.0,
+        "dataQuality": 0.82
+      },
       "tennis": null,
       "baseball": null,
       "confidence": 0,
-      "value_bet": false,
-      "dataQuality": null,
-      "availability": null,
-      "explanation": null,
-      "predictionGrade": null
+      "value_bet": true,
+      "dataQuality": {
+        "sources_available": 3,
+        "quality_score": 0.85,
+        "h2h_available": true,
+        "h2h_neutral": false,
+        "forebet_available": false,
+        "sofascore_available": true,
+        "gemini_available": true,
+        "odds_available": true,
+        "form_available": true,
+        "h2h_count": 5,
+        "consensus_strength": "moderate",
+        "market_model_gap": 7.826,
+        "skip_reason": null
+      },
+      "availability": {
+        "home_days_since_last": null,
+        "away_days_since_last": null,
+        "home_matches_last_7d": 5,
+        "away_matches_last_7d": 5,
+        "home_retirement_flag": false,
+        "away_retirement_flag": false,
+        "schedule_density_home": "normal",
+        "schedule_density_away": "normal",
+        "fatigue_risk": "high",
+        "availability_impact": 0.0
+      },
+      "explanation": {
+        "primary_factors": [
+          "Model probability: 82%",
+          "Positive expected value: 0.10",
+          "Source consensus: moderate (2/3)"
+        ],
+        "risk_factors": [
+          "Fatigue risk: high"
+        ],
+        "data_quality_note": "3/4 sources available (quality: 85%)",
+        "availability_note": "",
+        "expected_edge": 7.8,
+        "consensus_note": "moderate (2 sources agree)"
+      },
+      "predictionGrade": "B"
     },
     {
       "id": 8307902929512840898,
@@ -7112,7 +7235,9 @@
         "W",
         "W"
       ],
-      "homeFormHome": [],
+      "homeFormHome": [
+        "L"
+      ],
       "awayFormAway": [
         "W",
         "W",
@@ -7134,7 +7259,9 @@
           "W",
           "W"
         ],
-        "homeAtHome": [],
+        "homeAtHome": [
+          "L"
+        ],
         "awayAtAway": [
           "W",
           "W",
@@ -7152,7 +7279,9 @@
           "W",
           "W"
         ],
-        "homeAtHomeClean": null,
+        "homeAtHomeClean": [
+          "L"
+        ],
         "awayAtAwayClean": [
           "W",
           "W",
@@ -7184,7 +7313,9 @@
           "Doprastav liga Women (Europa)",
           "Puchar EHF Kobiety (Europa)"
         ],
-        "homeSeason": null,
+        "homeSeason": [
+          "L"
+        ],
         "awaySeason": [
           "W",
           "W",
@@ -7192,7 +7323,9 @@
           "W",
           "W"
         ],
-        "homeAtHomeSeason": null,
+        "homeAtHomeSeason": [
+          "L"
+        ],
         "awayAtAwaySeason": [
           "W",
           "W",
@@ -8296,7 +8429,16 @@
       "category": null,
       "nationalFriendly": false,
       "odds": null,
-      "forebet": null,
+      "forebet": {
+        "prediction": "2",
+        "probability": 75.0,
+        "exactScore": "21-41",
+        "overUnder": null,
+        "btts": null,
+        "homeProb": null,
+        "drawProb": null,
+        "awayProb": null
+      },
       "sofascore": {
         "home": 23,
         "draw": null,
@@ -8535,10 +8677,10 @@
         "awayProb": null
       },
       "sofascore": {
-        "home": 10,
+        "home": 8,
         "draw": null,
-        "away": 90,
-        "votes": 31
+        "away": 92,
+        "votes": 40
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
@@ -8772,10 +8914,10 @@
         "awayProb": null
       },
       "sofascore": {
-        "home": 8,
+        "home": 7,
         "draw": null,
-        "away": 92,
-        "votes": 37
+        "away": 93,
+        "votes": 43
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
@@ -9012,10 +9154,10 @@
         "awayProb": null
       },
       "sofascore": {
-        "home": 27,
+        "home": 31,
         "draw": null,
-        "away": 73,
-        "votes": 11
+        "away": 69,
+        "votes": 13
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
@@ -10563,10 +10705,10 @@
         "awayProb": null
       },
       "sofascore": {
-        "home": 12,
+        "home": 11,
         "draw": 1,
-        "away": 87,
-        "votes": 117
+        "away": 88,
+        "votes": 128
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
@@ -12330,7 +12472,7 @@
         "home": 6,
         "draw": 4,
         "away": 89,
-        "votes": 27283
+        "votes": 28637
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
