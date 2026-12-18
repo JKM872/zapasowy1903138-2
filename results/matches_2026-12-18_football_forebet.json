@@ -2,7 +2,7 @@
   "date": "2026-12-18",
   "sport": "football",
   "source": "forebet",
-  "generatedAt": "2026-12-18T16:50:38.366536+00:00",
+  "generatedAt": "2026-12-18T22:14:43.634832+00:00",
   "matches": [
     {
       "homeTeam": "Merreikh Khashm el Girba",
@@ -9601,9 +9601,9 @@
         }
       },
       "ai": {
-        "prediction": null,
-        "confidence": null,
-        "recommendation": null,
+        "prediction": "Based on the available data, this match appears to be closely contested, with both teams showing similar performance levels. Norwich U23s have a 4/5 win record against Ipswich U23s, indicating a strong head-to-head record. However, Ipswich U23s have been improving in recent matches, with a 6/3 win-loss record, suggesting they are a strong contender. The odds suggest a high level of uncertainty, which aligns with the close nature of these teams' performances.",
+        "confidence": 70,
+        "recommendation": "MEDIUM",
         "reasoning": null
       },
       "scoring": {
@@ -9621,13 +9621,13 @@
       },
       "predictionGrade": "C",
       "dataQuality": {
-        "sources_available": 2,
-        "quality_score": 0.9,
+        "sources_available": 3,
+        "quality_score": 1.0,
         "h2h_available": false,
         "h2h_neutral": true,
         "forebet_available": true,
         "sofascore_available": true,
-        "gemini_available": false,
+        "gemini_available": true,
         "odds_available": true,
         "form_available": true,
         "h2h_count": 0,
@@ -15647,13 +15647,14 @@
       },
       "form": {
         "home": [
+          "W",
           "L",
           "L",
           "W",
-          "L",
-          "W"
+          "L"
         ],
         "away": [
+          "L",
           "L"
         ],
         "homeAtHome": [],
@@ -15674,13 +15675,14 @@
         "homeSeasonStart": null,
         "awaySeasonStart": null,
         "homeClean": [
+          "W",
           "L",
           "L",
           "W",
-          "L",
-          "W"
+          "L"
         ],
         "awayClean": [
+          "L",
           "L"
         ],
         "homeAtHomeClean": [],
@@ -38653,65 +38655,65 @@
       "earlySeason": false,
       "seasonFormConflict": false,
       "staleModel": false,
-      "marketGapPp": 7.3,
+      "marketGapPp": 10.8,
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 1740,
-        "homeProb": 67,
-        "awayProb": 13,
+        "votes": 2421,
+        "homeProb": 68,
+        "awayProb": 12,
         "url": "https://www.sofascore.com/football/match/16599897",
         "orientation": "direct",
         "unavailable": false,
         "skipReason": null
       },
       "odds": {
-        "home": 2.1,
-        "draw": 3.0,
-        "away": 3.0,
+        "home": 2.3,
+        "draw": 2.8,
+        "away": 2.9,
         "source": "pinnacle",
         "bookmaker": "Pinnacle",
         "note": null,
         "forebet": {
-          "home": 115.0,
-          "draw": 210.0,
-          "away": 210.0
+          "home": 2.15,
+          "draw": 3.1,
+          "away": 3.1
         }
       },
       "ai": {
-        "prediction": null,
-        "confidence": null,
-        "recommendation": null,
-        "reasoning": null
+        "prediction": "Ibiza-Eivissa will edge Real Murcia at home, leveraging their superior home form and the bookmakers’ 2.3 odds.",
+        "confidence": 70,
+        "recommendation": "SKIP",
+        "reasoning": "The head‑to‑head record shows Real Murcia winning 4 of the last 5 encounters, yet the home win rate is only 20%, indicating Ibiza’s home advantage is not historically dominant. Ibiza’s home form is strong at 6.7/10 compared to Real’s away form of 6.0/10, and their overall recent form (6.0/10 vs 4.0/"
       },
       "scoring": {
         "pick": "1",
-        "prob": 64.6,
-        "ev": 0.356,
-        "edge": 16.9,
+        "prob": 64.2,
+        "ev": 0.477,
+        "edge": 20.7,
         "sources": 5,
         "components": {
           "forebet": 0.49,
           "h2h": 1.0,
           "form": 0.6,
-          "sofascore": 0.67,
-          "odds": 0.476
+          "sofascore": 0.68,
+          "odds": 0.435
         }
       },
-      "predictionGrade": "B",
+      "predictionGrade": "A",
       "dataQuality": {
-        "sources_available": 3,
-        "quality_score": 0.9,
+        "sources_available": 4,
+        "quality_score": 1.0,
         "h2h_available": true,
         "h2h_neutral": false,
         "forebet_available": true,
         "sofascore_available": true,
-        "gemini_available": false,
+        "gemini_available": true,
         "odds_available": true,
         "form_available": true,
         "h2h_count": 2,
         "consensus_strength": "moderate",
-        "market_model_gap": 16.981,
+        "market_model_gap": 20.722,
         "skip_reason": null
       },
       "sidesReversed": false,
@@ -38874,7 +38876,8 @@
       "channelQualifies": false,
       "emailQualifies": false,
       "skipReasons": [
-        "kurs_faworyta_4.30>1.68"
+        "kurs_ponizej_progu",
+        "kurs_faworyta_6.10>1.41"
       ],
       "forebet": {
         "prediction": "1",
@@ -38903,8 +38906,20 @@
         "line": "No previous meetings"
       },
       "form": {
-        "home": [],
-        "away": [],
+        "home": [
+          "L",
+          "L",
+          "L",
+          "W",
+          "L"
+        ],
+        "away": [
+          "L",
+          "D",
+          "W",
+          "L",
+          "W"
+        ],
         "homeAtHome": [],
         "awayAtAway": [],
         "homeDated": [],
@@ -38913,7 +38928,7 @@
         "homeSurface": null,
         "awaySurface": null,
         "surfaceIsProxy": null,
-        "source": null,
+        "source": "forebet",
         "homeSeason": null,
         "awaySeason": null,
         "homeAtHomeSeason": null,
@@ -38922,8 +38937,20 @@
         "awaySeasonMatches": null,
         "homeSeasonStart": null,
         "awaySeasonStart": null,
-        "homeClean": [],
-        "awayClean": [],
+        "homeClean": [
+          "L",
+          "L",
+          "L",
+          "W",
+          "L"
+        ],
+        "awayClean": [
+          "L",
+          "D",
+          "W",
+          "L",
+          "W"
+        ],
         "homeAtHomeClean": [],
         "awayAtAwayClean": [],
         "homeCup": [],
@@ -38940,7 +38967,7 @@
       "earlySeason": false,
       "seasonFormConflict": false,
       "staleModel": true,
-      "marketGapPp": 20.3,
+      "marketGapPp": 26.8,
       "predictionGradeRaw": null,
       "sofascore": {
         "found": null,
@@ -38953,16 +38980,16 @@
         "skipReason": null
       },
       "odds": {
-        "home": 4.3,
-        "draw": 4.1,
-        "away": 1.68,
+        "home": 6.1,
+        "draw": 4.9,
+        "away": 1.41,
         "source": "livesport_bulk",
         "bookmaker": "Livesport (bukm. 1149)",
         "note": null,
         "forebet": {
-          "home": 225.0,
-          "draw": 280.0,
-          "away": 120.0
+          "home": 3.8,
+          "draw": 4.2,
+          "away": 1.61
         }
       },
       "ai": {
@@ -38973,26 +39000,27 @@
       },
       "scoring": {
         "pick": "1",
-        "prob": 37.1,
-        "ev": 0.596,
-        "edge": 13.9,
-        "sources": 2,
+        "prob": 35.7,
+        "ev": 1.178,
+        "edge": 19.3,
+        "sources": 3,
         "components": {
           "forebet": 0.42,
-          "odds": 0.233
+          "odds": 0.164,
+          "form": 0.367
         }
       },
       "predictionGrade": "D",
       "dataQuality": {
         "sources_available": 1,
-        "quality_score": 0.65,
+        "quality_score": 0.75,
         "h2h_available": false,
         "h2h_neutral": true,
         "forebet_available": true,
         "sofascore_available": false,
         "gemini_available": false,
         "odds_available": true,
-        "form_available": false,
+        "form_available": true,
         "h2h_count": 0,
         "consensus_strength": "weak",
         "market_model_gap": 0.0,
@@ -39045,8 +39073,16 @@
         "line": "No previous meetings"
       },
       "form": {
-        "home": [],
-        "away": [],
+        "home": [
+          "W",
+          "D",
+          "L",
+          "L",
+          "W"
+        ],
+        "away": [
+          "W"
+        ],
         "homeAtHome": [],
         "awayAtAway": [],
         "homeDated": [],
@@ -39055,7 +39091,7 @@
         "homeSurface": null,
         "awaySurface": null,
         "surfaceIsProxy": null,
-        "source": null,
+        "source": "forebet",
         "homeSeason": null,
         "awaySeason": null,
         "homeAtHomeSeason": null,
@@ -39064,8 +39100,16 @@
         "awaySeasonMatches": null,
         "homeSeasonStart": null,
         "awaySeasonStart": null,
-        "homeClean": [],
-        "awayClean": [],
+        "homeClean": [
+          "W",
+          "D",
+          "L",
+          "L",
+          "W"
+        ],
+        "awayClean": [
+          "W"
+        ],
         "homeAtHomeClean": [],
         "awayAtAwayClean": [],
         "homeCup": [],
@@ -39102,9 +39146,9 @@
         "bookmaker": null,
         "note": "brak_kursow|sofascore_zle_dopasowanie",
         "forebet": {
-          "home": 120.0,
-          "draw": 280.0,
-          "away": 225.0
+          "home": 1.83,
+          "draw": 3.8,
+          "away": 3.25
         }
       },
       "ai": {
@@ -39115,25 +39159,26 @@
       },
       "scoring": {
         "pick": "2",
-        "prob": 43.0,
+        "prob": 54.7,
         "ev": null,
         "edge": null,
-        "sources": 1,
+        "sources": 2,
         "components": {
-          "forebet": 0.43
+          "forebet": 0.43,
+          "form": 0.767
         }
       },
       "predictionGrade": "F",
       "dataQuality": {
         "sources_available": 1,
-        "quality_score": 0.4,
+        "quality_score": 0.5,
         "h2h_available": false,
         "h2h_neutral": true,
         "forebet_available": true,
         "sofascore_available": false,
         "gemini_available": false,
         "odds_available": false,
-        "form_available": false,
+        "form_available": true,
         "h2h_count": 0,
         "consensus_strength": "none",
         "market_model_gap": null,
@@ -39352,8 +39397,20 @@
         "line": "No previous meetings"
       },
       "form": {
-        "home": [],
-        "away": [],
+        "home": [
+          "L",
+          "W",
+          "W",
+          "L",
+          "W"
+        ],
+        "away": [
+          "W",
+          "D",
+          "W",
+          "W",
+          "L"
+        ],
         "homeAtHome": [],
         "awayAtAway": [],
         "homeDated": [],
@@ -39362,7 +39419,7 @@
         "homeSurface": null,
         "awaySurface": null,
         "surfaceIsProxy": null,
-        "source": null,
+        "source": "forebet",
         "homeSeason": null,
         "awaySeason": null,
         "homeAtHomeSeason": null,
@@ -39371,8 +39428,20 @@
         "awaySeasonMatches": null,
         "homeSeasonStart": null,
         "awaySeasonStart": null,
-        "homeClean": [],
-        "awayClean": [],
+        "homeClean": [
+          "L",
+          "W",
+          "W",
+          "L",
+          "W"
+        ],
+        "awayClean": [
+          "W",
+          "D",
+          "W",
+          "W",
+          "L"
+        ],
         "homeAtHomeClean": [],
         "awayAtAwayClean": [],
         "homeCup": [],
@@ -39389,7 +39458,7 @@
       "earlySeason": false,
       "seasonFormConflict": false,
       "staleModel": false,
-      "marketGapPp": -11.1,
+      "marketGapPp": -12.8,
       "predictionGradeRaw": null,
       "sofascore": {
         "found": null,
@@ -39403,15 +39472,15 @@
       },
       "odds": {
         "home": 11.0,
-        "draw": 6.0,
-        "away": 1.22,
+        "draw": 6.8,
+        "away": 1.2,
         "source": "livesport_bulk",
         "bookmaker": "Livesport (bukm. 1149)",
         "note": null,
         "forebet": {
-          "home": 370.0,
-          "draw": 425.0,
-          "away": 650.0
+          "home": 1.22,
+          "draw": 5.75,
+          "away": 8.0
         }
       },
       "ai": {
@@ -39422,29 +39491,30 @@
       },
       "scoring": {
         "pick": "2",
-        "prob": 69.4,
-        "ev": -0.153,
-        "edge": -12.5,
-        "sources": 2,
+        "prob": 65.2,
+        "ev": -0.218,
+        "edge": -18.2,
+        "sources": 3,
         "components": {
           "forebet": 0.65,
-          "odds": 0.82
+          "odds": 0.833,
+          "form": 0.533
         }
       },
-      "predictionGrade": "C",
+      "predictionGrade": "B",
       "dataQuality": {
         "sources_available": 1,
-        "quality_score": 0.65,
+        "quality_score": 0.75,
         "h2h_available": false,
         "h2h_neutral": true,
         "forebet_available": true,
         "sofascore_available": false,
         "gemini_available": false,
         "odds_available": true,
-        "form_available": false,
+        "form_available": true,
         "h2h_count": 0,
         "consensus_strength": "none",
-        "market_model_gap": 60.309,
+        "market_model_gap": 56.109,
         "skip_reason": null
       },
       "sidesReversed": false,
@@ -39494,8 +39564,16 @@
         "line": "No previous meetings"
       },
       "form": {
-        "home": [],
-        "away": [],
+        "home": [
+          "W"
+        ],
+        "away": [
+          "W",
+          "D",
+          "L",
+          "L",
+          "W"
+        ],
         "homeAtHome": [],
         "awayAtAway": [],
         "homeDated": [],
@@ -39504,7 +39582,7 @@
         "homeSurface": null,
         "awaySurface": null,
         "surfaceIsProxy": null,
-        "source": null,
+        "source": "forebet",
         "homeSeason": null,
         "awaySeason": null,
         "homeAtHomeSeason": null,
@@ -39513,8 +39591,16 @@
         "awaySeasonMatches": null,
         "homeSeasonStart": null,
         "awaySeasonStart": null,
-        "homeClean": [],
-        "awayClean": [],
+        "homeClean": [
+          "W"
+        ],
+        "awayClean": [
+          "W",
+          "D",
+          "L",
+          "L",
+          "W"
+        ],
         "homeAtHomeClean": [],
         "awayAtAwayClean": [],
         "homeCup": [],
@@ -39551,9 +39637,9 @@
         "bookmaker": null,
         "note": "brak_kursow|sofascore_zle_dopasowanie",
         "forebet": {
-          "home": 120.0,
-          "draw": 280.0,
-          "away": 225.0
+          "home": 1.83,
+          "draw": 3.8,
+          "away": 3.25
         }
       },
       "ai": {
@@ -39564,25 +39650,26 @@
       },
       "scoring": {
         "pick": "2",
-        "prob": 39.0,
+        "prob": 33.6,
         "ev": null,
         "edge": null,
-        "sources": 1,
+        "sources": 2,
         "components": {
-          "forebet": 0.39
+          "forebet": 0.39,
+          "form": 0.233
         }
       },
       "predictionGrade": "F",
       "dataQuality": {
         "sources_available": 1,
-        "quality_score": 0.4,
+        "quality_score": 0.5,
         "h2h_available": false,
         "h2h_neutral": true,
         "forebet_available": true,
         "sofascore_available": false,
         "gemini_available": false,
         "odds_available": false,
-        "form_available": false,
+        "form_available": true,
         "h2h_count": 0,
         "consensus_strength": "none",
         "market_model_gap": null,
