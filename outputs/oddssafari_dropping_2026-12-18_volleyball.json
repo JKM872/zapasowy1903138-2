@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at": "2026-12-18T07:31:07.433469+01:00",
+    "generated_at": "2026-12-18T14:48:56.247489+01:00",
     "target_date": "2026-12-18",
     "filter": {
       "min_odds": 1.35,
@@ -8,7 +8,7 @@
       "per_sport_range": true
     },
     "totals": {
-      "events": 2,
+      "events": 4,
       "qualified": 1
     },
     "enrichment_status_counts": {
@@ -17,33 +17,56 @@
       "process_match_error": 0
     },
     "skip_reason_counts": {
-      "odds_out_of_range": 1
+      "odds_out_of_range": 3
     },
     "odds_change_counts": {
       "down": 0,
       "up": 0,
       "flat": 0,
-      "new": 2
+      "new": 4
     },
-    "elapsed_seconds": 69.1,
+    "elapsed_seconds": 61.7,
     "dry_run": false
   },
   "events": [
     {
-      "league": "South Korea - V-League",
-      "match_url": "https://www.oddssafari.com/matches/volleyball/south-korea/v-league/suwon-kepco-vixtorm-vs-wooriwon/39930737?MarketTypeID=701",
-      "match_id": "39930737",
+      "league": "Greece - Volley League",
+      "match_url": "https://www.oddssafari.com/matches/volleyball/greece/volley-league/olympiacos-vs-kifisia/40875299?MarketTypeID=701",
+      "match_id": "40875299",
       "sport_slug": "volleyball",
       "sport": "volleyball",
-      "home_team": "Suwon Kepco Vixtorm",
-      "away_team": "WooriWON",
+      "home_team": "Olympiacos",
+      "away_team": "Kifisia",
+      "event_date": "19/12",
+      "event_time": "17:30",
+      "outcome": "2",
+      "open_odds": 10.5,
+      "current_odds": 7.47,
+      "drop_pct": 29.0,
+      "max_odds": 8.5,
+      "sport_page_id": "70",
+      "notes": [],
+      "qualifies": false,
+      "skip_reason": "odds_out_of_range",
+      "dropped_outcome": "2",
+      "focus_team": "away",
+      "away_team_focus": true
+    },
+    {
+      "league": "Austria - AVL",
+      "match_url": "https://www.oddssafari.com/matches/volleyball/austria/avl/st.-polten-vs-tj-sokol-wien/39930730?MarketTypeID=701",
+      "match_id": "39930730",
+      "sport_slug": "volleyball",
+      "sport": "volleyball",
+      "home_team": "St. Polten",
+      "away_team": "TJ Sokol Wien",
       "event_date": "18/12",
-      "event_time": "10:00",
+      "event_time": "18:00",
       "outcome": "1",
-      "open_odds": 2.2,
-      "current_odds": 1.86,
-      "drop_pct": 16.0,
-      "max_odds": 1.89,
+      "open_odds": 3.0,
+      "current_odds": 2.29,
+      "drop_pct": 24.0,
+      "max_odds": 2.4,
       "sport_page_id": "70",
       "notes": [],
       "qualifies": true,
@@ -52,43 +75,43 @@
       "focus_team": "home",
       "away_team_focus": false,
       "enrichment_status": "enriched",
-      "livesport_url": "https://www.livesport.com/pl/mecz/siatkowka/kepco-SvhLihKs/woori-UVkcDELl/?mid=lK4x78nI",
-      "livesport_confidence": 0.5,
+      "livesport_url": "https://www.livesport.com/pl/mecz/siatkowka/sokol-wien-EqxX2Ojj/st-polten-K8Knx8A4/?mid=xdqBttkl",
+      "livesport_confidence": 1.0,
       "enrichment": {
-        "home_team": "Kepco",
-        "away_team": "Woori",
-        "match_time": "18.12.2026 10:00",
+        "home_team": "St. Polten",
+        "away_team": "Sokol Wien",
+        "match_time": "18.12.2026 18:00",
         "sport": "volleyball",
         "league": null,
         "h2h_count": 5,
-        "home_wins_in_h2h_last5": 2,
-        "away_wins_in_h2h_last5": 3,
-        "win_rate": 0.4,
+        "home_wins_in_h2h_last5": 0,
+        "away_wins_in_h2h_last5": 5,
+        "win_rate": 0.0,
         "qualifies": false,
         "home_form": [
           "L",
-          "W",
-          "W",
           "L",
-          "L"
+          "L",
+          "L",
+          "W"
         ],
         "away_form": [
           "W",
-          "L",
+          "W",
           "W",
           "W",
           "L"
         ],
         "home_form_overall": [
           "L",
-          "W",
-          "W",
           "L",
-          "L"
+          "L",
+          "L",
+          "W"
         ],
         "away_form_overall": [
           "W",
-          "L",
+          "W",
           "W",
           "W",
           "L"
@@ -97,13 +120,13 @@
           "L",
           "L",
           "W",
-          "W",
-          "L"
+          "L",
+          "W"
         ],
         "away_form_away": [
           "W",
           "L",
-          "W",
+          "L",
           "L",
           "W"
         ],
@@ -111,66 +134,66 @@
         "draw_odds": null,
         "away_odds": null,
         "forebet_prediction": "2",
-        "forebet_probability": 55.0,
+        "forebet_probability": 67.0,
         "forebet_over_under": null,
         "forebet_btts": null,
-        "forebet_exact_score": "2-3",
-        "forebet_avg_goals": 47.3,
-        "sofascore_home_win_prob": 66,
+        "forebet_exact_score": "0-3",
+        "forebet_avg_goals": 45.0,
+        "sofascore_home_win_prob": 6,
         "sofascore_draw_prob": null,
-        "sofascore_away_win_prob": 34,
-        "sofascore_total_votes": 173,
+        "sofascore_away_win_prob": 94,
+        "sofascore_total_votes": 93,
         "h2h_last5": [
           {
-            "date": "03.11.26",
-            "home": "Kepco",
-            "away": "Woori",
+            "date": "30.01.26",
+            "home": "St. Polten",
+            "away": "Sokol Wien",
             "score": "0-3",
             "winner": "away",
-            "raw": "03.11.26 Kepco 0-3 Woori"
+            "raw": "30.01.26 St. Polten 0-3 Sokol Wien"
           },
           {
-            "date": "22.10.26",
-            "home": "Woori",
-            "away": "Kepco",
-            "score": "2-3",
-            "winner": "away",
-            "raw": "22.10.26 Woori 2-3 Kepco"
+            "date": "16.11.25",
+            "home": "Sokol Wien",
+            "away": "St. Polten",
+            "score": "3-1",
+            "winner": "home",
+            "raw": "16.11.25 Sokol Wien 3-1 St. Polten"
           },
           {
-            "date": "14.03.26",
-            "home": "Woori",
-            "away": "Kepco",
+            "date": "11.01.25",
+            "home": "Sokol Wien",
+            "away": "St. Polten",
             "score": "3-2",
             "winner": "home",
-            "raw": "14.03.26 Woori 3-2 Kepco"
+            "raw": "11.01.25 Sokol Wien 3-2 St. Polten"
           },
           {
-            "date": "02.02.26",
-            "home": "Woori",
-            "away": "Kepco",
-            "score": "1-3",
+            "date": "01.11.24",
+            "home": "St. Polten",
+            "away": "Sokol Wien",
+            "score": "0-3",
             "winner": "away",
-            "raw": "02.02.26 Woori 1-3 Kepco"
+            "raw": "01.11.24 St. Polten 0-3 Sokol Wien"
           },
           {
-            "date": "15.01.26",
-            "home": "Kepco",
-            "away": "Woori",
-            "score": "2-3",
-            "winner": "away",
-            "raw": "15.01.26 Kepco 2-3 Woori"
+            "date": "31.03.19",
+            "home": "Sokol Wien",
+            "away": "St. Polten",
+            "score": "3-0",
+            "winner": "home",
+            "raw": "31.03.19 Sokol Wien 3-0 St. Polten"
           }
         ],
-        "last_h2h_date": "03.11.26",
+        "last_h2h_date": "30.01.26",
         "last_h2h_score": "0-3",
-        "last_h2h_home": "Kepco",
-        "last_h2h_away": "Woori",
+        "last_h2h_home": "St. Polten",
+        "last_h2h_away": "Sokol Wien",
         "form_advantage": false,
         "venue_form_source": "livesport_h2h_pages",
         "away_advantage": true,
-        "forebet_home_prob": 45,
-        "forebet_away_prob": 55
+        "forebet_home_prob": 33,
+        "forebet_away_prob": 67
       },
       "enrichment_error": null
     },
@@ -186,9 +209,32 @@
       "event_time": "16:00",
       "outcome": "2",
       "open_odds": 1.48,
-      "current_odds": 1.32,
-      "drop_pct": 11.0,
-      "max_odds": 1.34,
+      "current_odds": 1.13,
+      "drop_pct": 24.0,
+      "max_odds": 1.15,
+      "sport_page_id": "70",
+      "notes": [],
+      "qualifies": false,
+      "skip_reason": "odds_out_of_range",
+      "dropped_outcome": "2",
+      "focus_team": "away",
+      "away_team_focus": true
+    },
+    {
+      "league": "Austria - AVL",
+      "match_url": "https://www.oddssafari.com/matches/volleyball/austria/avl/ried-vs-amstetten-no/40875265?MarketTypeID=701",
+      "match_id": "40875265",
+      "sport_slug": "volleyball",
+      "sport": "volleyball",
+      "home_team": "Ried",
+      "away_team": "Amstetten NO",
+      "event_date": "19/12",
+      "event_time": "17:00",
+      "outcome": "2",
+      "open_odds": 5.5,
+      "current_odds": 4.77,
+      "drop_pct": 13.0,
+      "max_odds": 5.0,
       "sport_page_id": "70",
       "notes": [],
       "qualifies": false,
@@ -200,20 +246,20 @@
   ],
   "qualified": [
     {
-      "league": "South Korea - V-League",
-      "match_url": "https://www.oddssafari.com/matches/volleyball/south-korea/v-league/suwon-kepco-vixtorm-vs-wooriwon/39930737?MarketTypeID=701",
-      "match_id": "39930737",
+      "league": "Austria - AVL",
+      "match_url": "https://www.oddssafari.com/matches/volleyball/austria/avl/st.-polten-vs-tj-sokol-wien/39930730?MarketTypeID=701",
+      "match_id": "39930730",
       "sport_slug": "volleyball",
       "sport": "volleyball",
-      "home_team": "Suwon Kepco Vixtorm",
-      "away_team": "WooriWON",
+      "home_team": "St. Polten",
+      "away_team": "TJ Sokol Wien",
       "event_date": "18/12",
-      "event_time": "10:00",
+      "event_time": "18:00",
       "outcome": "1",
-      "open_odds": 2.2,
-      "current_odds": 1.86,
-      "drop_pct": 16.0,
-      "max_odds": 1.89,
+      "open_odds": 3.0,
+      "current_odds": 2.29,
+      "drop_pct": 24.0,
+      "max_odds": 2.4,
       "sport_page_id": "70",
       "notes": [],
       "qualifies": true,
@@ -222,43 +268,43 @@
       "focus_team": "home",
       "away_team_focus": false,
       "enrichment_status": "enriched",
-      "livesport_url": "https://www.livesport.com/pl/mecz/siatkowka/kepco-SvhLihKs/woori-UVkcDELl/?mid=lK4x78nI",
-      "livesport_confidence": 0.5,
+      "livesport_url": "https://www.livesport.com/pl/mecz/siatkowka/sokol-wien-EqxX2Ojj/st-polten-K8Knx8A4/?mid=xdqBttkl",
+      "livesport_confidence": 1.0,
       "enrichment": {
-        "home_team": "Kepco",
-        "away_team": "Woori",
-        "match_time": "18.12.2026 10:00",
+        "home_team": "St. Polten",
+        "away_team": "Sokol Wien",
+        "match_time": "18.12.2026 18:00",
         "sport": "volleyball",
         "league": null,
         "h2h_count": 5,
-        "home_wins_in_h2h_last5": 2,
-        "away_wins_in_h2h_last5": 3,
-        "win_rate": 0.4,
+        "home_wins_in_h2h_last5": 0,
+        "away_wins_in_h2h_last5": 5,
+        "win_rate": 0.0,
         "qualifies": false,
         "home_form": [
           "L",
-          "W",
-          "W",
           "L",
-          "L"
+          "L",
+          "L",
+          "W"
         ],
         "away_form": [
           "W",
-          "L",
+          "W",
           "W",
           "W",
           "L"
         ],
         "home_form_overall": [
           "L",
-          "W",
-          "W",
           "L",
-          "L"
+          "L",
+          "L",
+          "W"
         ],
         "away_form_overall": [
           "W",
-          "L",
+          "W",
           "W",
           "W",
           "L"
@@ -267,13 +313,13 @@
           "L",
           "L",
           "W",
-          "W",
-          "L"
+          "L",
+          "W"
         ],
         "away_form_away": [
           "W",
           "L",
-          "W",
+          "L",
           "L",
           "W"
         ],
@@ -281,66 +327,66 @@
         "draw_odds": null,
         "away_odds": null,
         "forebet_prediction": "2",
-        "forebet_probability": 55.0,
+        "forebet_probability": 67.0,
         "forebet_over_under": null,
         "forebet_btts": null,
-        "forebet_exact_score": "2-3",
-        "forebet_avg_goals": 47.3,
-        "sofascore_home_win_prob": 66,
+        "forebet_exact_score": "0-3",
+        "forebet_avg_goals": 45.0,
+        "sofascore_home_win_prob": 6,
         "sofascore_draw_prob": null,
-        "sofascore_away_win_prob": 34,
-        "sofascore_total_votes": 173,
+        "sofascore_away_win_prob": 94,
+        "sofascore_total_votes": 93,
         "h2h_last5": [
           {
-            "date": "03.11.26",
-            "home": "Kepco",
-            "away": "Woori",
+            "date": "30.01.26",
+            "home": "St. Polten",
+            "away": "Sokol Wien",
             "score": "0-3",
             "winner": "away",
-            "raw": "03.11.26 Kepco 0-3 Woori"
+            "raw": "30.01.26 St. Polten 0-3 Sokol Wien"
           },
           {
-            "date": "22.10.26",
-            "home": "Woori",
-            "away": "Kepco",
-            "score": "2-3",
-            "winner": "away",
-            "raw": "22.10.26 Woori 2-3 Kepco"
+            "date": "16.11.25",
+            "home": "Sokol Wien",
+            "away": "St. Polten",
+            "score": "3-1",
+            "winner": "home",
+            "raw": "16.11.25 Sokol Wien 3-1 St. Polten"
           },
           {
-            "date": "14.03.26",
-            "home": "Woori",
-            "away": "Kepco",
+            "date": "11.01.25",
+            "home": "Sokol Wien",
+            "away": "St. Polten",
             "score": "3-2",
             "winner": "home",
-            "raw": "14.03.26 Woori 3-2 Kepco"
+            "raw": "11.01.25 Sokol Wien 3-2 St. Polten"
           },
           {
-            "date": "02.02.26",
-            "home": "Woori",
-            "away": "Kepco",
-            "score": "1-3",
+            "date": "01.11.24",
+            "home": "St. Polten",
+            "away": "Sokol Wien",
+            "score": "0-3",
             "winner": "away",
-            "raw": "02.02.26 Woori 1-3 Kepco"
+            "raw": "01.11.24 St. Polten 0-3 Sokol Wien"
           },
           {
-            "date": "15.01.26",
-            "home": "Kepco",
-            "away": "Woori",
-            "score": "2-3",
-            "winner": "away",
-            "raw": "15.01.26 Kepco 2-3 Woori"
+            "date": "31.03.19",
+            "home": "Sokol Wien",
+            "away": "St. Polten",
+            "score": "3-0",
+            "winner": "home",
+            "raw": "31.03.19 Sokol Wien 3-0 St. Polten"
           }
         ],
-        "last_h2h_date": "03.11.26",
+        "last_h2h_date": "30.01.26",
         "last_h2h_score": "0-3",
-        "last_h2h_home": "Kepco",
-        "last_h2h_away": "Woori",
+        "last_h2h_home": "St. Polten",
+        "last_h2h_away": "Sokol Wien",
         "form_advantage": false,
         "venue_form_source": "livesport_h2h_pages",
         "away_advantage": true,
-        "forebet_home_prob": 45,
-        "forebet_away_prob": 55
+        "forebet_home_prob": 33,
+        "forebet_away_prob": 67
       },
       "enrichment_error": null
     }
