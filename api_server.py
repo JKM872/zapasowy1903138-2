@@ -106,6 +106,8 @@ STRIPE_PRICE_ID_QUARTERLY = os.environ.get('STRIPE_PRICE_ID_QUARTERLY', '') or S
 STRIPE_PRICE_ID_VIP = os.environ.get('STRIPE_PRICE_ID_VIP', '')
 VIP_MONTHLY_AMOUNT_CENTS = 3999
 VIP_PRICE_LOOKUP_KEY = 'picklypro_vip_monthly_3999'
+DEFAULT_VIP_TAX_CODE = os.environ.get('STRIPE_VIP_TAX_CODE', 'txcd_10103100').strip() or 'txcd_10103100'
+DEFAULT_VIP_TAX_BEHAVIOR = os.environ.get('STRIPE_VIP_TAX_BEHAVIOR', 'inclusive').strip() or 'inclusive'
 _vip_price_cache: dict = {'id': None, 'checked_at': 0.0}
 STRIPE_WEBHOOK_SECRET = os.environ.get('STRIPE_WEBHOOK_SECRET', '')
 STRIPE_MANAGED_PAYMENTS = os.environ.get('STRIPE_MANAGED_PAYMENTS', '1').strip().lower() not in ('0', 'false', 'no', 'off')
@@ -151,28 +153,140 @@ def _is_vip_owner(email: str | None) -> bool:
     return e in owners
 
 
+def _resolve_vip_tax_settings() -> tuple[str, str]:
+    """Inherit tax_code and tax_behavior from an existing Pro price, falling back to Managed Payments defaults."""
+    tax_code = DEFAULT_VIP_TAX_CODE
+    tax_behavior = DEFAULT_VIP_TAX_BEHAVIOR
+    if not STRIPE_AVAILABLE or _stripe is None or not hasattr(_stripe, 'Price') or not hasattr(_stripe.Price, 'retrieve'):
+        return tax_code, tax_behavior
+    for candidate in (STRIPE_PRICE_ID_MONTHLY, STRIPE_PRICE_ID_WEEKLY, STRIPE_PRICE_ID_QUARTERLY, STRIPE_PRICE_ID):
+        pid = str(candidate or '').strip()
+        if not pid:
+            continue
+        try:
+            ref_price = _stripe.Price.retrieve(pid, expand=['product'])
+            ref_beh = getattr(ref_price, 'tax_behavior', None) if not isinstance(ref_price, dict) else ref_price.get('tax_behavior')
+            if ref_beh in ('inclusive', 'exclusive'):
+                tax_behavior = str(ref_beh)
+            ref_prod = getattr(ref_price, 'product', None) if not isinstance(ref_price, dict) else ref_price.get('product')
+            if ref_prod is not None and not isinstance(ref_prod, str):
+                ref_tc = getattr(ref_prod, 'tax_code', None) if not isinstance(ref_prod, dict) else ref_prod.get('tax_code')
+                if ref_tc:
+                    tax_code = str(ref_tc)
+            if tax_code and tax_behavior in ('inclusive', 'exclusive'):
+                return tax_code, tax_behavior
+        except Exception:
+            continue
+    return tax_code, tax_behavior
+
+
+def _ensure_vip_price_tax_ready(price_obj, target_tax_code: str, target_tax_behavior: str) -> str:
+    """Ensure the VIP product has a Managed Payments tax_code and the price has inclusive/exclusive tax_behavior."""
+    def _get(obj, key, default=None):
+        if obj is None:
+            return default
+        if isinstance(obj, dict):
+            return obj.get(key, default)
+        return getattr(obj, key, default)
+
+    price_id = str(_get(price_obj, 'id', '') or '').strip()
+    if not price_id:
+        return ''
+    price_beh = _get(price_obj, 'tax_behavior')
+    prod_obj = _get(price_obj, 'product')
+    prod_id = ''
+    prod_tc = None
+
+    if isinstance(prod_obj, str):
+        prod_id = prod_obj.strip()
+        if prod_id and hasattr(_stripe, 'Product') and hasattr(_stripe.Product, 'retrieve'):
+            try:
+                loaded_prod = _stripe.Product.retrieve(prod_id)
+                prod_tc = _get(loaded_prod, 'tax_code')
+            except Exception as exc:
+                logger.debug('Could not retrieve Stripe VIP product %s: %s', prod_id, exc)
+    elif prod_obj is not None:
+        prod_id = str(_get(prod_obj, 'id', '') or '').strip()
+        prod_tc = _get(prod_obj, 'tax_code')
+
+    if prod_id and not prod_tc and hasattr(_stripe, 'Product') and hasattr(_stripe.Product, 'modify'):
+        try:
+            _stripe.Product.modify(prod_id, tax_code=target_tax_code)
+            logger.info('Updated Stripe VIP product %s with tax_code=%s', prod_id, target_tax_code)
+        except Exception as exc:
+            logger.warning('Could not set tax_code on Stripe VIP product %s: %s', prod_id, exc)
+
+    if price_beh not in ('inclusive', 'exclusive'):
+        updated = False
+        if hasattr(_stripe, 'Price') and hasattr(_stripe.Price, 'modify'):
+            try:
+                _stripe.Price.modify(price_id, tax_behavior=target_tax_behavior)
+                updated = True
+                logger.info('Updated Stripe VIP price %s with tax_behavior=%s', price_id, target_tax_behavior)
+            except Exception as exc:
+                logger.warning('Could not update tax_behavior on Stripe VIP price %s (%s); creating replacement price', price_id, exc)
+        if not updated and prod_id and hasattr(_stripe, 'Price') and hasattr(_stripe.Price, 'create'):
+            try:
+                replacement = _stripe.Price.create(
+                    product=prod_id,
+                    unit_amount=VIP_MONTHLY_AMOUNT_CENTS,
+                    currency='usd',
+                    recurring={'interval': 'month'},
+                    tax_behavior=target_tax_behavior,
+                    lookup_key=VIP_PRICE_LOOKUP_KEY,
+                    transfer_lookup_key=True,
+                    metadata={'plan': 'vip'},
+                )
+                new_pid = str(_get(replacement, 'id', '') or '').strip()
+                if new_pid:
+                    try:
+                        if hasattr(_stripe.Price, 'modify'):
+                            _stripe.Price.modify(price_id, active=False)
+                    except Exception:
+                        pass
+                    price_id = new_pid
+            except Exception as exc:
+                logger.warning('Could not create replacement Stripe VIP price: %s', exc)
+    return price_id
+
+
 def _ensure_vip_price_id() -> str:
     """Idempotently resolve or create the Stripe recurring $39.99/mo VIP AI MCP Price."""
     import time as _time
+    now_mono = _time.monotonic()
     env_price = (os.environ.get('STRIPE_PRICE_ID_VIP') or STRIPE_PRICE_ID_VIP or '').strip()
     if env_price:
+        if _vip_price_cache['id'] == env_price and (now_mono - _vip_price_cache['checked_at']) < 3600.0:
+            return env_price
+        if STRIPE_AVAILABLE and _stripe is not None and hasattr(_stripe, 'Price') and hasattr(_stripe.Price, 'retrieve'):
+            try:
+                target_tax_code, target_tax_behavior = _resolve_vip_tax_settings()
+                loaded = _stripe.Price.retrieve(env_price, expand=['product'])
+                repaired = _ensure_vip_price_tax_ready(loaded, target_tax_code, target_tax_behavior)
+                if repaired:
+                    _vip_price_cache.update(id=repaired, checked_at=now_mono)
+                    return repaired
+            except Exception as exc:
+                logger.debug('Skipping tax verification for env STRIPE_PRICE_ID_VIP %s: %s', env_price, exc)
+        _vip_price_cache.update(id=env_price, checked_at=now_mono)
         return env_price
     if not STRIPE_AVAILABLE or _stripe is None:
         return ''
-    now_mono = _time.monotonic()
     if _vip_price_cache['id'] and (now_mono - _vip_price_cache['checked_at']) < 3600.0:
         return str(_vip_price_cache['id'])
     try:
-        listed = _stripe.Price.list(lookup_keys=[VIP_PRICE_LOOKUP_KEY], active=True, limit=1)
+        target_tax_code, target_tax_behavior = _resolve_vip_tax_settings()
+        listed = _stripe.Price.list(lookup_keys=[VIP_PRICE_LOOKUP_KEY], active=True, expand=['data.product'], limit=1)
         items = getattr(listed, 'data', None) or (listed.get('data') if isinstance(listed, dict) else None) or []
         if items:
-            pid = items[0].id if hasattr(items[0], 'id') else items[0].get('id')
+            pid = _ensure_vip_price_tax_ready(items[0], target_tax_code, target_tax_behavior)
             if pid:
                 _vip_price_cache.update(id=str(pid), checked_at=now_mono)
                 return str(pid)
         prod = _stripe.Product.create(
             name='PicklyPro VIP Monthly (Grade A + AI MCP)',
             description='Full Grade A picks, Smart Money alerts, and exclusive authenticated AI MCP access for Gemini, Claude, and ChatGPT.',
+            tax_code=target_tax_code,
             metadata={'plan': 'vip'},
         )
         prod_id = prod.id if hasattr(prod, 'id') else prod.get('id')
@@ -181,6 +295,7 @@ def _ensure_vip_price_id() -> str:
             unit_amount=VIP_MONTHLY_AMOUNT_CENTS,
             currency='usd',
             recurring={'interval': 'month'},
+            tax_behavior=target_tax_behavior,
             lookup_key=VIP_PRICE_LOOKUP_KEY,
             metadata={'plan': 'vip'},
         )
@@ -2313,14 +2428,18 @@ def stripe_webhook():
         if event_type == 'checkout.session.completed':
             # Fetch the full subscription to get status + period end.
             sub_id = data_object.get('subscription')
-            user_id = data_object.get('client_reference_id') or (data_object.get('metadata') or {}).get('user_id')
+            session_meta = data_object.get('metadata') or {}
+            user_id = data_object.get('client_reference_id') or session_meta.get('user_id')
+            session_plan = session_meta.get('plan')
             customer_id = data_object.get('customer')
             if sub_id:
                 sub_raw = _stripe.Subscription.retrieve(sub_id)
                 sub_obj = sub_raw.to_dict() if hasattr(sub_raw, 'to_dict') else dict(sub_raw)
-                # Ensure user_id is present even if metadata was lost.
+                # Ensure user_id and plan are present even if metadata was lost.
                 if user_id and not (sub_obj.get('metadata') or {}).get('user_id'):
                     sub_obj.setdefault('metadata', {})['user_id'] = user_id
+                if session_plan and not (sub_obj.get('metadata') or {}).get('plan'):
+                    sub_obj.setdefault('metadata', {})['plan'] = session_plan
                 _sync_subscription_from_stripe(sub_obj)
             elif user_id:
                 subscription_store.upsert_subscription(
@@ -2328,6 +2447,7 @@ def stripe_webhook():
                     supabase=supabase if SUPABASE_AVAILABLE else None,
                     stripe_customer_id=customer_id,
                     status='active',
+                    plan=session_plan,
                 )
 
         elif event_type in ('customer.subscription.updated', 'customer.subscription.created'):

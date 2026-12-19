@@ -31,6 +31,7 @@ def _clean_state(monkeypatch):
     subscription_store.clear_cache()
     vip_mcp.reset_memory_state()
     api_security.limiter.reset()
+    api_server._vip_price_cache.update(id=None, checked_at=0.0)
     monkeypatch.setattr(api_server, 'SUPABASE_AVAILABLE', False)
     monkeypatch.setattr(api_server, 'supabase', None)
     monkeypatch.setattr(api_server, 'STRIPE_AVAILABLE', True)
@@ -39,6 +40,7 @@ def _clean_state(monkeypatch):
     yield
     subscription_store.clear_cache()
     vip_mcp.reset_memory_state()
+    api_server._vip_price_cache.update(id=None, checked_at=0.0)
 
 
 @pytest.fixture
@@ -301,3 +303,89 @@ class TestVipMcpSecurityAndTools:
         assert captured['subscription_data']['metadata']['plan'] == 'vip'
         assert captured['discounts'] == [{'promotion_code': 'promo_holiday50'}]
         assert 'allow_promotion_codes' not in captured
+
+
+class TestVipStripeProvisioning:
+    def test_ensure_vip_price_creates_with_tax_code_and_inclusive_behavior(self, monkeypatch):
+        monkeypatch.delenv('STRIPE_PRICE_ID_VIP', raising=False)
+        monkeypatch.setattr(api_server, 'STRIPE_PRICE_ID_VIP', '')
+        api_server._vip_price_cache.update(id=None, checked_at=0.0)
+
+        created_product = {}
+        created_price = {}
+
+        class _FakeStripe:
+            class Product:
+                @staticmethod
+                def create(**kw):
+                    created_product.update(kw)
+                    return type('P', (), {'id': 'prod_vip_new'})()
+
+            class Price:
+                @staticmethod
+                def list(**kw):
+                    return {'data': []}
+
+                @staticmethod
+                def create(**kw):
+                    created_price.update(kw)
+                    return type('Pr', (), {'id': 'price_vip_new'})()
+
+        monkeypatch.setattr(api_server, '_stripe', _FakeStripe)
+        monkeypatch.setattr(api_server, 'STRIPE_AVAILABLE', True)
+
+        pid = api_server._ensure_vip_price_id()
+        assert pid == 'price_vip_new'
+        assert created_product['tax_code'] == 'txcd_10103100'
+        assert created_price['tax_behavior'] == 'inclusive'
+        assert created_price['lookup_key'] == api_server.VIP_PRICE_LOOKUP_KEY
+
+    def test_ensure_vip_price_repairs_existing_missing_tax_code_and_unspecified_behavior(self, monkeypatch):
+        monkeypatch.delenv('STRIPE_PRICE_ID_VIP', raising=False)
+        monkeypatch.setattr(api_server, 'STRIPE_PRICE_ID_VIP', '')
+        api_server._vip_price_cache.update(id=None, checked_at=0.0)
+
+        product_modifies = []
+        price_modifies = []
+        created_prices = []
+
+        class _FakeStripe:
+            class Product:
+                @staticmethod
+                def modify(prod_id, **kw):
+                    product_modifies.append((prod_id, kw))
+                    return {'id': prod_id, **kw}
+
+            class Price:
+                @staticmethod
+                def list(**kw):
+                    return {
+                        'data': [{
+                            'id': 'price_old_unspec',
+                            'tax_behavior': 'unspecified',
+                            'product': {'id': 'prod_vip_old', 'tax_code': None},
+                        }]
+                    }
+
+                @staticmethod
+                def modify(price_id, **kw):
+                    price_modifies.append((price_id, kw))
+                    if 'tax_behavior' in kw:
+                        raise ValueError('tax_behavior cannot be updated on existing price')
+                    return {'id': price_id, **kw}
+
+                @staticmethod
+                def create(**kw):
+                    created_prices.append(kw)
+                    return {'id': 'price_vip_inclusive'}
+
+        monkeypatch.setattr(api_server, '_stripe', _FakeStripe)
+        monkeypatch.setattr(api_server, 'STRIPE_AVAILABLE', True)
+
+        pid = api_server._ensure_vip_price_id()
+        assert pid == 'price_vip_inclusive'
+        assert product_modifies == [('prod_vip_old', {'tax_code': 'txcd_10103100'})]
+        assert len(created_prices) == 1
+        assert created_prices[0]['tax_behavior'] == 'inclusive'
+        assert created_prices[0]['transfer_lookup_key'] is True
+        assert ('price_old_unspec', {'active': False}) in price_modifies
