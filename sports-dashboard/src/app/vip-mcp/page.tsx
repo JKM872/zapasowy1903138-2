@@ -18,15 +18,14 @@ import {
   ShieldAlert,
   ShieldCheck,
   Sparkles,
-  Terminal,
   Trash2,
 } from 'lucide-react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
-import { cn } from '@/lib/utils'
 import { AuthDialog } from '@/components/auth/AuthDialog'
+import { AiClientsLogoStrip, AiMcpSetupGuide, type ClientTabId } from '@/components/vip/AiMcpSetupGuide'
 import { useAuthStore } from '@/store/authStore'
 import { useSubscription } from '@/hooks/useSubscription'
 import { FESTIVE_HOLIDAY_ENABLED, HOLIDAY_PROMO, isHolidayPromoActive } from '@/lib/festive'
@@ -122,7 +121,7 @@ export default function VipMcpPage() {
   const [revokeLoading, setRevokeLoading] = useState(false)
   const [promptLoading, setPromptLoading] = useState(false)
   const [freshToken, setFreshToken] = useState<string | null>(null)
-  const [activeTab, setActiveTab] = useState<'gemini-web' | 'cli' | 'claude-chatgpt'>('gemini-web')
+  const [setupTab, setSetupTab] = useState<ClientTabId>('gemini')
 
   const holidayActive = FESTIVE_HOLIDAY_ENABLED && isHolidayPromoActive()
 
@@ -306,6 +305,14 @@ export default function VipMcpPage() {
                 Stream today unlocked Grade A picks, Pinnacle lines, CLV, and 10-match O/U hit tables straight into your own AI assistant. Your AI runs live web search on late injuries, goalies, and lineups before you place a bet.
               </p>
 
+              <AiClientsLogoStrip
+                activeTab={setupTab}
+                onSelect={(tab) => {
+                  setSetupTab(tab)
+                  document.getElementById('mcp-setup-guide')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+                }}
+              />
+
               {!hasVipAccess && (
                 <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 pt-1">
                   <Button
@@ -480,69 +487,6 @@ export default function VipMcpPage() {
                 </div>
               )}
             </Card>
-
-            {/* Setup Instructions Tabs */}
-            <Card className="p-5 space-y-4 min-w-0">
-              <div className="flex flex-wrap items-center gap-2 border-b pb-3">
-                {[
-                  { id: 'gemini-web', label: 'Gemini Web (OAuth 2.1)' },
-                  { id: 'cli', label: 'Gemini CLI / Antigravity / Cursor' },
-                  { id: 'claude-chatgpt', label: 'Claude & ChatGPT' },
-                ].map((t) => (
-                  <button
-                    key={t.id}
-                    type="button"
-                    onClick={() => setActiveTab(t.id as typeof activeTab)}
-                    className={cn(
-                      'rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors',
-                      activeTab === t.id
-                        ? 'bg-amber-400 text-slate-950'
-                        : 'bg-muted/50 text-muted-foreground hover:text-foreground',
-                    )}
-                  >
-                    {t.label}
-                  </button>
-                ))}
-              </div>
-
-              {activeTab === 'gemini-web' && (
-                <ol className="list-decimal list-inside space-y-2 text-sm text-muted-foreground">
-                  <li>Open <strong className="text-foreground">gemini.google.com</strong> on desktop and go to <strong className="text-foreground">Settings &amp; help -&gt; Connected Apps</strong>.</li>
-                  <li>Click <strong className="text-foreground">Add a custom app</strong> and paste <code className="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-amber-300 break-all">{endpoint}</code>.</li>
-                  <li>Complete the PicklyPro OAuth sign-in screen (verifies your active VIP Monthly or Owner status automatically).</li>
-                  <li>Ask Gemini: <em className="text-foreground">&ldquo;Fetch today PicklyPro Grade A picks, search live web news for late injuries and lineups, and tell me which 3 matches are the strongest plays today.&rdquo;</em></li>
-                </ol>
-              )}
-
-              {activeTab === 'cli' && (
-                <div className="space-y-3 min-w-0">
-                  <p className="text-xs text-muted-foreground flex items-center gap-1.5">
-                    <Terminal className="h-3.5 w-3.5 text-amber-400 shrink-0" /> Add this block to your <code className="font-mono">settings.json</code> or MCP config:
-                  </p>
-                  <div className="relative min-w-0">
-                    <pre className="overflow-x-auto rounded-lg border bg-muted/40 p-3 font-mono text-xs text-foreground">
-                      {cliSnippet}
-                    </pre>
-                    <Button
-                      size="sm"
-                      variant="outline"
-                      className="absolute right-2 top-2 h-7 gap-1 text-xs"
-                      onClick={() => copyText(cliSnippet, 'MCP JSON config')}
-                    >
-                      <Copy className="h-3 w-3" /> Copy
-                    </Button>
-                  </div>
-                </div>
-              )}
-
-              {activeTab === 'claude-chatgpt' && (
-                <ol className="list-decimal list-inside space-y-2 text-sm text-muted-foreground">
-                  <li>In <strong className="text-foreground">Claude</strong> (Settings -&gt; Connectors -&gt; Add custom connector) or <strong className="text-foreground">ChatGPT</strong> (Apps / Connectors -&gt; Custom MCP), paste <code className="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-amber-300 break-all">{endpoint}</code>.</li>
-                  <li>Approve the PicklyPro OAuth 2.1 login prompt to link your active VIP account.</li>
-                  <li>If your VIP subscription ends or you click Revoke All Tokens above, access stops immediately.</li>
-                </ol>
-              )}
-            </Card>
           </div>
         ) : (
           <Card className="p-5 sm:p-6 border-amber-400/30 bg-card/85 space-y-3">
@@ -558,6 +502,19 @@ export default function VipMcpPage() {
             </p>
           </Card>
         )}
+
+        {/* Visual Graphical Setup Guide (visible to all visitors & VIP members) */}
+        <AiMcpSetupGuide
+          endpoint={endpoint}
+          cliSnippet={cliSnippet}
+          hasVipAccess={hasVipAccess}
+          holidayActive={holidayActive}
+          checkoutLoading={checkoutLoading}
+          selectedClient={setupTab}
+          onSelectClient={setSetupTab}
+          onCopy={copyText}
+          onUpgrade={handleUpgradeVip}
+        />
 
         {/* 6 VIP Data Feeds Overview */}
         <div className="space-y-3">
