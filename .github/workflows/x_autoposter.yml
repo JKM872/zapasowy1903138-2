@@ -1,0 +1,91 @@
+name: X Autopilot Publisher (@PicklyPro)
+
+on:
+  schedule:
+    # 07:37 UTC (08:37 CET / 09:37 CEST) - morning record + free B/C read
+    - cron: '37 7 * * *'
+    # 12:37 UTC (13:37 CET / 14:37 CEST) - midday match preview / smart money radar
+    - cron: '37 12 * * *'
+    # 20:37 UTC (21:37 CET / 22:37 CEST) - evening settled public proof recap
+    - cron: '37 20 * * *'
+  workflow_dispatch:
+    inputs:
+      slot:
+        description: 'Which daily slot to publish'
+        required: true
+        type: choice
+        default: morning
+        options:
+          - morning
+          - midday
+          - evening
+      dry_run:
+        description: 'Preview the post in logs without publishing to X'
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: x-autoposter
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      PYTHONUNBUFFERED: '1'
+      PYTHONIOENCODING: utf-8
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: pip install -q requests cryptography Pillow
+
+      - name: Publish or preview X post
+        env:
+          X_API_KEY: ${{ secrets.X_API_KEY }}
+          X_API_SECRET: ${{ secrets.X_API_SECRET }}
+          X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
+          X_ACCESS_TOKEN_SECRET: ${{ secrets.X_ACCESS_TOKEN_SECRET }}
+          X_OAUTH2_ACCESS_TOKEN: ${{ secrets.X_OAUTH2_ACCESS_TOKEN }}
+          PICKLY_DATA_KEY: ${{ secrets.PICKLY_DATA_KEY }}
+          EVENT_NAME: ${{ github.event_name }}
+          SCHED: ${{ github.event.schedule }}
+          INPUT_SLOT: ${{ github.event.inputs.slot }}
+          INPUT_DRY_RUN: ${{ github.event.inputs.dry_run }}
+        run: |
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            SLOT="${INPUT_SLOT:-morning}"
+          else
+            case "$SCHED" in
+              '37 7 * * *') SLOT="morning" ;;
+              '37 12 * * *') SLOT="midday" ;;
+              '37 20 * * *') SLOT="evening" ;;
+              *) SLOT="morning" ;;
+            esac
+          fi
+
+          EXTRA=""
+          if [ "$INPUT_DRY_RUN" = "true" ]; then
+            EXTRA="--dry-run"
+          fi
+
+          OUT="$(python tools/x_autoposter.py --slot "$SLOT" $EXTRA)"
+          echo "$OUT"
+          {
+            echo "### X Autopilot ($SLOT)"
+            echo '```text'
+            echo "$OUT"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
