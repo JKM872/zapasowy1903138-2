@@ -51,12 +51,12 @@ function AuthorizeInner() {
 
   return (
     <div className="mx-auto max-w-lg px-4 py-12">
-      <Card className="p-6 space-y-5 border-violet-500/40">
+      <Card className="p-6 space-y-5 border-amber-400/40 bg-card/90">
         <div className="flex items-center gap-3">
-          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-violet-500/20 text-violet-400">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-400/15 text-amber-400">
             <Bot className="h-5 w-5" />
           </span>
-          <div>
+          <div className="min-w-0">
             <h1 className="text-lg font-extrabold">Authorize PicklyPro VIP MCP</h1>
             <p className="text-xs text-muted-foreground">Connect Gemini, Claude, or ChatGPT to your VIP account</p>
           </div>
@@ -65,7 +65,7 @@ function AuthorizeInner() {
         {!validRequest ? (
           <div className="rounded-lg border border-destructive/40 bg-destructive/10 p-4 text-xs text-destructive">
             Missing OAuth 2.1 parameters. Start the connection from Gemini, Claude, or ChatGPT using{' '}
-            <code className="font-mono">https://picklypro.com/mcp/vip</code>.
+            <code className="font-mono break-all">https://picklypro.com/mcp/vip</code>.
           </div>
         ) : !user ? (
           <div className="space-y-3">
@@ -82,14 +82,14 @@ function AuthorizeInner() {
           </div>
         ) : !hasVip ? (
           <div className="space-y-4">
-            <div className="rounded-lg border border-amber-500/40 bg-amber-500/10 p-4 text-xs text-amber-200 space-y-1">
+            <div className="rounded-lg border border-amber-400/40 bg-amber-400/10 p-4 text-xs text-amber-200 space-y-1">
               <p className="font-bold">VIP Monthly subscription required</p>
               <p>
-                Signed in as <span className="font-mono">{user.email}</span>. Remote AI MCP access is exclusive to
+                Signed in as <span className="font-mono break-all">{user.email}</span>. Remote AI MCP access is exclusive to
                 PicklyPro VIP Monthly ($39.99/mo).
               </p>
             </div>
-            <Button asChild className="w-full gap-2 bg-violet-500 text-white hover:bg-violet-400">
+            <Button asChild className="w-full gap-2 bg-gradient-to-r from-amber-400 via-amber-300 to-yellow-400 font-bold text-slate-950 hover:brightness-105">
               <Link href="/pricing">
                 <Crown className="h-4 w-4" /> Upgrade to VIP AI Monthly
               </Link>
@@ -98,8 +98,8 @@ function AuthorizeInner() {
         ) : (
           <div className="space-y-4">
             <div className="rounded-lg border bg-muted/30 p-3.5 text-xs space-y-1.5">
-              <p><span className="text-muted-foreground">Account:</span> <strong className="font-mono">{user.email}</strong></p>
-              <p><span className="text-muted-foreground">Client:</span> <strong className="font-mono">{clientId}</strong></p>
+              <p><span className="text-muted-foreground">Account:</span> <strong className="font-mono break-all">{user.email}</strong></p>
+              <p><span className="text-muted-foreground">Client:</span> <strong className="font-mono break-all">{clientId}</strong></p>
               <p><span className="text-muted-foreground">Permission:</span> <strong>Read live PicklyPro VIP Grade A picks &amp; analytics ({scope})</strong></p>
             </div>
             <p className="text-[11px] text-muted-foreground">
@@ -109,7 +109,7 @@ function AuthorizeInner() {
             <Button
               onClick={handleApprove}
               disabled={approving}
-              className="w-full gap-2 bg-gradient-to-r from-violet-500 to-fuchsia-500 font-bold text-white"
+              className="w-full gap-2 bg-gradient-to-r from-emerald-500 to-teal-400 font-bold text-slate-950 hover:brightness-105"
             >
               {approving ? <Loader2 className="h-4 w-4 animate-spin" /> : <ShieldCheck className="h-4 w-4" />}
               Approve &amp; Connect AI Client

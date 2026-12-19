@@ -344,7 +344,7 @@ function PricingContent() {
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div className="space-y-1">
                 <div className="flex items-center gap-2">
-                  <Crown className={cn('h-5 w-5', isVip || isOwner ? 'text-violet-400' : 'text-amber-400')} />
+                  <Crown className="h-5 w-5 text-amber-400" />
                   <span className="text-base font-extrabold tracking-tight text-foreground">
                     {isOwner
                       ? 'Owner VIP AI Access Active'
@@ -362,7 +362,7 @@ function PricingContent() {
               </div>
               <div className="flex flex-wrap items-center gap-2">
                 {(isVip || isOwner) ? (
-                  <Button asChild size="sm" className="h-8 gap-1.5 bg-violet-500 text-xs font-semibold text-white hover:bg-violet-400">
+                  <Button asChild size="sm" className="h-8 gap-1.5 bg-amber-400 text-xs font-bold text-slate-950 hover:bg-amber-300">
                     <Link href="/vip-mcp"><Bot className="h-3.5 w-3.5" /> AI MCP Setup</Link>
                   </Button>
                 ) : (
@@ -371,9 +371,9 @@ function PricingContent() {
                     size="sm"
                     onClick={() => handleSubscribe('vip')}
                     disabled={loadingPlan !== null}
-                    className="h-8 gap-1.5 bg-violet-500 text-xs font-semibold text-white hover:bg-violet-400"
+                    className="h-8 gap-1.5 bg-amber-400 text-xs font-bold text-slate-950 hover:bg-amber-300"
                   >
-                    <Bot className="h-3.5 w-3.5" /> Upgrade to VIP AI MCP
+                    <Bot className="h-3.5 w-3.5" /> Upgrade to VIP AI
                   </Button>
                 )}
                 <Button asChild size="sm" className="h-8 text-xs font-semibold">
@@ -485,16 +485,16 @@ function PricingContent() {
           </div>
         )}
 
-        {/* 4-Column Plans Spotlight (Weekly / Monthly / Quarterly / VIP AI Monthly) */}
-        <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-4 xl:items-stretch pt-2">
+        {/* Row 1: 3-Column PicklyPro Pass Spotlight (clean, spacious alignment) */}
+        <div className="grid gap-6 md:grid-cols-3 md:items-stretch pt-2">
           {/* LEFT: Pro Weekly ($6.99/wk) */}
           <Card className="relative flex flex-col justify-between rounded-2xl border-border/80 bg-card/85 p-6 backdrop-blur transition-all hover:border-border">
             <div>
               <div className="flex items-center justify-between gap-2 mb-4">
-                <Badge variant="secondary" className="gap-1 text-[11px]">
-                  <Zap className="h-3 w-3 text-amber-500" /> Weekend Pass
+                <Badge variant="secondary" className="gap-1 text-[11px] whitespace-nowrap">
+                  <Zap className="h-3 w-3 text-amber-400" /> Weekend Pass
                 </Badge>
-                <span className="text-[11px] text-muted-foreground">Lowest commitment</span>
+                <span className="text-[11px] text-muted-foreground whitespace-nowrap">Flexible</span>
               </div>
 
               <h2 className="text-xl font-bold">Pro Weekly</h2>
@@ -503,15 +503,15 @@ function PricingContent() {
               </p>
 
               <div className="my-6 pb-5 border-b border-border/60">
-                <div className="flex items-baseline gap-2">
-                  <span className="text-4xl font-extrabold tracking-tight tabular-nums">
+                <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+                  <span className="text-4xl font-extrabold tracking-tight tabular-nums whitespace-nowrap">
                     {holidayPromoAvailable && applyHolidayPromo ? '$3.50' : '$6.99'}
                   </span>
-                  <span className="text-sm text-muted-foreground">
+                  <span className="text-sm text-muted-foreground whitespace-nowrap">
                     {holidayPromoAvailable && applyHolidayPromo ? 'first week' : '/week'}
                   </span>
                   {holidayPromoAvailable && applyHolidayPromo && (
-                    <span className="text-sm line-through text-muted-foreground/65 tabular-nums">$6.99</span>
+                    <span className="text-sm line-through text-muted-foreground/65 tabular-nums whitespace-nowrap">$6.99</span>
                   )}
                 </div>
                 {formatLocalApprox(holidayPromoAvailable && applyHolidayPromo ? 3.5 : 6.99, currency) && (
@@ -542,7 +542,7 @@ function PricingContent() {
               {isSubscriber ? (
                 <div className="space-y-2">
                   <Button variant="outline" className="h-10 w-full gap-1.5" disabled>
-                    <Crown className="h-4 w-4 text-amber-500" /> Pro Active
+                    <Crown className="h-4 w-4 text-amber-400" /> Pro Active
                   </Button>
                   <Button
                     variant="ghost"
@@ -565,27 +565,28 @@ function PricingContent() {
                   {loadingPlan === 'weekly' ? (
                     <Loader2 className="h-4 w-4 animate-spin" />
                   ) : (
-                    <Lock className="h-4 w-4" />
+                    <Lock className="h-4 w-4 shrink-0" />
                   )}
-                  {user ? 'Try 1 Week ($6.99)' : 'Sign in for Weekly Pass'}
+                  <span>
+                    {user
+                      ? holidayPromoAvailable && applyHolidayPromo ? 'Start Weekly ($3.50)' : 'Start Weekly ($6.99)'
+                      : holidayPromoAvailable && applyHolidayPromo ? 'Weekly Pass ($3.50)' : 'Weekly Pass ($6.99)'}
+                  </span>
                 </Button>
               )}
             </div>
           </Card>
 
-          {/* CENTER HERO: 3-Month Season Pass ($44.99 — SAVE 50%) */}
+          {/* CENTER HERO: 3-Month Season Pass ($44.99 - SAVE 50%) */}
           <Card
             className={cn(
-              'relative flex flex-col justify-between rounded-2xl p-6 sm:p-7 transition-all',
+              'relative flex flex-col justify-between rounded-2xl p-6 transition-all',
               'border-2 border-emerald-500/80 bg-gradient-to-b from-emerald-500/[0.12] via-card to-card',
-              'shadow-[0_0_55px_-14px_rgba(16,185,129,0.45)] lg:-my-3',
+              'shadow-[0_0_55px_-14px_rgba(16,185,129,0.40)]',
             )}
           >
-            {/* Top accent bar */}
             <div className="absolute inset-x-6 top-0 h-[2px] bg-gradient-to-r from-transparent via-emerald-400 to-transparent" />
-
-            {/* Floating Most Popular ribbon */}
-            <div className="absolute -top-3.5 left-1/2 -translate-x-1/2">
+            <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 whitespace-nowrap">
               <Badge className="gap-1.5 rounded-full bg-gradient-to-r from-emerald-500 to-teal-400 px-3.5 py-1 text-[11px] font-bold text-slate-950 shadow-md">
                 <Crown className="h-3.5 w-3.5" /> MOST POPULAR · SAVE 50%
               </Badge>
@@ -593,11 +594,11 @@ function PricingContent() {
 
             <div className="pt-2">
               <div className="flex items-center justify-between gap-2 mb-3">
-                <span className="text-xs font-semibold uppercase tracking-wider text-emerald-400">
-                  3-Month Season Pass
+                <span className="text-xs font-semibold uppercase tracking-wider text-emerald-400 whitespace-nowrap">
+                  3-Month Pass
                 </span>
-                <span className="rounded-full bg-emerald-500/15 px-2 py-0.5 text-[11px] font-bold text-emerald-400">
-                  Half price
+                <span className="rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-[11px] font-bold text-emerald-400 whitespace-nowrap">
+                  50% Off
                 </span>
               </div>
 
@@ -607,12 +608,12 @@ function PricingContent() {
               </p>
 
               <div className="my-6 pb-5 border-b border-emerald-500/20">
-                <div className="flex items-baseline gap-2">
-                  <span className="text-5xl font-extrabold tracking-tight tabular-nums text-foreground">
+                <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+                  <span className="text-4xl font-extrabold tracking-tight tabular-nums text-foreground whitespace-nowrap">
                     {holidayPromoAvailable && applyHolidayPromo ? '$7.50' : '$15'}
                   </span>
-                  <span className="text-sm font-medium text-muted-foreground">/month</span>
-                  <span className="ml-1 text-sm line-through text-muted-foreground/60 tabular-nums">
+                  <span className="text-sm font-medium text-muted-foreground whitespace-nowrap">/month</span>
+                  <span className="text-sm line-through text-muted-foreground/60 tabular-nums whitespace-nowrap">
                     {holidayPromoAvailable && applyHolidayPromo ? '$15.00' : '$30.29'}
                   </span>
                 </div>
@@ -640,10 +641,10 @@ function PricingContent() {
               </ul>
             </div>
 
-            <div className="mt-8 space-y-2.5">
+            <div className="mt-7 pt-2 space-y-2.5">
               {isSubscriber ? (
                 <div className="space-y-2">
-                  <Button className="h-12 w-full gap-2 text-sm font-bold" disabled>
+                  <Button className="h-11 w-full gap-2 text-sm font-bold" disabled>
                     <Crown className="h-4 w-4" /> PicklyPro Pass Active
                   </Button>
                   {currentPeriodEnd && (
@@ -655,36 +656,40 @@ function PricingContent() {
               ) : (
                 <>
                   <Button
-                    className="group h-12 w-full gap-2 rounded-xl bg-gradient-to-r from-emerald-500 via-emerald-500 to-teal-400 text-sm font-bold text-slate-950 shadow-lg shadow-emerald-500/30 transition-all hover:scale-[1.01] hover:shadow-emerald-500/45"
+                    className="group h-11 w-full gap-2 rounded-xl bg-gradient-to-r from-emerald-500 via-emerald-500 to-teal-400 text-sm font-bold text-slate-950 shadow-lg shadow-emerald-500/30 transition-all hover:scale-[1.01] hover:shadow-emerald-500/45"
                     onClick={() => handleSubscribe('quarterly')}
                     disabled={loadingPlan !== null}
                   >
                     {loadingPlan === 'quarterly' ? (
                       <Loader2 className="h-4 w-4 animate-spin" />
                     ) : (
-                      <Crown className="h-4 w-4" />
+                      <Crown className="h-4 w-4 shrink-0" />
                     )}
-                    <span>{user ? 'Unlock 3-Month Pass ($44.99)' : 'Unlock PicklyPro Pass ($44.99)'}</span>
-                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                    <span>
+                      {holidayPromoAvailable && applyHolidayPromo
+                        ? 'Get 3-Month Pass ($22.50)'
+                        : 'Get 3-Month Pass ($44.99)'}
+                    </span>
+                    <ArrowRight className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-0.5" />
                   </Button>
                   <p className="text-center text-[11px] text-muted-foreground">
                     Instant unlock · Cancel anytime in 1 click ·{' '}
                     <Link href="/terms" className="underline hover:text-foreground">Terms</Link> &amp;{' '}
-                    <Link href="/privacy" className="underline hover:text-foreground">Privacy</Link> auto-accepted
+                    <Link href="/privacy" className="underline hover:text-foreground">Privacy</Link>
                   </p>
                 </>
               )}
             </div>
           </Card>
 
-          {/* RIGHT: Pro Monthly ($19.99/mo — Save 34%) */}
+          {/* RIGHT: Pro Monthly ($19.99/mo - Save 34%) */}
           <Card className="relative flex flex-col justify-between rounded-2xl border-emerald-500/30 bg-card/85 p-6 backdrop-blur transition-all hover:border-emerald-500/55">
             <div>
               <div className="flex items-center justify-between gap-2 mb-4">
-                <Badge variant="outline" className="gap-1 border-emerald-500/40 bg-emerald-500/10 text-[11px] text-emerald-400">
-                  <Flame className="h-3 w-3" /> Save 34% vs weekly
+                <Badge variant="outline" className="gap-1 border-emerald-500/40 bg-emerald-500/10 text-[11px] text-emerald-400 whitespace-nowrap">
+                  <Flame className="h-3 w-3" /> Save 34%
                 </Badge>
-                <span className="text-[11px] text-muted-foreground">Monthly billing</span>
+                <span className="text-[11px] text-muted-foreground whitespace-nowrap">Monthly billing</span>
               </div>
 
               <h2 className="text-xl font-bold">Pro Monthly</h2>
@@ -693,14 +698,14 @@ function PricingContent() {
               </p>
 
               <div className="my-6 pb-5 border-b border-border/60">
-                <div className="flex items-baseline gap-2">
-                  <span className="text-4xl font-extrabold tracking-tight tabular-nums">
+                <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+                  <span className="text-4xl font-extrabold tracking-tight tabular-nums whitespace-nowrap">
                     {holidayPromoAvailable && applyHolidayPromo ? '$10.00' : '$19.99'}
                   </span>
-                  <span className="text-sm text-muted-foreground">
+                  <span className="text-sm text-muted-foreground whitespace-nowrap">
                     {holidayPromoAvailable && applyHolidayPromo ? 'first month' : '/month'}
                   </span>
-                  <span className="text-xs line-through text-muted-foreground/65 tabular-nums">
+                  <span className="text-sm line-through text-muted-foreground/65 tabular-nums whitespace-nowrap">
                     {holidayPromoAvailable && applyHolidayPromo ? '$19.99' : '$30.29'}
                   </span>
                 </div>
@@ -731,7 +736,7 @@ function PricingContent() {
             <div className="mt-7 pt-2">
               {isSubscriber ? (
                 <Button variant="outline" className="h-10 w-full gap-1.5" disabled>
-                  <Crown className="h-4 w-4 text-amber-500" /> Pro Active
+                  <Crown className="h-4 w-4 text-amber-400" /> Pro Active
                 </Button>
               ) : (
                 <Button
@@ -743,116 +748,126 @@ function PricingContent() {
                   {loadingPlan === 'monthly' ? (
                     <Loader2 className="h-4 w-4 animate-spin" />
                   ) : (
-                    <Sparkles className="h-4 w-4" />
+                    <Sparkles className="h-4 w-4 shrink-0" />
                   )}
-                  {user ? 'Start Monthly ($19.99/mo)' : 'Sign in for Monthly'}
+                  <span>
+                    {holidayPromoAvailable && applyHolidayPromo
+                      ? 'Start Monthly ($10.00)'
+                      : 'Start Monthly ($19.99)'}
+                  </span>
                 </Button>
               )}
             </div>
           </Card>
+        </div>
 
-          {/* FLAGSHIP VIP: VIP AI Monthly ($39.99/mo - Exclusive MCP for Gemini, Claude & ChatGPT) */}
-          <Card
-            className={cn(
-              'relative flex flex-col justify-between rounded-2xl p-6 transition-all',
-              'border-2 border-violet-500/75 bg-gradient-to-b from-violet-500/[0.14] via-card to-amber-500/[0.06]',
-              'shadow-[0_0_50px_-14px_rgba(139,92,246,0.45)]',
-            )}
-          >
-            <div className="absolute inset-x-6 top-0 h-[2px] bg-gradient-to-r from-transparent via-violet-400 to-transparent" />
-            <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 whitespace-nowrap">
-              <Badge className="gap-1.5 rounded-full bg-gradient-to-r from-violet-500 to-fuchsia-500 px-3 py-1 text-[11px] font-bold text-white shadow-md">
-                <Bot className="h-3.5 w-3.5" /> EXCLUSIVE · AI MCP
-              </Badge>
-            </div>
-
-            <div className="pt-2">
-              <div className="flex items-center justify-between gap-2 mb-3">
-                <span className="text-xs font-semibold uppercase tracking-wider text-violet-400">
+        {/* Row 2: Full-Width Flagship VIP AI Monthly Horizontal Spotlight (Championship Gold) */}
+        <Card className="relative overflow-hidden rounded-2xl border-2 border-amber-400/55 bg-gradient-to-br from-amber-500/[0.11] via-card to-emerald-500/[0.06] shadow-[0_0_55px_-20px_rgba(245,158,11,0.35)]">
+          <div className="absolute inset-x-10 top-0 h-[2px] bg-gradient-to-r from-transparent via-amber-400 to-transparent" />
+          <div className="grid gap-6 p-6 sm:p-8 lg:grid-cols-12 lg:items-center">
+            <div className="space-y-4 lg:col-span-7">
+              <div className="flex flex-wrap items-center gap-2">
+                <Badge className="gap-1.5 rounded-full border border-amber-400/40 bg-amber-400/20 px-3 py-1 text-[11px] font-bold text-amber-300">
+                  <Crown className="h-3.5 w-3.5" /> VIP EXCLUSIVE · AI MCP
+                </Badge>
+                <Badge variant="outline" className="border-border/80 bg-background/60 text-[11px] font-medium text-foreground/85">
                   Gemini · Claude · ChatGPT
-                </span>
-                <span className="rounded-full bg-violet-500/15 px-2 py-0.5 text-[11px] font-bold text-violet-300">
-                  Monthly
-                </span>
+                </Badge>
               </div>
 
-              <h2 className="text-xl font-extrabold tracking-tight">VIP AI Monthly</h2>
-              <p className="mt-1 text-xs text-muted-foreground">
-                Plug live PicklyPro Grade A data directly into your own Gemini, Claude, or ChatGPT chat.
-              </p>
-
-              <div className="my-6 pb-5 border-b border-violet-500/20">
-                <div className="flex items-baseline gap-2">
-                  <span className="text-4xl font-extrabold tracking-tight tabular-nums text-foreground">
-                    {holidayPromoAvailable && applyHolidayPromo ? '$20.00' : '$39.99'}
-                  </span>
-                  <span className="text-sm text-muted-foreground">
-                    {holidayPromoAvailable && applyHolidayPromo ? 'first month' : '/month'}
-                  </span>
-                  {holidayPromoAvailable && applyHolidayPromo && (
-                    <span className="text-sm line-through text-muted-foreground/65 tabular-nums">$39.99</span>
-                  )}
-                </div>
-                {formatLocalApprox(holidayPromoAvailable && applyHolidayPromo ? 20.0 : 39.99, currency) && (
-                  <p className="mt-1 text-xs font-mono font-medium text-violet-300">
-                    {formatLocalApprox(holidayPromoAvailable && applyHolidayPromo ? 20.0 : 39.99, currency)}/mo · billed in USD
-                  </p>
-                )}
-                <p className="mt-1.5 text-xs font-medium text-violet-300">
-                  {holidayPromoAvailable && applyHolidayPromo
-                    ? '50% off first month with HOLIDAY50, then $39.99/mo'
-                    : 'Auto-expiring MCP token · cancel anytime in 1 click'}
+              <div>
+                <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-foreground">
+                  VIP AI Monthly
+                </h2>
+                <p className="mt-1.5 text-sm text-muted-foreground leading-relaxed">
+                  Plug live unlocked PicklyPro Grade A picks directly into your own Gemini, Claude, or ChatGPT chat via authenticated MCP. Your AI scans live web news, lineups, and late injuries before you bet.
                 </p>
               </div>
 
-              <ul className="space-y-2.5">
+              <ul className="grid gap-x-5 gap-y-2.5 sm:grid-cols-2">
                 {VIP_FEATURES.map((f) => (
-                  <li key={f} className="flex items-start gap-2.5 text-sm">
-                    <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-violet-500 text-white">
+                  <li key={f} className="flex items-start gap-2.5 text-xs sm:text-sm">
+                    <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-amber-400/20 text-amber-400">
                       <Check className="h-2.5 w-2.5 stroke-[3]" />
                     </span>
-                    <span className="text-foreground/95">{f}</span>
+                    <span className="text-foreground/95 leading-snug">{f}</span>
                   </li>
                 ))}
               </ul>
             </div>
 
-            <div className="mt-7 pt-2 space-y-2">
-              {(isVip || isOwner) ? (
-                <Button asChild className="h-11 w-full gap-2 bg-violet-500 font-bold text-white hover:bg-violet-400">
-                  <Link href="/vip-mcp">
-                    <Bot className="h-4 w-4" /> Open VIP MCP Setup
-                  </Link>
-                </Button>
-              ) : (
-                <Button
-                  className="group h-11 w-full gap-2 rounded-xl bg-gradient-to-r from-violet-500 via-purple-500 to-fuchsia-500 text-sm font-bold text-white shadow-lg shadow-violet-500/30 transition-all hover:scale-[1.01]"
-                  onClick={() => handleSubscribe('vip')}
-                  disabled={loadingPlan !== null}
-                >
-                  {loadingPlan === 'vip' ? (
-                    <Loader2 className="h-4 w-4 animate-spin" />
-                  ) : (
-                    <Bot className="h-4 w-4" />
-                  )}
-                  <span>
-                    {isSubscriber
-                      ? 'Upgrade to VIP AI ($39.99/mo)'
-                      : user
-                        ? (holidayPromoAvailable && applyHolidayPromo ? 'Unlock VIP ($20.00 1st mo)' : 'Unlock VIP AI ($39.99/mo)')
-                        : 'Sign in for VIP AI'}
+            <div className="lg:col-span-5">
+              <div className="rounded-xl border border-amber-400/30 bg-background/75 p-5 sm:p-6 space-y-4">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-xs font-semibold uppercase tracking-wider text-amber-300">
+                    Monthly VIP Access
                   </span>
-                </Button>
-              )}
-              <Link
-                href="/vip-mcp"
-                className="block text-center text-[11px] text-violet-400 hover:underline"
-              >
-                Preview all 6 VIP MCP tools →
-              </Link>
+                  <span className="rounded-full bg-emerald-500/15 px-2 py-0.5 text-[11px] font-semibold text-emerald-400">
+                    Auto-expiring MCP
+                  </span>
+                </div>
+
+                <div>
+                  <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+                    <span className="text-4xl font-extrabold tracking-tight tabular-nums text-foreground whitespace-nowrap">
+                      {holidayPromoAvailable && applyHolidayPromo ? '$20.00' : '$39.99'}
+                    </span>
+                    <span className="text-sm text-muted-foreground whitespace-nowrap">
+                      {holidayPromoAvailable && applyHolidayPromo ? 'first month' : '/month'}
+                    </span>
+                    {holidayPromoAvailable && applyHolidayPromo && (
+                      <span className="text-sm line-through text-muted-foreground/65 tabular-nums whitespace-nowrap">$39.99</span>
+                    )}
+                  </div>
+                  {formatLocalApprox(holidayPromoAvailable && applyHolidayPromo ? 20.0 : 39.99, currency) && (
+                    <p className="mt-1 text-xs font-mono font-medium text-amber-300">
+                      {formatLocalApprox(holidayPromoAvailable && applyHolidayPromo ? 20.0 : 39.99, currency)}/mo · billed in USD
+                    </p>
+                  )}
+                  <p className="mt-1.5 text-xs text-muted-foreground">
+                    {holidayPromoAvailable && applyHolidayPromo
+                      ? '50% off first month with HOLIDAY50, then $39.99/mo · cancel in 1 click'
+                      : 'Includes everything in Pro Pass + private /mcp/vip · cancel in 1 click'}
+                  </p>
+                </div>
+
+                <div className="space-y-2.5 pt-1">
+                  {(isVip || isOwner) ? (
+                    <Button asChild className="h-11 w-full gap-2 rounded-xl bg-gradient-to-r from-amber-400 via-amber-300 to-yellow-400 text-sm font-bold text-slate-950 hover:brightness-105">
+                      <Link href="/vip-mcp">
+                        <Bot className="h-4 w-4" /> Open VIP MCP Setup
+                      </Link>
+                    </Button>
+                  ) : (
+                    <Button
+                      className="group h-11 w-full gap-2 rounded-xl bg-gradient-to-r from-amber-400 via-amber-300 to-yellow-400 text-sm font-bold text-slate-950 shadow-lg shadow-amber-500/20 transition-all hover:brightness-105"
+                      onClick={() => handleSubscribe('vip')}
+                      disabled={loadingPlan !== null}
+                    >
+                      {loadingPlan === 'vip' ? (
+                        <Loader2 className="h-4 w-4 animate-spin" />
+                      ) : (
+                        <Bot className="h-4 w-4 shrink-0" />
+                      )}
+                      <span>
+                        {isSubscriber
+                          ? holidayPromoAvailable && applyHolidayPromo ? 'Upgrade to VIP ($20.00)' : 'Upgrade to VIP ($39.99)'
+                          : holidayPromoAvailable && applyHolidayPromo ? 'Unlock VIP AI ($20.00)' : 'Unlock VIP AI ($39.99)'}
+                      </span>
+                      <ArrowRight className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-0.5" />
+                    </Button>
+                  )}
+                  <Link
+                    href="/vip-mcp"
+                    className="block text-center text-xs font-medium text-amber-300 hover:underline"
+                  >
+                    Explore all 6 VIP MCP tools &amp; Gemini setup →
+                  </Link>
+                </div>
+              </div>
             </div>
-          </Card>
-        </div>
+          </div>
+        </Card>
 
         {/* ── 3. Clean Horizontal Free Plan Bar (Zero Competition with Paid Cards) ── */}
         <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-border/80 bg-muted/25 px-5 py-4 text-sm">
@@ -966,7 +981,7 @@ function PricingContent() {
                   <th className="px-4 py-3.5 font-semibold text-emerald-400">
                     PicklyPro Pass
                   </th>
-                  <th className="px-4 py-3.5 font-semibold text-violet-400">
+                  <th className="px-4 py-3.5 font-semibold text-amber-400">
                     VIP AI Monthly ($39.99)
                   </th>
                 </tr>
@@ -1001,13 +1016,13 @@ function PricingContent() {
                           className={cn(
                             'flex h-4 w-4 shrink-0 items-center justify-center rounded-full',
                             row.vipHighlight
-                              ? 'bg-violet-500 text-white'
-                              : 'bg-violet-500/15 text-violet-400',
+                              ? 'bg-amber-400 text-slate-950'
+                              : 'bg-amber-400/15 text-amber-400',
                           )}
                         >
                           <Check className="h-2.5 w-2.5 stroke-[3]" />
                         </span>
-                        <span className={cn('text-xs sm:text-sm', row.vipHighlight && 'text-violet-300 font-semibold')}>
+                        <span className={cn('text-xs sm:text-sm', row.vipHighlight && 'text-amber-300 font-semibold')}>
                           {row.vip}
                         </span>
                       </span>

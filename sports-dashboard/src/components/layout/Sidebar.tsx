@@ -75,7 +75,7 @@ export function SidebarNavContent({
                             active
                               ? 'bg-black/20 text-primary-foreground'
                               : badge === 'VIP'
-                                ? 'bg-violet-500/20 text-violet-400'
+                                ? 'bg-amber-400/15 text-amber-400 ring-1 ring-inset ring-amber-400/30'
                                 : badge === 'PRO'
                                   ? 'bg-amber-500/15 text-amber-500'
                                   : 'bg-emerald-500/15 text-emerald-500',
@@ -119,13 +119,13 @@ export function SidebarNavContent({
             className={cn(
               'flex items-center gap-2.5 rounded-lg border px-3 py-2.5 text-xs transition-colors',
               isVip || isOwner
-                ? 'border-violet-500/40 bg-violet-500/10 hover:bg-violet-500/15'
+                ? 'border-amber-400/45 bg-gradient-to-r from-amber-500/15 via-amber-500/5 to-emerald-500/10 hover:border-amber-400/65'
                 : 'border-amber-500/35 bg-amber-500/10 hover:bg-amber-500/15',
             )}
           >
-            <Crown className={cn('h-4 w-4 shrink-0', isVip || isOwner ? 'text-violet-400' : 'text-amber-500')} />
+            <Crown className={cn('h-4 w-4 shrink-0', isVip || isOwner ? 'text-amber-400' : 'text-amber-500')} />
             <div className="min-w-0 flex-1">
-              <p className={cn('font-semibold', isVip || isOwner ? 'text-violet-300' : 'text-amber-500')}>
+              <p className={cn('font-semibold', isVip || isOwner ? 'text-amber-300' : 'text-amber-500')}>
                 {isOwner ? 'Owner VIP Active' : isVip ? 'PicklyPro VIP Active' : 'PicklyPro Pass Active'}
               </p>
               <p className="truncate text-[11px] text-muted-foreground">
