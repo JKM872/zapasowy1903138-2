@@ -297,7 +297,7 @@ export default function VipMcpPage() {
               <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight leading-[1.12]">
                 Connect PicklyPro Grade A directly to{' '}
                 <span className="bg-gradient-to-r from-emerald-400 via-teal-300 to-amber-300 bg-clip-text text-transparent">
-                  Gemini, Claude &amp; ChatGPT
+                  Gemini, Claude, ChatGPT &amp; Grok
                 </span>
               </h1>
 
@@ -436,7 +436,7 @@ export default function VipMcpPage() {
                     <KeyRound className="h-4 w-4 text-amber-400" /> Personal VIP MCP Key &amp; Session Control
                   </h2>
                   <p className="text-xs text-muted-foreground mt-0.5">
-                    Use OAuth 2.1 in Gemini Web / Claude / ChatGPT, or generate a personal Bearer key for Gemini CLI, Antigravity, or Cursor.
+                    Use OAuth 2.1 in Gemini Web / Claude / ChatGPT / Grok, or generate a personal Bearer key for Grok Build, Antigravity, or Gemini CLI.
                   </p>
                 </div>
                 <div className="flex flex-wrap gap-2">
@@ -507,6 +507,7 @@ export default function VipMcpPage() {
         <AiMcpSetupGuide
           endpoint={endpoint}
           cliSnippet={cliSnippet}
+          freshToken={freshToken}
           hasVipAccess={hasVipAccess}
           holidayActive={holidayActive}
           checkoutLoading={checkoutLoading}

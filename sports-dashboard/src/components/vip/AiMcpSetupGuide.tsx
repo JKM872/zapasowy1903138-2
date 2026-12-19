@@ -18,73 +18,44 @@ import { Card } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { cn } from '@/lib/utils'
 
-export type ClientTabId = 'gemini' | 'claude' | 'chatgpt' | 'cli'
+export type ClientTabId = 'gemini' | 'claude' | 'chatgpt' | 'grok' | 'antigravity'
 
 export function GeminiLogo({ className = 'h-4 w-4' }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
-      <defs>
-        <linearGradient id="pp-gemini-grad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#4285F4" />
-          <stop offset="55%" stopColor="#34A853" />
-          <stop offset="100%" stopColor="#10B981" />
-        </linearGradient>
-      </defs>
-      <path
-        d="M12 2C12 7.52 16.48 12 22 12C16.48 12 12 16.48 12 22C12 16.48 7.52 12 2 12C7.52 12 12 7.52 12 2Z"
-        fill="url(#pp-gemini-grad)"
-      />
-    </svg>
-  )
+  return <img src="/icons/ai/gemini.svg" alt="" className={cn('shrink-0', className)} aria-hidden="true" />
 }
 
 export function ClaudeLogo({ className = 'h-4 w-4' }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
-      <g stroke="#D97757" strokeWidth="2.1" strokeLinecap="round">
-        <line x1="12" y1="3" x2="12" y2="21" />
-        <line x1="3" y1="12" x2="21" y2="12" />
-        <line x1="5.6" y1="5.6" x2="18.4" y2="18.4" />
-        <line x1="18.4" y1="5.6" x2="5.6" y2="18.4" />
-      </g>
-      <circle cx="12" cy="12" r="2.6" fill="#D97757" />
-    </svg>
-  )
+  return <img src="/icons/ai/claude.svg" alt="" className={cn('shrink-0', className)} aria-hidden="true" />
+}
+
+export function AntigravityLogo({ className = 'h-4 w-4' }: { className?: string }) {
+  return <img src="/icons/ai/antigravity.svg" alt="" className={cn('shrink-0', className)} aria-hidden="true" />
 }
 
 export function ChatGptLogo({ className = 'h-4 w-4' }: { className?: string }) {
   return (
-    <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
-      <g stroke="#10A37F" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M12 3.5a4.2 4.2 0 0 1 3.8 2.4l2.7 4.7a4.2 4.2 0 0 1-1.5 5.7l-1.4.8" />
-        <path d="M19.3 8.1a4.2 4.2 0 0 1 0 4.5l-2.7 4.7a4.2 4.2 0 0 1-5.7 1.5l-1.4-.8" />
-        <path d="M18.6 16.2a4.2 4.2 0 0 1-3.8 2.3H9.4a4.2 4.2 0 0 1-4.2-4.2v-1.6" />
-        <path d="M12 20.5a4.2 4.2 0 0 1-3.8-2.4l-2.7-4.7a4.2 4.2 0 0 1 1.5-5.7l1.4-.8" />
-        <path d="M4.7 15.9a4.2 4.2 0 0 1 0-4.5l2.7-4.7a4.2 4.2 0 0 1 5.7-1.5l1.4.8" />
-        <path d="M5.4 7.8a4.2 4.2 0 0 1 3.8-2.3h5.4a4.2 4.2 0 0 1 4.2 4.2v1.6" />
-      </g>
+    <svg
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      fillRule="evenodd"
+      className={cn('shrink-0 text-foreground', className)}
+      aria-hidden="true"
+    >
+      <path d="M9.205 8.658v-2.26c0-.19.072-.333.238-.428l4.543-2.616c.619-.357 1.356-.523 2.117-.523 2.854 0 4.662 2.212 4.662 4.566 0 .167 0 .357-.024.547l-4.71-2.759a.797.797 0 00-.856 0l-5.97 3.473zm10.609 8.8V12.06c0-.333-.143-.57-.429-.737l-5.97-3.473 1.95-1.118a.433.433 0 01.476 0l4.543 2.617c1.309.76 2.189 2.378 2.189 3.948 0 1.808-1.07 3.473-2.76 4.163zM7.802 12.703l-1.95-1.142c-.167-.095-.239-.238-.239-.428V5.899c0-2.545 1.95-4.472 4.591-4.472 1 0 1.927.333 2.712.928L8.23 5.067c-.285.166-.428.404-.428.737v6.898zM12 15.128l-2.795-1.57v-3.33L12 8.658l2.795 1.57v3.33L12 15.128zm1.796 7.23c-1 0-1.927-.332-2.712-.927l4.686-2.712c.285-.166.428-.404.428-.737v-6.898l1.974 1.142c.167.095.238.238.238.428v5.233c0 2.545-1.974 4.472-4.614 4.472zm-5.637-5.303l-4.544-2.617c-1.308-.761-2.188-2.378-2.188-3.948A4.482 4.482 0 014.21 6.327v5.423c0 .333.143.571.428.738l5.947 3.449-1.95 1.118a.432.432 0 01-.476 0zm-.262 3.9c-2.688 0-4.662-2.021-4.662-4.519 0-.19.024-.38.047-.57l4.686 2.71c.286.167.571.167.856 0l5.97-3.448v2.26c0 .19-.07.333-.237.428l-4.543 2.616c-.619.357-1.356.523-2.117.523zm5.899 2.83a5.947 5.947 0 005.827-4.756C22.287 18.339 24 15.84 24 13.296c0-1.665-.713-3.282-1.998-4.448.119-.5.19-.999.19-1.498 0-3.401-2.759-5.947-5.946-5.947-.642 0-1.26.095-1.88.31A5.962 5.962 0 0010.205 0a5.947 5.947 0 00-5.827 4.757C1.713 5.447 0 7.945 0 10.49c0 1.666.713 3.283 1.998 4.448-.119.5-.19 1-.19 1.499 0 3.401 2.759 5.946 5.946 5.946.642 0 1.26-.095 1.88-.309a5.96 5.96 0 004.162 1.713z" />
     </svg>
   )
 }
 
-export function CursorLogo({ className = 'h-4 w-4' }: { className?: string }) {
+export function GrokLogo({ className = 'h-4 w-4' }: { className?: string }) {
   return (
-    <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
-      <path d="M12 2.5L20.2 7.25V16.75L12 21.5L3.8 16.75V7.25L12 2.5Z" stroke="#E2E8F0" strokeWidth="1.6" />
-      <path d="M12 2.5V12L20.2 7.25" fill="#E2E8F0" fillOpacity="0.22" />
-      <path d="M12 12L20.2 7.25V16.75L12 21.5V12Z" fill="#34D399" fillOpacity="0.35" />
-      <path d="M12 12L3.8 7.25L12 2.5V12Z" fill="#F8FAFC" fillOpacity="0.65" />
-      <path d="M12 12L3.8 16.75V7.25L12 12Z" fill="#94A3B8" fillOpacity="0.35" />
-    </svg>
-  )
-}
-
-export function AntigravityCliLogo({ className = 'h-4 w-4' }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
-      <rect x="2.5" y="4" width="19" height="16" rx="3.5" stroke="#FBBF24" strokeWidth="1.7" fill="#FBBF24" fillOpacity="0.1" />
-      <path d="M7 9.5L10.2 12L7 14.5" stroke="#34D399" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" />
-      <line x1="12.5" y1="14.5" x2="17" y2="14.5" stroke="#FBBF24" strokeWidth="1.9" strokeLinecap="round" />
+    <svg
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      fillRule="evenodd"
+      className={cn('shrink-0 text-foreground', className)}
+      aria-hidden="true"
+    >
+      <path d="M9.27 15.29l7.978-5.897c.391-.29.95-.177 1.137.272.98 2.369.542 5.215-1.41 7.169-1.951 1.954-4.667 2.382-7.149 1.406l-2.711 1.257c3.889 2.661 8.611 2.003 11.562-.953 2.341-2.344 3.066-5.539 2.388-8.42l.006.007c-.983-4.232.242-5.924 2.75-9.383.06-.082.12-.164.179-.248l-3.301 3.305v-.01L9.267 15.292M7.623 16.723c-2.792-2.67-2.31-6.801.071-9.184 1.761-1.763 4.647-2.483 7.166-1.425l2.705-1.25a7.808 7.808 0 00-1.829-1A8.975 8.975 0 005.984 5.83c-2.533 2.536-3.33 6.436-1.962 9.764 1.022 2.487-.653 4.246-2.34 6.022-.599.63-1.199 1.259-1.682 1.925l7.62-6.815" />
     </svg>
   )
 }
@@ -92,14 +63,13 @@ export function AntigravityCliLogo({ className = 'h-4 w-4' }: { className?: stri
 const CLIENT_STRIP_ITEMS: {
   id: ClientTabId
   label: string
-  authLabel: string
   renderLogo: (className?: string) => React.ReactNode
 }[] = [
-  { id: 'gemini', label: 'Google Gemini', authLabel: 'OAuth 2.1', renderLogo: (c) => <GeminiLogo className={c} /> },
-  { id: 'claude', label: 'Claude', authLabel: 'OAuth 2.1', renderLogo: (c) => <ClaudeLogo className={c} /> },
-  { id: 'chatgpt', label: 'ChatGPT', authLabel: 'OAuth 2.1', renderLogo: (c) => <ChatGptLogo className={c} /> },
-  { id: 'cli', label: 'Cursor', authLabel: 'API Key', renderLogo: (c) => <CursorLogo className={c} /> },
-  { id: 'cli', label: 'Antigravity / CLI', authLabel: 'API Key', renderLogo: (c) => <AntigravityCliLogo className={c} /> },
+  { id: 'gemini', label: 'Google Gemini', renderLogo: (c) => <GeminiLogo className={c} /> },
+  { id: 'claude', label: 'Claude', renderLogo: (c) => <ClaudeLogo className={c} /> },
+  { id: 'chatgpt', label: 'ChatGPT', renderLogo: (c) => <ChatGptLogo className={c} /> },
+  { id: 'grok', label: 'Grok / Grok Build', renderLogo: (c) => <GrokLogo className={c} /> },
+  { id: 'antigravity', label: 'Antigravity / CLI', renderLogo: (c) => <AntigravityLogo className={c} /> },
 ]
 
 export function AiClientsLogoStrip({
@@ -119,7 +89,7 @@ export function AiClientsLogoStrip({
           const isSelected = activeTab === item.id
           return (
             <button
-              key={item.label}
+              key={item.id}
               type="button"
               onClick={() => onSelect(item.id)}
               className={cn(
@@ -129,7 +99,7 @@ export function AiClientsLogoStrip({
                   : 'border-border/80 bg-background/70 text-muted-foreground hover:border-emerald-500/40 hover:text-foreground',
               )}
             >
-              {item.renderLogo('h-4 w-4 shrink-0')}
+              {item.renderLogo('h-4 w-4')}
               <span>{item.label}</span>
             </button>
           )
@@ -145,6 +115,7 @@ const EXAMPLE_PROMPT =
 interface AiMcpSetupGuideProps {
   endpoint: string
   cliSnippet: string
+  freshToken?: string | null
   hasVipAccess: boolean
   holidayActive: boolean
   checkoutLoading: boolean
@@ -163,7 +134,8 @@ const GUIDE_TABS: {
   { id: 'gemini', name: 'Google Gemini', badge: 'OAuth 2.1', renderLogo: (c) => <GeminiLogo className={c} /> },
   { id: 'claude', name: 'Claude', badge: 'OAuth 2.1', renderLogo: (c) => <ClaudeLogo className={c} /> },
   { id: 'chatgpt', name: 'ChatGPT', badge: 'OAuth 2.1', renderLogo: (c) => <ChatGptLogo className={c} /> },
-  { id: 'cli', name: 'Cursor / Antigravity / CLI', badge: 'API Key', renderLogo: (c) => <CursorLogo className={c} /> },
+  { id: 'grok', name: 'Grok / Grok Build', badge: 'Connectors / CLI', renderLogo: (c) => <GrokLogo className={c} /> },
+  { id: 'antigravity', name: 'Antigravity / CLI', badge: 'API Key', renderLogo: (c) => <AntigravityLogo className={c} /> },
 ]
 
 function MenuBreadcrumb({ parts }: { parts: string[] }) {
@@ -212,19 +184,21 @@ function VisualFlowMockup({
   client,
   endpoint,
   cliSnippet,
+  grokCliCommand,
   onCopy,
 }: {
   client: ClientTabId
   endpoint: string
   cliSnippet: string
+  grokCliCommand: string
   onCopy: (value: string, label: string) => void
 }) {
-  if (client === 'cli') {
+  if (client === 'antigravity') {
     return (
       <div className="rounded-xl border border-border/80 bg-background/90 overflow-hidden shadow-inner min-w-0">
         <div className="flex items-center justify-between gap-2 border-b border-border/70 bg-muted/40 px-3.5 py-2.5">
           <div className="flex items-center gap-2 min-w-0">
-            <span className="flex items-center gap-1">
+            <span className="flex items-center gap-1 shrink-0">
               <span className="h-2.5 w-2.5 rounded-full bg-red-500/70" />
               <span className="h-2.5 w-2.5 rounded-full bg-amber-400/70" />
               <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/70" />
@@ -247,10 +221,7 @@ function VisualFlowMockup({
         <div className="p-4 space-y-4">
           <div className="flex flex-wrap items-center gap-2 text-[11px]">
             <span className="inline-flex items-center gap-1.5 rounded-md border border-border/70 bg-muted/40 px-2 py-1 font-medium text-foreground">
-              <CursorLogo className="h-3.5 w-3.5" /> Cursor
-            </span>
-            <span className="inline-flex items-center gap-1.5 rounded-md border border-border/70 bg-muted/40 px-2 py-1 font-medium text-foreground">
-              <AntigravityCliLogo className="h-3.5 w-3.5" /> Antigravity
+              <AntigravityLogo className="h-3.5 w-3.5" /> Google Antigravity
             </span>
             <span className="inline-flex items-center gap-1.5 rounded-md border border-border/70 bg-muted/40 px-2 py-1 font-medium text-foreground">
               <GeminiLogo className="h-3.5 w-3.5" /> Gemini CLI
@@ -281,10 +252,88 @@ function VisualFlowMockup({
     )
   }
 
+  if (client === 'grok') {
+    return (
+      <div className="rounded-xl border border-border/80 bg-background/90 overflow-hidden shadow-inner min-w-0">
+        <div className="flex items-center justify-between gap-2 border-b border-border/70 bg-muted/40 px-3.5 py-2.5">
+          <div className="flex items-center gap-2 min-w-0">
+            <span className="flex items-center gap-1 shrink-0">
+              <span className="h-2.5 w-2.5 rounded-full bg-red-500/70" />
+              <span className="h-2.5 w-2.5 rounded-full bg-amber-400/70" />
+              <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/70" />
+            </span>
+            <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-foreground truncate">
+              <GrokLogo className="h-4 w-4" />
+              <span className="truncate">Grok · Connectors &amp; Grok Build</span>
+            </span>
+          </div>
+          <span className="font-mono text-[10px] text-muted-foreground shrink-0 hidden sm:inline">
+            grok.com/connectors
+          </span>
+        </div>
+
+        <div className="p-4 space-y-3">
+          {/* Web Connector panel */}
+          <div className="rounded-lg border border-border/80 bg-card/90 p-3.5 space-y-2.5">
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-xs font-bold text-foreground">Bring Your Own MCP (Grok Web)</span>
+              <Badge variant="outline" className="text-[10px] border-amber-400/35 text-amber-300">
+                Web App
+              </Badge>
+            </div>
+            <div className="flex items-center gap-2 rounded-md border border-emerald-500/40 bg-background/80 px-2.5 py-1.5 font-mono text-[11px] text-emerald-300 min-w-0">
+              <span className="truncate flex-1">{endpoint}</span>
+              <Check className="h-3.5 w-3.5 text-emerald-400 shrink-0" />
+            </div>
+          </div>
+
+          {/* Grok Build CLI command */}
+          <div className="rounded-lg border border-border/80 bg-card/90 p-3.5 space-y-2">
+            <div className="flex items-center justify-between gap-2">
+              <span className="inline-flex items-center gap-1.5 text-xs font-bold text-foreground">
+                <Terminal className="h-3.5 w-3.5 text-amber-400 shrink-0" /> Grok Build Terminal / Desktop
+              </span>
+              <Button
+                size="sm"
+                variant="outline"
+                className="h-6 gap-1 px-2 text-[10px] shrink-0"
+                onClick={() => onCopy(grokCliCommand, 'Grok Build CLI command')}
+              >
+                <Copy className="h-3 w-3" /> Copy
+              </Button>
+            </div>
+            <pre className="overflow-x-auto rounded-md border border-border/70 bg-muted/40 p-2.5 font-mono text-[10px] leading-relaxed text-amber-300">
+              {grokCliCommand}
+            </pre>
+          </div>
+
+          <div className="flex items-center justify-center">
+            <span className="flex h-6 w-6 items-center justify-center rounded-full border border-emerald-500/40 bg-emerald-500/10 text-emerald-400">
+              <ArrowDown className="h-3.5 w-3.5" />
+            </span>
+          </div>
+
+          <div className="rounded-lg border border-emerald-500/35 bg-emerald-500/[0.07] p-3 space-y-1.5">
+            <div className="flex items-center justify-between gap-2">
+              <span className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-300">
+                <span className="h-2 w-2 rounded-full bg-emerald-400" />
+                PicklyPro VIP active in Grok &amp; Grok Build
+              </span>
+              <MessageSquare className="h-3.5 w-3.5 text-emerald-400 shrink-0" />
+            </div>
+            <p className="text-[11px] text-muted-foreground leading-relaxed">
+              Cross-checked today Grade A picks with live X &amp; web injury updates. 2 strong PLAY picks ready.
+            </p>
+          </div>
+        </div>
+      </div>
+    )
+  }
+
   const meta = {
     gemini: {
       domain: 'gemini.google.com',
-      logo: <GeminiLogo className="h-4 w-4 shrink-0" />,
+      logo: <GeminiLogo className="h-4 w-4" />,
       windowTitle: 'Gemini · Connected Apps',
       dialogTitle: 'Add a custom app',
       fieldLabel: 'App / Remote MCP URL',
@@ -294,7 +343,7 @@ function VisualFlowMockup({
     },
     claude: {
       domain: 'claude.ai',
-      logo: <ClaudeLogo className="h-4 w-4 shrink-0" />,
+      logo: <ClaudeLogo className="h-4 w-4" />,
       windowTitle: 'Claude · Settings / Connectors',
       dialogTitle: 'Add custom connector',
       fieldLabel: 'Remote MCP Server URL',
@@ -304,7 +353,7 @@ function VisualFlowMockup({
     },
     chatgpt: {
       domain: 'chatgpt.com',
-      logo: <ChatGptLogo className="h-4 w-4 shrink-0" />,
+      logo: <ChatGptLogo className="h-4 w-4" />,
       windowTitle: 'ChatGPT · Apps & Connectors',
       dialogTitle: 'New custom MCP connector',
       fieldLabel: 'Server Endpoint URL (OAuth)',
@@ -316,7 +365,6 @@ function VisualFlowMockup({
 
   return (
     <div className="rounded-xl border border-border/80 bg-background/90 overflow-hidden shadow-inner min-w-0">
-      {/* Window chrome */}
       <div className="flex items-center justify-between gap-2 border-b border-border/70 bg-muted/40 px-3.5 py-2.5">
         <div className="flex items-center gap-2 min-w-0">
           <span className="flex items-center gap-1 shrink-0">
@@ -334,9 +382,7 @@ function VisualFlowMockup({
         </span>
       </div>
 
-      {/* Visual flow body */}
       <div className="p-4 space-y-3">
-        {/* Step A: Client modal mockup */}
         <div className="rounded-lg border border-border/80 bg-card/90 p-3.5 space-y-2.5">
           <div className="flex items-center justify-between gap-2">
             <span className="text-xs font-bold text-foreground">{meta.dialogTitle}</span>
@@ -359,14 +405,12 @@ function VisualFlowMockup({
           </div>
         </div>
 
-        {/* Arrow connector */}
         <div className="flex items-center justify-center">
           <span className="flex h-6 w-6 items-center justify-center rounded-full border border-amber-400/40 bg-amber-400/10 text-amber-300">
             <ArrowDown className="h-3.5 w-3.5" />
           </span>
         </div>
 
-        {/* Step B: PicklyPro OAuth approval screen */}
         <div className="rounded-lg border border-amber-400/35 bg-amber-400/[0.06] p-3 flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2 min-w-0">
             <ShieldCheck className="h-4 w-4 text-amber-300 shrink-0" />
@@ -380,14 +424,12 @@ function VisualFlowMockup({
           </span>
         </div>
 
-        {/* Arrow connector */}
         <div className="flex items-center justify-center">
           <span className="flex h-6 w-6 items-center justify-center rounded-full border border-emerald-500/40 bg-emerald-500/10 text-emerald-400">
             <ArrowDown className="h-3.5 w-3.5" />
           </span>
         </div>
 
-        {/* Step C: Connected live chat preview */}
         <div className="rounded-lg border border-emerald-500/35 bg-emerald-500/[0.07] p-3 space-y-1.5">
           <div className="flex items-center justify-between gap-2">
             <span className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-300">
@@ -406,6 +448,7 @@ function VisualFlowMockup({
 export function AiMcpSetupGuide({
   endpoint,
   cliSnippet,
+  freshToken,
   hasVipAccess,
   holidayActive,
   checkoutLoading,
@@ -414,9 +457,10 @@ export function AiMcpSetupGuide({
   onCopy,
   onUpgrade,
 }: AiMcpSetupGuideProps) {
+  const grokCliCommand = `grok mcp add --transport http picklypro-vip ${endpoint} --header "Authorization: Bearer ${freshToken || 'YOUR_VIP_MCP_KEY'}"`
+
   return (
     <Card id="mcp-setup-guide" className="p-5 sm:p-6 space-y-5 border-border/85 bg-card/90 min-w-0 scroll-mt-20">
-      {/* Section Heading */}
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="space-y-1 min-w-0">
           <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-300">
@@ -443,8 +487,8 @@ export function AiMcpSetupGuide({
         </div>
       </div>
 
-      {/* Client Selector Tabs with Brand Logos */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+      {/* 5 Client Selector Tabs with Official Brand Logos */}
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2">
         {GUIDE_TABS.map((tab) => {
           const active = selectedClient === tab.id
           return (
@@ -466,7 +510,7 @@ export function AiMcpSetupGuide({
                 <span className={cn('block truncate text-xs font-bold', active ? 'text-foreground' : 'text-foreground/85')}>
                   {tab.name}
                 </span>
-                <span className={cn('block text-[10px] font-medium', active ? 'text-amber-300' : 'text-muted-foreground')}>
+                <span className={cn('block truncate text-[10px] font-medium', active ? 'text-amber-300' : 'text-muted-foreground')}>
                   {tab.badge}
                 </span>
               </span>
@@ -477,7 +521,6 @@ export function AiMcpSetupGuide({
 
       {/* 2-Column Graphical Walkthrough */}
       <div className="grid gap-6 lg:grid-cols-12 lg:items-start pt-1">
-        {/* Left: Numbered Step-by-Step Instructions */}
         <div className="lg:col-span-6 min-w-0">
           {selectedClient === 'gemini' && (
             <div>
@@ -566,37 +609,59 @@ export function AiMcpSetupGuide({
             </div>
           )}
 
-          {selectedClient === 'cli' && (
+          {selectedClient === 'grok' && (
+            <div>
+              <StepRow num={1} title="Open Grok Connectors or Grok Build">
+                <p>On the web go to <strong className="text-foreground">grok.com/connectors</strong>, or open <strong className="text-foreground">Grok Build</strong> (Desktop / Terminal UI):</p>
+                <MenuBreadcrumb parts={['grok.com/connectors', 'Add a custom connector']} />
+              </StepRow>
+              <StepRow num={2} title="Paste the VIP URL or run 1-line Grok Build CLI">
+                <p>In Grok Web, paste <code className="font-mono text-amber-300 break-all">{endpoint}</code>. In Grok Build, run the command shown on the right (with your Bearer key).</p>
+              </StepRow>
+              <StepRow num={3} title="Approve PicklyPro OAuth or Bearer Auth">
+                <p>Your active VIP Monthly subscription is checked live on every tool call. Access stops automatically if VIP ends or keys are revoked.</p>
+              </StepRow>
+              <StepRow num={4} title="Cross-check live X & web news with Grade A picks" isLast>
+                <div className="rounded-lg border border-emerald-500/30 bg-emerald-500/[0.06] p-2.5 space-y-2">
+                  <p className="text-xs italic text-foreground/90">&ldquo;{EXAMPLE_PROMPT}&rdquo;</p>
+                  <Button size="sm" variant="outline" className="h-7 gap-1.5 text-[11px]" onClick={() => onCopy(EXAMPLE_PROMPT, 'example prompt')}>
+                    <Copy className="h-3 w-3" /> Copy Starter Prompt
+                  </Button>
+                </div>
+              </StepRow>
+            </div>
+          )}
+
+          {selectedClient === 'antigravity' && (
             <div>
               <StepRow num={1} title="Generate your personal VIP Bearer key">
                 <p>Click <strong className="text-foreground">Generate Key</strong> in your VIP panel above to create a revocable personal key (<code className="font-mono text-amber-300">pp_vip_...</code>).</p>
               </StepRow>
-              <StepRow num={2} title="Open your AI editor or CLI MCP config">
-                <p>Open the MCP settings file in your tool:</p>
-                <MenuBreadcrumb parts={['Cursor / Antigravity / Gemini CLI', 'MCP Settings', 'mcp_config.json']} />
+              <StepRow num={2} title="Open your Antigravity or Gemini CLI MCP config">
+                <p>Open the MCP settings file in your workspace or home directory:</p>
+                <MenuBreadcrumb parts={['Antigravity / Gemini CLI', 'MCP Settings', 'mcp_config.json']} />
               </StepRow>
               <StepRow num={3} title="Paste the JSON block shown on the right">
-                <p>Copy the ready-to-use JSON block with <strong className="text-foreground">Copy</strong> and save your config. Reload your client to activate all 6 feeds.</p>
+                <p>Copy the ready-to-use JSON block with <strong className="text-foreground">Copy</strong> and save your config. Reload to activate all 6 feeds.</p>
               </StepRow>
               <StepRow num={4} title="Rotate or revoke anytime in 1 click" isLast>
-                <p>Every request checks your live VIP subscription status and respects per-user rate limits (60/hr, 300/day).</p>
+                <p>Every request verifies your live VIP subscription status and respects per-user rate limits (60/hr, 300/day).</p>
               </StepRow>
             </div>
           )}
         </div>
 
-        {/* Right: Graphical App Mockup Diagram */}
         <div className="lg:col-span-6 min-w-0">
           <VisualFlowMockup
             client={selectedClient}
             endpoint={endpoint}
             cliSnippet={cliSnippet}
+            grokCliCommand={grokCliCommand}
             onCopy={onCopy}
           />
         </div>
       </div>
 
-      {/* Conversion callout for non-VIP visitors */}
       {!hasVipAccess && (
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl border border-amber-400/35 bg-amber-400/[0.07] p-4">
           <div className="space-y-0.5 min-w-0">
