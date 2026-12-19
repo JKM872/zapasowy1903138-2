@@ -28,12 +28,31 @@ export interface AuthUser {
   provider: 'firebase' | 'supabase'
 }
 
+const POST_AUTH_RETURN_KEY = 'pickly_post_auth_return'
+
+function isSafeRelativePath(path: string): boolean {
+  return path.startsWith('/') && !path.startsWith('//')
+}
+
+function consumePostAuthReturn(): string | null {
+  try {
+    const saved = window.sessionStorage.getItem(POST_AUTH_RETURN_KEY)
+    if (!saved) return null
+    window.sessionStorage.removeItem(POST_AUTH_RETURN_KEY)
+    return isSafeRelativePath(saved) ? saved : null
+  } catch {
+    return null
+  }
+}
+
 interface AuthResult {
   error: string | null
   /** True when registration immediately established an authenticated session */
   immediateSignIn?: boolean
   /** True when user closed the OAuth popup intentionally (not an error) */
   canceled?: boolean
+  /** True when full-page OAuth redirect is in progress */
+  redirecting?: boolean
 }
 
 interface AuthState {
@@ -176,6 +195,35 @@ export const useAuthStore = create<AuthState>((set, get) => ({
       return
     }
 
+    // Register auth listener BEFORE getSession() so no SIGNED_IN event during PKCE code exchange is missed.
+    supabase.auth.onAuthStateChange((_event, session) => {
+      const u = session?.user
+      set({
+        user: u ? mapSupabaseUser(u) : null,
+        token: session?.access_token ?? '',
+        session,
+        loading: false,
+        initialized: true,
+        authProvider: 'supabase',
+      })
+      if (u && typeof window !== 'undefined') {
+        const saved = consumePostAuthReturn()
+        const current = `${window.location.pathname}${window.location.search}`
+        if (saved && saved !== current) {
+          window.location.replace(saved)
+        }
+      }
+    })
+
+    // Reset loading flag if mobile Safari/Chrome restores page from bfcache after Back button.
+    if (typeof window !== 'undefined') {
+      window.addEventListener('pageshow', (ev) => {
+        if (ev.persisted) {
+          set({ loading: false })
+        }
+      })
+    }
+
     try {
       const { data } = await supabase.auth.getSession()
       const supaUser = data.session?.user
@@ -187,6 +235,23 @@ export const useAuthStore = create<AuthState>((set, get) => ({
         initialized: true,
         authProvider: 'supabase',
       })
+      if (supaUser && typeof window !== 'undefined') {
+        const saved = consumePostAuthReturn()
+        const current = `${window.location.pathname}${window.location.search}`
+        if (saved && saved !== current) {
+          window.location.replace(saved)
+        }
+      } else if (typeof window !== 'undefined') {
+        const params = new URLSearchParams(window.location.search)
+        if (params.has('error') || params.has('error_description')) {
+          console.warn('OAuth redirect error:', params.get('error_description') || params.get('error'))
+          params.delete('error')
+          params.delete('error_description')
+          params.delete('error_code')
+          const cleanQs = params.toString()
+          window.history.replaceState({}, '', `${window.location.pathname}${cleanQs ? `?${cleanQs}` : ''}${window.location.hash}`)
+        }
+      }
     } catch {
       set({
         user: null,
@@ -197,17 +262,6 @@ export const useAuthStore = create<AuthState>((set, get) => ({
         authProvider: 'supabase',
       })
     }
-
-    supabase.auth.onAuthStateChange((_event, session) => {
-      const u = session?.user
-      set({
-        user: u ? mapSupabaseUser(u) : null,
-        token: session?.access_token ?? '',
-        session,
-        loading: false,
-        initialized: true,
-      })
-    })
   },
 
   signIn: async (email, password) => {
@@ -317,26 +371,33 @@ export const useAuthStore = create<AuthState>((set, get) => ({
 
     if (!supabase) return { error: 'Sign-in is not available right now. Please try again later.' }
     set({ loading: true })
+    if (typeof window !== 'undefined') {
+      const params = new URLSearchParams(window.location.search)
+      const hasOAuthParams = params.has('code') || params.has('error') || params.has('error_description')
+      if (window.location.search && !hasOAuthParams) {
+        const returnTo = `${window.location.pathname}${window.location.search}`
+        if (isSafeRelativePath(returnTo)) {
+          try {
+            window.sessionStorage.setItem(POST_AUTH_RETURN_KEY, returnTo)
+          } catch {
+            // ignore storage errors
+          }
+        }
+      }
+    }
+    const redirectTo = `${window.location.origin}${window.location.pathname}`
     const { data, error } = await supabase.auth.signInWithOAuth({
       provider: 'google',
-      options: { redirectTo: `${window.location.origin}${window.location.pathname}`, skipBrowserRedirect: true },
+      options: {
+        redirectTo,
+        queryParams: { prompt: 'select_account' },
+      },
     })
     if (error || !data?.url) {
       set({ loading: false })
       return { error: friendlyOAuthError(error?.message) }
     }
-    try {
-      const res = await fetch(data.url, { redirect: 'manual' })
-      if (res.type !== 'opaqueredirect' && !res.ok) {
-        const body = await res.text().catch(() => '')
-        set({ loading: false })
-        return { error: friendlyOAuthError(body) }
-      }
-    } catch {
-      // Network/CORS issue on preflight: fall through and let the browser try
-    }
-    window.location.assign(data.url)
-    return { error: null }
+    return { error: null, redirecting: true }
   },
 
   signInWithGoogleIdToken: async (credential: string, nonce: string) => {

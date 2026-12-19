@@ -19,6 +19,24 @@ import { useAuthStore } from '@/store/authStore'
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 const GOOGLE_CLIENT_ID = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID ?? ''
 
+function isMobileOrTouch(): boolean {
+  if (typeof window === 'undefined') return false
+  const ua = navigator.userAgent || ''
+  const coarse = typeof window.matchMedia === 'function' && window.matchMedia('(pointer: coarse)').matches
+  return (
+    coarse ||
+    window.innerWidth < 768 ||
+    /Android|iPhone|iPad|iPod|Mobile|CriOS|FxiOS|EdgiOS|SamsungBrowser/i.test(ua)
+  )
+}
+
+function isInAppBrowser(): boolean {
+  if (typeof navigator === 'undefined') return false
+  return /FBAN|FBAV|Instagram|Line\/|MicroMessenger|BytedanceWebview|TikTok|Snapchat|LinkedInApp/i.test(
+    navigator.userAgent || '',
+  )
+}
+
 interface GoogleIdConfiguration {
   client_id: string
   nonce?: string
@@ -84,10 +102,23 @@ export function AuthDialog({ open, onOpenChange }: Props) {
   const [gsiFailed, setGsiFailed] = useState(false)
   const [scriptLoaded, setScriptLoaded] = useState(false)
   const [googleBtnContainer, setGoogleBtnContainer] = useState<HTMLDivElement | null>(null)
+  const [useRedirectOnly, setUseRedirectOnly] = useState(true)
+  const [inAppBrowser, setInAppBrowser] = useState(false)
+  const [googleRedirecting, setGoogleRedirecting] = useState(false)
   const { signIn, signUp, signInWithGoogle, signInWithGoogleIdToken, loading } = useAuthStore()
 
   useEffect(() => {
-    if (!open || !GOOGLE_CLIENT_ID) return
+    setUseRedirectOnly(isMobileOrTouch())
+    setInAppBrowser(isInAppBrowser())
+    const onPageShow = () => {
+      setGoogleRedirecting(false)
+    }
+    window.addEventListener('pageshow', onPageShow)
+    return () => window.removeEventListener('pageshow', onPageShow)
+  }, [open])
+
+  useEffect(() => {
+    if (!open || !GOOGLE_CLIENT_ID || useRedirectOnly) return
     if (window.google?.accounts?.id) {
       setScriptLoaded(true)
       return
@@ -111,10 +142,10 @@ export function AuthDialog({ open, onOpenChange }: Props) {
     script.onload = () => setScriptLoaded(true)
     script.onerror = () => setGsiFailed(true)
     document.head.appendChild(script)
-  }, [open])
+  }, [open, useRedirectOnly])
 
   useEffect(() => {
-    if (!open || !GOOGLE_CLIENT_ID || gsiFailed || !scriptLoaded || !googleBtnContainer) return
+    if (!open || !GOOGLE_CLIENT_ID || useRedirectOnly || gsiFailed || !scriptLoaded || !googleBtnContainer) return
     const gsi = window.google?.accounts?.id
     if (!gsi) return
     let cancelled = false
@@ -143,7 +174,8 @@ export function AuthDialog({ open, onOpenChange }: Props) {
             }
           },
         })
-        const width = Math.max(260, Math.min(368, googleBtnContainer.clientWidth || 340))
+        const parentW = googleBtnContainer.parentElement?.clientWidth || googleBtnContainer.clientWidth || 320
+        const width = Math.max(260, Math.min(336, parentW))
         gsi.renderButton(googleBtnContainer, {
           theme: 'outline',
           size: 'large',
@@ -161,12 +193,13 @@ export function AuthDialog({ open, onOpenChange }: Props) {
     return () => {
       cancelled = true
     }
-  }, [open, mode, scriptLoaded, gsiFailed, googleBtnContainer, signInWithGoogleIdToken, onOpenChange])
+  }, [open, mode, useRedirectOnly, scriptLoaded, gsiFailed, googleBtnContainer, signInWithGoogleIdToken, onOpenChange])
 
   const handleOpenChange = (next: boolean) => {
     if (!next) {
       setError(null)
       setSuccess(null)
+      setGoogleRedirecting(false)
     }
     onOpenChange(next)
   }
@@ -174,10 +207,15 @@ export function AuthDialog({ open, onOpenChange }: Props) {
   const handleGoogle = async () => {
     setError(null)
     setSuccess(null)
-    const { error: err, canceled } = await signInWithGoogle()
+    setGoogleRedirecting(true)
+    const { error: err, canceled, redirecting } = await signInWithGoogle()
     if (err) {
+      setGoogleRedirecting(false)
       setError(err)
-    } else if (!canceled) {
+    } else if (canceled) {
+      setGoogleRedirecting(false)
+    } else if (!redirecting) {
+      setGoogleRedirecting(false)
       handleOpenChange(false)
     }
   }
@@ -229,23 +267,49 @@ export function AuthDialog({ open, onOpenChange }: Props) {
         </DialogHeader>
 
         <div className="grid gap-4 py-2">
-          {GOOGLE_CLIENT_ID && !gsiFailed && (
-            <div
-              ref={setGoogleBtnContainer}
-              className={gsiReady ? 'flex min-h-[44px] w-full justify-center' : 'hidden'}
-            />
+          {inAppBrowser && (
+            <div className="rounded-lg border border-amber-400/40 bg-amber-400/10 p-2.5 text-[11px] leading-relaxed text-amber-200">
+              In-app browsers (Instagram, Facebook, TikTok, Messenger) often block Google Sign-In. Open{' '}
+              <strong className="text-foreground">picklypro.com</strong> in Safari or Chrome, or sign in with email &amp; password below.
+            </div>
           )}
-          {(!gsiReady || gsiFailed || !GOOGLE_CLIENT_ID) && (
+
+          {!useRedirectOnly && GOOGLE_CLIENT_ID && !gsiFailed && (
+            <div className="space-y-1.5">
+              <div
+                ref={setGoogleBtnContainer}
+                className="flex min-h-[44px] w-full justify-center"
+              />
+              {gsiReady && (
+                <button
+                  type="button"
+                  onClick={handleGoogle}
+                  disabled={loading || googleRedirecting}
+                  className="mx-auto block text-[11px] text-muted-foreground underline underline-offset-2 hover:text-foreground disabled:opacity-50"
+                >
+                  {googleRedirecting ? 'Redirecting to Google...' : 'Popup blocked? Sign in with redirect'}
+                </button>
+              )}
+            </div>
+          )}
+
+          {(useRedirectOnly || !gsiReady || gsiFailed || !GOOGLE_CLIENT_ID) && (
             <Button
               type="button"
               variant="outline"
               onClick={handleGoogle}
-              disabled={loading}
-              className="w-full"
+              disabled={loading || googleRedirecting}
+              className="h-11 w-full font-semibold"
               aria-label={mode === 'login' ? 'Sign in with Google' : 'Sign up with Google'}
             >
-              <GoogleLogo />
-              <span className="ml-2">Continue with Google</span>
+              {googleRedirecting ? (
+                <Loader2 className="h-4 w-4 animate-spin" />
+              ) : (
+                <GoogleLogo />
+              )}
+              <span className="ml-2">
+                {googleRedirecting ? 'Redirecting to Google...' : 'Continue with Google'}
+              </span>
             </Button>
           )}
 
