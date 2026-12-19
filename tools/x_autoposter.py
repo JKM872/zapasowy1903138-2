@@ -165,8 +165,12 @@ def upload_media_v2(image_path: Path) -> Optional[str]:
         return None
 
 
-def post_tweet_v2(text: str, media_id: Optional[str] = None) -> Dict[str, Any]:
-    """Publish one tweet via X API v2 (`POST /2/tweets`)."""
+def post_tweet_v2(
+    text: str,
+    media_id: Optional[str] = None,
+    reply_to_id: Optional[str] = None,
+) -> Dict[str, Any]:
+    """Publish one tweet or reply via X API v2 (`POST /2/tweets`)."""
     clean_text = _sanitize_tweet_text(text)
     if not clean_text:
         raise ValueError('Tweet text is empty after sanitization.')
@@ -174,6 +178,8 @@ def post_tweet_v2(text: str, media_id: Optional[str] = None) -> Dict[str, Any]:
     body: Dict[str, Any] = {'text': clean_text}
     if media_id:
         body['media'] = {'media_ids': [str(media_id)]}
+    if reply_to_id:
+        body['reply'] = {'in_reply_to_tweet_id': str(reply_to_id)}
 
     auth_hdr = _auth_header_for('POST', TWEETS_URL)
     resp = requests.post(
