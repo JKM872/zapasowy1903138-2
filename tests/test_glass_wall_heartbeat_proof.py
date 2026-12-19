@@ -419,14 +419,26 @@ class TestHeartbeatAndProofBar:
             }],
         }), encoding='utf-8')
 
+        (out / 'totals_btts.json').write_text(json.dumps({
+            'days': [{
+                'date': '2026-12-04',
+                'picks': [
+                    {'market': 'btts', 'result': {'status': 'lost'}},
+                    {'market': 'over_under', 'result': {'status': 'lost'}},
+                ],
+            }],
+        }), encoding='utf-8')
+
         proof = proof_feed.load_proof_bar(
             results_dir=str(res), outputs_dir=str(out), store_path=str(sp),
             totals_path=str(out / 'totals_btts.json'), window_days=7, now=now,
         )
         assert proof['avgClvBeatPct'] == 8.4
         assert proof['clvBasis'] == 'pinnacle_close'
+        # Match Winner totals strictly exclude BTTS / Over-Under picks
         assert proof['totalSignalsLogged'] == 4
-        assert proof['settledCount'] == 1 and proof['wonCount'] == 1
+        assert proof['settledCount'] == 1 and proof['wonCount'] == 1 and proof['lostCount'] == 0
+        assert proof['totalsSignalsCount'] == 2 and proof['totalsSettledCount'] == 2 and proof['totalsLostCount'] == 2
         assert proof['biggestCatch']['match'] == 'CatchHome vs CatchAway'
         assert proof['biggestCatch']['dropPct'] == 28.0
         blob = json.dumps(proof)

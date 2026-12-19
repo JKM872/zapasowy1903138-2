@@ -236,6 +236,24 @@ export interface MatchFilters {
   sortOrder: 'asc' | 'desc'
 }
 
+export interface MarketRecordSummary {
+  n: number
+  won: number
+  void?: number
+  hitPct: number | null
+  roiPct: number | null
+  profitUnits: number | null
+  avgOdds?: number | null
+}
+
+export interface MatchWinnerGradeSummary {
+  settled: number
+  won: number
+  hitRate: number | null
+  roi: number | null
+  profitUnits: number | null
+}
+
 export interface StatsData {
   total_matches: number
   matches_with_predictions: number
@@ -245,6 +263,21 @@ export interface StatsData {
   accuracy_30d: number | null
   roi_7d: number | null
   roi_30d: number | null
+  match_winner?: {
+    grade_a: MatchWinnerGradeSummary
+    all_top: MatchWinnerGradeSummary
+    accuracy_7d: number | null
+    roi_7d: number | null
+    accuracy_30d: number | null
+    roi_30d: number | null
+  } | null
+  totals_and_btts?: {
+    over_under: MarketRecordSummary | null
+    btts: MarketRecordSummary | null
+    sets_ou: MarketRecordSummary | null
+    grade_a: MarketRecordSummary | null
+    all: MarketRecordSummary | null
+  } | null
   sport_breakdown: SportStat[]
 }
 

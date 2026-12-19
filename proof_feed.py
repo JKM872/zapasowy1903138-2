@@ -297,8 +297,11 @@ def load_proof_bar(
                     'hoursBeforeKickoff': hrs_before,
                 })
 
-    # 3. Totals & BTTS settled record inside window
+    # 3. Totals & BTTS tracked strictly separately from Match Winner stats
     totals_signals_count = 0
+    totals_settled_count = 0
+    totals_won_count = 0
+    totals_lost_count = 0
     t_path = totals_path or os.path.join(outputs_dir, 'totals_btts.json')
     if os.path.isfile(t_path):
         try:
@@ -312,11 +315,11 @@ def load_proof_bar(
                     totals_signals_count += 1
                     st = str((p.get('result') or {}).get('status') or '').lower()
                     if st in ('won', 'lost'):
-                        settled_total += 1
+                        totals_settled_count += 1
                         if st == 'won':
-                            settled_won += 1
+                            totals_won_count += 1
                         else:
-                            settled_lost += 1
+                            totals_lost_count += 1
         except (OSError, json.JSONDecodeError):
             pass
 
@@ -348,10 +351,13 @@ def load_proof_bar(
         'avgClvBeatPct': avg_clv_beat,
         'clvBasis': clv_basis,
         'biggestCatch': biggest_catch,
-        'totalSignalsLogged': top_signals_count + dropping_signals_count + totals_signals_count,
+        'totalSignalsLogged': top_signals_count + dropping_signals_count,
         'topSignalsCount': top_signals_count,
         'droppingSignalsCount': dropping_signals_count,
         'totalsSignalsCount': totals_signals_count,
+        'totalsSettledCount': totals_settled_count,
+        'totalsWonCount': totals_won_count,
+        'totalsLostCount': totals_lost_count,
         'settledCount': settled_total,
         'wonCount': settled_won,
         'lostCount': settled_lost,

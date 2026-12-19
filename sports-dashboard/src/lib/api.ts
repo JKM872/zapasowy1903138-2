@@ -303,10 +303,15 @@ export async function getSubscriptionStatus(refresh = false): Promise<Subscripti
 export async function createCheckoutSession(
   email?: string,
   plan: 'weekly' | 'monthly' | 'quarterly' = 'weekly',
+  promoCode?: string,
 ): Promise<{ url: string; id: string }> {
+  const payload: Record<string, string | undefined> = { email, plan }
+  if (promoCode && promoCode.trim()) {
+    payload.promoCode = promoCode.trim().toUpperCase()
+  }
   return fetchApi('/api/checkout', {
     method: 'POST',
-    body: JSON.stringify({ email, plan }),
+    body: JSON.stringify(payload),
   })
 }
 

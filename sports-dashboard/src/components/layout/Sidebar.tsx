@@ -10,7 +10,7 @@ import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
 import { PicklyLogo, PicklyMark } from '@/components/shared/PicklyLogo'
 import { useSubscription } from '@/hooks/useSubscription'
-import { FESTIVE_HOLIDAY_ENABLED } from '@/lib/festive'
+import { FESTIVE_HOLIDAY_ENABLED, HOLIDAY_PROMO, isHolidayPromoActive } from '@/lib/festive'
 import { NAV_GROUPS } from './navConfig'
 
 export function SidebarNavContent({
@@ -146,15 +146,23 @@ export function SidebarNavContent({
               </span>
             </div>
             <p className="text-[11px] leading-snug text-muted-foreground">
-              Grade A picks, 10-match O/U tables &amp; Smart Money from <strong className="text-foreground">$3.46/wk</strong>.
+              {isHolidayPromoActive() ? (
+                <>
+                  Use code <strong className="font-mono text-amber-300">{HOLIDAY_PROMO.code}</strong> for <strong className="text-foreground">50% off</strong> your first billing period until {HOLIDAY_PROMO.validUntilLabel}.
+                </>
+              ) : (
+                <>
+                  Grade A picks, 10-match O/U tables &amp; Smart Money from <strong className="text-foreground">$3.46/wk</strong>.
+                </>
+              )}
             </p>
             <Button
               asChild
               size="sm"
               className="h-8 w-full gap-1.5 bg-gradient-to-r from-emerald-500 to-teal-400 text-xs font-bold text-slate-950 shadow-sm shadow-emerald-500/25 hover:from-emerald-400 hover:to-teal-300"
             >
-              <Link href="/pricing" onClick={onNavigate}>
-                <Crown className="h-3.5 w-3.5" /> Unlock Pro
+              <Link href={isHolidayPromoActive() ? `/pricing?promo=${HOLIDAY_PROMO.code}` : '/pricing'} onClick={onNavigate}>
+                <Crown className="h-3.5 w-3.5" /> {isHolidayPromoActive() ? 'Claim Holiday -50%' : 'Unlock Pro'}
               </Link>
             </Button>
           </div>

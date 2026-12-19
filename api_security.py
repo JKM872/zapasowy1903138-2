@@ -74,6 +74,7 @@ _EXEMPT_PREFIXES = (
     '/api/stripe/webhook',
     '/api/dates',
     '/api/sports',
+    '/api/promo',
 )
 
 _SCRAPER_UA_RE = re.compile(

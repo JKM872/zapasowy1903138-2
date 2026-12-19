@@ -119,6 +119,77 @@ except Exception as e:  # pragma: no cover - import guard
     _stripe = None
     STRIPE_AVAILABLE = False
 
+# Holiday -50% promotion code (valid through end of holidays: Jan 1, 2027 UTC)
+HOLIDAY_PROMO_CODE = 'HOLIDAY50'
+HOLIDAY_COUPON_ID = 'PICKLY_HOLIDAY_50_2026'
+HOLIDAY_PROMO_DISCOUNT_PCT = 50
+HOLIDAY_PROMO_EXPIRES_ISO = '2027-01-01T23:59:59Z'
+_holiday_promo_cache: dict = {'id': None, 'checked_at': 0.0}
+
+
+def _holiday_promo_expires_dt():
+    from datetime import timezone as _tz
+    return datetime(2027, 1, 1, 23, 59, 59, tzinfo=_tz.utc)
+
+
+def _is_holiday_promo_window(now=None) -> bool:
+    from datetime import timezone as _tz
+    cur = now or datetime.now(_tz.utc)
+    return cur <= _holiday_promo_expires_dt()
+
+
+def _ensure_holiday_promo_code():
+    """Idempotently ensure Stripe Coupon + PromotionCode HOLIDAY50 (-50% once) exist and return its id."""
+    import time as _time
+    if not STRIPE_AVAILABLE or _stripe is None or not _is_holiday_promo_window():
+        return None
+    now_mono = _time.monotonic()
+    if _holiday_promo_cache['id'] and (now_mono - _holiday_promo_cache['checked_at']) < 900.0:
+        return _holiday_promo_cache['id']
+    try:
+        listed = _stripe.PromotionCode.list(code=HOLIDAY_PROMO_CODE, active=True, limit=1)
+        items = getattr(listed, 'data', None) or (listed.get('data') if isinstance(listed, dict) else None) or []
+        if items:
+            pid = items[0].id if hasattr(items[0], 'id') else items[0].get('id')
+            if pid:
+                _holiday_promo_cache.update(id=pid, checked_at=now_mono)
+                return pid
+
+        expires_ts = int(_holiday_promo_expires_dt().timestamp())
+        try:
+            _stripe.Coupon.retrieve(HOLIDAY_COUPON_ID)
+        except Exception:
+            _stripe.Coupon.create(
+                id=HOLIDAY_COUPON_ID,
+                percent_off=HOLIDAY_PROMO_DISCOUNT_PCT,
+                duration='once',
+                name='Holiday 50% Off First Period',
+                redeem_by=expires_ts,
+            )
+
+        try:
+            pc = _stripe.PromotionCode.create(
+                coupon=HOLIDAY_COUPON_ID,
+                code=HOLIDAY_PROMO_CODE,
+                expires_at=expires_ts,
+                active=True,
+            )
+        except Exception:
+            # Newer Stripe API versions accept promotion={type:'coupon', coupon:...}
+            pc = _stripe.PromotionCode.create(
+                promotion={'type': 'coupon', 'coupon': HOLIDAY_COUPON_ID},
+                code=HOLIDAY_PROMO_CODE,
+                expires_at=expires_ts,
+                active=True,
+            )
+        pid = pc.id if hasattr(pc, 'id') else (pc.get('id') if isinstance(pc, dict) else None)
+        if pid:
+            _holiday_promo_cache.update(id=pid, checked_at=now_mono)
+        return pid
+    except Exception as exc:
+        logger.warning('Could not ensure Stripe holiday promo code %s: %s', HOLIDAY_PROMO_CODE, exc)
+        return None
+
 # Import ESPN API client for live scores
 try:
     from espn_api_client import ESPNAPIClient
@@ -1106,22 +1177,38 @@ def get_stats():
         for s, info in sorted(sport_map.items(), key=lambda x: x[1]['total'], reverse=True)
     ]
     track.pop('by_sport_accuracy', None)
+
+    totals_and_btts = {'over_under': None, 'btts': None, 'sets_ou': None, 'grade_a': None, 'all': None}
+    try:
+        import totals_feed
+        t_rec = (totals_feed.load_totals(is_subscriber=False) or {}).get('record') or {}
+        by_mkt = t_rec.get('byMarket') or {}
+        by_grd = t_rec.get('byGrade') or {}
+        totals_and_btts = {
+            'over_under': by_mkt.get('over_under'),
+            'btts': by_mkt.get('btts'),
+            'sets_ou': by_mkt.get('sets_ou'),
+            'grade_a': by_grd.get('A'),
+            'all': t_rec.get('all'),
+        }
+    except Exception as e:
+        logger.debug('Totals & BTTS stats section unavailable: %s', e)
     
     return jsonify({
         'total_matches': total_matches,
         'matches_with_predictions': matches_with_predictions,
         'matches_with_sofascore': matches_with_sofascore,
         'matches_with_odds': matches_with_odds,
-        # Measured on the published TOP record — the picks readers were actually
-        # sent — rather than on every scraped match, which nobody bets.
+        # Measured strictly on Match Winner TOP picks (excludes Over/Under & BTTS).
         **track,
+        'totals_and_btts': totals_and_btts,
         'sport_breakdown': sport_breakdown
     })
 
 
 def _top_track_record() -> dict:
     out = {'accuracy_7d': None, 'accuracy_30d': None, 'roi_7d': None,
-           'roi_30d': None, 'top_settled': 0}
+           'roi_30d': None, 'top_settled': 0, 'match_winner': None}
     try:
         from top_feed import load_top
         data = load_top(is_subscriber=True)
@@ -1143,6 +1230,28 @@ def _top_track_record() -> dict:
     out['accuracy_7d'], out['roi_7d'] = window(7)
     out['accuracy_30d'], out['roi_30d'] = window(30)
     out['top_settled'] = data['summary'].get('settled', 0)
+    ga_sum = ((data.get('byGrade') or {}).get('A') or {}).get('summary') or {}
+    all_sum = data.get('summary') or {}
+    out['match_winner'] = {
+        'grade_a': {
+            'settled': ga_sum.get('settled', 0),
+            'won': ga_sum.get('won', 0),
+            'hitRate': ga_sum.get('hitRate'),
+            'roi': ga_sum.get('roi'),
+            'profitUnits': ga_sum.get('profitUnits'),
+        },
+        'all_top': {
+            'settled': all_sum.get('settled', 0),
+            'won': all_sum.get('won', 0),
+            'hitRate': all_sum.get('hitRate'),
+            'roi': all_sum.get('roi'),
+            'profitUnits': all_sum.get('profitUnits'),
+        },
+        'accuracy_7d': out['accuracy_7d'],
+        'roi_7d': out['roi_7d'],
+        'accuracy_30d': out['accuracy_30d'],
+        'roi_30d': out['roi_30d'],
+    }
     out['by_sport_accuracy'] = {}
     for s, summ in (data.get('bySport') or {}).items():
         won = summ.get('won') or 0
@@ -1806,6 +1915,22 @@ def _get_or_create_stripe_customer(user_id: str, email: str | None) -> str:
     return customer.id
 
 
+@app.route('/api/promo/holiday', methods=['GET'])
+def get_holiday_promo():
+    """Return active status of the Holiday -50% promotion code and ensure it exists in Stripe."""
+    active = _is_holiday_promo_window()
+    promo_id = _ensure_holiday_promo_code() if active else None
+    resp = jsonify({
+        'active': active,
+        'code': HOLIDAY_PROMO_CODE,
+        'discountPct': HOLIDAY_PROMO_DISCOUNT_PCT,
+        'expiresAt': HOLIDAY_PROMO_EXPIRES_ISO,
+        'stripeReady': bool(promo_id),
+    })
+    resp.headers['Cache-Control'] = 'public, max-age=300'
+    return resp
+
+
 @app.route('/api/checkout', methods=['POST'])
 @require_auth
 def create_checkout_session():
@@ -1815,6 +1940,7 @@ def create_checkout_session():
 
     body = request.get_json(silent=True) or {}
     plan = str(body.get('plan') or 'weekly').strip().lower()
+    promo_code_req = str(body.get('promoCode') or '').strip().upper()[:32]
     if plan in ('quarterly', 'season', '3month', '3months'):
         plan = 'quarterly'
         price_id = STRIPE_PRICE_ID_QUARTERLY or STRIPE_PRICE_ID_MONTHLY or STRIPE_PRICE_ID
@@ -1836,6 +1962,24 @@ def create_checkout_session():
     try:
         customer_id = _get_or_create_stripe_customer(user_id, email)
 
+        # Resolve optional pre-applied promo code (Stripe forbids passing both
+        # `discounts` and `allow_promotion_codes` in the same Checkout Session).
+        resolved_promo_id = None
+        if promo_code_req:
+            if promo_code_req == HOLIDAY_PROMO_CODE and _is_holiday_promo_window():
+                resolved_promo_id = _ensure_holiday_promo_code()
+            else:
+                try:
+                    listed = _stripe.PromotionCode.list(code=promo_code_req, active=True, limit=1)
+                    items = getattr(listed, 'data', None) or (listed.get('data') if isinstance(listed, dict) else None) or []
+                    if items:
+                        resolved_promo_id = items[0].id if hasattr(items[0], 'id') else items[0].get('id')
+                except Exception as p_exc:
+                    logger.debug('Promo lookup failed for %s: %s', promo_code_req, p_exc)
+        elif _is_holiday_promo_window():
+            # Ensure HOLIDAY50 exists in Stripe so manual entry on Checkout also works
+            _ensure_holiday_promo_code()
+
         session_params = {
             'mode': 'subscription',
             'customer': customer_id,
@@ -1848,8 +1992,11 @@ def create_checkout_session():
             'metadata': {'user_id': user_id, 'plan': plan},
             'success_url': f'{FRONTEND_URL}/pricing?success=1',
             'cancel_url': f'{FRONTEND_URL}/pricing?canceled=1',
-            'allow_promotion_codes': True,
         }
+        if resolved_promo_id:
+            session_params['discounts'] = [{'promotion_code': resolved_promo_id}]
+        else:
+            session_params['allow_promotion_codes'] = True
         if STRIPE_MANAGED_PAYMENTS:
             session_params['managed_payments'] = {'enabled': True}
 

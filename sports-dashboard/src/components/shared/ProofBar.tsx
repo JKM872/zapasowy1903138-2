@@ -94,13 +94,13 @@ export function ProofBar() {
 
           <div className="rounded-lg border bg-card/80 p-3">
             <p className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground">
-              Total Signals Logged
+              Match Winner Signals Logged
             </p>
             <p className="mt-0.5 text-xl font-bold tabular-nums">
               {data.totalSignalsLogged.toLocaleString('en-US')}
             </p>
             <p className="text-[11px] text-muted-foreground">
-              Wins &amp; losses tracked automatically
+              Match Winner wins &amp; losses tracked
               {data.settledCount ? ` (${data.wonCount ?? 0}W / ${data.lostCount ?? 0}L settled)` : ''}
             </p>
           </div>

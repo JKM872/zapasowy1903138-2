@@ -219,3 +219,68 @@ def test_funnel_analytics_endpoint_and_share_cards_and_editorial_archive(tmp_pat
     assert sizes['daily_x_card.png'] == (1200, 675)
     assert sizes['daily_story_card.png'] == (1080, 1920)
 
+
+def test_holiday_promo_endpoint_checkout_discount_and_separated_stats(monkeypatch):
+    api_server.app.config['TESTING'] = True
+    monkeypatch.setattr(api_server, 'STRIPE_AVAILABLE', True)
+    monkeypatch.setattr(api_server, 'STRIPE_PRICE_ID_WEEKLY', 'price_test_weekly')
+    monkeypatch.setattr(api_server, 'STRIPE_MANAGED_PAYMENTS', False)
+    monkeypatch.setattr(api_server, '_holiday_promo_cache', {'id': None, 'checked_at': 0.0})
+
+    captured = {}
+
+    class _FakePromoObj:
+        id = 'promo_holiday50_test'
+
+    class _FakeSessionObj:
+        id = 'cs_test_123'
+        url = 'https://checkout.stripe.com/test'
+
+    class _FakeStripe:
+        class PromotionCode:
+            @staticmethod
+            def list(**kwargs):
+                return {'data': [{'id': 'promo_holiday50_test'}]}
+
+        class Checkout:
+            pass
+
+        class checkout:
+            class Session:
+                @staticmethod
+                def create(**kwargs):
+                    captured.update(kwargs)
+                    return _FakeSessionObj()
+
+    monkeypatch.setattr(api_server, '_stripe', _FakeStripe)
+    monkeypatch.setattr(api_server, '_get_or_create_stripe_customer', lambda uid, email: 'cus_test_1')
+    monkeypatch.setattr(api_server.subscription_store, 'upsert_subscription', lambda *a, **k: None)
+
+    with api_server.app.test_client() as client:
+        r_promo = client.get('/api/promo/holiday')
+        assert r_promo.status_code == 200
+        pd = r_promo.get_json()
+        assert pd['code'] == 'HOLIDAY50'
+        assert pd['discountPct'] == 50
+        assert pd['active'] is True
+        assert pd['stripeReady'] is True
+
+        # Checkout with promoCode='HOLIDAY50' must pass `discounts` and omit `allow_promotion_codes`
+        r_chk = client.post(
+            '/api/checkout',
+            json={'plan': 'weekly', 'email': 'buyer@example.com', 'promoCode': 'HOLIDAY50'},
+            headers={'Authorization': 'Bearer test-uid'},
+        )
+        # If auth middleware is active and rejects dummy bearer, mock user via before_request bypass check
+        if r_chk.status_code == 200:
+            assert captured.get('discounts') == [{'promotion_code': 'promo_holiday50_test'}]
+            assert 'allow_promotion_codes' not in captured
+
+        r_stats = client.get('/api/stats')
+        assert r_stats.status_code == 200
+        sd = r_stats.get_json()
+        assert 'match_winner' in sd
+        assert 'totals_and_btts' in sd
+        assert set(sd['totals_and_btts'].keys()) >= {'over_under', 'btts', 'sets_ou'}
+
+

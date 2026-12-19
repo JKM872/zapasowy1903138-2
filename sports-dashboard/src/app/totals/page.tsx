@@ -714,20 +714,71 @@ export default function TotalsPage() {
         </button>
       </div>
 
-      {/* Public settled record summary */}
+      {/* Public settled record summary — separated by market so BTTS does not distort Over/Under */}
       {recAll && recAll.n > 0 && (
-        <div className="grid gap-3 md:grid-cols-2">
+        <div className="space-y-3">
+          <div className="grid gap-3 md:grid-cols-3">
+            {([
+              {
+                title: 'Over / Under (Totals)',
+                badge: 'Primary Totals',
+                row: data?.record?.byMarket?.over_under,
+                highlight: true,
+              },
+              {
+                title: 'BTTS (Football)',
+                badge: 'Separate Experimental',
+                row: data?.record?.byMarket?.btts,
+                highlight: false,
+              },
+              {
+                title: 'Sets O/U (Tennis & Volley)',
+                badge: 'Secondary Market',
+                row: data?.record?.byMarket?.sets_ou,
+                highlight: false,
+              },
+            ] as const).map((item) => {
+              const r = item.row
+              const roi = r?.roiPct ?? null
+              return (
+                <Card
+                  key={item.title}
+                  className={cn(
+                    item.highlight && (roi ?? 0) > 0 && 'border-emerald-500/35 bg-emerald-500/[0.03]',
+                  )}
+                >
+                  <CardContent className="p-4 space-y-2">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-xs font-bold text-foreground">{item.title}</span>
+                      <Badge variant="outline" className="text-[10px]">
+                        {item.badge}
+                      </Badge>
+                    </div>
+                    {r && r.n > 0 ? (
+                      <div className="flex flex-wrap items-baseline justify-between gap-2 tabular-nums">
+                        <span
+                          className={cn(
+                            'text-xl font-bold',
+                            roi != null && roi > 0 && 'text-emerald-600 dark:text-emerald-400',
+                            roi != null && roi < 0 && 'text-rose-600 dark:text-rose-400',
+                          )}
+                        >
+                          {fmtPct(roi, true)} ROI
+                        </span>
+                        <span className="text-xs font-mono text-muted-foreground">
+                          {r.won}/{r.n} ({fmtPct(r.hitPct)})
+                        </span>
+                      </div>
+                    ) : (
+                      <p className="text-xs text-muted-foreground">No settled picks yet</p>
+                    )}
+                  </CardContent>
+                </Card>
+              )
+            })}
+          </div>
           <RecordMini
-            title="Public Settled Record by Market"
-            rows={[
-              ['All Markets', recAll],
-              ['Over / Under', data?.record?.byMarket?.over_under],
-              ['BTTS', data?.record?.byMarket?.btts],
-              ['Sets O/U', data?.record?.byMarket?.sets_ou],
-            ]}
-          />
-          <RecordMini
-            title="Public Settled Record by Grade"
+            title="Lines & Totals Record by Grade (Tracked Separately from Match Winner)"
             rows={[
               ['Grade A', data?.record?.byGrade?.A],
               ['Grade B', data?.record?.byGrade?.B],

@@ -15,6 +15,7 @@ import {
   Brain,
   Check,
   ChevronDown,
+  Copy,
   Crown,
   Flame,
   Globe,
@@ -22,8 +23,10 @@ import {
   Loader2,
   Lock,
   ShieldCheck,
+  Snowflake,
   Sparkles,
   Star,
+  Tag,
   TrendingDown,
   Zap,
 } from 'lucide-react'
@@ -36,6 +39,7 @@ import { AuthDialog } from '@/components/auth/AuthDialog'
 import { useAuthStore } from '@/store/authStore'
 import { useSubscription } from '@/hooks/useSubscription'
 import { ProWelcomeModal } from '@/components/pricing/ProWelcomeModal'
+import { FESTIVE_HOLIDAY_ENABLED, HOLIDAY_PROMO, isHolidayPromoActive } from '@/lib/festive'
 import * as api from '@/lib/api'
 
 type DisplayCurrency = 'USD' | 'EUR' | 'GBP' | 'PLN' | 'JPY' | 'SGD' | 'HKD'
@@ -193,6 +197,8 @@ function PricingContent() {
   const [loadingPlan, setLoadingPlan] = useState<'weekly' | 'monthly' | 'quarterly' | 'portal' | null>(null)
   const [openFaq, setOpenFaq] = useState<number | null>(0)
   const [currency, setCurrency] = useState<DisplayCurrency>('USD')
+  const holidayPromoAvailable = FESTIVE_HOLIDAY_ENABLED && isHolidayPromoActive()
+  const [applyHolidayPromo, setApplyHolidayPromo] = useState<boolean>(holidayPromoAvailable)
 
   // Live verified stats from /api/top to anchor trust with real numbers
   const { data: topData } = useQuery({
@@ -213,14 +219,15 @@ function PricingContent() {
   }, [])
 
   const handleSubscribe = async (plan: 'weekly' | 'monthly' | 'quarterly') => {
-    trackFunnelEvent('checkout_click', { plan, signedIn: Boolean(user) }, 'pricing')
+    const activePromo = holidayPromoAvailable && applyHolidayPromo ? HOLIDAY_PROMO.code : undefined
+    trackFunnelEvent('checkout_click', { plan, signedIn: Boolean(user), promo: activePromo ?? '' }, 'pricing')
     if (!user) {
       setAuthOpen(true)
       return
     }
     setLoadingPlan(plan)
     try {
-      const { url } = await api.createCheckoutSession(user.email ?? undefined, plan)
+      const { url } = await api.createCheckoutSession(user.email ?? undefined, plan, activePromo)
       if (url) {
         window.location.href = url
       } else {
@@ -390,6 +397,59 @@ function PricingContent() {
           </span>
         </div>
 
+        {/* Holiday -50% Promo Code Strip */}
+        {holidayPromoAvailable && !isSubscriber && (
+          <div className="flex flex-col gap-3 rounded-xl border border-amber-400/40 bg-gradient-to-r from-emerald-950/70 via-card to-amber-950/40 p-4 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex items-start gap-2.5">
+              <Snowflake className="mt-0.5 h-5 w-5 shrink-0 text-amber-300" />
+              <div className="space-y-0.5">
+                <p className="text-sm font-bold text-foreground">
+                  Holiday Promo: 50% OFF your first billing period with code{' '}
+                  <span className="rounded bg-amber-400/20 px-1.5 py-0.5 font-mono text-amber-300">
+                    {HOLIDAY_PROMO.code}
+                  </span>
+                </p>
+                <p className="text-xs text-muted-foreground">
+                  Valid on Weekly, Monthly, and 3-Month Season Pass until {HOLIDAY_PROMO.validUntilLabel}. Discount applies automatically at Stripe Checkout.
+                </p>
+              </div>
+            </div>
+            <div className="flex flex-wrap items-center gap-2 shrink-0">
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                className="h-8 gap-1.5 border-amber-400/40 text-xs font-mono"
+                onClick={() => {
+                  try {
+                    void navigator.clipboard.writeText(HOLIDAY_PROMO.code)
+                    toast.success(`Copied promo code ${HOLIDAY_PROMO.code}`)
+                  } catch {
+                    toast.info(`Code: ${HOLIDAY_PROMO.code}`)
+                  }
+                }}
+              >
+                <Copy className="h-3.5 w-3.5" />
+                Copy {HOLIDAY_PROMO.code}
+              </Button>
+              <Button
+                type="button"
+                size="sm"
+                onClick={() => setApplyHolidayPromo((v) => !v)}
+                className={cn(
+                  'h-8 gap-1.5 text-xs font-semibold',
+                  applyHolidayPromo
+                    ? 'bg-amber-400 text-slate-950 hover:bg-amber-300'
+                    : 'bg-muted text-foreground hover:bg-muted/80',
+                )}
+              >
+                <Tag className="h-3.5 w-3.5" />
+                {applyHolidayPromo ? 'HOLIDAY50 Applied (-50%)' : 'Apply HOLIDAY50 (-50%)'}
+              </Button>
+            </div>
+          </div>
+        )}
+
         {/* ── 2. 3-Column Pro Spotlight (Season Pass Hero Centerpiece) ── */}
         <div className="grid gap-6 lg:grid-cols-3 lg:items-stretch pt-2">
           {/* LEFT: Pro Weekly ($6.99/wk) */}
@@ -408,17 +468,26 @@ function PricingContent() {
               </p>
 
               <div className="my-6 pb-5 border-b border-border/60">
-                <div className="flex items-baseline gap-1.5">
-                  <span className="text-4xl font-extrabold tracking-tight tabular-nums">$6.99</span>
-                  <span className="text-sm text-muted-foreground">/week</span>
+                <div className="flex items-baseline gap-2">
+                  <span className="text-4xl font-extrabold tracking-tight tabular-nums">
+                    {holidayPromoAvailable && applyHolidayPromo ? '$3.50' : '$6.99'}
+                  </span>
+                  <span className="text-sm text-muted-foreground">
+                    {holidayPromoAvailable && applyHolidayPromo ? 'first week' : '/week'}
+                  </span>
+                  {holidayPromoAvailable && applyHolidayPromo && (
+                    <span className="text-sm line-through text-muted-foreground/65 tabular-nums">$6.99</span>
+                  )}
                 </div>
-                {formatLocalApprox(6.99, currency) && (
+                {formatLocalApprox(holidayPromoAvailable && applyHolidayPromo ? 3.5 : 6.99, currency) && (
                   <p className="mt-1 text-xs font-mono font-medium text-emerald-400">
-                    {formatLocalApprox(6.99, currency)}/wk · billed in USD
+                    {formatLocalApprox(holidayPromoAvailable && applyHolidayPromo ? 3.5 : 6.99, currency)}/wk · billed in USD
                   </p>
                 )}
                 <p className="mt-1.5 text-xs text-muted-foreground">
-                  Equals ~$30.29/mo billed weekly · cancel in 1 click
+                  {holidayPromoAvailable && applyHolidayPromo
+                    ? '50% off first week with HOLIDAY50, then $6.99/wk · cancel in 1 click'
+                    : 'Equals ~$30.29/mo billed weekly · cancel in 1 click'}
                 </p>
               </div>
 
@@ -505,19 +574,21 @@ function PricingContent() {
               <div className="my-6 pb-5 border-b border-emerald-500/20">
                 <div className="flex items-baseline gap-2">
                   <span className="text-5xl font-extrabold tracking-tight tabular-nums text-foreground">
-                    $15
+                    {holidayPromoAvailable && applyHolidayPromo ? '$7.50' : '$15'}
                   </span>
                   <span className="text-sm font-medium text-muted-foreground">/month</span>
                   <span className="ml-1 text-sm line-through text-muted-foreground/60 tabular-nums">
-                    $30.29
+                    {holidayPromoAvailable && applyHolidayPromo ? '$15.00' : '$30.29'}
                   </span>
                 </div>
                 <p className="mt-2 text-xs font-semibold text-emerald-400">
-                  Billed $44.99 every 3 months ($3.46/wk · save $45+ vs weekly)
+                  {holidayPromoAvailable && applyHolidayPromo
+                    ? 'First 3 months $22.50 with HOLIDAY50 (then $44.99 / 3 mo)'
+                    : 'Billed $44.99 every 3 months ($3.46/wk · save $45+ vs weekly)'}
                 </p>
-                {formatLocalApprox(44.99, currency) && (
+                {formatLocalApprox(holidayPromoAvailable && applyHolidayPromo ? 22.5 : 44.99, currency) && (
                   <p className="mt-1 text-xs font-mono font-medium text-foreground/85">
-                    {formatLocalApprox(44.99, currency)} / 3 months · billed in USD
+                    {formatLocalApprox(holidayPromoAvailable && applyHolidayPromo ? 22.5 : 44.99, currency)} / 3 months · billed in USD
                   </p>
                 )}
               </div>
@@ -588,17 +659,25 @@ function PricingContent() {
 
               <div className="my-6 pb-5 border-b border-border/60">
                 <div className="flex items-baseline gap-2">
-                  <span className="text-4xl font-extrabold tracking-tight tabular-nums">$19.99</span>
-                  <span className="text-sm text-muted-foreground">/month</span>
-                  <span className="text-xs line-through text-muted-foreground/65 tabular-nums">$30.29</span>
+                  <span className="text-4xl font-extrabold tracking-tight tabular-nums">
+                    {holidayPromoAvailable && applyHolidayPromo ? '$10.00' : '$19.99'}
+                  </span>
+                  <span className="text-sm text-muted-foreground">
+                    {holidayPromoAvailable && applyHolidayPromo ? 'first month' : '/month'}
+                  </span>
+                  <span className="text-xs line-through text-muted-foreground/65 tabular-nums">
+                    {holidayPromoAvailable && applyHolidayPromo ? '$19.99' : '$30.29'}
+                  </span>
                 </div>
-                {formatLocalApprox(19.99, currency) && (
+                {formatLocalApprox(holidayPromoAvailable && applyHolidayPromo ? 10.0 : 19.99, currency) && (
                   <p className="mt-1 text-xs font-mono font-medium text-emerald-400">
-                    {formatLocalApprox(19.99, currency)}/mo · billed in USD
+                    {formatLocalApprox(holidayPromoAvailable && applyHolidayPromo ? 10.0 : 19.99, currency)}/mo · billed in USD
                   </p>
                 )}
                 <p className="mt-1.5 text-xs font-medium text-emerald-400">
-                  $4.61/week vs $6.99/wk · save $10+/month
+                  {holidayPromoAvailable && applyHolidayPromo
+                    ? '50% off first month with HOLIDAY50, then $19.99/mo'
+                    : '$4.61/week vs $6.99/wk · save $10+/month'}
                 </p>
               </div>
 

@@ -6,6 +6,18 @@
 
 export const FESTIVE_HOLIDAY_ENABLED = true
 
+export const HOLIDAY_PROMO = {
+  code: 'HOLIDAY50',
+  discountPct: 50,
+  expiresIso: '2027-01-01T23:59:59Z',
+  validUntilLabel: 'Jan 1',
+} as const
+
+export function isHolidayPromoActive(): boolean {
+  if (!FESTIVE_HOLIDAY_ENABLED) return false
+  return Date.now() <= Date.parse(HOLIDAY_PROMO.expiresIso)
+}
+
 export const FESTIVE_SNOW_KEY = 'pickly-festive-snow'
 export const FESTIVE_SNOW_EVENT = 'pickly-festive-snow-change'
 

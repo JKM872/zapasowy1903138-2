@@ -157,7 +157,9 @@ def collect_public_growth_snapshot(
                     continue
                 home = str(p.get('home') or '').strip()
                 away = str(p.get('away') or '').strip()
-                market = str(p.get('market') or '').strip()
+                market = str(p.get('market') or '').strip().lower()
+                if market == 'btts':
+                    continue
                 side = str(p.get('side') or '').strip()
                 line = p.get('line')
                 if not (home and away and (side or market)):
