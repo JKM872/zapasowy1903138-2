@@ -70,7 +70,7 @@ function ArticleCover({ article, tall }: { article: EditorialArticle; tall?: boo
 
   if (src && !failed) {
     return (
-      <div className={cn('relative w-full overflow-hidden bg-zinc-950', tall ? 'aspect-[16/9] max-h-[420px]' : 'aspect-[16/9]')}>
+      <div className="relative w-full aspect-[16/9] overflow-hidden bg-zinc-950">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={src}
@@ -95,10 +95,7 @@ function ArticleCover({ article, tall }: { article: EditorialArticle; tall?: boo
   }
 
   return (
-    <div className={cn(
-      'relative flex flex-col items-center justify-center gap-3 w-full bg-gradient-to-br from-emerald-950 via-slate-900 to-zinc-950 p-6 text-white',
-      tall ? 'aspect-[16/9] max-h-[380px]' : 'aspect-[16/9]',
-    )}>
+    <div className="relative flex flex-col items-center justify-center gap-3 w-full aspect-[16/9] bg-gradient-to-br from-emerald-950 via-slate-900 to-zinc-950 p-6 text-white">
       <div className="flex items-center gap-4">
         <EntityAvatar name={article.home} sport={article.sport} media={article.homeMedia} size={tall ? 'lg' : 'md'} />
         <span className="text-xs font-bold uppercase tracking-widest text-emerald-400">VS</span>

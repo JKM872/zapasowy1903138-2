@@ -304,3 +304,45 @@ class TestGeminiResilienceAndTimeouts:
         assert len(chosen) == 6
         assert len(calls) == 1, 'Should short-circuit after first heuristic fallback'
 
+
+class TestPillowCoverLayout:
+    def test_renders_16_9_cover_full_payload(self, tmp_path, monkeypatch):
+        from PIL import Image
+
+        monkeypatch.setattr(ea.tlr, 'resolve_media', lambda *a, **k: None)
+        out = tmp_path / 'cover_full.jpg'
+        payload = {
+            'sport': 'football',
+            'league': 'International Clubs - UEFA Europa Conference League Group Stage',
+            'home': 'Borussia Mönchengladbach',
+            'away': 'Wolverhampton Wanderers',
+            'date': '2026-12-19',
+            'line': 2.5,
+            'bookmaker': 'pinnacle',
+            'coverage': {'combinedPct': 64.0},
+            'decisionManager': {'approveProb': 0.82},
+        }
+        assert ea._render_pillow_cover(payload, out) is True
+        assert out.exists() and out.stat().st_size > 5000
+        with Image.open(out) as im:
+            assert im.format == 'JPEG'
+            assert im.size == (1280, 720)
+
+    def test_renders_16_9_cover_minimal_payload(self, tmp_path, monkeypatch):
+        from PIL import Image
+
+        monkeypatch.setattr(ea.tlr, 'resolve_media', lambda *a, **k: None)
+        out = tmp_path / 'cover_min.jpg'
+        payload = {
+            'sport': 'basketball',
+            'league': 'NBA',
+            'home': 'Lakers',
+            'away': 'Celtics',
+            'date': '2026-12-20',
+        }
+        assert ea._render_pillow_cover(payload, out) is True
+        assert out.exists() and out.stat().st_size > 5000
+        with Image.open(out) as im:
+            assert im.format == 'JPEG'
+            assert im.size == (1280, 720)
+

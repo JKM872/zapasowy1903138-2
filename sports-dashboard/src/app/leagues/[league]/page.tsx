@@ -228,7 +228,7 @@ export default async function LeagueHubPage({ params }: LeaguePageProps) {
                   <img
                     src={coverUrl}
                     alt={`${art.home} vs ${art.away}`}
-                    className="h-40 w-full object-cover"
+                    className="aspect-[16/9] w-full object-cover"
                     loading="lazy"
                   />
                 ) : (

@@ -965,13 +965,13 @@ def _cover_prompt_for_match(d: Dict[str, Any]) -> str:
 
 
 def _render_pillow_cover(d: Dict[str, Any], out_path: Path) -> bool:
-    """Render a sleek, copyright-safe 1200x630 Pickly Matchday editorial card via Pillow."""
+    """Render a sleek, copyright-safe 1280x720 (16:9) PicklyPro Matchday editorial card via Pillow."""
     try:
         from PIL import Image, ImageDraw, ImageFont
     except ImportError:
         return False
 
-    W, H = 1200, 630
+    W, H = 1280, 720
     bg_rgb, accent_rgb, light_rgb = _SPORT_PALETTE.get(
         d['sport'], ((15, 23, 42), (16, 185, 129), (241, 245, 249))
     )
@@ -987,15 +987,15 @@ def _render_pillow_cover(d: Dict[str, Any], out_path: Path) -> bool:
         b = int(bg_rgb[2] * (1 - 0.35 * t) + accent_rgb[2] * (0.14 * (1 - t)))
         draw.line([(0, y), (W, y)], fill=(max(0, min(255, r)), max(0, min(255, g)), max(0, min(255, b))))
 
-    # Subtle geometric pitch/court rings
+    # Subtle geometric pitch/court rings (positioned above bottom safe zone)
     ring_col = (
         min(255, bg_rgb[0] + 24),
         min(255, bg_rgb[1] + 28),
         min(255, bg_rgb[2] + 32),
     )
-    draw.ellipse([W // 2 - 220, H // 2 - 220, W // 2 + 220, H // 2 + 220], outline=ring_col, width=3)
-    draw.line([(W // 2, 70), (W // 2, H - 70)], fill=ring_col, width=2)
-    draw.rectangle([42, 42, W - 42, H - 42], outline=ring_col, width=2)
+    draw.ellipse([W // 2 - 185, 91, W // 2 + 185, 461], outline=ring_col, width=3)
+    draw.line([(W // 2, 124), (W // 2, 456)], fill=ring_col, width=2)
+    draw.rounded_rectangle([32, 32, W - 32, H - 32], radius=16, outline=ring_col, width=2)
 
     # Top accent bar
     draw.rectangle([0, 0, W, 8], fill=accent_rgb)
@@ -1022,22 +1022,75 @@ def _render_pillow_cover(d: Dict[str, Any], out_path: Path) -> bool:
                     continue
         return ImageFont.load_default()
 
-    f_brand = _font(26, bold=True)
+    def _text_size(text: str, font) -> Tuple[int, int, int, int]:
+        bb = draw.textbbox((0, 0), text, font=font)
+        return bb[2] - bb[0], bb[3] - bb[1], bb[0], bb[1]
+
+    def _fit_text(text: str, font, max_w: int) -> str:
+        s = str(text or '').strip()
+        if not s or max_w <= 0:
+            return ''
+        if _text_size(s, font)[0] <= max_w:
+            return s
+        ellipsis = '...'
+        while s and _text_size(s + ellipsis, font)[0] > max_w:
+            s = s[:-1].rstrip()
+        return (s + ellipsis) if s else ellipsis
+
+    def _draw_centered_fit(
+        text: str,
+        cx: int,
+        cy: int,
+        max_w: int,
+        sizes: Tuple[int, ...],
+        fill,
+        bold: bool = True,
+    ) -> None:
+        raw = str(text or '').strip()
+        chosen_font = _font(sizes[-1], bold=bold)
+        chosen_text = raw
+        matched = False
+        for sz in sizes:
+            cand_font = _font(sz, bold=bold)
+            if _text_size(raw, cand_font)[0] <= max_w:
+                chosen_font = cand_font
+                matched = True
+                break
+        if not matched:
+            chosen_text = _fit_text(raw, chosen_font, max_w)
+        tw, _, tx0, _ = _text_size(chosen_text, chosen_font)
+        _, rh, _, ry0 = _text_size('Hg', chosen_font)
+        draw.text((cx - tw // 2 - tx0, cy - rh // 2 - ry0), chosen_text, fill=fill, font=chosen_font)
+
+    f_brand = _font(24, bold=True)
     f_league = _font(22, bold=False)
-    f_team = _font(48, bold=True)
+    f_initials = _font(46, bold=True)
     f_vs = _font(32, bold=True)
-    f_stat = _font(24, bold=True)
-    f_sub = _font(20, bold=False)
 
-    # Header: PICKLYPRO ANALYSIS + League
-    draw.rounded_rectangle([72, 68, 386, 114], radius=22, fill=accent_rgb)
-    draw.text((92, 78), 'PICKLYPRO ANALYSIS', fill=(10, 15, 20), font=f_brand)
-    league_txt = f"{d['sport'].replace('_', ' ').upper()}  |  {str(d['league'])[:44].upper()}"
-    draw.text((406, 80), league_txt, fill=(203, 213, 225), font=f_league)
+    # Header: dynamically sized PICKLYPRO ANALYSIS pill + non-colliding league label
+    brand_txt = 'PICKLYPRO ANALYSIS'
+    bw, bh, bx0, by0 = _text_size(brand_txt, f_brand)
+    pill_left, pill_top, pill_bottom = 72, 64, 110
+    pill_right = pill_left + bw + 48
+    draw.rounded_rectangle([pill_left, pill_top, pill_right, pill_bottom], radius=23, fill=accent_rgb)
+    draw.text(
+        (pill_left + 24 - bx0, pill_top + (pill_bottom - pill_top - bh) // 2 - by0),
+        brand_txt,
+        fill=(10, 15, 20),
+        font=f_brand,
+    )
 
-    # Try fetching team logos from media_cache (best-effort, fast 3s timeout)
+    league_x = pill_right + 24
+    league_max_w = (W - 72) - league_x
+    raw_league = f"{d['sport'].replace('_', ' ').upper()}  |  {str(d.get('league') or '').upper()}"
+    league_txt = _fit_text(raw_league, f_league, league_max_w)
+    if league_txt:
+        _, lh, lx0, ly0 = _text_size(league_txt, f_league)
+        draw.text((league_x - lx0, 87 - lh // 2 - ly0), league_txt, fill=(203, 213, 225), font=f_league)
+
+    # Try fetching team logos from media_cache (best-effort, fast 4s timeout)
     def _paste_badge(team_name: str, cx: int, cy: int):
-        radius = 66
+        radius = 70
         draw.ellipse([cx - radius - 4, cy - radius - 4, cx + radius + 4, cy + radius + 4], fill=(248, 250, 252))
         rec = tlr.resolve_media(team_name, d['sport'], network='none')
         pasted = False
@@ -1047,7 +1100,7 @@ def _render_pillow_cover(d: Dict[str, Any], out_path: Path) -> bool:
                 resp = _req.get(rec['url'], timeout=4, headers={'User-Agent': 'PicklyMedia/1.0'})
                 if resp.status_code == 200 and len(resp.content) > 200:
                     logo = Image.open(io.BytesIO(resp.content)).convert('RGBA')
-                    logo.thumbnail((96, 96))
+                    logo.thumbnail((104, 104))
                     lx = cx - logo.width // 2
                     ly = cy - logo.height // 2
                     img.paste(logo, (lx, ly), logo)
@@ -1056,29 +1109,32 @@ def _render_pillow_cover(d: Dict[str, Any], out_path: Path) -> bool:
                 pass
         if not pasted:
             draw.ellipse([cx - radius, cy - radius, cx + radius, cy + radius], fill=accent_rgb)
-            initials = ''.join(w[0] for w in team_name.split()[:2]).upper() or 'PK'
-            bbox = draw.textbbox((0, 0), initials, font=f_team)
-            tw, th = bbox[2] - bbox[0], bbox[3] - bbox[1]
-            draw.text((cx - tw // 2, cy - th // 2 - 6), initials, fill=(10, 15, 20), font=f_team)
+            initials = ''.join(w[0] for w in str(team_name or '').split()[:2]).upper() or 'PK'
+            tw, th, tx0, ty0 = _text_size(initials, f_initials)
+            draw.text((cx - tw // 2 - tx0, cy - th // 2 - ty0), initials, fill=(10, 15, 20), font=f_initials)
 
-    _paste_badge(d['home'], 240, 278)
-    _paste_badge(d['away'], W - 240, 278)
+    left_cx, right_cx, badge_cy = 296, W - 296, 266
+    _paste_badge(d['home'], left_cx, badge_cy)
+    _paste_badge(d['away'], right_cx, badge_cy)
 
-    # Center VS pill
-    draw.rounded_rectangle([W // 2 - 44, 250, W // 2 + 44, 306], radius=16, fill=(30, 41, 59), outline=accent_rgb, width=2)
-    draw.text((W // 2 - 22, 260), 'VS', fill=light_rgb, font=f_vs)
+    # Center VS pill (pixel-centered)
+    draw.rounded_rectangle([W // 2 - 48, 236, W // 2 + 48, 296], radius=18, fill=(30, 41, 59), outline=accent_rgb, width=2)
+    vw, vh, vx0, vy0 = _text_size('VS', f_vs)
+    draw.text((W // 2 - vw // 2 - vx0, 266 - vh // 2 - vy0), 'VS', fill=light_rgb, font=f_vs)
 
-    # Team names centered below badges
-    def _centered(text: str, cx: int, y: int, font, fill):
-        t = text if len(text) <= 22 else text[:20] + '...'
-        bb = draw.textbbox((0, 0), t, font=font)
-        draw.text((cx - (bb[2] - bb[0]) // 2, y), t, fill=fill, font=font)
+    # Team names centered below badges (auto font-step before ellipsis)
+    _draw_centered_fit(d['home'], left_cx, 392, 440, (36, 32, 28, 24), light_rgb, bold=True)
+    _draw_centered_fit(d['away'], right_cx, 392, 440, (36, 32, 28, 24), light_rgb, bold=True)
 
-    _centered(d['home'], 240, 368, _font(32, bold=True), light_rgb)
-    _centered(d['away'], W - 240, 368, _font(32, bold=True), light_rgb)
-
-    # Bottom stat bar
-    draw.rounded_rectangle([72, 468, W - 72, 560], radius=18, fill=(15, 23, 42), outline=(51, 65, 85), width=2)
+    # Bottom stat bar with generous 164px (22.8%) bottom safe zone for frontend card badges
+    bar_left, bar_top, bar_right, bar_bottom = 72, 468, W - 72, 556
+    draw.rounded_rectangle(
+        [bar_left, bar_top, bar_right, bar_bottom],
+        radius=18,
+        fill=(15, 23, 42),
+        outline=(51, 65, 85),
+        width=2,
+    )
     cov = d.get('coverage') or {}
     pills: List[str] = [f"DATE: {d['date']}"]
     if d.get('line') is not None:
@@ -1090,8 +1146,29 @@ def _render_pillow_cover(d: Dict[str, Any], out_path: Path) -> bool:
     dm = d.get('decisionManager') or {}
     if dm.get('approveProb'):
         pills.append(f"AI MANAGER: {round(float(dm['approveProb']) * 100)}% APPROVAL")
-    bar_text = '    |    '.join(pills[:4])
-    _centered(bar_text, W // 2, 498, f_stat if len(bar_text) < 58 else f_sub, accent_rgb)
+
+    inner_max_w = (bar_right - bar_left) - 64
+    bar_text = ''
+    bar_font = _font(17, bold=True)
+    found_fit = False
+    for k in range(min(4, len(pills)), 0, -1):
+        cand_text = '   |   '.join(pills[:k])
+        for sz in (24, 21, 19, 17):
+            cand_font = _font(sz, bold=True)
+            if _text_size(cand_text, cand_font)[0] <= inner_max_w:
+                bar_text = cand_text
+                bar_font = cand_font
+                found_fit = True
+                break
+        if found_fit:
+            break
+    if not found_fit:
+        bar_font = _font(17, bold=True)
+        bar_text = _fit_text(pills[0], bar_font, inner_max_w)
+
+    btw, bth, btx0, bty0 = _text_size(bar_text, bar_font)
+    bar_cy = (bar_top + bar_bottom) // 2
+    draw.text((W // 2 - btw // 2 - btx0, bar_cy - bth // 2 - bty0), bar_text, fill=accent_rgb, font=bar_font)
 
     out_path.parent.mkdir(parents=True, exist_ok=True)
     img.save(out_path, format='JPEG', quality=88, optimize=True)

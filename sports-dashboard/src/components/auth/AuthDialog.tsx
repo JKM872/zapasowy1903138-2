@@ -23,8 +23,10 @@ function isMobileOrTouch(): boolean {
   if (typeof window === 'undefined') return false
   const ua = navigator.userAgent || ''
   const coarse = typeof window.matchMedia === 'function' && window.matchMedia('(pointer: coarse)').matches
+  const isIpadDesktop = /Macintosh/i.test(ua) && (navigator.maxTouchPoints || 0) > 1
   return (
     coarse ||
+    isIpadDesktop ||
     window.innerWidth < 768 ||
     /Android|iPhone|iPad|iPod|Mobile|CriOS|FxiOS|EdgiOS|SamsungBrowser/i.test(ua)
   )

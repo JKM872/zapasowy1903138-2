@@ -267,7 +267,7 @@ export default async function SportLandingPage({ params }: SportPageProps) {
                   <img
                     src={coverUrl}
                     alt={`${art.home} vs ${art.away}`}
-                    className="h-40 w-full object-cover"
+                    className="aspect-[16/9] w-full object-cover"
                     loading="lazy"
                   />
                 ) : (

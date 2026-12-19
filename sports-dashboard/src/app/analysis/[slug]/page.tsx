@@ -104,7 +104,7 @@ export async function generateMetadata({ params }: ArticlePageProps): Promise<Me
       section: article.league,
       tags: [sportLabel, article.league, article.home, article.away],
       images: coverUrl
-        ? [{ url: coverUrl, width: 1200, height: 630, alt: seoTitle }]
+        ? [{ url: coverUrl, width: 1280, height: 720, alt: seoTitle }]
         : [{ url: `${SITE_ORIGIN}/og-image.png`, width: 1200, height: 630, alt: seoTitle }],
     },
     twitter: {
@@ -337,7 +337,7 @@ export default async function StaticAnalysisArticlePage({ params }: ArticlePageP
             <img
               src={coverUrl}
               alt={`${article.home} vs ${article.away} ${article.league} preview`}
-              className="h-56 sm:h-80 w-full object-cover"
+              className="aspect-[16/9] w-full object-cover"
               loading="eager"
             />
           </div>
