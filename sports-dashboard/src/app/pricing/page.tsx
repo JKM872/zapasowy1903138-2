@@ -486,7 +486,7 @@ function PricingContent() {
         )}
 
         {/* Row 1: 3-Column PicklyPro Pass Spotlight (clean, spacious alignment) */}
-        <div className="grid gap-6 md:grid-cols-3 md:items-stretch pt-2">
+        <div className="grid gap-6 lg:grid-cols-3 lg:items-stretch pt-2">
           {/* LEFT: Pro Weekly ($6.99/wk) */}
           <Card className="relative flex flex-col justify-between rounded-2xl border-border/80 bg-card/85 p-6 backdrop-blur transition-all hover:border-border">
             <div>
