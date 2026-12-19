@@ -170,6 +170,45 @@ class TestEnrichContract:
         enrich_match_with_contract(m)
         assert m["prediction_grade"] in ("A", "B", "C")
 
+    def test_grade_a_odds_discipline_cap(self):
+        strong = dict(
+            scoring_pick="1",
+            scoring_prob=82.0,
+            forebet_prediction="1",
+            forebet_probability=75,
+            sofascore_home_win_prob=80,
+            sofascore_away_win_prob=10,
+            gemini_recommendation="HIGH",
+            gemini_confidence=90,
+        )
+        # Football inside [2.00, 2.20] keeps Grade A
+        fb_ok = _team_match(sport="football", home_odds=2.10, draw_odds=3.30, away_odds=3.60, **strong)
+        enrich_match_with_contract(fb_ok)
+        assert fb_ok["prediction_grade"] == "A"
+
+        # Football < 2.00 or > 2.20 is demoted to Grade B
+        fb_low = _team_match(sport="football", home_odds=1.65, draw_odds=3.60, away_odds=5.20, **strong)
+        enrich_match_with_contract(fb_low)
+        assert fb_low["prediction_grade"] == "B"
+
+        fb_high = _team_match(sport="football", home_odds=2.50, draw_odds=3.20, away_odds=2.80, **strong)
+        enrich_match_with_contract(fb_high)
+        assert fb_high["prediction_grade"] == "B"
+
+        # Volleyball < 1.35 demoted to B; 1.55 stays A
+        vb_low = _team_match(sport="volleyball", home_odds=1.25, draw_odds=None, away_odds=3.80, **strong)
+        enrich_match_with_contract(vb_low)
+        assert vb_low["prediction_grade"] == "B"
+
+        vb_ok = _team_match(sport="volleyball", home_odds=1.55, draw_odds=None, away_odds=2.45, **strong)
+        enrich_match_with_contract(vb_ok)
+        assert vb_ok["prediction_grade"] == "A"
+
+        # Hockey 3-way 2.30 / 4.20 / 2.90 converts to 2-way equiv ~1.72 -> stays Grade A
+        hk_ok = _team_match(sport="hockey", home_odds=2.30, draw_odds=4.20, away_odds=2.90, **strong)
+        enrich_match_with_contract(hk_ok)
+        assert hk_ok["prediction_grade"] == "A"
+
 
 # ═══════════════════════════════════════════════════════════════════════════
 # QUALIFICATION GATE

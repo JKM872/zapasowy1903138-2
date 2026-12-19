@@ -64,6 +64,10 @@ MIN_ODDS = {'football': float(os.getenv('TOP_MIN_ODDS_FOOTBALL', '2.0'))}
 EXCLUDED_SPORTS = {s.strip() for s in os.getenv('TOP_EXCLUDED_SPORTS', 'handball,baseball').split(',') if s.strip()}
 # Górny limit kursu 2-way: powyżej 2.20 historyczny bilans TOP to -17.8% (Grade A: -72.5%).
 MAX_ODDS2 = float(os.getenv('TOP_MAX_ODDS2', '2.20'))
+# Grade A minimum 2-way price: sub-1.35 favorites lost -14.0% ROI on TOP Grade A.
+GRADE_A_MIN_ODDS2 = float(os.getenv('TOP_GRADE_A_MIN_ODDS2', '1.35'))
+# Block publishing a Grade A pick if sharp Pinnacle already drifted strongly against it.
+GRADE_A_MAX_ADVERSE_CLV_PCT = float(os.getenv('TOP_GRADE_A_MAX_ADVERSE_CLV_PCT', '-6.0'))
 # Piłka nożna: Grade A na plusie (+5.4% ROI), Grade B traciło -11.9% (-19.94u).
 FOOTBALL_GRADES = tuple(g.strip().upper() for g in os.getenv('TOP_FOOTBALL_GRADES', 'A').split(',') if g.strip())
 # Backtest 2026-09-12..10-22 (1 714 settled qualified matches, split in halves):
@@ -239,7 +243,9 @@ def _apply_rules(out: Dict[str, Any], m: Dict[str, Any], sport: str, me: str,
     o2 = float(o2 or out['odds'])
     if MAX_ODDS2 > 0 and o2 > MAX_ODDS2:
         return None
-    grade = m.get('predictionGrade') or ''
+    grade = (m.get('predictionGrade') or '').upper()
+    if grade == 'A' and GRADE_A_MIN_ODDS2 > 0 and o2 < GRADE_A_MIN_ODDS2:
+        return None
     # Learned rules decide only when outputs/top_rules.json says enforcement.enforce
     # (holdout >= 3 picks/day and ROI -5% > 0); else the safe gate decides and the
     # learned decision is just recorded (top_rules.gate, mode shadow/fallback).
@@ -326,15 +332,32 @@ def publish_gate(new: List[Dict[str, Any]], day: str) -> List[Dict[str, Any]]:
               {'bestOdds': None, 'bestOddsSource': None, 'bestOddsAt': None,
                'booksCount': 0, 'kickoff': None})
         price = bp['bestOdds'] or r.get('odds2') or r['odds']
-        floor = r.get('floorOdds') or 1.0
+        is_grade_a = str(r.get('grade') or '').upper() == 'A'
+        floor = float(r.get('floorOdds') or 1.0)
+        if is_grade_a and GRADE_A_MIN_ODDS2 > 0:
+            floor = max(floor, GRADE_A_MIN_ODDS2)
         if price < floor:
             print(f"   ⛔ TOP below floor: {r.get('match')} {price:.2f} < {floor:.2f}")
             continue
+        if is_grade_a and GRADE_A_MAX_ADVERSE_CLV_PCT < 0:
+            pin_q = (bp.get('quotes') or {}).get('pinnacle')
+            pub_o2 = r.get('odds2') or r.get('odds')
+            if pin_q and pub_o2 and float(pin_q) > 1.0 and float(pub_o2) > 1.0:
+                drift_clv = round((float(pub_o2) / float(pin_q) - 1.0) * 100.0, 1)
+                if drift_clv <= GRADE_A_MAX_ADVERSE_CLV_PCT:
+                    print(
+                        f"   ⛔ TOP Grade A adverse sharp drift: {r.get('match')} "
+                        f"{float(pub_o2):.2f} -> Pinnacle {float(pin_q):.2f} (CLV {drift_clv:+.1f}%)"
+                    )
+                    continue
         r.update({k: bp[k] for k in ('bestOdds', 'bestOddsSource', 'bestOddsAt', 'booksCount')})
         k = pricing.parse_kickoff(day, None, [bp['kickoff']], r.get('sport')) if bp.get('kickoff') else None
         if k:
             r['kickoffUtc'], r['kickoffApprox'] = k, False
-        r['stakePct'] = staking.stake_pct(r.get('grade'), r.get('pCal'), price)
+        p_for_stake = r.get('pCal')
+        if p_for_stake is None and is_grade_a:
+            p_for_stake = staking.grade_a_prior_pcal(r.get('sport'))
+        r['stakePct'] = staking.stake_pct(r.get('grade'), p_for_stake, price)
         r['publishedAt'] = now
         out.append(r)
     return out

@@ -13,6 +13,22 @@ BASE_PCT = 1.0
 MAX_PCT = 2.0
 KELLY_FRACTION = 0.25
 
+GRADE_A_SPORT_PRIORS: dict[str, float] = {
+    'hockey': 0.72,
+    'football': 0.58,
+    'basketball': 0.64,
+    'volleyball': 0.67,
+}
+
+
+def grade_a_prior_pcal(sport: Optional[str]) -> Optional[float]:
+    """Conservative shrunk Grade A hit-rate prior used when learned rules are
+    in shadow/fallback mode (pCal is None) so Quarter Kelly sizing (1-2%)
+    activates on proven positive-ROI Grade A sports."""
+    if not sport:
+        return None
+    return GRADE_A_SPORT_PRIORS.get(str(sport).strip().lower())
+
 
 def _num(x: Any) -> Optional[float]:
     try:

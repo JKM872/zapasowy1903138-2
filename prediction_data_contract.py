@@ -508,6 +508,46 @@ def _predicted_side(row: Dict[str, Any]) -> str:
 # ENRICHMENT FUNCTION — Call from scrape_and_notify.py
 # ═══════════════════════════════════════════════════════════════════════════
 
+GRADE_A_MIN_ODDS = 1.35
+GRADE_A_MAX_ODDS = 2.20
+GRADE_A_MIN_ODDS_BY_SPORT: Dict[str, float] = {
+    'football': 2.00,
+}
+
+
+def _apply_grade_a_odds_cap(grade: str, row: Dict[str, Any], sport: str) -> str:
+    """Demote Grade A to Grade B when the picked side's comparable odds fall
+    outside the proven profitable Grade A window [1.35, 2.20] (or football < 2.00).
+    No-odds rows (such as table tennis) are left untouched."""
+    if grade != 'A':
+        return grade
+    predicted = _predicted_side(row)
+    if predicted not in ('home', 'away'):
+        return grade
+    home_odds = _safe_float(row.get('home_odds'))
+    away_odds = _safe_float(row.get('away_odds'))
+    draw_odds = _safe_float(row.get('draw_odds'))
+    raw_o = home_odds if predicted == 'home' else away_odds
+    if raw_o is None or raw_o <= 1.0:
+        return grade
+    eff_o = raw_o
+    try:
+        from tools import pricing as _pricing
+        o2, _mkt = _pricing.side_price(
+            {'home': home_odds, 'draw': draw_odds, 'away': away_odds},
+            sport,
+            predicted,
+        )
+        if o2 is not None and o2 > 1.0:
+            eff_o = float(o2)
+    except Exception:
+        eff_o = raw_o
+    min_o = max(GRADE_A_MIN_ODDS, GRADE_A_MIN_ODDS_BY_SPORT.get(sport, 0.0))
+    if eff_o < min_o or eff_o > GRADE_A_MAX_ODDS:
+        return 'B'
+    return 'A'
+
+
 def enrich_match_with_contract(row: Dict[str, Any]) -> Dict[str, Any]:
     """Enrich a match row dict with data contract fields.
 
@@ -532,6 +572,7 @@ def enrich_match_with_contract(row: Dict[str, Any]) -> Dict[str, Any]:
     # Overall prediction grade, graded against what is knowable for this sport.
     scoring_prob = _safe_float(row.get('scoring_prob'))
     grade = _compute_grade(dq, avail, scoring_prob, sport)
+    grade = _apply_grade_a_odds_cap(grade, row, sport)
     row['prediction_grade'] = grade
 
     return row

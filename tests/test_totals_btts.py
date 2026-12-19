@@ -203,3 +203,47 @@ class TestLineGuardsAndCoverageTables:
         assert len(res['stats']['h2hRecent']) == 2
         statuses = {r['status'] for r in res['stats']['homeRecent']}
         assert statuses <= {'hit', 'miss', 'push'}
+
+    def test_grade_a_restricted_to_profitable_markets_sports_and_sides(self):
+        # Basketball O/U with strong edge caps at Grade B (never A)
+        hg_bb = _mk_games([(70, 68), (72, 65), (69, 71), (74, 66), (68, 67), (71, 70), (66, 68)], 'home')
+        ag_bb = _mk_games([(68, 72), (65, 70), (70, 69), (67, 73), (64, 71), (72, 68), (69, 67)], 'away')
+        res_bb = tb.analyze_over_under(
+            sport='basketball', market_type='over_under',
+            line=156.5, over_odds=1.88, under_odds=1.94, bookmaker='pinnacle',
+            home_games=hg_bb, away_games=ag_bb, h2h_games=[],
+            forebet={'avgGoals': 140.0, 'exactScore': '70-68'},
+        )
+        assert res_bb is not None and res_bb['grade'] == 'B'
+
+        # Hockey O/U with strong edge caps at Grade B (never A)
+        hg_hk = _mk_games([(4, 3), (5, 2), (4, 3), (3, 4), (5, 3), (4, 2), (4, 3)], 'home')
+        ag_hk = _mk_games([(3, 4), (4, 3), (5, 2), (4, 3), (3, 4), (4, 3), (5, 2)], 'away')
+        res_hk = tb.analyze_over_under(
+            sport='hockey', market_type='over_under',
+            line=5.5, over_odds=2.00, under_odds=1.88, bookmaker='pinnacle',
+            home_games=hg_hk, away_games=ag_hk, h2h_games=[],
+            forebet={'avgGoals': 7.0, 'exactScore': '4-3'},
+        )
+        assert res_hk is not None and res_hk['grade'] == 'B'
+
+        # Volleyball sets_ou caps at Grade B (only tennis sets_ou can earn A)
+        hg_vb = _mk_games([(3, 2), (2, 3), (3, 2), (3, 2), (2, 3), (3, 2), (3, 2)], 'home')
+        ag_vb = _mk_games([(2, 3), (3, 2), (3, 2), (2, 3), (3, 2), (3, 2), (2, 3)], 'away')
+        res_vb = tb.analyze_over_under(
+            sport='volleyball', market_type='sets_ou',
+            line=3.5, over_odds=2.10, under_odds=1.75, bookmaker='pinnacle',
+            home_games=hg_vb, away_games=ag_vb, h2h_games=[],
+            forebet={'exactScore': '3-2'},
+        )
+        assert res_vb is not None and res_vb['grade'] == 'B'
+
+        # Football BTTS NO caps at Grade B (only BTTS YES can earn A)
+        hg_no = _mk_games([(1, 0), (0, 0), (2, 0), (0, 1), (1, 0), (0, 0), (2, 0)], 'home')
+        ag_no = _mk_games([(0, 1), (0, 0), (1, 0), (0, 2), (0, 1), (1, 0), (0, 0)], 'away')
+        res_no = tb.analyze_btts(
+            yes_odds=1.80, no_odds=2.10, bookmaker='pinnacle',
+            home_games=hg_no, away_games=ag_no, h2h_games=[],
+            forebet={'exactScore': '1-0'},
+        )
+        assert res_no is not None and res_no['side'] == 'NO' and res_no['grade'] == 'B'

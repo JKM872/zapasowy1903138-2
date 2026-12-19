@@ -33,3 +33,17 @@ def test_always_within_bounds():
     for p in (0.3, 0.5, 0.6, 0.8, 0.95):
         for o in (1.2, 1.6, 2.0, 3.5, 10.0):
             assert 1.0 <= staking.stake_pct('A', p, o) <= 2.0
+
+
+def test_grade_a_sport_priors():
+    assert staking.grade_a_prior_pcal('hockey') == 0.72
+    assert staking.grade_a_prior_pcal('football') == 0.58
+    assert staking.grade_a_prior_pcal('basketball') == 0.64
+    assert staking.grade_a_prior_pcal('volleyball') == 0.67
+    assert staking.grade_a_prior_pcal('tennis') is None
+    assert staking.grade_a_prior_pcal('rugby') is None
+    assert staking.grade_a_prior_pcal(None) is None
+    assert staking.grade_a_prior_pcal('') is None
+    # Quarter Kelly activates above 1.0% on proven Grade A sports
+    st = staking.stake_pct('A', staking.grade_a_prior_pcal('hockey'), 1.60)
+    assert 1.0 < st <= 2.0

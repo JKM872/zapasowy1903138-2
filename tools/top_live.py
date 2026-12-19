@@ -49,6 +49,7 @@ CLOSE_MAX_MIN = 25           # closingOdds overwritten in (0, 25]
 APPROX_MAX_MIN = 60          # fallback closing from a check <= 60 min before kickoff
 FINAL_MIN, FINAL_MAX = 20, 90
 AVAIL_MAX_AGE_MIN = 180
+GRADE_A_MAX_ADVERSE_CLV_PCT = float(os.getenv('TOP_GRADE_A_MAX_ADVERSE_CLV_PCT', '-6.0'))
 FINALIZE_LOOKBACK = timedelta(hours=24)
 CLOSE_SOURCES = ('pinnacle', 'oddssafari')
 # Older picks have no oddsMarket; tennis/volleyball never carry a draw and
@@ -313,6 +314,21 @@ def check_pick(pick: Dict[str, Any], day: str, rec: Dict[str, Any], now: datetim
             elif pr['best'] is not None and pr['best'] < floor:
                 _withdraw(rec, 'price', f"Price fell to {pr['best']:.2f}, below the profitable "
                                          f"minimum {floor:.2f}", c['at'])
+            elif (
+                str(pick.get('grade') or '').upper() == 'A'
+                and GRADE_A_MAX_ADVERSE_CLV_PCT < 0
+                and pr['quote'] is not None
+            ):
+                pub_o = pub_odds2(pick, market)
+                live_clv = clv_pct(pub_o, market, pr['quote'], pr['quoteMarket'])
+                if live_clv is not None and live_clv <= GRADE_A_MAX_ADVERSE_CLV_PCT:
+                    _withdraw(
+                        rec,
+                        'price',
+                        f"Sharp market drifted against Grade A pick ({pub_o:.2f} -> "
+                        f"{pr['quote']:.2f}, CLV {live_clv:+.1f}%)",
+                        c['at'],
+                    )
     rec.setdefault('checks', []).append(c)
     return c
 

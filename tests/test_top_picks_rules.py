@@ -278,3 +278,53 @@ def test_published_pick_withdrawn_only_before_kickoff():
     assert early['withdrawnAt'] == '2026-10-26T18:20:00Z'
     assert legacy['withdrawn']
     assert 'withdrawn' not in late and 'withdrawn' not in ok
+
+
+# ── Grade A profit gates (min odds 1.35, sharp drift guard, Kelly prior) ────
+
+def test_grade_a_min_odds2_blocks_short_favorites_only_for_grade_a(monkeypatch):
+    monkeypatch.setattr(tp, 'RULES', _rules(RULES['segments'], enforce=False))
+    short_a = _match(predictionGrade='A', odds={'home': 1.28, 'away': 3.6})
+    short_b = _match(predictionGrade='B', odds={'home': 1.28, 'away': 3.6})
+    assert tp.evaluate(short_a, 'volleyball', DAY) is None
+    assert tp.evaluate(short_b, 'volleyball', DAY) is not None
+
+
+def test_publish_gate_enforces_grade_a_min_odds_and_sharp_drift(monkeypatch, capsys):
+    monkeypatch.setattr(tp, 'RULES', _rules(RULES['segments'], enforce=False))
+    hk_a = tp.evaluate(_match(predictionGrade='A', odds={'home': 1.60, 'away': 2.40}), 'hockey', DAY)
+    assert hk_a is not None and hk_a['floorOdds'] == 1.0
+
+    # Live bestOdds drops below Grade A minimum 1.35 -> rejected even with floorOdds=1.0
+    _stub_best(monkeypatch, 1.32)
+    assert tp.publish_gate([dict(hk_a)], DAY) == []
+    assert 'below floor' in capsys.readouterr().out
+
+    # Sharp Pinnacle drifted strongly against Grade A pick (1.60 -> 1.75, CLV -8.6% <= -6.0%) -> rejected
+    monkeypatch.setattr(tp.best_price, 'best_price', lambda pick, day=None: {
+        'bestOdds': 1.75, 'bestOddsSource': 'pinnacle', 'bestOddsAt': '2026-10-26T10:00:00Z',
+        'booksCount': 1, 'quotes': {'pinnacle': 1.75}, 'kickoff': None})
+    assert tp.publish_gate([dict(hk_a)], DAY) == []
+    assert 'adverse sharp drift' in capsys.readouterr().out
+
+    # Grade B with the same sharp drift is NOT blocked by the Grade A guard
+    hk_b = tp.evaluate(_match(predictionGrade='B', odds={'home': 1.60, 'away': 2.40}), 'hockey', DAY)
+    assert hk_b is not None
+    out_b = tp.publish_gate([dict(hk_b)], DAY)
+    assert len(out_b) == 1 and out_b[0]['stakePct'] == 1.0
+
+    # Stable Pinnacle allows Grade A and activates calibrated Quarter Kelly in shadow mode
+    monkeypatch.setattr(tp.best_price, 'best_price', lambda pick, day=None: {
+        'bestOdds': 1.60, 'bestOddsSource': 'pinnacle', 'bestOddsAt': '2026-10-26T10:00:00Z',
+        'booksCount': 1, 'quotes': {'pinnacle': 1.58}, 'kickoff': None})
+    out_a = tp.publish_gate([dict(hk_a)], DAY)
+    assert len(out_a) == 1 and out_a[0]['stakePct'] > 1.0
+
+    # Tennis Grade A stays conservative 1.0% when pCal is None
+    ten_a = tp.evaluate(_match(predictionGrade='A', odds={'home': 1.90, 'away': 1.95}), 'tennis', DAY)
+    assert ten_a is not None
+    monkeypatch.setattr(tp.best_price, 'best_price', lambda pick, day=None: {
+        'bestOdds': 1.90, 'bestOddsSource': 'pinnacle', 'bestOddsAt': '2026-10-26T10:00:00Z',
+        'booksCount': 1, 'quotes': {'pinnacle': 1.90}, 'kickoff': None})
+    out_ten = tp.publish_gate([dict(ten_a)], DAY)
+    assert len(out_ten) == 1 and out_ten[0]['stakePct'] == 1.0

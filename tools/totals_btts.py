@@ -88,6 +88,10 @@ SPORTS = ('football', 'basketball', 'hockey', 'handball', 'volleyball', 'tennis'
 MIN_ODDS = 1.50
 MAX_ODDS = 4.50
 MIN_BALANCED_SIDE_ODDS = 1.45   # Both sides of the bookmaker main line must be playable (no lopsided alts)
+# Restrict Grade A to proven profitable segments; all other segments cap at Grade B.
+GRADE_A_OU_SPORTS = {'football'}
+GRADE_A_SETS_SPORTS = {'tennis'}
+GRADE_A_BTTS_SIDES = {'YES'}
 KEEP_DAYS = 45
 
 # Strict minimum bookmaker full-match lines per sport (rejects artificially low lines & half/quarter props)
@@ -726,10 +730,29 @@ def _grade_pick(
     min_games: int,
     forebet_agrees: Optional[bool],
     h2h_agrees: Optional[bool],
+    sport: str = '',
+    market_type: str = '',
+    side: str = '',
 ) -> Optional[str]:
     if not (MIN_ODDS <= price <= MAX_ODDS):
         return None
-    if edge_pct >= 6.0 and min_games >= 6 and price >= 1.55 and (forebet_agrees is True or h2h_agrees is True):
+    grade_a_eligible = True
+    mkt = (market_type or '').strip().lower()
+    sp = (sport or '').strip().lower()
+    sd = (side or '').strip().upper()
+    if mkt == 'over_under' and sp and sp not in GRADE_A_OU_SPORTS:
+        grade_a_eligible = False
+    elif mkt == 'sets_ou' and sp and sp not in GRADE_A_SETS_SPORTS:
+        grade_a_eligible = False
+    elif mkt == 'btts' and sd and sd not in GRADE_A_BTTS_SIDES:
+        grade_a_eligible = False
+    if (
+        grade_a_eligible
+        and edge_pct >= 6.0
+        and min_games >= 6
+        and price >= 1.55
+        and (forebet_agrees is True or h2h_agrees is True)
+    ):
         return 'A'
     if edge_pct >= 3.0 and min_games >= 4 and price >= 1.50:
         return 'B'
@@ -848,6 +871,7 @@ def analyze_over_under(
     grade = _grade_pick(
         edge_pct=edge_pct, price=price, min_games=min_games,
         forebet_agrees=fb_agrees, h2h_agrees=h2h_agrees,
+        sport=sport, market_type=market_type, side=side,
     )
     if not grade:
         return None
@@ -952,6 +976,7 @@ def analyze_btts(
     grade = _grade_pick(
         edge_pct=edge_pct, price=price, min_games=min_games,
         forebet_agrees=fb_agrees, h2h_agrees=h2h_agrees,
+        sport='football', market_type='btts', side=side,
     )
     if not grade:
         return None

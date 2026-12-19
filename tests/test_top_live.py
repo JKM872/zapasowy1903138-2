@@ -320,3 +320,35 @@ def test_fetch_prices_uses_pinnacle_then_oddssafari_with_own_market(monkeypatch)
     assert calls == ['pinnacle', 'oddssafari']
     assert pr['best'] == 1.45 and pr['quoteSource'] == 'oddssafari'
     assert pr['quoteMarket'] == '2way_equiv' and 1.4 < pr['quote'] < 1.9
+
+
+def test_grade_a_adverse_sharp_drift_withdraws_and_keeps_closing_clv(env):
+    env['write_top'](DAY, [_pick(match='Hibernian vs Celtic', pick='Celtic',
+                                 odds=1.60, odds2=1.60, floorOdds=1.40, grade='A')])
+    # Quote drifts from 1.60 -> 1.74 (CLV -8.0% <= -6.0%) in final check window
+    env['prices'] = [_prices(best=1.74, quote=1.74), _prices(best=1.76, quote=1.76)]
+    TL.run(at(50))
+    rec = _live(env)['football|Hibernian vs Celtic']
+    assert rec['withdrawn'] is True
+    assert rec['withdrawKind'] == 'price'
+    assert 'Sharp market drifted against Grade A pick' in rec['withdrawReason']
+    # Still tracks closingOdds & clvPct inside <= 25 min after withdrawal
+    TL.run(at(10))
+    rec = _live(env)['football|Hibernian vs Celtic']
+    assert rec['closingOdds'] == 1.76
+    assert rec['clvPct'] == round((1.60 / 1.76 - 1.0) * 100.0, 1)
+
+
+def test_adverse_drift_does_not_withdraw_grade_b_or_mild_grade_a(env):
+    env['write_top'](DAY, [
+        _pick(match='Hibernian vs Celtic', pick='Celtic',
+              odds=1.60, odds2=1.60, floorOdds=1.40, grade='B'),
+        _pick(match='X vs Y', pick='X',
+              odds=1.60, odds2=1.60, floorOdds=1.40, grade='A'),
+    ])
+    # Grade B gets -8.0% drift (not withdrawn); Grade A gets -4.2% mild drift (not withdrawn)
+    env['prices'] = [_prices(best=1.74, quote=1.74), _prices(best=1.67, quote=1.67)]
+    TL.run(at(50))
+    live = _live(env)
+    assert not live['football|Hibernian vs Celtic'].get('withdrawn')
+    assert not live['football|X vs Y'].get('withdrawn')
