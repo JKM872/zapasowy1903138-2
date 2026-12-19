@@ -284,3 +284,144 @@ def test_holiday_promo_endpoint_checkout_discount_and_separated_stats(monkeypatc
         assert set(sd['totals_and_btts'].keys()) >= {'over_under', 'btts', 'sets_ou'}
 
 
+def test_resend_welcome_email_builder_and_sender(monkeypatch):
+    import json
+    import resend_mailer
+
+    unsub_url = 'https://pickly-67e87ed00f70.herokuapp.com/api/newsletter/unsubscribe?token=tok1234567890123456'
+    subj, text_body, html_body = resend_mailer.build_welcome_email(unsub_url)
+    for out in (subj, text_body, html_body):
+        assert '\u2014' not in out
+        assert '\u2013' not in out
+    assert 'HOLIDAY50' in text_body and 'HOLIDAY50' in html_body
+    assert 'https://picklypro.com/top' in text_body and 'https://picklypro.com/top' in html_body
+    assert unsub_url in text_body and unsub_url in html_body
+
+    monkeypatch.setenv('RESEND_API_KEY', 're_test_key_123')
+    monkeypatch.delenv('MAIL_FROM', raising=False)
+    monkeypatch.delenv('MAIL_REPLY_TO', raising=False)
+    captured = {}
+
+    class _FakeResp:
+        status = 200
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+
+    def _fake_urlopen(req, timeout=15):
+        captured['url'] = req.full_url
+        captured['headers'] = {k.lower(): v for k, v in req.header_items()}
+        captured['payload'] = json.loads(req.data.decode('utf-8'))
+        return _FakeResp()
+
+    monkeypatch.setattr(resend_mailer.urllib.request, 'urlopen', _fake_urlopen)
+    ok = resend_mailer.send_email(
+        'fan@example.com',
+        subj,
+        html_body,
+        text_body,
+        headers={'List-Unsubscribe': f'<{unsub_url}>', 'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click'},
+    )
+    assert ok is True
+    assert captured['url'] == 'https://api.resend.com/emails'
+    assert captured['headers']['authorization'] == 'Bearer re_test_key_123'
+    assert captured['payload']['from'] == 'PicklyPro <hello@picklypro.com>'
+    assert captured['payload']['reply_to'] == 'support@picklypro.com'
+    assert captured['payload']['to'] == ['fan@example.com']
+    assert captured['payload']['headers']['List-Unsubscribe'] == f'<{unsub_url}>'
+
+
+def test_subscribe_triggers_welcome_email_with_https_unsub_only_when_configured(newsletter_client, monkeypatch):
+    import resend_mailer
+    import threading
+
+    client, _ = newsletter_client
+    sent_calls = []
+
+    class _SyncThread:
+        def __init__(self, target, args=(), kwargs=None, daemon=True):
+            self._target = target
+            self._args = args
+            self._kwargs = kwargs or {}
+
+        def start(self):
+            self._target(*self._args, **self._kwargs)
+
+    monkeypatch.setattr(threading, 'Thread', _SyncThread)
+    monkeypatch.setattr(
+        resend_mailer,
+        'send_email',
+        lambda to, subject, html, text, headers=None: sent_calls.append((to, subject, headers)) or True,
+    )
+
+    # 1. Without RESEND_API_KEY -> no welcome email sent, default message returned
+    monkeypatch.delenv('RESEND_API_KEY', raising=False)
+    r1 = client.post('/api/newsletter/subscribe', json={'email': 'nouser@example.com', 'source': 'home'})
+    assert r1.status_code == 200
+    assert r1.get_json()['message'] == api_server._NEWSLETTER_SUCCESS_MSG
+    assert len(sent_calls) == 0
+
+    # 2. With RESEND_API_KEY -> sends welcome email with https:// List-Unsubscribe header
+    monkeypatch.setenv('RESEND_API_KEY', 're_live_mock')
+    monkeypatch.delenv('PUBLIC_API_BASE', raising=False)
+    r2 = client.post('/api/newsletter/subscribe', json={'email': 'newbie@example.com', 'source': 'home'})
+    assert r2.status_code == 200
+    assert 'welcome email' in r2.get_json()['message'].lower()
+    assert len(sent_calls) == 1
+    assert sent_calls[0][0] == 'newbie@example.com'
+    lu = sent_calls[0][2]['List-Unsubscribe']
+    assert lu.startswith('<https://') and '/api/newsletter/unsubscribe?token=' in lu
+
+    # 3. Re-subscribing keeps existing unsubscribe_token
+    orig_token = lu.split('token=')[1].rstrip('>')
+    r3 = client.post('/api/newsletter/subscribe', json={'email': 'newbie@example.com', 'source': 'article'})
+    assert r3.status_code == 200
+    assert len(sent_calls) == 2
+    lu2 = sent_calls[1][2]['List-Unsubscribe']
+    assert lu2.split('token=')[1].rstrip('>') == orig_token
+
+
+def test_send_newsletter_batch_uses_resend_and_never_personal_gmail(monkeypatch):
+    import resend_mailer
+    import smtplib
+
+    snapshot = {
+        'date': '2026-12-19',
+        'gradeA': {'settled': 200, 'hitRate': 65.0, 'roi': 5.5, 'profitUnits': 11.0, 'avgOdds': 1.65},
+        'gradeB': {'settled': 150, 'hitRate': 55.0, 'roi': -3.0},
+        'recentGradeAWinners': [],
+        'freePicks': [],
+        'lockedGradeAToday': 3,
+        'articles': [],
+    }
+    subs = [{'email': 'reader@example.com', 'unsubscribe_token': 'tok_abc_1234567890'}]
+
+    smtp_called = []
+    monkeypatch.setattr(smtplib, 'SMTP', lambda *a, **k: smtp_called.append(True))
+    monkeypatch.setenv('EMAIL_SENDER', 'jakubmajka76@gmail.com')
+    monkeypatch.setenv('EMAIL_PASSWORD', 'personal-pw')
+    monkeypatch.delenv('NEWSLETTER_EMAIL_SENDER', raising=False)
+    monkeypatch.delenv('NEWSLETTER_EMAIL_PASSWORD', raising=False)
+
+    # Without RESEND_API_KEY and without dedicated NEWSLETTER_EMAIL_SENDER -> NEVER uses personal Gmail!
+    monkeypatch.delenv('RESEND_API_KEY', raising=False)
+    assert dgb.send_newsletter_batch(snapshot, subs) == 0
+    assert smtp_called == []
+
+    # With RESEND_API_KEY -> sends via resend_mailer
+    sent_resend = []
+    monkeypatch.setenv('RESEND_API_KEY', 're_batch_mock')
+    monkeypatch.setattr(
+        resend_mailer,
+        'send_email',
+        lambda to, subject, html, text, headers=None: sent_resend.append((to, subject, headers)) or True,
+    )
+    assert dgb.send_newsletter_batch(snapshot, subs) == 1
+    assert len(sent_resend) == 1
+    assert sent_resend[0][0] == 'reader@example.com'
+    assert smtp_called == []
+
+

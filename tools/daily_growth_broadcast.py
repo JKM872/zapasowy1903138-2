@@ -622,9 +622,32 @@ def send_newsletter_batch(
     api_base: str = DEFAULT_API_BASE,
 ) -> int:
     """Send personalized Daily Free Pick email to each active subscriber."""
-    sender = _get_email_sender()
-    password = (os.environ.get('EMAIL_PASSWORD') or '').strip()
+    try:
+        import resend_mailer
+    except Exception:
+        resend_mailer = None
+    if resend_mailer is not None and resend_mailer.is_configured() and subscribers:
+        sent_r = 0
+        for sub in subscribers:
+            recipient = str(sub.get('email') or '').strip()
+            token = str(sub.get('unsubscribe_token') or '').strip()
+            if not recipient or '@' not in recipient:
+                continue
+            qs = urllib.parse.urlencode({'token': token})
+            unsub_url = f"{api_base.rstrip('/')}/api/newsletter/unsubscribe?{qs}"
+            subject, text_body, html_body = build_newsletter_email(snapshot, unsub_url)
+            if resend_mailer.send_email(recipient, subject, html_body, text_body, headers={
+                'List-Unsubscribe': f'<{unsub_url}>',
+                'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click',
+            }):
+                sent_r += 1
+        return sent_r
+
+    sender = (os.environ.get('NEWSLETTER_EMAIL_SENDER') or '').strip()
+    password = (os.environ.get('NEWSLETTER_EMAIL_PASSWORD') or '').strip()
     if not sender or not password or not subscribers:
+        if subscribers:
+            print('[INFO] RESEND_API_KEY not configured; skipping public newsletter send (personal EMAIL_SENDER is never used for subscribers).')
         return 0
 
     host = _smtp_host_for_sender(sender)
@@ -644,6 +667,7 @@ def send_newsletter_batch(
             msg = MIMEMultipart('alternative')
             msg['Subject'] = subject
             msg['From'] = f'PicklyPro <{sender}>'
+            msg['Reply-To'] = 'support@picklypro.com'
             msg['To'] = recipient
             msg['List-Unsubscribe'] = f'<{unsub_url}>'
             msg['List-Unsubscribe-Post'] = 'List-Unsubscribe=One-Click'

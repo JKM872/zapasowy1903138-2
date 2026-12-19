@@ -3569,10 +3569,13 @@ def api_newsletter_subscribe():
     source = raw_source if raw_source in _NEWSLETTER_SOURCES else 'web'
     token = _secrets.token_urlsafe(24)
 
+    unsub_token = token
     if SUPABASE_AVAILABLE and supabase is not None:
         row = supabase.upsert_newsletter_subscriber(email, source, token)
         if not row:
             return jsonify({'error': 'Could not save your subscription right now. Please try again.'}), 500
+        if isinstance(row, dict) and row.get('unsubscribe_token'):
+            unsub_token = str(row['unsubscribe_token'])
     else:
         rows = _newsletter_local_load()
         now_iso = datetime.now(_tz.utc).isoformat()
@@ -3585,6 +3588,10 @@ def api_newsletter_subscribe():
             found['status'] = 'active'
             found['unsubscribed_at'] = None
             found['source'] = source
+            if found.get('unsubscribe_token'):
+                unsub_token = str(found['unsubscribe_token'])
+            else:
+                found['unsubscribe_token'] = token
         else:
             rows.append({
                 'email': email,
@@ -3596,7 +3603,29 @@ def api_newsletter_subscribe():
             })
         _newsletter_local_save(rows)
 
-    return jsonify({'ok': True, 'message': _NEWSLETTER_SUCCESS_MSG}), 200
+    resp_msg = _NEWSLETTER_SUCCESS_MSG
+    try:
+        import resend_mailer
+        if resend_mailer.is_configured():
+            import threading as _threading
+            import urllib.parse as _urlparse
+            api_base = (os.environ.get('PUBLIC_API_BASE') or 'https://pickly-67e87ed00f70.herokuapp.com').rstrip('/')
+            unsub_url = f"{api_base}/api/newsletter/unsubscribe?{_urlparse.urlencode({'token': unsub_token})}"
+            subj, txt, html_body = resend_mailer.build_welcome_email(unsub_url)
+            _threading.Thread(
+                target=resend_mailer.send_email,
+                args=(email, subj, html_body, txt),
+                kwargs={'headers': {
+                    'List-Unsubscribe': f'<{unsub_url}>',
+                    'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click',
+                }},
+                daemon=True,
+            ).start()
+            resp_msg = 'Subscribed! Check your inbox for your welcome email from PicklyPro.'
+    except Exception as exc:
+        logger.warning('Welcome email skipped: %s', exc)
+
+    return jsonify({'ok': True, 'message': resp_msg}), 200
 
 
 @app.route('/api/newsletter/unsubscribe', methods=['GET', 'POST'])
