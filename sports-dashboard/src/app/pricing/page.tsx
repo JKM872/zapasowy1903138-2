@@ -102,7 +102,7 @@ const VIP_FEATURES = [
   'Exclusive Remote MCP server (https://picklypro.com/mcp/vip)',
   'Connect directly to Gemini, Claude & ChatGPT via OAuth 2.1 or API key',
   'Chat with your own AI to scan live web news, injuries & lineups on Grade A picks',
-  '6 live VIP MCP tools (Grade A slate, Deep Dive, Totals, Smart Money, ROI guide)',
+  '8 live VIP MCP tools (Grade A slate, Deep Dive, Totals, Smart Money, Coupons, Lineups, ROI guide)',
   'Instant key rotation, kill switch & 1-click AI Deep-Check prompts',
 ]
 
@@ -861,7 +861,7 @@ function PricingContent() {
                     href="/vip-mcp"
                     className="block text-center text-xs font-medium text-amber-300 hover:underline"
                   >
-                    Explore all 6 VIP MCP tools &amp; Gemini setup →
+                    Explore all 8 VIP MCP tools &amp; Gemini setup →
                   </Link>
                 </div>
               </div>

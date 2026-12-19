@@ -567,7 +567,7 @@ export function AiMcpSetupGuide({
                 </div>
               </StepRow>
               <StepRow num={3} title="Authorize via OAuth 2.1">
-                <p>Claude opens the PicklyPro sign-in screen automatically. Approve access to unlock all 6 live PicklyPro data feeds inside any Claude chat.</p>
+                <p>Claude opens the PicklyPro sign-in screen automatically. Approve access to unlock all 8 live PicklyPro data feeds inside any Claude chat.</p>
               </StepRow>
               <StepRow num={4} title="Start analyzing live slates in Claude" isLast>
                 <div className="rounded-lg border border-emerald-500/30 bg-emerald-500/[0.06] p-2.5 space-y-2">

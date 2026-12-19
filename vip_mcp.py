@@ -196,7 +196,7 @@ def _rate_usage(user_id: str, is_owner: bool) -> Dict[str, int]:
 
 
 # ---------------------------------------------------------------------------
-# VIP MCP Tool Definitions (6 tools, current slate + aggregated ROI only)
+# VIP MCP Tool Definitions (8 tools, current slate + aggregated ROI only)
 # ---------------------------------------------------------------------------
 VIP_MCP_TOOLS: List[Dict[str, Any]] = [
     {
@@ -222,19 +222,21 @@ VIP_MCP_TOOLS: List[Dict[str, Any]] = [
         'name': 'search_today_matches',
         'title': 'Search Today Unlocked Match Winner Board',
         'description': (
-            'Search today or tomorrow Match Winner board across 9 sports with unlocked Grade A '
-            'selections, odds, Forebet prediction, SofaScore Fan Vote, H2H, and recent form.'
+            'Search today or tomorrow Match Winner board across 9 sports with unlocked Grade A/B/C/D '
+            'selections, odds, Forebet prediction, SofaScore Fan Vote, H2H, recent form, '
+            'availability status, odds movement, and team news.'
         ),
         'inputSchema': {
             'type': 'object',
             'properties': {
                 'date': {'type': 'string', 'description': 'Optional YYYY-MM-DD (today or tomorrow only).'},
                 'sport': {'type': 'string', 'description': 'Optional sport filter.'},
-                'grade': {'type': 'string', 'enum': ['A', 'B', 'C', 'all'], 'description': 'Optional grade filter (default: A).'},
+                'grade': {'type': 'string', 'enum': ['A', 'B', 'C', 'D', 'all'], 'description': 'Optional grade filter (default: A).'},
+                'only_qualifying': {'type': 'boolean', 'description': 'Filter to qualifying matches only (default: false).'},
                 'min_odds': {'type': 'number', 'description': 'Minimum picked-side odds.'},
                 'max_odds': {'type': 'number', 'description': 'Maximum picked-side odds.'},
                 'query': {'type': 'string', 'description': 'Optional team or league substring filter.'},
-                'limit': {'type': 'integer', 'minimum': 1, 'maximum': 25, 'description': 'Max matches to return (default: 15, max: 25).'},
+                'limit': {'type': 'integer', 'minimum': 1, 'maximum': 40, 'description': 'Max matches to return (default: 15, max: 40).'},
             },
             'additionalProperties': False,
         },
@@ -244,9 +246,10 @@ VIP_MCP_TOOLS: List[Dict[str, Any]] = [
         'name': 'get_match_deep_dive',
         'title': 'Get 360-Degree Match Deep Dive',
         'description': (
-            'Return a unified dossier for one upcoming match combining Match Winner data, TOP Grade A '
-            'metrics, Over/Under & BTTS lines, Dropping Odds alerts, and AI Newsroom briefing so you '
-            'can cross-check against live web news, lineups, and injuries.'
+            'Return a unified dossier for one upcoming match combining Match Winner board data, '
+            'TOP Grade A metrics, Over/Under and BTTS lines, Dropping Odds alerts, Fan Favourites, '
+            'AI Analyst verdicts, Fortress picks, Editorial Newsroom briefings, multi-source '
+            'lineups and injuries, and team history.'
         ),
         'inputSchema': {
             'type': 'object',
@@ -284,14 +287,58 @@ VIP_MCP_TOOLS: List[Dict[str, Any]] = [
         'name': 'get_vip_dropping_odds_and_consensus',
         'title': 'Get VIP Live Smart Money Drops & Fan Consensus',
         'description': (
-            'Return unlocked live 3-hour Smart Money dropping odds (>=10% drops) and high-conviction '
-            'Fan Favourites consensus picks to spot sharp steam confirmations or traps.'
+            'Return unlocked live 3-hour Smart Money dropping odds (>=10% drops) with overlap '
+            'against our picks, plus high-conviction Fan Favourites consensus picks and historical record.'
         ),
         'inputSchema': {
             'type': 'object',
             'properties': {
+                'date': {'type': 'string', 'description': 'Optional YYYY-MM-DD (today or tomorrow).'},
                 'sport': {'type': 'string', 'description': 'Optional sport filter.'},
                 'min_drop_pct': {'type': 'number', 'description': 'Minimum drop percentage (default: 10).'},
+            },
+            'additionalProperties': False,
+        },
+        'annotations': {'readOnlyHint': True, 'destructiveHint': False, 'idempotentHint': True, 'openWorldHint': False},
+    },
+    {
+        'name': 'get_daily_coupons_and_fortress',
+        'title': 'Get Daily AKO Coupons, Fortress Picks & AI Analyst Verdicts',
+        'description': (
+            'Return today email digest bundles: AKO3 and AKO7 coupons (with combined odds and '
+            'summary count of AKO_WSZYSTKIE), Twierdza (Fortress) strong-form picks, and '
+            'AI Analyst verdict shortlist (GRAJ / OBSERWUJ / ODPUSC) with Decision Manager scores.'
+        ),
+        'inputSchema': {
+            'type': 'object',
+            'properties': {
+                'date': {'type': 'string', 'description': 'Optional YYYY-MM-DD (today or tomorrow).'},
+                'sport': {'type': 'string', 'description': 'Optional sport filter.'},
+                'ai_verdict': {
+                    'type': 'string',
+                    'enum': ['GRAJ', 'OBSERWUJ', 'ODPUŚĆ', 'all'],
+                    'description': 'Filter AI Analyst shortlist by verdict (default: GRAJ).',
+                },
+            },
+            'additionalProperties': False,
+        },
+        'annotations': {'readOnlyHint': True, 'destructiveHint': False, 'idempotentHint': True, 'openWorldHint': False},
+    },
+    {
+        'name': 'get_lineups_and_editorial_briefings',
+        'title': 'Get Multi-Source Lineups, Injuries & Editorial Briefings',
+        'description': (
+            'Return multi-source lineups and injury absences (RotoWire, SportsGambler, ESPN, '
+            'Transfermarkt, DailyFaceoff, CBS Sports), key-player availability alerts, and '
+            'unlocked AI Editorial Newsroom briefings.'
+        ),
+        'inputSchema': {
+            'type': 'object',
+            'properties': {
+                'team': {'type': 'string', 'description': 'Optional team name filter for lineups and briefings.'},
+                'sport': {'type': 'string', 'description': 'Optional sport filter.'},
+                'date': {'type': 'string', 'description': 'Optional YYYY-MM-DD (today or tomorrow).'},
+                'limit': {'type': 'integer', 'minimum': 1, 'maximum': 15, 'description': 'Max briefings to return (default: 8, max: 15).'},
             },
             'additionalProperties': False,
         },
@@ -302,8 +349,8 @@ VIP_MCP_TOOLS: List[Dict[str, Any]] = [
         'title': 'Get Verified Historical ROI & CLV Performance Guide',
         'description': (
             'Return aggregated PicklyPro historical ROI, hit rate, profit units, and Closing Line Value '
-            'by sport, grade, and market (Match Winner TOP and Totals/BTTS separately) so you prioritize '
-            'the highest-edge markets.'
+            'by sport, grade, and market (Match Winner TOP, Totals/BTTS, Fan Favourites, and '
+            'Dropping Odds model summary) so you prioritize the highest-edge markets.'
         ),
         'inputSchema': {
             'type': 'object',
@@ -317,9 +364,13 @@ VIP_MCP_TOOLS: List[Dict[str, Any]] = [
 ]
 
 VIP_MCP_INSTRUCTIONS = (
-    'You are connected to the authenticated PicklyPro VIP Quant Analytics server. '
+    'You are connected to the authenticated PicklyPro VIP Quant Analytics server with 8 live data tools. '
     'Always inspect today unlocked Grade A picks (get_vip_grade_a_slate / get_vip_totals_btts) '
     'and verified ROI performance (get_verified_roi_guide) first. '
+    'Use search_today_matches for the full 9-sport board, get_vip_dropping_odds_and_consensus for '
+    'Smart Money steam and Fan Favourites, get_daily_coupons_and_fortress for AKO3/AKO7 coupons, '
+    'Twierdza picks, and AI Analyst verdicts, get_lineups_and_editorial_briefings for confirmed '
+    'injuries and newsroom briefings, and get_match_deep_dive for a full 360-degree dossier. '
     'When the user asks which matches to play, cross-verify each candidate with live web search '
     '(late injuries, starting goalies/lineups, rest/back-to-back travel, weather, sharp Pinnacle movement), '
     'respect floorOdds and adverse CLV warnings, and deliver a disciplined PLAY / PASS verdict with '
@@ -548,6 +599,136 @@ def register_routes(
         return {'user_id': user_id, 'user_email': user_email, 'entitlements': ent, 'usage': usage}, None
 
     # -----------------------------------------------------------------------
+    # Tool helpers (remote-first reads for fresh data between Heroku deploys)
+    # -----------------------------------------------------------------------
+    def _load_results_json(rel_path: str) -> Any:
+        """Read ``results/<rel_path>`` via raw GitHub when remote mode is active, else local disk."""
+        try:
+            import top_feed
+        except Exception:
+            return None
+        norm_rel = rel_path.replace('\\', '/').lstrip('/')
+        local_path = os.path.join(top_feed.RESULTS_DIR, *norm_rel.split('/'))
+        if top_feed._remote_auto(top_feed.RESULTS_DIR):
+            got = top_feed._remote_json(norm_rel)
+            if got is not top_feed._MISS and got is not None:
+                return got
+        return top_feed._read_json(local_path)
+
+    def _compact_article(art: Dict[str, Any]) -> Dict[str, Any]:
+        return {
+            'slug': art.get('slug'),
+            'date': art.get('date'),
+            'sport': art.get('sport'),
+            'league': art.get('league'),
+            'home': art.get('home'),
+            'away': art.get('away'),
+            'headline': art.get('headline'),
+            'deck': art.get('deck'),
+            'tacticalAngle': art.get('tacticalAngle'),
+            'keyTakeaways': art.get('keyTakeaways'),
+            'verdictSummary': art.get('verdictSummary'),
+            'modelPick': art.get('modelPick'),
+            'decisionManager': art.get('decisionManager'),
+            'availability': art.get('availability'),
+        }
+
+    def _load_lineups_snapshot() -> Dict[str, Any]:
+        path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'outputs', 'lineups_latest.json')
+        try:
+            with open(path, 'r', encoding='utf-8') as fh:
+                data = json.load(fh)
+            return data if isinstance(data, dict) else {}
+        except Exception:
+            return {}
+
+    def _flatten_fan_picks(ff_data: Dict[str, Any], dates_filter: set[str], sport_f: str, cap: int = 25) -> List[Dict[str, Any]]:
+        out: List[Dict[str, Any]] = []
+        for d in (ff_data.get('days') or []):
+            d_date = str(d.get('date') or '')
+            if dates_filter and d_date not in dates_filter:
+                continue
+            sports_map = d.get('sports') or {}
+            if not isinstance(sports_map, dict):
+                continue
+            for sp_key, block in sports_map.items():
+                if sport_f and sport_f != 'all' and str(sp_key).lower() != sport_f:
+                    continue
+                for p in ((block or {}).get('picks') or []):
+                    if not isinstance(p, dict):
+                        continue
+                    out.append({'date': d_date, 'sport': p.get('sport') or sp_key, **p})
+                    if len(out) >= cap:
+                        return out
+        return out
+
+    def _enrich_dropping_events(events: List[Dict[str, Any]], req_date: str) -> List[Dict[str, Any]]:
+        if not events:
+            return events
+        try:
+            import odds_movement as om
+            cmp_rows = om.compare_dropping(events, om.our_picks(req_date))
+            for ev, row in zip(events, cmp_rows):
+                ev['ourRelation'] = row.get('relation')
+                ev['ourPick'] = row.get('ourPick')
+                ev['ourSource'] = row.get('ourSource')
+        except Exception as exc:
+            logger.debug('dropping comparison skipped in VIP MCP: %s', exc)
+        return events
+
+    def _load_filtered_dropping(req_date: Optional[str], sport_f: str, min_drop: float = 0.0, cap: int = 25) -> Tuple[Optional[str], List[Dict[str, Any]], Any]:
+        try:
+            import dropping_odds_feed
+            df = dropping_odds_feed.load_dropping_odds(
+                date=req_date,
+                sport=(sport_f if sport_f and sport_f != 'all' else None),
+            ) or {}
+        except Exception as exc:
+            logger.debug('dropping_odds_feed unavailable in VIP MCP: %s', exc)
+            return req_date, [], None
+        eff_date = str(df.get('date') or req_date or '') or None
+        raw_events = [
+            dict(ev) for ev in (df.get('events') or [])
+            if isinstance(ev, dict) and abs(float(ev.get('dropPct') or 0)) >= min_drop
+        ][:cap]
+        if eff_date:
+            _enrich_dropping_events(raw_events, eff_date)
+        return eff_date, raw_events, df.get('model')
+
+    def _extract_availability_alerts(avail_raw: Any, sport_f: str, team_q: str, cap: int = 25) -> List[Dict[str, Any]]:
+        if not isinstance(avail_raw, dict):
+            return []
+        alerts: List[Dict[str, Any]] = []
+        tq = team_q.strip().lower()
+        for key, rec in avail_raw.items():
+            if not isinstance(rec, dict):
+                continue
+            sp = str(rec.get('sport') or key.split('|')[0] or '').lower()
+            if sport_f and sport_f != 'all' and sp != sport_f:
+                continue
+            if tq and tq not in str(key).lower():
+                continue
+            board = str(rec.get('board') or '').lower()
+            has_risk = bool(rec.get('top_block') or rec.get('netStars') or rec.get('netKey') or board in ('skip', 'drop', 'warn', 'downgrade'))
+            if not has_risk and not tq:
+                continue
+            alerts.append({
+                'matchKey': key,
+                'sport': sp,
+                'status': rec.get('status'),
+                'board': rec.get('board'),
+                'confirmed': bool(rec.get('confirmed')),
+                'topBlock': bool(rec.get('top_block')),
+                'netStars': rec.get('netStars'),
+                'netKey': rec.get('netKey'),
+                'aiSummary': rec.get('aiSummary'),
+                'checkedAt': rec.get('checkedAt'),
+            })
+            if len(alerts) >= cap:
+                break
+        return alerts
+
+    # -----------------------------------------------------------------------
     # Tool execution (strictly current/tomorrow slate + aggregated ROI)
     # -----------------------------------------------------------------------
     def _run_vip_tool(name: str, args: Dict[str, Any]) -> Dict[str, Any]:
@@ -592,15 +773,18 @@ def register_routes(
             req_date = _normalize_requested_date(args.get('date')) or latest_date
             sport_f = str(args.get('sport') or '').strip().lower()
             grade_f = str(args.get('grade') or 'A').strip().upper()
+            only_qual = bool(args.get('only_qualifying', False))
             q = str(args.get('query') or '').strip().lower()
             min_o = args.get('min_odds')
             max_o = args.get('max_odds')
-            limit = max(1, min(25, int(args.get('limit') or 15)))
+            limit = max(1, min(40, int(args.get('limit') or 15)))
             rows = load_matches_for_date(req_date) or []
             out = []
             for m in rows:
                 sp = str(m.get('sport') or '').lower()
                 if sport_f and sport_f != 'all' and sp != sport_f:
+                    continue
+                if only_qual and not m.get('qualifies'):
                     continue
                 g = str(m.get('predictionGrade') or '').upper()
                 if grade_f != 'ALL' and g != grade_f:
@@ -624,6 +808,7 @@ def register_routes(
                     'league': league,
                     'country': m.get('country'),
                     'match': f'{home} vs {away}',
+                    'qualifies': bool(m.get('qualifies')),
                     'predictionGrade': g,
                     'pickSide': pick_side,
                     'pickTeam': home if pick_side == '1' else (away if pick_side == '2' else None),
@@ -633,7 +818,15 @@ def register_routes(
                     'forebet': m.get('forebet'),
                     'sofascore': m.get('sofascore'),
                     'form': m.get('form'),
+                    'homeForm': m.get('homeForm'),
+                    'awayForm': m.get('awayForm'),
+                    'formAdvantage': m.get('formAdvantage'),
                     'h2h': m.get('h2h'),
+                    'availability': m.get('availability'),
+                    'availabilityInfo': m.get('availabilityInfo'),
+                    'oddsMove': m.get('oddsMove'),
+                    'teamNews': m.get('teamNews'),
+                    'gemini': m.get('gemini'),
                 })
                 if len(out) >= limit:
                     break
@@ -658,7 +851,7 @@ def register_routes(
 
             board_hits = []
             for m in (load_matches_for_date(req_date) or []):
-                if sport_f and str(m.get('sport') or '').lower() != sport_f:
+                if sport_f and sport_f != 'all' and str(m.get('sport') or '').lower() != sport_f:
                     continue
                 label = f"{m.get('homeTeam') or ''} vs {m.get('awayTeam') or ''} {m.get('league') or ''}"
                 if _matches_q(label):
@@ -673,7 +866,7 @@ def register_routes(
                     if str(d.get('date') or '') not in allowed_dates:
                         continue
                     for p in (d.get('picks') or []):
-                        if sport_f and str(p.get('sport') or '').lower() != sport_f:
+                        if sport_f and sport_f != 'all' and str(p.get('sport') or '').lower() != sport_f:
                             continue
                         if _matches_q(str(p.get('match') or '')):
                             top_hits.append({'date': d.get('date'), **p})
@@ -687,13 +880,140 @@ def register_routes(
                     if str(d.get('date') or '') not in allowed_dates:
                         continue
                     for p in (d.get('picks') or []):
-                        if sport_f and str(p.get('sport') or '').lower() != sport_f:
+                        if sport_f and sport_f != 'all' and str(p.get('sport') or '').lower() != sport_f:
                             continue
                         label = f"{p.get('home') or ''} vs {p.get('away') or ''}"
                         if _matches_q(label):
                             totals_hits.append({'date': d.get('date'), **p})
             except Exception:
                 pass
+
+            dropping_hits = []
+            _, drop_all, _ = _load_filtered_dropping(req_date, sport_f, min_drop=0.0, cap=100)
+            for ev in drop_all:
+                label = f"{ev.get('homeTeam') or ''} vs {ev.get('awayTeam') or ''} {ev.get('league') or ''}"
+                if _matches_q(label):
+                    dropping_hits.append(ev)
+                    if len(dropping_hits) >= 5:
+                        break
+
+            fan_hits = []
+            try:
+                import fan_feed
+                ff = fan_feed.load_fan(
+                    is_subscriber=True,
+                    sport=(sport_f if sport_f and sport_f != 'all' else None),
+                    public_open=True,
+                ) or {}
+                for p in _flatten_fan_picks(ff, allowed_dates, sport_f, cap=200):
+                    label = f"{p.get('match') or ''} {p.get('home') or ''} {p.get('away') or ''}"
+                    if _matches_q(label):
+                        fan_hits.append(p)
+                        if len(fan_hits) >= 5:
+                            break
+            except Exception:
+                pass
+
+            ai_raw = _load_results_json(f'ai_analyst_{req_date}.json')
+            ai_hits = []
+            if isinstance(ai_raw, list):
+                for row in ai_raw:
+                    if not isinstance(row, dict):
+                        continue
+                    if sport_f and sport_f != 'all' and str(row.get('sport') or '').lower() != sport_f:
+                        continue
+                    if _matches_q(f"{row.get('match') or ''} {row.get('pick') or ''}"):
+                        ai_hits.append(row)
+                        if len(ai_hits) >= 5:
+                            break
+
+            tw_raw = _load_results_json(f'twierdza_{req_date}.json')
+            fortress_hits = []
+            if isinstance(tw_raw, list):
+                for row in tw_raw:
+                    if not isinstance(row, dict):
+                        continue
+                    if sport_f and sport_f != 'all' and str(row.get('sport') or '').lower() != sport_f:
+                        continue
+                    if _matches_q(f"{row.get('match') or ''} {row.get('pick') or ''}"):
+                        fortress_hits.append(row)
+                        if len(fortress_hits) >= 5:
+                            break
+
+            editorial_hits = []
+            try:
+                import articles_feed
+                arts = articles_feed.load_articles(
+                    is_subscriber=True,
+                    sport=(sport_f if sport_f and sport_f != 'all' else None),
+                    query=str(args.get('match_query') or '').strip(),
+                    limit=3,
+                ) or {}
+                editorial_hits = [_compact_article(a) for a in (arts.get('articles') or [])[:3]]
+            except Exception:
+                pass
+
+            # Collect candidate team names + sport for lineups and team history lookups
+            teams_to_check: List[Tuple[str, str]] = []
+            if board_hits:
+                bh = board_hits[0]
+                sp_b = str(bh.get('sport') or sport_f or '')
+                if bh.get('homeTeam'):
+                    teams_to_check.append((str(bh['homeTeam']), sp_b))
+                if bh.get('awayTeam'):
+                    teams_to_check.append((str(bh['awayTeam']), sp_b))
+            elif top_hits:
+                th = top_hits[0]
+                sp_t = str(th.get('sport') or sport_f or '')
+                m_str = str(th.get('match') or '')
+                if ' vs ' in m_str:
+                    hp, ap = m_str.split(' vs ', 1)
+                    teams_to_check.append((hp.strip(), sp_t))
+                    teams_to_check.append((ap.strip(), sp_t))
+
+            lineups_map = (_load_lineups_snapshot().get('teams') or {})
+            lineup_entries: Dict[str, Any] = {}
+            try:
+                from tools import availability_sources as avs
+                lookup_names = [t for t, _ in teams_to_check] or [str(args.get('match_query') or '').strip()]
+                for tname in lookup_names[:2]:
+                    matched_key = avs.match_team(tname.lower(), lineups_map) if lineups_map else None
+                    if matched_key:
+                        lineup_entries[tname] = {
+                            'matchedTeam': matched_key,
+                            'players': lineups_map.get(matched_key, []),
+                        }
+            except Exception:
+                pass
+
+            kp_raw = _load_results_json(f'key_players_{req_date}.json')
+            kp_matches: Dict[str, Any] = {}
+            if isinstance(kp_raw, dict):
+                for tname, _ in teams_to_check[:2]:
+                    tl = tname.lower()
+                    for k, v in kp_raw.items():
+                        if tl and isinstance(v, dict) and tl in json.dumps(v, ensure_ascii=False).lower():
+                            kp_matches[k] = v
+                            if len(kp_matches) >= 4:
+                                break
+
+            team_history: Dict[str, Any] = {}
+            if teams_to_check:
+                try:
+                    import team_feed
+                    for tname, tsp in teams_to_check[:2]:
+                        if tname and tsp:
+                            status_code, body = team_feed.get_team(tname, tsp, limit=8)
+                            if status_code == 200 and isinstance(body, dict):
+                                team_history[tname] = {
+                                    'form': body.get('form'),
+                                    'home': body.get('home'),
+                                    'away': body.get('away'),
+                                    'last': body.get('last'),
+                                    'ourPicks': body.get('ourPicks'),
+                                }
+                except Exception:
+                    pass
 
             return {
                 'tier': 'VIP_UNLOCKED',
@@ -702,6 +1022,16 @@ def register_routes(
                 'matchWinnerBoard': board_hits[:3],
                 'topPicks': top_hits[:3],
                 'totalsAndBtts': totals_hits[:5],
+                'droppingOdds': dropping_hits[:5],
+                'fanFavourites': fan_hits[:5],
+                'aiAnalystVerdicts': ai_hits[:5],
+                'fortressEntries': fortress_hits[:5],
+                'editorialBriefings': editorial_hits,
+                'lineupsAndInjuries': {
+                    'lineups': lineup_entries,
+                    'keyPlayers': kp_matches,
+                },
+                'teamHistory': team_history,
             }
 
         if name == 'get_vip_totals_btts':
@@ -737,38 +1067,147 @@ def register_routes(
             }
 
         if name == 'get_vip_dropping_odds_and_consensus':
+            req_date = _normalize_requested_date(args.get('date'))
             sport_f = str(args.get('sport') or '').strip().lower()
-            min_drop = float(args.get('min_drop_pct') or 10.0)
-            drops = []
+            min_drop = float(args.get('min_drop_pct') if args.get('min_drop_pct') is not None else 10.0)
+            drop_date, drops, drop_model = _load_filtered_dropping(req_date, sport_f, min_drop=min_drop, cap=25)
+            fan_favs: List[Dict[str, Any]] = []
+            fan_record: Any = None
             try:
-                import dropping_odds_feed
-                df = dropping_odds_feed.load_dropping_odds(is_subscriber=True, sport=sport_f or None) or {}
-                for ev in (df.get('events') or []):
-                    if abs(float(ev.get('dropPct') or 0)) >= min_drop:
-                        drops.append(ev)
-                    if len(drops) >= 15:
-                        break
+                import fan_feed
+                ff = fan_feed.load_fan(
+                    is_subscriber=True,
+                    sport=(sport_f if sport_f and sport_f != 'all' else None),
+                    date=req_date,
+                    public_open=True,
+                ) or {}
+                dates_filter = {req_date} if req_date else allowed_dates
+                fan_favs = _flatten_fan_picks(ff, dates_filter, sport_f, cap=25)
+                fan_record = ff.get('record')
             except Exception as exc:
-                logger.debug('dropping_odds_feed unavailable in VIP MCP: %s', exc)
-            fan_favs = []
-            try:
-                import fan_favourites_feed
-                ff = fan_favourites_feed.load_fan_favourites(is_subscriber=True) or {}
-                for d in (ff.get('days') or []):
-                    if str(d.get('date') or '') not in allowed_dates:
-                        continue
-                    for p in (d.get('picks') or []):
-                        if sport_f and sport_f != 'all' and str(p.get('sport') or '').lower() != sport_f:
-                            continue
-                        fan_favs.append(p)
-                        if len(fan_favs) >= 15:
-                            break
-            except Exception as exc:
-                logger.debug('fan_favourites_feed unavailable in VIP MCP: %s', exc)
+                logger.debug('fan_feed unavailable in VIP MCP: %s', exc)
             return {
                 'tier': 'VIP_UNLOCKED',
+                'date': drop_date or req_date or 'latest',
+                'smartMoneyDropsCount': len(drops),
                 'smartMoneyDrops': drops,
+                'droppingOddsModel': drop_model,
+                'fanFavouritesCount': len(fan_favs),
                 'fanFavouritesConsensus': fan_favs,
+                'fanFavouritesRecord': fan_record,
+            }
+
+        if name == 'get_daily_coupons_and_fortress':
+            req_date = _normalize_requested_date(args.get('date')) or latest_date
+            sport_f = str(args.get('sport') or '').strip().lower()
+            verdict_f = str(args.get('ai_verdict') or 'GRAJ').strip().upper()
+
+            coupons_raw = _load_results_json(f'coupons/coupons_{req_date}.json')
+            coupons_out: Dict[str, Any] = {'date': req_date, 'available': False}
+            if isinstance(coupons_raw, dict):
+                c_map = coupons_raw.get('coupons') or {}
+                ako_all_obj = c_map.get('AKO_WSZYSTKIE')
+                ako_all_count = len(ako_all_obj.get('legs') or []) if isinstance(ako_all_obj, dict) else (len(ako_all_obj) if isinstance(ako_all_obj, list) else 0)
+                coupons_out = {
+                    'date': coupons_raw.get('date') or req_date,
+                    'generated': coupons_raw.get('generated'),
+                    'formRule': coupons_raw.get('form_rule'),
+                    'available': True,
+                    'AKO3': c_map.get('AKO3'),
+                    'AKO7': c_map.get('AKO7'),
+                    'akoAllCount': ako_all_count,
+                }
+
+            tw_raw = _load_results_json(f'twierdza_{req_date}.json')
+            fortress_picks: List[Dict[str, Any]] = []
+            if isinstance(tw_raw, list):
+                for row in tw_raw:
+                    if not isinstance(row, dict):
+                        continue
+                    if sport_f and sport_f != 'all' and str(row.get('sport') or '').lower() != sport_f:
+                        continue
+                    fortress_picks.append(row)
+                    if len(fortress_picks) >= 25:
+                        break
+
+            ai_raw = _load_results_json(f'ai_analyst_{req_date}.json')
+            ai_rows: List[Dict[str, Any]] = []
+            if isinstance(ai_raw, list):
+                for row in ai_raw:
+                    if not isinstance(row, dict):
+                        continue
+                    if sport_f and sport_f != 'all' and str(row.get('sport') or '').lower() != sport_f:
+                        continue
+                    rv = str(row.get('verdict') or '').strip().upper()
+                    if verdict_f != 'ALL' and rv != verdict_f:
+                        continue
+                    ai_rows.append(row)
+                ai_rows.sort(
+                    key=lambda r: (
+                        float((r.get('decisionManager') or {}).get('approveProb') or 0.0),
+                        float(r.get('confidence') or 0.0),
+                    ),
+                    reverse=True,
+                )
+            return {
+                'tier': 'VIP_UNLOCKED',
+                'date': req_date,
+                'sportFilter': sport_f or 'all',
+                'aiVerdictFilter': verdict_f,
+                'coupons': coupons_out,
+                'fortressCount': len(fortress_picks),
+                'fortressPicks': fortress_picks,
+                'aiAnalystCount': len(ai_rows[:25]),
+                'aiAnalystShortlist': ai_rows[:25],
+            }
+
+        if name == 'get_lineups_and_editorial_briefings':
+            req_date = _normalize_requested_date(args.get('date')) or latest_date
+            sport_f = str(args.get('sport') or '').strip().lower()
+            team_q = str(args.get('team') or '').strip()
+            limit = max(1, min(15, int(args.get('limit') or 8)))
+
+            snap = _load_lineups_snapshot()
+            lineups_out: Dict[str, Any] = {
+                'date': snap.get('date'),
+                'updatedAt': snap.get('updatedAt'),
+                'sourcesCount': snap.get('sourcesCount', 0),
+                'teamsCount': snap.get('teamsCount', 0),
+                'playersCount': snap.get('playersCount', 0),
+                'sources': snap.get('sources', {}),
+            }
+            if team_q:
+                teams_map = snap.get('teams') or {}
+                try:
+                    from tools import availability_sources as avs
+                    matched_key = avs.match_team(team_q.lower(), teams_map) if teams_map else None
+                except Exception:
+                    matched_key = None
+                lineups_out['team'] = matched_key
+                lineups_out['players'] = teams_map.get(matched_key, []) if matched_key else []
+
+            avail_raw = _load_results_json(f'availability_{req_date}.json')
+            lineups_out['availabilityAlerts'] = _extract_availability_alerts(avail_raw, sport_f, team_q, cap=25)
+
+            briefings: List[Dict[str, Any]] = []
+            try:
+                import articles_feed
+                arts = articles_feed.load_articles(
+                    is_subscriber=True,
+                    sport=(sport_f if sport_f and sport_f != 'all' else None),
+                    query=(team_q or None),
+                    limit=limit,
+                ) or {}
+                briefings = [_compact_article(a) for a in (arts.get('articles') or [])[:limit]]
+            except Exception as exc:
+                logger.debug('articles_feed unavailable in VIP MCP: %s', exc)
+
+            return {
+                'tier': 'VIP_UNLOCKED',
+                'date': req_date,
+                'lineupsSnapshot': lineups_out,
+                'editorialBriefingsCount': len(briefings),
+                'editorialBriefings': briefings,
             }
 
         if name == 'get_verified_roi_guide':
@@ -785,6 +1224,24 @@ def register_routes(
                 totals_record = (totals_feed.load_totals(is_subscriber=True) or {}).get('record') or {}
             except Exception:
                 pass
+            fan_record = None
+            try:
+                import fan_feed
+                fan_record = (fan_feed.load_fan(
+                    is_subscriber=True,
+                    sport=(sport_f if sport_f and sport_f != 'all' else None),
+                    public_open=True,
+                ) or {}).get('record')
+            except Exception:
+                pass
+            drop_model = None
+            try:
+                import dropping_odds_feed
+                drop_model = (dropping_odds_feed.load_dropping_odds(
+                    sport=(sport_f if sport_f and sport_f != 'all' else None),
+                ) or {}).get('model')
+            except Exception:
+                pass
             return {
                 'tier': 'VIP_UNLOCKED',
                 'matchWinnerTop': {
@@ -797,6 +1254,8 @@ def register_routes(
                     'byMarket': totals_record.get('byMarket'),
                     'byGrade': totals_record.get('byGrade'),
                 },
+                'fanFavouritesRecord': fan_record,
+                'droppingOddsModel': drop_model,
                 'guidance': (
                     'Prioritize proven positive-ROI Grade A segments (Hockey, Football 2.00-2.20, '
                     'Basketball, Volleyball >=1.35, Football O/U, BTTS YES, Tennis Sets O/U). '

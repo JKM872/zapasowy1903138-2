@@ -3789,9 +3789,8 @@ def api_article_cover(slug):
 # VIP Authenticated Remote MCP Server + OAuth 2.1 (/mcp/vip, /oauth/*)
 # ============================================================================
 def _load_vip_matches_for_date(date_str: str) -> list:
-    """Return deduplicated priced matches for *date_str* (unlocked for VIP MCP)."""
-    out = []
-    seen = set()
+    """Return deduplicated, enriched priced matches for *date_str* (unlocked for VIP MCP)."""
+    all_matches = []
     for f in find_result_files(date_str):
         file_sport = _sport_from_filename(f)
         if file_sport is None:
@@ -3799,19 +3798,30 @@ def _load_vip_matches_for_date(date_str: str) -> list:
         for raw in load_matches_from_file(f):
             if not isinstance(raw, dict):
                 continue
-            nm = normalize_match(raw, file_sport, date_str)
-            if not nm or not _has_odds(nm):
+            if not raw.get('sport'):
+                raw = {**raw, 'sport': file_sport}
+            nm = normalize_match(raw)
+            if not (nm.get('homeTeam') and nm.get('awayTeam')):
                 continue
-            key = (
-                str(nm.get('sport') or '').lower(),
-                str(nm.get('homeTeam') or '').strip().lower(),
-                str(nm.get('awayTeam') or '').strip().lower(),
-            )
-            if key in seen:
-                continue
-            seen.add(key)
-            out.append(nm)
-    return out
+            all_matches.append(nm)
+
+    seen = {}
+    for m in all_matches:
+        key = (
+            str(m.get('sport') or '').lower(),
+            (m.get('homeTeam') or '').strip().lower(),
+            (m.get('awayTeam') or '').strip().lower(),
+            m.get('time') or '',
+        )
+        prev = seen.get(key)
+        if prev is None or _richness(m) > _richness(prev):
+            seen[key] = m
+
+    out = list(seen.values())
+    out.sort(key=lambda m: (_SPORT_ORDER.get(m.get('sport'), 50), m.get('time') or ''))
+    _apply_availability(out, date_str)
+    _apply_odds_and_news(out, date_str)
+    return [m for m in out if _has_odds(m)]
 
 
 try:

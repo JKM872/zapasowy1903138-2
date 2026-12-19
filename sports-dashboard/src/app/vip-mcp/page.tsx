@@ -40,12 +40,12 @@ const VIP_TOOLS = [
   {
     title: 'Full Match Winner Board',
     tag: 'All 9 Sports',
-    desc: 'Search and filter the full daily schedule across 9 sports by grade, sport, odds window, or team name to compare candidates side by side.',
+    desc: 'Search and filter the full daily schedule across 9 sports by grade, sport, odds window, availability, odds movement, or team name.',
   },
   {
     title: '360-Degree Match Dossier',
     tag: 'Match Dossier',
-    desc: 'Complete pre-match breakdown combining Match Winner, TOP Picks, Totals/BTTS, and recent form so your AI can cross-check live web news.',
+    desc: 'Complete pre-match breakdown combining Match Winner, TOP Picks, Totals/BTTS, Dropping Odds, Fan Vote, AI Analyst verdicts, lineups, and team history.',
   },
   {
     title: 'Totals & BTTS Grade A',
@@ -55,12 +55,22 @@ const VIP_TOOLS = [
   {
     title: 'Smart Money & Consensus',
     tag: 'Smart Money',
-    desc: 'Live 3-hour sharp dropping odds (>=10%) combined with Fan Favourites consensus overlap to spot real market movement early.',
+    desc: 'Live 3-hour sharp dropping odds (>=10%) with pick overlap plus Fan Favourites consensus picks and historical records.',
+  },
+  {
+    title: 'Daily Coupons, Fortress & AI Verdicts',
+    tag: 'Coupons & AI',
+    desc: 'Daily email bundle: AKO3 and AKO7 coupons, Twierdza (Fortress) strong-form picks, and AI Analyst GRAJ shortlist with Decision Manager scores.',
+  },
+  {
+    title: 'Lineups, Injuries & Newsroom',
+    tag: 'Team News',
+    desc: 'Multi-source injury and lineup absences (RotoWire, ESPN, Transfermarkt, CBS, DailyFaceoff) plus unlocked AI Editorial briefings.',
   },
   {
     title: 'Verified ROI & CLV Guide',
     tag: 'Track Record',
-    desc: 'Verified historical ROI, hit rate, and closing-line value by sport and market so your AI prioritizes the strongest proven edges.',
+    desc: 'Verified historical ROI, hit rate, and closing-line value across TOP, Totals/BTTS, Fan Favourites, and the Dropping Odds model.',
   },
 ]
 
@@ -517,13 +527,13 @@ export default function VipMcpPage() {
           onUpgrade={handleUpgradeVip}
         />
 
-        {/* 6 VIP Data Feeds Overview */}
+        {/* 8 VIP Data Feeds Overview */}
         <div className="space-y-3">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <h2 className="text-lg font-bold">What Your AI Assistant Can Analyze</h2>
-            <span className="text-xs text-muted-foreground">6 live PicklyPro data feeds connected to Gemini, Claude &amp; ChatGPT</span>
+            <span className="text-xs text-muted-foreground">8 live PicklyPro data feeds connected to Gemini, Claude, ChatGPT &amp; Grok</span>
           </div>
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {VIP_TOOLS.map((t) => (
               <Card key={t.title} className="p-4 space-y-2.5 border-border/80 bg-card/85 min-w-0">
                 <div className="flex items-start justify-between gap-2">
