@@ -4,6 +4,7 @@
 import {
   BarChart3,
   BookOpen,
+  Bot,
   Calculator,
   Layers,
   LayoutGrid,
@@ -37,6 +38,7 @@ export const NAV_GROUPS: NavGroup[] = [
       { href: '/top',      label: 'Top Picks',      pageTitle: 'Top Picks',                icon: Star,      badge: 'PRO' },
       { href: '/totals',   label: 'Lines & Totals', pageTitle: 'Lines & Totals',           icon: Layers },
       { href: '/analysis', label: 'Analysis',       pageTitle: 'Match Analysis & Previews',icon: Newspaper, badge: 'AI' },
+      { href: '/vip-mcp',  label: 'AI MCP',         pageTitle: 'VIP AI MCP Connector',     icon: Bot,       badge: 'VIP' },
     ],
   },
   {
@@ -61,6 +63,8 @@ export const ALL_NAV_ITEMS: NavItem[] = NAV_GROUPS.flatMap((g) => g.items)
 
 const EXTRA_TITLES: Record<string, string> = {
   '/pricing': 'PicklyPro Plans',
+  '/vip-mcp': 'VIP AI MCP Connector',
+  '/vip-mcp/authorize': 'Authorize AI MCP Client',
   '/tools': 'Free Betting Calculators',
   '/compare': 'Compare Analytics Tools',
   '/about': 'About PicklyPro',

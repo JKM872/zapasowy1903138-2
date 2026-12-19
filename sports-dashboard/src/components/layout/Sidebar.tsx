@@ -21,7 +21,7 @@ export function SidebarNavContent({
   onNavigate?: () => void
 }) {
   const pathname = usePathname()
-  const { isSubscriber } = useSubscription()
+  const { isSubscriber, isVip, isOwner } = useSubscription()
 
   return (
     <div className="flex h-full flex-col">
@@ -74,9 +74,11 @@ export function SidebarNavContent({
                             'shrink-0 rounded px-1.5 py-0.5 text-[9px] font-bold tracking-wide',
                             active
                               ? 'bg-black/20 text-primary-foreground'
-                              : badge === 'PRO'
-                                ? 'bg-amber-500/15 text-amber-500'
-                                : 'bg-emerald-500/15 text-emerald-500',
+                              : badge === 'VIP'
+                                ? 'bg-violet-500/20 text-violet-400'
+                                : badge === 'PRO'
+                                  ? 'bg-amber-500/15 text-amber-500'
+                                  : 'bg-emerald-500/15 text-emerald-500',
                           )}
                         >
                           {badge}
@@ -112,14 +114,23 @@ export function SidebarNavContent({
           </Link>
         ) : isSubscriber ? (
           <Link
-            href="/pricing"
+            href={isVip || isOwner ? '/vip-mcp' : '/pricing'}
             onClick={onNavigate}
-            className="flex items-center gap-2.5 rounded-lg border border-amber-500/35 bg-amber-500/10 px-3 py-2.5 text-xs transition-colors hover:bg-amber-500/15"
+            className={cn(
+              'flex items-center gap-2.5 rounded-lg border px-3 py-2.5 text-xs transition-colors',
+              isVip || isOwner
+                ? 'border-violet-500/40 bg-violet-500/10 hover:bg-violet-500/15'
+                : 'border-amber-500/35 bg-amber-500/10 hover:bg-amber-500/15',
+            )}
           >
-            <Crown className="h-4 w-4 shrink-0 text-amber-500" />
+            <Crown className={cn('h-4 w-4 shrink-0', isVip || isOwner ? 'text-violet-400' : 'text-amber-500')} />
             <div className="min-w-0 flex-1">
-              <p className="font-semibold text-amber-500">PicklyPro Pass Active</p>
-              <p className="truncate text-[11px] text-muted-foreground">Grade A &amp; Smart Money unlocked</p>
+              <p className={cn('font-semibold', isVip || isOwner ? 'text-violet-300' : 'text-amber-500')}>
+                {isOwner ? 'Owner VIP Active' : isVip ? 'PicklyPro VIP Active' : 'PicklyPro Pass Active'}
+              </p>
+              <p className="truncate text-[11px] text-muted-foreground">
+                {isVip || isOwner ? 'Grade A + AI MCP unlocked' : 'Grade A & Smart Money unlocked'}
+              </p>
             </div>
           </Link>
         ) : (

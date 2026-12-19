@@ -64,6 +64,9 @@ _NO_STORE_PREFIXES = (
     '/api/newsletter',
     '/api/internal/',
     '/api/analytics',
+    '/api/vip-mcp',
+    '/mcp/vip',
+    '/oauth/',
 )
 
 # Always open for SEO bots (Googlebot/Bingbot), Stripe webhooks, and uptime checks
@@ -75,6 +78,9 @@ _EXEMPT_PREFIXES = (
     '/api/dates',
     '/api/sports',
     '/api/promo',
+    '/mcp/vip',
+    '/.well-known/oauth-',
+    '/oauth/',
 )
 
 _SCRAPER_UA_RE = re.compile(

@@ -786,7 +786,7 @@ class SupabaseManager:
             print("[WARN] upsert_subscription called without user_id")
             return False
         record: Dict[str, Any] = {'user_id': user_id, 'updated_at': datetime.now().isoformat()}
-        for key in ('stripe_customer_id', 'stripe_subscription_id', 'status', 'current_period_end'):
+        for key in ('stripe_customer_id', 'stripe_subscription_id', 'status', 'current_period_end', 'plan', 'stripe_price_id'):
             if key in fields and fields[key] is not None:
                 record[key] = fields[key]
         try:
@@ -794,6 +794,119 @@ class SupabaseManager:
             return True
         except Exception as e:
             print(f"[ERROR] Error upserting subscription: {e}")
+            return False
+
+    # ------------------------------------------------------------------
+    # VIP MCP Tokens (migration: add_vip_plan_and_mcp_tokens)
+    # ------------------------------------------------------------------
+
+    def insert_vip_mcp_token(
+        self,
+        user_id: str,
+        user_email: Optional[str],
+        token_hash: str,
+        token_kind: str,
+        token_prefix: str,
+        label: str = 'Default',
+        expires_at: Optional[str] = None,
+    ) -> Optional[Dict[str, Any]]:
+        if not user_id or not token_hash:
+            return None
+        row: Dict[str, Any] = {
+            'user_id': str(user_id),
+            'user_email': (user_email or '').strip().lower() or None,
+            'token_hash': token_hash,
+            'token_kind': token_kind or 'api_key',
+            'token_prefix': token_prefix,
+            'label': (label or 'Default')[:80],
+            'expires_at': expires_at,
+        }
+        try:
+            resp = self.client.table('vip_mcp_tokens').insert(row).execute()
+            data = cast(List[Dict[str, Any]], resp.data) if resp.data else []
+            return data[0] if data else row
+        except Exception as e:
+            print(f"[ERROR] Error inserting vip_mcp_token: {e}")
+            return None
+
+    def get_vip_mcp_token_by_hash(self, token_hash: str) -> Optional[Dict[str, Any]]:
+        if not token_hash:
+            return None
+        try:
+            resp = (
+                self.client.table('vip_mcp_tokens')
+                .select('id, user_id, user_email, token_kind, token_prefix, label, expires_at, revoked_at, last_used_at, created_at')
+                .eq('token_hash', token_hash)
+                .is_('revoked_at', 'null')
+                .limit(1)
+                .execute()
+            )
+            rows = cast(List[Dict[str, Any]], resp.data) if resp.data else []
+            return rows[0] if rows else None
+        except Exception as e:
+            print(f"[ERROR] Error fetching vip_mcp_token: {e}")
+            return None
+
+    def touch_vip_mcp_token(self, token_hash: str) -> None:
+        if not token_hash:
+            return
+        try:
+            self.client.table('vip_mcp_tokens').update(
+                {'last_used_at': datetime.now().isoformat()}
+            ).eq('token_hash', token_hash).execute()
+        except Exception:
+            pass
+
+    def list_active_vip_mcp_tokens(self, user_id: str) -> List[Dict[str, Any]]:
+        if not user_id:
+            return []
+        try:
+            resp = (
+                self.client.table('vip_mcp_tokens')
+                .select('id, token_kind, token_prefix, label, expires_at, last_used_at, created_at')
+                .eq('user_id', str(user_id))
+                .is_('revoked_at', 'null')
+                .order('created_at', desc=True)
+                .limit(20)
+                .execute()
+            )
+            return cast(List[Dict[str, Any]], resp.data) if resp.data else []
+        except Exception as e:
+            print(f"[ERROR] Error listing vip_mcp_tokens: {e}")
+            return []
+
+    def revoke_vip_mcp_tokens(self, user_id: str, token_kind: Optional[str] = None) -> bool:
+        if not user_id:
+            return False
+        try:
+            q = (
+                self.client.table('vip_mcp_tokens')
+                .update({'revoked_at': datetime.now().isoformat()})
+                .eq('user_id', str(user_id))
+                .is_('revoked_at', 'null')
+            )
+            if token_kind:
+                q = q.eq('token_kind', token_kind)
+            q.execute()
+            return True
+        except Exception as e:
+            print(f"[ERROR] Error revoking vip_mcp_tokens: {e}")
+            return False
+
+    def revoke_vip_mcp_token_by_hash(self, token_hash: str) -> bool:
+        if not token_hash:
+            return False
+        try:
+            (
+                self.client.table('vip_mcp_tokens')
+                .update({'revoked_at': datetime.now().isoformat()})
+                .eq('token_hash', token_hash)
+                .is_('revoked_at', 'null')
+                .execute()
+            )
+            return True
+        except Exception as e:
+            print(f"[ERROR] Error revoking vip_mcp_token_by_hash: {e}")
             return False
 
     # ------------------------------------------------------------------

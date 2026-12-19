@@ -306,6 +306,7 @@ async function runMcpTool(name, args = {}) {
         weekly: '$6.99/week (PicklyPro Pass: pre-match Grade A picks, full 10-match O/U tables, live Smart Money drops)',
         monthly: '$19.99/month',
         quarterly: '$44.99/3 months ($3.46/week equivalent)',
+        vip: '$39.99/month (PicklyPro VIP Monthly: Grade A + exclusive authenticated AI MCP server at https://picklypro.com/mcp/vip for Gemini, Claude & ChatGPT)',
       },
       liveHeartbeat: heartbeat,
       sevenDayProof: proof,
@@ -567,6 +568,46 @@ async function handleMcpRequest(request) {
   )
 }
 
+async function proxyVipMcpToBackend(request, pathname, search) {
+  if (request.method === 'OPTIONS') {
+    return new Response(null, {
+      status: 204,
+      headers: {
+        'Access-Control-Allow-Origin': '*',
+        'Access-Control-Allow-Methods': 'GET, POST, DELETE, OPTIONS',
+        'Access-Control-Allow-Headers': 'Authorization, Content-Type, Accept, Mcp-Session-Id',
+        'Strict-Transport-Security': 'max-age=31536000; includeSubDomains; preload',
+        'X-Content-Type-Options': 'nosniff',
+      },
+    })
+  }
+  const upstreamHeaders = new Headers()
+  for (const h of ['authorization', 'content-type', 'accept', 'mcp-session-id', 'cf-connecting-ip', 'x-forwarded-for']) {
+    const val = request.headers.get(h)
+    if (val) upstreamHeaders.set(h, val)
+  }
+  upstreamHeaders.set('User-Agent', UPSTREAM_UA)
+  const hasBody = !['GET', 'HEAD'].includes(request.method.toUpperCase())
+  const upstreamResp = await fetch(`${API_ORIGIN}${pathname}${search}`, {
+    method: request.method,
+    headers: upstreamHeaders,
+    body: hasBody ? request.body : undefined,
+    redirect: 'manual',
+    signal: AbortSignal.timeout(15000),
+  })
+  const respHeaders = new Headers(upstreamResp.headers)
+  respHeaders.set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains; preload')
+  respHeaders.set('X-Content-Type-Options', 'nosniff')
+  if (pathname.startsWith('/mcp/vip') || pathname.startsWith('/oauth/')) {
+    respHeaders.set('Cache-Control', 'private, no-store, max-age=0')
+  }
+  return new Response(upstreamResp.body, {
+    status: upstreamResp.status,
+    statusText: upstreamResp.statusText,
+    headers: respHeaders,
+  })
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url)
@@ -585,6 +626,21 @@ export default {
     // 2. Public read-only Streamable HTTP MCP Server
     if (url.pathname === '/mcp' || url.pathname === '/mcp/') {
       return handleMcpRequest(request)
+    }
+
+    // 2b. Authenticated VIP MCP Server & OAuth 2.1 Discovery/Endpoints (proxied to Heroku backend)
+    if (
+      url.pathname === '/mcp/vip' ||
+      url.pathname === '/mcp/vip/' ||
+      url.pathname === '/.well-known/oauth-protected-resource' ||
+      url.pathname === '/.well-known/oauth-protected-resource/mcp/vip' ||
+      url.pathname === '/.well-known/oauth-authorization-server' ||
+      url.pathname === '/oauth/register' ||
+      url.pathname === '/oauth/authorize' ||
+      url.pathname === '/oauth/token' ||
+      url.pathname === '/oauth/revoke'
+    ) {
+      return proxyVipMcpToBackend(request, url.pathname, url.search)
     }
 
     // 3. Fetch underlying static asset from Cloudflare Assets binding

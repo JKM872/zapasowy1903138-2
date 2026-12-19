@@ -103,6 +103,10 @@ STRIPE_PRICE_ID = os.environ.get('STRIPE_PRICE_ID', '')
 STRIPE_PRICE_ID_WEEKLY = os.environ.get('STRIPE_PRICE_ID_WEEKLY', '') or STRIPE_PRICE_ID
 STRIPE_PRICE_ID_MONTHLY = os.environ.get('STRIPE_PRICE_ID_MONTHLY', '') or STRIPE_PRICE_ID
 STRIPE_PRICE_ID_QUARTERLY = os.environ.get('STRIPE_PRICE_ID_QUARTERLY', '') or STRIPE_PRICE_ID_MONTHLY or STRIPE_PRICE_ID
+STRIPE_PRICE_ID_VIP = os.environ.get('STRIPE_PRICE_ID_VIP', '')
+VIP_MONTHLY_AMOUNT_CENTS = 3999
+VIP_PRICE_LOOKUP_KEY = 'picklypro_vip_monthly_3999'
+_vip_price_cache: dict = {'id': None, 'checked_at': 0.0}
 STRIPE_WEBHOOK_SECRET = os.environ.get('STRIPE_WEBHOOK_SECRET', '')
 STRIPE_MANAGED_PAYMENTS = os.environ.get('STRIPE_MANAGED_PAYMENTS', '1').strip().lower() not in ('0', 'false', 'no', 'off')
 FRONTEND_URL = (os.environ.get('FRONTEND_URL', '') or 'http://localhost:3000').rstrip('/')
@@ -130,6 +134,71 @@ _holiday_promo_cache: dict = {'id': None, 'checked_at': 0.0}
 def _holiday_promo_expires_dt():
     from datetime import timezone as _tz
     return datetime(2027, 1, 1, 23, 59, 59, tzinfo=_tz.utc)
+
+
+def _is_vip_owner(email: str | None) -> bool:
+    """Return True when email matches one of the configured owner/admin emails."""
+    e = str(email or '').strip().lower()
+    if not e or '@' not in e:
+        return False
+    owners: set[str] = set()
+    for var in ('VIP_OWNER_EMAILS', 'MCP_OWNER_EMAILS', 'ADMIN_EMAILS', 'OWNER_EMAIL', 'EMAIL_RECIPIENT'):
+        raw = os.environ.get(var, '')
+        for part in raw.split(','):
+            cleaned = part.strip().lower()
+            if cleaned and '@' in cleaned:
+                owners.add(cleaned)
+    return e in owners
+
+
+def _ensure_vip_price_id() -> str:
+    """Idempotently resolve or create the Stripe recurring $39.99/mo VIP AI MCP Price."""
+    import time as _time
+    env_price = (os.environ.get('STRIPE_PRICE_ID_VIP') or STRIPE_PRICE_ID_VIP or '').strip()
+    if env_price:
+        return env_price
+    if not STRIPE_AVAILABLE or _stripe is None:
+        return ''
+    now_mono = _time.monotonic()
+    if _vip_price_cache['id'] and (now_mono - _vip_price_cache['checked_at']) < 3600.0:
+        return str(_vip_price_cache['id'])
+    try:
+        listed = _stripe.Price.list(lookup_keys=[VIP_PRICE_LOOKUP_KEY], active=True, limit=1)
+        items = getattr(listed, 'data', None) or (listed.get('data') if isinstance(listed, dict) else None) or []
+        if items:
+            pid = items[0].id if hasattr(items[0], 'id') else items[0].get('id')
+            if pid:
+                _vip_price_cache.update(id=str(pid), checked_at=now_mono)
+                return str(pid)
+        prod = _stripe.Product.create(
+            name='PicklyPro VIP Monthly (Grade A + AI MCP)',
+            description='Full Grade A picks, Smart Money alerts, and exclusive authenticated AI MCP access for Gemini, Claude, and ChatGPT.',
+            metadata={'plan': 'vip'},
+        )
+        prod_id = prod.id if hasattr(prod, 'id') else prod.get('id')
+        price = _stripe.Price.create(
+            product=prod_id,
+            unit_amount=VIP_MONTHLY_AMOUNT_CENTS,
+            currency='usd',
+            recurring={'interval': 'month'},
+            lookup_key=VIP_PRICE_LOOKUP_KEY,
+            metadata={'plan': 'vip'},
+        )
+        pid = price.id if hasattr(price, 'id') else price.get('id')
+        if pid:
+            _vip_price_cache.update(id=str(pid), checked_at=now_mono)
+            return str(pid)
+    except Exception as exc:
+        logger.warning('Could not ensure Stripe VIP Monthly price: %s', exc)
+    return ''
+
+
+def _vip_price_ids() -> set[str]:
+    out = set()
+    for candidate in (os.environ.get('STRIPE_PRICE_ID_VIP'), STRIPE_PRICE_ID_VIP, _vip_price_cache.get('id')):
+        if candidate and str(candidate).strip():
+            out.add(str(candidate).strip())
+    return out
 
 
 def _is_holiday_promo_window(now=None) -> bool:
@@ -682,28 +751,96 @@ def resolve_logos_for_page(matches: list) -> list:
     return matches
 
 
-def _current_user_is_subscriber() -> bool:
-    """Return True when the current request comes from an active subscriber."""
-    user_id = getattr(request, 'user_id', 'anonymous')
+def _resolve_user_entitlements(
+    user_id: str | None,
+    email: str | None,
+    *,
+    refresh: bool = False,
+) -> dict:
+    """Resolve active Pro + VIP Monthly + Owner entitlements for any user_id/email."""
+    is_owner = _is_vip_owner(email)
+    if is_owner:
+        return {
+            'active': True,
+            'isVip': True,
+            'isOwner': True,
+            'mcpAccess': True,
+            'plan': 'owner',
+            'status': 'active',
+            'current_period_end': None,
+            'sub': None,
+        }
     if not user_id or user_id == 'anonymous':
-        return False
+        return {
+            'active': False,
+            'isVip': False,
+            'isOwner': False,
+            'mcpAccess': False,
+            'plan': 'free',
+            'status': 'inactive',
+            'current_period_end': None,
+            'sub': None,
+        }
     if not SUPABASE_AVAILABLE and not STRIPE_AVAILABLE:
-        return False
+        return {
+            'active': False,
+            'isVip': False,
+            'isOwner': False,
+            'mcpAccess': False,
+            'plan': 'free',
+            'status': 'inactive',
+            'current_period_end': None,
+            'sub': None,
+        }
     try:
         sub = subscription_store.get_subscription(
             user_id,
-            email=getattr(request, 'user_email', None),
+            email=email,
             supabase=supabase if SUPABASE_AVAILABLE else None,
             stripe_mod=_stripe if STRIPE_AVAILABLE else None,
+            refresh=refresh,
         )
-        active = subscription_store.is_subscription_active(sub)
-        if active and api_security._security_enabled(app):
-            if not api_security.enforce_pro_anti_sharing(user_id):
-                return False
-        return active
+        is_paid_sub = subscription_store.is_subscription_active(sub)
+        is_paid_vip = subscription_store.is_vip_subscription(sub, vip_price_ids=_vip_price_ids())
+        raw_plan = str((sub or {}).get('plan') or '').strip().lower()
+        plan = 'vip' if is_paid_vip else (raw_plan if is_paid_sub and raw_plan else ('pro' if is_paid_sub else 'free'))
+        return {
+            'active': is_paid_sub,
+            'isVip': is_paid_vip,
+            'isOwner': False,
+            'mcpAccess': is_paid_vip,
+            'plan': plan,
+            'status': (sub or {}).get('status', 'inactive'),
+            'current_period_end': (sub or {}).get('current_period_end'),
+            'sub': sub,
+        }
     except Exception as e:
         logger.warning('Subscription check failed: %s', e)
+        return {
+            'active': False,
+            'isVip': False,
+            'isOwner': False,
+            'mcpAccess': False,
+            'plan': 'free',
+            'status': 'inactive',
+            'current_period_end': None,
+            'sub': None,
+        }
+
+
+def _current_user_is_subscriber() -> bool:
+    """Return True when the current request comes from an active subscriber or owner."""
+    user_id = getattr(request, 'user_id', 'anonymous')
+    email = getattr(request, 'user_email', None)
+    ent = _resolve_user_entitlements(user_id, email)
+    if ent['isOwner']:
+        return True
+    if not ent['active']:
         return False
+    if user_id and api_security._security_enabled(app):
+        if not api_security.enforce_pro_anti_sharing(user_id):
+            return False
+    return True
 
 
 def apply_paywall(match: dict, is_subscriber: bool) -> dict:
@@ -1941,7 +2078,10 @@ def create_checkout_session():
     body = request.get_json(silent=True) or {}
     plan = str(body.get('plan') or 'weekly').strip().lower()
     promo_code_req = str(body.get('promoCode') or '').strip().upper()[:32]
-    if plan in ('quarterly', 'season', '3month', '3months'):
+    if plan in ('vip', 'vip_monthly', 'ai_mcp', 'elite'):
+        plan = 'vip'
+        price_id = _ensure_vip_price_id()
+    elif plan in ('quarterly', 'season', '3month', '3months'):
         plan = 'quarterly'
         price_id = STRIPE_PRICE_ID_QUARTERLY or STRIPE_PRICE_ID_MONTHLY or STRIPE_PRICE_ID
     elif plan == 'monthly':
@@ -1990,7 +2130,7 @@ def create_checkout_session():
             # metadata) can be mapped back to the user.
             'subscription_data': {'metadata': {'user_id': user_id, 'plan': plan}},
             'metadata': {'user_id': user_id, 'plan': plan},
-            'success_url': f'{FRONTEND_URL}/pricing?success=1',
+            'success_url': f'{FRONTEND_URL}/vip-mcp?success=1' if plan == 'vip' else f'{FRONTEND_URL}/pricing?success=1',
             'cancel_url': f'{FRONTEND_URL}/pricing?canceled=1',
         }
         if resolved_promo_id:
@@ -2061,35 +2201,18 @@ def subscription_status():
     the short-lived cache and verify directly with Stripe.
     """
     user_id = getattr(request, 'user_id', 'anonymous')
-    payments_configured = bool(STRIPE_AVAILABLE and (STRIPE_PRICE_ID_WEEKLY or STRIPE_PRICE_ID_MONTHLY or STRIPE_PRICE_ID))
-    if not user_id or user_id == 'anonymous':
-        return jsonify({
-            'active': False,
-            'status': 'inactive',
-            'current_period_end': None,
-            'paymentsConfigured': payments_configured,
-        })
-
-    if not SUPABASE_AVAILABLE and not STRIPE_AVAILABLE:
-        return jsonify({
-            'active': False,
-            'status': 'inactive',
-            'current_period_end': None,
-            'paymentsConfigured': payments_configured,
-        })
-
+    email = getattr(request, 'user_email', None)
+    payments_configured = bool(STRIPE_AVAILABLE and (STRIPE_PRICE_ID_WEEKLY or STRIPE_PRICE_ID_MONTHLY or STRIPE_PRICE_ID or STRIPE_PRICE_ID_VIP))
     force_refresh = request.args.get('refresh', '').strip().lower() in ('1', 'true', 'yes')
-    sub = subscription_store.get_subscription(
-        user_id,
-        email=getattr(request, 'user_email', None),
-        supabase=supabase if SUPABASE_AVAILABLE else None,
-        stripe_mod=_stripe if STRIPE_AVAILABLE else None,
-        refresh=force_refresh,
-    )
+    ent = _resolve_user_entitlements(user_id, email, refresh=force_refresh)
     return jsonify({
-        'active': subscription_store.is_subscription_active(sub),
-        'status': (sub or {}).get('status', 'inactive'),
-        'current_period_end': (sub or {}).get('current_period_end'),
+        'active': ent['active'],
+        'status': ent['status'],
+        'current_period_end': ent['current_period_end'],
+        'plan': ent['plan'],
+        'isVip': ent['isVip'],
+        'isOwner': ent['isOwner'],
+        'mcpAccess': ent['mcpAccess'],
         'paymentsConfigured': payments_configured,
     })
 
@@ -2125,6 +2248,7 @@ def _sync_subscription_from_stripe(sub_obj: dict) -> None:
     if not user_id:
         logger.warning('Stripe webhook: could not map subscription %s to a user', sub_obj.get('id'))
         return
+    plan_s, price_id_s, _lk = subscription_store.extract_plan_and_price(sub_obj)
     subscription_store.upsert_subscription(
         user_id,
         supabase=supabase if SUPABASE_AVAILABLE else None,
@@ -2132,6 +2256,8 @@ def _sync_subscription_from_stripe(sub_obj: dict) -> None:
         stripe_subscription_id=sub_obj.get('id'),
         status=sub_obj.get('status'),
         current_period_end=_iso_from_epoch(_period_end(sub_obj)),
+        plan=plan_s,
+        stripe_price_id=price_id_s,
     )
 
 
@@ -2235,6 +2361,7 @@ def stripe_webhook():
                         stripe_subscription_id=data_object.get('subscription'),
                         status='past_due',
                     )
+                    subscription_store.invalidate_user(user_id)
         # Other event types are acknowledged but ignored.
 
         if event_id:
@@ -3536,6 +3663,49 @@ def api_article_cover(slug):
     resp = send_from_directory(str(fp.parent), fp.name, mimetype='image/jpeg')
     resp.headers['Cache-Control'] = 'public, max-age=86400'
     return resp
+
+
+# ============================================================================
+# VIP Authenticated Remote MCP Server + OAuth 2.1 (/mcp/vip, /oauth/*)
+# ============================================================================
+def _load_vip_matches_for_date(date_str: str) -> list:
+    """Return deduplicated priced matches for *date_str* (unlocked for VIP MCP)."""
+    out = []
+    seen = set()
+    for f in find_result_files(date_str):
+        file_sport = _sport_from_filename(f)
+        if file_sport is None:
+            continue
+        for raw in load_matches_from_file(f):
+            if not isinstance(raw, dict):
+                continue
+            nm = normalize_match(raw, file_sport, date_str)
+            if not nm or not _has_odds(nm):
+                continue
+            key = (
+                str(nm.get('sport') or '').lower(),
+                str(nm.get('homeTeam') or '').strip().lower(),
+                str(nm.get('awayTeam') or '').strip().lower(),
+            )
+            if key in seen:
+                continue
+            seen.add(key)
+            out.append(nm)
+    return out
+
+
+try:
+    import vip_mcp as _vip_mcp
+    _vip_mcp.register_routes(
+        app,
+        require_auth=require_auth,
+        get_supabase=lambda: supabase if SUPABASE_AVAILABLE else None,
+        resolve_entitlements=_resolve_user_entitlements,
+        load_matches_for_date=_load_vip_matches_for_date,
+        get_latest_date=_latest_local_date,
+    )
+except Exception as _vip_exc:
+    logger.warning('VIP MCP routes unavailable: %s', _vip_exc)
 
 
 # ============================================================================

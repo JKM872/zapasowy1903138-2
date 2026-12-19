@@ -287,7 +287,46 @@ export interface SubscriptionStatus {
   active: boolean
   status: string
   current_period_end: string | null
+  plan?: string
+  isVip?: boolean
+  isOwner?: boolean
+  mcpAccess?: boolean
   paymentsConfigured?: boolean
+}
+
+export interface VipMcpKeyInfo {
+  id?: string
+  token_kind?: string
+  token_prefix: string
+  label?: string
+  expires_at?: string | null
+  last_used_at?: string | null
+  created_at?: string
+}
+
+export interface VipMcpStatus {
+  mcpAccess: boolean
+  isVip: boolean
+  isOwner: boolean
+  plan: string
+  status: string
+  currentPeriodEnd: string | null
+  endpoint: string
+  activeKeys: VipMcpKeyInfo[]
+  rateLimit: {
+    hourUsed: number
+    hourLimit: number
+    dayUsed: number
+    dayLimit: number
+  }
+}
+
+export interface CreatedVipMcpKey {
+  token: string
+  prefix: string
+  label: string
+  createdAt: string
+  endpoint: string
 }
 
 /** Fetch the current user's subscription status (requires auth). */
@@ -302,7 +341,7 @@ export async function getSubscriptionStatus(refresh = false): Promise<Subscripti
 /** Create a Stripe Checkout session and return the redirect URL. */
 export async function createCheckoutSession(
   email?: string,
-  plan: 'weekly' | 'monthly' | 'quarterly' = 'weekly',
+  plan: 'weekly' | 'monthly' | 'quarterly' | 'vip' = 'weekly',
   promoCode?: string,
 ): Promise<{ url: string; id: string }> {
   const payload: Record<string, string | undefined> = { email, plan }
@@ -311,6 +350,47 @@ export async function createCheckoutSession(
   }
   return fetchApi('/api/checkout', {
     method: 'POST',
+    body: JSON.stringify(payload),
+  })
+}
+
+export async function getVipMcpStatus(refresh = false): Promise<VipMcpStatus> {
+  const token = getAuthToken()
+  const qs = refresh ? '?refresh=1' : ''
+  return fetchApi<VipMcpStatus>(`/api/vip-mcp/status${qs}`, {
+    headers: token ? { Authorization: token } : {},
+  })
+}
+
+export async function createVipMcpKey(label = 'Gemini / AI Client'): Promise<CreatedVipMcpKey> {
+  const token = getAuthToken()
+  return fetchApi<CreatedVipMcpKey>('/api/vip-mcp/keys', {
+    method: 'POST',
+    headers: token ? { Authorization: token } : {},
+    body: JSON.stringify({ label }),
+  })
+}
+
+export async function revokeVipMcpKeys(): Promise<{ revoked: boolean }> {
+  const token = getAuthToken()
+  return fetchApi<{ revoked: boolean }>('/api/vip-mcp/keys', {
+    method: 'DELETE',
+    headers: token ? { Authorization: token } : {},
+  })
+}
+
+export async function approveVipOAuth(payload: {
+  client_id: string
+  redirect_uri: string
+  code_challenge: string
+  code_challenge_method: string
+  state?: string
+  scope?: string
+}): Promise<{ redirectUrl: string }> {
+  const token = getAuthToken()
+  return fetchApi<{ redirectUrl: string }>('/api/vip-mcp/oauth/approve', {
+    method: 'POST',
+    headers: token ? { Authorization: token } : {},
     body: JSON.stringify(payload),
   })
 }

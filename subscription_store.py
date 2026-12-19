@@ -26,6 +26,7 @@ from typing import Any, Dict, Optional
 logger = logging.getLogger(__name__)
 
 _ACTIVE_SUB_STATUSES = {'active', 'trialing'}
+VIP_LOOKUP_KEY = 'picklypro_vip_monthly_3999'
 _CACHE_TTL_S = 60
 _CACHE_MAX = 5000
 
@@ -90,6 +91,48 @@ def is_subscription_active(sub: Optional[Dict[str, Any]]) -> bool:
         return end_dt > now
     except (ValueError, TypeError):
         return True
+
+
+def extract_plan_and_price(sub_obj: Dict[str, Any]) -> tuple[Optional[str], Optional[str], Optional[str]]:
+    """Extract (plan, stripe_price_id, stripe_price_lookup_key) from a Stripe subscription dict."""
+    meta = sub_obj.get('metadata') if isinstance(sub_obj.get('metadata'), dict) else {}
+    meta_plan = str(meta.get('plan') or '').strip().lower() or None
+    price_id: Optional[str] = None
+    lookup_key: Optional[str] = None
+    items = ((sub_obj.get('items') or {}).get('data')) or []
+    for item in items:
+        if not isinstance(item, dict):
+            continue
+        price = item.get('price') if isinstance(item.get('price'), dict) else {}
+        if price.get('id'):
+            price_id = str(price['id'])
+        if price.get('lookup_key'):
+            lookup_key = str(price['lookup_key'])
+        if price_id or lookup_key:
+            break
+    if lookup_key == VIP_LOOKUP_KEY or meta_plan == 'vip':
+        plan = 'vip'
+    else:
+        plan = meta_plan
+    return plan, price_id, lookup_key
+
+
+def is_vip_subscription(
+    sub: Optional[Dict[str, Any]],
+    vip_price_ids: Optional[set[str]] = None,
+) -> bool:
+    """Return True iff the subscription is active right now AND on the VIP Monthly tier."""
+    if not is_subscription_active(sub):
+        return False
+    assert sub is not None
+    if str(sub.get('plan') or '').strip().lower() == 'vip':
+        return True
+    if str(sub.get('stripe_price_lookup_key') or '').strip() == VIP_LOOKUP_KEY:
+        return True
+    price_id = str(sub.get('stripe_price_id') or '').strip()
+    if price_id and vip_price_ids and price_id in vip_price_ids:
+        return True
+    return False
 
 
 def _cache_get(user_id: str) -> tuple[bool, Optional[Dict[str, Any]]]:
@@ -209,19 +252,32 @@ def _lookup_from_stripe(
             'current_period_end': None,
         }
 
-    # Prefer active/trialing subscription; otherwise newest created
+    # Prefer active VIP > active Pro > past_due > newest created
     def _rank(s: Dict[str, Any]) -> tuple[int, int]:
         st = str(s.get('status') or '').lower()
-        priority = 2 if st in _ACTIVE_SUB_STATUSES else (1 if st == 'past_due' else 0)
+        plan_s, _, lk_s = extract_plan_and_price(s)
+        is_vip = (plan_s == 'vip' or lk_s == VIP_LOOKUP_KEY)
+        if st in _ACTIVE_SUB_STATUSES and is_vip:
+            priority = 3
+        elif st in _ACTIVE_SUB_STATUSES:
+            priority = 2
+        elif st == 'past_due':
+            priority = 1
+        else:
+            priority = 0
         return (priority, int(s.get('created') or 0))
 
     best = max(subs, key=_rank)
+    plan_best, price_id_best, lookup_key_best = extract_plan_and_price(best)
     return {
         'user_id': user_id,
         'stripe_customer_id': customer_id,
         'stripe_subscription_id': best.get('id'),
         'status': best.get('status') or 'inactive',
         'current_period_end': iso_from_epoch(period_end_epoch(best)),
+        'plan': plan_best,
+        'stripe_price_id': price_id_best,
+        'stripe_price_lookup_key': lookup_key_best,
     }
 
 
@@ -233,6 +289,8 @@ def upsert_subscription(
     stripe_subscription_id: Optional[str] = None,
     status: Optional[str] = None,
     current_period_end: Optional[str] = None,
+    plan: Optional[str] = None,
+    stripe_price_id: Optional[str] = None,
 ) -> Dict[str, Any]:
     """Update subscription state in memory and (best-effort) in Supabase."""
     with _lock:
@@ -247,6 +305,10 @@ def upsert_subscription(
         existing['status'] = status
     if current_period_end is not None:
         existing['current_period_end'] = current_period_end
+    if plan is not None:
+        existing['plan'] = plan
+    if stripe_price_id is not None:
+        existing['stripe_price_id'] = stripe_price_id
 
     existing.setdefault('status', 'inactive')
     existing.setdefault('current_period_end', None)
@@ -255,13 +317,17 @@ def upsert_subscription(
 
     if supabase is not None:
         try:
-            supabase.upsert_subscription(
-                user_id,
-                stripe_customer_id=stripe_customer_id,
-                stripe_subscription_id=stripe_subscription_id,
-                status=status,
-                current_period_end=current_period_end,
-            )
+            kwargs: Dict[str, Any] = {
+                'stripe_customer_id': stripe_customer_id,
+                'stripe_subscription_id': stripe_subscription_id,
+                'status': status,
+                'current_period_end': current_period_end,
+            }
+            if plan is not None:
+                kwargs['plan'] = plan
+            if stripe_price_id is not None:
+                kwargs['stripe_price_id'] = stripe_price_id
+            supabase.upsert_subscription(user_id, **kwargs)
         except Exception as exc:
             logger.debug('Supabase upsert_subscription skipped for %s: %s', user_id, exc)
 
@@ -368,6 +434,8 @@ def get_subscription(
                         stripe_subscription_id=stripe_row.get('stripe_subscription_id'),
                         status=stripe_row.get('status'),
                         current_period_end=stripe_row.get('current_period_end'),
+                        plan=stripe_row.get('plan'),
+                        stripe_price_id=stripe_row.get('stripe_price_id'),
                     )
                 except Exception:
                     pass

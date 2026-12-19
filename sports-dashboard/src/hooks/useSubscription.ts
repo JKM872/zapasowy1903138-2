@@ -25,6 +25,10 @@ export function useSubscription() {
   return {
     ...query,
     isSubscriber: !!user && (query.data?.active ?? false),
+    isVip: !!user && (query.data?.isVip ?? false),
+    isOwner: !!user && (query.data?.isOwner ?? false),
+    mcpAccess: !!user && (query.data?.mcpAccess ?? false),
+    plan: query.data?.plan ?? 'free',
     status: query.data?.status ?? 'inactive',
     currentPeriodEnd: query.data?.current_period_end ?? null,
   }

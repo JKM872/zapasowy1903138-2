@@ -12,6 +12,7 @@ import { useSearchParams, useRouter } from 'next/navigation'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import {
   ArrowRight,
+  Bot,
   Brain,
   Check,
   ChevronDown,
@@ -96,18 +97,31 @@ const MONTHLY_FEATURES = [
   'Switch plans or cancel anytime in Billing Portal',
 ]
 
-const COMPARISON_ROWS: { feature: string; free: string; pro: string; proHighlight?: boolean }[] = [
-  { feature: 'Daily schedule, odds & 9 sports coverage (EU, Asia & US)', free: 'Included', pro: 'Included' },
-  { feature: 'Top Picks (Grade A before kick-off)', free: 'Settled history only', pro: 'Live before kick-off + stake % & floor odds', proHighlight: true },
-  { feature: 'Lines & Totals (O/U, BTTS, Sets O/U)', free: 'Grade B/C + 3-row preview', pro: 'Grade A + full 10-match & H2H hit tables', proHighlight: true },
-  { feature: 'Dropping Odds & Smart Money (≥10% drops)', free: 'Standard drops & history', pro: 'Live 3h Smart Money alerts + PicklyPro overlap', proHighlight: true },
-  { feature: 'AI Decision Manager (Deep Analysis)', free: 'Headline verdict preview', pro: 'Full reasoning, trap-risk & conviction score', proHighlight: true },
-  { feature: 'Saved Matches (Watchlist) & My Picks', free: 'Included + auto-settlement', pro: 'Unlimited + full coupon ROI analytics' },
-  { feature: 'Fan Favourites & Consensus Board', free: 'Public board & settled archive', pro: 'Full consensus + Grade A signals', proHighlight: true },
-  { feature: 'AI Newsroom match previews (/analysis)', free: '100% Free', pro: '100% Free + unlocked Grade A boxes' },
+const VIP_FEATURES = [
+  'Everything in PicklyPro Pass (all Grade A picks, Totals & Smart Money)',
+  'Exclusive Remote MCP server (https://picklypro.com/mcp/vip)',
+  'Connect directly to Gemini, Claude & ChatGPT via OAuth 2.1 or API key',
+  'Chat with your own AI to scan live web news, injuries & lineups on Grade A picks',
+  '6 live VIP MCP tools (Grade A slate, Deep Dive, Totals, Smart Money, ROI guide)',
+  'Instant key rotation, kill switch & 1-click AI Deep-Check prompts',
+]
+
+const COMPARISON_ROWS: { feature: string; free: string; pro: string; vip: string; proHighlight?: boolean; vipHighlight?: boolean }[] = [
+  { feature: 'Daily schedule, odds & 9 sports coverage (EU, Asia & US)', free: 'Included', pro: 'Included', vip: 'Included' },
+  { feature: 'Top Picks (Grade A before kick-off)', free: 'Settled history only', pro: 'Live + stake % & floor odds', vip: 'Live + MCP tool access', proHighlight: true },
+  { feature: 'Lines & Totals (O/U, BTTS, Sets O/U)', free: 'Grade B/C + 3-row preview', pro: 'Grade A + 10-match tables', vip: 'Grade A + MCP tool access', proHighlight: true },
+  { feature: 'Dropping Odds & Smart Money (≥10% drops)', free: 'Standard drops & history', pro: 'Live 3h Smart Money alerts', vip: 'Live 3h + MCP overlap feed', proHighlight: true },
+  { feature: 'AI Decision Manager (Deep Analysis)', free: 'Headline verdict preview', pro: 'Full reasoning & trap risk', vip: 'Full reasoning + MCP Deep Dive', proHighlight: true },
+  { feature: 'Authenticated Remote MCP (Gemini, Claude & ChatGPT)', free: 'Not included', pro: 'Not included', vip: 'Included (/mcp/vip + OAuth 2.1)', vipHighlight: true },
+  { feature: '1-Click AI Deep-Check Prompt & Personal API Key', free: 'Not included', pro: 'Not included', vip: 'Included + instant key revocation', vipHighlight: true },
+  { feature: 'Saved Matches (Watchlist) & My Picks', free: 'Included + auto-settlement', pro: 'Unlimited + coupon ROI', vip: 'Unlimited + coupon ROI' },
 ]
 
 const FAQ_ITEMS = [
+  {
+    q: 'How does the VIP AI MCP connection for Gemini, Claude & ChatGPT work?',
+    a: 'VIP Monthly unlocks our private authenticated MCP server at https://picklypro.com/mcp/vip. You connect it directly inside your own Gemini, Claude, or ChatGPT account (via OAuth 2.1 or a personal Bearer key). Your own AI pulls today unlocked Grade A picks from PicklyPro and scans live internet news, lineups, and injuries to help you decide which matches to play. Access expires automatically if your VIP subscription ends.',
+  },
   {
     q: 'Can I cancel right after trying it for a week or month?',
     a: 'Yes. Every subscription includes 1-click self-service cancellation inside the Billing Portal right from this page. No emails, no retention hoops, and you keep full Pro access until the end of your paid period.',
@@ -191,10 +205,10 @@ function PricingSearchSync({
 
 function PricingContent() {
   const user = useAuthStore((s) => s.user)
-  const { isSubscriber, currentPeriodEnd, refetch } = useSubscription()
+  const { isSubscriber, isVip, isOwner, currentPeriodEnd, refetch } = useSubscription()
   const [authOpen, setAuthOpen] = useState(false)
   const [welcomeOpen, setWelcomeOpen] = useState(false)
-  const [loadingPlan, setLoadingPlan] = useState<'weekly' | 'monthly' | 'quarterly' | 'portal' | null>(null)
+  const [loadingPlan, setLoadingPlan] = useState<'weekly' | 'monthly' | 'quarterly' | 'vip' | 'portal' | null>(null)
   const [openFaq, setOpenFaq] = useState<number | null>(0)
   const [currency, setCurrency] = useState<DisplayCurrency>('USD')
   const holidayPromoAvailable = FESTIVE_HOLIDAY_ENABLED && isHolidayPromoActive()
@@ -218,7 +232,7 @@ function PricingContent() {
     trackFunnelEvent('pricing_view', {}, 'pricing')
   }, [])
 
-  const handleSubscribe = async (plan: 'weekly' | 'monthly' | 'quarterly') => {
+  const handleSubscribe = async (plan: 'weekly' | 'monthly' | 'quarterly' | 'vip') => {
     const activePromo = holidayPromoAvailable && applyHolidayPromo ? HOLIDAY_PROMO.code : undefined
     trackFunnelEvent('checkout_click', { plan, signedIn: Boolean(user), promo: activePromo ?? '' }, 'pricing')
     if (!user) {
@@ -330,17 +344,38 @@ function PricingContent() {
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div className="space-y-1">
                 <div className="flex items-center gap-2">
-                  <Crown className="h-5 w-5 text-amber-400" />
+                  <Crown className={cn('h-5 w-5', isVip || isOwner ? 'text-violet-400' : 'text-amber-400')} />
                   <span className="text-base font-extrabold tracking-tight text-foreground">
-                    PicklyPro Pass is Active on Your Account
+                    {isOwner
+                      ? 'Owner VIP AI Access Active'
+                      : isVip
+                        ? 'PicklyPro VIP AI Monthly is Active'
+                        : 'PicklyPro Pass is Active on Your Account'}
                   </span>
                 </div>
                 <p className="text-xs text-muted-foreground">
-                  All Grade A picks, Smart Money alerts, and full 10-match tables are unlocked
+                  {isVip || isOwner
+                    ? 'All Grade A picks, Smart Money alerts, and authenticated AI MCP access (/mcp/vip) are unlocked'
+                    : 'All Grade A picks, Smart Money alerts, and full 10-match tables are unlocked'}
                   {currentPeriodEnd ? ` · renews ${new Date(currentPeriodEnd).toLocaleDateString('en-GB')}` : ''}.
                 </p>
               </div>
               <div className="flex flex-wrap items-center gap-2">
+                {(isVip || isOwner) ? (
+                  <Button asChild size="sm" className="h-8 gap-1.5 bg-violet-500 text-xs font-semibold text-white hover:bg-violet-400">
+                    <Link href="/vip-mcp"><Bot className="h-3.5 w-3.5" /> AI MCP Setup</Link>
+                  </Button>
+                ) : (
+                  <Button
+                    type="button"
+                    size="sm"
+                    onClick={() => handleSubscribe('vip')}
+                    disabled={loadingPlan !== null}
+                    className="h-8 gap-1.5 bg-violet-500 text-xs font-semibold text-white hover:bg-violet-400"
+                  >
+                    <Bot className="h-3.5 w-3.5" /> Upgrade to VIP AI MCP
+                  </Button>
+                )}
                 <Button asChild size="sm" className="h-8 text-xs font-semibold">
                   <Link href="/top">Grade A Picks</Link>
                 </Button>
@@ -398,7 +433,7 @@ function PricingContent() {
         </div>
 
         {/* Holiday -50% Promo Code Strip */}
-        {holidayPromoAvailable && !isSubscriber && (
+        {holidayPromoAvailable && !(isVip || isOwner) && (
           <div className="flex flex-col gap-3 rounded-xl border border-amber-400/40 bg-gradient-to-r from-emerald-950/70 via-card to-amber-950/40 p-4 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-start gap-2.5">
               <Snowflake className="mt-0.5 h-5 w-5 shrink-0 text-amber-300" />
@@ -410,7 +445,7 @@ function PricingContent() {
                   </span>
                 </p>
                 <p className="text-xs text-muted-foreground">
-                  Valid on Weekly, Monthly, and 3-Month Season Pass until {HOLIDAY_PROMO.validUntilLabel}. Discount applies automatically at Stripe Checkout.
+                  Valid on Weekly, Monthly, 3-Month Season Pass, and VIP AI Monthly until {HOLIDAY_PROMO.validUntilLabel}. Discount applies automatically at Stripe Checkout.
                 </p>
               </div>
             </div>
@@ -450,8 +485,8 @@ function PricingContent() {
           </div>
         )}
 
-        {/* ── 2. 3-Column Pro Spotlight (Season Pass Hero Centerpiece) ── */}
-        <div className="grid gap-6 lg:grid-cols-3 lg:items-stretch pt-2">
+        {/* 4-Column Plans Spotlight (Weekly / Monthly / Quarterly / VIP AI Monthly) */}
+        <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-4 xl:items-stretch pt-2">
           {/* LEFT: Pro Weekly ($6.99/wk) */}
           <Card className="relative flex flex-col justify-between rounded-2xl border-border/80 bg-card/85 p-6 backdrop-blur transition-all hover:border-border">
             <div>
@@ -715,6 +750,108 @@ function PricingContent() {
               )}
             </div>
           </Card>
+
+          {/* FLAGSHIP VIP: VIP AI Monthly ($39.99/mo - Exclusive MCP for Gemini, Claude & ChatGPT) */}
+          <Card
+            className={cn(
+              'relative flex flex-col justify-between rounded-2xl p-6 transition-all',
+              'border-2 border-violet-500/75 bg-gradient-to-b from-violet-500/[0.14] via-card to-amber-500/[0.06]',
+              'shadow-[0_0_50px_-14px_rgba(139,92,246,0.45)]',
+            )}
+          >
+            <div className="absolute inset-x-6 top-0 h-[2px] bg-gradient-to-r from-transparent via-violet-400 to-transparent" />
+            <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 whitespace-nowrap">
+              <Badge className="gap-1.5 rounded-full bg-gradient-to-r from-violet-500 to-fuchsia-500 px-3 py-1 text-[11px] font-bold text-white shadow-md">
+                <Bot className="h-3.5 w-3.5" /> EXCLUSIVE · AI MCP
+              </Badge>
+            </div>
+
+            <div className="pt-2">
+              <div className="flex items-center justify-between gap-2 mb-3">
+                <span className="text-xs font-semibold uppercase tracking-wider text-violet-400">
+                  Gemini · Claude · ChatGPT
+                </span>
+                <span className="rounded-full bg-violet-500/15 px-2 py-0.5 text-[11px] font-bold text-violet-300">
+                  Monthly
+                </span>
+              </div>
+
+              <h2 className="text-xl font-extrabold tracking-tight">VIP AI Monthly</h2>
+              <p className="mt-1 text-xs text-muted-foreground">
+                Plug live PicklyPro Grade A data directly into your own Gemini, Claude, or ChatGPT chat.
+              </p>
+
+              <div className="my-6 pb-5 border-b border-violet-500/20">
+                <div className="flex items-baseline gap-2">
+                  <span className="text-4xl font-extrabold tracking-tight tabular-nums text-foreground">
+                    {holidayPromoAvailable && applyHolidayPromo ? '$20.00' : '$39.99'}
+                  </span>
+                  <span className="text-sm text-muted-foreground">
+                    {holidayPromoAvailable && applyHolidayPromo ? 'first month' : '/month'}
+                  </span>
+                  {holidayPromoAvailable && applyHolidayPromo && (
+                    <span className="text-sm line-through text-muted-foreground/65 tabular-nums">$39.99</span>
+                  )}
+                </div>
+                {formatLocalApprox(holidayPromoAvailable && applyHolidayPromo ? 20.0 : 39.99, currency) && (
+                  <p className="mt-1 text-xs font-mono font-medium text-violet-300">
+                    {formatLocalApprox(holidayPromoAvailable && applyHolidayPromo ? 20.0 : 39.99, currency)}/mo · billed in USD
+                  </p>
+                )}
+                <p className="mt-1.5 text-xs font-medium text-violet-300">
+                  {holidayPromoAvailable && applyHolidayPromo
+                    ? '50% off first month with HOLIDAY50, then $39.99/mo'
+                    : 'Auto-expiring MCP token · cancel anytime in 1 click'}
+                </p>
+              </div>
+
+              <ul className="space-y-2.5">
+                {VIP_FEATURES.map((f) => (
+                  <li key={f} className="flex items-start gap-2.5 text-sm">
+                    <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-violet-500 text-white">
+                      <Check className="h-2.5 w-2.5 stroke-[3]" />
+                    </span>
+                    <span className="text-foreground/95">{f}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="mt-7 pt-2 space-y-2">
+              {(isVip || isOwner) ? (
+                <Button asChild className="h-11 w-full gap-2 bg-violet-500 font-bold text-white hover:bg-violet-400">
+                  <Link href="/vip-mcp">
+                    <Bot className="h-4 w-4" /> Open VIP MCP Setup
+                  </Link>
+                </Button>
+              ) : (
+                <Button
+                  className="group h-11 w-full gap-2 rounded-xl bg-gradient-to-r from-violet-500 via-purple-500 to-fuchsia-500 text-sm font-bold text-white shadow-lg shadow-violet-500/30 transition-all hover:scale-[1.01]"
+                  onClick={() => handleSubscribe('vip')}
+                  disabled={loadingPlan !== null}
+                >
+                  {loadingPlan === 'vip' ? (
+                    <Loader2 className="h-4 w-4 animate-spin" />
+                  ) : (
+                    <Bot className="h-4 w-4" />
+                  )}
+                  <span>
+                    {isSubscriber
+                      ? 'Upgrade to VIP AI ($39.99/mo)'
+                      : user
+                        ? (holidayPromoAvailable && applyHolidayPromo ? 'Unlock VIP ($20.00 1st mo)' : 'Unlock VIP AI ($39.99/mo)')
+                        : 'Sign in for VIP AI'}
+                  </span>
+                </Button>
+              )}
+              <Link
+                href="/vip-mcp"
+                className="block text-center text-[11px] text-violet-400 hover:underline"
+              >
+                Preview all 6 VIP MCP tools →
+              </Link>
+            </div>
+          </Card>
         </div>
 
         {/* ── 3. Clean Horizontal Free Plan Bar (Zero Competition with Paid Cards) ── */}
@@ -817,9 +954,9 @@ function PricingContent() {
           </div>
         </div>
 
-        {/* ── 5. Free vs Pro Side-by-Side Matrix ── */}
+        {/* Free vs Pro vs VIP Side-by-Side Matrix */}
         <div className="space-y-3">
-          <h2 className="text-xl font-bold tracking-tight">Free vs PicklyPro Pass: full comparison</h2>
+          <h2 className="text-xl font-bold tracking-tight">Free vs PicklyPro Pass vs VIP AI Monthly</h2>
           <div className="overflow-x-auto rounded-xl border border-border/80 bg-card">
             <table className="w-full text-sm">
               <thead>
@@ -827,7 +964,10 @@ function PricingContent() {
                   <th className="px-4 py-3.5 font-semibold">Feature</th>
                   <th className="px-4 py-3.5 font-semibold">Free ($0)</th>
                   <th className="px-4 py-3.5 font-semibold text-emerald-400">
-                    PicklyPro Pass (from $3.46/wk)
+                    PicklyPro Pass
+                  </th>
+                  <th className="px-4 py-3.5 font-semibold text-violet-400">
+                    VIP AI Monthly ($39.99)
                   </th>
                 </tr>
               </thead>
@@ -838,17 +978,38 @@ function PricingContent() {
                     <td className="px-4 py-3 text-xs sm:text-sm text-muted-foreground">{row.free}</td>
                     <td className="px-4 py-3 font-medium text-foreground">
                       <span className="inline-flex items-center gap-2">
+                        {row.pro !== 'Not included' && (
+                          <span
+                            className={cn(
+                              'flex h-4 w-4 shrink-0 items-center justify-center rounded-full',
+                              row.proHighlight
+                                ? 'bg-emerald-500 text-slate-950'
+                                : 'bg-emerald-500/15 text-emerald-500',
+                            )}
+                          >
+                            <Check className="h-2.5 w-2.5 stroke-[3]" />
+                          </span>
+                        )}
+                        <span className={cn('text-xs sm:text-sm', row.pro === 'Not included' && 'text-muted-foreground')}>
+                          {row.pro}
+                        </span>
+                      </span>
+                    </td>
+                    <td className="px-4 py-3 font-medium text-foreground">
+                      <span className="inline-flex items-center gap-2">
                         <span
                           className={cn(
                             'flex h-4 w-4 shrink-0 items-center justify-center rounded-full',
-                            row.proHighlight
-                              ? 'bg-emerald-500 text-slate-950'
-                              : 'bg-emerald-500/15 text-emerald-500',
+                            row.vipHighlight
+                              ? 'bg-violet-500 text-white'
+                              : 'bg-violet-500/15 text-violet-400',
                           )}
                         >
                           <Check className="h-2.5 w-2.5 stroke-[3]" />
                         </span>
-                        <span className="text-xs sm:text-sm">{row.pro}</span>
+                        <span className={cn('text-xs sm:text-sm', row.vipHighlight && 'text-violet-300 font-semibold')}>
+                          {row.vip}
+                        </span>
                       </span>
                     </td>
                   </tr>
