@@ -39,7 +39,7 @@ from typing import Any, Dict, List, Optional, Tuple
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
-from tools import best_price, pricing  # noqa: E402
+from tools import best_price, pricing, pro_vault  # noqa: E402
 
 RESULTS = os.path.join(ROOT, 'results')
 WINDOW_PAST_MIN = 5          # select kickoffs in (now-5, now+100]
@@ -93,19 +93,36 @@ def _read_json(path: str) -> Any:
         return json.load(fh)
 
 
-def load_picks(day: str) -> List[Dict[str, Any]]:
-    p = os.path.join(RESULTS, f'top_{day}.json')
-    if not os.path.exists(p):
+def load_picks(day: str, allow_locked_stubs: bool = False) -> List[Dict[str, Any]]:
+    data: Any = None
+    if pro_vault.is_vault_active():
+        v_path = os.path.join(RESULTS, 'vault', f'top_{day}.enc')
+        dec = pro_vault.read_vault(v_path)
+        if isinstance(dec, list):
+            data = dec
+    if data is None:
+        p = os.path.join(RESULTS, f'top_{day}.json')
+        if not os.path.exists(p):
+            return []
+        try:
+            data = _read_json(p)
+        except Exception as e:               # noqa: BLE001
+            _warn(f'top_{day}.json unreadable ({type(e).__name__})')
+            return []
+    if not isinstance(data, list):
         return []
-    try:
-        data = _read_json(p)
-    except Exception as e:               # noqa: BLE001
-        _warn(f'top_{day}.json unreadable ({type(e).__name__})')
-        return []
-    return [r for r in data if isinstance(r, dict)] if isinstance(data, list) else []
+    rows = [r for r in data if isinstance(r, dict)]
+    if not allow_locked_stubs:
+        rows = [r for r in rows if not r.get('vaultLocked') and r.get('match')]
+    return rows
 
 
 def load_live(day: str) -> Dict[str, Any]:
+    if pro_vault.is_vault_active():
+        v_path = os.path.join(RESULTS, 'vault', f'top_live_{day}.enc')
+        dec = pro_vault.read_vault(v_path)
+        if isinstance(dec, dict):
+            return dec
     p = os.path.join(RESULTS, f'top_live_{day}.json')
     if not os.path.exists(p):
         return {}
@@ -118,10 +135,20 @@ def load_live(day: str) -> Dict[str, Any]:
 
 
 def save_live(day: str, live: Dict[str, Any]) -> str:
+    cleaned = {k: v for k, v in live.items() if not str(k).endswith('|None')}
     p = os.path.join(RESULTS, f'top_live_{day}.json')
+    if pro_vault.is_vault_active():
+        v_path = os.path.join(RESULTS, 'vault', f'top_live_{day}.enc')
+        pro_vault.write_vault(v_path, cleaned)
+        public_live = {
+            k: v for k, v in cleaned.items()
+            if isinstance(v, dict) and 'finalCheckMissed' in v
+        }
+    else:
+        public_live = cleaned
     tmp = p + '.tmp'
     with open(tmp, 'w', encoding='utf-8') as fh:
-        json.dump(live, fh, ensure_ascii=False, indent=1)
+        json.dump(public_live, fh, ensure_ascii=False, indent=1)
         fh.write('\n')
     os.replace(tmp, p)
     return p
@@ -363,10 +390,10 @@ def _days(now: datetime) -> List[str]:
     return [(d - timedelta(days=1)).isoformat(), d.isoformat()]
 
 
-def _candidates(now: datetime):
+def _candidates(now: datetime, allow_locked_stubs: bool = False):
     """(day, pick, kickoff, mins) for every non-withdrawn TOP pick of yesterday/today."""
     for day in _days(now):
-        for pick in load_picks(day):
+        for pick in load_picks(day, allow_locked_stubs=allow_locked_stubs):
             if pick.get('withdrawn'):       # withdrawn in the TOP file by top_picks
                 continue
             ko = pick_kickoff(pick, day)
@@ -378,7 +405,7 @@ def _candidates(now: datetime):
 
 def due(now: datetime) -> int:
     """Picks that need a price check in this run (0 < minsToKick <= 90)."""
-    return sum(1 for _, _, _, m in _candidates(now) if 0 < m <= CHECK_MAX_MIN)
+    return sum(1 for _, _, _, m in _candidates(now, allow_locked_stubs=True) if 0 < m <= CHECK_MAX_MIN)
 
 
 def run(now: datetime, dry_run: bool = False) -> Dict[str, Dict[str, Any]]:

@@ -43,11 +43,20 @@ jobs:
       - name: Install dependencies
         if: steps.due.outputs.n != '0'
         run: pip install -q -r requirements.txt
+      - name: Install vault crypto when no live checks due
+        if: steps.due.outputs.n == '0'
+        run: pip install -q cryptography
       - name: Live checks
         env:
           PYTHONIOENCODING: utf-8
+          PICKLY_DATA_KEY: ${{ secrets.PICKLY_DATA_KEY }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
         run: python tools/top_live.py
       - name: Commit live file
+        env:
+          PYTHONIOENCODING: utf-8
+          PICKLY_DATA_KEY: ${{ secrets.PICKLY_DATA_KEY }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
@@ -56,6 +65,7 @@ jobs:
           python odds_movement.py live || true
           git add results/odds_snapshots_*_live.json 2>/dev/null || true
           git add results/top_live_*.json 2>/dev/null || true
+          git add -f results/vault/top_live_*.enc 2>/dev/null || true
           git diff --cached --quiet && exit 0
           git commit -q -m "TOP live $(date -u +%FT%H:%MZ)"
           git reset -q --hard HEAD

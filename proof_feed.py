@@ -99,6 +99,16 @@ def _load_top_day_raw(results_dir: str, day: str) -> Optional[List[Dict[str, Any
     return top_feed._top_list(raw)
 
 
+def _load_top_live_raw(results_dir: str, day: str) -> Dict[str, Any]:
+    if pro_vault.is_vault_active():
+        v_path = os.path.join(results_dir, 'vault', f'top_live_{day}.enc')
+        dec = pro_vault.read_vault(v_path)
+        if isinstance(dec, dict):
+            return dec
+    live_raw = top_feed._read_json(os.path.join(results_dir, f'top_live_{day}.json'))
+    return live_raw if isinstance(live_raw, dict) else {}
+
+
 def load_proof_bar(
     *,
     results_dir: str = top_feed.RESULTS_DIR,
@@ -129,8 +139,7 @@ def load_proof_bar(
         raw_picks = _load_top_day_raw(results_dir, day)
         if not raw_picks:
             continue
-        live_raw = top_feed._read_json(os.path.join(results_dir, f'top_live_{day}.json'))
-        live_map = live_raw if isinstance(live_raw, dict) else {}
+        live_map = _load_top_live_raw(results_dir, day)
 
         for idx_p, r in enumerate(raw_picks):
             if not isinstance(r, dict):

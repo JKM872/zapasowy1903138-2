@@ -39,7 +39,7 @@ def test_grade_a_sport_priors():
     assert staking.grade_a_prior_pcal('hockey') == 0.72
     assert staking.grade_a_prior_pcal('football') == 0.58
     assert staking.grade_a_prior_pcal('basketball') == 0.64
-    assert staking.grade_a_prior_pcal('volleyball') == 0.67
+    assert staking.grade_a_prior_pcal('volleyball') == 0.69
     assert staking.grade_a_prior_pcal('tennis') is None
     assert staking.grade_a_prior_pcal('rugby') is None
     assert staking.grade_a_prior_pcal(None) is None

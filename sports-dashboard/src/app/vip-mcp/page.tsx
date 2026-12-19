@@ -35,33 +35,33 @@ import * as api from '@/lib/api'
 const VIP_TOOLS = [
   {
     title: 'Live Grade A TOP Slate',
-    name: 'get_vip_grade_a_slate',
-    desc: 'Today & tomorrow unlocked TOP Grade A picks with best odds, Pinnacle quote, floor odds, Quarter-Kelly stake %, CLV %, form, H2H, and availability.',
+    tag: 'TOP Picks',
+    desc: 'Today and tomorrow unlocked Grade A picks with best bookmaker odds, Pinnacle line, minimum playable floor odds, suggested stake %, form, H2H, and lineup status.',
   },
   {
-    title: 'Match Winner Board Search',
-    name: 'search_today_matches',
-    desc: 'Filter the full unlocked daily Match Winner board across 9 sports by grade, sport, odds window, or team name.',
+    title: 'Full Match Winner Board',
+    tag: 'All 9 Sports',
+    desc: 'Search and filter the full daily schedule across 9 sports by grade, sport, odds window, or team name to compare candidates side by side.',
   },
   {
-    title: '360-Degree Match Deep Dive',
-    name: 'get_match_deep_dive',
-    desc: 'One-call dossier combining Match Winner, TOP, Totals/BTTS, and recent form so your AI can cross-check live web news.',
+    title: '360-Degree Match Dossier',
+    tag: 'Match Dossier',
+    desc: 'Complete pre-match breakdown combining Match Winner, TOP Picks, Totals/BTTS, and recent form so your AI can cross-check live web news.',
   },
   {
     title: 'Totals & BTTS Grade A',
-    name: 'get_vip_totals_btts',
-    desc: 'Unlocked Grade A Football O/U, BTTS YES, and Tennis Sets O/U picks with exact bookmaker line, edge %, and 10-match hit coverage.',
+    tag: 'Lines & Totals',
+    desc: 'Unlocked Grade A Football Over/Under, BTTS YES, and Tennis Sets O/U picks with exact bookmaker lines, edge %, and 10-match hit tables.',
   },
   {
     title: 'Smart Money & Consensus',
-    name: 'get_vip_dropping_odds_and_consensus',
-    desc: 'Live 3-hour Smart Money dropping odds (>=10%) plus Fan Favourites consensus overlap to spot sharp steam.',
+    tag: 'Smart Money',
+    desc: 'Live 3-hour sharp dropping odds (>=10%) combined with Fan Favourites consensus overlap to spot real market movement early.',
   },
   {
     title: 'Verified ROI & CLV Guide',
-    name: 'get_verified_roi_guide',
-    desc: 'Aggregated historical ROI, hit rate, and CLV by sport and market so your AI prioritizes the strongest edges.',
+    tag: 'Track Record',
+    desc: 'Verified historical ROI, hit rate, and closing-line value by sport and market so your AI prioritizes the strongest proven edges.',
   },
 ]
 
@@ -341,9 +341,9 @@ export default function VipMcpPage() {
                   &ldquo;Pull today Grade A Hockey picks, check late starting goalie &amp; injury news online, and tell me the strongest play.&rdquo;
                 </div>
 
-                <div className="flex items-center gap-1.5 rounded-md border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-1.5 font-mono text-[10px] text-emerald-300 overflow-x-auto">
-                  <Sparkles className="h-3 w-3 shrink-0" />
-                  <span className="truncate">picklypro-vip -&gt; get_vip_grade_a_slate(sport=&quot;hockey&quot;)</span>
+                <div className="flex items-center gap-1.5 rounded-md border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-1.5 text-[11px] font-medium text-emerald-300">
+                  <Sparkles className="h-3.5 w-3.5 shrink-0" />
+                  <span className="truncate">PicklyPro VIP · Reading today&apos;s Grade A Hockey picks</span>
                 </div>
 
                 <div className="rounded-lg border border-amber-400/30 bg-amber-400/[0.06] p-3 space-y-1.5 text-xs">
@@ -559,25 +559,25 @@ export default function VipMcpPage() {
           </Card>
         )}
 
-        {/* 6 VIP Tools Reference */}
+        {/* 6 VIP Data Feeds Overview */}
         <div className="space-y-3">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <h2 className="text-lg font-bold">Included VIP MCP Tools (6 tools)</h2>
-            <span className="text-xs text-muted-foreground">Read-only · Current slate &amp; verified ROI only</span>
+            <h2 className="text-lg font-bold">What Your AI Assistant Can Analyze</h2>
+            <span className="text-xs text-muted-foreground">6 live PicklyPro data feeds connected to Gemini, Claude &amp; ChatGPT</span>
           </div>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {VIP_TOOLS.map((t) => (
-              <Card key={t.name} className="p-4 space-y-2 border-border/80 bg-card/85 min-w-0">
-                <div className="flex items-start gap-2.5">
-                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-500/15 text-emerald-400">
-                    <Check className="h-3 w-3 stroke-[3]" />
-                  </span>
-                  <div className="min-w-0 space-y-1">
+              <Card key={t.title} className="p-4 space-y-2.5 border-border/80 bg-card/85 min-w-0">
+                <div className="flex items-start justify-between gap-2">
+                  <div className="flex items-start gap-2.5 min-w-0">
+                    <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-500/15 text-emerald-400">
+                      <Check className="h-3 w-3 stroke-[3]" />
+                    </span>
                     <h3 className="text-sm font-bold text-foreground leading-snug">{t.title}</h3>
-                    <code className="inline-block max-w-full break-all rounded bg-muted/60 px-1.5 py-0.5 font-mono text-[10px] text-amber-300/90">
-                      {t.name}
-                    </code>
                   </div>
+                  <Badge variant="outline" className="shrink-0 border-amber-400/35 bg-amber-400/10 text-amber-300 text-[10px] font-semibold">
+                    {t.tag}
+                  </Badge>
                 </div>
                 <p className="text-xs text-muted-foreground leading-relaxed">{t.desc}</p>
               </Card>

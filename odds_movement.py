@@ -554,10 +554,36 @@ def side_of_pick(pick: Any, home: str, away: str) -> Optional[str]:
     return None
 
 
+def _load_top_day(day: str, root: str = ROOT) -> List[Dict[str, Any]]:
+    try:
+        from tools import pro_vault as _pv
+        if _pv.is_vault_active():
+            dec = _pv.read_vault(os.path.join(root, 'results', 'vault', f'top_{day}.enc'))
+            if isinstance(dec, list):
+                return [r for r in dec if isinstance(r, dict) and not r.get('vaultLocked') and r.get('match')]
+    except Exception:
+        pass
+    raw = _read(os.path.join(root, 'results', f'top_{day}.json')) or []
+    return [r for r in raw if isinstance(r, dict) and not r.get('vaultLocked') and r.get('match')]
+
+
+def _load_top_live_day(day: str, root: str = ROOT) -> Dict[str, Any]:
+    try:
+        from tools import pro_vault as _pv
+        if _pv.is_vault_active():
+            dec = _pv.read_vault(os.path.join(root, 'results', 'vault', f'top_live_{day}.enc'))
+            if isinstance(dec, dict):
+                return dec
+    except Exception:
+        pass
+    raw = _read(os.path.join(root, 'results', f'top_live_{day}.json'))
+    return raw if isinstance(raw, dict) else {}
+
+
 def our_picks(day: str, root: str = ROOT) -> List[Dict[str, Any]]:
     """TOP, Fan Favourites and A/B board picks for a day as {sport, home, away, side, team, source}."""
     out: List[Dict[str, Any]] = []
-    for t in _read(os.path.join(root, 'results', f'top_{day}.json')) or []:
+    for t in _load_top_day(day, root):
         h, _, a = (t.get('match') or '').partition(' vs ')
         side = side_of_pick(t.get('pick'), h, a)
         if side:
@@ -633,7 +659,7 @@ def compare_dropping(events: List[Dict[str, Any]], picks: List[Dict[str, Any]]) 
 # wrote, so no extra page loads).
 def _rows_top(day, root):
     out = []
-    for t in _read(os.path.join(root, 'results', f'top_{day}.json')) or []:
+    for t in _load_top_day(day, root):
         if not isinstance(t, dict):
             continue
         h, _, a = (t.get('match') or '').partition(' vs ')
@@ -671,9 +697,8 @@ def _rows_fan(day, root):
 
 def _rows_live(day, root):
     out = []
-    live = _read(os.path.join(root, 'results', f'top_live_{day}.json')) or {}
-    top = {f"{t.get('sport')}|{t.get('match')}": t
-           for t in _read(os.path.join(root, 'results', f'top_{day}.json')) or [] if isinstance(t, dict)}
+    live = _load_top_live_day(day, root)
+    top = {f"{t.get('sport')}|{t.get('match')}": t for t in _load_top_day(day, root)}
     for k, rec in (live.items() if isinstance(live, dict) else ()):
         checks = [c for c in (rec or {}).get('checks') or [] if c.get('best')]
         t = top.get(k)

@@ -352,3 +352,41 @@ def test_adverse_drift_does_not_withdraw_grade_b_or_mild_grade_a(env):
     live = _live(env)
     assert not live['football|Hibernian vs Celtic'].get('withdrawn')
     assert not live['football|X vs Y'].get('withdrawn')
+
+
+def test_vault_picks_decrypted_and_locked_stubs_ignored(env, monkeypatch):
+    from tools import pro_vault
+
+    full_pick = _pick(match='Hibernian vs Celtic', pick='Celtic', odds=1.60, odds2=1.60, floorOdds=1.40, grade='A')
+    stub_pick = {
+        'sport': 'football', 'time': '22:45', 'league': 'Serie A', 'grade': 'A',
+        'kickoffUtc': '2026-10-25T21:45:00Z', 'withdrawn': False, 'vaultLocked': True,
+    }
+    env['write_top'](DAY, [stub_pick])
+
+    # Without PICKLY_DATA_KEY: due() still counts the locked stub, but run() skips it (never writes football|None)
+    monkeypatch.delenv('PICKLY_DATA_KEY', raising=False)
+    assert TL.due(at(50)) == 1
+    assert TL.run(at(50)) == {}
+    assert not (env['dir'] / f'top_live_{DAY}.json').exists()
+
+    # With PICKLY_DATA_KEY: decrypts vault/top_<day>.enc, writes vault/top_live_<day>.enc, hides pending from public json
+    monkeypatch.setenv('PICKLY_DATA_KEY', 'test-vault-secret-key-2026')
+    pro_vault.write_vault(env['dir'] / 'vault' / f'top_{DAY}.enc', [full_pick])
+    env['prices'] = [_prices(best=1.74, quote=1.74)]
+    TL.run(at(50))
+
+    vault_live = pro_vault.read_vault(env['dir'] / 'vault' / f'top_live_{DAY}.enc')
+    assert isinstance(vault_live, dict)
+    assert 'football|Hibernian vs Celtic' in vault_live
+    assert 'football|None' not in vault_live
+    assert vault_live['football|Hibernian vs Celtic']['withdrawn'] is True
+    # Pending match is NOT leaked in public top_live_<day>.json before finalization
+    public_live = _live(env)
+    assert public_live == {}
+
+    # After kickoff finalization, record is persisted in both vault and public top_live_<day>.json
+    TL.run(KO + timedelta(minutes=5))
+    public_after = _live(env)
+    assert 'football|Hibernian vs Celtic' in public_after
+    assert public_after['football|Hibernian vs Celtic']['finalCheckMissed'] is False

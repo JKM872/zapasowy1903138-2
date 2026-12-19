@@ -664,12 +664,18 @@ def load_top(results_dir: str = RESULTS_DIR, store_path: str = STORE_PATH,
             dec = pro_vault.read_vault(v_local, remote_url=v_remote)
             if isinstance(dec, list):
                 raw = dec
+            v_live_local = os.path.join(results_dir, 'vault', f'top_live_{day}.enc')
+            v_live_remote = f'{RAW_BASE}vault/top_live_{day}.enc' if (remote and day in recent) else None
+            dec_live = pro_vault.read_vault(v_live_local, remote_url=v_live_remote)
+            if isinstance(dec_live, dict):
+                live_raw = dec_live
         if remote and day in recent:
             if raw is None:
                 got = _remote_json(f'top_{day}.json')
                 raw = _top_list(got) if got is not _MISS else None
-            got = _remote_json(f'top_live_{day}.json')
-            live_raw = got if isinstance(got, dict) else None
+            if live_raw is None:
+                got = _remote_json(f'top_live_{day}.json')
+                live_raw = got if isinstance(got, dict) else None
         if raw is None and day in day_paths:
             raw = _top_list(_read_json(day_paths[day]))
         if raw is None:

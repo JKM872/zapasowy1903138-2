@@ -68,6 +68,14 @@ MAX_ODDS2 = float(os.getenv('TOP_MAX_ODDS2', '2.20'))
 GRADE_A_MIN_ODDS2 = float(os.getenv('TOP_GRADE_A_MIN_ODDS2', '1.35'))
 # Block publishing a Grade A pick if sharp Pinnacle already drifted strongly against it.
 GRADE_A_MAX_ADVERSE_CLV_PCT = float(os.getenv('TOP_GRADE_A_MAX_ADVERSE_CLV_PCT', '-6.0'))
+# Data-proven Grade A TOP filters: tennis (-9.9% ROI) excluded from Grade A;
+# volleyball away (-37.5% ROI) and basketball away (-38% ROI) blocked while HOME stays (+9.4% / +19.3%).
+GRADE_A_EXCLUDED_SPORTS = {
+    s.strip().lower() for s in os.getenv('TOP_GRADE_A_EXCLUDED_SPORTS', 'tennis').split(',') if s.strip()
+}
+GRADE_A_HOME_ONLY_SPORTS = {
+    s.strip().lower() for s in os.getenv('TOP_GRADE_A_HOME_ONLY_SPORTS', 'volleyball,basketball').split(',') if s.strip()
+}
 # Piłka nożna: Grade A na plusie (+5.4% ROI), Grade B traciło -11.9% (-19.94u).
 FOOTBALL_GRADES = tuple(g.strip().upper() for g in os.getenv('TOP_FOOTBALL_GRADES', 'A').split(',') if g.strip())
 # Backtest 2026-09-12..10-22 (1 714 settled qualified matches, split in halves):
@@ -244,6 +252,11 @@ def _apply_rules(out: Dict[str, Any], m: Dict[str, Any], sport: str, me: str,
     if MAX_ODDS2 > 0 and o2 > MAX_ODDS2:
         return None
     grade = (m.get('predictionGrade') or '').upper()
+    sport_l = str(sport or '').strip().lower()
+    if grade == 'A' and sport_l in GRADE_A_EXCLUDED_SPORTS:
+        return None
+    if grade == 'A' and sport_l in GRADE_A_HOME_ONLY_SPORTS and me != 'home':
+        return None
     if grade == 'A' and GRADE_A_MIN_ODDS2 > 0 and o2 < GRADE_A_MIN_ODDS2:
         return None
     # Learned rules decide only when outputs/top_rules.json says enforcement.enforce
@@ -271,16 +284,23 @@ def _apply_rules(out: Dict[str, Any], m: Dict[str, Any], sport: str, me: str,
 
 
 def _live_withdrawn(day: str) -> set:
-    """Keys withdrawn by the live job (results/top_live_<day>.json); none when missing."""
-    p = os.path.join(ROOT, 'results', f'top_live_{day}.json')
-    if not os.path.exists(p):
-        return set()
-    try:
-        live = json.load(open(p, encoding='utf-8-sig'))
-    except Exception as e:
-        print(f"WARNING top_live_{day}.json unreadable ({type(e).__name__}) – no live withdrawals",
-              file=sys.stderr)
-        return set()
+    """Keys withdrawn by the live job (vault or results/top_live_<day>.json); none when missing."""
+    live = None
+    if pro_vault.is_vault_active():
+        v_path = os.path.join(ROOT, 'results', 'vault', f'top_live_{day}.enc')
+        dec = pro_vault.read_vault(v_path)
+        if isinstance(dec, dict):
+            live = dec
+    if live is None:
+        p = os.path.join(ROOT, 'results', f'top_live_{day}.json')
+        if not os.path.exists(p):
+            return set()
+        try:
+            live = json.load(open(p, encoding='utf-8-sig'))
+        except Exception as e:
+            print(f"WARNING top_live_{day}.json unreadable ({type(e).__name__}) – no live withdrawals",
+                  file=sys.stderr)
+            return set()
     if not isinstance(live, dict):
         return set()
     return {k for k, v in live.items() if isinstance(v, dict) and v.get('withdrawn')}

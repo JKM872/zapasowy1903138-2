@@ -17,7 +17,7 @@ GRADE_A_SPORT_PRIORS: dict[str, float] = {
     'hockey': 0.72,
     'football': 0.58,
     'basketball': 0.64,
-    'volleyball': 0.67,
+    'volleyball': 0.69,
 }
 
 

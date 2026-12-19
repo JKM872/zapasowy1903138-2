@@ -124,10 +124,10 @@ def test_fallback_when_rules_file_removed(tmp_path, monkeypatch):
     r = tp.evaluate(_match(), 'football', DAY)
     assert r['segment'] == 'fallback' and r['floorOdds'] == 1.0 and r['rulesMode'] == 'fallback'
     assert r['pCal'] is None and r['stakePct'] == 1.0
-    # fallback safe gate: tennis below 1.80 excluded, above passes
-    ten = dict(_match(odds={'home': 1.6, 'away': 2.4}), league='ATP Vienna')
+    # fallback safe gate: tennis below 1.80 excluded, Grade B above passes
+    ten = dict(_match(predictionGrade='B', odds={'home': 1.6, 'away': 2.4}), league='ATP Vienna')
     assert tp.evaluate(ten, 'tennis', DAY) is None
-    ten2 = dict(_match(odds={'home': 1.85, 'away': 2.0}), league='ATP Vienna')
+    ten2 = dict(_match(predictionGrade='B', odds={'home': 1.85, 'away': 2.0}), league='ATP Vienna')
     assert tp.evaluate(ten2, 'tennis', DAY)['segment'] == 'fallback'
 
 
@@ -320,11 +320,36 @@ def test_publish_gate_enforces_grade_a_min_odds_and_sharp_drift(monkeypatch, cap
     out_a = tp.publish_gate([dict(hk_a)], DAY)
     assert len(out_a) == 1 and out_a[0]['stakePct'] > 1.0
 
-    # Tennis Grade A stays conservative 1.0% when pCal is None
-    ten_a = tp.evaluate(_match(predictionGrade='A', odds={'home': 1.90, 'away': 1.95}), 'tennis', DAY)
-    assert ten_a is not None
+    # Non-prior sport Grade A (e.g. rugby) stays conservative 1.0% when pCal is None
+    rug_a = tp.evaluate(_match(predictionGrade='A', odds={'home': 1.90, 'away': 1.95}), 'rugby', DAY)
+    assert rug_a is not None
     monkeypatch.setattr(tp.best_price, 'best_price', lambda pick, day=None: {
         'bestOdds': 1.90, 'bestOddsSource': 'pinnacle', 'bestOddsAt': '2026-10-26T10:00:00Z',
         'booksCount': 1, 'quotes': {'pinnacle': 1.90}, 'kickoff': None})
-    out_ten = tp.publish_gate([dict(ten_a)], DAY)
-    assert len(out_ten) == 1 and out_ten[0]['stakePct'] == 1.0
+    out_rug = tp.publish_gate([dict(rug_a)], DAY)
+    assert len(out_rug) == 1 and out_rug[0]['stakePct'] == 1.0
+
+
+def test_grade_a_blocks_tennis_and_away_volleyball_basketball(monkeypatch):
+    monkeypatch.setattr(tp, 'RULES', _rules(RULES['segments'], enforce=False))
+    # Tennis Grade A blocked; Tennis Grade B at >= 1.80 still allowed
+    assert tp.evaluate(_match(predictionGrade='A', odds={'home': 1.90, 'away': 1.95}), 'tennis', DAY) is None
+    assert tp.evaluate(_match(predictionGrade='B', odds={'home': 1.90, 'away': 1.95}), 'tennis', DAY) is not None
+
+    away_kw = dict(
+        scoring={'pick': '2', 'prob': 70},
+        forebet={'prediction': '2', 'homeProb': 30, 'awayProb': 70},
+        odds={'home': 2.40, 'away': 1.65},
+        form={'home': list('LLLDW'), 'away': list('WWWWD'),
+              'homeAtHome': list('LLDLL'), 'awayAtAway': list('WWWDW')},
+    )
+    # Volleyball AWAY Grade A blocked; HOME Grade A allowed; AWAY Grade B allowed
+    assert tp.evaluate(_match(predictionGrade='A', **away_kw), 'volleyball', DAY) is None
+    assert tp.evaluate(_match(predictionGrade='A', odds={'home': 1.65, 'away': 2.40}), 'volleyball', DAY) is not None
+    assert tp.evaluate(_match(predictionGrade='B', **away_kw), 'volleyball', DAY) is not None
+
+    # Basketball AWAY Grade A blocked; HOME Grade A allowed (at >= 1.80 safe gate)
+    bball_away = dict(away_kw, odds={'home': 2.30, 'away': 1.85})
+    assert tp.evaluate(_match(predictionGrade='A', **bball_away), 'basketball', DAY) is None
+    assert tp.evaluate(_match(predictionGrade='A', odds={'home': 1.85, 'away': 2.30}), 'basketball', DAY) is not None
+    assert tp.evaluate(_match(predictionGrade='B', **bball_away), 'basketball', DAY) is not None
