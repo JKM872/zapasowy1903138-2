@@ -1,0 +1,326 @@
+{
+  "date": "2026-12-20",
+  "generated_at": "2026-12-20T15:26:06.911854+00:00",
+  "issues": [
+    {
+      "level": "ALERT",
+      "workflow": "scrape_forebet.yml",
+      "sport": "tennis",
+      "code": "forebet_low",
+      "problem": "Forebet tennis: 6 meczów (min 20)",
+      "meaning": "Listing Forebet prawie pusty — zła data, Cloudflare lub zmiana HTML.",
+      "action": "Sprawdź log forebet_listing / zrzut HTML; uruchom ponownie sport.",
+      "url": "https://github.com/JKM872/zapasowy1903138-2/actions/runs/50601203677/job/156136308746"
+    },
+    {
+      "level": "ALERT",
+      "workflow": "scrape_away.yml",
+      "sport": "football",
+      "code": "fanvote_zero",
+      "problem": "Fan Vote 0/66 meczów",
+      "meaning": "Brak Fan Vote dla całego runu — SofaScore/przekaźnik nie działa.",
+      "action": "Sprawdź limity Apps Script (SOFASCORE_RELAY) i blokadę IP.",
+      "url": "https://github.com/JKM872/zapasowy1903138-2/actions/runs/50624632253/job/156209719528"
+    },
+    {
+      "level": "ALERT",
+      "workflow": "scrape_away.yml",
+      "sport": "hockey",
+      "code": "fanvote_zero",
+      "problem": "Fan Vote 0/61 meczów",
+      "meaning": "Brak Fan Vote dla całego runu — SofaScore/przekaźnik nie działa.",
+      "action": "Sprawdź limity Apps Script (SOFASCORE_RELAY) i blokadę IP.",
+      "url": "https://github.com/JKM872/zapasowy1903138-2/actions/runs/50624632253/job/156209719791"
+    },
+    {
+      "level": "ALERT",
+      "workflow": "oddssafari_dropping.yml",
+      "sport": "",
+      "code": "run_cancelled",
+      "problem": "Run cancelled",
+      "meaning": "Run was cancelled or timed out after running for a while.",
+      "action": "Open the log; raise timeout or fix the hang; re-run.",
+      "url": "https://github.com/JKM872/zapasowy1903138-2/actions/runs/50629406299"
+    },
+    {
+      "level": "ALERT",
+      "workflow": "top_picks.yml",
+      "sport": "",
+      "code": "job_failed",
+      "problem": "Job „top” failure (krok: Availability agent (injuries, suspensions, benched stars))",
+      "meaning": "Job zakończył się błędem — część danych nie powstała.",
+      "action": "Otwórz log joba i napraw przyczynę; ewentualnie re-run.",
+      "url": "https://github.com/JKM872/zapasowy1903138-2/actions/runs/50615236363/job/156180807878"
+    },
+    {
+      "level": "ALERT",
+      "workflow": "daily_digest.yml",
+      "sport": "",
+      "code": "no_run",
+      "problem": "Brak runu mimo harmonogramu",
+      "meaning": "Workflow zaplanowany na dziś, a nie ma żadnego runu.",
+      "action": "Sprawdź, czy workflow nie jest wyłączony; uruchom ręcznie.",
+      "url": ""
+    },
+    {
+      "level": "ALERT",
+      "workflow": "coupons.yml",
+      "sport": "",
+      "code": "no_run",
+      "problem": "Brak runu mimo harmonogramu",
+      "meaning": "Workflow zaplanowany na dziś, a nie ma żadnego runu.",
+      "action": "Sprawdź, czy workflow nie jest wyłączony; uruchom ręcznie.",
+      "url": ""
+    },
+    {
+      "level": "ALERT",
+      "workflow": "outputs",
+      "sport": "",
+      "code": "empty_output",
+      "problem": "Empty matches_2026-12-20_tennis_forebet.json",
+      "meaning": "Output file exists but has no data.",
+      "action": "Check the source site / scraper log for that run; re-run it.",
+      "url": ""
+    }
+  ],
+  "workflows": [
+    {
+      "workflow": "scrape_forebet.yml",
+      "runs_today": 1,
+      "issues": [
+        {
+          "level": "ALERT",
+          "workflow": "scrape_forebet.yml",
+          "sport": "tennis",
+          "code": "forebet_low",
+          "problem": "Forebet tennis: 6 meczów (min 20)",
+          "meaning": "Listing Forebet prawie pusty — zła data, Cloudflare lub zmiana HTML.",
+          "action": "Sprawdź log forebet_listing / zrzut HTML; uruchom ponownie sport.",
+          "url": "https://github.com/JKM872/zapasowy1903138-2/actions/runs/50601203677/job/156136308746"
+        }
+      ],
+      "run": {
+        "databaseId": 50601203677,
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/JKM872/zapasowy1903138-2/actions/runs/50601203677"
+      }
+    },
+    {
+      "workflow": "scrape.yml",
+      "runs_today": 2,
+      "issues": [],
+      "run": {
+        "databaseId": 50633087987,
+        "status": "in_progress",
+        "conclusion": "",
+        "url": "https://github.com/JKM872/zapasowy1903138-2/actions/runs/50633087987"
+      }
+    },
+    {
+      "workflow": "scrape_away.yml",
+      "runs_today": 2,
+      "issues": [
+        {
+          "level": "ALERT",
+          "workflow": "scrape_away.yml",
+          "sport": "football",
+          "code": "fanvote_zero",
+          "problem": "Fan Vote 0/66 meczów",
+          "meaning": "Brak Fan Vote dla całego runu — SofaScore/przekaźnik nie działa.",
+          "action": "Sprawdź limity Apps Script (SOFASCORE_RELAY) i blokadę IP.",
+          "url": "https://github.com/JKM872/zapasowy1903138-2/actions/runs/50624632253/job/156209719528"
+        },
+        {
+          "level": "ALERT",
+          "workflow": "scrape_away.yml",
+          "sport": "hockey",
+          "code": "fanvote_zero",
+          "problem": "Fan Vote 0/61 meczów",
+          "meaning": "Brak Fan Vote dla całego runu — SofaScore/przekaźnik nie działa.",
+          "action": "Sprawdź limity Apps Script (SOFASCORE_RELAY) i blokadę IP.",
+          "url": "https://github.com/JKM872/zapasowy1903138-2/actions/runs/50624632253/job/156209719791"
+        }
+      ],
+      "run": {
+        "databaseId": 50624632253,
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/JKM872/zapasowy1903138-2/actions/runs/50624632253"
+      }
+    },
+    {
+      "workflow": "oddssafari_dropping.yml",
+      "runs_today": 3,
+      "issues": [
+        {
+          "level": "ALERT",
+          "workflow": "oddssafari_dropping.yml",
+          "sport": "",
+          "code": "run_cancelled",
+          "problem": "Run cancelled",
+          "meaning": "Run was cancelled or timed out after running for a while.",
+          "action": "Open the log; raise timeout or fix the hang; re-run.",
+          "url": "https://github.com/JKM872/zapasowy1903138-2/actions/runs/50629406299"
+        }
+      ],
+      "run": {
+        "databaseId": 50629406299,
+        "status": "completed",
+        "conclusion": "cancelled",
+        "url": "https://github.com/JKM872/zapasowy1903138-2/actions/runs/50629406299"
+      }
+    },
+    {
+      "workflow": "top_picks.yml",
+      "runs_today": 2,
+      "issues": [
+        {
+          "level": "ALERT",
+          "workflow": "top_picks.yml",
+          "sport": "",
+          "code": "job_failed",
+          "problem": "Job „top” failure (krok: Availability agent (injuries, suspensions, benched stars))",
+          "meaning": "Job zakończył się błędem — część danych nie powstała.",
+          "action": "Otwórz log joba i napraw przyczynę; ewentualnie re-run.",
+          "url": "https://github.com/JKM872/zapasowy1903138-2/actions/runs/50615236363/job/156180807878"
+        }
+      ],
+      "run": {
+        "databaseId": 50615236363,
+        "status": "completed",
+        "conclusion": "failure",
+        "url": "https://github.com/JKM872/zapasowy1903138-2/actions/runs/50615236363"
+      }
+    },
+    {
+      "workflow": "daily_digest.yml",
+      "runs_today": 0,
+      "issues": [
+        {
+          "level": "ALERT",
+          "workflow": "daily_digest.yml",
+          "sport": "",
+          "code": "no_run",
+          "problem": "Brak runu mimo harmonogramu",
+          "meaning": "Workflow zaplanowany na dziś, a nie ma żadnego runu.",
+          "action": "Sprawdź, czy workflow nie jest wyłączony; uruchom ręcznie.",
+          "url": ""
+        }
+      ]
+    },
+    {
+      "workflow": "fan_favourites.yml",
+      "runs_today": 5,
+      "issues": [],
+      "run": {
+        "databaseId": 50624632279,
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/JKM872/zapasowy1903138-2/actions/runs/50624632279"
+      }
+    },
+    {
+      "workflow": "scrape_table_tennis_aiscore_home.yml",
+      "runs_today": 1,
+      "issues": [],
+      "run": {
+        "databaseId": 50617062446,
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/JKM872/zapasowy1903138-2/actions/runs/50617062446"
+      }
+    },
+    {
+      "workflow": "scrape_table_tennis_aiscore_away.yml",
+      "runs_today": 1,
+      "issues": [],
+      "run": {
+        "databaseId": 50626941539,
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/JKM872/zapasowy1903138-2/actions/runs/50626941539"
+      }
+    },
+    {
+      "workflow": "coupons.yml",
+      "runs_today": 0,
+      "issues": [
+        {
+          "level": "ALERT",
+          "workflow": "coupons.yml",
+          "sport": "",
+          "code": "no_run",
+          "problem": "Brak runu mimo harmonogramu",
+          "meaning": "Workflow zaplanowany na dziś, a nie ma żadnego runu.",
+          "action": "Sprawdź, czy workflow nie jest wyłączony; uruchom ręcznie.",
+          "url": ""
+        }
+      ]
+    },
+    {
+      "workflow": "check_results.yml",
+      "runs_today": 2,
+      "issues": [],
+      "run": {
+        "databaseId": 50621994330,
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/JKM872/zapasowy1903138-2/actions/runs/50621994330"
+      }
+    },
+    {
+      "workflow": "top_live.yml",
+      "runs_today": 5,
+      "issues": [],
+      "run": {
+        "databaseId": 50623343053,
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/JKM872/zapasowy1903138-2/actions/runs/50623343053"
+      }
+    }
+  ],
+  "relays": [
+    {
+      "relay": 1,
+      "status": 200,
+      "exhausted": false,
+      "ok": true
+    },
+    {
+      "relay": 2,
+      "status": 200,
+      "exhausted": false,
+      "ok": true
+    },
+    {
+      "relay": 3,
+      "status": 200,
+      "exhausted": false,
+      "ok": true
+    },
+    {
+      "relay": 4,
+      "status": 200,
+      "exhausted": false,
+      "ok": true
+    },
+    {
+      "relay": 5,
+      "status": 200,
+      "exhausted": false,
+      "ok": true
+    },
+    {
+      "relay": 6,
+      "status": 200,
+      "exhausted": false,
+      "ok": true
+    }
+  ],
+  "counts": {
+    "ALERT": 8,
+    "WARN": 0
+  }
+}
