@@ -425,3 +425,51 @@ def test_send_newsletter_batch_uses_resend_and_never_personal_gmail(monkeypatch)
     assert smtp_called == []
 
 
+def test_send_owner_social_pack_email_supports_multiple_recipients(monkeypatch):
+    import smtplib
+
+    snapshot = {
+        'date': '2026-12-20',
+        'gradeA': {'settled': 200, 'hitRate': 65.0, 'roi': 5.5, 'profitUnits': 11.0, 'avgOdds': 1.65},
+        'gradeB': {'settled': 150, 'hitRate': 55.0, 'roi': -3.0},
+        'recentGradeAWinners': [],
+        'freePicks': [],
+        'lockedGradeAToday': 2,
+        'articles': [],
+    }
+    captured = {}
+
+    class _FakeSMTP:
+        def __init__(self, host, port, timeout=20):
+            captured['host'] = host
+            captured['port'] = port
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+
+        def starttls(self):
+            captured['starttls'] = True
+
+        def login(self, user, password):
+            captured['login'] = user
+
+        def sendmail(self, sender, recipients, message):
+            captured['sender'] = sender
+            captured['recipients'] = recipients
+            captured['message'] = message
+
+    monkeypatch.setattr(smtplib, 'SMTP', _FakeSMTP)
+    monkeypatch.setenv('EMAIL_SENDER', 'sender@example.com')
+    monkeypatch.setenv('EMAIL_PASSWORD', 'app-password')
+    monkeypatch.setenv('EMAIL_RECIPIENT', 'jakubmajka76@gmail.com,jakub.majka.zg@gmail.com')
+
+    assert dgb.send_owner_social_pack_email(snapshot) is True
+    assert captured['sender'] == 'sender@example.com'
+    assert captured['recipients'] == ['jakubmajka76@gmail.com', 'jakub.majka.zg@gmail.com']
+    assert 'To: jakubmajka76@gmail.com, jakub.majka.zg@gmail.com' in captured['message']
+
+
+

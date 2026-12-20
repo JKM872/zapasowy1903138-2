@@ -838,12 +838,17 @@ def send_owner_social_pack_email(
         print('[INFO] Missing EMAIL_SENDER / EMAIL_PASSWORD / EMAIL_RECIPIENT, skipping social pack email.')
         return False
 
+    recipients = [a.strip() for a in recipient.split(',') if a.strip()]
+    if not recipients:
+        print('[INFO] Missing valid recipient addresses in EMAIL_RECIPIENT, skipping social pack email.')
+        return False
+
     subject, body = build_owner_social_pack(snapshot)
     host = _smtp_host_for_sender(sender)
     msg = MIMEMultipart('mixed')
     msg['Subject'] = subject
     msg['From'] = f'PicklyPro Growth <{sender}>'
-    msg['To'] = recipient
+    msg['To'] = ', '.join(recipients)
     msg.attach(MIMEText(body, 'plain', 'utf-8'))
 
     for cp in (card_paths or []):
@@ -858,7 +863,7 @@ def send_owner_social_pack_email(
     with smtplib.SMTP(host, 587, timeout=20) as smtp:
         smtp.starttls()
         smtp.login(sender, password)
-        smtp.sendmail(sender, [recipient], msg.as_string())
+        smtp.sendmail(sender, recipients, msg.as_string())
     return True
 
 

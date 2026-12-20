@@ -1563,10 +1563,15 @@ def send_dropping_odds_email(
     # Send
     smtp_cfg = SMTP_CONFIG.get(provider, SMTP_CONFIG["gmail"])
     
+    recipients = [a.strip() for a in str(to_email or "").split(",") if a.strip()]
+    if not recipients:
+        print("❌ Brak poprawnych adresów odbiorców email")
+        return False
+
     msg = MIMEMultipart("alternative")
     msg["Subject"] = subject
     msg["From"] = from_email
-    msg["To"] = to_email
+    msg["To"] = ", ".join(recipients)
     msg.attach(MIMEText(html, "html", "utf-8"))
     
     try:
@@ -1576,9 +1581,9 @@ def send_dropping_odds_email(
             server.starttls()
             server.ehlo()
         server.login(from_email, password)
-        server.sendmail(from_email, [to_email], msg.as_string())
+        server.sendmail(from_email, recipients, msg.as_string())
         server.quit()
-        print(f"✅ Email wysłany do {to_email}")
+        print(f"✅ Email wysłany do {', '.join(recipients)}")
         print(f"   Temat: {subject}")
         return True
     except Exception as e:

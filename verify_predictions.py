@@ -509,21 +509,26 @@ def main():
                 from email.mime.multipart import MIMEMultipart
                 import smtplib
                 
+                recipients = [a.strip() for a in str(args.to or '').split(',') if a.strip()]
+                if not recipients:
+                    raise ValueError('No valid recipient addresses provided')
+                sender = args.from_email or recipients[0]
+
                 msg = MIMEMultipart('alternative')
                 msg['Subject'] = subject
-                msg['From'] = args.from_email or args.to
-                msg['To'] = args.to
+                msg['From'] = sender
+                msg['To'] = ', '.join(recipients)
                 
                 html_part = MIMEText(html, 'html', 'utf-8')
                 msg.attach(html_part)
                 
                 # Wykryj provider
-                provider = 'gmail' if 'gmail' in (args.from_email or args.to) else 'smtp'
+                provider = 'gmail' if 'gmail' in sender else 'smtp'
                 
                 if provider == 'gmail':
                     smtp_server = smtplib.SMTP_SSL('smtp.gmail.com', 465)
-                    smtp_server.login(args.from_email or args.to, args.password)
-                    smtp_server.sendmail(args.from_email or args.to, args.to, msg.as_string())
+                    smtp_server.login(sender, args.password)
+                    smtp_server.sendmail(sender, recipients, msg.as_string())
                     smtp_server.quit()
                 
                 print("✅ Email wysłany!")
