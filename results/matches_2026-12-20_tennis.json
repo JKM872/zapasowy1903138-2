@@ -355,16 +355,40 @@
         "total": 4,
         "winRate": 100
       },
-      "homeForm": [],
-      "awayForm": [],
+      "homeForm": [
+        "L",
+        "W",
+        "W",
+        "W",
+        "W"
+      ],
+      "awayForm": [
+        "W",
+        "W",
+        "W",
+        "W",
+        "W"
+      ],
       "homeFormHome": [],
       "awayFormAway": [],
       "formAdvantage": false,
       "earlySeason": false,
       "seasonFormConflict": false,
       "form": {
-        "home": [],
-        "away": [],
+        "home": [
+          "L",
+          "W",
+          "W",
+          "W",
+          "W"
+        ],
+        "away": [
+          "W",
+          "W",
+          "W",
+          "W",
+          "W"
+        ],
         "homeAtHome": [],
         "awayAtAway": [],
         "homeClean": null,
@@ -680,9 +704,23 @@
         "away": 2.6,
         "bookmaker": "Pinnacle"
       },
-      "forebet": null,
-      "sofascore": null,
-      "sofascoreFound": null,
+      "forebet": {
+        "prediction": "1",
+        "probability": 56.0,
+        "exactScore": "2-0",
+        "overUnder": null,
+        "btts": null,
+        "homeProb": null,
+        "drawProb": null,
+        "awayProb": null
+      },
+      "sofascore": {
+        "home": 81,
+        "draw": null,
+        "away": 19,
+        "votes": 4428
+      },
+      "sofascoreFound": true,
       "sofascoreSkipReason": null,
       "focusTeam": "home",
       "scoring": {
@@ -717,9 +755,29 @@
       "confidence": 47.0,
       "value_bet": false,
       "dataQuality": 0.71,
-      "availability": null,
-      "explanation": null,
-      "predictionGrade": null
+      "availability": {
+        "home_days_since_last": null,
+        "away_days_since_last": null,
+        "home_matches_last_7d": 0,
+        "away_matches_last_7d": 0,
+        "home_retirement_flag": false,
+        "away_retirement_flag": false,
+        "schedule_density_home": "normal",
+        "schedule_density_away": "normal",
+        "fatigue_risk": "low",
+        "availability_impact": 0.0
+      },
+      "explanation": {
+        "primary_factors": [
+          "Source consensus: strong (3/4)"
+        ],
+        "risk_factors": [],
+        "data_quality_note": "4/4 sources available (quality: 100%)",
+        "availability_note": "",
+        "expected_edge": -4.0,
+        "consensus_note": "strong (3 sources agree)"
+      },
+      "predictionGrade": "B"
     },
     {
       "id": -6864190795161576874,
@@ -5815,7 +5873,7 @@
         "home": 8,
         "draw": 7,
         "away": 85,
-        "votes": 68937
+        "votes": 85635
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
