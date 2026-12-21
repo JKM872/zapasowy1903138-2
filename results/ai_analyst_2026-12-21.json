@@ -1,111 +1,47 @@
 [
  {
-  "key": "hockey|Kokshetau vs Torpedo|Torpedo",
+  "key": "basketball|New Orleans Pelicans vs San Antonio Spurs|San Antonio Spurs",
   "verdict": "OBSERWUJ",
-  "confidence": 2,
-  "reason": "Torpedo dominuje w bezpośrednich starciach, ale ich ostatnie dwa mecze ligowe to spadek formy bez wygranej w 60 minutach.",
-  "risks": [
-   "spadek dyspozycji Torpedo w 2 ostatnich meczach",
-   "Kokshetau potrafi urwać punkty u siebie"
-  ],
-  "match": "Kokshetau vs Torpedo",
-  "pick": "Torpedo",
-  "odds": 1.6,
-  "sport": "hockey",
-  "source": "TOP",
-  "injuryLine": ""
- },
- {
-  "key": "hockey|Aktobe vs Almaty|Almaty",
-  "verdict": "OBSERWUJ",
-  "confidence": 2,
-  "reason": "Almaty jest w znakomitej dyspozycji, jednak wczorajszy bezpośredni mecz z Aktobe zakończył się remisem w regulaminowym czasie (2:3 po dogrywce).",
-  "risks": [
-   "mecz dzień po dniu z tym samym rywalem",
-   "ryzyko ponownej dogrywki przy kursie 3-drogowym"
-  ],
-  "match": "Aktobe vs Almaty",
-  "pick": "Almaty",
-  "odds": 1.5,
-  "sport": "hockey",
-  "source": "TOP",
-  "injuryLine": ""
- },
- {
-  "key": "hockey|Vaasan Sport vs Tappara|Tappara",
-  "verdict": "GRAJ",
-  "confidence": 3,
-  "reason": "Tappara prezentuje wyborną formę (4 wygrane w 5 meczach), a kurs 1.90 przeciwko przeciętnemu Sport daje wysokie value.",
-  "risks": [
-   "porażka w ostatnim bezpośrednim meczu w listopadzie",
-   "Sport u siebie często doprowadza do dogrywek"
-  ],
-  "decisionManager": {
-   "source": "gemini-decision-1",
-   "approveProb": 0.427,
-   "action": "PUBLISH_STANDARD",
-   "trapRisk": "medium",
-   "editorialScore": 0.413,
-   "confidence": 0.433
-  },
-  "match": "Vaasan Sport vs Tappara",
-  "pick": "Tappara",
-  "odds": 1.9,
-  "sport": "hockey",
-  "source": "TOP",
-  "injuryLine": ""
- },
- {
-  "key": "volleyball|Noujoum Jounieh vs Bouchrieh|Bouchrieh",
-  "verdict": "GRAJ",
   "confidence": 4,
-  "reason": "Bouchrieh historycznie dominuje nad rywalem (bilans 5-0) i dysponuje znacznie równiejszym składem w lidze libańskiej.",
+  "reason": "San Antonio Spurs prezentuje solidną formę wyjazdową i wyraźnie dominuje w historii bezpośrednich pojedynków (4 wygrane z 5). New Orleans Pelicans radzi sobie słabo u siebie, a liczne absencje dodatkowo osłabiają ich potencjał.",
   "risks": [
-   "Noujoum wygrało dwa ostatnie mecze u siebie",
-   "brak wsparcia fanvote/statystyk zaawansowanych"
+   "Spurs grają bez kilku graczy, co może wpłynąć na głębię składu",
+   "Seria porażek gospodarzy może zmobilizować ich do niespodzianki",
+   "Decision Manager: high trap risk"
   ],
   "decisionManager": {
    "source": "gemini-decision-1",
-   "approveProb": 0.333,
-   "action": "PUBLISH_STANDARD",
+   "approveProb": 0.266,
+   "action": "SKIP_TRAP",
    "trapRisk": "medium",
-   "editorialScore": 0.094,
-   "confidence": 0.392
+   "editorialScore": 0.336,
+   "confidence": 0.403
   },
-  "match": "Noujoum Jounieh vs Bouchrieh",
-  "pick": "Bouchrieh",
-  "odds": 1.6,
-  "sport": "volleyball",
-  "source": "TOP",
-  "injuryLine": ""
- },
- {
-  "key": "hockey|Toronto Maple Leafs vs Washington Capitals|Washington Capitals",
-  "verdict": "OBSERWUJ",
-  "confidence": 2,
-  "reason": "Toronto przeżywa ogromny kryzys, a Capitals wygrali 5 ostatnich meczów H2H, jednak goście notują serię 2 bolesnych porażek z rzędu.",
-  "risks": [
-   "Capitals po 2 wysokich porażkach z rzędu",
-   "brak stabilności w bramce gości",
-   "nieprzewidywalność ligi NHL"
-  ],
-  "match": "Toronto Maple Leafs vs Washington Capitals",
-  "pick": "Washington Capitals",
-  "odds": 2.15,
-  "sport": "hockey",
-  "source": "TOP",
-  "injuryLine": ""
+  "match": "New Orleans Pelicans vs San Antonio Spurs",
+  "pick": "San Antonio Spurs",
+  "odds": 1.25,
+  "sport": "basketball",
+  "source": "Sports",
+  "injuryLine": "🩺 Absencje: New Orleans Pelicans: B. Mathurin (kontuzja), K. Matković (kontuzja), T. Watford (kontuzja), A. Johnson (wątpliwy); San Antonio Spurs: D. Fox (kontuzja), J. Quaintance (kontuzja), K. Johnson (kontuzja), T. Harris (kontuzja)"
  },
  {
   "key": "basketball|Nebraska O. vs Kent State|Kent State",
-  "verdict": "ODPUŚĆ",
-  "confidence": 1,
-  "reason": "Kurs 1.20 na mecz wyjazdowy w NCAA generuje ujemną wartość oczekiwaną i jest nieopłacalny do grania solo.",
+  "verdict": "OBSERWUJ",
+  "confidence": 4,
+  "reason": "Kent State prezentuje znacznie lepszą formę na wyjazdach w porównaniu do słabej postawy Nebraska O. na własnym parkiecie. Dodatkowo przemawia za nimi wygrany bezpośredni pojedynek.",
   "risks": [
-   "skrajnie niski kurs",
-   "ujemne EV",
-   "specyfika parkietów uniwersyteckich"
+   "Mecz wyjazdowy zawsze niesie ze sobą element ryzyka",
+   "Niski kurs może nie w pełni rekompensować ryzyko potknięcia",
+   "Decision Manager: high trap risk"
   ],
+  "decisionManager": {
+   "source": "gemini-decision-1",
+   "approveProb": 0.247,
+   "action": "SKIP_TRAP",
+   "trapRisk": "medium",
+   "editorialScore": 0.151,
+   "confidence": 0.559
+  },
   "match": "Nebraska O. vs Kent State",
   "pick": "Kent State",
   "odds": 1.2,
@@ -117,17 +53,18 @@
   "key": "basketball|Boise State vs Santa Clara|Boise State",
   "verdict": "GRAJ",
   "confidence": 4,
-  "reason": "Boise State jest bezbłędne we własnej hali (bilans 5-0), podczas gdy Santa Clara regularnie przegrywa w delegacjach.",
+  "reason": "Boise State jest niezwykle silne na własnym parkiecie, gdzie wygrało wszystkie z ostatnich pięciu spotkań. Forma rywali na wyjazdach pozostawia wiele do życzenia.",
   "risks": [
-   "zmienna skuteczność rzutowa na obwodzie w NCAA"
+   "Dane H2H są dość przestarzałe",
+   "Santa Clara potrafi czasami zaskoczyć poza domem"
   ],
   "decisionManager": {
    "source": "gemini-decision-1",
-   "approveProb": 0.773,
+   "approveProb": 0.758,
    "action": "PUBLISH_STANDARD",
    "trapRisk": "medium",
-   "editorialScore": 0.228,
-   "confidence": 0.514
+   "editorialScore": 0.261,
+   "confidence": 0.472
   },
   "match": "Boise State vs Santa Clara",
   "pick": "Boise State",
@@ -137,14 +74,64 @@
   "injuryLine": ""
  },
  {
-  "key": "basketball|Boston Celtics vs Detroit Pistons|Boston Celtics",
+  "key": "basketball|Iowa Hawkeyes K vs Northern Illinois K|Iowa Hawkeyes K",
   "verdict": "ODPUŚĆ",
-  "confidence": 2,
-  "reason": "Kurs 1.30 nie rekompensuje ryzyka w meczu back-to-back przeciwko Detroit, z którym wczoraj Celtics wygrali zaledwie 3 punktami.",
+  "confidence": 1,
+  "reason": "Kurs na gospodynie jest marginalny (1.01), co całkowicie uniemożliwia opłacalną grę na ten typ. Brak jakiejkolwiek wartości w ofercie bukmacherskiej.",
   "risks": [
-   "mecz dzień po dniu zacięty do ostatnich sekund",
-   "niski kurs i ujemne EV"
+   "Niewspółmiernie niski kurs do ryzyka jakiejkolwiek niespodzianki",
+   "Brak value betu"
   ],
+  "match": "Iowa Hawkeyes K vs Northern Illinois K",
+  "pick": "Iowa Hawkeyes K",
+  "odds": 1.01,
+  "sport": "basketball",
+  "source": "Sports",
+  "injuryLine": ""
+ },
+ {
+  "key": "basketball|USC Trojans K vs Duke K|USC Trojans K",
+  "verdict": "OBSERWUJ",
+  "confidence": 4,
+  "reason": "USC Trojans K są w znakomitej dyspozycji i wygrały komplet ostatnich meczów u siebie. Dominują również w bezpośredniej rywalizacji z Duke K.",
+  "risks": [
+   "Duke K potrafi czasem powalczyć na wyjazdach",
+   "Presja faworyta po stronie gospodarzy",
+   "Decision Manager: high trap risk"
+  ],
+  "decisionManager": {
+   "source": "gemini-decision-1",
+   "approveProb": 0.341,
+   "action": "SKIP_TRAP",
+   "trapRisk": "medium",
+   "editorialScore": 0.357,
+   "confidence": 0.408
+  },
+  "match": "USC Trojans K vs Duke K",
+  "pick": "USC Trojans K",
+  "odds": 1.45,
+  "sport": "basketball",
+  "source": "Sports",
+  "injuryLine": ""
+ },
+ {
+  "key": "basketball|Boston Celtics vs Detroit Pistons|Boston Celtics",
+  "verdict": "OBSERWUJ",
+  "confidence": 4,
+  "reason": "Boston Celtics grają u siebie perfekcyjnie, notując serię pięciu zwycięstw. Detroit Pistons są mocno osłabieni brakiem kluczowych graczy, w tym Cunninghama.",
+  "risks": [
+   "Pistons wygrali ostatni bezpośredni mecz",
+   "Wysokie tempo i zmęczenie w lidze NBA",
+   "Decision Manager: high trap risk"
+  ],
+  "decisionManager": {
+   "source": "gemini-decision-1",
+   "approveProb": 0.264,
+   "action": "SKIP_TRAP",
+   "trapRisk": "medium",
+   "editorialScore": 0.428,
+   "confidence": 0.432
+  },
   "match": "Boston Celtics vs Detroit Pistons",
   "pick": "Boston Celtics",
   "odds": 1.3,
@@ -156,17 +143,18 @@
   "key": "basketball|USC Trojans W vs Duke W|USC Trojans W",
   "verdict": "GRAJ",
   "confidence": 4,
-  "reason": "USC notuje serię pięciu zwycięstw i dominuje u siebie, podczas gdy koszykarki Duke borykają się z serią porażek.",
+  "reason": "USC Trojans W potwierdzają świetną formę domową i niedawną wygraną w bezpośrednim starciu z Duke W. Forebet oraz wysokie poparcie kibiców potwierdzają ich dominację.",
   "risks": [
-   "Duke potrafi postawić twarde warunki w defensywie"
+   "Możliwe rozprężenie po niedawnym bezpośrednim meczu",
+   "Potencjał rewanżowy rywalek"
   ],
   "decisionManager": {
    "source": "gemini-decision-1",
-   "approveProb": 0.826,
-   "action": "PUBLISH_STANDARD",
+   "approveProb": 0.808,
+   "action": "PUBLISH_STRONG",
    "trapRisk": "medium",
-   "editorialScore": 0.191,
-   "confidence": 0.456
+   "editorialScore": 0.243,
+   "confidence": 0.448
   },
   "match": "USC Trojans W vs Duke W",
   "pick": "USC Trojans W",
@@ -176,36 +164,157 @@
   "injuryLine": ""
  },
  {
+  "key": "basketball|Esteghlal BC vs Mahgol Alborz|Esteghlal BC",
+  "verdict": "OBSERWUJ",
+  "confidence": 2,
+  "reason": "Mecz nie posiada oficjalnych kursów bukmacherskich, co utrudnia wycenę ryzyka. Mimo korzystnego H2H i dobrej formy gospodarzy, brak kursów wyklucza zakład.",
+  "risks": [
+   "Brak wystarczających danych rynkowych i kursów",
+   "Niestabilna forma gospodarzy w ostatnich spotkaniach"
+  ],
+  "match": "Esteghlal BC vs Mahgol Alborz",
+  "pick": "Esteghlal BC",
+  "odds": 1.28,
+  "sport": "basketball",
+  "source": "Sports",
+  "injuryLine": ""
+ },
+ {
   "key": "basketball|Zhejiang Chouzhou vs Shanxi Zhongyu|Zhejiang Chouzhou",
   "verdict": "GRAJ",
-  "confidence": 4,
-  "reason": "Zhejiang imponuje perfekcyjną formą 5-0 zarówno ogółem, jak i u siebie, a kurs 1.65 przeciwko nierównemu Shanxi ma świetne value.",
+  "confidence": 5,
+  "reason": "Zhejiang Chouzhou imponuje formą na własnym parkiecie z kompletem zwycięstw i wysokim wskaźnikiem prawdopodobieństwa według modeli. Mają też korzystny bilans H2H.",
   "risks": [
-   "ofensywny potencjał Shanxi przy dobrym dniu rzutowym"
+   "Shanxi Zhongyu potrafi zagrać dobre mecze na wyjeździe",
+   "Wysokie oczekiwania wobec faworyta"
   ],
   "decisionManager": {
    "source": "gemini-decision-1",
-   "approveProb": 0.894,
+   "approveProb": 0.881,
    "action": "PUBLISH_STRONG",
    "trapRisk": "medium",
-   "editorialScore": 0.385,
-   "confidence": 0.563
+   "editorialScore": 0.224,
+   "confidence": 0.636
   },
   "match": "Zhejiang Chouzhou vs Shanxi Zhongyu",
   "pick": "Zhejiang Chouzhou",
-  "odds": 1.65,
+  "odds": 1.68,
   "sport": "basketball",
-  "source": "Forebet",
+  "source": "Sports",
+  "injuryLine": ""
+ },
+ {
+  "key": "basketball|Kalleh vs Golnoor Isfahan|Kalleh",
+  "verdict": "OBSERWUJ",
+  "confidence": 2,
+  "reason": "Spotkanie nie ma wystawionych kursów bukmacherskich, co uniemożliwia dokładną kalkulację wartości zakładu. Statystyki i H2H są jednak miażdżące na korzyść Kalleh.",
+  "risks": [
+   "Brak kursów bukmacherskich",
+   "Potencjalna niska płynność rynkowa"
+  ],
+  "match": "Kalleh vs Golnoor Isfahan",
+  "pick": "Kalleh",
+  "odds": 1.18,
+  "sport": "basketball",
+  "source": "Sports",
+  "injuryLine": ""
+ },
+ {
+  "key": "hockey|Aktobe vs Almaty|Almaty",
+  "verdict": "GRAJ",
+  "confidence": 4,
+  "reason": "Almaty znajduje się w znakomitej dyspozycji wyjazdowej, a ostatnie bezpośrednie starcie zakończyło się ich zwycięstwem. Gospodarze z Aktobe grają w kratkę.",
+  "risks": [
+   "Hokej bywa niezwykle nieprzewidywalny w końcówkach",
+   "Aktobe gra u siebie i może szukać rewanżu"
+  ],
+  "decisionManager": {
+   "source": "gemini-decision-1",
+   "approveProb": 0.733,
+   "action": "PUBLISH_STANDARD",
+   "trapRisk": "medium",
+   "editorialScore": 0.143,
+   "confidence": 0.512
+  },
+  "match": "Aktobe vs Almaty",
+  "pick": "Almaty",
+  "odds": 1.5,
+  "sport": "hockey",
+  "source": "Sports",
+  "injuryLine": ""
+ },
+ {
+  "key": "basketball|Michigan Wolverines K vs Detroit Titans K|Michigan Wolverines K",
+  "verdict": "ODPUŚĆ",
+  "confidence": 1,
+  "reason": "Kurs na gospodynie wynosi zaledwie 1.001, co czyni ten zakład całkowicie nieopłacalnym i bezwartościowym pod kątem inwestycyjnym.",
+  "risks": [
+   "Brak jakiegokolwiek zysku przy wygranej",
+   "Minimalne ryzyko sensacji przyniesie gigantyczną stratę"
+  ],
+  "match": "Michigan Wolverines K vs Detroit Titans K",
+  "pick": "Michigan Wolverines K",
+  "odds": 1.001,
+  "sport": "basketball",
+  "source": "Sports",
+  "injuryLine": ""
+ },
+ {
+  "key": "basketball|Virginia Tech K vs Radford K|Virginia Tech K",
+  "verdict": "ODPUŚĆ",
+  "confidence": 1,
+  "reason": "Symboliczny kurs 1.01 nie oferuje żadnej wartości i nie ma uzasadnienia ekonomicznego w zakładach bukmacherskich.",
+  "risks": [
+   "Zerowy zwrot z inwestycji przy dużym zaangażowaniu kapitału",
+   "Ryzyko niespodzianki niewspółmiernie wysokie do kursu"
+  ],
+  "match": "Virginia Tech K vs Radford K",
+  "pick": "Virginia Tech K",
+  "odds": 1.01,
+  "sport": "basketball",
+  "source": "Sports",
+  "injuryLine": ""
+ },
+ {
+  "key": "basketball|Miami vs USC Upstate|Miami",
+  "verdict": "ODPUŚĆ",
+  "confidence": 1,
+  "reason": "Kurs 1.001 uniemożliwia jakąkolwiek racjonalną grę ze względu na brak opłacalności.",
+  "risks": [
+   "Brak value betu",
+   "Ryzyko sensacyjnego wyniku"
+  ],
+  "match": "Miami vs USC Upstate",
+  "pick": "Miami",
+  "odds": 1.001,
+  "sport": "basketball",
+  "source": "Sports",
+  "injuryLine": ""
+ },
+ {
+  "key": "basketball|Vanderbilt K vs Tennessee State K|Vanderbilt K",
+  "verdict": "ODPUŚĆ",
+  "confidence": 1,
+  "reason": "Kurs 1.001 całkowicie dyskwalifikuje ten zakład z perspektywy analitycznej.",
+  "risks": [
+   "Brak jakiejkolwiek opłacalności",
+   "Koszty transakcyjne przewyższają potencjalny zysk"
+  ],
+  "match": "Vanderbilt K vs Tennessee State K",
+  "pick": "Vanderbilt K",
+  "odds": 1.001,
+  "sport": "basketball",
+  "source": "Sports",
   "injuryLine": ""
  },
  {
   "key": "football|Rio Ave vs Benfica|Benfica",
   "verdict": "ODPUŚĆ",
-  "confidence": 1,
-  "reason": "Kurs 1.11 na wyjeździe w piłce nożnej jest całkowicie nieopłacalny matematycznie w zakładach pojedynczych.",
+  "confidence": 2,
+  "reason": "Mimo ogromnej różnicy klas i formy na korzyść Benfici, kurs 1.11 na wyjeździe w pucharze/lidze jest zbyt niski. Występuje tu ryzyko rotacji składu przez faworyta.",
   "risks": [
-   "kurs poniżej jakiegokolwiek progu opłacalności",
-   "absencja Leandro Barreiro"
+   "Niski kurs przy meczu wyjazdowym",
+   "Pucharowa specyfika i potencjalne oszczędzanie sił przez Benficę"
   ],
   "match": "Rio Ave vs Benfica",
   "pick": "Benfica",
@@ -213,5 +322,199 @@
   "sport": "football",
   "source": "Sports",
   "injuryLine": "🩺 Absencje: Rio Ave: M. Vrousai* (kontuzja); Benfica: L. Barreiro* (kontuzja)"
+ },
+ {
+  "key": "handball|Sporting vs Maritimo|Sporting",
+  "verdict": "ODPUŚĆ",
+  "confidence": 1,
+  "reason": "Kurs 1.01 nie zapewnia żadnej wartości, mimo że Sporting jest zdecydowanym faworytem spotkania.",
+  "risks": [
+   "Brak opłacalności kursowej",
+   "Możliwość rotacji w składzie gospodarzy"
+  ],
+  "match": "Sporting vs Maritimo",
+  "pick": "Sporting",
+  "odds": 1.01,
+  "sport": "handball",
+  "source": "Sports",
+  "injuryLine": ""
+ },
+ {
+  "key": "hockey|Toronto Maple Leafs vs Washington Capitals|Washington Capitals",
+  "verdict": "GRAJ",
+  "confidence": 4,
+  "reason": "Washington Capitals są w świetnej formie wyjazdowej (seria zwycięstw) i mają znakomity bilans bezpośrednich pojedynków z Toronto Maple Leafs. Gospodarze z kolei wyraźnie zawodzą w ostatnich meczach.",
+  "risks": [
+   "Maple Leafs grają u siebie i desperacko potrzebują przełamania",
+   "Specyfika ligi NHL i wysoka zmienność formy"
+  ],
+  "decisionManager": {
+   "source": "gemini-decision-1",
+   "approveProb": 0.796,
+   "action": "PUBLISH_STRONG",
+   "trapRisk": "medium",
+   "editorialScore": 0.661,
+   "confidence": 0.503
+  },
+  "match": "Toronto Maple Leafs vs Washington Capitals",
+  "pick": "Washington Capitals",
+  "odds": 2.15,
+  "sport": "hockey",
+  "source": "Forebet",
+  "injuryLine": ""
+ },
+ {
+  "key": "volleyball|Praia Clube vs Montes Claros|Praia Clube",
+  "verdict": "ODPUŚĆ",
+  "confidence": 2,
+  "reason": "Kurs 1.08 jest zbyt niski, by w pełni zrekompensować ryzyko w siatkówce, mimo że gospodarze są wyraźnym faworytem.",
+  "risks": [
+   "Niski kurs przy potencjalnych przestojach w setach",
+   "Brak pełnych danych sezonowych w zestawieniu"
+  ],
+  "match": "Praia Clube vs Montes Claros",
+  "pick": "Praia Clube",
+  "odds": 1.08,
+  "sport": "volleyball",
+  "source": "Sports",
+  "injuryLine": ""
+ },
+ {
+  "key": "basketball|Vanderbilt vs Wisc. Milwaukee|Vanderbilt",
+  "verdict": "ODPUŚĆ",
+  "confidence": 1,
+  "reason": "Brak kursów bukmacherskich oraz niezwykle niski profil spotkania sprawiają, że typowanie jest nieopłacalne, pomimo dominacji gospodarzy w H2H.",
+  "risks": [
+   "Brak oficjalnych kursów",
+   "Niski poziom, trudny do precyzyjnej wyceny"
+  ],
+  "match": "Vanderbilt vs Wisc. Milwaukee",
+  "pick": "Vanderbilt",
+  "odds": 1.001,
+  "sport": "basketball",
+  "source": "Sports",
+  "injuryLine": ""
+ },
+ {
+  "key": "basketball|Caxias do Sul vs Mogi|Mogi",
+  "verdict": "ODPUŚĆ",
+  "confidence": 2,
+  "reason": "Kurs 1.05 na wyjeździe jest zbyt niski, aby uznać go za atrakcyjny zakład, mimo przewagi Mogi w formie wyjazdowej.",
+  "risks": [
+   "Niski kurs bukmacherski",
+   "Brak pełnych statystyk bezpośrednich"
+  ],
+  "match": "Caxias do Sul vs Mogi",
+  "pick": "Mogi",
+  "odds": 1.05,
+  "sport": "basketball",
+  "source": "Sports",
+  "injuryLine": ""
+ },
+ {
+  "key": "basketball|Paulistano vs Minas|Minas",
+  "verdict": "OBSERWUJ",
+  "confidence": 3,
+  "reason": "Minas prezentuje dobrą formę na wyjazdach i jest wyceniane przez bukmacherów na kurs 1.25, co daje rozsądną wartość przy przewadze w obecnej dyspozycji nad Paulistano.",
+  "risks": [
+   "H2H historycznie przemawia delikatnie na korzyść gospodarzy",
+   "Minas gra na wielu frontach, co może powodować zmęczenie",
+   "Decision Manager: high trap risk"
+  ],
+  "decisionManager": {
+   "source": "gemini-decision-1",
+   "approveProb": 0.188,
+   "action": "SKIP_TRAP",
+   "trapRisk": "medium",
+   "editorialScore": 0.114,
+   "confidence": 0.567
+  },
+  "match": "Paulistano vs Minas",
+  "pick": "Minas",
+  "odds": 1.25,
+  "sport": "basketball",
+  "source": "Sports",
+  "injuryLine": ""
+ },
+ {
+  "key": "basketball|Corinthians Paulista vs Cruzeiro|Corinthians Paulista",
+  "verdict": "GRAJ",
+  "confidence": 4,
+  "reason": "Corinthians Paulista gra znakomicie u siebie i wygrało komplet ostatnich spotkań, a także dominuje w historii bezpośrednich pojedynków z Cruzeiro.",
+  "risks": [
+   "Cruzeiro potrafi sprawić niespodziankę na wyjeździe",
+   "Kurs 1.60 wymaga pełnej koncentracji gospodarzy do ostatnich sekund"
+  ],
+  "decisionManager": {
+   "source": "gemini-decision-1",
+   "approveProb": 0.549,
+   "action": "PUBLISH_STANDARD",
+   "trapRisk": "medium",
+   "editorialScore": 0.209,
+   "confidence": 0.481
+  },
+  "match": "Corinthians Paulista vs Cruzeiro",
+  "pick": "Corinthians Paulista",
+  "odds": 1.6,
+  "sport": "basketball",
+  "source": "Sports",
+  "injuryLine": ""
+ },
+ {
+  "key": "hockey|None|None",
+  "verdict": "ODPUŚĆ",
+  "confidence": 1,
+  "reason": "Brak szczegółowych danych analitycznych i statystycznych dla tego spotkania hokejowego.",
+  "risks": [
+   "Brak danych o formie",
+   "Nieznane składy i absencje"
+  ],
+  "match": null,
+  "pick": null,
+  "odds": null,
+  "sport": "hockey",
+  "source": "TOP",
+  "injuryLine": ""
+ },
+ {
+  "key": "volleyball|None|None",
+  "verdict": "ODPUŚĆ",
+  "confidence": 1,
+  "reason": "Brak danych meczowych oraz statystyk drużyn siatkarskich uniemożliwia rzetelną ocenę typu.",
+  "risks": [
+   "Brak danych",
+   "Wysoka niepewność rynkowa"
+  ],
+  "match": null,
+  "pick": null,
+  "odds": null,
+  "sport": "volleyball",
+  "source": "TOP",
+  "injuryLine": ""
+ },
+ {
+  "key": "basketball|Leones Quilpue vs Valdivia|Leones Quilpue",
+  "verdict": "OBSERWUJ",
+  "confidence": 3,
+  "reason": "Leones Quilpue imponuje bezbłędną formą we własnej hali (5 zwycięstw z rzędu) oraz ma korzystny bilans H2H. Forebet (66%) i kibice (86%) mocno stawiają na gospodarzy.",
+  "risks": [
+   "Ujemne EV według modelu sugeruje delikatne przepłacenie kursu",
+   "Valdivia wygrała trzy ostatnie mecze na wyjeździe",
+   "Decision Manager: high trap risk"
+  ],
+  "decisionManager": {
+   "source": "gemini-decision-1",
+   "approveProb": 0.316,
+   "action": "SKIP_TRAP",
+   "trapRisk": "medium",
+   "editorialScore": 0.159,
+   "confidence": 0.444
+  },
+  "match": "Leones Quilpue vs Valdivia",
+  "pick": "Leones Quilpue",
+  "odds": 1.68,
+  "sport": "basketball",
+  "source": "Sports",
+  "injuryLine": ""
  }
 ]
