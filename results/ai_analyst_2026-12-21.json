@@ -1,0 +1,217 @@
+[
+ {
+  "key": "hockey|Kokshetau vs Torpedo|Torpedo",
+  "verdict": "OBSERWUJ",
+  "confidence": 2,
+  "reason": "Torpedo dominuje w bezpośrednich starciach, ale ich ostatnie dwa mecze ligowe to spadek formy bez wygranej w 60 minutach.",
+  "risks": [
+   "spadek dyspozycji Torpedo w 2 ostatnich meczach",
+   "Kokshetau potrafi urwać punkty u siebie"
+  ],
+  "match": "Kokshetau vs Torpedo",
+  "pick": "Torpedo",
+  "odds": 1.6,
+  "sport": "hockey",
+  "source": "TOP",
+  "injuryLine": ""
+ },
+ {
+  "key": "hockey|Aktobe vs Almaty|Almaty",
+  "verdict": "OBSERWUJ",
+  "confidence": 2,
+  "reason": "Almaty jest w znakomitej dyspozycji, jednak wczorajszy bezpośredni mecz z Aktobe zakończył się remisem w regulaminowym czasie (2:3 po dogrywce).",
+  "risks": [
+   "mecz dzień po dniu z tym samym rywalem",
+   "ryzyko ponownej dogrywki przy kursie 3-drogowym"
+  ],
+  "match": "Aktobe vs Almaty",
+  "pick": "Almaty",
+  "odds": 1.5,
+  "sport": "hockey",
+  "source": "TOP",
+  "injuryLine": ""
+ },
+ {
+  "key": "hockey|Vaasan Sport vs Tappara|Tappara",
+  "verdict": "GRAJ",
+  "confidence": 3,
+  "reason": "Tappara prezentuje wyborną formę (4 wygrane w 5 meczach), a kurs 1.90 przeciwko przeciętnemu Sport daje wysokie value.",
+  "risks": [
+   "porażka w ostatnim bezpośrednim meczu w listopadzie",
+   "Sport u siebie często doprowadza do dogrywek"
+  ],
+  "decisionManager": {
+   "source": "gemini-decision-1",
+   "approveProb": 0.427,
+   "action": "PUBLISH_STANDARD",
+   "trapRisk": "medium",
+   "editorialScore": 0.413,
+   "confidence": 0.433
+  },
+  "match": "Vaasan Sport vs Tappara",
+  "pick": "Tappara",
+  "odds": 1.9,
+  "sport": "hockey",
+  "source": "TOP",
+  "injuryLine": ""
+ },
+ {
+  "key": "volleyball|Noujoum Jounieh vs Bouchrieh|Bouchrieh",
+  "verdict": "GRAJ",
+  "confidence": 4,
+  "reason": "Bouchrieh historycznie dominuje nad rywalem (bilans 5-0) i dysponuje znacznie równiejszym składem w lidze libańskiej.",
+  "risks": [
+   "Noujoum wygrało dwa ostatnie mecze u siebie",
+   "brak wsparcia fanvote/statystyk zaawansowanych"
+  ],
+  "decisionManager": {
+   "source": "gemini-decision-1",
+   "approveProb": 0.333,
+   "action": "PUBLISH_STANDARD",
+   "trapRisk": "medium",
+   "editorialScore": 0.094,
+   "confidence": 0.392
+  },
+  "match": "Noujoum Jounieh vs Bouchrieh",
+  "pick": "Bouchrieh",
+  "odds": 1.6,
+  "sport": "volleyball",
+  "source": "TOP",
+  "injuryLine": ""
+ },
+ {
+  "key": "hockey|Toronto Maple Leafs vs Washington Capitals|Washington Capitals",
+  "verdict": "OBSERWUJ",
+  "confidence": 2,
+  "reason": "Toronto przeżywa ogromny kryzys, a Capitals wygrali 5 ostatnich meczów H2H, jednak goście notują serię 2 bolesnych porażek z rzędu.",
+  "risks": [
+   "Capitals po 2 wysokich porażkach z rzędu",
+   "brak stabilności w bramce gości",
+   "nieprzewidywalność ligi NHL"
+  ],
+  "match": "Toronto Maple Leafs vs Washington Capitals",
+  "pick": "Washington Capitals",
+  "odds": 2.15,
+  "sport": "hockey",
+  "source": "TOP",
+  "injuryLine": ""
+ },
+ {
+  "key": "basketball|Nebraska O. vs Kent State|Kent State",
+  "verdict": "ODPUŚĆ",
+  "confidence": 1,
+  "reason": "Kurs 1.20 na mecz wyjazdowy w NCAA generuje ujemną wartość oczekiwaną i jest nieopłacalny do grania solo.",
+  "risks": [
+   "skrajnie niski kurs",
+   "ujemne EV",
+   "specyfika parkietów uniwersyteckich"
+  ],
+  "match": "Nebraska O. vs Kent State",
+  "pick": "Kent State",
+  "odds": 1.2,
+  "sport": "basketball",
+  "source": "Sports",
+  "injuryLine": ""
+ },
+ {
+  "key": "basketball|Boise State vs Santa Clara|Boise State",
+  "verdict": "GRAJ",
+  "confidence": 4,
+  "reason": "Boise State jest bezbłędne we własnej hali (bilans 5-0), podczas gdy Santa Clara regularnie przegrywa w delegacjach.",
+  "risks": [
+   "zmienna skuteczność rzutowa na obwodzie w NCAA"
+  ],
+  "decisionManager": {
+   "source": "gemini-decision-1",
+   "approveProb": 0.773,
+   "action": "PUBLISH_STANDARD",
+   "trapRisk": "medium",
+   "editorialScore": 0.228,
+   "confidence": 0.514
+  },
+  "match": "Boise State vs Santa Clara",
+  "pick": "Boise State",
+  "odds": 1.55,
+  "sport": "basketball",
+  "source": "Forebet",
+  "injuryLine": ""
+ },
+ {
+  "key": "basketball|Boston Celtics vs Detroit Pistons|Boston Celtics",
+  "verdict": "ODPUŚĆ",
+  "confidence": 2,
+  "reason": "Kurs 1.30 nie rekompensuje ryzyka w meczu back-to-back przeciwko Detroit, z którym wczoraj Celtics wygrali zaledwie 3 punktami.",
+  "risks": [
+   "mecz dzień po dniu zacięty do ostatnich sekund",
+   "niski kurs i ujemne EV"
+  ],
+  "match": "Boston Celtics vs Detroit Pistons",
+  "pick": "Boston Celtics",
+  "odds": 1.3,
+  "sport": "basketball",
+  "source": "Forebet",
+  "injuryLine": "🩺 Absencje: Boston Celtics: N. Queta (kontuzja); Detroit Pistons: C. Cunningham (kontuzja), J. Duren (kontuzja), T. Prince (kontuzja)"
+ },
+ {
+  "key": "basketball|USC Trojans W vs Duke W|USC Trojans W",
+  "verdict": "GRAJ",
+  "confidence": 4,
+  "reason": "USC notuje serię pięciu zwycięstw i dominuje u siebie, podczas gdy koszykarki Duke borykają się z serią porażek.",
+  "risks": [
+   "Duke potrafi postawić twarde warunki w defensywie"
+  ],
+  "decisionManager": {
+   "source": "gemini-decision-1",
+   "approveProb": 0.826,
+   "action": "PUBLISH_STANDARD",
+   "trapRisk": "medium",
+   "editorialScore": 0.191,
+   "confidence": 0.456
+  },
+  "match": "USC Trojans W vs Duke W",
+  "pick": "USC Trojans W",
+  "odds": 1.45,
+  "sport": "basketball",
+  "source": "Forebet",
+  "injuryLine": ""
+ },
+ {
+  "key": "basketball|Zhejiang Chouzhou vs Shanxi Zhongyu|Zhejiang Chouzhou",
+  "verdict": "GRAJ",
+  "confidence": 4,
+  "reason": "Zhejiang imponuje perfekcyjną formą 5-0 zarówno ogółem, jak i u siebie, a kurs 1.65 przeciwko nierównemu Shanxi ma świetne value.",
+  "risks": [
+   "ofensywny potencjał Shanxi przy dobrym dniu rzutowym"
+  ],
+  "decisionManager": {
+   "source": "gemini-decision-1",
+   "approveProb": 0.894,
+   "action": "PUBLISH_STRONG",
+   "trapRisk": "medium",
+   "editorialScore": 0.385,
+   "confidence": 0.563
+  },
+  "match": "Zhejiang Chouzhou vs Shanxi Zhongyu",
+  "pick": "Zhejiang Chouzhou",
+  "odds": 1.65,
+  "sport": "basketball",
+  "source": "Forebet",
+  "injuryLine": ""
+ },
+ {
+  "key": "football|Rio Ave vs Benfica|Benfica",
+  "verdict": "ODPUŚĆ",
+  "confidence": 1,
+  "reason": "Kurs 1.11 na wyjeździe w piłce nożnej jest całkowicie nieopłacalny matematycznie w zakładach pojedynczych.",
+  "risks": [
+   "kurs poniżej jakiegokolwiek progu opłacalności",
+   "absencja Leandro Barreiro"
+  ],
+  "match": "Rio Ave vs Benfica",
+  "pick": "Benfica",
+  "odds": 1.11,
+  "sport": "football",
+  "source": "Sports",
+  "injuryLine": "🩺 Absencje: Rio Ave: M. Vrousai* (kontuzja); Benfica: L. Barreiro* (kontuzja)"
+ }
+]
