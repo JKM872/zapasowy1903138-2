@@ -3216,14 +3216,14 @@
   "status": "unknown"
  },
  "basketball|Boise State|Santa Clara": {
-  "checkedAt": "2026-12-21T12:56:45.232382+00:00",
+  "checkedAt": "2026-12-21T20:27:13.444110+00:00",
   "source": null,
   "confirmed": false,
   "side": "home",
   "board": "ok",
   "top_block": false,
   "unknown": true,
-  "llmAt": "2026-12-21T12:56:45.232382+00:00",
+  "llmAt": "2026-12-21T20:27:13.444110+00:00",
   "sport": "basketball",
   "eventId": 17460916,
   "teams": {
@@ -4933,52 +4933,64 @@
   "aiSummarySig": "2026-12-21T12:56:45.232382+00:00|False"
  },
  "baseball|Toros del Este|Gigantes del Cibao": {
-  "checkedAt": "2026-12-21T12:56:45.232382+00:00",
-  "source": null,
+  "checkedAt": "2026-12-21T20:27:13.444110+00:00",
+  "source": "llm",
   "confirmed": false,
   "side": "away",
-  "board": "ok",
-  "top_block": false,
-  "unknown": true,
-  "llmAt": "2026-12-21T12:56:45.232382+00:00",
-  "sport": "baseball",
-  "signals": [],
-  "status": "unknown",
-  "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-21T12:56:45.232382+00:00|False"
- },
- "basketball|Regatas|La Union": {
-  "checkedAt": "2026-12-21T12:56:45.232382+00:00",
-  "source": "search",
-  "confirmed": false,
-  "side": "home",
-  "home": [
-   {
-    "name": "Leo Campana",
-    "importance": "star",
-    "status": "out",
-    "reason": "lower body",
-    "url": "https://phillysoccerpage.net/2026/11/27/match-preview-philadelphia-union-vs-new-england-revolution-18"
-   }
-  ],
-  "away": [
-   {
-    "name": "Andrew Rick",
-    "importance": "star",
-    "status": "out",
-    "reason": "lower body",
-    "url": "https://phillysoccerpage.net/2026/11/27/match-preview-philadelphia-union-vs-new-england-revolution-18"
-   }
-  ],
+  "home": [],
+  "away": [],
   "sources": [
-   "https://phillysoccerpage.net/2026/11/27/match-preview-philadelphia-union-vs-new-england-revolution-18"
+   "https://dailyil.com/en/games/lidom-2026-12-20-tor-gig/",
+   "https://dailyil.com/en/games/lidom-2026-12-04-tor-gig/",
+   "https://torosdeleste.com/infoboard.html",
+   "https://www.dailyil.com/es/team/lidom-gig/",
+   "https://dailyil.com/en/league/lidom/"
   ],
   "lineup": null,
   "board": "ok",
   "top_block": false,
   "netStars": 0,
   "netKey": 0,
-  "llmAt": "2026-12-21T12:56:45.232382+00:00",
+  "llmAt": "2026-12-21T20:27:13.444110+00:00",
+  "sport": "baseball",
+  "signals": [],
+  "status": "no_key_absence",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-21T20:27:13.444110+00:00|False"
+ },
+ "basketball|Regatas|La Union": {
+  "checkedAt": "2026-12-21T20:27:13.444110+00:00",
+  "source": "llm",
+  "confirmed": false,
+  "side": "home",
+  "home": [
+   {
+    "name": "Fausto Ruesga",
+    "importance": "key",
+    "status": "doubtful",
+    "reason": "golpe‑torcedura en la rodilla izquierda"
+   },
+   {
+    "name": "Francisco Farabello",
+    "importance": "key",
+    "status": "out",
+    "reason": "distensión muscular"
+   }
+  ],
+  "away": [],
+  "sources": [
+   "https://corrientes1m.com/2026-12-19-regatas-recibe-a-la-union-en-duelo-directo-por-salir-del-fondo",
+   "https://www.tycsports.com/basquet/con-una-lluvia-de-triples-regatas-vencio-a-la-union-id775963.html",
+   "https://diarioelnorte.com.ar/liga-argentina-de-basquet-regatas-afronta-su-ultimo-partido-como-local-del-ano-buscando-seguir-arriba/",
+   "https://www.corrienteshoy.com/deportes/regatas-buscara-recuperarse-en-colon-a-pesar-de-las-lesiones.htm",
+   "https://forepitch.com/basketball/match/regatas-la-union-2026-12-21/"
+  ],
+  "lineup": null,
+  "board": "ok",
+  "top_block": false,
+  "netStars": 0,
+  "netKey": 1,
+  "llmAt": "2026-12-21T20:27:13.444110+00:00",
   "sport": "basketball",
   "eventId": 17388328,
   "teams": {
@@ -5039,20 +5051,47 @@
     "eid": 17815594
    }
   },
-  "signals": [],
-  "status": "no_key_absence",
-  "aiSummary": "Regatas (home) face La Union (away) in a basketball match. Regatas are missing star player Leo Campana due to a lower body injury.",
-  "aiSummarySig": "2026-12-21T12:56:45.232382+00:00|False"
+  "signals": [
+   {
+    "kind": "star_doubtful",
+    "name": "F. Ruesga",
+    "share": 0.208,
+    "unit": "pts",
+    "reason": "golpe‑torcedura en la rodilla izquierda",
+    "source": "sofascore"
+   }
+  ],
+  "status": "star_doubtful",
+  "aiSummary": "Regatas faces significant absences with key players Fausto Ruesga and Francisco Farabello out or doubtful, while La Union has no reported absences. This significantly weakens our pick for the home team.",
+  "aiSummarySig": "2026-12-21T20:27:13.444110+00:00|False"
  },
  "basketball|Corinthians Paulista|Cruzeiro": {
-  "checkedAt": "2026-12-21T12:56:45.232382+00:00",
-  "source": null,
+  "checkedAt": "2026-12-21T20:27:13.444110+00:00",
+  "source": "llm",
   "confirmed": false,
   "side": "home",
+  "home": [],
+  "away": [
+   {
+    "name": "Dominique Coleman",
+    "importance": "key",
+    "status": "out",
+    "reason": "injury/absence"
+   }
+  ],
+  "sources": [
+   "https://www.diarioceleste.com.br/noticias-do-cruzeiro/cruzeiro-basquete-enfrenta-corinthians-nbb/",
+   "https://www.sportsgambler.com/betting-tips/basketball/corinthians-vs-cruzeiro-prediction-odds-2026-12-21/",
+   "https://www.flashscore.com/match/basketball/corinthians-paulista-IVE5O0Oa/cruzeiro-EudxXhxQ/summary/lineups/",
+   "https://basketball.realgm.com/international/preview/2026-12-21/Cruzeiro-at-Corinthians/545481",
+   "https://basketora.app/brazil-nbb/corinthians-paulista-vs-cruzeiro/lineups"
+  ],
+  "lineup": null,
   "board": "ok",
   "top_block": false,
-  "unknown": true,
-  "llmAt": "2026-12-21T12:56:45.232382+00:00",
+  "netStars": 0,
+  "netKey": -1,
+  "llmAt": "2026-12-21T20:27:13.444110+00:00",
   "sport": "basketball",
   "eventId": 17012412,
   "teams": {
@@ -5114,19 +5153,30 @@
    }
   },
   "signals": [],
-  "status": "unknown",
-  "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-21T12:56:45.232382+00:00|False"
+  "status": "no_key_absence",
+  "aiSummary": "Corinthians Paulista faces Cruzeiro with Cruzeiro missing key player Dominique Coleman due to injury/absence.",
+  "aiSummarySig": "2026-12-21T20:27:13.444110+00:00|False"
  },
  "basketball|Leones Quilpue|Valdivia": {
-  "checkedAt": "2026-12-21T12:56:45.232382+00:00",
-  "source": null,
+  "checkedAt": "2026-12-21T20:27:13.444110+00:00",
+  "source": "llm",
   "confirmed": false,
   "side": "home",
+  "home": [],
+  "away": [],
+  "sources": [
+   "https://exa.ai/library/sports/event/c9mxwx34bpx",
+   "https://www.cooperativa.cl/noticias/deportes/baloncesto/liga-nacional/leones-vencio-a-valdivia-con-agonica-canasta-y-tomo-ventaja-en-las/2026-12-21/085435.html",
+   "https://basketballpredicts.com/en/game/538742/",
+   "https://www.biobiochile.cl/noticias/deportes/basquetbol/2026/12/21/leones-vencio-a-valdivia-en-tercer-duelo-de-finales-de-lnb-agonico-doble-adelanto-a-los-de-quilpue.shtml",
+   "https://checklive.com/event-leones-de-quilpue-deportivo-valdivia"
+  ],
+  "lineup": null,
   "board": "ok",
   "top_block": false,
-  "unknown": true,
-  "llmAt": "2026-12-21T12:56:45.232382+00:00",
+  "netStars": 0,
+  "netKey": 0,
+  "llmAt": "2026-12-21T20:27:13.444110+00:00",
   "sport": "basketball",
   "eventId": 17781430,
   "teams": {
@@ -5151,9 +5201,9 @@
    }
   },
   "signals": [],
-  "status": "unknown",
+  "status": "no_key_absence",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-21T12:56:45.232382+00:00|False"
+  "aiSummarySig": "2026-12-21T20:27:13.444110+00:00|False"
  },
  "basketball|USC Trojans K|Duke K": {
   "checkedAt": "2026-12-21T12:56:45.232382+00:00",
@@ -7756,14 +7806,57 @@
   "aiSummarySig": "2026-12-21T12:56:45.232382+00:00|False"
  },
  "hockey|Coachella Valley Firebirds|San Diego Gulls": {
-  "checkedAt": "2026-12-21T12:56:45.232382+00:00",
-  "source": null,
+  "checkedAt": "2026-12-21T20:27:13.444110+00:00",
+  "source": "llm",
   "confirmed": false,
   "side": "home",
+  "home": [
+   {
+    "name": "Ty Nelson",
+    "importance": "key",
+    "status": "out",
+    "reason": "lower-body injury"
+   },
+   {
+    "name": "Jagger Firkus",
+    "importance": "star",
+    "status": "out",
+    "reason": "missing due to injury"
+   },
+   {
+    "name": "Oscar Fisker Mølgaard",
+    "importance": "key",
+    "status": "out",
+    "reason": "missing due to upper body injury"
+   }
+  ],
+  "away": [
+   {
+    "name": "Anton Wahlberg",
+    "importance": "star",
+    "status": "out",
+    "reason": "recalled to NHL"
+   },
+   {
+    "name": "Tim Washe",
+    "importance": "key",
+    "status": "out",
+    "reason": "hamstring injury"
+   }
+  ],
+  "sources": [
+   "https://www.seattlehockeydaily.com/nhl-team/seattle-kraken/a-top-kraken-defense-prospect-leaves-the-firebirds-game-with-an-injury",
+   "https://thehockeynews.com/nhl/seattle-kraken/game-day/pregame-primer-firebirds-take-on-san-jose-at-home",
+   "https://www.sandiegogulls.com/news/detail/anaheim-ducks-recall-anton-wahlberg-from-san-diego",
+   "https://puckbank.com/teams/ahl/coachella-valley-firebirds",
+   "https://www.eliteprospects.com/league/ahl"
+  ],
+  "lineup": null,
   "board": "ok",
   "top_block": false,
-  "unknown": true,
-  "llmAt": "2026-12-21T12:56:45.232382+00:00",
+  "netStars": 0,
+  "netKey": 1,
+  "llmAt": "2026-12-21T20:27:13.444110+00:00",
   "sport": "hockey",
   "eventId": 16500226,
   "teams": {
@@ -7787,10 +7880,19 @@
     "eid": 16500236
    }
   },
-  "signals": [],
-  "status": "unknown",
-  "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-21T12:56:45.232382+00:00|False"
+  "signals": [
+   {
+    "kind": "star_out",
+    "name": "Jagger Firkus",
+    "share": null,
+    "basis": "market value",
+    "reason": "missing due to injury",
+    "source": "llm"
+   }
+  ],
+  "status": "star_out",
+  "aiSummary": "Coachella Valley Firebirds (home) face Ty Nelson, Jagger Firkus, and Oscar Fisker Mølgaard, while San Diego Gulls (away) lose Anton Wahlberg and Tim Washe.",
+  "aiSummarySig": "2026-12-21T20:27:13.444110+00:00|False"
  },
  "tennis|Fulham|Brighton": {
   "checkedAt": "2026-12-21T12:56:45.232382+00:00",
@@ -7860,14 +7962,57 @@
   "aiSummarySig": "2026-12-21T12:56:45.232382+00:00|False"
  },
  "volleyball|Rzeszow W|LKS Lodz W": {
-  "checkedAt": "2026-12-21T12:56:45.232382+00:00",
-  "source": null,
+  "checkedAt": "2026-12-21T20:27:13.444110+00:00",
+  "source": "llm",
   "confirmed": false,
   "side": "home",
-  "board": "ok",
-  "top_block": false,
-  "unknown": true,
-  "llmAt": "2026-12-21T12:56:45.232382+00:00",
+  "home": [
+   {
+    "name": "Julita Piasecka",
+    "importance": "key",
+    "status": "out",
+    "reason": "Not available for the match, limited participation in warm‑ups due to health iss"
+   },
+   {
+    "name": "Laura Jansen",
+    "importance": "key",
+    "status": "out",
+    "reason": "Not available for the match, limited participation in warm‑ups due to health iss"
+   },
+   {
+    "name": "Dominika Pierzchała",
+    "importance": "key",
+    "status": "out",
+    "reason": "Recovering from a torn meniscus suffered in February"
+   },
+   {
+    "name": "Aleksandra Gryka",
+    "importance": "key",
+    "status": "out",
+    "reason": "Rehabilitation after ACL rupture in April"
+   }
+  ],
+  "away": [
+   {
+    "name": "Suvi Kokkonen",
+    "importance": "star",
+    "status": "out",
+    "reason": "Torn cruciate ligament, out for the rest of the season"
+   }
+  ],
+  "sources": [
+   "https://przegladsportowy.onet.pl/siatkowka/liga-siatkowki-kobiet/problemy-developresu-na-przyjeciu-teraz-hit-przeciwko-lks/wmdfh2d",
+   "https://ldz24.com/sport/pewne-zwyciestwo-lks-u-commercecon-seria-zwyciestw-trwa/",
+   "https://www.polsatsport.pl/wiadomosc/2026-12-21/tauron-liga-kobiet-ks-developres-rzeszow-lks-commercecon-lodz-relacja-live-i-wynik-na-zywo/",
+   "https://scanodds.com/en/volleyball/poland/womens-league/ks-rzeszow-vs-lks-lodz-q5mh6ny5/",
+   "https://radiovia.com.pl/aktualnosci/dzis-developres-podejmie-lks"
+  ],
+  "lineup": null,
+  "board": "downgrade",
+  "top_block": true,
+  "netStars": -1,
+  "netKey": 3,
+  "llmAt": "2026-12-21T20:27:13.444110+00:00",
   "sport": "volleyball",
   "eventId": 16507005,
   "teams": {
@@ -7892,8 +8037,396 @@
    }
   },
   "signals": [],
+  "status": "no_key_absence",
+  "aiSummary": "Rzeszow W is missing four key players due to health issues and injuries, while LKS Lodz W is only missing one star player. These absences significantly weaken our pick.",
+  "aiSummarySig": "2026-12-21T20:27:13.444110+00:00|False"
+ },
+ "table_tennis|Horokh R.|Balabei S.": {
+  "checkedAt": "2026-12-21T20:27:13.444110+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "home",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "llmAt": "2026-12-21T20:27:13.444110+00:00",
+  "sport": "table_tennis",
+  "signals": [],
   "status": "unknown",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-21T12:56:45.232382+00:00|False"
+  "aiSummarySig": "2026-12-21T20:27:13.444110+00:00|False"
+ },
+ "table_tennis|Kaidakov V.|Yaroslav Vorsuliak": {
+  "checkedAt": "2026-12-21T20:27:13.444110+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "home",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "llmAt": "2026-12-21T20:27:13.444110+00:00",
+  "sport": "table_tennis",
+  "signals": [],
+  "status": "unknown",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-21T20:27:13.444110+00:00|False"
+ },
+ "table_tennis|Kaidakov V.|Krokhmal V.": {
+  "checkedAt": "2026-12-21T20:27:13.444110+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "home",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "llmAt": "2026-12-21T20:27:13.444110+00:00",
+  "sport": "table_tennis",
+  "signals": [],
+  "status": "unknown",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-21T20:27:13.444110+00:00|False"
+ },
+ "table_tennis|Hajek Miroslav|Provaznik L.": {
+  "checkedAt": "2026-12-21T20:27:13.444110+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "home",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "llmAt": "2026-12-21T20:27:13.444110+00:00",
+  "sport": "table_tennis",
+  "signals": [],
+  "status": "unknown",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-21T20:27:13.444110+00:00|False"
+ },
+ "table_tennis|Sokoltsov Y.|Derevinskiy A.": {
+  "checkedAt": "2026-12-21T20:27:13.444110+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "home",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "llmAt": "2026-12-21T20:27:13.444110+00:00",
+  "sport": "table_tennis",
+  "signals": [],
+  "status": "unknown",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-21T20:27:13.444110+00:00|False"
+ },
+ "tennis|Famalicao|FC Porto": {
+  "checkedAt": "2026-12-21T20:27:13.444110+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "away",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "llmAt": "2026-12-21T20:27:13.444110+00:00",
+  "sport": "tennis",
+  "signals": [],
+  "status": "unknown",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-21T20:27:13.444110+00:00|False"
+ },
+ "volleyball|Famalicao|FC Porto": {
+  "checkedAt": "2026-12-21T20:27:13.444110+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "away",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "llmAt": "2026-12-21T20:27:13.444110+00:00",
+  "sport": "volleyball",
+  "signals": [],
+  "status": "unknown",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-21T20:27:13.444110+00:00|False"
+ },
+ "basketball|UTEP|Howard": {
+  "checkedAt": "2026-12-21T20:27:13.444110+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "home",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "lineupInfo": {
+   "confirmed": true,
+   "lineup": {
+    "home": [],
+    "away": []
+   },
+   "squad": {
+    "home": [
+     {
+      "id": 1599622,
+      "name": "A. Cassia",
+      "sub": true
+     },
+     {
+      "id": 1444876,
+      "name": "R. Miller",
+      "sub": true
+     },
+     {
+      "id": 2774683,
+      "name": "C. McDaniels",
+      "sub": true
+     },
+     {
+      "id": 2348135,
+      "name": "L. Moeller",
+      "sub": true
+     },
+     {
+      "id": 1943352,
+      "name": "R. Cason",
+      "sub": true
+     },
+     {
+      "id": 2774676,
+      "name": "I. Ward",
+      "sub": true
+     },
+     {
+      "id": 2774682,
+      "name": "D. Tarpley",
+      "sub": true
+     },
+     {
+      "id": 2774681,
+      "name": "D. Criss",
+      "sub": true
+     },
+     {
+      "id": 1441330,
+      "name": "J. Whiting",
+      "sub": true
+     },
+     {
+      "id": 1915085,
+      "name": "R. Jackson",
+      "sub": true
+     },
+     {
+      "id": 1548383,
+      "name": "Y. Traore",
+      "sub": true
+     }
+    ],
+    "away": [
+     {
+      "id": 1997666,
+      "name": "C. Robins",
+      "sub": true
+     },
+     {
+      "id": 1673975,
+      "name": "I. Brown",
+      "sub": true
+     },
+     {
+      "id": 1947102,
+      "name": "J. Brown",
+      "sub": true
+     },
+     {
+      "id": 2341941,
+      "name": "B. Powell",
+      "sub": true
+     },
+     {
+      "id": 2446866,
+      "name": "J. Lawson",
+      "sub": true
+     },
+     {
+      "id": 2799525,
+      "name": "D. Harris",
+      "sub": true
+     },
+     {
+      "id": 1603868,
+      "name": "C. Gillus",
+      "sub": true
+     },
+     {
+      "id": 1639640,
+      "name": "C. Taylor",
+      "sub": true
+     },
+     {
+      "id": 2341993,
+      "name": "J. Johnson",
+      "sub": true
+     },
+     {
+      "id": 2342975,
+      "name": "G. Kocevar",
+      "sub": true
+     },
+     {
+      "id": 1441363,
+      "name": "O. Okojie",
+      "sub": true
+     },
+     {
+      "id": 2342126,
+      "name": "S. Frazier",
+      "sub": true
+     },
+     {
+      "id": 2341981,
+      "name": "J. Johnson",
+      "sub": true
+     }
+    ]
+   }
+  },
+  "infoOnly": true,
+  "infoVerdict": "ok",
+  "sport": "basketball",
+  "eventId": 17460892,
+  "teams": {
+   "home": 41208,
+   "away": 88332
+  },
+  "competition": {
+   "name": "NCAA Men's Division I",
+   "ts": 1797818400,
+   "tier": 1
+  },
+  "keyPlayers": {
+   "home": [
+    {
+     "id": 1548383,
+     "name": "Y. Traore",
+     "goalie": false,
+     "apps": 4,
+     "starts": 0,
+     "avg": 13.5,
+     "last": 13.0,
+     "share": 0.146,
+     "minutes": 22.5,
+     "unit": "pts"
+    },
+    {
+     "id": 1441330,
+     "name": "J. Whiting",
+     "goalie": false,
+     "apps": 5,
+     "starts": 0,
+     "avg": 10.8,
+     "last": 13.0,
+     "share": 0.146,
+     "minutes": 28.8,
+     "unit": "pts"
+    },
+    {
+     "id": 1599622,
+     "name": "A. Cassia",
+     "goalie": false,
+     "apps": 5,
+     "starts": 0,
+     "avg": 10.4,
+     "last": 11.0,
+     "share": 0.141,
+     "minutes": 24.4,
+     "unit": "pts"
+    }
+   ]
+  },
+  "nextFixture": {
+   "home": {
+    "ts": 1797904800,
+    "tournament": "NCAA Men's Division I",
+    "round": "",
+    "tier": 1,
+    "eid": 17820970
+   }
+  },
+  "signals": [
+   {
+    "kind": "lineups_ok"
+   }
+  ],
+  "status": "lineups_ok"
+ },
+ "basketball|San Francisco|Tulsa": {
+  "checkedAt": "2026-12-21T20:27:13.444110+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "away",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "infoOnly": true,
+  "infoVerdict": "ok",
+  "sport": "basketball",
+  "eventId": 16716130,
+  "teams": {
+   "home": 86608,
+   "away": 86792
+  },
+  "competition": {
+   "name": "NCAA Men's Division I",
+   "ts": 1797886800,
+   "tier": 1
+  },
+  "keyPlayers": {
+   "away": [
+    {
+     "id": 1914842,
+     "name": "J. Johnson",
+     "goalie": false,
+     "apps": 5,
+     "starts": 0,
+     "avg": 13.8,
+     "last": 18.0,
+     "share": 0.154,
+     "minutes": 22.2,
+     "unit": "pts"
+    },
+    {
+     "id": 2296870,
+     "name": "J. Lawal",
+     "goalie": false,
+     "apps": 5,
+     "starts": 0,
+     "avg": 13.8,
+     "last": 9.0,
+     "share": 0.154,
+     "minutes": 20.2,
+     "unit": "pts"
+    },
+    {
+     "id": 1629652,
+     "name": "K. Williams",
+     "goalie": false,
+     "apps": 5,
+     "starts": 0,
+     "avg": 11.2,
+     "last": 10.0,
+     "share": 0.125,
+     "minutes": 21.4,
+     "unit": "pts"
+    }
+   ]
+  },
+  "nextFixture": {
+   "away": {
+    "ts": 1798678800,
+    "tournament": "NCAA Men's Division I",
+    "round": "",
+    "tier": 1,
+    "eid": 17461272
+   }
+  },
+  "signals": [],
+  "status": "unknown"
  }
 }
