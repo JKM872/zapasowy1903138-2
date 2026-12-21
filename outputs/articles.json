@@ -1,16 +1,17 @@
 {
-  "updatedAt": "2026-12-21T11:44:05Z",
-  "count": 222,
+  "updatedAt": "2026-12-21T20:46:33Z",
+  "count": 224,
   "lastRunTokenStats": {
-    "inputTokens": 0,
-    "outputTokens": 0,
-    "totalTokens": 0,
-    "textCalls": 0,
+    "inputTokens": 1126,
+    "outputTokens": 176,
+    "totalTokens": 3726,
+    "textCalls": 1,
     "decisionCalls": 19,
     "imageCalls": 0,
     "groundedCalls": 0,
     "modelsUsed": {
-      "gemini-decision-1": 19
+      "gemini-decision-1": 19,
+      "gemini-4-hydrogen": 1
     }
   },
   "articles": [
@@ -19,7 +20,7 @@
       "slug": "2026-12-21-football-chelsea-vs-aston-villa",
       "date": "2026-12-21",
       "time": "21.12.2026 20:00",
-      "publishedAt": "2026-12-21T11:44:05Z",
+      "publishedAt": "2026-12-21T20:46:33Z",
       "sport": "football",
       "league": "England - Premier League",
       "home": "Chelsea",
@@ -53,11 +54,11 @@
         {
           "heading": "PicklyPro Model Outlook",
           "paragraphs": [
-            "PicklyPro's calibrated Decision Manager rates this setup at 59% approval with medium trap risk. Current model pricing favors OVER 3 at 1.95, backed by a 7.8% modeled edge."
+            "PicklyPro's calibrated Decision Manager rates this setup at 53% approval with medium trap risk. Current model pricing favors OVER 3 at 1.95, backed by a 7.8% modeled edge."
           ]
         }
       ],
-      "verdictSummary": "PicklyPro's calibrated Decision Manager rates this setup at 59% approval with medium trap risk. Current model pricing favors OVER 3 at 1.95, backed by a 7.8% modeled edge.",
+      "verdictSummary": "PicklyPro's calibrated Decision Manager rates this setup at 53% approval with medium trap risk. Current model pricing favors OVER 3 at 1.95, backed by a 7.8% modeled edge.",
       "keyMetrics": [
         {
           "label": "Bookmaker Line",
@@ -84,17 +85,17 @@
       "writerModel": "pickly-data-desk",
       "decisionManager": {
         "source": "gemini-decision-1",
-        "approveProb": 0.591,
+        "approveProb": 0.526,
         "action": "PUBLISH_STANDARD",
         "trapRisk": "medium",
-        "editorialScore": 0.747,
-        "confidence": 0.483
+        "editorialScore": 0.542,
+        "confidence": 0.408
       },
       "editorialQa": {
         "source": "gemini-decision-1",
         "approved": false,
-        "factualProb": 0.683,
-        "toneProb": 0.224,
+        "factualProb": 0.686,
+        "toneProb": 0.303,
         "qualityTier": "weak"
       },
       "modelPick": {
@@ -114,7 +115,7 @@
       "slug": "2026-12-21-basketball-independiente-de-oliva-vs-club-atletico-platense",
       "date": "2026-12-21",
       "time": "20:00",
-      "publishedAt": "2026-12-21T11:44:05Z",
+      "publishedAt": "2026-12-21T20:46:33Z",
       "sport": "basketball",
       "league": "Argentina - La Liga Proximo",
       "home": "Independiente de Oliva",
@@ -186,8 +187,11 @@
         "confidence": 0.514
       },
       "editorialQa": {
-        "source": "deadline-fallback",
-        "publishReady": true
+        "source": "gemini-decision-1",
+        "approved": false,
+        "factualProb": 0.629,
+        "toneProb": 0.3,
+        "qualityTier": "weak"
       },
       "modelPick": {
         "grade": "B",
@@ -198,6 +202,727 @@
         "bookmaker": "pinnacle",
         "edgePct": 15.3,
         "evPct": 28.0,
+        "modelProbPct": null
+      }
+    },
+    {
+      "id": "2e372f905893",
+      "slug": "2026-12-21-football-everton-vs-sunderland",
+      "date": "2026-12-21",
+      "time": "26.12.2026 15:00",
+      "publishedAt": "2026-12-21T20:46:33Z",
+      "sport": "football",
+      "league": "England - Premier League",
+      "home": "Everton",
+      "away": "Sunderland",
+      "headline": "Everton vs Sunderland Prediction & Odds: 55% Line Trend (Dec 21)",
+      "deck": "Everton host Sunderland in England - Premier League (2026-12-21), with the Pinnacle Total 2.25 line drawing sharp analytical interest. PicklyPro breaks down recent scoring form, head-to-head coverage, and team availability before kick-off.",
+      "tacticalAngle": "England - Premier League: 55% historical cover",
+      "keyTakeaways": [
+        "Combined sample hit rate: 11/20 (55%) across recent team matches and H2H.",
+        "PicklyPro model projects 3.19 total versus the pinnacle line of 2.25.",
+        "Market watch: sharp odds movement detected (12.0% shift toward 1)."
+      ],
+      "sections": [
+        {
+          "heading": "Matchup Overview and Market Line",
+          "paragraphs": [
+            "England - Premier League action brings Everton against Sunderland on 2026-12-21 at 26.12.2026 15:00 UTC. Bookmakers currently center the Total 2.25 line around Bookmaker line 2.25 @ 1.89. Over the combined recent sample tracked by PicklyPro, the target side has landed in 11 of 20 matches (55%), creating a measurable gap against implied market pricing."
+          ]
+        },
+        {
+          "heading": "Recent Form and H2H Line Coverage",
+          "paragraphs": [
+            "Recent numbers paint a clear profile: Everton have hit the mark in 7 of their last 10 outings (70%); Sunderland check in at 4 of 10 (40%)."
+          ]
+        },
+        {
+          "heading": "Lineups, Injuries and Tactical Context",
+          "paragraphs": [
+            "No major late absences are currently flagged on our lineup feeds for Everton or Sunderland. That puts the focus squarely on baseline scoring pace, venue splits, and closing line value."
+          ]
+        },
+        {
+          "heading": "PicklyPro Model Outlook",
+          "paragraphs": [
+            "PicklyPro's calibrated Decision Manager rates this setup at 53% approval with medium trap risk. Current model pricing favors OVER 2.25 at 1.89, backed by a 5.6% modeled edge."
+          ]
+        }
+      ],
+      "verdictSummary": "PicklyPro's calibrated Decision Manager rates this setup at 53% approval with medium trap risk. Current model pricing favors OVER 2.25 at 1.89, backed by a 5.6% modeled edge.",
+      "keyMetrics": [
+        {
+          "label": "Bookmaker Line",
+          "value": "2.25 (Pinnacle)"
+        },
+        {
+          "label": "Model Projection",
+          "value": "3.19"
+        },
+        {
+          "label": "H2H + Recent Cover",
+          "value": "11/20 (55%)"
+        },
+        {
+          "label": "Market Move",
+          "value": "-12% drop"
+        }
+      ],
+      "availability": null,
+      "droppingOdds": {
+        "dropPct": 12.0,
+        "side": "1",
+        "openOdds": 2.1,
+        "currentOdds": 1.84
+      },
+      "coverPath": "outputs/articles_covers/2026-12-21-football-everton-vs-sunderland.jpg",
+      "coverSource": "pickly-matchday-card",
+      "readingTimeMin": 2,
+      "writerModel": "pickly-data-desk",
+      "decisionManager": {
+        "source": "gemini-decision-1",
+        "approveProb": 0.534,
+        "action": "PUBLISH_STANDARD",
+        "trapRisk": "medium",
+        "editorialScore": 0.388,
+        "confidence": 0.463
+      },
+      "editorialQa": {
+        "source": "gemini-decision-1",
+        "approved": false,
+        "factualProb": 0.54,
+        "toneProb": 0.236,
+        "qualityTier": "weak"
+      },
+      "modelPick": {
+        "grade": "B",
+        "market": "over_under",
+        "pickLabel": "OVER 2.25",
+        "line": 2.25,
+        "odds": 1.89,
+        "bookmaker": "pinnacle",
+        "edgePct": 5.6,
+        "evPct": 10.7,
+        "modelProbPct": null
+      }
+    },
+    {
+      "id": "db6c7dca9564",
+      "slug": "2026-12-21-football-ipswich-vs-brentford",
+      "date": "2026-12-21",
+      "time": "26.12.2026 15:00",
+      "publishedAt": "2026-12-21T20:46:33Z",
+      "sport": "football",
+      "league": "England - Premier League",
+      "home": "Ipswich",
+      "away": "Brentford",
+      "headline": "Ipswich vs Brentford Prediction & Odds: 65% Line Trend (Dec 21)",
+      "deck": "Ipswich host Brentford in England - Premier League (2026-12-21), with the Pinnacle Total 2.75 line drawing sharp analytical interest. PicklyPro breaks down recent scoring form, head-to-head coverage, and team availability before kick-off.",
+      "tacticalAngle": "England - Premier League: 65% historical cover",
+      "keyTakeaways": [
+        "Combined sample hit rate: 13/20 (65%) across recent team matches and H2H.",
+        "PicklyPro model projects 3.67 total versus the pinnacle line of 2.75."
+      ],
+      "sections": [
+        {
+          "heading": "Matchup Overview and Market Line",
+          "paragraphs": [
+            "England - Premier League action brings Ipswich against Brentford on 2026-12-21 at 26.12.2026 15:00 UTC. Bookmakers currently center the Total 2.75 line around Bookmaker line 2.75 @ 1.8. Over the combined recent sample tracked by PicklyPro, the target side has landed in 13 of 20 matches (65%), creating a measurable gap against implied market pricing."
+          ]
+        },
+        {
+          "heading": "Recent Form and H2H Line Coverage",
+          "paragraphs": [
+            "Recent numbers paint a clear profile: Ipswich have hit the mark in 7 of their last 10 outings (70%); Brentford check in at 6 of 10 (60%)."
+          ]
+        },
+        {
+          "heading": "Lineups, Injuries and Tactical Context",
+          "paragraphs": [
+            "No major late absences are currently flagged on our lineup feeds for Ipswich or Brentford. That puts the focus squarely on baseline scoring pace, venue splits, and closing line value."
+          ]
+        },
+        {
+          "heading": "PicklyPro Model Outlook",
+          "paragraphs": [
+            "PicklyPro's calibrated Decision Manager rates this setup at 29% approval with medium trap risk. Current model pricing favors OVER 2.75 at 1.8, backed by a 10.5% modeled edge."
+          ]
+        }
+      ],
+      "verdictSummary": "PicklyPro's calibrated Decision Manager rates this setup at 29% approval with medium trap risk. Current model pricing favors OVER 2.75 at 1.8, backed by a 10.5% modeled edge.",
+      "keyMetrics": [
+        {
+          "label": "Bookmaker Line",
+          "value": "2.75 (Pinnacle)"
+        },
+        {
+          "label": "Model Projection",
+          "value": "3.67"
+        },
+        {
+          "label": "H2H + Recent Cover",
+          "value": "13/20 (65%)"
+        }
+      ],
+      "availability": null,
+      "droppingOdds": null,
+      "coverPath": "outputs/articles_covers/2026-12-21-football-ipswich-vs-brentford.jpg",
+      "coverSource": "pickly-matchday-card",
+      "readingTimeMin": 2,
+      "writerModel": "pickly-data-desk",
+      "decisionManager": {
+        "source": "gemini-decision-1",
+        "approveProb": 0.29,
+        "action": "WATCHLIST",
+        "trapRisk": "medium",
+        "editorialScore": 0.254,
+        "confidence": 0.407
+      },
+      "editorialQa": {
+        "source": "deadline-fallback",
+        "publishReady": true
+      },
+      "modelPick": {
+        "grade": "B",
+        "market": "over_under",
+        "pickLabel": "OVER 2.75",
+        "line": 2.75,
+        "odds": 1.8,
+        "bookmaker": "pinnacle",
+        "edgePct": 10.5,
+        "evPct": 18.9,
+        "modelProbPct": null
+      }
+    },
+    {
+      "id": "fae503e50b52",
+      "slug": "2026-12-21-football-hull-vs-liverpool",
+      "date": "2026-12-21",
+      "time": "26.12.2026 17:30",
+      "publishedAt": "2026-12-21T20:46:33Z",
+      "sport": "football",
+      "league": "England - Premier League",
+      "home": "Hull",
+      "away": "Liverpool",
+      "headline": "Hull vs Liverpool Prediction & Odds: 53% Line Trend (Dec 21)",
+      "deck": "Hull host Liverpool in England - Premier League (2026-12-21), with the Pinnacle Total 3.0 line drawing sharp analytical interest. PicklyPro breaks down recent scoring form, head-to-head coverage, and team availability before kick-off.",
+      "tacticalAngle": "England - Premier League: 53% historical cover",
+      "keyTakeaways": [
+        "Combined sample hit rate: 8/15 (53%) across recent team matches and H2H.",
+        "PicklyPro model projects 2.88 total versus the pinnacle line of 3.0."
+      ],
+      "sections": [
+        {
+          "heading": "Matchup Overview and Market Line",
+          "paragraphs": [
+            "England - Premier League action brings Hull against Liverpool on 2026-12-21 at 26.12.2026 17:30 UTC. Bookmakers currently center the Total 3.0 line around Bookmaker line 3.0 @ 1.87. Over the combined recent sample tracked by PicklyPro, the target side has landed in 8 of 15 matches (53%), creating a measurable gap against implied market pricing."
+          ]
+        },
+        {
+          "heading": "Recent Form and H2H Line Coverage",
+          "paragraphs": [
+            "Recent numbers paint a clear profile: Hull have hit the mark in 6 of their last 9 outings (67%); Liverpool check in at 2 of 6 (33%)."
+          ]
+        },
+        {
+          "heading": "Lineups, Injuries and Tactical Context",
+          "paragraphs": [
+            "No major late absences are currently flagged on our lineup feeds for Hull or Liverpool. That puts the focus squarely on baseline scoring pace, venue splits, and closing line value."
+          ]
+        },
+        {
+          "heading": "PicklyPro Model Outlook",
+          "paragraphs": [
+            "PicklyPro's calibrated Decision Manager rates this setup at 34% approval with medium trap risk. Current model pricing favors UNDER 3 at 1.87, backed by a 6.1% modeled edge."
+          ]
+        }
+      ],
+      "verdictSummary": "PicklyPro's calibrated Decision Manager rates this setup at 34% approval with medium trap risk. Current model pricing favors UNDER 3 at 1.87, backed by a 6.1% modeled edge.",
+      "keyMetrics": [
+        {
+          "label": "Bookmaker Line",
+          "value": "3.0 (Pinnacle)"
+        },
+        {
+          "label": "Model Projection",
+          "value": "2.88"
+        },
+        {
+          "label": "H2H + Recent Cover",
+          "value": "8/15 (53%)"
+        }
+      ],
+      "availability": null,
+      "droppingOdds": null,
+      "coverPath": "outputs/articles_covers/2026-12-21-football-hull-vs-liverpool.jpg",
+      "coverSource": "pickly-matchday-card",
+      "readingTimeMin": 2,
+      "writerModel": "pickly-data-desk",
+      "decisionManager": {
+        "source": "gemini-decision-1",
+        "approveProb": 0.34,
+        "action": "PUBLISH_STANDARD",
+        "trapRisk": "medium",
+        "editorialScore": 0.425,
+        "confidence": 0.415
+      },
+      "editorialQa": {
+        "source": "gemini-decision-1",
+        "approved": false,
+        "factualProb": 0.522,
+        "toneProb": 0.22,
+        "qualityTier": "weak"
+      },
+      "modelPick": {
+        "grade": "B",
+        "market": "over_under",
+        "pickLabel": "UNDER 3",
+        "line": 3.0,
+        "odds": 1.87,
+        "bookmaker": "pinnacle",
+        "edgePct": 6.1,
+        "evPct": 11.5,
+        "modelProbPct": null
+      }
+    },
+    {
+      "id": "0b590766a921",
+      "slug": "2026-12-21-football-wolfsburg-k-vs-union-berlin-k",
+      "date": "2026-12-21",
+      "time": "21.12.2026 17:00",
+      "publishedAt": "2026-12-21T20:46:33Z",
+      "sport": "football",
+      "league": "Bundesliga Women",
+      "home": "Wolfsburg K",
+      "away": "Union Berlin K",
+      "headline": "Wolfsburg K vs Union Berlin K Prediction & Odds: 52% Line Trend (Dec 21)",
+      "deck": "Wolfsburg K host Union Berlin K in Bundesliga Women (2026-12-21), with the Pinnacle Both Teams to Score market drawing sharp analytical interest. PicklyPro breaks down recent scoring form, head-to-head coverage, and team availability before kick-off.",
+      "tacticalAngle": "Bundesliga Women: 52% historical cover",
+      "keyTakeaways": [
+        "Combined sample hit rate: 11/21 (52%) across recent team matches and H2H."
+      ],
+      "sections": [
+        {
+          "heading": "Matchup Overview and Market Line",
+          "paragraphs": [
+            "Bundesliga Women action brings Wolfsburg K against Union Berlin K on 2026-12-21 at 21.12.2026 17:00 UTC. Bookmakers currently center the Both Teams to Score market around BTTS odds 1.85. Over the combined recent sample tracked by PicklyPro, the target side has landed in 11 of 21 matches (52%), creating a measurable gap against implied market pricing."
+          ]
+        },
+        {
+          "heading": "Recent Form and H2H Line Coverage",
+          "paragraphs": [
+            "Recent numbers paint a clear profile: Wolfsburg K have hit the mark in 5 of their last 10 outings (50%); Union Berlin K check in at 5 of 10 (50%); head-to-head history sits at 1/1 (100%) with recent scorelines 3-3."
+          ]
+        },
+        {
+          "heading": "Lineups, Injuries and Tactical Context",
+          "paragraphs": [
+            "No major late absences are currently flagged on our lineup feeds for Wolfsburg K or Union Berlin K. That puts the focus squarely on baseline scoring pace, venue splits, and closing line value."
+          ]
+        },
+        {
+          "heading": "PicklyPro Model Outlook",
+          "paragraphs": [
+            "PicklyPro's calibrated Decision Manager rates this setup at 48% approval with medium trap risk. Because this matchup qualifies as a high-conviction Grade A selection, the exact side, expected value, and stake size are unlocked for PicklyPro Pass members in the model box below."
+          ]
+        }
+      ],
+      "verdictSummary": "PicklyPro's calibrated Decision Manager rates this setup at 48% approval with medium trap risk. Because this matchup qualifies as a high-conviction Grade A selection, the exact side, expected value, and stake size are unlocked for PicklyPro Pass members in the model box below.",
+      "keyMetrics": [
+        {
+          "label": "Market",
+          "value": "BTTS"
+        },
+        {
+          "label": "Model Projection",
+          "value": "4.92"
+        },
+        {
+          "label": "H2H + Recent Cover",
+          "value": "11/21 (52%)"
+        },
+        {
+          "label": "H2H Cover",
+          "value": "1/1 (100%)"
+        }
+      ],
+      "availability": null,
+      "droppingOdds": null,
+      "coverPath": "outputs/articles_covers/2026-12-21-football-wolfsburg-k-vs-union-berlin-k.jpg",
+      "coverSource": "pickly-matchday-card",
+      "readingTimeMin": 2,
+      "writerModel": "pickly-data-desk",
+      "decisionManager": {
+        "source": "gemini-decision-1",
+        "approveProb": 0.478,
+        "action": "PUBLISH_STANDARD",
+        "trapRisk": "medium",
+        "editorialScore": 0.241,
+        "confidence": 0.41
+      },
+      "editorialQa": {
+        "source": "gemini-decision-1",
+        "approved": false,
+        "factualProb": 0.624,
+        "toneProb": 0.213,
+        "qualityTier": "solid"
+      },
+      "modelPick": {
+        "grade": "A",
+        "market": "btts",
+        "line": null,
+        "bookmaker": "pinnacle",
+        "locked": true,
+        "vaultLocked": true
+      }
+    },
+    {
+      "id": "cb78c2d1836a",
+      "slug": "2026-12-21-football-tottenham-vs-bournemouth",
+      "date": "2026-12-21",
+      "time": "26.12.2026 15:00",
+      "publishedAt": "2026-12-21T20:46:33Z",
+      "sport": "football",
+      "league": "England - Premier League",
+      "home": "Tottenham",
+      "away": "Bournemouth",
+      "headline": "Tottenham vs Bournemouth Prediction & Odds: 40% Line Trend (Dec 21)",
+      "deck": "Tottenham host Bournemouth in England - Premier League (2026-12-21), with the Pinnacle Total 2.75 line drawing sharp analytical interest. PicklyPro breaks down recent scoring form, head-to-head coverage, and team availability before kick-off.",
+      "tacticalAngle": "England - Premier League: 40% historical cover",
+      "keyTakeaways": [
+        "Combined sample hit rate: 8/20 (40%) across recent team matches and H2H.",
+        "PicklyPro model projects 3.29 total versus the pinnacle line of 2.75."
+      ],
+      "sections": [
+        {
+          "heading": "Matchup Overview and Market Line",
+          "paragraphs": [
+            "England - Premier League action brings Tottenham against Bournemouth on 2026-12-21 at 26.12.2026 15:00 UTC. Bookmakers currently center the Total 2.75 line around Bookmaker line 2.75 @ 2.0. Over the combined recent sample tracked by PicklyPro, the target side has landed in 8 of 20 matches (40%), creating a measurable gap against implied market pricing."
+          ]
+        },
+        {
+          "heading": "Recent Form and H2H Line Coverage",
+          "paragraphs": [
+            "Recent numbers paint a clear profile: Tottenham have hit the mark in 3 of their last 10 outings (30%); Bournemouth check in at 5 of 10 (50%)."
+          ]
+        },
+        {
+          "heading": "Lineups, Injuries and Tactical Context",
+          "paragraphs": [
+            "No major late absences are currently flagged on our lineup feeds for Tottenham or Bournemouth. That puts the focus squarely on baseline scoring pace, venue splits, and closing line value."
+          ]
+        },
+        {
+          "heading": "PicklyPro Model Outlook",
+          "paragraphs": [
+            "PicklyPro's calibrated Decision Manager rates this setup at 23% approval with medium trap risk. Current model pricing favors OVER 2.75 at 2.0, backed by a 8.2% modeled edge."
+          ]
+        }
+      ],
+      "verdictSummary": "PicklyPro's calibrated Decision Manager rates this setup at 23% approval with medium trap risk. Current model pricing favors OVER 2.75 at 2.0, backed by a 8.2% modeled edge.",
+      "keyMetrics": [
+        {
+          "label": "Bookmaker Line",
+          "value": "2.75 (Pinnacle)"
+        },
+        {
+          "label": "Model Projection",
+          "value": "3.29"
+        },
+        {
+          "label": "H2H + Recent Cover",
+          "value": "8/20 (40%)"
+        }
+      ],
+      "availability": null,
+      "droppingOdds": null,
+      "coverPath": "outputs/articles_covers/2026-12-21-football-tottenham-vs-bournemouth.jpg",
+      "coverSource": "pickly-matchday-card",
+      "readingTimeMin": 2,
+      "writerModel": "pickly-data-desk",
+      "decisionManager": {
+        "source": "gemini-decision-1",
+        "approveProb": 0.234,
+        "action": "PUBLISH_STANDARD",
+        "trapRisk": "medium",
+        "editorialScore": 0.353,
+        "confidence": 0.359
+      },
+      "editorialQa": {
+        "source": "deadline-fallback",
+        "publishReady": true
+      },
+      "modelPick": {
+        "grade": "B",
+        "market": "over_under",
+        "pickLabel": "OVER 2.75",
+        "line": 2.75,
+        "odds": 2.0,
+        "bookmaker": "pinnacle",
+        "edgePct": 8.2,
+        "evPct": 16.4,
+        "modelProbPct": null
+      }
+    },
+    {
+      "id": "d626b2095ed4",
+      "slug": "2026-12-21-basketball-brooklyn-nets-vs-portland-trail-blazers",
+      "date": "2026-12-21",
+      "time": "00:40",
+      "publishedAt": "2026-12-21T20:46:33Z",
+      "sport": "basketball",
+      "league": "NBA",
+      "home": "Brooklyn Nets",
+      "away": "Portland Trail Blazers",
+      "headline": "Brooklyn Nets vs Portland Trail Blazers Prediction & Odds: 59% Line Trend (Dec 21)",
+      "deck": "Brooklyn Nets host Portland Trail Blazers in NBA (2026-12-21), with the Pinnacle Total 221.5 line drawing sharp analytical interest. PicklyPro breaks down recent scoring form, head-to-head coverage, and team availability before kick-off.",
+      "tacticalAngle": "NBA: 59% historical cover",
+      "keyTakeaways": [
+        "Combined sample hit rate: 13/22 (59%) across recent team matches and H2H.",
+        "PicklyPro model projects 225.1 total versus the pinnacle line of 221.5.",
+        "Head-to-head meetings covered the target threshold in 1/2 (50%) clashes."
+      ],
+      "sections": [
+        {
+          "heading": "Matchup Overview and Market Line",
+          "paragraphs": [
+            "NBA action brings Brooklyn Nets against Portland Trail Blazers on 2026-12-21 at 00:40 UTC. Bookmakers currently center the Total 221.5 line around Bookmaker line 221.5 @ 1.99. Over the combined recent sample tracked by PicklyPro, the target side has landed in 13 of 22 matches (59%), creating a measurable gap against implied market pricing."
+          ]
+        },
+        {
+          "heading": "Recent Form and H2H Line Coverage",
+          "paragraphs": [
+            "Recent numbers paint a clear profile: Brooklyn Nets have hit the mark in 7 of their last 10 outings (70%); Portland Trail Blazers check in at 5 of 10 (50%); head-to-head history sits at 1/2 (50%) with recent scorelines 134-99, 95-114."
+          ]
+        },
+        {
+          "heading": "Lineups, Injuries and Tactical Context",
+          "paragraphs": [
+            "No major late absences are currently flagged on our lineup feeds for Brooklyn Nets or Portland Trail Blazers. That puts the focus squarely on baseline scoring pace, venue splits, and closing line value."
+          ]
+        },
+        {
+          "heading": "PicklyPro Model Outlook",
+          "paragraphs": [
+            "PicklyPro's calibrated Decision Manager rates this setup at 55% approval with medium trap risk. Current model pricing favors OVER 221.5 at 1.99, backed by a 6.1% modeled edge."
+          ]
+        }
+      ],
+      "verdictSummary": "PicklyPro's calibrated Decision Manager rates this setup at 55% approval with medium trap risk. Current model pricing favors OVER 221.5 at 1.99, backed by a 6.1% modeled edge.",
+      "keyMetrics": [
+        {
+          "label": "Bookmaker Line",
+          "value": "221.5 (Pinnacle)"
+        },
+        {
+          "label": "Model Projection",
+          "value": "225.1"
+        },
+        {
+          "label": "H2H + Recent Cover",
+          "value": "13/22 (59%)"
+        },
+        {
+          "label": "H2H Cover",
+          "value": "1/2 (50%)"
+        }
+      ],
+      "availability": null,
+      "droppingOdds": null,
+      "coverPath": "outputs/articles_covers/2026-12-21-basketball-brooklyn-nets-vs-portland-trail-blazers.jpg",
+      "coverSource": "pickly-matchday-card",
+      "readingTimeMin": 2,
+      "writerModel": "pickly-data-desk",
+      "decisionManager": {
+        "source": "gemini-decision-1",
+        "approveProb": 0.549,
+        "action": "PUBLISH_STANDARD",
+        "trapRisk": "medium",
+        "editorialScore": 0.133,
+        "confidence": 0.48
+      },
+      "editorialQa": {
+        "source": "deadline-fallback",
+        "publishReady": true
+      },
+      "modelPick": {
+        "grade": "B",
+        "market": "over_under",
+        "pickLabel": "OVER 221.5",
+        "line": 221.5,
+        "odds": 1.99,
+        "bookmaker": "pinnacle",
+        "edgePct": 6.1,
+        "evPct": 12.2,
+        "modelProbPct": null
+      }
+    },
+    {
+      "id": "cc993d55ba34",
+      "slug": "2026-12-21-basketball-charlotte-hornets-vs-philadelphia-76ers",
+      "date": "2026-12-21",
+      "time": "22.12.2026 00:00",
+      "publishedAt": "2026-12-21T20:46:33Z",
+      "sport": "basketball",
+      "league": "NBA",
+      "home": "Charlotte Hornets",
+      "away": "Philadelphia 76ers",
+      "headline": "Charlotte Hornets vs Philadelphia 76ers Prediction & Odds: 67% Line Trend (Dec 21)",
+      "deck": "Charlotte Hornets host Philadelphia 76ers in NBA (2026-12-21), with the Pinnacle Total 213.0 line drawing sharp analytical interest. PicklyPro breaks down recent scoring form, head-to-head coverage, and team availability before kick-off.",
+      "tacticalAngle": "NBA: 67% historical cover",
+      "keyTakeaways": [
+        "Combined sample hit rate: 14/21 (67%) across recent team matches and H2H.",
+        "PicklyPro model projects 223.0 total versus the pinnacle line of 213.0."
+      ],
+      "sections": [
+        {
+          "heading": "Matchup Overview and Market Line",
+          "paragraphs": [
+            "NBA action brings Charlotte Hornets against Philadelphia 76ers on 2026-12-21 at 22.12.2026 00:00 UTC. Bookmakers currently center the Total 213.0 line around Bookmaker line 213.0 @ 1.86. Over the combined recent sample tracked by PicklyPro, the target side has landed in 14 of 21 matches (67%), creating a measurable gap against implied market pricing."
+          ]
+        },
+        {
+          "heading": "Recent Form and H2H Line Coverage",
+          "paragraphs": [
+            "Recent numbers paint a clear profile: Charlotte Hornets have hit the mark in 6 of their last 10 outings (60%); Philadelphia 76ers check in at 7 of 10 (70%); head-to-head history sits at 1/1 (100%) with recent scorelines 104-109, 114-118."
+          ]
+        },
+        {
+          "heading": "Lineups, Injuries and Tactical Context",
+          "paragraphs": [
+            "No major late absences are currently flagged on our lineup feeds for Charlotte Hornets or Philadelphia 76ers. That puts the focus squarely on baseline scoring pace, venue splits, and closing line value."
+          ]
+        },
+        {
+          "heading": "PicklyPro Model Outlook",
+          "paragraphs": [
+            "PicklyPro's calibrated Decision Manager rates this setup at 24% approval with medium trap risk. Current model pricing favors OVER 213 at 1.86, backed by a 12.0% modeled edge."
+          ]
+        }
+      ],
+      "verdictSummary": "PicklyPro's calibrated Decision Manager rates this setup at 24% approval with medium trap risk. Current model pricing favors OVER 213 at 1.86, backed by a 12.0% modeled edge.",
+      "keyMetrics": [
+        {
+          "label": "Bookmaker Line",
+          "value": "213.0 (Pinnacle)"
+        },
+        {
+          "label": "Model Projection",
+          "value": "223.0"
+        },
+        {
+          "label": "H2H + Recent Cover",
+          "value": "14/21 (67%)"
+        },
+        {
+          "label": "H2H Cover",
+          "value": "1/1 (100%)"
+        }
+      ],
+      "availability": null,
+      "droppingOdds": null,
+      "coverPath": "outputs/articles_covers/2026-12-21-basketball-charlotte-hornets-vs-philadelphia-76ers.jpg",
+      "coverSource": "pickly-matchday-card",
+      "readingTimeMin": 2,
+      "writerModel": "pickly-data-desk",
+      "decisionManager": {
+        "source": "gemini-decision-1",
+        "approveProb": 0.242,
+        "action": "WATCHLIST",
+        "trapRisk": "medium",
+        "editorialScore": 0.248,
+        "confidence": 0.357
+      },
+      "editorialQa": {
+        "source": "deadline-fallback",
+        "publishReady": true
+      },
+      "modelPick": {
+        "grade": "B",
+        "market": "over_under",
+        "pickLabel": "OVER 213",
+        "line": 213.0,
+        "odds": 1.86,
+        "bookmaker": "pinnacle",
+        "edgePct": 12.0,
+        "evPct": 22.3,
+        "modelProbPct": null
+      }
+    },
+    {
+      "id": "a78a7ccb37d9",
+      "slug": "2026-12-21-basketball-milwaukee-bucks-vs-golden-state-warriors",
+      "date": "2026-12-21",
+      "time": "03:00",
+      "publishedAt": "2026-12-21T20:46:33Z",
+      "sport": "basketball",
+      "league": "NBA",
+      "home": "Milwaukee Bucks",
+      "away": "Golden State Warriors",
+      "headline": "Milwaukee Bucks vs Golden State Warriors Prediction, Odds & Form Trends (Dec 21)",
+      "deck": "Milwaukee Bucks host Golden State Warriors in NBA (2026-12-21), with the Market match winner market drawing sharp analytical interest. PicklyPro breaks down recent scoring form, head-to-head coverage, and team availability before kick-off.",
+      "tacticalAngle": "NBA statistical edge",
+      "keyTakeaways": [
+        "Availability tracker flagged 0 home and 0 away status notes."
+      ],
+      "sections": [
+        {
+          "heading": "Matchup Overview and Market Line",
+          "paragraphs": [
+            "NBA action brings Milwaukee Bucks against Golden State Warriors on 2026-12-21 at 03:00 UTC. Bookmakers currently center the match winner market around Market price 3.45. Model pricing indicates a 3.5% edge over the raw market probability."
+          ]
+        },
+        {
+          "heading": "Recent Form and H2H Line Coverage",
+          "paragraphs": [
+            "Both Milwaukee Bucks and Golden State Warriors enter with verified scoring logs across recent NBA fixtures."
+          ]
+        },
+        {
+          "heading": "Lineups, Injuries and Tactical Context",
+          "paragraphs": [
+            "No major late absences are currently flagged on our lineup feeds for Milwaukee Bucks or Golden State Warriors. That puts the focus squarely on baseline scoring pace, venue splits, and closing line value."
+          ]
+        },
+        {
+          "heading": "PicklyPro Model Outlook",
+          "paragraphs": [
+            "PicklyPro's calibrated Decision Manager rates this setup at 14% approval with high trap risk. Current model pricing favors Match Preview at 3.45, backed by a 3.5% modeled edge."
+          ]
+        }
+      ],
+      "verdictSummary": "PicklyPro's calibrated Decision Manager rates this setup at 14% approval with high trap risk. Current model pricing favors Match Preview at 3.45, backed by a 3.5% modeled edge.",
+      "keyMetrics": [],
+      "availability": {
+        "home": [],
+        "away": []
+      },
+      "droppingOdds": null,
+      "coverPath": "outputs/articles_covers/2026-12-21-basketball-milwaukee-bucks-vs-golden-state-warriors.jpg",
+      "coverSource": "pickly-matchday-card",
+      "readingTimeMin": 2,
+      "writerModel": "pickly-data-desk",
+      "decisionManager": {
+        "source": "gemini-decision-1",
+        "approveProb": 0.142,
+        "action": "SKIP_TRAP",
+        "trapRisk": "high",
+        "editorialScore": 0.591,
+        "confidence": 0.471
+      },
+      "editorialQa": {
+        "source": "deadline-fallback",
+        "publishReady": true
+      },
+      "modelPick": {
+        "grade": "B",
+        "market": "match_winner",
+        "pickLabel": "Match Preview",
+        "line": null,
+        "odds": 3.45,
+        "bookmaker": "market",
+        "edgePct": 3.5,
+        "evPct": null,
         "modelProbPct": null
       }
     },
@@ -286,107 +1011,6 @@
         "bookmaker": "market",
         "edgePct": 3.5,
         "evPct": null,
-        "modelProbPct": null
-      }
-    },
-    {
-      "id": "2e372f905893",
-      "slug": "2026-12-21-football-everton-vs-sunderland",
-      "date": "2026-12-21",
-      "time": "26.12.2026 15:00",
-      "publishedAt": "2026-12-21T11:44:05Z",
-      "sport": "football",
-      "league": "England - Premier League",
-      "home": "Everton",
-      "away": "Sunderland",
-      "headline": "Everton vs Sunderland Prediction & Odds: 55% Line Trend (Dec 21)",
-      "deck": "Everton host Sunderland in England - Premier League (2026-12-21), with the Pinnacle Total 2.25 line drawing sharp analytical interest. PicklyPro breaks down recent scoring form, head-to-head coverage, and team availability before kick-off.",
-      "tacticalAngle": "England - Premier League: 55% historical cover",
-      "keyTakeaways": [
-        "Combined sample hit rate: 11/20 (55%) across recent team matches and H2H.",
-        "PicklyPro model projects 3.19 total versus the pinnacle line of 2.25.",
-        "Market watch: sharp odds movement detected (12.0% shift toward 1)."
-      ],
-      "sections": [
-        {
-          "heading": "Matchup Overview and Market Line",
-          "paragraphs": [
-            "England - Premier League action brings Everton against Sunderland on 2026-12-21 at 26.12.2026 15:00 UTC. Bookmakers currently center the Total 2.25 line around Bookmaker line 2.25 @ 1.89. Over the combined recent sample tracked by PicklyPro, the target side has landed in 11 of 20 matches (55%), creating a measurable gap against implied market pricing."
-          ]
-        },
-        {
-          "heading": "Recent Form and H2H Line Coverage",
-          "paragraphs": [
-            "Recent numbers paint a clear profile: Everton have hit the mark in 7 of their last 10 outings (70%); Sunderland check in at 4 of 10 (40%)."
-          ]
-        },
-        {
-          "heading": "Lineups, Injuries and Tactical Context",
-          "paragraphs": [
-            "No major late absences are currently flagged on our lineup feeds for Everton or Sunderland. That puts the focus squarely on baseline scoring pace, venue splits, and closing line value."
-          ]
-        },
-        {
-          "heading": "PicklyPro Model Outlook",
-          "paragraphs": [
-            "PicklyPro's calibrated Decision Manager rates this setup at 51% approval with medium trap risk. Current model pricing favors OVER 2.25 at 1.89, backed by a 5.6% modeled edge."
-          ]
-        }
-      ],
-      "verdictSummary": "PicklyPro's calibrated Decision Manager rates this setup at 51% approval with medium trap risk. Current model pricing favors OVER 2.25 at 1.89, backed by a 5.6% modeled edge.",
-      "keyMetrics": [
-        {
-          "label": "Bookmaker Line",
-          "value": "2.25 (Pinnacle)"
-        },
-        {
-          "label": "Model Projection",
-          "value": "3.19"
-        },
-        {
-          "label": "H2H + Recent Cover",
-          "value": "11/20 (55%)"
-        },
-        {
-          "label": "Market Move",
-          "value": "-12% drop"
-        }
-      ],
-      "availability": null,
-      "droppingOdds": {
-        "dropPct": 12.0,
-        "side": "1",
-        "openOdds": 2.1,
-        "currentOdds": 1.84
-      },
-      "coverPath": "outputs/articles_covers/2026-12-21-football-everton-vs-sunderland.jpg",
-      "coverSource": "pickly-matchday-card",
-      "readingTimeMin": 2,
-      "writerModel": "pickly-data-desk",
-      "decisionManager": {
-        "source": "gemini-decision-1",
-        "approveProb": 0.506,
-        "action": "PUBLISH_STANDARD",
-        "trapRisk": "medium",
-        "editorialScore": 0.497,
-        "confidence": 0.456
-      },
-      "editorialQa": {
-        "source": "gemini-decision-1",
-        "approved": false,
-        "factualProb": 0.403,
-        "toneProb": 0.245,
-        "qualityTier": "weak"
-      },
-      "modelPick": {
-        "grade": "B",
-        "market": "over_under",
-        "pickLabel": "OVER 2.25",
-        "line": 2.25,
-        "odds": 1.89,
-        "bookmaker": "pinnacle",
-        "edgePct": 5.6,
-        "evPct": 10.7,
         "modelProbPct": null
       }
     },
@@ -483,457 +1107,6 @@
         "bookmaker": "pinnacle",
         "edgePct": 4.5,
         "evPct": 8.8,
-        "modelProbPct": null
-      }
-    },
-    {
-      "id": "db6c7dca9564",
-      "slug": "2026-12-21-football-ipswich-vs-brentford",
-      "date": "2026-12-21",
-      "time": "26.12.2026 15:00",
-      "publishedAt": "2026-12-21T11:44:05Z",
-      "sport": "football",
-      "league": "England - Premier League",
-      "home": "Ipswich",
-      "away": "Brentford",
-      "headline": "Ipswich vs Brentford Prediction & Odds: 65% Line Trend (Dec 21)",
-      "deck": "Ipswich host Brentford in England - Premier League (2026-12-21), with the Pinnacle Total 2.75 line drawing sharp analytical interest. PicklyPro breaks down recent scoring form, head-to-head coverage, and team availability before kick-off.",
-      "tacticalAngle": "England - Premier League: 65% historical cover",
-      "keyTakeaways": [
-        "Combined sample hit rate: 13/20 (65%) across recent team matches and H2H.",
-        "PicklyPro model projects 3.67 total versus the pinnacle line of 2.75."
-      ],
-      "sections": [
-        {
-          "heading": "Matchup Overview and Market Line",
-          "paragraphs": [
-            "England - Premier League action brings Ipswich against Brentford on 2026-12-21 at 26.12.2026 15:00 UTC. Bookmakers currently center the Total 2.75 line around Bookmaker line 2.75 @ 1.8. Over the combined recent sample tracked by PicklyPro, the target side has landed in 13 of 20 matches (65%), creating a measurable gap against implied market pricing."
-          ]
-        },
-        {
-          "heading": "Recent Form and H2H Line Coverage",
-          "paragraphs": [
-            "Recent numbers paint a clear profile: Ipswich have hit the mark in 7 of their last 10 outings (70%); Brentford check in at 6 of 10 (60%)."
-          ]
-        },
-        {
-          "heading": "Lineups, Injuries and Tactical Context",
-          "paragraphs": [
-            "No major late absences are currently flagged on our lineup feeds for Ipswich or Brentford. That puts the focus squarely on baseline scoring pace, venue splits, and closing line value."
-          ]
-        },
-        {
-          "heading": "PicklyPro Model Outlook",
-          "paragraphs": [
-            "PicklyPro's calibrated Decision Manager rates this setup at 30% approval with medium trap risk. Current model pricing favors OVER 2.75 at 1.8, backed by a 10.5% modeled edge."
-          ]
-        }
-      ],
-      "verdictSummary": "PicklyPro's calibrated Decision Manager rates this setup at 30% approval with medium trap risk. Current model pricing favors OVER 2.75 at 1.8, backed by a 10.5% modeled edge.",
-      "keyMetrics": [
-        {
-          "label": "Bookmaker Line",
-          "value": "2.75 (Pinnacle)"
-        },
-        {
-          "label": "Model Projection",
-          "value": "3.67"
-        },
-        {
-          "label": "H2H + Recent Cover",
-          "value": "13/20 (65%)"
-        }
-      ],
-      "availability": null,
-      "droppingOdds": null,
-      "coverPath": "outputs/articles_covers/2026-12-21-football-ipswich-vs-brentford.jpg",
-      "coverSource": "pickly-matchday-card",
-      "readingTimeMin": 2,
-      "writerModel": "pickly-data-desk",
-      "decisionManager": {
-        "source": "gemini-decision-1",
-        "approveProb": 0.3,
-        "action": "WATCHLIST",
-        "trapRisk": "medium",
-        "editorialScore": 0.398,
-        "confidence": 0.423
-      },
-      "editorialQa": {
-        "source": "gemini-decision-1",
-        "approved": false,
-        "factualProb": 0.394,
-        "toneProb": 0.242,
-        "qualityTier": "weak"
-      },
-      "modelPick": {
-        "grade": "B",
-        "market": "over_under",
-        "pickLabel": "OVER 2.75",
-        "line": 2.75,
-        "odds": 1.8,
-        "bookmaker": "pinnacle",
-        "edgePct": 10.5,
-        "evPct": 18.9,
-        "modelProbPct": null
-      }
-    },
-    {
-      "id": "fae503e50b52",
-      "slug": "2026-12-21-football-hull-vs-liverpool",
-      "date": "2026-12-21",
-      "time": "26.12.2026 17:30",
-      "publishedAt": "2026-12-21T11:44:05Z",
-      "sport": "football",
-      "league": "England - Premier League",
-      "home": "Hull",
-      "away": "Liverpool",
-      "headline": "Hull vs Liverpool Prediction & Odds: 53% Line Trend (Dec 21)",
-      "deck": "Hull host Liverpool in England - Premier League (2026-12-21), with the Pinnacle Total 3.0 line drawing sharp analytical interest. PicklyPro breaks down recent scoring form, head-to-head coverage, and team availability before kick-off.",
-      "tacticalAngle": "England - Premier League: 53% historical cover",
-      "keyTakeaways": [
-        "Combined sample hit rate: 8/15 (53%) across recent team matches and H2H.",
-        "PicklyPro model projects 2.88 total versus the pinnacle line of 3.0."
-      ],
-      "sections": [
-        {
-          "heading": "Matchup Overview and Market Line",
-          "paragraphs": [
-            "England - Premier League action brings Hull against Liverpool on 2026-12-21 at 26.12.2026 17:30 UTC. Bookmakers currently center the Total 3.0 line around Bookmaker line 3.0 @ 1.87. Over the combined recent sample tracked by PicklyPro, the target side has landed in 8 of 15 matches (53%), creating a measurable gap against implied market pricing."
-          ]
-        },
-        {
-          "heading": "Recent Form and H2H Line Coverage",
-          "paragraphs": [
-            "Recent numbers paint a clear profile: Hull have hit the mark in 6 of their last 9 outings (67%); Liverpool check in at 2 of 6 (33%)."
-          ]
-        },
-        {
-          "heading": "Lineups, Injuries and Tactical Context",
-          "paragraphs": [
-            "No major late absences are currently flagged on our lineup feeds for Hull or Liverpool. That puts the focus squarely on baseline scoring pace, venue splits, and closing line value."
-          ]
-        },
-        {
-          "heading": "PicklyPro Model Outlook",
-          "paragraphs": [
-            "PicklyPro's calibrated Decision Manager rates this setup at 41% approval with medium trap risk. Current model pricing favors UNDER 3 at 1.87, backed by a 6.1% modeled edge."
-          ]
-        }
-      ],
-      "verdictSummary": "PicklyPro's calibrated Decision Manager rates this setup at 41% approval with medium trap risk. Current model pricing favors UNDER 3 at 1.87, backed by a 6.1% modeled edge.",
-      "keyMetrics": [
-        {
-          "label": "Bookmaker Line",
-          "value": "3.0 (Pinnacle)"
-        },
-        {
-          "label": "Model Projection",
-          "value": "2.88"
-        },
-        {
-          "label": "H2H + Recent Cover",
-          "value": "8/15 (53%)"
-        }
-      ],
-      "availability": null,
-      "droppingOdds": null,
-      "coverPath": "outputs/articles_covers/2026-12-21-football-hull-vs-liverpool.jpg",
-      "coverSource": "pickly-matchday-card",
-      "readingTimeMin": 2,
-      "writerModel": "pickly-data-desk",
-      "decisionManager": {
-        "source": "gemini-decision-1",
-        "approveProb": 0.411,
-        "action": "PUBLISH_STANDARD",
-        "trapRisk": "medium",
-        "editorialScore": 0.36,
-        "confidence": 0.452
-      },
-      "editorialQa": {
-        "source": "gemini-decision-1",
-        "approved": false,
-        "factualProb": 0.425,
-        "toneProb": 0.268,
-        "qualityTier": "weak"
-      },
-      "modelPick": {
-        "grade": "B",
-        "market": "over_under",
-        "pickLabel": "UNDER 3",
-        "line": 3.0,
-        "odds": 1.87,
-        "bookmaker": "pinnacle",
-        "edgePct": 6.1,
-        "evPct": 11.5,
-        "modelProbPct": null
-      }
-    },
-    {
-      "id": "0b590766a921",
-      "slug": "2026-12-21-football-wolfsburg-k-vs-union-berlin-k",
-      "date": "2026-12-21",
-      "time": "21.12.2026 17:00",
-      "publishedAt": "2026-12-21T11:44:05Z",
-      "sport": "football",
-      "league": "Bundesliga Women",
-      "home": "Wolfsburg K",
-      "away": "Union Berlin K",
-      "headline": "Wolfsburg K vs Union Berlin K Prediction & Odds: 52% Line Trend (Dec 21)",
-      "deck": "Wolfsburg K host Union Berlin K in Bundesliga Women (2026-12-21), with the Pinnacle Both Teams to Score market drawing sharp analytical interest. PicklyPro breaks down recent scoring form, head-to-head coverage, and team availability before kick-off.",
-      "tacticalAngle": "Bundesliga Women: 52% historical cover",
-      "keyTakeaways": [
-        "Combined sample hit rate: 11/21 (52%) across recent team matches and H2H."
-      ],
-      "sections": [
-        {
-          "heading": "Matchup Overview and Market Line",
-          "paragraphs": [
-            "Bundesliga Women action brings Wolfsburg K against Union Berlin K on 2026-12-21 at 21.12.2026 17:00 UTC. Bookmakers currently center the Both Teams to Score market around BTTS odds 1.85. Over the combined recent sample tracked by PicklyPro, the target side has landed in 11 of 21 matches (52%), creating a measurable gap against implied market pricing."
-          ]
-        },
-        {
-          "heading": "Recent Form and H2H Line Coverage",
-          "paragraphs": [
-            "Recent numbers paint a clear profile: Wolfsburg K have hit the mark in 5 of their last 10 outings (50%); Union Berlin K check in at 5 of 10 (50%); head-to-head history sits at 1/1 (100%) with recent scorelines 3-3."
-          ]
-        },
-        {
-          "heading": "Lineups, Injuries and Tactical Context",
-          "paragraphs": [
-            "No major late absences are currently flagged on our lineup feeds for Wolfsburg K or Union Berlin K. That puts the focus squarely on baseline scoring pace, venue splits, and closing line value."
-          ]
-        },
-        {
-          "heading": "PicklyPro Model Outlook",
-          "paragraphs": [
-            "PicklyPro's calibrated Decision Manager rates this setup at 48% approval with medium trap risk. Because this matchup qualifies as a high-conviction Grade A selection, the exact side, expected value, and stake size are unlocked for PicklyPro Pass members in the model box below."
-          ]
-        }
-      ],
-      "verdictSummary": "PicklyPro's calibrated Decision Manager rates this setup at 48% approval with medium trap risk. Because this matchup qualifies as a high-conviction Grade A selection, the exact side, expected value, and stake size are unlocked for PicklyPro Pass members in the model box below.",
-      "keyMetrics": [
-        {
-          "label": "Market",
-          "value": "BTTS"
-        },
-        {
-          "label": "Model Projection",
-          "value": "4.92"
-        },
-        {
-          "label": "H2H + Recent Cover",
-          "value": "11/21 (52%)"
-        },
-        {
-          "label": "H2H Cover",
-          "value": "1/1 (100%)"
-        }
-      ],
-      "availability": null,
-      "droppingOdds": null,
-      "coverPath": "outputs/articles_covers/2026-12-21-football-wolfsburg-k-vs-union-berlin-k.jpg",
-      "coverSource": "pickly-matchday-card",
-      "readingTimeMin": 2,
-      "writerModel": "pickly-data-desk",
-      "decisionManager": {
-        "source": "gemini-decision-1",
-        "approveProb": 0.478,
-        "action": "PUBLISH_STANDARD",
-        "trapRisk": "medium",
-        "editorialScore": 0.241,
-        "confidence": 0.41
-      },
-      "editorialQa": {
-        "source": "deadline-fallback",
-        "publishReady": true
-      },
-      "modelPick": {
-        "grade": "A",
-        "market": "btts",
-        "line": null,
-        "bookmaker": "pinnacle",
-        "locked": true,
-        "vaultLocked": true
-      }
-    },
-    {
-      "id": "cb78c2d1836a",
-      "slug": "2026-12-21-football-tottenham-vs-bournemouth",
-      "date": "2026-12-21",
-      "time": "26.12.2026 15:00",
-      "publishedAt": "2026-12-21T11:44:05Z",
-      "sport": "football",
-      "league": "England - Premier League",
-      "home": "Tottenham",
-      "away": "Bournemouth",
-      "headline": "Tottenham vs Bournemouth Prediction & Odds: 40% Line Trend (Dec 21)",
-      "deck": "Tottenham host Bournemouth in England - Premier League (2026-12-21), with the Pinnacle Total 2.75 line drawing sharp analytical interest. PicklyPro breaks down recent scoring form, head-to-head coverage, and team availability before kick-off.",
-      "tacticalAngle": "England - Premier League: 40% historical cover",
-      "keyTakeaways": [
-        "Combined sample hit rate: 8/20 (40%) across recent team matches and H2H.",
-        "PicklyPro model projects 3.29 total versus the pinnacle line of 2.75."
-      ],
-      "sections": [
-        {
-          "heading": "Matchup Overview and Market Line",
-          "paragraphs": [
-            "England - Premier League action brings Tottenham against Bournemouth on 2026-12-21 at 26.12.2026 15:00 UTC. Bookmakers currently center the Total 2.75 line around Bookmaker line 2.75 @ 2.0. Over the combined recent sample tracked by PicklyPro, the target side has landed in 8 of 20 matches (40%), creating a measurable gap against implied market pricing."
-          ]
-        },
-        {
-          "heading": "Recent Form and H2H Line Coverage",
-          "paragraphs": [
-            "Recent numbers paint a clear profile: Tottenham have hit the mark in 3 of their last 10 outings (30%); Bournemouth check in at 5 of 10 (50%)."
-          ]
-        },
-        {
-          "heading": "Lineups, Injuries and Tactical Context",
-          "paragraphs": [
-            "No major late absences are currently flagged on our lineup feeds for Tottenham or Bournemouth. That puts the focus squarely on baseline scoring pace, venue splits, and closing line value."
-          ]
-        },
-        {
-          "heading": "PicklyPro Model Outlook",
-          "paragraphs": [
-            "PicklyPro's calibrated Decision Manager rates this setup at 23% approval with medium trap risk. Current model pricing favors OVER 2.75 at 2.0, backed by a 8.2% modeled edge."
-          ]
-        }
-      ],
-      "verdictSummary": "PicklyPro's calibrated Decision Manager rates this setup at 23% approval with medium trap risk. Current model pricing favors OVER 2.75 at 2.0, backed by a 8.2% modeled edge.",
-      "keyMetrics": [
-        {
-          "label": "Bookmaker Line",
-          "value": "2.75 (Pinnacle)"
-        },
-        {
-          "label": "Model Projection",
-          "value": "3.29"
-        },
-        {
-          "label": "H2H + Recent Cover",
-          "value": "8/20 (40%)"
-        }
-      ],
-      "availability": null,
-      "droppingOdds": null,
-      "coverPath": "outputs/articles_covers/2026-12-21-football-tottenham-vs-bournemouth.jpg",
-      "coverSource": "pickly-matchday-card",
-      "readingTimeMin": 2,
-      "writerModel": "pickly-data-desk",
-      "decisionManager": {
-        "source": "gemini-decision-1",
-        "approveProb": 0.234,
-        "action": "PUBLISH_STANDARD",
-        "trapRisk": "medium",
-        "editorialScore": 0.353,
-        "confidence": 0.359
-      },
-      "editorialQa": {
-        "source": "deadline-fallback",
-        "publishReady": true
-      },
-      "modelPick": {
-        "grade": "B",
-        "market": "over_under",
-        "pickLabel": "OVER 2.75",
-        "line": 2.75,
-        "odds": 2.0,
-        "bookmaker": "pinnacle",
-        "edgePct": 8.2,
-        "evPct": 16.4,
-        "modelProbPct": null
-      }
-    },
-    {
-      "id": "d626b2095ed4",
-      "slug": "2026-12-21-basketball-brooklyn-nets-vs-portland-trail-blazers",
-      "date": "2026-12-21",
-      "time": "00:40",
-      "publishedAt": "2026-12-21T11:44:05Z",
-      "sport": "basketball",
-      "league": "NBA",
-      "home": "Brooklyn Nets",
-      "away": "Portland Trail Blazers",
-      "headline": "Brooklyn Nets vs Portland Trail Blazers Prediction & Odds: 59% Line Trend (Dec 21)",
-      "deck": "Brooklyn Nets host Portland Trail Blazers in NBA (2026-12-21), with the Pinnacle Total 221.5 line drawing sharp analytical interest. PicklyPro breaks down recent scoring form, head-to-head coverage, and team availability before kick-off.",
-      "tacticalAngle": "NBA: 59% historical cover",
-      "keyTakeaways": [
-        "Combined sample hit rate: 13/22 (59%) across recent team matches and H2H.",
-        "PicklyPro model projects 225.1 total versus the pinnacle line of 221.5.",
-        "Head-to-head meetings covered the target threshold in 1/2 (50%) clashes."
-      ],
-      "sections": [
-        {
-          "heading": "Matchup Overview and Market Line",
-          "paragraphs": [
-            "NBA action brings Brooklyn Nets against Portland Trail Blazers on 2026-12-21 at 00:40 UTC. Bookmakers currently center the Total 221.5 line around Bookmaker line 221.5 @ 1.99. Over the combined recent sample tracked by PicklyPro, the target side has landed in 13 of 22 matches (59%), creating a measurable gap against implied market pricing."
-          ]
-        },
-        {
-          "heading": "Recent Form and H2H Line Coverage",
-          "paragraphs": [
-            "Recent numbers paint a clear profile: Brooklyn Nets have hit the mark in 7 of their last 10 outings (70%); Portland Trail Blazers check in at 5 of 10 (50%); head-to-head history sits at 1/2 (50%) with recent scorelines 134-99, 95-114."
-          ]
-        },
-        {
-          "heading": "Lineups, Injuries and Tactical Context",
-          "paragraphs": [
-            "No major late absences are currently flagged on our lineup feeds for Brooklyn Nets or Portland Trail Blazers. That puts the focus squarely on baseline scoring pace, venue splits, and closing line value."
-          ]
-        },
-        {
-          "heading": "PicklyPro Model Outlook",
-          "paragraphs": [
-            "PicklyPro's calibrated Decision Manager rates this setup at 55% approval with medium trap risk. Current model pricing favors OVER 221.5 at 1.99, backed by a 6.1% modeled edge."
-          ]
-        }
-      ],
-      "verdictSummary": "PicklyPro's calibrated Decision Manager rates this setup at 55% approval with medium trap risk. Current model pricing favors OVER 221.5 at 1.99, backed by a 6.1% modeled edge.",
-      "keyMetrics": [
-        {
-          "label": "Bookmaker Line",
-          "value": "221.5 (Pinnacle)"
-        },
-        {
-          "label": "Model Projection",
-          "value": "225.1"
-        },
-        {
-          "label": "H2H + Recent Cover",
-          "value": "13/22 (59%)"
-        },
-        {
-          "label": "H2H Cover",
-          "value": "1/2 (50%)"
-        }
-      ],
-      "availability": null,
-      "droppingOdds": null,
-      "coverPath": "outputs/articles_covers/2026-12-21-basketball-brooklyn-nets-vs-portland-trail-blazers.jpg",
-      "coverSource": "pickly-matchday-card",
-      "readingTimeMin": 2,
-      "writerModel": "pickly-data-desk",
-      "decisionManager": {
-        "source": "gemini-decision-1",
-        "approveProb": 0.549,
-        "action": "PUBLISH_STANDARD",
-        "trapRisk": "medium",
-        "editorialScore": 0.133,
-        "confidence": 0.48
-      },
-      "editorialQa": {
-        "source": "deadline-fallback",
-        "publishReady": true
-      },
-      "modelPick": {
-        "grade": "B",
-        "market": "over_under",
-        "pickLabel": "OVER 221.5",
-        "line": 221.5,
-        "odds": 1.99,
-        "bookmaker": "pinnacle",
-        "edgePct": 6.1,
-        "evPct": 12.2,
         "modelProbPct": null
       }
     },
