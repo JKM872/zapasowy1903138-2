@@ -141,10 +141,11 @@
   "netKey": 0,
   "llmAt": "2026-12-22T08:40:54.798829+00:00",
   "sport": "tennis",
-  "signals": [],
-  "status": "no_key_absence",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-22T08:40:54.798829+00:00|False"
+  "aiSummarySig": "2026-12-22T08:40:54.798829+00:00|False",
+  "lastFailAt": "2026-12-22T09:26:22.171564+00:00",
+  "signals": [],
+  "status": "no_key_absence"
  },
  "tennis|Oki Y.|Tyagi K.": {
   "checkedAt": "2026-12-22T08:40:54.798829+00:00",
@@ -171,5 +172,327 @@
   "status": "no_key_absence",
   "aiSummary": "No confirmed team news yet",
   "aiSummarySig": "2026-12-22T08:40:54.798829+00:00|False"
+ },
+ "handball|Ribe-Esbjerg|Skjern": {
+  "checkedAt": "2026-12-22T09:26:22.171564+00:00",
+  "source": "llm",
+  "confirmed": false,
+  "side": "away",
+  "home": [
+   {
+    "name": "Jerry Tollbring",
+    "importance": "star",
+    "status": "out",
+    "reason": "Serious ACL knee injury, out for the rest of the season"
+   }
+  ],
+  "away": [],
+  "sources": [
+   "https://hbold.dk/ribe-esbjerg-stjerne-alvorligt-skadet-misser-resten-af-saesonen/",
+   "https://rehh.dk/nu-handler-det-om-at-passe-godt-paa-jerry/",
+   "https://hbold.dk/marc-uhd-foer-skjern-brag-vi-skal-op-paa-hesten-igen/",
+   "https://hbold.dk/frygter-det-vaerste-jeg-tror-at-han-desvaerre-er-ude-resten-af-saesonen/",
+   "https://hbold.dk/efter-nedtur-mod-gog-skjern-har-noget-at-bevise/"
+  ],
+  "lineup": null,
+  "board": "ok",
+  "top_block": false,
+  "netStars": -1,
+  "netKey": -1,
+  "llmAt": "2026-12-22T09:26:22.171564+00:00",
+  "sport": "handball",
+  "eventId": 16524585,
+  "teams": {
+   "home": 74013,
+   "away": 4080
+  },
+  "competition": {
+   "name": "Betoro Herreligaen",
+   "ts": 1797960600,
+   "tier": 1
+  },
+  "keyPlayers": {
+   "away": [
+    {
+     "id": 1442484,
+     "name": "M. Midtgaard",
+     "goalie": false,
+     "apps": 5,
+     "starts": 0,
+     "avg": 5.8,
+     "last": 2.0,
+     "share": 0.176,
+     "minutes": 0.0,
+     "unit": "goals"
+    },
+    {
+     "id": 964463,
+     "name": "J. L. Andersen",
+     "goalie": false,
+     "apps": 5,
+     "starts": 0,
+     "avg": 5.6,
+     "last": 10.0,
+     "share": 0.17,
+     "minutes": 0.0,
+     "unit": "goals"
+    },
+    {
+     "id": 1889121,
+     "name": "A. Månsson",
+     "goalie": false,
+     "apps": 5,
+     "starts": 0,
+     "avg": 4.6,
+     "last": 3.0,
+     "share": 0.139,
+     "minutes": 0.0,
+     "unit": "goals"
+    }
+   ]
+  },
+  "nextFixture": {
+   "away": {
+    "ts": 1802026800,
+    "tournament": "Betoro Herreligaen",
+    "round": "",
+    "tier": 1,
+    "eid": 16524595
+   }
+  },
+  "signals": [],
+  "status": "no_key_absence",
+  "aiSummary": "Ribe-Esbjerg misses star Jerry Tollbring due to a serious ACL knee injury that rules him out for the rest of the season, while Skjern has no reported absences.",
+  "aiSummarySig": "2026-12-22T09:26:22.171564+00:00|False"
+ },
+ "handball|Ferndorf|Essen": {
+  "checkedAt": "2026-12-22T09:26:22.171564+00:00",
+  "source": "llm",
+  "confirmed": false,
+  "side": "away",
+  "home": [],
+  "away": [],
+  "sources": [
+   "https://www.opel-hbl.de/de/match/3c04ccc6-79f3-11f1-bbb5-e53b4f4de3cc",
+   "https://www.dyn.sport/event/TuS_Ferndorf_TuSEM_Essen_106420",
+   "https://ran.joyn.de/sports/ticker/ma12191806-tus-ferndorf-tusem-essen",
+   "https://handballtoday.com/de/matches/tus-ferndorf-vs-tusem-essen-3379",
+   "https://scores.sir.sportradar.com/en/match/72473978"
+  ],
+  "lineup": null,
+  "board": "ok",
+  "top_block": false,
+  "netStars": 0,
+  "netKey": 0,
+  "llmAt": "2026-12-22T09:26:22.171564+00:00",
+  "sport": "handball",
+  "eventId": 16419516,
+  "teams": {
+   "home": 23811,
+   "away": 3989
+  },
+  "competition": {
+   "name": "2. HBL",
+   "ts": 1797964200,
+   "tier": 1
+  },
+  "keyPlayers": {
+   "away": [
+    {
+     "id": 1617856,
+     "name": "F. Mart",
+     "goalie": false,
+     "apps": 5,
+     "starts": 0,
+     "avg": 7.6,
+     "last": 8.0,
+     "share": 0.26,
+     "minutes": 0.0,
+     "unit": "goals"
+    },
+    {
+     "id": 941800,
+     "name": "M. Neuhaus",
+     "goalie": false,
+     "apps": 5,
+     "starts": 0,
+     "avg": 3.8,
+     "last": 7.0,
+     "share": 0.13,
+     "minutes": 0.0,
+     "unit": "goals"
+    },
+    {
+     "id": 1400084,
+     "name": "F. Eissing",
+     "goalie": false,
+     "apps": 5,
+     "starts": 0,
+     "avg": 3.2,
+     "last": 3.0,
+     "share": 0.11,
+     "minutes": 0.0,
+     "unit": "goals"
+    }
+   ]
+  },
+  "nextFixture": {
+   "away": {
+    "ts": 1801933200,
+    "tournament": "2. HBL",
+    "round": "",
+    "tier": 1,
+    "eid": 16419503
+   }
+  },
+  "signals": [],
+  "status": "no_key_absence",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-22T09:26:22.171564+00:00|False"
+ },
+ "handball|Sønderjyske|Fredericia": {
+  "checkedAt": "2026-12-22T09:26:22.171564+00:00",
+  "source": "llm",
+  "confirmed": false,
+  "side": "away",
+  "home": [
+   {
+    "name": "Sebastian Augustinussen",
+    "importance": "key",
+    "status": "out",
+    "reason": "korsbåndsskade, ude resten af sæsonen"
+   }
+  ],
+  "away": [
+   {
+    "name": "Kristian Hübert Larsen",
+    "importance": "key",
+    "status": "out",
+    "reason": "knæskade, ude resten af sæsonen"
+   }
+  ],
+  "sources": [
+   "https://soenderjyskehh.dk/2026/12/15/sebastian-augustinussen-ude-resten-af-saesonen/",
+   "https://hbold.dk/fhk-spiller-ude-resten-af-saesonen/",
+   "https://sport.tv2.dk/haandbold/herreligaen/herrer/kamp/2026-12-22-soenderjyske-mod-fredericia-hk",
+   "https://scores.sir.sportradar.com/en/match/72840438",
+   "https://fhk.dk/liga-herrer/naeste-kamp"
+  ],
+  "lineup": null,
+  "board": "ok",
+  "top_block": false,
+  "netStars": 0,
+  "netKey": 0,
+  "llmAt": "2026-12-22T09:26:22.171564+00:00",
+  "sport": "handball",
+  "signals": [],
+  "status": "no_key_absence",
+  "aiSummary": "Both teams miss a key player for the rest of the season due to knee injuries (Sønderjyske's Sebastian Augustinussen with a cruciate ligament injury and Fredericia's Kristian Hübert Larsen). Since both sides are missing an important player, this absence does not weaken our pick for the away team.",
+  "aiSummarySig": "2026-12-22T09:26:22.171564+00:00|False"
+ },
+ "tennis|Artemeva V.|Kapcia V.": {
+  "checkedAt": "2026-12-22T09:26:22.171564+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "home",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "llmAt": "2026-12-22T09:26:22.171564+00:00",
+  "sport": "tennis",
+  "signals": [],
+  "status": "unknown",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-22T09:26:22.171564+00:00|False"
+ },
+ "tennis|Attig S.|Brunet-Brady A.": {
+  "checkedAt": "2026-12-22T09:26:22.171564+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "away",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "llmAt": "2026-12-22T09:26:22.171564+00:00",
+  "sport": "tennis",
+  "signals": [],
+  "status": "unknown",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-22T09:26:22.171564+00:00|False"
+ },
+ "tennis|Rio Ave|Benfica": {
+  "checkedAt": "2026-12-22T09:26:22.171564+00:00",
+  "source": "search",
+  "confirmed": false,
+  "side": "away",
+  "home": [
+   {
+    "name": "Marios Vrousai",
+    "importance": "key",
+    "status": "out",
+    "reason": "injury",
+    "url": "https://myfinal11.in/rio-ave-vs-benfica-match-prediction-primeira-liga-2026-27"
+   },
+   {
+    "name": "Cezary Miszta",
+    "importance": "other",
+    "status": "out",
+    "reason": "injury",
+    "url": "https://myfinal11.in/rio-ave-vs-benfica-match-prediction-primeira-liga-2026-27"
+   },
+   {
+    "name": "Ze Carlos",
+    "importance": "other",
+    "status": "out",
+    "reason": "injury",
+    "url": "https://myfinal11.in/rio-ave-vs-benfica-match-prediction-primeira-liga-2026-27"
+   },
+   {
+    "name": "Nelson Abbey",
+    "importance": "other",
+    "status": "out",
+    "reason": "injury",
+    "url": "https://footballwhispers.com/blog/rio-ave-vs-benfica-prediction-21-12-2026"
+   }
+  ],
+  "away": [
+   {
+    "name": "Leandro Barreiro",
+    "importance": "key",
+    "status": "out",
+    "reason": "injury",
+    "url": "https://myfinal11.in/rio-ave-vs-benfica-match-prediction-primeira-liga-2026-27"
+   }
+  ],
+  "sources": [
+   "https://myfinal11.in/rio-ave-vs-benfica-match-prediction-primeira-liga-2026-27",
+   "https://footballwhispers.com/blog/rio-ave-vs-benfica-prediction-21-12-2026"
+  ],
+  "lineup": null,
+  "board": "ok",
+  "top_block": false,
+  "netStars": 0,
+  "netKey": 0,
+  "llmAt": "2026-12-22T09:26:22.171564+00:00",
+  "sport": "tennis",
+  "signals": [],
+  "status": "no_key_absence",
+  "aiSummary": "Rio Ave misses key player Marios Vrousai and others, while Benfica misses key player Leandro Barreiro to injury.",
+  "aiSummarySig": "2026-12-22T09:26:22.171564+00:00|False"
+ },
+ "tennis|Takahata R.|Matsuda R.": {
+  "checkedAt": "2026-12-22T09:26:22.171564+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "away",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "llmAt": "2026-12-22T09:26:22.171564+00:00",
+  "sport": "tennis",
+  "signals": [],
+  "status": "unknown",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-22T09:26:22.171564+00:00|False"
  }
 }
