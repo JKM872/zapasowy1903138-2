@@ -17,13 +17,15 @@
       "league": null,
       "country": "",
       "sport": "handball",
-      "matchUrl": "https://www.livesport.com/pl/mecz/pilka-reczna/barcelona-WfcbnFIB/torrelavega-AmUsJnvn/?mid=tUyT5Ldt",
+      "matchUrl": "https://www.livesport.com/pl/mecz/pilka-reczna/barcelona-WfcbnFIB/torrelavega-AmUsJnvn/",
       "qualifies": true,
       "channelQualifies": false,
       "channelSkipReasons": [
         "odds_below_threshold"
       ],
-      "channelSkipWarnings": [],
+      "channelSkipWarnings": [
+        "fan_vote_missing"
+      ],
       "h2h": {
         "home": 0,
         "draw": 0,
@@ -175,17 +177,17 @@
       "category": null,
       "nationalFriendly": false,
       "odds": {
-        "home": 14.0,
-        "draw": 23.0,
-        "away": 1.02,
-        "bookmaker": "Pinnacle"
+        "home": 24.0,
+        "draw": 35.0,
+        "away": 1.05,
+        "bookmaker": "oddssafari_coupon"
       },
       "forebet": null,
       "sofascore": {
         "home": 3,
         "draw": 2,
         "away": 95,
-        "votes": 412
+        "votes": 417
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
@@ -215,7 +217,7 @@
         "form_available": true,
         "h2h_count": 5,
         "consensus_strength": "moderate",
-        "market_model_gap": -4.939,
+        "market_model_gap": -2.138,
         "skip_reason": null
       },
       "availability": {
@@ -255,7 +257,7 @@
       "league": null,
       "country": "",
       "sport": "handball",
-      "matchUrl": "https://www.livesport.com/pl/mecz/pilka-reczna/eon-horneo-alicante-SdLLX986/la-rioja-Ycb3Fk1T/?mid=S4ti0HQH",
+      "matchUrl": "https://www.livesport.com/pl/mecz/pilka-reczna/eon-horneo-alicante-SdLLX986/la-rioja-Ycb3Fk1T/",
       "qualifies": false,
       "channelQualifies": false,
       "channelSkipReasons": [
@@ -328,7 +330,7 @@
       "league": null,
       "country": "",
       "sport": "handball",
-      "matchUrl": "https://www.livesport.com/pl/mecz/pilka-reczna/granollers-f7aaGVoN/villa-de-aranda-4WMLaPwO/?mid=bi3Os9Aj",
+      "matchUrl": "https://www.livesport.com/pl/mecz/pilka-reczna/granollers-f7aaGVoN/villa-de-aranda-4WMLaPwO/",
       "qualifies": false,
       "channelQualifies": false,
       "channelSkipReasons": [
@@ -509,9 +511,9 @@
       "league": null,
       "country": "",
       "sport": "handball",
-      "matchUrl": "https://www.livesport.com/pl/mecz/pilka-reczna/eisenach-84bHtB1n/wetzlar-63rDfiKQ/?mid=fVl9gHH6",
-      "qualifies": false,
-      "channelQualifies": false,
+      "matchUrl": "https://www.livesport.com/pl/mecz/pilka-reczna/eisenach-84bHtB1n/wetzlar-63rDfiKQ/",
+      "qualifies": true,
+      "channelQualifies": true,
       "channelSkipReasons": [
         "base_qualification_failed"
       ],
@@ -525,53 +527,205 @@
         "total": 5,
         "winRate": 20
       },
-      "homeForm": [],
-      "awayForm": [],
-      "homeFormHome": [],
-      "awayFormAway": [],
-      "formAdvantage": false,
+      "homeForm": [
+        "W",
+        "W",
+        "W",
+        "L",
+        "W"
+      ],
+      "awayForm": [
+        "W",
+        "L",
+        "W",
+        "W",
+        "L"
+      ],
+      "homeFormHome": [
+        "W",
+        "W",
+        "L",
+        "D",
+        "L"
+      ],
+      "awayFormAway": [
+        "W",
+        "L",
+        "W",
+        "L",
+        "L"
+      ],
+      "formAdvantage": true,
       "earlySeason": false,
       "seasonFormConflict": false,
       "form": {
-        "home": [],
-        "away": [],
-        "homeAtHome": [],
-        "awayAtAway": [],
-        "homeClean": null,
-        "awayClean": null,
-        "homeAtHomeClean": null,
-        "awayAtAwayClean": null,
+        "home": [
+          "W",
+          "W",
+          "W",
+          "L",
+          "W"
+        ],
+        "away": [
+          "W",
+          "L",
+          "W",
+          "W",
+          "L"
+        ],
+        "homeAtHome": [
+          "W",
+          "W",
+          "L",
+          "D",
+          "L"
+        ],
+        "awayAtAway": [
+          "W",
+          "L",
+          "W",
+          "L",
+          "L"
+        ],
+        "homeClean": [
+          "W",
+          "W",
+          "W",
+          "L",
+          "W"
+        ],
+        "awayClean": [
+          "W",
+          "L",
+          "W",
+          "W",
+          "L"
+        ],
+        "homeAtHomeClean": [
+          "W",
+          "W",
+          "L",
+          "D",
+          "L"
+        ],
+        "awayAtAwayClean": [
+          "W",
+          "L",
+          "W",
+          "L",
+          "L"
+        ],
         "homeCup": null,
         "awayCup": null,
         "homeCupCompetitions": null,
         "awayCupCompetitions": null,
-        "homeCompetitions": null,
-        "awayCompetitions": null,
-        "homeSeason": null,
-        "awaySeason": null,
-        "homeAtHomeSeason": null,
-        "awayAtAwaySeason": null,
-        "homeSeasonMatches": null,
-        "awaySeasonMatches": null,
-        "friendliesExcluded": null
+        "homeCompetitions": [
+          "Bundesliga (Niemcy)"
+        ],
+        "awayCompetitions": [
+          "Bundesliga (Niemcy)"
+        ],
+        "homeSeason": [
+          "W",
+          "W",
+          "W",
+          "L",
+          "W"
+        ],
+        "awaySeason": [
+          "W",
+          "L",
+          "W",
+          "W",
+          "L"
+        ],
+        "homeAtHomeSeason": [
+          "W",
+          "W",
+          "L"
+        ],
+        "awayAtAwaySeason": [
+          "W",
+          "L",
+          "W",
+          "L"
+        ],
+        "homeSeasonMatches": 5,
+        "awaySeasonMatches": 5,
+        "friendliesExcluded": 0
       },
       "category": null,
       "nationalFriendly": false,
-      "odds": null,
+      "odds": {
+        "home": 1.62,
+        "draw": 8.75,
+        "away": 3.3,
+        "bookmaker": "oddssafari_coupon"
+      },
       "forebet": null,
-      "sofascore": null,
-      "sofascoreFound": null,
+      "sofascore": {
+        "home": 74,
+        "draw": 3,
+        "away": 22,
+        "votes": 334
+      },
+      "sofascoreFound": true,
       "sofascoreSkipReason": null,
       "focusTeam": "away",
-      "scoring": null,
+      "scoring": {
+        "pick": "1",
+        "prob": 68.4,
+        "ev": 0.094,
+        "edge": 5.9,
+        "kelly": 3.9,
+        "confidence": 68.0,
+        "dataQuality": 0.82
+      },
       "tennis": null,
       "baseball": null,
       "confidence": 0,
-      "value_bet": false,
-      "dataQuality": null,
-      "availability": null,
-      "explanation": null,
-      "predictionGrade": null
+      "value_bet": true,
+      "dataQuality": {
+        "sources_available": 3,
+        "quality_score": 0.85,
+        "h2h_available": true,
+        "h2h_neutral": false,
+        "forebet_available": false,
+        "sofascore_available": true,
+        "gemini_available": true,
+        "odds_available": true,
+        "form_available": true,
+        "h2h_count": 5,
+        "consensus_strength": "moderate",
+        "market_model_gap": 6.672,
+        "skip_reason": null
+      },
+      "availability": {
+        "home_days_since_last": null,
+        "away_days_since_last": null,
+        "home_matches_last_7d": 5,
+        "away_matches_last_7d": 5,
+        "home_retirement_flag": false,
+        "away_retirement_flag": false,
+        "schedule_density_home": "normal",
+        "schedule_density_away": "normal",
+        "fatigue_risk": "high",
+        "availability_impact": 0.0
+      },
+      "explanation": {
+        "primary_factors": [
+          "Source consensus: moderate (2/3)",
+          "Form advantage confirmed"
+        ],
+        "risk_factors": [
+          "Fatigue risk: high"
+        ],
+        "data_quality_note": "3/4 sources available (quality: 85%)",
+        "availability_note": "",
+        "expected_edge": 5.9,
+        "consensus_note": "moderate (2 sources agree)"
+      },
+      "predictionGrade": "B"
     },
     {
       "id": -5640809814469723567,
@@ -582,13 +736,15 @@
       "league": null,
       "country": "",
       "sport": "handball",
-      "matchUrl": "https://www.livesport.com/pl/mecz/pilka-reczna/erlangen-bkLK7LRr/magdeburg-t8qpYkr1/?mid=r9dN2LfK",
+      "matchUrl": "https://www.livesport.com/pl/mecz/pilka-reczna/erlangen-bkLK7LRr/magdeburg-t8qpYkr1/",
       "qualifies": true,
       "channelQualifies": false,
       "channelSkipReasons": [
         "odds_below_threshold"
       ],
-      "channelSkipWarnings": [],
+      "channelSkipWarnings": [
+        "fan_vote_missing"
+      ],
       "h2h": {
         "home": 0,
         "draw": 0,
@@ -742,10 +898,10 @@
       "category": null,
       "nationalFriendly": false,
       "odds": {
-        "home": 5.25,
-        "draw": 12.0,
-        "away": 1.25,
-        "bookmaker": "Pinnacle"
+        "home": 6.8,
+        "draw": 13.0,
+        "away": 1.22,
+        "bookmaker": "oddssafari_coupon"
       },
       "forebet": null,
       "sofascore": {
@@ -768,7 +924,7 @@
       },
       "tennis": null,
       "baseball": null,
-      "confidence": 67.0,
+      "confidence": 92,
       "value_bet": true,
       "dataQuality": {
         "sources_available": 3,
@@ -781,8 +937,8 @@
         "odds_available": true,
         "form_available": true,
         "h2h_count": 5,
-        "consensus_strength": "weak",
-        "market_model_gap": 5.9,
+        "consensus_strength": "moderate",
+        "market_model_gap": 3.933,
         "skip_reason": null
       },
       "availability": {
@@ -800,16 +956,16 @@
       "explanation": {
         "primary_factors": [
           "Model probability: 86%",
+          "Source consensus: moderate (2/3)",
           "Form advantage confirmed"
         ],
         "risk_factors": [
-          "Fatigue risk: high",
-          "Sources disagree on prediction"
+          "Fatigue risk: high"
         ],
         "data_quality_note": "3/4 sources available (quality: 85%)",
         "availability_note": "",
         "expected_edge": 5.9,
-        "consensus_note": "weak (1 sources agree)"
+        "consensus_note": "moderate (2 sources agree)"
       },
       "predictionGrade": "B"
     },
@@ -822,7 +978,7 @@
       "league": null,
       "country": "",
       "sport": "handball",
-      "matchUrl": "https://www.livesport.com/pl/mecz/pilka-reczna/burgdorf-zgo3Dvli/hc-hamburg-2XSOzhbr/?mid=xC9yuI2D",
+      "matchUrl": "https://www.livesport.com/pl/mecz/pilka-reczna/burgdorf-zgo3Dvli/hc-hamburg-2XSOzhbr/",
       "qualifies": false,
       "channelQualifies": false,
       "channelSkipReasons": [
@@ -992,7 +1148,7 @@
       "league": null,
       "country": "",
       "sport": "handball",
-      "matchUrl": "https://www.livesport.com/pl/mecz/pilka-reczna/fuchse-berlin-2JspUjT7/gummersbach-OSrtVWD1/?mid=n5o1ewmf",
+      "matchUrl": "https://www.livesport.com/pl/mecz/pilka-reczna/fuchse-berlin-2JspUjT7/gummersbach-OSrtVWD1/",
       "qualifies": false,
       "channelQualifies": false,
       "channelSkipReasons": [
@@ -1178,8 +1334,8 @@
       "league": null,
       "country": "",
       "sport": "handball",
-      "matchUrl": "https://www.livesport.com/pl/mecz/pilka-reczna/goppingen-SdgFUCbe/kiel-ptjyzCDl/?mid=QkHklMuR",
-      "qualifies": false,
+      "matchUrl": "https://www.livesport.com/pl/mecz/pilka-reczna/goppingen-SdgFUCbe/kiel-ptjyzCDl/",
+      "qualifies": true,
       "channelQualifies": false,
       "channelSkipReasons": [
         "base_qualification_failed"
@@ -1194,53 +1350,218 @@
         "total": 5,
         "winRate": 0
       },
-      "homeForm": [],
-      "awayForm": [],
-      "homeFormHome": [],
-      "awayFormAway": [],
-      "formAdvantage": false,
+      "homeForm": [
+        "W",
+        "W",
+        "W",
+        "W",
+        "W"
+      ],
+      "awayForm": [
+        "W",
+        "L",
+        "W",
+        "L",
+        "L"
+      ],
+      "homeFormHome": [
+        "W",
+        "W",
+        "W",
+        "W",
+        "W"
+      ],
+      "awayFormAway": [
+        "L",
+        "W",
+        "L",
+        "L",
+        "W"
+      ],
+      "formAdvantage": true,
       "earlySeason": false,
       "seasonFormConflict": false,
       "form": {
-        "home": [],
-        "away": [],
-        "homeAtHome": [],
-        "awayAtAway": [],
-        "homeClean": null,
-        "awayClean": null,
-        "homeAtHomeClean": null,
-        "awayAtAwayClean": null,
-        "homeCup": null,
-        "awayCup": null,
-        "homeCupCompetitions": null,
-        "awayCupCompetitions": null,
-        "homeCompetitions": null,
-        "awayCompetitions": null,
-        "homeSeason": null,
-        "awaySeason": null,
-        "homeAtHomeSeason": null,
-        "awayAtAwaySeason": null,
-        "homeSeasonMatches": null,
-        "awaySeasonMatches": null,
-        "friendliesExcluded": null
+        "home": [
+          "W",
+          "W",
+          "W",
+          "W",
+          "W"
+        ],
+        "away": [
+          "W",
+          "L",
+          "W",
+          "L",
+          "L"
+        ],
+        "homeAtHome": [
+          "W",
+          "W",
+          "W",
+          "W",
+          "W"
+        ],
+        "awayAtAway": [
+          "L",
+          "W",
+          "L",
+          "L",
+          "W"
+        ],
+        "homeClean": [
+          "W",
+          "W",
+          "W",
+          "W",
+          "W"
+        ],
+        "awayClean": [
+          "W",
+          "L",
+          "W",
+          "L",
+          "L"
+        ],
+        "homeAtHomeClean": [
+          "W",
+          "W",
+          "W",
+          "W",
+          "W"
+        ],
+        "awayAtAwayClean": [
+          "L",
+          "W",
+          "L",
+          "L",
+          "W"
+        ],
+        "homeCup": [
+          "W"
+        ],
+        "awayCup": [
+          "L"
+        ],
+        "homeCupCompetitions": [
+          "Puchar Niemiec (Niemcy)"
+        ],
+        "awayCupCompetitions": [
+          "Puchar Niemiec (Niemcy)"
+        ],
+        "homeCompetitions": [
+          "Bundesliga (Niemcy)",
+          "Puchar Niemiec (Niemcy)"
+        ],
+        "awayCompetitions": [
+          "Bundesliga (Niemcy)",
+          "Puchar Niemiec (Niemcy)"
+        ],
+        "homeSeason": [
+          "W",
+          "W",
+          "W",
+          "W",
+          "W"
+        ],
+        "awaySeason": [
+          "W",
+          "L",
+          "W",
+          "L",
+          "L"
+        ],
+        "homeAtHomeSeason": [
+          "W",
+          "W",
+          "W",
+          "W"
+        ],
+        "awayAtAwaySeason": [
+          "L",
+          "W",
+          "L",
+          "L",
+          "W"
+        ],
+        "homeSeasonMatches": 5,
+        "awaySeasonMatches": 5,
+        "friendliesExcluded": 0
       },
       "category": null,
       "nationalFriendly": false,
-      "odds": null,
+      "odds": {
+        "home": 1.16,
+        "draw": 15.5,
+        "away": 10.0,
+        "bookmaker": "oddssafari_coupon"
+      },
       "forebet": null,
-      "sofascore": null,
-      "sofascoreFound": null,
+      "sofascore": {
+        "home": 95,
+        "draw": 2,
+        "away": 3,
+        "votes": 459
+      },
+      "sofascoreFound": true,
       "sofascoreSkipReason": null,
       "focusTeam": "away",
-      "scoring": null,
+      "scoring": {
+        "pick": "1",
+        "prob": 92.1,
+        "ev": 0.069,
+        "edge": 5.9,
+        "kelly": 5.0,
+        "confidence": 78.0,
+        "dataQuality": 0.73
+      },
       "tennis": null,
       "baseball": null,
       "confidence": 0,
-      "value_bet": false,
-      "dataQuality": null,
-      "availability": null,
-      "explanation": null,
-      "predictionGrade": null
+      "value_bet": true,
+      "dataQuality": {
+        "sources_available": 3,
+        "quality_score": 0.85,
+        "h2h_available": true,
+        "h2h_neutral": false,
+        "forebet_available": false,
+        "sofascore_available": true,
+        "gemini_available": true,
+        "odds_available": true,
+        "form_available": true,
+        "h2h_count": 5,
+        "consensus_strength": "moderate",
+        "market_model_gap": 5.893,
+        "skip_reason": null
+      },
+      "availability": {
+        "home_days_since_last": null,
+        "away_days_since_last": null,
+        "home_matches_last_7d": 5,
+        "away_matches_last_7d": 5,
+        "home_retirement_flag": false,
+        "away_retirement_flag": false,
+        "schedule_density_home": "normal",
+        "schedule_density_away": "normal",
+        "fatigue_risk": "high",
+        "availability_impact": 0.0
+      },
+      "explanation": {
+        "primary_factors": [
+          "Model probability: 92%",
+          "Source consensus: moderate (2/3)",
+          "Form advantage confirmed"
+        ],
+        "risk_factors": [
+          "Fatigue risk: high"
+        ],
+        "data_quality_note": "3/4 sources available (quality: 85%)",
+        "availability_note": "",
+        "expected_edge": 5.9,
+        "consensus_note": "moderate (2 sources agree)"
+      },
+      "predictionGrade": "B"
     },
     {
       "id": -3105327604060839176,
@@ -1254,8 +1575,12 @@
       "matchUrl": "https://www.livesport.com/pl/mecz/pilka-reczna/ribe-esbjerg-pliS0VZ1/skjern-zutpZ0vO/?mid=zR5fIplo",
       "qualifies": true,
       "channelQualifies": true,
-      "channelSkipReasons": [],
-      "channelSkipWarnings": [],
+      "channelSkipReasons": [
+        "base_qualification_failed"
+      ],
+      "channelSkipWarnings": [
+        "fan_vote_missing"
+      ],
       "h2h": {
         "home": 0,
         "draw": 0,
@@ -1475,11 +1800,15 @@
       "league": null,
       "country": "",
       "sport": "handball",
-      "matchUrl": "https://www.livesport.com/pl/mecz/pilka-reczna/fredericia-EVvlYKgU/s-nderjyske-jgPRQQu4/?mid=hvMGPSeB",
+      "matchUrl": "https://www.livesport.com/pl/mecz/pilka-reczna/fredericia-EVvlYKgU/s-nderjyske-jgPRQQu4/",
       "qualifies": true,
       "channelQualifies": true,
-      "channelSkipReasons": [],
-      "channelSkipWarnings": [],
+      "channelSkipReasons": [
+        "base_qualification_failed"
+      ],
+      "channelSkipWarnings": [
+        "fan_vote_missing"
+      ],
       "h2h": {
         "home": 2,
         "draw": 0,
@@ -1619,17 +1948,17 @@
       "category": null,
       "nationalFriendly": false,
       "odds": {
-        "home": 2.05,
-        "draw": 8.0,
-        "away": 1.93,
-        "bookmaker": "Pinnacle"
+        "home": 2.35,
+        "draw": 8.25,
+        "away": 2.02,
+        "bookmaker": "oddssafari_coupon"
       },
       "forebet": null,
       "sofascore": {
         "home": 23,
-        "draw": 2,
+        "draw": 3,
         "away": 75,
-        "votes": 198
+        "votes": 199
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
@@ -1645,7 +1974,7 @@
       },
       "tennis": null,
       "baseball": null,
-      "confidence": 65,
+      "confidence": 72,
       "value_bet": true,
       "dataQuality": {
         "sources_available": 3,
@@ -1659,7 +1988,7 @@
         "form_available": true,
         "h2h_count": 5,
         "consensus_strength": "weak",
-        "market_model_gap": 4.787,
+        "market_model_gap": 7.095,
         "skip_reason": null
       },
       "availability": {
@@ -1699,7 +2028,7 @@
       "country": "",
       "sport": "handball",
       "matchUrl": "https://www.livesport.com/pl/mecz/pilka-reczna/aalborg-fDQfxPPh/skive-0pbOLNQA/?mid=xlF0TAdn",
-      "qualifies": false,
+      "qualifies": true,
       "channelQualifies": false,
       "channelSkipReasons": [
         "base_qualification_failed"
@@ -1714,53 +2043,214 @@
         "total": 5,
         "winRate": 20
       },
-      "homeForm": [],
-      "awayForm": [],
-      "homeFormHome": [],
-      "awayFormAway": [],
-      "formAdvantage": false,
+      "homeForm": [
+        "W",
+        "W",
+        "W",
+        "L",
+        "W"
+      ],
+      "awayForm": [
+        "L",
+        "L",
+        "L",
+        "L",
+        "W"
+      ],
+      "homeFormHome": [
+        "W",
+        "W",
+        "W",
+        "W",
+        "W"
+      ],
+      "awayFormAway": [
+        "L",
+        "L",
+        "W",
+        "L",
+        "L"
+      ],
+      "formAdvantage": true,
       "earlySeason": false,
       "seasonFormConflict": false,
       "form": {
-        "home": [],
-        "away": [],
-        "homeAtHome": [],
-        "awayAtAway": [],
-        "homeClean": null,
-        "awayClean": null,
-        "homeAtHomeClean": null,
-        "awayAtAwayClean": null,
-        "homeCup": null,
+        "home": [
+          "W",
+          "W",
+          "W",
+          "L",
+          "W"
+        ],
+        "away": [
+          "L",
+          "L",
+          "L",
+          "L",
+          "W"
+        ],
+        "homeAtHome": [
+          "W",
+          "W",
+          "W",
+          "W",
+          "W"
+        ],
+        "awayAtAway": [
+          "L",
+          "L",
+          "W",
+          "L",
+          "L"
+        ],
+        "homeClean": [
+          "W",
+          "W",
+          "W",
+          "L",
+          "W"
+        ],
+        "awayClean": [
+          "L",
+          "L",
+          "L",
+          "L",
+          "W"
+        ],
+        "homeAtHomeClean": [
+          "W",
+          "W",
+          "W",
+          "W",
+          "W"
+        ],
+        "awayAtAwayClean": [
+          "L",
+          "L",
+          "W",
+          "L",
+          "L"
+        ],
+        "homeCup": [
+          "L"
+        ],
         "awayCup": null,
-        "homeCupCompetitions": null,
+        "homeCupCompetitions": [
+          "Liga Mistrzów (Europa)"
+        ],
         "awayCupCompetitions": null,
-        "homeCompetitions": null,
-        "awayCompetitions": null,
-        "homeSeason": null,
-        "awaySeason": null,
-        "homeAtHomeSeason": null,
-        "awayAtAwaySeason": null,
-        "homeSeasonMatches": null,
-        "awaySeasonMatches": null,
-        "friendliesExcluded": null
+        "homeCompetitions": [
+          "Herre Handbold Ligaen (Dania)",
+          "Liga Mistrzów (Europa)"
+        ],
+        "awayCompetitions": [
+          "Herre Handbold Ligaen (Dania)"
+        ],
+        "homeSeason": [
+          "W",
+          "W",
+          "W",
+          "L",
+          "W"
+        ],
+        "awaySeason": [
+          "L",
+          "L",
+          "L",
+          "L",
+          "W"
+        ],
+        "homeAtHomeSeason": [
+          "W",
+          "W",
+          "W",
+          "W",
+          "W"
+        ],
+        "awayAtAwaySeason": [
+          "L",
+          "L",
+          "W",
+          "L",
+          "L"
+        ],
+        "homeSeasonMatches": 5,
+        "awaySeasonMatches": 5,
+        "friendliesExcluded": 0
       },
       "category": null,
       "nationalFriendly": false,
-      "odds": null,
+      "odds": {
+        "home": 1.01,
+        "draw": 20.0,
+        "away": 15.0,
+        "bookmaker": "Pinnacle"
+      },
       "forebet": null,
-      "sofascore": null,
-      "sofascoreFound": null,
+      "sofascore": {
+        "home": 95,
+        "draw": 3,
+        "away": 2,
+        "votes": 317
+      },
+      "sofascoreFound": true,
       "sofascoreSkipReason": null,
       "focusTeam": "away",
-      "scoring": null,
+      "scoring": {
+        "pick": "1",
+        "prob": 96.2,
+        "ev": -0.028,
+        "edge": -2.8,
+        "kelly": 0.0,
+        "confidence": 67.0,
+        "dataQuality": 0.82
+      },
       "tennis": null,
       "baseball": null,
       "confidence": 0,
       "value_bet": false,
-      "dataQuality": null,
-      "availability": null,
-      "explanation": null,
-      "predictionGrade": null
+      "dataQuality": {
+        "sources_available": 3,
+        "quality_score": 0.85,
+        "h2h_available": true,
+        "h2h_neutral": false,
+        "forebet_available": false,
+        "sofascore_available": true,
+        "gemini_available": true,
+        "odds_available": true,
+        "form_available": true,
+        "h2h_count": 5,
+        "consensus_strength": "weak",
+        "market_model_gap": -2.81,
+        "skip_reason": null
+      },
+      "availability": {
+        "home_days_since_last": null,
+        "away_days_since_last": null,
+        "home_matches_last_7d": 5,
+        "away_matches_last_7d": 5,
+        "home_retirement_flag": false,
+        "away_retirement_flag": false,
+        "schedule_density_home": "normal",
+        "schedule_density_away": "normal",
+        "fatigue_risk": "high",
+        "availability_impact": 0.0
+      },
+      "explanation": {
+        "primary_factors": [
+          "Model probability: 96%",
+          "Form advantage confirmed"
+        ],
+        "risk_factors": [
+          "Fatigue risk: high",
+          "Sources disagree on prediction"
+        ],
+        "data_quality_note": "3/4 sources available (quality: 85%)",
+        "availability_note": "",
+        "expected_edge": -2.8,
+        "consensus_note": "weak (1 sources agree)"
+      },
+      "predictionGrade": "C"
     },
     {
       "id": -7934405649321714342,
@@ -1771,8 +2261,8 @@
       "league": null,
       "country": "",
       "sport": "handball",
-      "matchUrl": "https://www.livesport.com/pl/mecz/pilka-reczna/gog-foY6hOvn/nordsjaelland-lKsGZM9B/?mid=Myui97BU",
-      "qualifies": false,
+      "matchUrl": "https://www.livesport.com/pl/mecz/pilka-reczna/gog-foY6hOvn/nordsjaelland-lKsGZM9B/",
+      "qualifies": true,
       "channelQualifies": false,
       "channelSkipReasons": [
         "base_qualification_failed"
@@ -1787,53 +2277,212 @@
         "total": 5,
         "winRate": 20
       },
-      "homeForm": [],
-      "awayForm": [],
-      "homeFormHome": [],
-      "awayFormAway": [],
-      "formAdvantage": false,
+      "homeForm": [
+        "W",
+        "W",
+        "W",
+        "D",
+        "W"
+      ],
+      "awayForm": [
+        "W",
+        "D",
+        "D",
+        "L",
+        "W"
+      ],
+      "homeFormHome": [
+        "W",
+        "W",
+        "W",
+        "L",
+        "L"
+      ],
+      "awayFormAway": [
+        "D",
+        "L",
+        "D",
+        "L",
+        "L"
+      ],
+      "formAdvantage": true,
       "earlySeason": false,
       "seasonFormConflict": false,
       "form": {
-        "home": [],
-        "away": [],
-        "homeAtHome": [],
-        "awayAtAway": [],
-        "homeClean": null,
-        "awayClean": null,
-        "homeAtHomeClean": null,
-        "awayAtAwayClean": null,
-        "homeCup": null,
+        "home": [
+          "W",
+          "W",
+          "W",
+          "D",
+          "W"
+        ],
+        "away": [
+          "W",
+          "D",
+          "D",
+          "L",
+          "W"
+        ],
+        "homeAtHome": [
+          "W",
+          "W",
+          "W",
+          "L",
+          "L"
+        ],
+        "awayAtAway": [
+          "D",
+          "L",
+          "D",
+          "L",
+          "L"
+        ],
+        "homeClean": [
+          "W",
+          "W",
+          "W",
+          "D",
+          "W"
+        ],
+        "awayClean": [
+          "W",
+          "D",
+          "D",
+          "L",
+          "W"
+        ],
+        "homeAtHomeClean": [
+          "W",
+          "W",
+          "W",
+          "L",
+          "L"
+        ],
+        "awayAtAwayClean": [
+          "D",
+          "L",
+          "D",
+          "L",
+          "L"
+        ],
+        "homeCup": [
+          "D"
+        ],
         "awayCup": null,
-        "homeCupCompetitions": null,
+        "homeCupCompetitions": [
+          "Liga Mistrzów (Europa)"
+        ],
         "awayCupCompetitions": null,
-        "homeCompetitions": null,
-        "awayCompetitions": null,
-        "homeSeason": null,
-        "awaySeason": null,
-        "homeAtHomeSeason": null,
-        "awayAtAwaySeason": null,
-        "homeSeasonMatches": null,
-        "awaySeasonMatches": null,
-        "friendliesExcluded": null
+        "homeCompetitions": [
+          "Herre Handbold Ligaen (Dania)",
+          "Liga Mistrzów (Europa)"
+        ],
+        "awayCompetitions": [
+          "Herre Handbold Ligaen (Dania)"
+        ],
+        "homeSeason": [
+          "W",
+          "W",
+          "W",
+          "D",
+          "W"
+        ],
+        "awaySeason": [
+          "W",
+          "D",
+          "D",
+          "L",
+          "W"
+        ],
+        "homeAtHomeSeason": [
+          "W",
+          "W",
+          "W",
+          "L",
+          "L"
+        ],
+        "awayAtAwaySeason": [
+          "D",
+          "L",
+          "D"
+        ],
+        "homeSeasonMatches": 5,
+        "awaySeasonMatches": 5,
+        "friendliesExcluded": 0
       },
       "category": null,
       "nationalFriendly": false,
-      "odds": null,
+      "odds": {
+        "home": 1.15,
+        "draw": 16.0,
+        "away": 9.0,
+        "bookmaker": "oddssafari_coupon"
+      },
       "forebet": null,
-      "sofascore": null,
-      "sofascoreFound": null,
+      "sofascore": {
+        "home": 95,
+        "draw": 2,
+        "away": 3,
+        "votes": 217
+      },
+      "sofascoreFound": true,
       "sofascoreSkipReason": null,
       "focusTeam": "away",
-      "scoring": null,
+      "scoring": {
+        "pick": "1",
+        "prob": 88.0,
+        "ev": -0.014,
+        "edge": -1.3,
+        "kelly": 0.0,
+        "confidence": 64.0,
+        "dataQuality": 0.82
+      },
       "tennis": null,
       "baseball": null,
       "confidence": 0,
       "value_bet": false,
-      "dataQuality": null,
-      "availability": null,
-      "explanation": null,
-      "predictionGrade": null
+      "dataQuality": {
+        "sources_available": 3,
+        "quality_score": 0.85,
+        "h2h_available": true,
+        "h2h_neutral": false,
+        "forebet_available": false,
+        "sofascore_available": true,
+        "gemini_available": true,
+        "odds_available": true,
+        "form_available": true,
+        "h2h_count": 5,
+        "consensus_strength": "moderate",
+        "market_model_gap": 1.043,
+        "skip_reason": null
+      },
+      "availability": {
+        "home_days_since_last": null,
+        "away_days_since_last": null,
+        "home_matches_last_7d": 5,
+        "away_matches_last_7d": 5,
+        "home_retirement_flag": false,
+        "away_retirement_flag": false,
+        "schedule_density_home": "normal",
+        "schedule_density_away": "normal",
+        "fatigue_risk": "high",
+        "availability_impact": 0.0
+      },
+      "explanation": {
+        "primary_factors": [
+          "Model probability: 88%",
+          "Source consensus: moderate (2/3)",
+          "Form advantage confirmed"
+        ],
+        "risk_factors": [
+          "Fatigue risk: high"
+        ],
+        "data_quality_note": "3/4 sources available (quality: 85%)",
+        "availability_note": "",
+        "expected_edge": -1.3,
+        "consensus_note": "moderate (2 sources agree)"
+      },
+      "predictionGrade": "B"
     },
     {
       "id": -2806195916427880791,
@@ -2200,8 +2849,8 @@
       "country": "",
       "sport": "handball",
       "matchUrl": "https://www.livesport.com/pl/mecz/pilka-reczna/bjerringbro-silkeborg-GMRjw5An/skanderborg-agf-6wqhjtvB/?mid=pEI8RlRb",
-      "qualifies": false,
-      "channelQualifies": false,
+      "qualifies": true,
+      "channelQualifies": true,
       "channelSkipReasons": [
         "base_qualification_failed"
       ],
@@ -2215,53 +2864,205 @@
         "total": 5,
         "winRate": 40
       },
-      "homeForm": [],
-      "awayForm": [],
-      "homeFormHome": [],
-      "awayFormAway": [],
+      "homeForm": [
+        "L",
+        "L",
+        "L",
+        "L",
+        "L"
+      ],
+      "awayForm": [
+        "L",
+        "W",
+        "W",
+        "L",
+        "W"
+      ],
+      "homeFormHome": [
+        "L",
+        "W",
+        "L",
+        "L",
+        "L"
+      ],
+      "awayFormAway": [
+        "L",
+        "W",
+        "L",
+        "L",
+        "W"
+      ],
       "formAdvantage": false,
       "earlySeason": false,
       "seasonFormConflict": false,
       "form": {
-        "home": [],
-        "away": [],
-        "homeAtHome": [],
-        "awayAtAway": [],
-        "homeClean": null,
-        "awayClean": null,
-        "homeAtHomeClean": null,
-        "awayAtAwayClean": null,
+        "home": [
+          "L",
+          "L",
+          "L",
+          "L",
+          "L"
+        ],
+        "away": [
+          "L",
+          "W",
+          "W",
+          "L",
+          "W"
+        ],
+        "homeAtHome": [
+          "L",
+          "W",
+          "L",
+          "L",
+          "L"
+        ],
+        "awayAtAway": [
+          "L",
+          "W",
+          "L",
+          "L",
+          "W"
+        ],
+        "homeClean": [
+          "L",
+          "L",
+          "L",
+          "L",
+          "L"
+        ],
+        "awayClean": [
+          "L",
+          "W",
+          "W",
+          "L",
+          "W"
+        ],
+        "homeAtHomeClean": [
+          "L",
+          "W",
+          "L",
+          "L",
+          "L"
+        ],
+        "awayAtAwayClean": [
+          "L",
+          "W",
+          "L",
+          "L",
+          "W"
+        ],
         "homeCup": null,
         "awayCup": null,
         "homeCupCompetitions": null,
         "awayCupCompetitions": null,
-        "homeCompetitions": null,
-        "awayCompetitions": null,
-        "homeSeason": null,
-        "awaySeason": null,
-        "homeAtHomeSeason": null,
-        "awayAtAwaySeason": null,
-        "homeSeasonMatches": null,
-        "awaySeasonMatches": null,
-        "friendliesExcluded": null
+        "homeCompetitions": [
+          "Herre Handbold Ligaen (Dania)"
+        ],
+        "awayCompetitions": [
+          "Herre Handbold Ligaen (Dania)"
+        ],
+        "homeSeason": [
+          "L",
+          "L",
+          "L",
+          "L",
+          "L"
+        ],
+        "awaySeason": [
+          "L",
+          "W",
+          "W",
+          "L",
+          "W"
+        ],
+        "homeAtHomeSeason": [
+          "L",
+          "W",
+          "L",
+          "L",
+          "L"
+        ],
+        "awayAtAwaySeason": [
+          "L",
+          "W",
+          "L",
+          "L"
+        ],
+        "homeSeasonMatches": 5,
+        "awaySeasonMatches": 5,
+        "friendliesExcluded": 0
       },
       "category": null,
       "nationalFriendly": false,
-      "odds": null,
+      "odds": {
+        "home": 1.55,
+        "draw": 9.0,
+        "away": 2.75,
+        "bookmaker": "Pinnacle"
+      },
       "forebet": null,
-      "sofascore": null,
-      "sofascoreFound": null,
+      "sofascore": {
+        "home": 74,
+        "draw": 4,
+        "away": 22,
+        "votes": 153
+      },
+      "sofascoreFound": true,
       "sofascoreSkipReason": null,
       "focusTeam": "away",
-      "scoring": null,
+      "scoring": {
+        "pick": "1",
+        "prob": 60.9,
+        "ev": -0.056,
+        "edge": -3.6,
+        "kelly": 0.0,
+        "confidence": 28.0,
+        "dataQuality": 0.73
+      },
       "tennis": null,
       "baseball": null,
       "confidence": 0,
       "value_bet": false,
-      "dataQuality": null,
-      "availability": null,
-      "explanation": null,
-      "predictionGrade": null
+      "dataQuality": {
+        "sources_available": 3,
+        "quality_score": 0.85,
+        "h2h_available": true,
+        "h2h_neutral": false,
+        "forebet_available": false,
+        "sofascore_available": true,
+        "gemini_available": true,
+        "odds_available": true,
+        "form_available": true,
+        "h2h_count": 5,
+        "consensus_strength": "weak",
+        "market_model_gap": -3.616,
+        "skip_reason": null
+      },
+      "availability": {
+        "home_days_since_last": null,
+        "away_days_since_last": null,
+        "home_matches_last_7d": 5,
+        "away_matches_last_7d": 5,
+        "home_retirement_flag": false,
+        "away_retirement_flag": false,
+        "schedule_density_home": "normal",
+        "schedule_density_away": "normal",
+        "fatigue_risk": "high",
+        "availability_impact": 0.0
+      },
+      "explanation": {
+        "primary_factors": [],
+        "risk_factors": [
+          "Fatigue risk: high",
+          "Sources disagree on prediction"
+        ],
+        "data_quality_note": "3/4 sources available (quality: 85%)",
+        "availability_note": "",
+        "expected_edge": -3.6,
+        "consensus_note": "weak (1 sources agree)"
+      },
+      "predictionGrade": "D"
     },
     {
       "id": -4005828037590776425,
@@ -2288,53 +3089,211 @@
         "total": 1,
         "winRate": 0
       },
-      "homeForm": [],
-      "awayForm": [],
-      "homeFormHome": [],
-      "awayFormAway": [],
+      "homeForm": [
+        "W",
+        "W",
+        "W",
+        "W",
+        "L"
+      ],
+      "awayForm": [
+        "W",
+        "D",
+        "W",
+        "W",
+        "W"
+      ],
+      "homeFormHome": [
+        "W",
+        "W",
+        "W",
+        "W",
+        "W"
+      ],
+      "awayFormAway": [
+        "W",
+        "W",
+        "W",
+        "W",
+        "W"
+      ],
       "formAdvantage": false,
       "earlySeason": false,
       "seasonFormConflict": false,
       "form": {
-        "home": [],
-        "away": [],
-        "homeAtHome": [],
-        "awayAtAway": [],
-        "homeClean": null,
-        "awayClean": null,
-        "homeAtHomeClean": null,
-        "awayAtAwayClean": null,
-        "homeCup": null,
-        "awayCup": null,
-        "homeCupCompetitions": null,
-        "awayCupCompetitions": null,
-        "homeCompetitions": null,
-        "awayCompetitions": null,
-        "homeSeason": null,
-        "awaySeason": null,
-        "homeAtHomeSeason": null,
-        "awayAtAwaySeason": null,
-        "homeSeasonMatches": null,
-        "awaySeasonMatches": null,
-        "friendliesExcluded": null
+        "home": [
+          "W",
+          "W",
+          "W",
+          "W",
+          "L"
+        ],
+        "away": [
+          "W",
+          "D",
+          "W",
+          "W",
+          "W"
+        ],
+        "homeAtHome": [
+          "W",
+          "W",
+          "W",
+          "W",
+          "W"
+        ],
+        "awayAtAway": [
+          "W",
+          "W",
+          "W",
+          "W",
+          "W"
+        ],
+        "homeClean": [
+          "W",
+          "W",
+          "W",
+          "W",
+          "L"
+        ],
+        "awayClean": [
+          "W",
+          "D",
+          "W",
+          "W",
+          "W"
+        ],
+        "homeAtHomeClean": [
+          "W",
+          "W",
+          "W",
+          "W",
+          "W"
+        ],
+        "awayAtAwayClean": [
+          "W",
+          "W",
+          "W",
+          "W",
+          "W"
+        ],
+        "homeCup": [
+          "W"
+        ],
+        "awayCup": [
+          "D"
+        ],
+        "homeCupCompetitions": [
+          "MRHL (Europa)"
+        ],
+        "awayCupCompetitions": [
+          "MRHL (Europa)"
+        ],
+        "homeCompetitions": [
+          "Superleague (Macedonia Północna)",
+          "MRHL (Europa)"
+        ],
+        "awayCompetitions": [
+          "Prva liga (Czarnogóra)",
+          "MRHL (Europa)"
+        ],
+        "homeSeason": [
+          "W",
+          "W",
+          "W",
+          "W",
+          "L"
+        ],
+        "awaySeason": [
+          "W",
+          "D",
+          "W",
+          "W",
+          "W"
+        ],
+        "homeAtHomeSeason": [
+          "W",
+          "W",
+          "W",
+          "W",
+          "W"
+        ],
+        "awayAtAwaySeason": [
+          "W",
+          "W",
+          "W",
+          "W",
+          "W"
+        ],
+        "homeSeasonMatches": 5,
+        "awaySeasonMatches": 5,
+        "friendliesExcluded": 0
       },
       "category": null,
       "nationalFriendly": false,
       "odds": null,
       "forebet": null,
-      "sofascore": null,
-      "sofascoreFound": null,
+      "sofascore": {
+        "home": 89,
+        "draw": 2,
+        "away": 9,
+        "votes": 57
+      },
+      "sofascoreFound": true,
       "sofascoreSkipReason": null,
       "focusTeam": "away",
-      "scoring": null,
+      "scoring": {
+        "pick": "1",
+        "prob": 61.7,
+        "ev": -999.0,
+        "edge": 0.0,
+        "kelly": 0.0,
+        "confidence": 31.0,
+        "dataQuality": 0.73
+      },
       "tennis": null,
       "baseball": null,
       "confidence": 0,
       "value_bet": false,
-      "dataQuality": null,
-      "availability": null,
-      "explanation": null,
-      "predictionGrade": null
+      "dataQuality": {
+        "sources_available": 3,
+        "quality_score": 0.55,
+        "h2h_available": true,
+        "h2h_neutral": false,
+        "forebet_available": false,
+        "sofascore_available": true,
+        "gemini_available": true,
+        "odds_available": false,
+        "form_available": true,
+        "h2h_count": 1,
+        "consensus_strength": "weak",
+        "market_model_gap": null,
+        "skip_reason": "no_odds"
+      },
+      "availability": {
+        "home_days_since_last": null,
+        "away_days_since_last": null,
+        "home_matches_last_7d": 5,
+        "away_matches_last_7d": 5,
+        "home_retirement_flag": false,
+        "away_retirement_flag": false,
+        "schedule_density_home": "normal",
+        "schedule_density_away": "normal",
+        "fatigue_risk": "high",
+        "availability_impact": 0.0
+      },
+      "explanation": {
+        "primary_factors": [],
+        "risk_factors": [
+          "Fatigue risk: high",
+          "Sources disagree on prediction"
+        ],
+        "data_quality_note": "3/4 sources available (quality: 55%)",
+        "availability_note": "",
+        "expected_edge": 0.0,
+        "consensus_note": "weak (1 sources agree)"
+      },
+      "predictionGrade": "D"
     },
     {
       "id": 8358867466692558433,
@@ -2345,8 +3304,8 @@
       "league": null,
       "country": "",
       "sport": "handball",
-      "matchUrl": "https://www.livesport.com/pl/mecz/pilka-reczna/dunkerque-nTbpx35s/saran-nXkUoIFb/?mid=vaAcnSqp",
-      "qualifies": false,
+      "matchUrl": "https://www.livesport.com/pl/mecz/pilka-reczna/dunkerque-nTbpx35s/saran-nXkUoIFb/",
+      "qualifies": true,
       "channelQualifies": false,
       "channelSkipReasons": [
         "base_qualification_failed"
@@ -2361,53 +3320,203 @@
         "total": 5,
         "winRate": 40
       },
-      "homeForm": [],
-      "awayForm": [],
-      "homeFormHome": [],
-      "awayFormAway": [],
+      "homeForm": [
+        "L",
+        "L",
+        "L",
+        "D",
+        "L"
+      ],
+      "awayForm": [
+        "L",
+        "W",
+        "W",
+        "W",
+        "D"
+      ],
+      "homeFormHome": [
+        "L",
+        "L",
+        "D",
+        "L",
+        "L"
+      ],
+      "awayFormAway": [
+        "W",
+        "D",
+        "L",
+        "L",
+        "W"
+      ],
       "formAdvantage": false,
       "earlySeason": false,
       "seasonFormConflict": false,
       "form": {
-        "home": [],
-        "away": [],
-        "homeAtHome": [],
-        "awayAtAway": [],
-        "homeClean": null,
-        "awayClean": null,
-        "homeAtHomeClean": null,
-        "awayAtAwayClean": null,
+        "home": [
+          "L",
+          "L",
+          "L",
+          "D",
+          "L"
+        ],
+        "away": [
+          "L",
+          "W",
+          "W",
+          "W",
+          "D"
+        ],
+        "homeAtHome": [
+          "L",
+          "L",
+          "D",
+          "L",
+          "L"
+        ],
+        "awayAtAway": [
+          "W",
+          "D",
+          "L",
+          "L",
+          "W"
+        ],
+        "homeClean": [
+          "L",
+          "L",
+          "L",
+          "D",
+          "L"
+        ],
+        "awayClean": [
+          "L",
+          "W",
+          "W",
+          "W",
+          "D"
+        ],
+        "homeAtHomeClean": [
+          "L",
+          "L",
+          "D",
+          "L",
+          "L"
+        ],
+        "awayAtAwayClean": [
+          "W",
+          "D",
+          "L",
+          "L",
+          "W"
+        ],
         "homeCup": null,
         "awayCup": null,
         "homeCupCompetitions": null,
         "awayCupCompetitions": null,
-        "homeCompetitions": null,
-        "awayCompetitions": null,
-        "homeSeason": null,
-        "awaySeason": null,
-        "homeAtHomeSeason": null,
-        "awayAtAwaySeason": null,
-        "homeSeasonMatches": null,
-        "awaySeasonMatches": null,
-        "friendliesExcluded": null
+        "homeCompetitions": [
+          "Starligue (Francja)"
+        ],
+        "awayCompetitions": [
+          "Starligue (Francja)"
+        ],
+        "homeSeason": [
+          "L",
+          "L",
+          "L",
+          "D",
+          "L"
+        ],
+        "awaySeason": [
+          "L",
+          "W",
+          "W",
+          "W",
+          "D"
+        ],
+        "homeAtHomeSeason": [
+          "L",
+          "L",
+          "D",
+          "L"
+        ],
+        "awayAtAwaySeason": [
+          "W",
+          "D",
+          "L"
+        ],
+        "homeSeasonMatches": 5,
+        "awaySeasonMatches": 5,
+        "friendliesExcluded": 0
       },
       "category": null,
       "nationalFriendly": false,
-      "odds": null,
+      "odds": {
+        "home": 2.45,
+        "draw": 8.5,
+        "away": 1.68,
+        "bookmaker": "Pinnacle"
+      },
       "forebet": null,
-      "sofascore": null,
-      "sofascoreFound": null,
+      "sofascore": {
+        "home": 36,
+        "draw": 3,
+        "away": 61,
+        "votes": 295
+      },
+      "sofascoreFound": true,
       "sofascoreSkipReason": null,
       "focusTeam": "away",
-      "scoring": null,
+      "scoring": {
+        "pick": "2",
+        "prob": 56.4,
+        "ev": -0.053,
+        "edge": -3.2,
+        "kelly": 0.0,
+        "confidence": 43.0,
+        "dataQuality": 0.82
+      },
       "tennis": null,
       "baseball": null,
       "confidence": 0,
       "value_bet": false,
-      "dataQuality": null,
-      "availability": null,
-      "explanation": null,
-      "predictionGrade": null
+      "dataQuality": {
+        "sources_available": 3,
+        "quality_score": 0.85,
+        "h2h_available": true,
+        "h2h_neutral": false,
+        "forebet_available": false,
+        "sofascore_available": true,
+        "gemini_available": true,
+        "odds_available": true,
+        "form_available": true,
+        "h2h_count": 5,
+        "consensus_strength": "none",
+        "market_model_gap": 15.584,
+        "skip_reason": null
+      },
+      "availability": {
+        "home_days_since_last": null,
+        "away_days_since_last": null,
+        "home_matches_last_7d": 5,
+        "away_matches_last_7d": 5,
+        "home_retirement_flag": false,
+        "away_retirement_flag": false,
+        "schedule_density_home": "normal",
+        "schedule_density_away": "normal",
+        "fatigue_risk": "high",
+        "availability_impact": 0.0
+      },
+      "explanation": {
+        "primary_factors": [],
+        "risk_factors": [
+          "Fatigue risk: high",
+          "Sources disagree on prediction"
+        ],
+        "data_quality_note": "3/4 sources available (quality: 85%)",
+        "availability_note": "",
+        "expected_edge": -3.2,
+        "consensus_note": "none (0 sources agree)"
+      },
+      "predictionGrade": "C"
     },
     {
       "id": 5361879826011062939,
@@ -2418,13 +3527,15 @@
       "league": null,
       "country": "",
       "sport": "handball",
-      "matchUrl": "https://www.livesport.com/pl/mecz/pilka-reczna/montpellier-Qopo6dYu/st-raphael-YV5FVlGM/?mid=nq4a6myG",
+      "matchUrl": "https://www.livesport.com/pl/mecz/pilka-reczna/montpellier-Qopo6dYu/st-raphael-YV5FVlGM/",
       "qualifies": true,
-      "channelQualifies": false,
+      "channelQualifies": true,
       "channelSkipReasons": [
         "odds_below_threshold"
       ],
-      "channelSkipWarnings": [],
+      "channelSkipWarnings": [
+        "fan_vote_missing"
+      ],
       "h2h": {
         "home": 2,
         "draw": 0,
@@ -2577,17 +3688,17 @@
       "category": null,
       "nationalFriendly": false,
       "odds": {
-        "home": 3.45,
-        "draw": 10.0,
-        "away": 1.38,
-        "bookmaker": "Pinnacle"
+        "home": 3.9,
+        "draw": 11.25,
+        "away": 1.47,
+        "bookmaker": "oddssafari_coupon"
       },
       "forebet": null,
       "sofascore": {
-        "home": 8,
+        "home": 7,
         "draw": 1,
         "away": 91,
-        "votes": 319
+        "votes": 327
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
@@ -2603,7 +3714,7 @@
       },
       "tennis": null,
       "baseball": null,
-      "confidence": 65,
+      "confidence": 72,
       "value_bet": false,
       "dataQuality": {
         "sources_available": 3,
@@ -2617,7 +3728,7 @@
         "form_available": true,
         "h2h_count": 5,
         "consensus_strength": "weak",
-        "market_model_gap": -2.564,
+        "market_model_gap": 1.873,
         "skip_reason": null
       },
       "availability": {
@@ -2656,7 +3767,7 @@
       "league": null,
       "country": "",
       "sport": "handball",
-      "matchUrl": "https://www.livesport.com/pl/mecz/pilka-reczna/chambery-savoie-I3snQSwp/toulouse-rcueYjW3/?mid=Ya274R5S",
+      "matchUrl": "https://www.livesport.com/pl/mecz/pilka-reczna/chambery-savoie-I3snQSwp/toulouse-rcueYjW3/",
       "qualifies": false,
       "channelQualifies": false,
       "channelSkipReasons": [
@@ -2729,8 +3840,8 @@
       "league": null,
       "country": "",
       "sport": "handball",
-      "matchUrl": "https://www.livesport.com/pl/mecz/pilka-reczna/limoges-hpaaUGpO/nantes-UilkyNKm/?mid=nPD5p6Ed",
-      "qualifies": false,
+      "matchUrl": "https://www.livesport.com/pl/mecz/pilka-reczna/limoges-hpaaUGpO/nantes-UilkyNKm/",
+      "qualifies": true,
       "channelQualifies": false,
       "channelSkipReasons": [
         "base_qualification_failed"
@@ -2745,53 +3856,219 @@
         "total": 5,
         "winRate": 0
       },
-      "homeForm": [],
-      "awayForm": [],
-      "homeFormHome": [],
-      "awayFormAway": [],
-      "formAdvantage": false,
+      "homeForm": [
+        "W",
+        "W",
+        "W",
+        "W",
+        "W"
+      ],
+      "awayForm": [
+        "W",
+        "W",
+        "W",
+        "D",
+        "W"
+      ],
+      "homeFormHome": [
+        "W",
+        "W",
+        "W",
+        "W",
+        "L"
+      ],
+      "awayFormAway": [
+        "W",
+        "D",
+        "W",
+        "L",
+        "W"
+      ],
+      "formAdvantage": true,
       "earlySeason": false,
       "seasonFormConflict": false,
       "form": {
-        "home": [],
-        "away": [],
-        "homeAtHome": [],
-        "awayAtAway": [],
-        "homeClean": null,
-        "awayClean": null,
-        "homeAtHomeClean": null,
-        "awayAtAwayClean": null,
-        "homeCup": null,
-        "awayCup": null,
-        "homeCupCompetitions": null,
-        "awayCupCompetitions": null,
-        "homeCompetitions": null,
-        "awayCompetitions": null,
-        "homeSeason": null,
-        "awaySeason": null,
-        "homeAtHomeSeason": null,
-        "awayAtAwaySeason": null,
-        "homeSeasonMatches": null,
-        "awaySeasonMatches": null,
-        "friendliesExcluded": null
+        "home": [
+          "W",
+          "W",
+          "W",
+          "W",
+          "W"
+        ],
+        "away": [
+          "W",
+          "W",
+          "W",
+          "D",
+          "W"
+        ],
+        "homeAtHome": [
+          "W",
+          "W",
+          "W",
+          "W",
+          "L"
+        ],
+        "awayAtAway": [
+          "W",
+          "D",
+          "W",
+          "L",
+          "W"
+        ],
+        "homeClean": [
+          "W",
+          "W",
+          "W",
+          "W",
+          "W"
+        ],
+        "awayClean": [
+          "W",
+          "W",
+          "W",
+          "D",
+          "W"
+        ],
+        "homeAtHomeClean": [
+          "W",
+          "W",
+          "W",
+          "W",
+          "L"
+        ],
+        "awayAtAwayClean": [
+          "W",
+          "D",
+          "W",
+          "L",
+          "W"
+        ],
+        "homeCup": [
+          "W"
+        ],
+        "awayCup": [
+          "W",
+          "W"
+        ],
+        "homeCupCompetitions": [
+          "Coupe de France (Francja)"
+        ],
+        "awayCupCompetitions": [
+          "Liga Europejska EHF (Europa)"
+        ],
+        "homeCompetitions": [
+          "Coupe de France (Francja)",
+          "Starligue (Francja)"
+        ],
+        "awayCompetitions": [
+          "Starligue (Francja)",
+          "Liga Europejska EHF (Europa)"
+        ],
+        "homeSeason": [
+          "W",
+          "W",
+          "W",
+          "W",
+          "W"
+        ],
+        "awaySeason": [
+          "W",
+          "W",
+          "W",
+          "D",
+          "W"
+        ],
+        "homeAtHomeSeason": [
+          "W",
+          "W",
+          "W",
+          "W"
+        ],
+        "awayAtAwaySeason": [
+          "W",
+          "D",
+          "W",
+          "L",
+          "W"
+        ],
+        "homeSeasonMatches": 5,
+        "awaySeasonMatches": 5,
+        "friendliesExcluded": 0
       },
       "category": null,
       "nationalFriendly": false,
-      "odds": null,
+      "odds": {
+        "home": 1.2,
+        "draw": 15.0,
+        "away": 7.5,
+        "bookmaker": "oddssafari_coupon"
+      },
       "forebet": null,
-      "sofascore": null,
-      "sofascoreFound": null,
+      "sofascore": {
+        "home": 95,
+        "draw": 1,
+        "away": 3,
+        "votes": 422
+      },
+      "sofascoreFound": true,
       "sofascoreSkipReason": null,
       "focusTeam": "away",
-      "scoring": null,
+      "scoring": {
+        "pick": "1",
+        "prob": 88.8,
+        "ev": 0.03,
+        "edge": 2.6,
+        "kelly": 4.7,
+        "confidence": 75.0,
+        "dataQuality": 0.82
+      },
       "tennis": null,
       "baseball": null,
       "confidence": 0,
-      "value_bet": false,
-      "dataQuality": null,
-      "availability": null,
-      "explanation": null,
-      "predictionGrade": null
+      "value_bet": true,
+      "dataQuality": {
+        "sources_available": 3,
+        "quality_score": 0.85,
+        "h2h_available": true,
+        "h2h_neutral": false,
+        "forebet_available": false,
+        "sofascore_available": true,
+        "gemini_available": true,
+        "odds_available": true,
+        "form_available": true,
+        "h2h_count": 5,
+        "consensus_strength": "weak",
+        "market_model_gap": 5.467,
+        "skip_reason": null
+      },
+      "availability": {
+        "home_days_since_last": null,
+        "away_days_since_last": null,
+        "home_matches_last_7d": 5,
+        "away_matches_last_7d": 5,
+        "home_retirement_flag": false,
+        "away_retirement_flag": false,
+        "schedule_density_home": "normal",
+        "schedule_density_away": "normal",
+        "fatigue_risk": "high",
+        "availability_impact": 0.0
+      },
+      "explanation": {
+        "primary_factors": [
+          "Model probability: 89%",
+          "Form advantage confirmed"
+        ],
+        "risk_factors": [
+          "Fatigue risk: high",
+          "Sources disagree on prediction"
+        ],
+        "data_quality_note": "3/4 sources available (quality: 85%)",
+        "availability_note": "",
+        "expected_edge": 2.6,
+        "consensus_note": "weak (1 sources agree)"
+      },
+      "predictionGrade": "B"
     },
     {
       "id": 4665802655461463601,
@@ -3120,7 +4397,7 @@
       "country": "",
       "sport": "handball",
       "matchUrl": "https://www.livesport.com/pl/mecz/pilka-reczna/besancon-tpGuHBuq/sarrebourg-dM78qU1I/?mid=6mmtUCwQ",
-      "qualifies": false,
+      "qualifies": true,
       "channelQualifies": false,
       "channelSkipReasons": [
         "base_qualification_failed"
@@ -3135,53 +4412,206 @@
         "total": 5,
         "winRate": 40
       },
-      "homeForm": [],
-      "awayForm": [],
-      "homeFormHome": [],
-      "awayFormAway": [],
+      "homeForm": [
+        "L",
+        "L",
+        "L",
+        "L",
+        "W"
+      ],
+      "awayForm": [
+        "L",
+        "L",
+        "L",
+        "L",
+        "W"
+      ],
+      "homeFormHome": [
+        "L",
+        "L",
+        "W",
+        "L",
+        "L"
+      ],
+      "awayFormAway": [
+        "L",
+        "L",
+        "L",
+        "L",
+        "W"
+      ],
       "formAdvantage": false,
       "earlySeason": false,
       "seasonFormConflict": false,
       "form": {
-        "home": [],
-        "away": [],
-        "homeAtHome": [],
-        "awayAtAway": [],
-        "homeClean": null,
-        "awayClean": null,
-        "homeAtHomeClean": null,
-        "awayAtAwayClean": null,
+        "home": [
+          "L",
+          "L",
+          "L",
+          "L",
+          "W"
+        ],
+        "away": [
+          "L",
+          "L",
+          "L",
+          "L",
+          "W"
+        ],
+        "homeAtHome": [
+          "L",
+          "L",
+          "W",
+          "L",
+          "L"
+        ],
+        "awayAtAway": [
+          "L",
+          "L",
+          "L",
+          "L",
+          "W"
+        ],
+        "homeClean": [
+          "L",
+          "L",
+          "L",
+          "L",
+          "W"
+        ],
+        "awayClean": [
+          "L",
+          "L",
+          "L",
+          "L",
+          "W"
+        ],
+        "homeAtHomeClean": [
+          "L",
+          "L",
+          "W",
+          "L",
+          "L"
+        ],
+        "awayAtAwayClean": [
+          "L",
+          "L",
+          "L",
+          "L",
+          "W"
+        ],
         "homeCup": null,
         "awayCup": null,
         "homeCupCompetitions": null,
         "awayCupCompetitions": null,
-        "homeCompetitions": null,
-        "awayCompetitions": null,
-        "homeSeason": null,
-        "awaySeason": null,
-        "homeAtHomeSeason": null,
-        "awayAtAwaySeason": null,
-        "homeSeasonMatches": null,
-        "awaySeasonMatches": null,
-        "friendliesExcluded": null
+        "homeCompetitions": [
+          "Proligue (Francja)"
+        ],
+        "awayCompetitions": [
+          "Proligue (Francja)"
+        ],
+        "homeSeason": [
+          "L",
+          "L",
+          "L",
+          "L",
+          "W"
+        ],
+        "awaySeason": [
+          "L",
+          "L",
+          "L",
+          "L",
+          "W"
+        ],
+        "homeAtHomeSeason": [
+          "L",
+          "L",
+          "W",
+          "L"
+        ],
+        "awayAtAwaySeason": [
+          "L",
+          "L",
+          "L",
+          "L"
+        ],
+        "homeSeasonMatches": 5,
+        "awaySeasonMatches": 5,
+        "friendliesExcluded": 0
       },
       "category": null,
       "nationalFriendly": false,
-      "odds": null,
+      "odds": {
+        "home": 1.28,
+        "draw": 10.0,
+        "away": 4.2,
+        "bookmaker": "Pinnacle"
+      },
       "forebet": null,
-      "sofascore": null,
-      "sofascoreFound": null,
+      "sofascore": {
+        "home": 85,
+        "draw": 2,
+        "away": 12,
+        "votes": 41
+      },
+      "sofascoreFound": true,
       "sofascoreSkipReason": null,
       "focusTeam": "away",
-      "scoring": null,
+      "scoring": {
+        "pick": "1",
+        "prob": 76.1,
+        "ev": -0.026,
+        "edge": -2.1,
+        "kelly": 0.0,
+        "confidence": 42.0,
+        "dataQuality": 0.82
+      },
       "tennis": null,
       "baseball": null,
       "confidence": 0,
       "value_bet": false,
-      "dataQuality": null,
-      "availability": null,
-      "explanation": null,
-      "predictionGrade": null
+      "dataQuality": {
+        "sources_available": 3,
+        "quality_score": 0.85,
+        "h2h_available": true,
+        "h2h_neutral": false,
+        "forebet_available": false,
+        "sofascore_available": true,
+        "gemini_available": true,
+        "odds_available": true,
+        "form_available": true,
+        "h2h_count": 5,
+        "consensus_strength": "moderate",
+        "market_model_gap": -2.025,
+        "skip_reason": null
+      },
+      "availability": {
+        "home_days_since_last": null,
+        "away_days_since_last": null,
+        "home_matches_last_7d": 5,
+        "away_matches_last_7d": 5,
+        "home_retirement_flag": false,
+        "away_retirement_flag": false,
+        "schedule_density_home": "normal",
+        "schedule_density_away": "normal",
+        "fatigue_risk": "high",
+        "availability_impact": 0.0
+      },
+      "explanation": {
+        "primary_factors": [
+          "Model probability: 76%",
+          "Source consensus: moderate (2/3)"
+        ],
+        "risk_factors": [
+          "Fatigue risk: high"
+        ],
+        "data_quality_note": "3/4 sources available (quality: 85%)",
+        "availability_note": "",
+        "expected_edge": -2.1,
+        "consensus_note": "moderate (2 sources agree)"
+      },
+      "predictionGrade": "B"
     },
     {
       "id": -778796491382449025,
@@ -3363,7 +4793,7 @@
       "country": "",
       "sport": "handball",
       "matchUrl": "https://www.livesport.com/pl/mecz/pilka-reczna/massy-essonne-dfi7Kddn/pontault-z1biGhe9/?mid=fkJqwjGt",
-      "qualifies": false,
+      "qualifies": true,
       "channelQualifies": false,
       "channelSkipReasons": [
         "base_qualification_failed"
@@ -3378,53 +4808,205 @@
         "total": 5,
         "winRate": 0
       },
-      "homeForm": [],
-      "awayForm": [],
-      "homeFormHome": [],
-      "awayFormAway": [],
-      "formAdvantage": false,
+      "homeForm": [
+        "W",
+        "W",
+        "W",
+        "W",
+        "L"
+      ],
+      "awayForm": [
+        "W",
+        "L",
+        "L",
+        "L",
+        "L"
+      ],
+      "homeFormHome": [
+        "W",
+        "W",
+        "W",
+        "L",
+        "L"
+      ],
+      "awayFormAway": [
+        "L",
+        "L",
+        "L",
+        "W",
+        "L"
+      ],
+      "formAdvantage": true,
       "earlySeason": false,
       "seasonFormConflict": false,
       "form": {
-        "home": [],
-        "away": [],
-        "homeAtHome": [],
-        "awayAtAway": [],
-        "homeClean": null,
-        "awayClean": null,
-        "homeAtHomeClean": null,
-        "awayAtAwayClean": null,
+        "home": [
+          "W",
+          "W",
+          "W",
+          "W",
+          "L"
+        ],
+        "away": [
+          "W",
+          "L",
+          "L",
+          "L",
+          "L"
+        ],
+        "homeAtHome": [
+          "W",
+          "W",
+          "W",
+          "L",
+          "L"
+        ],
+        "awayAtAway": [
+          "L",
+          "L",
+          "L",
+          "W",
+          "L"
+        ],
+        "homeClean": [
+          "W",
+          "W",
+          "W",
+          "W",
+          "L"
+        ],
+        "awayClean": [
+          "W",
+          "L",
+          "L",
+          "L",
+          "L"
+        ],
+        "homeAtHomeClean": [
+          "W",
+          "W",
+          "W",
+          "L",
+          "L"
+        ],
+        "awayAtAwayClean": [
+          "L",
+          "L",
+          "L",
+          "W",
+          "L"
+        ],
         "homeCup": null,
         "awayCup": null,
         "homeCupCompetitions": null,
         "awayCupCompetitions": null,
-        "homeCompetitions": null,
-        "awayCompetitions": null,
-        "homeSeason": null,
-        "awaySeason": null,
-        "homeAtHomeSeason": null,
-        "awayAtAwaySeason": null,
-        "homeSeasonMatches": null,
-        "awaySeasonMatches": null,
-        "friendliesExcluded": null
+        "homeCompetitions": [
+          "Proligue (Francja)"
+        ],
+        "awayCompetitions": [
+          "Proligue (Francja)"
+        ],
+        "homeSeason": [
+          "W",
+          "W",
+          "W",
+          "W",
+          "L"
+        ],
+        "awaySeason": [
+          "W",
+          "L",
+          "L",
+          "L",
+          "L"
+        ],
+        "homeAtHomeSeason": [
+          "W",
+          "W",
+          "W"
+        ],
+        "awayAtAwaySeason": [
+          "L",
+          "L",
+          "L"
+        ],
+        "homeSeasonMatches": 5,
+        "awaySeasonMatches": 5,
+        "friendliesExcluded": 0
       },
       "category": null,
       "nationalFriendly": false,
-      "odds": null,
+      "odds": {
+        "home": 1.07,
+        "draw": 15.0,
+        "away": 8.5,
+        "bookmaker": "Pinnacle"
+      },
       "forebet": null,
-      "sofascore": null,
-      "sofascoreFound": null,
+      "sofascore": {
+        "home": 93,
+        "draw": 2,
+        "away": 6,
+        "votes": 54
+      },
+      "sofascoreFound": true,
       "sofascoreSkipReason": null,
       "focusTeam": "away",
-      "scoring": null,
+      "scoring": {
+        "pick": "1",
+        "prob": 93.9,
+        "ev": 0.004,
+        "edge": 0.4,
+        "kelly": 1.6,
+        "confidence": 76.0,
+        "dataQuality": 0.82
+      },
       "tennis": null,
       "baseball": null,
       "confidence": 0,
-      "value_bet": false,
-      "dataQuality": null,
-      "availability": null,
-      "explanation": null,
-      "predictionGrade": null
+      "value_bet": true,
+      "dataQuality": {
+        "sources_available": 3,
+        "quality_score": 0.85,
+        "h2h_available": true,
+        "h2h_neutral": false,
+        "forebet_available": false,
+        "sofascore_available": true,
+        "gemini_available": true,
+        "odds_available": true,
+        "form_available": true,
+        "h2h_count": 5,
+        "consensus_strength": "moderate",
+        "market_model_gap": 0.442,
+        "skip_reason": null
+      },
+      "availability": {
+        "home_days_since_last": null,
+        "away_days_since_last": null,
+        "home_matches_last_7d": 5,
+        "away_matches_last_7d": 5,
+        "home_retirement_flag": false,
+        "away_retirement_flag": false,
+        "schedule_density_home": "normal",
+        "schedule_density_away": "normal",
+        "fatigue_risk": "high",
+        "availability_impact": 0.0
+      },
+      "explanation": {
+        "primary_factors": [
+          "Model probability: 94%",
+          "Source consensus: moderate (2/3)",
+          "Form advantage confirmed"
+        ],
+        "risk_factors": [
+          "Fatigue risk: high"
+        ],
+        "data_quality_note": "3/4 sources available (quality: 85%)",
+        "availability_note": "",
+        "expected_edge": 0.4,
+        "consensus_note": "moderate (2 sources agree)"
+      },
+      "predictionGrade": "B"
     },
     {
       "id": 7882688223486873652,
@@ -3442,7 +5024,9 @@
         "odds_below_threshold",
         "fan_vote_below_threshold:61/65"
       ],
-      "channelSkipWarnings": [],
+      "channelSkipWarnings": [
+        "fan_vote_missing"
+      ],
       "h2h": {
         "home": 0,
         "draw": 0,
@@ -3662,7 +5246,7 @@
       "country": "",
       "sport": "handball",
       "matchUrl": "https://www.livesport.com/pl/mecz/pilka-reczna/die-eulen-ludwigshafen-bcPmUM38/hagen-6oLDtEQ9/?mid=SSjbf7m3",
-      "qualifies": false,
+      "qualifies": true,
       "channelQualifies": false,
       "channelSkipReasons": [
         "base_qualification_failed"
@@ -3677,53 +5261,214 @@
         "total": 5,
         "winRate": 20
       },
-      "homeForm": [],
-      "awayForm": [],
-      "homeFormHome": [],
-      "awayFormAway": [],
-      "formAdvantage": false,
+      "homeForm": [
+        "W",
+        "L",
+        "D",
+        "W",
+        "L"
+      ],
+      "awayForm": [
+        "L",
+        "W",
+        "L",
+        "L",
+        "W"
+      ],
+      "homeFormHome": [
+        "L",
+        "D",
+        "L",
+        "W",
+        "W"
+      ],
+      "awayFormAway": [
+        "W",
+        "L",
+        "L",
+        "L",
+        "L"
+      ],
+      "formAdvantage": true,
       "earlySeason": false,
       "seasonFormConflict": false,
       "form": {
-        "home": [],
-        "away": [],
-        "homeAtHome": [],
-        "awayAtAway": [],
-        "homeClean": null,
-        "awayClean": null,
-        "homeAtHomeClean": null,
-        "awayAtAwayClean": null,
-        "homeCup": null,
+        "home": [
+          "W",
+          "L",
+          "D",
+          "W",
+          "L"
+        ],
+        "away": [
+          "L",
+          "W",
+          "L",
+          "L",
+          "W"
+        ],
+        "homeAtHome": [
+          "L",
+          "D",
+          "L",
+          "W",
+          "W"
+        ],
+        "awayAtAway": [
+          "W",
+          "L",
+          "L",
+          "L",
+          "L"
+        ],
+        "homeClean": [
+          "W",
+          "L",
+          "D",
+          "W",
+          "L"
+        ],
+        "awayClean": [
+          "L",
+          "W",
+          "L",
+          "L",
+          "W"
+        ],
+        "homeAtHomeClean": [
+          "L",
+          "D",
+          "L",
+          "W",
+          "W"
+        ],
+        "awayAtAwayClean": [
+          "W",
+          "L",
+          "L",
+          "L",
+          "L"
+        ],
+        "homeCup": [
+          "L"
+        ],
         "awayCup": null,
-        "homeCupCompetitions": null,
+        "homeCupCompetitions": [
+          "Puchar Niemiec (Niemcy)"
+        ],
         "awayCupCompetitions": null,
-        "homeCompetitions": null,
-        "awayCompetitions": null,
-        "homeSeason": null,
-        "awaySeason": null,
-        "homeAtHomeSeason": null,
-        "awayAtAwaySeason": null,
-        "homeSeasonMatches": null,
-        "awaySeasonMatches": null,
-        "friendliesExcluded": null
+        "homeCompetitions": [
+          "2. Bundesliga (Niemcy)",
+          "Puchar Niemiec (Niemcy)"
+        ],
+        "awayCompetitions": [
+          "2. Bundesliga (Niemcy)"
+        ],
+        "homeSeason": [
+          "W",
+          "L",
+          "D",
+          "W",
+          "L"
+        ],
+        "awaySeason": [
+          "L",
+          "W",
+          "L",
+          "L",
+          "W"
+        ],
+        "homeAtHomeSeason": [
+          "L",
+          "D",
+          "L",
+          "W",
+          "W"
+        ],
+        "awayAtAwaySeason": [
+          "W",
+          "L",
+          "L",
+          "L",
+          "L"
+        ],
+        "homeSeasonMatches": 5,
+        "awaySeasonMatches": 5,
+        "friendliesExcluded": 0
       },
       "category": null,
       "nationalFriendly": false,
-      "odds": null,
+      "odds": {
+        "home": 1.05,
+        "draw": 17.0,
+        "away": 10.0,
+        "bookmaker": "Pinnacle"
+      },
       "forebet": null,
-      "sofascore": null,
-      "sofascoreFound": null,
+      "sofascore": {
+        "home": 88,
+        "draw": 5,
+        "away": 7,
+        "votes": 74
+      },
+      "sofascoreFound": true,
       "sofascoreSkipReason": null,
       "focusTeam": "away",
-      "scoring": null,
+      "scoring": {
+        "pick": "1",
+        "prob": 90.9,
+        "ev": -0.046,
+        "edge": -4.4,
+        "kelly": 0.0,
+        "confidence": 63.0,
+        "dataQuality": 0.82
+      },
       "tennis": null,
       "baseball": null,
       "confidence": 0,
       "value_bet": false,
-      "dataQuality": null,
-      "availability": null,
-      "explanation": null,
-      "predictionGrade": null
+      "dataQuality": {
+        "sources_available": 3,
+        "quality_score": 0.85,
+        "h2h_available": true,
+        "h2h_neutral": false,
+        "forebet_available": false,
+        "sofascore_available": true,
+        "gemini_available": true,
+        "odds_available": true,
+        "form_available": true,
+        "h2h_count": 5,
+        "consensus_strength": "moderate",
+        "market_model_gap": -4.338,
+        "skip_reason": null
+      },
+      "availability": {
+        "home_days_since_last": null,
+        "away_days_since_last": null,
+        "home_matches_last_7d": 5,
+        "away_matches_last_7d": 5,
+        "home_retirement_flag": false,
+        "away_retirement_flag": false,
+        "schedule_density_home": "normal",
+        "schedule_density_away": "normal",
+        "fatigue_risk": "high",
+        "availability_impact": 0.0
+      },
+      "explanation": {
+        "primary_factors": [
+          "Model probability: 91%",
+          "Source consensus: moderate (2/3)",
+          "Form advantage confirmed"
+        ],
+        "risk_factors": [
+          "Fatigue risk: high"
+        ],
+        "data_quality_note": "3/4 sources available (quality: 85%)",
+        "availability_note": "",
+        "expected_edge": -4.4,
+        "consensus_note": "moderate (2 sources agree)"
+      },
+      "predictionGrade": "B"
     },
     {
       "id": -2600774459164814299,
@@ -3737,8 +5482,12 @@
       "matchUrl": "https://www.livesport.com/pl/mecz/pilka-reczna/essen-YsbvhfLE/ferndorf-WOWrszdc/?mid=A7no5O1L",
       "qualifies": true,
       "channelQualifies": true,
-      "channelSkipReasons": [],
-      "channelSkipWarnings": [],
+      "channelSkipReasons": [
+        "base_qualification_failed"
+      ],
+      "channelSkipWarnings": [
+        "fan_vote_missing"
+      ],
       "h2h": {
         "home": 1,
         "draw": 0,
@@ -4129,8 +5878,8 @@
       "country": "",
       "sport": "handball",
       "matchUrl": "https://www.livesport.com/pl/mecz/pilka-reczna/hk-torslanda-elite-zB7QGyaN/redbergslids-xdhiQYgB/?mid=rmqmbC0T",
-      "qualifies": false,
-      "channelQualifies": false,
+      "qualifies": true,
+      "channelQualifies": true,
       "channelSkipReasons": [
         "base_qualification_failed"
       ],
@@ -4144,53 +5893,206 @@
         "total": 5,
         "winRate": 20
       },
-      "homeForm": [],
-      "awayForm": [],
-      "homeFormHome": [],
-      "awayFormAway": [],
+      "homeForm": [
+        "D",
+        "W",
+        "W",
+        "L",
+        "W"
+      ],
+      "awayForm": [
+        "D",
+        "L",
+        "W",
+        "W",
+        "L"
+      ],
+      "homeFormHome": [
+        "W",
+        "L",
+        "W",
+        "L",
+        "L"
+      ],
+      "awayFormAway": [
+        "L",
+        "W",
+        "L",
+        "W",
+        "D"
+      ],
       "formAdvantage": false,
       "earlySeason": false,
       "seasonFormConflict": false,
       "form": {
-        "home": [],
-        "away": [],
-        "homeAtHome": [],
-        "awayAtAway": [],
-        "homeClean": null,
-        "awayClean": null,
-        "homeAtHomeClean": null,
-        "awayAtAwayClean": null,
+        "home": [
+          "D",
+          "W",
+          "W",
+          "L",
+          "W"
+        ],
+        "away": [
+          "D",
+          "L",
+          "W",
+          "W",
+          "L"
+        ],
+        "homeAtHome": [
+          "W",
+          "L",
+          "W",
+          "L",
+          "L"
+        ],
+        "awayAtAway": [
+          "L",
+          "W",
+          "L",
+          "W",
+          "D"
+        ],
+        "homeClean": [
+          "D",
+          "W",
+          "W",
+          "L",
+          "W"
+        ],
+        "awayClean": [
+          "D",
+          "L",
+          "W",
+          "W",
+          "L"
+        ],
+        "homeAtHomeClean": [
+          "W",
+          "L",
+          "W",
+          "L",
+          "L"
+        ],
+        "awayAtAwayClean": [
+          "L",
+          "W",
+          "L",
+          "W",
+          "D"
+        ],
         "homeCup": null,
         "awayCup": null,
         "homeCupCompetitions": null,
         "awayCupCompetitions": null,
-        "homeCompetitions": null,
-        "awayCompetitions": null,
-        "homeSeason": null,
-        "awaySeason": null,
-        "homeAtHomeSeason": null,
-        "awayAtAwaySeason": null,
-        "homeSeasonMatches": null,
-        "awaySeasonMatches": null,
-        "friendliesExcluded": null
+        "homeCompetitions": [
+          "Allsvenskan (Szwecja)"
+        ],
+        "awayCompetitions": [
+          "Allsvenskan (Szwecja)"
+        ],
+        "homeSeason": [
+          "D",
+          "W",
+          "W",
+          "L",
+          "W"
+        ],
+        "awaySeason": [
+          "D",
+          "L",
+          "W",
+          "W",
+          "L"
+        ],
+        "homeAtHomeSeason": [
+          "W",
+          "L",
+          "W",
+          "L"
+        ],
+        "awayAtAwaySeason": [
+          "L",
+          "W",
+          "L",
+          "W"
+        ],
+        "homeSeasonMatches": 5,
+        "awaySeasonMatches": 5,
+        "friendliesExcluded": 0
       },
       "category": null,
       "nationalFriendly": false,
-      "odds": null,
+      "odds": {
+        "home": 1.93,
+        "draw": 8.0,
+        "away": 2.05,
+        "bookmaker": "Pinnacle"
+      },
       "forebet": null,
-      "sofascore": null,
-      "sofascoreFound": null,
+      "sofascore": {
+        "home": 83,
+        "draw": 6,
+        "away": 11,
+        "votes": 54
+      },
+      "sofascoreFound": true,
       "sofascoreSkipReason": null,
       "focusTeam": "away",
-      "scoring": null,
+      "scoring": {
+        "pick": "1",
+        "prob": 62.4,
+        "ev": 0.205,
+        "edge": 10.6,
+        "kelly": 5.0,
+        "confidence": 69.0,
+        "dataQuality": 0.82
+      },
       "tennis": null,
       "baseball": null,
       "confidence": 0,
-      "value_bet": false,
-      "dataQuality": null,
-      "availability": null,
-      "explanation": null,
-      "predictionGrade": null
+      "value_bet": true,
+      "dataQuality": {
+        "sources_available": 3,
+        "quality_score": 0.85,
+        "h2h_available": true,
+        "h2h_neutral": false,
+        "forebet_available": false,
+        "sofascore_available": true,
+        "gemini_available": true,
+        "odds_available": true,
+        "form_available": true,
+        "h2h_count": 5,
+        "consensus_strength": "moderate",
+        "market_model_gap": 10.587,
+        "skip_reason": null
+      },
+      "availability": {
+        "home_days_since_last": null,
+        "away_days_since_last": null,
+        "home_matches_last_7d": 5,
+        "away_matches_last_7d": 5,
+        "home_retirement_flag": false,
+        "away_retirement_flag": false,
+        "schedule_density_home": "normal",
+        "schedule_density_away": "normal",
+        "fatigue_risk": "high",
+        "availability_impact": 0.0
+      },
+      "explanation": {
+        "primary_factors": [
+          "Positive expected value: 0.20",
+          "Source consensus: moderate (2/3)"
+        ],
+        "risk_factors": [
+          "Fatigue risk: high"
+        ],
+        "data_quality_note": "3/4 sources available (quality: 85%)",
+        "availability_note": "",
+        "expected_edge": 10.6,
+        "consensus_note": "moderate (2 sources agree)"
+      },
+      "predictionGrade": "B"
     },
     {
       "id": 796981987918712452,
@@ -4202,8 +6104,8 @@
       "country": "",
       "sport": "handball",
       "matchUrl": "https://www.livesport.com/pl/mecz/pilka-reczna/boden-Sr8EOfe5/ivh-vasteras-n3321Eq4/?mid=AihOJPv0",
-      "qualifies": false,
-      "channelQualifies": false,
+      "qualifies": true,
+      "channelQualifies": true,
       "channelSkipReasons": [
         "base_qualification_failed"
       ],
@@ -4217,53 +6119,212 @@
         "total": 5,
         "winRate": 0
       },
-      "homeForm": [],
-      "awayForm": [],
-      "homeFormHome": [],
-      "awayFormAway": [],
-      "formAdvantage": false,
+      "homeForm": [
+        "W",
+        "L",
+        "W",
+        "W",
+        "W"
+      ],
+      "awayForm": [
+        "L",
+        "W",
+        "W",
+        "L",
+        "L"
+      ],
+      "homeFormHome": [
+        "W",
+        "W",
+        "W",
+        "W",
+        "W"
+      ],
+      "awayFormAway": [
+        "L",
+        "L",
+        "L",
+        "W",
+        "W"
+      ],
+      "formAdvantage": true,
       "earlySeason": false,
       "seasonFormConflict": false,
       "form": {
-        "home": [],
-        "away": [],
-        "homeAtHome": [],
-        "awayAtAway": [],
-        "homeClean": null,
-        "awayClean": null,
-        "homeAtHomeClean": null,
-        "awayAtAwayClean": null,
+        "home": [
+          "W",
+          "L",
+          "W",
+          "W",
+          "W"
+        ],
+        "away": [
+          "L",
+          "W",
+          "W",
+          "L",
+          "L"
+        ],
+        "homeAtHome": [
+          "W",
+          "W",
+          "W",
+          "W",
+          "W"
+        ],
+        "awayAtAway": [
+          "L",
+          "L",
+          "L",
+          "W",
+          "W"
+        ],
+        "homeClean": [
+          "W",
+          "L",
+          "W",
+          "W",
+          "W"
+        ],
+        "awayClean": [
+          "L",
+          "W",
+          "W",
+          "L",
+          "L"
+        ],
+        "homeAtHomeClean": [
+          "W",
+          "W",
+          "W",
+          "W",
+          "W"
+        ],
+        "awayAtAwayClean": [
+          "L",
+          "L",
+          "L",
+          "W",
+          "W"
+        ],
         "homeCup": null,
-        "awayCup": null,
+        "awayCup": [
+          "W",
+          "L"
+        ],
         "homeCupCompetitions": null,
-        "awayCupCompetitions": null,
-        "homeCompetitions": null,
-        "awayCompetitions": null,
-        "homeSeason": null,
-        "awaySeason": null,
-        "homeAtHomeSeason": null,
-        "awayAtAwaySeason": null,
-        "homeSeasonMatches": null,
-        "awaySeasonMatches": null,
-        "friendliesExcluded": null
+        "awayCupCompetitions": [
+          "European League Kobiety (Europa)"
+        ],
+        "homeCompetitions": [
+          "Handbollsligan Kobiety (Szwecja)"
+        ],
+        "awayCompetitions": [
+          "Handbollsligan Kobiety (Szwecja)",
+          "European League Kobiety (Europa)"
+        ],
+        "homeSeason": [
+          "W",
+          "L",
+          "W",
+          "W",
+          "W"
+        ],
+        "awaySeason": [
+          "L",
+          "W",
+          "W",
+          "L",
+          "L"
+        ],
+        "homeAtHomeSeason": [
+          "W",
+          "W",
+          "W"
+        ],
+        "awayAtAwaySeason": [
+          "L",
+          "L",
+          "L",
+          "W"
+        ],
+        "homeSeasonMatches": 5,
+        "awaySeasonMatches": 5,
+        "friendliesExcluded": 0
       },
       "category": null,
       "nationalFriendly": false,
-      "odds": null,
+      "odds": {
+        "home": 1.7,
+        "draw": 8.0,
+        "away": 2.45,
+        "bookmaker": "Pinnacle"
+      },
       "forebet": null,
-      "sofascore": null,
-      "sofascoreFound": null,
+      "sofascore": {
+        "home": 82,
+        "draw": 5,
+        "away": 13,
+        "votes": 55
+      },
+      "sofascoreFound": true,
       "sofascoreSkipReason": null,
       "focusTeam": "away",
-      "scoring": null,
+      "scoring": {
+        "pick": "1",
+        "prob": 77.7,
+        "ev": 0.32,
+        "edge": 18.8,
+        "kelly": 5.0,
+        "confidence": 79.0,
+        "dataQuality": 0.82
+      },
       "tennis": null,
       "baseball": null,
       "confidence": 0,
-      "value_bet": false,
-      "dataQuality": null,
-      "availability": null,
-      "explanation": null,
-      "predictionGrade": null
+      "value_bet": true,
+      "dataQuality": {
+        "sources_available": 3,
+        "quality_score": 0.85,
+        "h2h_available": true,
+        "h2h_neutral": false,
+        "forebet_available": false,
+        "sofascore_available": true,
+        "gemini_available": true,
+        "odds_available": true,
+        "form_available": true,
+        "h2h_count": 5,
+        "consensus_strength": "moderate",
+        "market_model_gap": 18.876,
+        "skip_reason": null
+      },
+      "availability": {
+        "home_days_since_last": null,
+        "away_days_since_last": null,
+        "home_matches_last_7d": 5,
+        "away_matches_last_7d": 5,
+        "home_retirement_flag": false,
+        "away_retirement_flag": false,
+        "schedule_density_home": "normal",
+        "schedule_density_away": "normal",
+        "fatigue_risk": "high",
+        "availability_impact": 0.0
+      },
+      "explanation": {
+        "primary_factors": [
+          "Model probability: 78%",
+          "Positive expected value: 0.32",
+          "Source consensus: moderate (2/3)"
+        ],
+        "risk_factors": [
+          "Fatigue risk: high"
+        ],
+        "data_quality_note": "3/4 sources available (quality: 85%)",
+        "availability_note": "",
+        "expected_edge": 18.8,
+        "consensus_note": "moderate (2 sources agree)"
+      },
+      "predictionGrade": "A"
     },
     {
       "id": -2180964439505603298,
@@ -4275,7 +6336,7 @@
       "country": "",
       "sport": "handball",
       "matchUrl": "https://www.livesport.com/pl/mecz/pilka-reczna/hoor-QN1pK0sc/skara-G0tbQGQh/?mid=rJ5VH39C",
-      "qualifies": false,
+      "qualifies": true,
       "channelQualifies": false,
       "channelSkipReasons": [
         "base_qualification_failed"
@@ -4290,53 +6351,204 @@
         "total": 5,
         "winRate": 20
       },
-      "homeForm": [],
-      "awayForm": [],
-      "homeFormHome": [],
-      "awayFormAway": [],
+      "homeForm": [
+        "W",
+        "W",
+        "L",
+        "W",
+        "W"
+      ],
+      "awayForm": [
+        "L",
+        "W",
+        "W",
+        "L",
+        "W"
+      ],
+      "homeFormHome": [
+        "W",
+        "W",
+        "W",
+        "L",
+        "L"
+      ],
+      "awayFormAway": [
+        "W",
+        "L",
+        "W",
+        "L",
+        "W"
+      ],
       "formAdvantage": false,
       "earlySeason": false,
       "seasonFormConflict": false,
       "form": {
-        "home": [],
-        "away": [],
-        "homeAtHome": [],
-        "awayAtAway": [],
-        "homeClean": null,
-        "awayClean": null,
-        "homeAtHomeClean": null,
-        "awayAtAwayClean": null,
+        "home": [
+          "W",
+          "W",
+          "L",
+          "W",
+          "W"
+        ],
+        "away": [
+          "L",
+          "W",
+          "W",
+          "L",
+          "W"
+        ],
+        "homeAtHome": [
+          "W",
+          "W",
+          "W",
+          "L",
+          "L"
+        ],
+        "awayAtAway": [
+          "W",
+          "L",
+          "W",
+          "L",
+          "W"
+        ],
+        "homeClean": [
+          "W",
+          "W",
+          "L",
+          "W",
+          "W"
+        ],
+        "awayClean": [
+          "L",
+          "W",
+          "W",
+          "L",
+          "W"
+        ],
+        "homeAtHomeClean": [
+          "W",
+          "W",
+          "W",
+          "L",
+          "L"
+        ],
+        "awayAtAwayClean": [
+          "W",
+          "L",
+          "W",
+          "L",
+          "W"
+        ],
         "homeCup": null,
         "awayCup": null,
         "homeCupCompetitions": null,
         "awayCupCompetitions": null,
-        "homeCompetitions": null,
-        "awayCompetitions": null,
-        "homeSeason": null,
-        "awaySeason": null,
-        "homeAtHomeSeason": null,
-        "awayAtAwaySeason": null,
-        "homeSeasonMatches": null,
-        "awaySeasonMatches": null,
-        "friendliesExcluded": null
+        "homeCompetitions": [
+          "Handbollsligan Kobiety (Szwecja)"
+        ],
+        "awayCompetitions": [
+          "Handbollsligan Kobiety (Szwecja)"
+        ],
+        "homeSeason": [
+          "W",
+          "W",
+          "L",
+          "W",
+          "W"
+        ],
+        "awaySeason": [
+          "L",
+          "W",
+          "W",
+          "L",
+          "W"
+        ],
+        "homeAtHomeSeason": [
+          "W",
+          "W",
+          "W"
+        ],
+        "awayAtAwaySeason": [
+          "W",
+          "L",
+          "W"
+        ],
+        "homeSeasonMatches": 5,
+        "awaySeasonMatches": 5,
+        "friendliesExcluded": 0
       },
       "category": null,
       "nationalFriendly": false,
-      "odds": null,
+      "odds": {
+        "home": 1.23,
+        "draw": 11.0,
+        "away": 4.9,
+        "bookmaker": "Pinnacle"
+      },
       "forebet": null,
-      "sofascore": null,
-      "sofascoreFound": null,
+      "sofascore": {
+        "home": 88,
+        "draw": 6,
+        "away": 6,
+        "votes": 69
+      },
+      "sofascoreFound": true,
       "sofascoreSkipReason": null,
       "focusTeam": "away",
-      "scoring": null,
+      "scoring": {
+        "pick": "1",
+        "prob": 80.3,
+        "ev": -0.013,
+        "edge": -1.0,
+        "kelly": 0.0,
+        "confidence": 58.0,
+        "dataQuality": 0.73
+      },
       "tennis": null,
       "baseball": null,
       "confidence": 0,
       "value_bet": false,
-      "dataQuality": null,
-      "availability": null,
-      "explanation": null,
-      "predictionGrade": null
+      "dataQuality": {
+        "sources_available": 3,
+        "quality_score": 0.85,
+        "h2h_available": true,
+        "h2h_neutral": false,
+        "forebet_available": false,
+        "sofascore_available": true,
+        "gemini_available": true,
+        "odds_available": true,
+        "form_available": true,
+        "h2h_count": 5,
+        "consensus_strength": "weak",
+        "market_model_gap": -1.001,
+        "skip_reason": null
+      },
+      "availability": {
+        "home_days_since_last": null,
+        "away_days_since_last": null,
+        "home_matches_last_7d": 5,
+        "away_matches_last_7d": 5,
+        "home_retirement_flag": false,
+        "away_retirement_flag": false,
+        "schedule_density_home": "normal",
+        "schedule_density_away": "normal",
+        "fatigue_risk": "high",
+        "availability_impact": 0.0
+      },
+      "explanation": {
+        "primary_factors": [
+          "Model probability: 80%"
+        ],
+        "risk_factors": [
+          "Fatigue risk: high",
+          "Sources disagree on prediction"
+        ],
+        "data_quality_note": "3/4 sources available (quality: 85%)",
+        "availability_note": "",
+        "expected_edge": -1.0,
+        "consensus_note": "weak (1 sources agree)"
+      },
+      "predictionGrade": "C"
     },
     {
       "id": 3523591037955917211,
@@ -4532,53 +6744,202 @@
         "total": 5,
         "winRate": 20
       },
-      "homeForm": [],
-      "awayForm": [],
-      "homeFormHome": [],
-      "awayFormAway": [],
+      "homeForm": [
+        "W",
+        "W",
+        "W",
+        "W",
+        "W"
+      ],
+      "awayForm": [
+        "L",
+        "L",
+        "W",
+        "W",
+        "W"
+      ],
+      "homeFormHome": [
+        "W",
+        "W",
+        "W",
+        "L",
+        "W"
+      ],
+      "awayFormAway": [
+        "L",
+        "W",
+        "W",
+        "L",
+        "W"
+      ],
       "formAdvantage": false,
       "earlySeason": false,
       "seasonFormConflict": false,
       "form": {
-        "home": [],
-        "away": [],
-        "homeAtHome": [],
-        "awayAtAway": [],
-        "homeClean": null,
-        "awayClean": null,
-        "homeAtHomeClean": null,
-        "awayAtAwayClean": null,
+        "home": [
+          "W",
+          "W",
+          "W",
+          "W",
+          "W"
+        ],
+        "away": [
+          "L",
+          "L",
+          "W",
+          "W",
+          "W"
+        ],
+        "homeAtHome": [
+          "W",
+          "W",
+          "W",
+          "L",
+          "W"
+        ],
+        "awayAtAway": [
+          "L",
+          "W",
+          "W",
+          "L",
+          "W"
+        ],
+        "homeClean": [
+          "W",
+          "W",
+          "W",
+          "W",
+          "W"
+        ],
+        "awayClean": [
+          "L",
+          "L",
+          "W",
+          "W",
+          "W"
+        ],
+        "homeAtHomeClean": [
+          "W",
+          "W",
+          "W",
+          "L",
+          "W"
+        ],
+        "awayAtAwayClean": [
+          "L",
+          "W",
+          "W",
+          "L",
+          "W"
+        ],
         "homeCup": null,
         "awayCup": null,
         "homeCupCompetitions": null,
         "awayCupCompetitions": null,
-        "homeCompetitions": null,
-        "awayCompetitions": null,
-        "homeSeason": null,
-        "awaySeason": null,
-        "homeAtHomeSeason": null,
-        "awayAtAwaySeason": null,
-        "homeSeasonMatches": null,
-        "awaySeasonMatches": null,
-        "friendliesExcluded": null
+        "homeCompetitions": [
+          "Serie A (Włochy)"
+        ],
+        "awayCompetitions": [
+          "Serie A (Włochy)"
+        ],
+        "homeSeason": [
+          "W",
+          "W",
+          "W",
+          "W",
+          "W"
+        ],
+        "awaySeason": [
+          "L",
+          "L",
+          "W",
+          "W",
+          "W"
+        ],
+        "homeAtHomeSeason": [
+          "W",
+          "W",
+          "W",
+          "L"
+        ],
+        "awayAtAwaySeason": [
+          "L",
+          "W",
+          "W",
+          "L"
+        ],
+        "homeSeasonMatches": 5,
+        "awaySeasonMatches": 5,
+        "friendliesExcluded": 0
       },
       "category": null,
       "nationalFriendly": false,
       "odds": null,
       "forebet": null,
-      "sofascore": null,
-      "sofascoreFound": null,
+      "sofascore": {
+        "home": 91,
+        "draw": 2,
+        "away": 7,
+        "votes": 46
+      },
+      "sofascoreFound": true,
       "sofascoreSkipReason": null,
       "focusTeam": "away",
-      "scoring": null,
+      "scoring": {
+        "pick": "1",
+        "prob": 85.2,
+        "ev": -999.0,
+        "edge": 0.0,
+        "kelly": 0.0,
+        "confidence": 57.0,
+        "dataQuality": 0.73
+      },
       "tennis": null,
       "baseball": null,
       "confidence": 0,
       "value_bet": false,
-      "dataQuality": null,
-      "availability": null,
-      "explanation": null,
-      "predictionGrade": null
+      "dataQuality": {
+        "sources_available": 3,
+        "quality_score": 0.6,
+        "h2h_available": true,
+        "h2h_neutral": false,
+        "forebet_available": false,
+        "sofascore_available": true,
+        "gemini_available": true,
+        "odds_available": false,
+        "form_available": true,
+        "h2h_count": 5,
+        "consensus_strength": "moderate",
+        "market_model_gap": null,
+        "skip_reason": "no_odds"
+      },
+      "availability": {
+        "home_days_since_last": null,
+        "away_days_since_last": null,
+        "home_matches_last_7d": 5,
+        "away_matches_last_7d": 5,
+        "home_retirement_flag": false,
+        "away_retirement_flag": false,
+        "schedule_density_home": "normal",
+        "schedule_density_away": "normal",
+        "fatigue_risk": "high",
+        "availability_impact": 0.0
+      },
+      "explanation": {
+        "primary_factors": [
+          "Model probability: 85%",
+          "Source consensus: moderate (2/3)",
+          "Form advantage confirmed"
+        ],
+        "risk_factors": [
+          "Fatigue risk: high"
+        ],
+        "data_quality_note": "3/4 sources available (quality: 60%)",
+        "availability_note": "",
+        "expected_edge": 0.0,
+        "consensus_note": "moderate (2 sources agree)"
+      },
+      "predictionGrade": "C"
     },
     {
       "id": 8166566856589497413,
@@ -4605,152 +6966,6 @@
         "total": 5,
         "winRate": 20
       },
-      "homeForm": [],
-      "awayForm": [],
-      "homeFormHome": [],
-      "awayFormAway": [],
-      "formAdvantage": false,
-      "earlySeason": false,
-      "seasonFormConflict": false,
-      "form": {
-        "home": [],
-        "away": [],
-        "homeAtHome": [],
-        "awayAtAway": [],
-        "homeClean": null,
-        "awayClean": null,
-        "homeAtHomeClean": null,
-        "awayAtAwayClean": null,
-        "homeCup": null,
-        "awayCup": null,
-        "homeCupCompetitions": null,
-        "awayCupCompetitions": null,
-        "homeCompetitions": null,
-        "awayCompetitions": null,
-        "homeSeason": null,
-        "awaySeason": null,
-        "homeAtHomeSeason": null,
-        "awayAtAwaySeason": null,
-        "homeSeasonMatches": null,
-        "awaySeasonMatches": null,
-        "friendliesExcluded": null
-      },
-      "category": null,
-      "nationalFriendly": false,
-      "odds": null,
-      "forebet": null,
-      "sofascore": null,
-      "sofascoreFound": null,
-      "sofascoreSkipReason": null,
-      "focusTeam": "away",
-      "scoring": null,
-      "tennis": null,
-      "baseball": null,
-      "confidence": 0,
-      "value_bet": false,
-      "dataQuality": null,
-      "availability": null,
-      "explanation": null,
-      "predictionGrade": null
-    },
-    {
-      "id": -8124309132704232713,
-      "homeTeam": "Kiel",
-      "awayTeam": "Göppingen",
-      "time": "22.12.2026 19:00",
-      "date": "2026-12-22",
-      "league": null,
-      "country": "",
-      "sport": "handball",
-      "matchUrl": "https://www.livesport.com/pl/mecz/pilka-reczna/goppingen-SdgFUCbe/kiel-ptjyzCDl/",
-      "qualifies": false,
-      "channelQualifies": false,
-      "channelSkipReasons": [
-        "base_qualification_failed"
-      ],
-      "channelSkipWarnings": [
-        "fan_vote_missing"
-      ],
-      "h2h": {
-        "home": 5,
-        "draw": 0,
-        "away": 0,
-        "total": 5,
-        "winRate": 0
-      },
-      "homeForm": [],
-      "awayForm": [],
-      "homeFormHome": [],
-      "awayFormAway": [],
-      "formAdvantage": false,
-      "earlySeason": false,
-      "seasonFormConflict": false,
-      "form": {
-        "home": [],
-        "away": [],
-        "homeAtHome": [],
-        "awayAtAway": [],
-        "homeClean": null,
-        "awayClean": null,
-        "homeAtHomeClean": null,
-        "awayAtAwayClean": null,
-        "homeCup": null,
-        "awayCup": null,
-        "homeCupCompetitions": null,
-        "awayCupCompetitions": null,
-        "homeCompetitions": null,
-        "awayCompetitions": null,
-        "homeSeason": null,
-        "awaySeason": null,
-        "homeAtHomeSeason": null,
-        "awayAtAwaySeason": null,
-        "homeSeasonMatches": null,
-        "awaySeasonMatches": null,
-        "friendliesExcluded": null
-      },
-      "category": null,
-      "nationalFriendly": false,
-      "odds": null,
-      "forebet": null,
-      "sofascore": null,
-      "sofascoreFound": null,
-      "sofascoreSkipReason": null,
-      "focusTeam": "away",
-      "scoring": null,
-      "tennis": null,
-      "baseball": null,
-      "confidence": 0,
-      "value_bet": false,
-      "dataQuality": null,
-      "availability": null,
-      "explanation": null,
-      "predictionGrade": null
-    },
-    {
-      "id": 2536043309391445959,
-      "homeTeam": "Gummersbach",
-      "awayTeam": "Füchse Berlin",
-      "time": "22.12.2026 19:00",
-      "date": "2026-12-22",
-      "league": null,
-      "country": "",
-      "sport": "handball",
-      "matchUrl": "https://www.livesport.com/pl/mecz/pilka-reczna/fuchse-berlin-2JspUjT7/gummersbach-OSrtVWD1/",
-      "qualifies": false,
-      "channelQualifies": false,
-      "channelSkipReasons": [
-        "base_qualification_failed"
-      ],
-      "channelSkipWarnings": [
-        "fan_vote_missing"
-      ],
-      "h2h": {
-        "home": 1,
-        "draw": 0,
-        "away": 4,
-        "total": 5,
-        "winRate": 80
-      },
       "homeForm": [
         "W",
         "W",
@@ -4760,9 +6975,9 @@
       ],
       "awayForm": [
         "W",
-        "D",
+        "L",
         "W",
-        "D",
+        "W",
         "W"
       ],
       "homeFormHome": [
@@ -4773,9 +6988,9 @@
         "W"
       ],
       "awayFormAway": [
+        "L",
         "W",
-        "D",
-        "D",
+        "W",
         "W",
         "W"
       ],
@@ -4792,9 +7007,9 @@
         ],
         "away": [
           "W",
-          "D",
+          "L",
           "W",
-          "D",
+          "W",
           "W"
         ],
         "homeAtHome": [
@@ -4805,9 +7020,9 @@
           "W"
         ],
         "awayAtAway": [
+          "L",
           "W",
-          "D",
-          "D",
+          "W",
           "W",
           "W"
         ],
@@ -4820,9 +7035,9 @@
         ],
         "awayClean": [
           "W",
-          "D",
+          "L",
           "W",
-          "D",
+          "W",
           "W"
         ],
         "homeAtHomeClean": [
@@ -4833,34 +7048,26 @@
           "W"
         ],
         "awayAtAwayClean": [
+          "L",
           "W",
-          "D",
-          "D",
+          "W",
           "W",
           "W"
         ],
         "homeCup": [
           "W"
         ],
-        "awayCup": [
-          "D",
-          "D"
-        ],
+        "awayCup": null,
         "homeCupCompetitions": [
-          "Liga Europejska EHF (Europa)"
+          "Puchar EHF Kobiety (Europa)"
         ],
-        "awayCupCompetitions": [
-          "Puchar Niemiec (Niemcy)",
-          "Liga Mistrzów (Europa)"
-        ],
+        "awayCupCompetitions": null,
         "homeCompetitions": [
-          "Bundesliga (Niemcy)",
-          "Liga Europejska EHF (Europa)"
+          "Serie A Kobiety (Włochy)",
+          "Puchar EHF Kobiety (Europa)"
         ],
         "awayCompetitions": [
-          "Bundesliga (Niemcy)",
-          "Puchar Niemiec (Niemcy)",
-          "Liga Mistrzów (Europa)"
+          "Serie A Kobiety (Włochy)"
         ],
         "homeSeason": [
           "W",
@@ -4871,9 +7078,9 @@
         ],
         "awaySeason": [
           "W",
-          "D",
+          "L",
           "W",
-          "D",
+          "W",
           "W"
         ],
         "homeAtHomeSeason": [
@@ -4884,9 +7091,9 @@
           "W"
         ],
         "awayAtAwaySeason": [
+          "L",
           "W",
-          "D",
-          "D",
+          "W",
           "W",
           "W"
         ],
@@ -4899,230 +7106,36 @@
       "odds": null,
       "forebet": null,
       "sofascore": null,
-      "sofascoreFound": null,
-      "sofascoreSkipReason": null,
-      "focusTeam": "away",
-      "scoring": null,
-      "tennis": null,
-      "baseball": null,
-      "confidence": 0,
-      "value_bet": false,
-      "dataQuality": null,
-      "availability": null,
-      "explanation": null,
-      "predictionGrade": null
-    },
-    {
-      "id": -5640809814469723567,
-      "homeTeam": "Erlangen",
-      "awayTeam": "SC Magdeburg",
-      "time": "22.12.2026 18:00",
-      "date": "2026-12-22",
-      "league": null,
-      "country": "",
-      "sport": "handball",
-      "matchUrl": "https://www.livesport.com/pl/mecz/pilka-reczna/erlangen-bkLK7LRr/magdeburg-t8qpYkr1/",
-      "qualifies": true,
-      "channelQualifies": false,
-      "channelSkipReasons": [
-        "odds_below_threshold"
-      ],
-      "channelSkipWarnings": [],
-      "h2h": {
-        "home": 0,
-        "draw": 0,
-        "away": 4,
-        "total": 5,
-        "winRate": 80
-      },
-      "homeForm": [
-        "L",
-        "D",
-        "L",
-        "L",
-        "L"
-      ],
-      "awayForm": [
-        "W",
-        "W",
-        "W",
-        "W",
-        "W"
-      ],
-      "homeFormHome": [
-        "D",
-        "L",
-        "L",
-        "W",
-        "L"
-      ],
-      "awayFormAway": [
-        "W",
-        "W",
-        "W",
-        "W",
-        "W"
-      ],
-      "formAdvantage": true,
-      "earlySeason": false,
-      "seasonFormConflict": false,
-      "form": {
-        "home": [
-          "L",
-          "D",
-          "L",
-          "L",
-          "L"
-        ],
-        "away": [
-          "W",
-          "W",
-          "W",
-          "W",
-          "W"
-        ],
-        "homeAtHome": [
-          "D",
-          "L",
-          "L",
-          "W",
-          "L"
-        ],
-        "awayAtAway": [
-          "W",
-          "W",
-          "W",
-          "W",
-          "W"
-        ],
-        "homeClean": [
-          "L",
-          "D",
-          "L",
-          "L",
-          "L"
-        ],
-        "awayClean": [
-          "W",
-          "W",
-          "W",
-          "W",
-          "W"
-        ],
-        "homeAtHomeClean": [
-          "D",
-          "L",
-          "L",
-          "W",
-          "L"
-        ],
-        "awayAtAwayClean": [
-          "W",
-          "W",
-          "W",
-          "W",
-          "W"
-        ],
-        "homeCup": [
-          "D"
-        ],
-        "awayCup": [
-          "W",
-          "W"
-        ],
-        "homeCupCompetitions": [
-          "Puchar Niemiec (Niemcy)"
-        ],
-        "awayCupCompetitions": [
-          "Puchar Niemiec (Niemcy)",
-          "Liga Mistrzów (Europa)"
-        ],
-        "homeCompetitions": [
-          "Bundesliga (Niemcy)",
-          "Puchar Niemiec (Niemcy)"
-        ],
-        "awayCompetitions": [
-          "Bundesliga (Niemcy)",
-          "Puchar Niemiec (Niemcy)",
-          "Liga Mistrzów (Europa)"
-        ],
-        "homeSeason": [
-          "L",
-          "D",
-          "L",
-          "L",
-          "L"
-        ],
-        "awaySeason": [
-          "W",
-          "W",
-          "W",
-          "W",
-          "W"
-        ],
-        "homeAtHomeSeason": [
-          "D",
-          "L",
-          "L",
-          "W",
-          "L"
-        ],
-        "awayAtAwaySeason": [
-          "W",
-          "W",
-          "W",
-          "W",
-          "W"
-        ],
-        "homeSeasonMatches": 5,
-        "awaySeasonMatches": 5,
-        "friendliesExcluded": 0
-      },
-      "category": null,
-      "nationalFriendly": false,
-      "odds": {
-        "home": 6.8,
-        "draw": 13.0,
-        "away": 1.22,
-        "bookmaker": "oddssafari_coupon"
-      },
-      "forebet": null,
-      "sofascore": {
-        "home": 5,
-        "draw": 2,
-        "away": 93,
-        "votes": 444
-      },
-      "sofascoreFound": true,
-      "sofascoreSkipReason": null,
+      "sofascoreFound": false,
+      "sofascoreSkipReason": "not_found",
       "focusTeam": "away",
       "scoring": {
-        "pick": "2",
-        "prob": 85.9,
-        "ev": 0.074,
-        "edge": 5.9,
-        "kelly": 5.0,
-        "confidence": 67.0,
-        "dataQuality": 0.73
+        "pick": "1",
+        "prob": 66.9,
+        "ev": -999.0,
+        "edge": 0.0,
+        "kelly": 0.0,
+        "confidence": 45.0,
+        "dataQuality": 0.64
       },
       "tennis": null,
       "baseball": null,
-      "confidence": 92,
-      "value_bet": true,
+      "confidence": 0,
+      "value_bet": false,
       "dataQuality": {
-        "sources_available": 3,
-        "quality_score": 0.85,
+        "sources_available": 2,
+        "quality_score": 0.45,
         "h2h_available": true,
         "h2h_neutral": false,
         "forebet_available": false,
-        "sofascore_available": true,
+        "sofascore_available": false,
         "gemini_available": true,
-        "odds_available": true,
+        "odds_available": false,
         "form_available": true,
         "h2h_count": 5,
-        "consensus_strength": "moderate",
-        "market_model_gap": 3.933,
-        "skip_reason": null
+        "consensus_strength": "weak",
+        "market_model_gap": null,
+        "skip_reason": "no_odds"
       },
       "availability": {
         "home_days_since_last": null,
@@ -5138,19 +7151,19 @@
       },
       "explanation": {
         "primary_factors": [
-          "Model probability: 86%",
-          "Source consensus: moderate (2/3)",
           "Form advantage confirmed"
         ],
         "risk_factors": [
-          "Fatigue risk: high"
+          "Low data quality: 45%",
+          "Fatigue risk: high",
+          "Sources disagree on prediction"
         ],
-        "data_quality_note": "3/4 sources available (quality: 85%)",
+        "data_quality_note": "2/4 sources available (quality: 45%)",
         "availability_note": "",
-        "expected_edge": 5.9,
-        "consensus_note": "moderate (2 sources agree)"
+        "expected_edge": 0.0,
+        "consensus_note": "weak (1 sources agree)"
       },
-      "predictionGrade": "B"
+      "predictionGrade": "D"
     },
     {
       "id": -2079051977119195291,
@@ -5177,53 +7190,213 @@
         "total": 5,
         "winRate": 20
       },
-      "homeForm": [],
-      "awayForm": [],
-      "homeFormHome": [],
-      "awayFormAway": [],
+      "homeForm": [
+        "W",
+        "L",
+        "L",
+        "W",
+        "W"
+      ],
+      "awayForm": [
+        "D",
+        "W",
+        "L",
+        "L",
+        "W"
+      ],
+      "homeFormHome": [
+        "W",
+        "L",
+        "W",
+        "D",
+        "W"
+      ],
+      "awayFormAway": [
+        "W",
+        "L",
+        "W",
+        "L",
+        "W"
+      ],
       "formAdvantage": false,
       "earlySeason": false,
       "seasonFormConflict": false,
       "form": {
-        "home": [],
-        "away": [],
-        "homeAtHome": [],
-        "awayAtAway": [],
-        "homeClean": null,
-        "awayClean": null,
-        "homeAtHomeClean": null,
-        "awayAtAwayClean": null,
-        "homeCup": null,
+        "home": [
+          "W",
+          "L",
+          "L",
+          "W",
+          "W"
+        ],
+        "away": [
+          "D",
+          "W",
+          "L",
+          "L",
+          "W"
+        ],
+        "homeAtHome": [
+          "W",
+          "L",
+          "W",
+          "D",
+          "W"
+        ],
+        "awayAtAway": [
+          "W",
+          "L",
+          "W",
+          "L",
+          "W"
+        ],
+        "homeClean": [
+          "W",
+          "L",
+          "L",
+          "W",
+          "W"
+        ],
+        "awayClean": [
+          "D",
+          "W",
+          "L",
+          "L",
+          "W"
+        ],
+        "homeAtHomeClean": [
+          "W",
+          "L",
+          "W",
+          "D",
+          "W"
+        ],
+        "awayAtAwayClean": [
+          "W",
+          "L",
+          "W",
+          "L",
+          "W"
+        ],
+        "homeCup": [
+          "W",
+          "L",
+          "W"
+        ],
         "awayCup": null,
-        "homeCupCompetitions": null,
+        "homeCupCompetitions": [
+          "Coupe de France (Francja)",
+          "Liga Mistrzów (Europa)"
+        ],
         "awayCupCompetitions": null,
-        "homeCompetitions": null,
-        "awayCompetitions": null,
-        "homeSeason": null,
-        "awaySeason": null,
-        "homeAtHomeSeason": null,
-        "awayAtAwaySeason": null,
-        "homeSeasonMatches": null,
-        "awaySeasonMatches": null,
-        "friendliesExcluded": null
+        "homeCompetitions": [
+          "Coupe de France (Francja)",
+          "Starligue (Francja)",
+          "Liga Mistrzów (Europa)"
+        ],
+        "awayCompetitions": [
+          "Starligue (Francja)"
+        ],
+        "homeSeason": [
+          "W",
+          "L",
+          "L",
+          "W",
+          "W"
+        ],
+        "awaySeason": [
+          "D",
+          "W",
+          "L",
+          "L",
+          "W"
+        ],
+        "homeAtHomeSeason": [
+          "W",
+          "L",
+          "W",
+          "D",
+          "W"
+        ],
+        "awayAtAwaySeason": [
+          "W",
+          "L",
+          "W",
+          "L",
+          "W"
+        ],
+        "homeSeasonMatches": 5,
+        "awaySeasonMatches": 5,
+        "friendliesExcluded": 0
       },
       "category": null,
       "nationalFriendly": false,
       "odds": null,
       "forebet": null,
-      "sofascore": null,
-      "sofascoreFound": null,
+      "sofascore": {
+        "home": 96,
+        "draw": 2,
+        "away": 3,
+        "votes": 227
+      },
+      "sofascoreFound": true,
       "sofascoreSkipReason": null,
       "focusTeam": "away",
-      "scoring": null,
+      "scoring": {
+        "pick": "1",
+        "prob": 79.2,
+        "ev": -999.0,
+        "edge": 0.0,
+        "kelly": 0.0,
+        "confidence": 54.0,
+        "dataQuality": 0.73
+      },
       "tennis": null,
       "baseball": null,
       "confidence": 0,
       "value_bet": false,
-      "dataQuality": null,
-      "availability": null,
-      "explanation": null,
-      "predictionGrade": null
+      "dataQuality": {
+        "sources_available": 3,
+        "quality_score": 0.6,
+        "h2h_available": true,
+        "h2h_neutral": false,
+        "forebet_available": false,
+        "sofascore_available": true,
+        "gemini_available": true,
+        "odds_available": false,
+        "form_available": true,
+        "h2h_count": 5,
+        "consensus_strength": "moderate",
+        "market_model_gap": null,
+        "skip_reason": "no_odds"
+      },
+      "availability": {
+        "home_days_since_last": null,
+        "away_days_since_last": null,
+        "home_matches_last_7d": 5,
+        "away_matches_last_7d": 5,
+        "home_retirement_flag": false,
+        "away_retirement_flag": false,
+        "schedule_density_home": "normal",
+        "schedule_density_away": "normal",
+        "fatigue_risk": "high",
+        "availability_impact": 0.0
+      },
+      "explanation": {
+        "primary_factors": [
+          "Model probability: 79%",
+          "Source consensus: moderate (2/3)",
+          "Form advantage confirmed"
+        ],
+        "risk_factors": [
+          "Fatigue risk: high"
+        ],
+        "data_quality_note": "3/4 sources available (quality: 60%)",
+        "availability_note": "",
+        "expected_edge": 0.0,
+        "consensus_note": "moderate (2 sources agree)"
+      },
+      "predictionGrade": "C"
     },
     {
       "id": 8214253902087894144,
@@ -5237,8 +7410,12 @@
       "matchUrl": "https://www.livesport.com/pl/mecz/pilka-reczna/lowen-Ctq9eX4K/melsungen-zVrlX9c7/",
       "qualifies": true,
       "channelQualifies": true,
-      "channelSkipReasons": [],
-      "channelSkipWarnings": [],
+      "channelSkipReasons": [
+        "base_qualification_failed"
+      ],
+      "channelSkipWarnings": [
+        "fan_vote_missing"
+      ],
       "h2h": {
         "home": 2,
         "draw": 0,
@@ -5450,79 +7627,6 @@
       "predictionGrade": "F"
     },
     {
-      "id": 4535630575711569874,
-      "homeTeam": "Nantes",
-      "awayTeam": "Limoges",
-      "time": "22.12.2026 19:30",
-      "date": "2026-12-22",
-      "league": null,
-      "country": "",
-      "sport": "handball",
-      "matchUrl": "https://www.livesport.com/pl/mecz/pilka-reczna/limoges-hpaaUGpO/nantes-UilkyNKm/",
-      "qualifies": false,
-      "channelQualifies": false,
-      "channelSkipReasons": [
-        "base_qualification_failed"
-      ],
-      "channelSkipWarnings": [
-        "fan_vote_missing"
-      ],
-      "h2h": {
-        "home": 5,
-        "draw": 0,
-        "away": 0,
-        "total": 5,
-        "winRate": 0
-      },
-      "homeForm": [],
-      "awayForm": [],
-      "homeFormHome": [],
-      "awayFormAway": [],
-      "formAdvantage": false,
-      "earlySeason": false,
-      "seasonFormConflict": false,
-      "form": {
-        "home": [],
-        "away": [],
-        "homeAtHome": [],
-        "awayAtAway": [],
-        "homeClean": null,
-        "awayClean": null,
-        "homeAtHomeClean": null,
-        "awayAtAwayClean": null,
-        "homeCup": null,
-        "awayCup": null,
-        "homeCupCompetitions": null,
-        "awayCupCompetitions": null,
-        "homeCompetitions": null,
-        "awayCompetitions": null,
-        "homeSeason": null,
-        "awaySeason": null,
-        "homeAtHomeSeason": null,
-        "awayAtAwaySeason": null,
-        "homeSeasonMatches": null,
-        "awaySeasonMatches": null,
-        "friendliesExcluded": null
-      },
-      "category": null,
-      "nationalFriendly": false,
-      "odds": null,
-      "forebet": null,
-      "sofascore": null,
-      "sofascoreFound": null,
-      "sofascoreSkipReason": null,
-      "focusTeam": "away",
-      "scoring": null,
-      "tennis": null,
-      "baseball": null,
-      "confidence": 0,
-      "value_bet": false,
-      "dataQuality": null,
-      "availability": null,
-      "explanation": null,
-      "predictionGrade": null
-    },
-    {
       "id": 2337450724590719035,
       "homeTeam": "Stuttgart",
       "awayTeam": "HBW Balingen-Weilstetten",
@@ -5547,126 +7651,201 @@
         "total": 5,
         "winRate": 20
       },
-      "homeForm": [],
-      "awayForm": [],
-      "homeFormHome": [],
-      "awayFormAway": [],
+      "homeForm": [
+        "W",
+        "L",
+        "L",
+        "W",
+        "L"
+      ],
+      "awayForm": [
+        "L",
+        "W",
+        "L",
+        "L",
+        "W"
+      ],
+      "homeFormHome": [
+        "W",
+        "W",
+        "L",
+        "W",
+        "W"
+      ],
+      "awayFormAway": [
+        "L",
+        "L",
+        "W",
+        "L",
+        "L"
+      ],
       "formAdvantage": false,
       "earlySeason": false,
       "seasonFormConflict": false,
       "form": {
-        "home": [],
-        "away": [],
-        "homeAtHome": [],
-        "awayAtAway": [],
-        "homeClean": null,
-        "awayClean": null,
-        "homeAtHomeClean": null,
-        "awayAtAwayClean": null,
+        "home": [
+          "W",
+          "L",
+          "L",
+          "W",
+          "L"
+        ],
+        "away": [
+          "L",
+          "W",
+          "L",
+          "L",
+          "W"
+        ],
+        "homeAtHome": [
+          "W",
+          "W",
+          "L",
+          "W",
+          "W"
+        ],
+        "awayAtAway": [
+          "L",
+          "L",
+          "W",
+          "L",
+          "L"
+        ],
+        "homeClean": [
+          "W",
+          "L",
+          "L",
+          "W",
+          "L"
+        ],
+        "awayClean": [
+          "L",
+          "W",
+          "L",
+          "L",
+          "W"
+        ],
+        "homeAtHomeClean": [
+          "W",
+          "W",
+          "L",
+          "W",
+          "W"
+        ],
+        "awayAtAwayClean": [
+          "L",
+          "L",
+          "W",
+          "L",
+          "L"
+        ],
         "homeCup": null,
         "awayCup": null,
         "homeCupCompetitions": null,
         "awayCupCompetitions": null,
-        "homeCompetitions": null,
-        "awayCompetitions": null,
-        "homeSeason": null,
-        "awaySeason": null,
-        "homeAtHomeSeason": null,
-        "awayAtAwaySeason": null,
-        "homeSeasonMatches": null,
-        "awaySeasonMatches": null,
-        "friendliesExcluded": null
+        "homeCompetitions": [
+          "Bundesliga (Niemcy)"
+        ],
+        "awayCompetitions": [
+          "Bundesliga (Niemcy)"
+        ],
+        "homeSeason": [
+          "W",
+          "L",
+          "L",
+          "W",
+          "L"
+        ],
+        "awaySeason": [
+          "L",
+          "W",
+          "L",
+          "L",
+          "W"
+        ],
+        "homeAtHomeSeason": [
+          "W",
+          "W",
+          "L"
+        ],
+        "awayAtAwaySeason": [
+          "L",
+          "L",
+          "W",
+          "L",
+          "L"
+        ],
+        "homeSeasonMatches": 5,
+        "awaySeasonMatches": 5,
+        "friendliesExcluded": 0
       },
       "category": null,
       "nationalFriendly": false,
       "odds": null,
       "forebet": null,
-      "sofascore": null,
-      "sofascoreFound": null,
+      "sofascore": {
+        "home": 88,
+        "draw": 4,
+        "away": 8,
+        "votes": 136
+      },
+      "sofascoreFound": true,
       "sofascoreSkipReason": null,
       "focusTeam": "away",
-      "scoring": null,
+      "scoring": {
+        "pick": "1",
+        "prob": 79.8,
+        "ev": -999.0,
+        "edge": 0.0,
+        "kelly": 0.0,
+        "confidence": 50.0,
+        "dataQuality": 0.73
+      },
       "tennis": null,
       "baseball": null,
       "confidence": 0,
       "value_bet": false,
-      "dataQuality": null,
-      "availability": null,
-      "explanation": null,
-      "predictionGrade": null
-    },
-    {
-      "id": -3579160328931064471,
-      "homeTeam": "Eisenach",
-      "awayTeam": "HSG Wetzlar",
-      "time": "22.12.2026 18:00",
-      "date": "2026-12-22",
-      "league": null,
-      "country": "",
-      "sport": "handball",
-      "matchUrl": "https://www.livesport.com/pl/mecz/pilka-reczna/eisenach-84bHtB1n/wetzlar-63rDfiKQ/",
-      "qualifies": false,
-      "channelQualifies": false,
-      "channelSkipReasons": [
-        "base_qualification_failed"
-      ],
-      "channelSkipWarnings": [
-        "fan_vote_missing"
-      ],
-      "h2h": {
-        "home": 3,
-        "draw": 0,
-        "away": 1,
-        "total": 5,
-        "winRate": 20
+      "dataQuality": {
+        "sources_available": 3,
+        "quality_score": 0.6,
+        "h2h_available": true,
+        "h2h_neutral": false,
+        "forebet_available": false,
+        "sofascore_available": true,
+        "gemini_available": true,
+        "odds_available": false,
+        "form_available": true,
+        "h2h_count": 5,
+        "consensus_strength": "moderate",
+        "market_model_gap": null,
+        "skip_reason": "no_odds"
       },
-      "homeForm": [],
-      "awayForm": [],
-      "homeFormHome": [],
-      "awayFormAway": [],
-      "formAdvantage": false,
-      "earlySeason": false,
-      "seasonFormConflict": false,
-      "form": {
-        "home": [],
-        "away": [],
-        "homeAtHome": [],
-        "awayAtAway": [],
-        "homeClean": null,
-        "awayClean": null,
-        "homeAtHomeClean": null,
-        "awayAtAwayClean": null,
-        "homeCup": null,
-        "awayCup": null,
-        "homeCupCompetitions": null,
-        "awayCupCompetitions": null,
-        "homeCompetitions": null,
-        "awayCompetitions": null,
-        "homeSeason": null,
-        "awaySeason": null,
-        "homeAtHomeSeason": null,
-        "awayAtAwaySeason": null,
-        "homeSeasonMatches": null,
-        "awaySeasonMatches": null,
-        "friendliesExcluded": null
+      "availability": {
+        "home_days_since_last": null,
+        "away_days_since_last": null,
+        "home_matches_last_7d": 5,
+        "away_matches_last_7d": 5,
+        "home_retirement_flag": false,
+        "away_retirement_flag": false,
+        "schedule_density_home": "normal",
+        "schedule_density_away": "normal",
+        "fatigue_risk": "high",
+        "availability_impact": 0.0
       },
-      "category": null,
-      "nationalFriendly": false,
-      "odds": null,
-      "forebet": null,
-      "sofascore": null,
-      "sofascoreFound": null,
-      "sofascoreSkipReason": null,
-      "focusTeam": "away",
-      "scoring": null,
-      "tennis": null,
-      "baseball": null,
-      "confidence": 0,
-      "value_bet": false,
-      "dataQuality": null,
-      "availability": null,
-      "explanation": null,
-      "predictionGrade": null
+      "explanation": {
+        "primary_factors": [
+          "Model probability: 80%",
+          "Source consensus: moderate (2/3)"
+        ],
+        "risk_factors": [
+          "Fatigue risk: high"
+        ],
+        "data_quality_note": "3/4 sources available (quality: 60%)",
+        "availability_note": "",
+        "expected_edge": 0.0,
+        "consensus_note": "moderate (2 sources agree)"
+      },
+      "predictionGrade": "C"
     },
     {
       "id": -3275634854153838564,
@@ -5693,213 +7872,144 @@
         "total": 5,
         "winRate": 0
       },
-      "homeForm": [],
-      "awayForm": [],
-      "homeFormHome": [],
-      "awayFormAway": [],
-      "formAdvantage": false,
-      "earlySeason": false,
-      "seasonFormConflict": false,
-      "form": {
-        "home": [],
-        "away": [],
-        "homeAtHome": [],
-        "awayAtAway": [],
-        "homeClean": null,
-        "awayClean": null,
-        "homeAtHomeClean": null,
-        "awayAtAwayClean": null,
-        "homeCup": null,
-        "awayCup": null,
-        "homeCupCompetitions": null,
-        "awayCupCompetitions": null,
-        "homeCompetitions": null,
-        "awayCompetitions": null,
-        "homeSeason": null,
-        "awaySeason": null,
-        "homeAtHomeSeason": null,
-        "awayAtAwaySeason": null,
-        "homeSeasonMatches": null,
-        "awaySeasonMatches": null,
-        "friendliesExcluded": null
-      },
-      "category": null,
-      "nationalFriendly": false,
-      "odds": null,
-      "forebet": null,
-      "sofascore": null,
-      "sofascoreFound": null,
-      "sofascoreSkipReason": null,
-      "focusTeam": "away",
-      "scoring": null,
-      "tennis": null,
-      "baseball": null,
-      "confidence": 0,
-      "value_bet": false,
-      "dataQuality": null,
-      "availability": null,
-      "explanation": null,
-      "predictionGrade": null
-    },
-    {
-      "id": -8825068477877700088,
-      "homeTeam": "Torrelavega",
-      "awayTeam": "Barcelona",
-      "time": "22.12.2026 18:00",
-      "date": "2026-12-22",
-      "league": null,
-      "country": "",
-      "sport": "handball",
-      "matchUrl": "https://www.livesport.com/pl/mecz/pilka-reczna/barcelona-WfcbnFIB/torrelavega-AmUsJnvn/",
-      "qualifies": true,
-      "channelQualifies": false,
-      "channelSkipReasons": [
-        "odds_below_threshold"
-      ],
-      "channelSkipWarnings": [],
-      "h2h": {
-        "home": 0,
-        "draw": 0,
-        "away": 5,
-        "total": 5,
-        "winRate": 100
-      },
       "homeForm": [
         "W",
-        "L",
         "W",
         "W",
-        "L"
+        "W",
+        "W"
       ],
       "awayForm": [
-        "W",
-        "W",
         "L",
-        "W",
+        "L",
+        "L",
+        "L",
         "W"
       ],
       "homeFormHome": [
         "W",
-        "L",
-        "L",
+        "W",
+        "W",
         "W",
         "W"
       ],
       "awayFormAway": [
+        "L",
+        "L",
+        "L",
         "W",
-        "W",
-        "W",
-        "W",
-        "W"
+        "L"
       ],
-      "formAdvantage": true,
+      "formAdvantage": false,
       "earlySeason": false,
       "seasonFormConflict": false,
       "form": {
         "home": [
           "W",
-          "L",
           "W",
           "W",
-          "L"
+          "W",
+          "W"
         ],
         "away": [
-          "W",
-          "W",
           "L",
-          "W",
+          "L",
+          "L",
+          "L",
           "W"
         ],
         "homeAtHome": [
           "W",
-          "L",
-          "L",
+          "W",
+          "W",
           "W",
           "W"
         ],
         "awayAtAway": [
+          "L",
+          "L",
+          "L",
+          "W",
+          "L"
+        ],
+        "homeClean": [
           "W",
           "W",
           "W",
           "W",
           "W"
         ],
-        "homeClean": [
-          "W",
-          "L",
-          "W",
-          "W",
-          "L"
-        ],
         "awayClean": [
-          "W",
-          "W",
           "L",
-          "W",
+          "L",
+          "L",
+          "L",
           "W"
         ],
         "homeAtHomeClean": [
           "W",
-          "L",
-          "L",
+          "W",
+          "W",
           "W",
           "W"
         ],
         "awayAtAwayClean": [
-          "W",
-          "W",
-          "W",
-          "W",
-          "W"
-        ],
-        "homeCup": [
-          "W"
-        ],
-        "awayCup": [
           "L",
-          "W"
-        ],
-        "homeCupCompetitions": [
-          "Liga Europejska EHF (Europa)"
-        ],
-        "awayCupCompetitions": [
-          "Liga Mistrzów (Europa)"
-        ],
-        "homeCompetitions": [
-          "Liga ASOBAL (Hiszpania)",
-          "Liga Europejska EHF (Europa)"
-        ],
-        "awayCompetitions": [
-          "Liga ASOBAL (Hiszpania)",
-          "Liga Mistrzów (Europa)"
-        ],
-        "homeSeason": [
-          "W",
           "L",
-          "W",
+          "L",
           "W",
           "L"
         ],
+        "homeCup": [
+          "W",
+          "W"
+        ],
+        "awayCup": [
+          "W"
+        ],
+        "homeCupCompetitions": [
+          "Puchar Niemiec (Niemcy)",
+          "Liga Europejska EHF (Europa)"
+        ],
+        "awayCupCompetitions": [
+          "Liga Europejska EHF (Europa)"
+        ],
+        "homeCompetitions": [
+          "Bundesliga (Niemcy)",
+          "Puchar Niemiec (Niemcy)",
+          "Liga Europejska EHF (Europa)"
+        ],
+        "awayCompetitions": [
+          "Bundesliga (Niemcy)",
+          "Liga Europejska EHF (Europa)"
+        ],
+        "homeSeason": [
+          "W",
+          "W",
+          "W",
+          "W",
+          "W"
+        ],
         "awaySeason": [
-          "W",
-          "W",
           "L",
-          "W",
+          "L",
+          "L",
+          "L",
           "W"
         ],
         "homeAtHomeSeason": [
           "W",
-          "L",
-          "L",
+          "W",
+          "W",
           "W",
           "W"
         ],
         "awayAtAwaySeason": [
+          "L",
+          "L",
+          "L",
           "W",
-          "W",
-          "W",
-          "W",
-          "W"
+          "L"
         ],
         "homeSeasonMatches": 5,
         "awaySeasonMatches": 5,
@@ -5907,49 +8017,44 @@
       },
       "category": null,
       "nationalFriendly": false,
-      "odds": {
-        "home": 24.0,
-        "draw": 35.0,
-        "away": 1.05,
-        "bookmaker": "oddssafari_coupon"
-      },
+      "odds": null,
       "forebet": null,
       "sofascore": {
-        "home": 3,
-        "draw": 2,
-        "away": 95,
-        "votes": 417
+        "home": 97,
+        "draw": 1,
+        "away": 2,
+        "votes": 179
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
       "focusTeam": "away",
       "scoring": {
-        "pick": "2",
-        "prob": 93.1,
-        "ev": -0.05,
-        "edge": -4.9,
+        "pick": "1",
+        "prob": 93.6,
+        "ev": -999.0,
+        "edge": 0.0,
         "kelly": 0.0,
-        "confidence": 55.0,
-        "dataQuality": 0.82
+        "confidence": 61.0,
+        "dataQuality": 0.73
       },
       "tennis": null,
       "baseball": null,
-      "confidence": 90,
+      "confidence": 0,
       "value_bet": false,
       "dataQuality": {
         "sources_available": 3,
-        "quality_score": 0.85,
+        "quality_score": 0.6,
         "h2h_available": true,
         "h2h_neutral": false,
         "forebet_available": false,
         "sofascore_available": true,
         "gemini_available": true,
-        "odds_available": true,
+        "odds_available": false,
         "form_available": true,
         "h2h_count": 5,
         "consensus_strength": "moderate",
-        "market_model_gap": -2.138,
-        "skip_reason": null
+        "market_model_gap": null,
+        "skip_reason": "no_odds"
       },
       "availability": {
         "home_days_since_last": null,
@@ -5965,498 +8070,19 @@
       },
       "explanation": {
         "primary_factors": [
-          "Model probability: 93%",
+          "Model probability: 94%",
           "Source consensus: moderate (2/3)",
           "Form advantage confirmed"
         ],
         "risk_factors": [
           "Fatigue risk: high"
         ],
-        "data_quality_note": "3/4 sources available (quality: 85%)",
+        "data_quality_note": "3/4 sources available (quality: 60%)",
         "availability_note": "",
-        "expected_edge": -4.9,
+        "expected_edge": 0.0,
         "consensus_note": "moderate (2 sources agree)"
       },
-      "predictionGrade": "B"
-    },
-    {
-      "id": 5361879826011062939,
-      "homeTeam": "St. Raphael",
-      "awayTeam": "Montpellier",
-      "time": "22.12.2026 19:00",
-      "date": "2026-12-22",
-      "league": null,
-      "country": "",
-      "sport": "handball",
-      "matchUrl": "https://www.livesport.com/pl/mecz/pilka-reczna/montpellier-Qopo6dYu/st-raphael-YV5FVlGM/",
-      "qualifies": true,
-      "channelQualifies": true,
-      "channelSkipReasons": [],
-      "channelSkipWarnings": [],
-      "h2h": {
-        "home": 2,
-        "draw": 0,
-        "away": 3,
-        "total": 5,
-        "winRate": 60
-      },
-      "homeForm": [
-        "W",
-        "L",
-        "L",
-        "L",
-        "D"
-      ],
-      "awayForm": [
-        "L",
-        "W",
-        "L",
-        "W",
-        "W"
-      ],
-      "homeFormHome": [
-        "W",
-        "L",
-        "L",
-        "W",
-        "L"
-      ],
-      "awayFormAway": [
-        "L",
-        "L",
-        "W",
-        "L",
-        "L"
-      ],
-      "formAdvantage": true,
-      "earlySeason": false,
-      "seasonFormConflict": false,
-      "form": {
-        "home": [
-          "W",
-          "L",
-          "L",
-          "L",
-          "D"
-        ],
-        "away": [
-          "L",
-          "W",
-          "L",
-          "W",
-          "W"
-        ],
-        "homeAtHome": [
-          "W",
-          "L",
-          "L",
-          "W",
-          "L"
-        ],
-        "awayAtAway": [
-          "L",
-          "L",
-          "W",
-          "L",
-          "L"
-        ],
-        "homeClean": [
-          "W",
-          "L",
-          "L",
-          "L",
-          "D"
-        ],
-        "awayClean": [
-          "L",
-          "W",
-          "L",
-          "W",
-          "W"
-        ],
-        "homeAtHomeClean": [
-          "W",
-          "L",
-          "L",
-          "W",
-          "L"
-        ],
-        "awayAtAwayClean": [
-          "L",
-          "L",
-          "W",
-          "L",
-          "L"
-        ],
-        "homeCup": [
-          "W",
-          "L"
-        ],
-        "awayCup": [
-          "L"
-        ],
-        "homeCupCompetitions": [
-          "Coupe de France (Francja)",
-          "Liga Europejska EHF (Europa)"
-        ],
-        "awayCupCompetitions": [
-          "Coupe de France (Francja)"
-        ],
-        "homeCompetitions": [
-          "Coupe de France (Francja)",
-          "Starligue (Francja)",
-          "Liga Europejska EHF (Europa)"
-        ],
-        "awayCompetitions": [
-          "Coupe de France (Francja)",
-          "Starligue (Francja)"
-        ],
-        "homeSeason": [
-          "W",
-          "L",
-          "L",
-          "L",
-          "D"
-        ],
-        "awaySeason": [
-          "L",
-          "W",
-          "L",
-          "W",
-          "W"
-        ],
-        "homeAtHomeSeason": [
-          "W",
-          "L",
-          "L",
-          "W",
-          "L"
-        ],
-        "awayAtAwaySeason": [
-          "L",
-          "L",
-          "W",
-          "L"
-        ],
-        "homeSeasonMatches": 5,
-        "awaySeasonMatches": 5,
-        "friendliesExcluded": 0
-      },
-      "category": null,
-      "nationalFriendly": false,
-      "odds": {
-        "home": 3.9,
-        "draw": 11.25,
-        "away": 1.47,
-        "bookmaker": "oddssafari_coupon"
-      },
-      "forebet": null,
-      "sofascore": {
-        "home": 7,
-        "draw": 1,
-        "away": 91,
-        "votes": 327
-      },
-      "sofascoreFound": true,
-      "sofascoreSkipReason": null,
-      "focusTeam": "away",
-      "scoring": {
-        "pick": "2",
-        "prob": 69.9,
-        "ev": -0.036,
-        "edge": -2.6,
-        "kelly": 0.0,
-        "confidence": 48.0,
-        "dataQuality": 0.82
-      },
-      "tennis": null,
-      "baseball": null,
-      "confidence": 72,
-      "value_bet": false,
-      "dataQuality": {
-        "sources_available": 3,
-        "quality_score": 0.85,
-        "h2h_available": true,
-        "h2h_neutral": false,
-        "forebet_available": false,
-        "sofascore_available": true,
-        "gemini_available": true,
-        "odds_available": true,
-        "form_available": true,
-        "h2h_count": 5,
-        "consensus_strength": "weak",
-        "market_model_gap": 1.873,
-        "skip_reason": null
-      },
-      "availability": {
-        "home_days_since_last": null,
-        "away_days_since_last": null,
-        "home_matches_last_7d": 5,
-        "away_matches_last_7d": 5,
-        "home_retirement_flag": false,
-        "away_retirement_flag": false,
-        "schedule_density_home": "normal",
-        "schedule_density_away": "normal",
-        "fatigue_risk": "high",
-        "availability_impact": 0.0
-      },
-      "explanation": {
-        "primary_factors": [
-          "Form advantage confirmed"
-        ],
-        "risk_factors": [
-          "Fatigue risk: high",
-          "Sources disagree on prediction"
-        ],
-        "data_quality_note": "3/4 sources available (quality: 85%)",
-        "availability_note": "",
-        "expected_edge": -2.6,
-        "consensus_note": "weak (1 sources agree)"
-      },
       "predictionGrade": "C"
-    },
-    {
-      "id": -2722899277469561740,
-      "homeTeam": "Hamburg",
-      "awayTeam": "Hannover-Burgdorf",
-      "time": "22.12.2026 18:00",
-      "date": "2026-12-22",
-      "league": null,
-      "country": "",
-      "sport": "handball",
-      "matchUrl": "https://www.livesport.com/pl/mecz/pilka-reczna/burgdorf-zgo3Dvli/hc-hamburg-2XSOzhbr/",
-      "qualifies": false,
-      "channelQualifies": false,
-      "channelSkipReasons": [
-        "base_qualification_failed"
-      ],
-      "channelSkipWarnings": [
-        "fan_vote_missing"
-      ],
-      "h2h": {
-        "home": 1,
-        "draw": 0,
-        "away": 3,
-        "total": 5,
-        "winRate": 60
-      },
-      "homeForm": [
-        "L",
-        "L",
-        "L",
-        "L",
-        "L"
-      ],
-      "awayForm": [
-        "L",
-        "L",
-        "L",
-        "L",
-        "D"
-      ],
-      "homeFormHome": [
-        "L",
-        "L",
-        "L",
-        "W",
-        "W"
-      ],
-      "awayFormAway": [
-        "L",
-        "L",
-        "L",
-        "D",
-        "L"
-      ],
-      "formAdvantage": false,
-      "earlySeason": false,
-      "seasonFormConflict": false,
-      "form": {
-        "home": [
-          "L",
-          "L",
-          "L",
-          "L",
-          "L"
-        ],
-        "away": [
-          "L",
-          "L",
-          "L",
-          "L",
-          "D"
-        ],
-        "homeAtHome": [
-          "L",
-          "L",
-          "L",
-          "W",
-          "W"
-        ],
-        "awayAtAway": [
-          "L",
-          "L",
-          "L",
-          "D",
-          "L"
-        ],
-        "homeClean": [
-          "L",
-          "L",
-          "L",
-          "L",
-          "L"
-        ],
-        "awayClean": [
-          "L",
-          "L",
-          "L",
-          "L",
-          "D"
-        ],
-        "homeAtHomeClean": [
-          "L",
-          "L",
-          "L",
-          "W",
-          "W"
-        ],
-        "awayAtAwayClean": [
-          "L",
-          "L",
-          "L",
-          "D",
-          "L"
-        ],
-        "homeCup": [],
-        "awayCup": [],
-        "homeCupCompetitions": [],
-        "awayCupCompetitions": [],
-        "homeCompetitions": [
-          "Bundesliga (Niemcy)"
-        ],
-        "awayCompetitions": [
-          "Bundesliga (Niemcy)"
-        ],
-        "homeSeason": [
-          "L",
-          "L",
-          "L",
-          "L",
-          "L"
-        ],
-        "awaySeason": [
-          "L",
-          "L",
-          "L",
-          "L",
-          "D"
-        ],
-        "homeAtHomeSeason": [
-          "L",
-          "L",
-          "L",
-          "W"
-        ],
-        "awayAtAwaySeason": [
-          "L",
-          "L",
-          "L"
-        ],
-        "homeSeasonMatches": 5,
-        "awaySeasonMatches": 5,
-        "friendliesExcluded": 0
-      },
-      "category": null,
-      "nationalFriendly": false,
-      "odds": null,
-      "forebet": null,
-      "sofascore": null,
-      "sofascoreFound": null,
-      "sofascoreSkipReason": null,
-      "focusTeam": "away",
-      "scoring": null,
-      "tennis": null,
-      "baseball": null,
-      "confidence": 0,
-      "value_bet": false,
-      "dataQuality": null,
-      "availability": null,
-      "explanation": null,
-      "predictionGrade": null
-    },
-    {
-      "id": -1866661898939280808,
-      "homeTeam": "Toulouse",
-      "awayTeam": "Chambery Savoie",
-      "time": "22.12.2026 19:00",
-      "date": "2026-12-22",
-      "league": null,
-      "country": "",
-      "sport": "handball",
-      "matchUrl": "https://www.livesport.com/pl/mecz/pilka-reczna/chambery-savoie-I3snQSwp/toulouse-rcueYjW3/",
-      "qualifies": false,
-      "channelQualifies": false,
-      "channelSkipReasons": [
-        "base_qualification_failed"
-      ],
-      "channelSkipWarnings": [
-        "fan_vote_missing"
-      ],
-      "h2h": {
-        "home": 2,
-        "draw": 0,
-        "away": 2,
-        "total": 5,
-        "winRate": 40
-      },
-      "homeForm": [],
-      "awayForm": [],
-      "homeFormHome": [],
-      "awayFormAway": [],
-      "formAdvantage": false,
-      "earlySeason": false,
-      "seasonFormConflict": false,
-      "form": {
-        "home": [],
-        "away": [],
-        "homeAtHome": [],
-        "awayAtAway": [],
-        "homeClean": null,
-        "awayClean": null,
-        "homeAtHomeClean": null,
-        "awayAtAwayClean": null,
-        "homeCup": null,
-        "awayCup": null,
-        "homeCupCompetitions": null,
-        "awayCupCompetitions": null,
-        "homeCompetitions": null,
-        "awayCompetitions": null,
-        "homeSeason": null,
-        "awaySeason": null,
-        "homeAtHomeSeason": null,
-        "awayAtAwaySeason": null,
-        "homeSeasonMatches": null,
-        "awaySeasonMatches": null,
-        "friendliesExcluded": null
-      },
-      "category": null,
-      "nationalFriendly": false,
-      "odds": null,
-      "forebet": null,
-      "sofascore": null,
-      "sofascoreFound": null,
-      "sofascoreSkipReason": null,
-      "focusTeam": "away",
-      "scoring": null,
-      "tennis": null,
-      "baseball": null,
-      "confidence": 0,
-      "value_bet": false,
-      "dataQuality": null,
-      "availability": null,
-      "explanation": null,
-      "predictionGrade": null
     },
     {
       "id": -387341159426463593,
@@ -6483,104 +8109,31 @@
         "total": 5,
         "winRate": 20
       },
-      "homeForm": [],
-      "awayForm": [],
-      "homeFormHome": [],
-      "awayFormAway": [],
-      "formAdvantage": false,
-      "earlySeason": false,
-      "seasonFormConflict": false,
-      "form": {
-        "home": [],
-        "away": [],
-        "homeAtHome": [],
-        "awayAtAway": [],
-        "homeClean": null,
-        "awayClean": null,
-        "homeAtHomeClean": null,
-        "awayAtAwayClean": null,
-        "homeCup": null,
-        "awayCup": null,
-        "homeCupCompetitions": null,
-        "awayCupCompetitions": null,
-        "homeCompetitions": null,
-        "awayCompetitions": null,
-        "homeSeason": null,
-        "awaySeason": null,
-        "homeAtHomeSeason": null,
-        "awayAtAwaySeason": null,
-        "homeSeasonMatches": null,
-        "awaySeasonMatches": null,
-        "friendliesExcluded": null
-      },
-      "category": null,
-      "nationalFriendly": false,
-      "odds": null,
-      "forebet": null,
-      "sofascore": null,
-      "sofascoreFound": null,
-      "sofascoreSkipReason": null,
-      "focusTeam": "away",
-      "scoring": null,
-      "tennis": null,
-      "baseball": null,
-      "confidence": 0,
-      "value_bet": false,
-      "dataQuality": null,
-      "availability": null,
-      "explanation": null,
-      "predictionGrade": null
-    },
-    {
-      "id": -3721780763113354645,
-      "homeTeam": "Villa de Aranda",
-      "awayTeam": "Granollers",
-      "time": "22.12.2026 19:00",
-      "date": "2026-12-22",
-      "league": null,
-      "country": "",
-      "sport": "handball",
-      "matchUrl": "https://www.livesport.com/pl/mecz/pilka-reczna/granollers-f7aaGVoN/villa-de-aranda-4WMLaPwO/",
-      "qualifies": false,
-      "channelQualifies": false,
-      "channelSkipReasons": [
-        "base_qualification_failed"
-      ],
-      "channelSkipWarnings": [
-        "fan_vote_missing"
-      ],
-      "h2h": {
-        "home": 1,
-        "draw": 0,
-        "away": 4,
-        "total": 5,
-        "winRate": 80
-      },
       "homeForm": [
         "L",
+        "L",
         "W",
-        "D",
         "W",
         "L"
       ],
       "awayForm": [
         "L",
-        "D",
-        "W",
         "L",
-        "W"
+        "L",
+        "L",
+        "L"
       ],
       "homeFormHome": [
         "L",
         "W",
-        "W",
-        "D",
+        "L",
+        "L",
         "L"
       ],
       "awayFormAway": [
+        "L",
+        "L",
         "D",
-        "W",
-        "W",
         "L",
         "W"
       ],
@@ -6590,105 +8143,95 @@
       "form": {
         "home": [
           "L",
+          "L",
           "W",
-          "D",
           "W",
           "L"
         ],
         "away": [
           "L",
-          "D",
-          "W",
           "L",
-          "W"
+          "L",
+          "L",
+          "L"
         ],
         "homeAtHome": [
           "L",
           "W",
-          "W",
-          "D",
+          "L",
+          "L",
           "L"
         ],
         "awayAtAway": [
+          "L",
+          "L",
           "D",
-          "W",
-          "W",
           "L",
           "W"
         ],
         "homeClean": [
           "L",
+          "L",
           "W",
-          "D",
           "W",
           "L"
         ],
         "awayClean": [
           "L",
-          "D",
-          "W",
           "L",
-          "W"
+          "L",
+          "L",
+          "L"
         ],
         "homeAtHomeClean": [
           "L",
           "W",
-          "W",
-          "D",
+          "L",
+          "L",
           "L"
         ],
         "awayAtAwayClean": [
+          "L",
+          "L",
           "D",
-          "W",
-          "W",
           "L",
           "W"
         ],
-        "homeCup": [
-          "W"
-        ],
-        "awayCup": [
-          "L"
-        ],
-        "homeCupCompetitions": [
-          "Copa del Rey (Hiszpania)"
-        ],
-        "awayCupCompetitions": [
-          "Liga Europejska EHF (Europa)"
-        ],
+        "homeCup": null,
+        "awayCup": null,
+        "homeCupCompetitions": null,
+        "awayCupCompetitions": null,
         "homeCompetitions": [
-          "Liga ASOBAL (Hiszpania)",
-          "Copa del Rey (Hiszpania)"
+          "Bundesliga (Niemcy)"
         ],
         "awayCompetitions": [
-          "Liga ASOBAL (Hiszpania)",
-          "Liga Europejska EHF (Europa)"
+          "Bundesliga (Niemcy)"
         ],
         "homeSeason": [
           "L",
+          "L",
           "W",
-          "D",
           "W",
           "L"
         ],
         "awaySeason": [
           "L",
-          "D",
-          "W",
           "L",
-          "W"
+          "L",
+          "L",
+          "L"
         ],
         "homeAtHomeSeason": [
           "L",
           "W",
-          "W",
-          "D"
+          "L",
+          "L",
+          "L"
         ],
         "awayAtAwaySeason": [
-          "D",
-          "W",
-          "W",
-          "L"
+          "L",
+          "L",
+          "D"
         ],
         "homeSeasonMatches": 5,
         "awaySeasonMatches": 5,
@@ -6698,92 +8241,69 @@
       "nationalFriendly": false,
       "odds": null,
       "forebet": null,
-      "sofascore": null,
-      "sofascoreFound": null,
+      "sofascore": {
+        "home": 92,
+        "draw": 3,
+        "away": 5,
+        "votes": 146
+      },
+      "sofascoreFound": true,
       "sofascoreSkipReason": null,
       "focusTeam": "away",
-      "scoring": null,
+      "scoring": {
+        "pick": "1",
+        "prob": 81.2,
+        "ev": -999.0,
+        "edge": 0.0,
+        "kelly": 0.0,
+        "confidence": 53.0,
+        "dataQuality": 0.64
+      },
       "tennis": null,
       "baseball": null,
       "confidence": 0,
       "value_bet": false,
-      "dataQuality": null,
-      "availability": null,
-      "explanation": null,
-      "predictionGrade": null
-    },
-    {
-      "id": -7934405649321714342,
-      "homeTeam": "GOG",
-      "awayTeam": "Nordsjælland",
-      "time": "22.12.2026 18:00",
-      "date": "2026-12-22",
-      "league": null,
-      "country": "",
-      "sport": "handball",
-      "matchUrl": "https://www.livesport.com/pl/mecz/pilka-reczna/gog-foY6hOvn/nordsjaelland-lKsGZM9B/",
-      "qualifies": false,
-      "channelQualifies": false,
-      "channelSkipReasons": [
-        "base_qualification_failed"
-      ],
-      "channelSkipWarnings": [
-        "fan_vote_missing"
-      ],
-      "h2h": {
-        "home": 3,
-        "draw": 0,
-        "away": 1,
-        "total": 5,
-        "winRate": 20
+      "dataQuality": {
+        "sources_available": 3,
+        "quality_score": 0.6,
+        "h2h_available": true,
+        "h2h_neutral": false,
+        "forebet_available": false,
+        "sofascore_available": true,
+        "gemini_available": true,
+        "odds_available": false,
+        "form_available": true,
+        "h2h_count": 5,
+        "consensus_strength": "moderate",
+        "market_model_gap": null,
+        "skip_reason": "no_odds"
       },
-      "homeForm": [],
-      "awayForm": [],
-      "homeFormHome": [],
-      "awayFormAway": [],
-      "formAdvantage": false,
-      "earlySeason": false,
-      "seasonFormConflict": false,
-      "form": {
-        "home": [],
-        "away": [],
-        "homeAtHome": [],
-        "awayAtAway": [],
-        "homeClean": null,
-        "awayClean": null,
-        "homeAtHomeClean": null,
-        "awayAtAwayClean": null,
-        "homeCup": null,
-        "awayCup": null,
-        "homeCupCompetitions": null,
-        "awayCupCompetitions": null,
-        "homeCompetitions": null,
-        "awayCompetitions": null,
-        "homeSeason": null,
-        "awaySeason": null,
-        "homeAtHomeSeason": null,
-        "awayAtAwaySeason": null,
-        "homeSeasonMatches": null,
-        "awaySeasonMatches": null,
-        "friendliesExcluded": null
+      "availability": {
+        "home_days_since_last": null,
+        "away_days_since_last": null,
+        "home_matches_last_7d": 5,
+        "away_matches_last_7d": 5,
+        "home_retirement_flag": false,
+        "away_retirement_flag": false,
+        "schedule_density_home": "normal",
+        "schedule_density_away": "normal",
+        "fatigue_risk": "high",
+        "availability_impact": 0.0
       },
-      "category": null,
-      "nationalFriendly": false,
-      "odds": null,
-      "forebet": null,
-      "sofascore": null,
-      "sofascoreFound": null,
-      "sofascoreSkipReason": null,
-      "focusTeam": "away",
-      "scoring": null,
-      "tennis": null,
-      "baseball": null,
-      "confidence": 0,
-      "value_bet": false,
-      "dataQuality": null,
-      "availability": null,
-      "explanation": null,
-      "predictionGrade": null
+      "explanation": {
+        "primary_factors": [
+          "Model probability: 81%",
+          "Source consensus: moderate (2/3)"
+        ],
+        "risk_factors": [
+          "Fatigue risk: high"
+        ],
+        "data_quality_note": "3/4 sources available (quality: 60%)",
+        "availability_note": "",
+        "expected_edge": 0.0,
+        "consensus_note": "moderate (2 sources agree)"
+      },
+      "predictionGrade": "C"
     },
     {
       "id": -3616911154470184394,
@@ -6810,345 +8330,135 @@
         "total": 5,
         "winRate": 0
       },
-      "homeForm": [],
-      "awayForm": [],
-      "homeFormHome": [],
-      "awayFormAway": [],
-      "formAdvantage": false,
-      "earlySeason": false,
-      "seasonFormConflict": false,
-      "form": {
-        "home": [],
-        "away": [],
-        "homeAtHome": [],
-        "awayAtAway": [],
-        "homeClean": null,
-        "awayClean": null,
-        "homeAtHomeClean": null,
-        "awayAtAwayClean": null,
-        "homeCup": null,
-        "awayCup": null,
-        "homeCupCompetitions": null,
-        "awayCupCompetitions": null,
-        "homeCompetitions": null,
-        "awayCompetitions": null,
-        "homeSeason": null,
-        "awaySeason": null,
-        "homeAtHomeSeason": null,
-        "awayAtAwaySeason": null,
-        "homeSeasonMatches": null,
-        "awaySeasonMatches": null,
-        "friendliesExcluded": null
-      },
-      "category": null,
-      "nationalFriendly": false,
-      "odds": null,
-      "forebet": null,
-      "sofascore": null,
-      "sofascoreFound": null,
-      "sofascoreSkipReason": null,
-      "focusTeam": "away",
-      "scoring": null,
-      "tennis": null,
-      "baseball": null,
-      "confidence": 0,
-      "value_bet": false,
-      "dataQuality": null,
-      "availability": null,
-      "explanation": null,
-      "predictionGrade": null
-    },
-    {
-      "id": 8358867466692558433,
-      "homeTeam": "Dunkerque",
-      "awayTeam": "Saran",
-      "time": "22.12.2026 19:00",
-      "date": "2026-12-22",
-      "league": null,
-      "country": "",
-      "sport": "handball",
-      "matchUrl": "https://www.livesport.com/pl/mecz/pilka-reczna/dunkerque-nTbpx35s/saran-nXkUoIFb/",
-      "qualifies": false,
-      "channelQualifies": false,
-      "channelSkipReasons": [
-        "base_qualification_failed"
-      ],
-      "channelSkipWarnings": [
-        "fan_vote_missing"
-      ],
-      "h2h": {
-        "home": 3,
-        "draw": 0,
-        "away": 2,
-        "total": 5,
-        "winRate": 40
-      },
-      "homeForm": [],
-      "awayForm": [],
-      "homeFormHome": [],
-      "awayFormAway": [],
-      "formAdvantage": false,
-      "earlySeason": false,
-      "seasonFormConflict": false,
-      "form": {
-        "home": [],
-        "away": [],
-        "homeAtHome": [],
-        "awayAtAway": [],
-        "homeClean": null,
-        "awayClean": null,
-        "homeAtHomeClean": null,
-        "awayAtAwayClean": null,
-        "homeCup": null,
-        "awayCup": null,
-        "homeCupCompetitions": null,
-        "awayCupCompetitions": null,
-        "homeCompetitions": null,
-        "awayCompetitions": null,
-        "homeSeason": null,
-        "awaySeason": null,
-        "homeAtHomeSeason": null,
-        "awayAtAwaySeason": null,
-        "homeSeasonMatches": null,
-        "awaySeasonMatches": null,
-        "friendliesExcluded": null
-      },
-      "category": null,
-      "nationalFriendly": false,
-      "odds": null,
-      "forebet": null,
-      "sofascore": null,
-      "sofascoreFound": null,
-      "sofascoreSkipReason": null,
-      "focusTeam": "away",
-      "scoring": null,
-      "tennis": null,
-      "baseball": null,
-      "confidence": 0,
-      "value_bet": false,
-      "dataQuality": null,
-      "availability": null,
-      "explanation": null,
-      "predictionGrade": null
-    },
-    {
-      "id": 5030699043016212189,
-      "homeTeam": "Horneo Alicante",
-      "awayTeam": "La Rioja",
-      "time": "22.12.2026 18:30",
-      "date": "2026-12-22",
-      "league": null,
-      "country": "",
-      "sport": "handball",
-      "matchUrl": "https://www.livesport.com/pl/mecz/pilka-reczna/eon-horneo-alicante-SdLLX986/la-rioja-Ycb3Fk1T/",
-      "qualifies": false,
-      "channelQualifies": false,
-      "channelSkipReasons": [
-        "base_qualification_failed"
-      ],
-      "channelSkipWarnings": [
-        "fan_vote_missing"
-      ],
-      "h2h": {
-        "home": 1,
-        "draw": 0,
-        "away": 1,
-        "total": 2,
-        "winRate": 50
-      },
-      "homeForm": [],
-      "awayForm": [],
-      "homeFormHome": [],
-      "awayFormAway": [],
-      "formAdvantage": false,
-      "earlySeason": false,
-      "seasonFormConflict": false,
-      "form": {
-        "home": [],
-        "away": [],
-        "homeAtHome": [],
-        "awayAtAway": [],
-        "homeClean": null,
-        "awayClean": null,
-        "homeAtHomeClean": null,
-        "awayAtAwayClean": null,
-        "homeCup": null,
-        "awayCup": null,
-        "homeCupCompetitions": null,
-        "awayCupCompetitions": null,
-        "homeCompetitions": null,
-        "awayCompetitions": null,
-        "homeSeason": null,
-        "awaySeason": null,
-        "homeAtHomeSeason": null,
-        "awayAtAwaySeason": null,
-        "homeSeasonMatches": null,
-        "awaySeasonMatches": null,
-        "friendliesExcluded": null
-      },
-      "category": null,
-      "nationalFriendly": false,
-      "odds": null,
-      "forebet": null,
-      "sofascore": null,
-      "sofascoreFound": null,
-      "sofascoreSkipReason": null,
-      "focusTeam": "away",
-      "scoring": null,
-      "tennis": null,
-      "baseball": null,
-      "confidence": 0,
-      "value_bet": false,
-      "dataQuality": null,
-      "availability": null,
-      "explanation": null,
-      "predictionGrade": null
-    },
-    {
-      "id": -1434541207126461596,
-      "homeTeam": "Sønderjyske",
-      "awayTeam": "Fredericia",
-      "time": "22.12.2026 17:30",
-      "date": "2026-12-22",
-      "league": null,
-      "country": "",
-      "sport": "handball",
-      "matchUrl": "https://www.livesport.com/pl/mecz/pilka-reczna/fredericia-EVvlYKgU/s-nderjyske-jgPRQQu4/",
-      "qualifies": true,
-      "channelQualifies": true,
-      "channelSkipReasons": [],
-      "channelSkipWarnings": [],
-      "h2h": {
-        "home": 2,
-        "draw": 0,
-        "away": 3,
-        "total": 5,
-        "winRate": 60
-      },
       "homeForm": [
-        "W",
-        "W",
+        "L",
         "D",
         "L",
+        "W",
         "W"
       ],
       "awayForm": [
-        "W",
-        "W",
-        "W",
+        "L",
+        "D",
+        "L",
         "W",
         "W"
       ],
       "homeFormHome": [
+        "D",
         "W",
         "L",
         "W",
-        "W",
-        "L"
-      ],
-      "awayFormAway": [
-        "W",
-        "W",
-        "W",
-        "W",
         "W"
       ],
-      "formAdvantage": true,
+      "awayFormAway": [
+        "L",
+        "L",
+        "W",
+        "D",
+        "W"
+      ],
+      "formAdvantage": false,
       "earlySeason": false,
       "seasonFormConflict": false,
       "form": {
         "home": [
-          "W",
-          "W",
+          "L",
           "D",
           "L",
+          "W",
           "W"
         ],
         "away": [
-          "W",
-          "W",
-          "W",
+          "L",
+          "D",
+          "L",
           "W",
           "W"
         ],
         "homeAtHome": [
+          "D",
           "W",
           "L",
           "W",
-          "W",
-          "L"
+          "W"
         ],
         "awayAtAway": [
+          "L",
+          "L",
           "W",
-          "W",
-          "W",
-          "W",
+          "D",
           "W"
         ],
         "homeClean": [
-          "W",
-          "W",
+          "L",
           "D",
           "L",
+          "W",
           "W"
         ],
         "awayClean": [
-          "W",
-          "W",
-          "W",
+          "L",
+          "D",
+          "L",
           "W",
           "W"
         ],
         "homeAtHomeClean": [
+          "D",
           "W",
           "L",
-          "W",
-          "W",
-          "L"
-        ],
-        "awayAtAwayClean": [
-          "W",
-          "W",
-          "W",
           "W",
           "W"
         ],
-        "homeCup": [],
-        "awayCup": [],
-        "homeCupCompetitions": [],
-        "awayCupCompetitions": [],
-        "homeCompetitions": [
-          "Herre Handbold Ligaen (Dania)"
-        ],
-        "awayCompetitions": [
-          "Herre Handbold Ligaen (Dania)"
-        ],
-        "homeSeason": [
-          "W",
+        "awayAtAwayClean": [
+          "L",
+          "L",
           "W",
           "D",
+          "W"
+        ],
+        "homeCup": [
+          "W"
+        ],
+        "awayCup": null,
+        "homeCupCompetitions": [
+          "Liga Europejska EHF (Europa)"
+        ],
+        "awayCupCompetitions": null,
+        "homeCompetitions": [
+          "Liga ASOBAL (Hiszpania)",
+          "Liga Europejska EHF (Europa)"
+        ],
+        "awayCompetitions": [
+          "Liga ASOBAL (Hiszpania)"
+        ],
+        "homeSeason": [
           "L",
+          "D",
+          "L",
+          "W",
           "W"
         ],
         "awaySeason": [
-          "W",
-          "W",
-          "W",
+          "L",
+          "D",
+          "L",
           "W",
           "W"
         ],
         "homeAtHomeSeason": [
+          "D",
           "W",
           "L",
           "W",
-          "W",
-          "L"
+          "W"
         ],
         "awayAtAwaySeason": [
+          "L",
+          "L",
           "W",
-          "W",
-          "W",
-          "W"
+          "D"
         ],
         "homeSeasonMatches": 5,
         "awaySeasonMatches": 5,
@@ -7156,49 +8466,44 @@
       },
       "category": null,
       "nationalFriendly": false,
-      "odds": {
-        "home": 2.35,
-        "draw": 8.25,
-        "away": 2.02,
-        "bookmaker": "oddssafari_coupon"
-      },
+      "odds": null,
       "forebet": null,
       "sofascore": {
-        "home": 23,
-        "draw": 3,
-        "away": 75,
-        "votes": 199
+        "home": 96,
+        "draw": 2,
+        "away": 2,
+        "votes": 126
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
       "focusTeam": "away",
       "scoring": {
-        "pick": "2",
-        "prob": 56.6,
-        "ev": 0.092,
-        "edge": 4.8,
-        "kelly": 2.5,
-        "confidence": 56.0,
-        "dataQuality": 0.82
+        "pick": "1",
+        "prob": 76.0,
+        "ev": -999.0,
+        "edge": 0.0,
+        "kelly": 0.0,
+        "confidence": 43.0,
+        "dataQuality": 0.73
       },
       "tennis": null,
       "baseball": null,
-      "confidence": 72,
-      "value_bet": true,
+      "confidence": 0,
+      "value_bet": false,
       "dataQuality": {
         "sources_available": 3,
-        "quality_score": 0.85,
+        "quality_score": 0.6,
         "h2h_available": true,
         "h2h_neutral": false,
         "forebet_available": false,
         "sofascore_available": true,
         "gemini_available": true,
-        "odds_available": true,
+        "odds_available": false,
         "form_available": true,
         "h2h_count": 5,
-        "consensus_strength": "weak",
-        "market_model_gap": 7.095,
-        "skip_reason": null
+        "consensus_strength": "moderate",
+        "market_model_gap": null,
+        "skip_reason": "no_odds"
       },
       "availability": {
         "home_days_since_last": null,
@@ -7214,16 +8519,16 @@
       },
       "explanation": {
         "primary_factors": [
-          "Form advantage confirmed"
+          "Model probability: 76%",
+          "Source consensus: moderate (2/3)"
         ],
         "risk_factors": [
-          "Fatigue risk: high",
-          "Sources disagree on prediction"
+          "Fatigue risk: high"
         ],
-        "data_quality_note": "3/4 sources available (quality: 85%)",
+        "data_quality_note": "3/4 sources available (quality: 60%)",
         "availability_note": "",
-        "expected_edge": 4.8,
-        "consensus_note": "weak (1 sources agree)"
+        "expected_edge": 0.0,
+        "consensus_note": "moderate (2 sources agree)"
       },
       "predictionGrade": "C"
     },
@@ -7856,8 +9161,12 @@
       "matchUrl": "https://www.livesport.com/pl/mecz/pilka-nozna/chelsea-4fGZN2oK/coventry-GOvB22xg/",
       "qualifies": true,
       "channelQualifies": true,
-      "channelSkipReasons": [],
-      "channelSkipWarnings": [],
+      "channelSkipReasons": [
+        "base_qualification_failed"
+      ],
+      "channelSkipWarnings": [
+        "fan_vote_missing"
+      ],
       "h2h": {
         "home": 0,
         "draw": 0,
@@ -8146,7 +9455,7 @@
       "country": "",
       "sport": "handball",
       "matchUrl": "https://www.livesport.com/pl/mecz/pilka-nozna/inter-Iw7eKK25/lazio-URcSl02h/",
-      "qualifies": false,
+      "qualifies": true,
       "channelQualifies": false,
       "channelSkipReasons": [
         "base_qualification_failed"
@@ -8161,53 +9470,215 @@
         "total": 5,
         "winRate": 0
       },
-      "homeForm": [],
-      "awayForm": [],
-      "homeFormHome": [],
-      "awayFormAway": [],
+      "homeForm": [
+        "W",
+        "D",
+        "L",
+        "D",
+        "W"
+      ],
+      "awayForm": [
+        "W",
+        "W",
+        "D",
+        "W",
+        "W"
+      ],
+      "homeFormHome": [
+        "D",
+        "W",
+        "W",
+        "W",
+        "W"
+      ],
+      "awayFormAway": [
+        "W",
+        "W",
+        "D",
+        "W",
+        "W"
+      ],
       "formAdvantage": false,
       "earlySeason": false,
       "seasonFormConflict": false,
       "form": {
-        "home": [],
-        "away": [],
-        "homeAtHome": [],
-        "awayAtAway": [],
-        "homeClean": null,
-        "awayClean": null,
-        "homeAtHomeClean": null,
-        "awayAtAwayClean": null,
-        "homeCup": null,
+        "home": [
+          "W",
+          "D",
+          "L",
+          "D",
+          "W"
+        ],
+        "away": [
+          "W",
+          "W",
+          "D",
+          "W",
+          "W"
+        ],
+        "homeAtHome": [
+          "D",
+          "W",
+          "W",
+          "W",
+          "W"
+        ],
+        "awayAtAway": [
+          "W",
+          "W",
+          "D",
+          "W",
+          "W"
+        ],
+        "homeClean": [
+          "W",
+          "D",
+          "L",
+          "D",
+          "W"
+        ],
+        "awayClean": [
+          "W",
+          "W",
+          "D",
+          "W",
+          "W"
+        ],
+        "homeAtHomeClean": [
+          "D",
+          "W",
+          "W",
+          "W",
+          "W"
+        ],
+        "awayAtAwayClean": [
+          "W",
+          "W",
+          "D",
+          "W",
+          "W"
+        ],
+        "homeCup": [
+          "L",
+          "W"
+        ],
         "awayCup": null,
-        "homeCupCompetitions": null,
+        "homeCupCompetitions": [
+          "Liga Mistrzów (Europa)",
+          "Puchar Włoch (Włochy)"
+        ],
         "awayCupCompetitions": null,
-        "homeCompetitions": null,
-        "awayCompetitions": null,
-        "homeSeason": null,
-        "awaySeason": null,
-        "homeAtHomeSeason": null,
-        "awayAtAwaySeason": null,
-        "homeSeasonMatches": null,
-        "awaySeasonMatches": null,
-        "friendliesExcluded": null
+        "homeCompetitions": [
+          "Serie A (Włochy)",
+          "Liga Mistrzów (Europa)",
+          "Puchar Włoch (Włochy)"
+        ],
+        "awayCompetitions": [
+          "Serie A (Włochy)"
+        ],
+        "homeSeason": [
+          "W",
+          "D",
+          "L",
+          "D",
+          "W"
+        ],
+        "awaySeason": [
+          "W",
+          "W",
+          "D",
+          "W",
+          "W"
+        ],
+        "homeAtHomeSeason": [
+          "D",
+          "W",
+          "W",
+          "W",
+          "W"
+        ],
+        "awayAtAwaySeason": [
+          "W",
+          "W",
+          "D",
+          "W"
+        ],
+        "homeSeasonMatches": 5,
+        "awaySeasonMatches": 5,
+        "friendliesExcluded": 0
       },
       "category": null,
       "nationalFriendly": false,
-      "odds": null,
+      "odds": {
+        "home": 1.87,
+        "draw": 4.16,
+        "away": 4.395,
+        "bookmaker": "oddssafari_coupon"
+      },
       "forebet": null,
-      "sofascore": null,
-      "sofascoreFound": null,
+      "sofascore": {
+        "home": 58,
+        "draw": 12,
+        "away": 31,
+        "votes": 51553
+      },
+      "sofascoreFound": true,
       "sofascoreSkipReason": null,
       "focusTeam": "away",
-      "scoring": null,
+      "scoring": {
+        "pick": "2",
+        "prob": 23.9,
+        "ev": 0.05,
+        "edge": 1.1,
+        "kelly": 0.4,
+        "confidence": 27.0,
+        "dataQuality": 0.73
+      },
       "tennis": null,
       "baseball": null,
       "confidence": 0,
-      "value_bet": false,
-      "dataQuality": null,
-      "availability": null,
-      "explanation": null,
-      "predictionGrade": null
+      "value_bet": true,
+      "dataQuality": {
+        "sources_available": 3,
+        "quality_score": 0.85,
+        "h2h_available": true,
+        "h2h_neutral": false,
+        "forebet_available": false,
+        "sofascore_available": true,
+        "gemini_available": true,
+        "odds_available": true,
+        "form_available": true,
+        "h2h_count": 5,
+        "consensus_strength": "weak",
+        "market_model_gap": -29.576,
+        "skip_reason": null
+      },
+      "availability": {
+        "home_days_since_last": null,
+        "away_days_since_last": null,
+        "home_matches_last_7d": 5,
+        "away_matches_last_7d": 5,
+        "home_retirement_flag": false,
+        "away_retirement_flag": false,
+        "schedule_density_home": "normal",
+        "schedule_density_away": "normal",
+        "fatigue_risk": "high",
+        "availability_impact": 0.0,
+        "home_key_absences": 0,
+        "away_key_absences": 0
+      },
+      "explanation": {
+        "primary_factors": [],
+        "risk_factors": [
+          "Fatigue risk: high",
+          "Sources disagree on prediction"
+        ],
+        "data_quality_note": "3/4 sources available (quality: 85%)",
+        "availability_note": "",
+        "expected_edge": 1.1,
+        "consensus_note": "weak (1 sources agree)"
+      },
+      "predictionGrade": "D"
     },
     {
       "id": 4360073092171663154,
@@ -8414,53 +9885,210 @@
         "total": 5,
         "winRate": 0
       },
-      "homeForm": [],
-      "awayForm": [],
-      "homeFormHome": [],
-      "awayFormAway": [],
+      "homeForm": [
+        "W",
+        "W",
+        "D",
+        "D",
+        "W"
+      ],
+      "awayForm": [
+        "W",
+        "D",
+        "W",
+        "L",
+        "W"
+      ],
+      "homeFormHome": [
+        "D",
+        "D",
+        "W",
+        "D",
+        "D"
+      ],
+      "awayFormAway": [
+        "D",
+        "L",
+        "W",
+        "L",
+        "D"
+      ],
       "formAdvantage": false,
       "earlySeason": false,
       "seasonFormConflict": false,
       "form": {
-        "home": [],
-        "away": [],
-        "homeAtHome": [],
-        "awayAtAway": [],
-        "homeClean": null,
-        "awayClean": null,
-        "homeAtHomeClean": null,
-        "awayAtAwayClean": null,
-        "homeCup": null,
+        "home": [
+          "W",
+          "W",
+          "D",
+          "D",
+          "W"
+        ],
+        "away": [
+          "W",
+          "D",
+          "W",
+          "L",
+          "W"
+        ],
+        "homeAtHome": [
+          "D",
+          "D",
+          "W",
+          "D",
+          "D"
+        ],
+        "awayAtAway": [
+          "D",
+          "L",
+          "W",
+          "L",
+          "D"
+        ],
+        "homeClean": [
+          "W",
+          "W",
+          "D",
+          "D",
+          "W"
+        ],
+        "awayClean": [
+          "W",
+          "D",
+          "W",
+          "L",
+          "W"
+        ],
+        "homeAtHomeClean": [
+          "D",
+          "D",
+          "W",
+          "D",
+          "D"
+        ],
+        "awayAtAwayClean": [
+          "D",
+          "L",
+          "W",
+          "L",
+          "D"
+        ],
+        "homeCup": [
+          "D"
+        ],
         "awayCup": null,
-        "homeCupCompetitions": null,
+        "homeCupCompetitions": [
+          "Liga Mistrzów (Europa)"
+        ],
         "awayCupCompetitions": null,
-        "homeCompetitions": null,
-        "awayCompetitions": null,
-        "homeSeason": null,
-        "awaySeason": null,
-        "homeAtHomeSeason": null,
-        "awayAtAwaySeason": null,
-        "homeSeasonMatches": null,
-        "awaySeasonMatches": null,
-        "friendliesExcluded": null
+        "homeCompetitions": [
+          "Premier League (Anglia)",
+          "Liga Mistrzów (Europa)"
+        ],
+        "awayCompetitions": [
+          "Premier League (Anglia)"
+        ],
+        "homeSeason": [
+          "W",
+          "W",
+          "D",
+          "D",
+          "W"
+        ],
+        "awaySeason": [
+          "W",
+          "D",
+          "W",
+          "L",
+          "W"
+        ],
+        "homeAtHomeSeason": [
+          "D",
+          "D",
+          "W",
+          "D",
+          "D"
+        ],
+        "awayAtAwaySeason": [
+          "D",
+          "L",
+          "W",
+          "L",
+          "D"
+        ],
+        "homeSeasonMatches": 5,
+        "awaySeasonMatches": 5,
+        "friendliesExcluded": 0
       },
       "category": null,
       "nationalFriendly": false,
       "odds": null,
       "forebet": null,
-      "sofascore": null,
-      "sofascoreFound": null,
+      "sofascore": {
+        "home": 67,
+        "draw": 13,
+        "away": 21,
+        "votes": 9896
+      },
+      "sofascoreFound": true,
       "sofascoreSkipReason": null,
       "focusTeam": "away",
-      "scoring": null,
+      "scoring": {
+        "pick": "1",
+        "prob": 46.2,
+        "ev": -999.0,
+        "edge": 0.0,
+        "kelly": 0.0,
+        "confidence": 34.0,
+        "dataQuality": 0.64
+      },
       "tennis": null,
       "baseball": null,
       "confidence": 0,
       "value_bet": false,
-      "dataQuality": null,
-      "availability": null,
-      "explanation": null,
-      "predictionGrade": null
+      "dataQuality": {
+        "sources_available": 3,
+        "quality_score": 0.6,
+        "h2h_available": true,
+        "h2h_neutral": false,
+        "forebet_available": false,
+        "sofascore_available": true,
+        "gemini_available": true,
+        "odds_available": false,
+        "form_available": true,
+        "h2h_count": 5,
+        "consensus_strength": "weak",
+        "market_model_gap": null,
+        "skip_reason": "no_odds"
+      },
+      "availability": {
+        "home_days_since_last": null,
+        "away_days_since_last": null,
+        "home_matches_last_7d": 5,
+        "away_matches_last_7d": 5,
+        "home_retirement_flag": false,
+        "away_retirement_flag": false,
+        "schedule_density_home": "normal",
+        "schedule_density_away": "normal",
+        "fatigue_risk": "high",
+        "availability_impact": 0.0,
+        "home_key_absences": 0,
+        "away_key_absences": 0
+      },
+      "explanation": {
+        "primary_factors": [
+          "Form advantage confirmed"
+        ],
+        "risk_factors": [
+          "Fatigue risk: high",
+          "Sources disagree on prediction"
+        ],
+        "data_quality_note": "3/4 sources available (quality: 60%)",
+        "availability_note": "",
+        "expected_edge": 0.0,
+        "consensus_note": "weak (1 sources agree)"
+      },
+      "predictionGrade": "F"
     },
     {
       "id": 6396708085228805840,
@@ -8687,6 +10315,665 @@
         "consensus_note": "moderate (2 sources agree)"
       },
       "predictionGrade": "C"
+    },
+    {
+      "id": 2091146409947233987,
+      "homeTeam": "Szczypiorno Kalisz K",
+      "awayTeam": "Zagłębie Lubin K",
+      "time": "28.12.2026 19:15",
+      "date": "2026-12-22",
+      "league": null,
+      "country": "",
+      "sport": "handball",
+      "matchUrl": "https://www.livesport.com/pl/mecz/pilka-reczna/szczypiorno-kalisz-CSsUpacC/zaglebie-lubin-6waatW76/",
+      "qualifies": false,
+      "channelQualifies": false,
+      "channelSkipReasons": [
+        "base_qualification_failed"
+      ],
+      "channelSkipWarnings": [
+        "fan_vote_missing"
+      ],
+      "h2h": {
+        "home": 0,
+        "draw": 0,
+        "away": 2,
+        "total": 2,
+        "winRate": 0
+      },
+      "homeForm": [],
+      "awayForm": [],
+      "homeFormHome": [],
+      "awayFormAway": [],
+      "formAdvantage": false,
+      "earlySeason": false,
+      "seasonFormConflict": false,
+      "form": {
+        "home": [],
+        "away": [],
+        "homeAtHome": [],
+        "awayAtAway": [],
+        "homeClean": null,
+        "awayClean": null,
+        "homeAtHomeClean": null,
+        "awayAtAwayClean": null,
+        "homeCup": null,
+        "awayCup": null,
+        "homeCupCompetitions": null,
+        "awayCupCompetitions": null,
+        "homeCompetitions": null,
+        "awayCompetitions": null,
+        "homeSeason": null,
+        "awaySeason": null,
+        "homeAtHomeSeason": null,
+        "awayAtAwaySeason": null,
+        "homeSeasonMatches": null,
+        "awaySeasonMatches": null,
+        "friendliesExcluded": null
+      },
+      "category": null,
+      "nationalFriendly": false,
+      "odds": null,
+      "forebet": null,
+      "sofascore": null,
+      "sofascoreFound": null,
+      "sofascoreSkipReason": null,
+      "focusTeam": "home",
+      "scoring": null,
+      "tennis": null,
+      "baseball": null,
+      "confidence": 0,
+      "value_bet": false,
+      "dataQuality": null,
+      "availability": null,
+      "explanation": null,
+      "predictionGrade": null
+    },
+    {
+      "id": -4453453465749442744,
+      "homeTeam": "Piotrcovia K",
+      "awayTeam": "Start Elbląg K",
+      "time": "28.12.2026 17:00",
+      "date": "2026-12-22",
+      "league": null,
+      "country": "",
+      "sport": "handball",
+      "matchUrl": "https://www.livesport.com/pl/mecz/pilka-reczna/piotrcovia-boH6vAxJ/start-elblag-raI12DUP/",
+      "qualifies": true,
+      "channelQualifies": true,
+      "channelSkipReasons": [],
+      "channelSkipWarnings": [],
+      "h2h": {
+        "home": 4,
+        "draw": 0,
+        "away": 1,
+        "total": 5,
+        "winRate": 80
+      },
+      "homeForm": [
+        "L",
+        "L",
+        "W",
+        "W",
+        "L"
+      ],
+      "awayForm": [
+        "L",
+        "W",
+        "L",
+        "L",
+        "W"
+      ],
+      "homeFormHome": [
+        "W",
+        "W",
+        "L",
+        "W",
+        "W"
+      ],
+      "awayFormAway": [
+        "W",
+        "L",
+        "W",
+        "L",
+        "W"
+      ],
+      "formAdvantage": false,
+      "earlySeason": true,
+      "seasonFormConflict": false,
+      "form": {
+        "home": [
+          "L",
+          "L",
+          "W",
+          "W",
+          "L"
+        ],
+        "away": [
+          "L",
+          "W",
+          "L",
+          "L",
+          "W"
+        ],
+        "homeAtHome": [
+          "W",
+          "W",
+          "L",
+          "W",
+          "W"
+        ],
+        "awayAtAway": [
+          "W",
+          "L",
+          "W",
+          "L",
+          "W"
+        ],
+        "homeClean": [
+          "L",
+          "L",
+          "W",
+          "W",
+          "L"
+        ],
+        "awayClean": [
+          "L",
+          "W",
+          "L",
+          "L",
+          "W"
+        ],
+        "homeAtHomeClean": [
+          "W",
+          "W",
+          "L",
+          "W"
+        ],
+        "awayAtAwayClean": [
+          "W",
+          "L",
+          "W",
+          "L",
+          "W"
+        ],
+        "homeCup": [
+          "L"
+        ],
+        "awayCup": [],
+        "homeCupCompetitions": [
+          "European League Kobiety (Europa)"
+        ],
+        "awayCupCompetitions": [],
+        "homeCompetitions": [
+          "Superliga K (Polska)",
+          "European League Kobiety (Europa)"
+        ],
+        "awayCompetitions": [
+          "Superliga K (Polska)"
+        ],
+        "homeSeason": [
+          "L",
+          "L",
+          "W"
+        ],
+        "awaySeason": [
+          "L",
+          "W"
+        ],
+        "homeAtHomeSeason": [
+          "W"
+        ],
+        "awayAtAwaySeason": [
+          "W"
+        ],
+        "homeSeasonMatches": 3,
+        "awaySeasonMatches": 2,
+        "friendliesExcluded": 1
+      },
+      "category": null,
+      "nationalFriendly": false,
+      "odds": null,
+      "forebet": null,
+      "sofascore": {
+        "home": 100,
+        "draw": null,
+        "away": 0,
+        "votes": 3
+      },
+      "sofascoreFound": true,
+      "sofascoreSkipReason": null,
+      "focusTeam": "home",
+      "scoring": {
+        "pick": "1",
+        "prob": 73.8,
+        "ev": -999.0,
+        "edge": 0.0,
+        "kelly": 0.0,
+        "confidence": 37.0,
+        "dataQuality": 0.73
+      },
+      "tennis": null,
+      "baseball": null,
+      "confidence": 72,
+      "value_bet": false,
+      "dataQuality": {
+        "sources_available": 3,
+        "quality_score": 0.6,
+        "h2h_available": true,
+        "h2h_neutral": false,
+        "forebet_available": false,
+        "sofascore_available": true,
+        "gemini_available": true,
+        "odds_available": false,
+        "form_available": true,
+        "h2h_count": 5,
+        "consensus_strength": "weak",
+        "market_model_gap": null,
+        "skip_reason": "no_odds"
+      },
+      "availability": {
+        "home_days_since_last": null,
+        "away_days_since_last": null,
+        "home_matches_last_7d": 5,
+        "away_matches_last_7d": 5,
+        "home_retirement_flag": false,
+        "away_retirement_flag": false,
+        "schedule_density_home": "normal",
+        "schedule_density_away": "normal",
+        "fatigue_risk": "high",
+        "availability_impact": 0.0
+      },
+      "explanation": {
+        "primary_factors": [
+          "Model probability: 74%"
+        ],
+        "risk_factors": [
+          "Fatigue risk: high",
+          "Sources disagree on prediction"
+        ],
+        "data_quality_note": "3/4 sources available (quality: 60%)",
+        "availability_note": "",
+        "expected_edge": 0.0,
+        "consensus_note": "weak (1 sources agree)"
+      },
+      "predictionGrade": "D"
+    },
+    {
+      "id": 6381656279965939181,
+      "homeTeam": "Sośnica Gliwice K",
+      "awayTeam": "Radom K",
+      "time": "28.12.2026 19:15",
+      "date": "2026-12-22",
+      "league": null,
+      "country": "",
+      "sport": "handball",
+      "matchUrl": "https://www.livesport.com/pl/mecz/pilka-reczna/apr-radom-Of9qWPnU/sosnica-gliwice-ABlAiRg9/",
+      "qualifies": false,
+      "channelQualifies": false,
+      "channelSkipReasons": [
+        "base_qualification_failed"
+      ],
+      "channelSkipWarnings": [
+        "fan_vote_missing"
+      ],
+      "h2h": {
+        "home": 1,
+        "draw": 0,
+        "away": 2,
+        "total": 3,
+        "winRate": 33
+      },
+      "homeForm": [],
+      "awayForm": [],
+      "homeFormHome": [],
+      "awayFormAway": [],
+      "formAdvantage": false,
+      "earlySeason": false,
+      "seasonFormConflict": false,
+      "form": {
+        "home": [],
+        "away": [],
+        "homeAtHome": [],
+        "awayAtAway": [],
+        "homeClean": null,
+        "awayClean": null,
+        "homeAtHomeClean": null,
+        "awayAtAwayClean": null,
+        "homeCup": null,
+        "awayCup": null,
+        "homeCupCompetitions": null,
+        "awayCupCompetitions": null,
+        "homeCompetitions": null,
+        "awayCompetitions": null,
+        "homeSeason": null,
+        "awaySeason": null,
+        "homeAtHomeSeason": null,
+        "awayAtAwaySeason": null,
+        "homeSeasonMatches": null,
+        "awaySeasonMatches": null,
+        "friendliesExcluded": null
+      },
+      "category": null,
+      "nationalFriendly": false,
+      "odds": null,
+      "forebet": null,
+      "sofascore": null,
+      "sofascoreFound": null,
+      "sofascoreSkipReason": null,
+      "focusTeam": "home",
+      "scoring": null,
+      "tennis": null,
+      "baseball": null,
+      "confidence": 0,
+      "value_bet": false,
+      "dataQuality": null,
+      "availability": null,
+      "explanation": null,
+      "predictionGrade": null
+    },
+    {
+      "id": -5681937447125615024,
+      "homeTeam": "FC Porto",
+      "awayTeam": "Nacional",
+      "time": "28.12.2026 20:45",
+      "date": "2026-12-22",
+      "league": null,
+      "country": "",
+      "sport": "handball",
+      "matchUrl": "https://www.livesport.com/pl/mecz/pilka-nozna/fc-porto-S2NmScGp/nacional-4ETLrR7n/",
+      "qualifies": true,
+      "channelQualifies": true,
+      "channelSkipReasons": [],
+      "channelSkipWarnings": [],
+      "h2h": {
+        "home": 4,
+        "draw": 0,
+        "away": 1,
+        "total": 5,
+        "winRate": 80
+      },
+      "homeForm": [
+        "W",
+        "W",
+        "W",
+        "W",
+        "D"
+      ],
+      "awayForm": [
+        "D",
+        "W",
+        "L",
+        "W",
+        "W"
+      ],
+      "homeFormHome": [
+        "W",
+        "W",
+        "D",
+        "W",
+        "W"
+      ],
+      "awayFormAway": [
+        "W",
+        "W",
+        "L",
+        "L",
+        "L"
+      ],
+      "formAdvantage": true,
+      "earlySeason": false,
+      "seasonFormConflict": false,
+      "form": {
+        "home": [
+          "W",
+          "W",
+          "W",
+          "W",
+          "D"
+        ],
+        "away": [
+          "D",
+          "W",
+          "L",
+          "W",
+          "W"
+        ],
+        "homeAtHome": [
+          "W",
+          "W",
+          "D",
+          "W",
+          "W"
+        ],
+        "awayAtAway": [
+          "W",
+          "W",
+          "L",
+          "L",
+          "L"
+        ],
+        "homeClean": [
+          "W",
+          "W",
+          "W",
+          "W",
+          "D"
+        ],
+        "awayClean": [
+          "D",
+          "W",
+          "L",
+          "W",
+          "W"
+        ],
+        "homeAtHomeClean": [
+          "W",
+          "W",
+          "D",
+          "W",
+          "W"
+        ],
+        "awayAtAwayClean": [
+          "W",
+          "W",
+          "L",
+          "L",
+          "L"
+        ],
+        "homeCup": [
+          "W"
+        ],
+        "awayCup": [],
+        "homeCupCompetitions": [
+          "Liga Mistrzów (Europa)"
+        ],
+        "awayCupCompetitions": [],
+        "homeCompetitions": [
+          "Liga Portugal (Portugalia)",
+          "Taça de Portugal (Portugalia)",
+          "Liga Mistrzów (Europa)"
+        ],
+        "awayCompetitions": [
+          "Liga Portugal (Portugalia)"
+        ],
+        "homeSeason": [
+          "W",
+          "W",
+          "W",
+          "W",
+          "D"
+        ],
+        "awaySeason": [
+          "D",
+          "W",
+          "L",
+          "W",
+          "W"
+        ],
+        "homeAtHomeSeason": [
+          "W",
+          "W",
+          "W",
+          "W"
+        ],
+        "awayAtAwaySeason": [
+          "W",
+          "W",
+          "L"
+        ],
+        "homeSeasonMatches": 5,
+        "awaySeasonMatches": 5,
+        "friendliesExcluded": 0
+      },
+      "category": null,
+      "nationalFriendly": false,
+      "odds": {
+        "home": 3.9,
+        "draw": 3.75,
+        "away": 1.88,
+        "bookmaker": "oddssafari_coupon"
+      },
+      "forebet": null,
+      "sofascore": {
+        "home": 89,
+        "draw": 7,
+        "away": 5,
+        "votes": 1355
+      },
+      "sofascoreFound": true,
+      "sofascoreSkipReason": null,
+      "focusTeam": "home",
+      "scoring": {
+        "pick": "1",
+        "prob": 37.8,
+        "ev": 0.475,
+        "edge": 12.2,
+        "kelly": 4.1,
+        "confidence": 50.0,
+        "dataQuality": 0.82
+      },
+      "tennis": null,
+      "baseball": null,
+      "confidence": 62,
+      "value_bet": true,
+      "dataQuality": {
+        "sources_available": 3,
+        "quality_score": 0.85,
+        "h2h_available": true,
+        "h2h_neutral": false,
+        "forebet_available": false,
+        "sofascore_available": true,
+        "gemini_available": true,
+        "odds_available": true,
+        "form_available": true,
+        "h2h_count": 5,
+        "consensus_strength": "weak",
+        "market_model_gap": 12.159,
+        "skip_reason": null
+      },
+      "availability": {
+        "home_days_since_last": null,
+        "away_days_since_last": null,
+        "home_matches_last_7d": 5,
+        "away_matches_last_7d": 5,
+        "home_retirement_flag": false,
+        "away_retirement_flag": false,
+        "schedule_density_home": "normal",
+        "schedule_density_away": "normal",
+        "fatigue_risk": "high",
+        "availability_impact": 0.0,
+        "home_key_absences": 0,
+        "away_key_absences": 0
+      },
+      "explanation": {
+        "primary_factors": [
+          "Positive expected value: 0.47",
+          "Form advantage confirmed"
+        ],
+        "risk_factors": [
+          "Fatigue risk: high",
+          "Sources disagree on prediction"
+        ],
+        "data_quality_note": "3/4 sources available (quality: 85%)",
+        "availability_note": "",
+        "expected_edge": 12.2,
+        "consensus_note": "weak (1 sources agree)"
+      },
+      "predictionGrade": "C"
+    },
+    {
+      "id": -1988583017248173759,
+      "homeTeam": "Everton",
+      "awayTeam": "Sunderland",
+      "time": "26.12.2026 15:00",
+      "date": "2026-12-22",
+      "league": null,
+      "country": "",
+      "sport": "handball",
+      "matchUrl": "https://www.livesport.com/pl/mecz/pilka-nozna/everton-KluSTr9s/sunderland-WSzc94ws/",
+      "qualifies": false,
+      "channelQualifies": false,
+      "channelSkipReasons": [
+        "base_qualification_failed"
+      ],
+      "channelSkipWarnings": [
+        "fan_vote_missing"
+      ],
+      "h2h": {
+        "home": 2,
+        "draw": 0,
+        "away": 1,
+        "total": 4,
+        "winRate": 50
+      },
+      "homeForm": [],
+      "awayForm": [],
+      "homeFormHome": [],
+      "awayFormAway": [],
+      "formAdvantage": false,
+      "earlySeason": false,
+      "seasonFormConflict": false,
+      "form": {
+        "home": [],
+        "away": [],
+        "homeAtHome": [],
+        "awayAtAway": [],
+        "homeClean": null,
+        "awayClean": null,
+        "homeAtHomeClean": null,
+        "awayAtAwayClean": null,
+        "homeCup": null,
+        "awayCup": null,
+        "homeCupCompetitions": null,
+        "awayCupCompetitions": null,
+        "homeCompetitions": null,
+        "awayCompetitions": null,
+        "homeSeason": null,
+        "awaySeason": null,
+        "homeAtHomeSeason": null,
+        "awayAtAwaySeason": null,
+        "homeSeasonMatches": null,
+        "awaySeasonMatches": null,
+        "friendliesExcluded": null
+      },
+      "category": null,
+      "nationalFriendly": false,
+      "odds": null,
+      "forebet": null,
+      "sofascore": null,
+      "sofascoreFound": null,
+      "sofascoreSkipReason": null,
+      "focusTeam": "home",
+      "scoring": null,
+      "tennis": null,
+      "baseball": null,
+      "confidence": 0,
+      "value_bet": false,
+      "dataQuality": null,
+      "availability": null,
+      "explanation": null,
+      "predictionGrade": null
     }
   ]
 }
