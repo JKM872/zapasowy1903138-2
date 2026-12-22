@@ -999,12 +999,12 @@
       "marketGapPp": 9.0,
       "predictionGradeRaw": null,
       "sofascore": {
-        "found": false,
-        "votes": null,
-        "homeProb": null,
-        "awayProb": null,
+        "found": true,
+        "votes": 67,
+        "homeProb": 21,
+        "awayProb": 79,
         "url": "https://www.sofascore.com/ice-hockey/match/16861058",
-        "orientation": "mismatch",
+        "orientation": "direct",
         "unavailable": false,
         "skipReason": "zly_mecz"
       },
@@ -1037,7 +1037,8 @@
           "forebet": 0.43,
           "h2h": 0.2,
           "form": 0.45,
-          "odds": 0.385
+          "odds": 0.385,
+          "sofascore": 0.79
         }
       },
       "predictionGrade": "D",
@@ -1057,7 +1058,15 @@
         "skip_reason": null
       },
       "sidesReversed": false,
-      "oddsOrientationUnknown": false
+      "oddsOrientationUnknown": false,
+      "aiDecision": {
+        "source": "gemini-decision-1",
+        "approveProb": 0.766,
+        "action": "PUBLISH_STRONG",
+        "trapRisk": "medium",
+        "editorialScore": 0.147,
+        "confidence": 0.531
+      }
     },
     {
       "homeTeam": "Kulager",
@@ -2051,12 +2060,12 @@
       "marketGapPp": 3.3,
       "predictionGradeRaw": null,
       "sofascore": {
-        "found": false,
-        "votes": null,
-        "homeProb": null,
-        "awayProb": null,
+        "found": true,
+        "votes": 65,
+        "homeProb": 71,
+        "awayProb": 29,
         "url": "https://www.sofascore.com/ice-hockey/match/16861057",
-        "orientation": "mismatch",
+        "orientation": "direct",
         "unavailable": false,
         "skipReason": "zly_mecz"
       },
@@ -2089,7 +2098,8 @@
           "forebet": 0.58,
           "h2h": 0.438,
           "form": 0.6,
-          "odds": 0.613
+          "odds": 0.613,
+          "sofascore": 0.71
         }
       },
       "predictionGrade": "D",
@@ -4141,9 +4151,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 67,
-        "homeProb": 12,
-        "awayProb": 88,
+        "votes": 69,
+        "homeProb": 13,
+        "awayProb": 87,
         "url": "https://www.sofascore.com/ice-hockey/match/16972993",
         "orientation": "direct",
         "unavailable": false,
@@ -4166,7 +4176,8 @@
         "prediction": "Brest is expected to secure a victory on the road, leveraging their superior recent form and a dominant historical edge over Neman Grodno. The statistical models and betting markets align in favoring the visitors to capitalize on Grodno's inconsistency.",
         "confidence": 78,
         "recommendation": "HIGH",
-        "reasoning": "Brest holds a significant psychological and tactical advantage, having won 7 of the last 10 head-to-head meetings, which translates to a 70% success rate against Neman Grodno. While Grodno has shown flashes of home form, their overall record is marred by inconsistency, evidenced by a 50% win rate in their last 10 home games. Conversely, Brest enters this match with a strong 8-2 record in their last 10 outings, demonstrating superior consistency compared to Grodno’s 6-4 run. The bookmaker odds of 1.625 for an away win reflect a clear market consensus, supported by the PicklyPro model which assigns a 57% probability to a Brest victory. Given the 24 percentage point gap between the model's projection and the implied probability, there is a clear edge in backing the away side."
+        "reasoning": "Brest holds a significant psychological and tactical advantage, having won 7 of the last 10 head-to-head meetings, which translates to a 70% success rate against Neman Grodno. While Grodno has shown flashes of home form, their overall record is marred by inconsistency, evidenced by a 50% win rate in their last 10 home games. Conversely, Brest enters this match with a strong 8-2 record in their last 10 outings, demonstrating superior consistency compared to Grodno’s 6-4 run. The bookmaker odds of 1.625 for an away win reflect a clear market consensus, supported by the PicklyPro model which assigns a 57% probability to a Brest victory. Given the 24 percentage point gap between the model's projection and the implied probability, there is a clear edge in backing the away side.",
+        "provider": "gemini:gemini-3.5-flash-lite"
       },
       "scoring": {
         "pick": "2",
@@ -4199,7 +4210,15 @@
         "skip_reason": null
       },
       "sidesReversed": false,
-      "oddsOrientationUnknown": false
+      "oddsOrientationUnknown": false,
+      "aiDecision": {
+        "source": "gemini-decision-1",
+        "approveProb": 0.618,
+        "action": "PUBLISH_STRONG",
+        "trapRisk": "medium",
+        "editorialScore": 0.146,
+        "confidence": 0.463
+      }
     },
     {
       "homeTeam": "Liberec U20",
@@ -5169,12 +5188,12 @@
       "marketGapPp": null,
       "predictionGradeRaw": null,
       "sofascore": {
-        "found": false,
-        "votes": null,
-        "homeProb": null,
-        "awayProb": null,
+        "found": true,
+        "votes": 30,
+        "homeProb": 83,
+        "awayProb": 17,
         "url": "https://www.sofascore.com/ice-hockey/match/17628789",
-        "orientation": "mismatch",
+        "orientation": "direct",
         "unavailable": false,
         "skipReason": "zly_mecz"
       },
@@ -5195,7 +5214,8 @@
         "prediction": "Liberec U20 is expected to leverage their historical dominance and superior odds-implied probability to secure a home victory against a struggling Kometa Brno side.",
         "confidence": 68,
         "recommendation": "MEDIUM",
-        "reasoning": "Liberec holds a 60% win rate in the last 10 head-to-head meetings, establishing a clear psychological and tactical edge. While both teams exhibit inconsistent overall form, Liberec’s 54% win probability calculated by the PicklyPro engine significantly outweighs the implied probability of the bookmaker odds (approx. 59% for Liberec). Kometa Brno has struggled significantly on the road, alternating losses and wins with a lack of defensive stability. The bookmaker odds of 1.694 offer a reasonable value proposition compared to the 2.08 offered for the visitors. Given the volatility in both teams' recent performances, this remains a calculated risk rather than a certainty."
+        "reasoning": "Liberec holds a 60% win rate in the last 10 head-to-head meetings, establishing a clear psychological and tactical edge. While both teams exhibit inconsistent overall form, Liberec’s 54% win probability calculated by the PicklyPro engine significantly outweighs the implied probability of the bookmaker odds (approx. 59% for Liberec). Kometa Brno has struggled significantly on the road, alternating losses and wins with a lack of defensive stability. The bookmaker odds of 1.694 offer a reasonable value proposition compared to the 2.08 offered for the visitors. Given the volatility in both teams' recent performances, this remains a calculated risk rather than a certainty.",
+        "provider": "gemini:gemini-3.5-flash-lite"
       },
       "scoring": {
         "pick": "1",
@@ -5207,7 +5227,8 @@
           "forebet": 0.54,
           "h2h": 0.615,
           "form": 0.5,
-          "odds": 0.59
+          "odds": 0.59,
+          "sofascore": 0.83
         }
       },
       "predictionGrade": "D",
@@ -5227,7 +5248,15 @@
         "skip_reason": null
       },
       "sidesReversed": false,
-      "oddsOrientationUnknown": false
+      "oddsOrientationUnknown": false,
+      "aiDecision": {
+        "source": "gemini-decision-1",
+        "approveProb": 0.32,
+        "action": "PUBLISH_STANDARD",
+        "trapRisk": "medium",
+        "editorialScore": 0.111,
+        "confidence": 0.492
+      }
     },
     {
       "homeTeam": "Odeshchina",
@@ -6174,7 +6203,7 @@
       "earlySeason": false,
       "seasonFormConflict": false,
       "staleModel": false,
-      "marketGapPp": null,
+      "marketGapPp": -2.6,
       "predictionGradeRaw": null,
       "sofascore": {
         "found": null,
@@ -6187,11 +6216,11 @@
         "skipReason": null
       },
       "odds": {
-        "home": null,
-        "draw": null,
-        "away": null,
-        "source": null,
-        "bookmaker": null,
+        "home": 1.1,
+        "draw": 8.95,
+        "away": 12.5,
+        "source": "livesport",
+        "bookmaker": "William Hill",
         "note": "brak_kursow|sofascore_zle_dopasowanie",
         "forebet": {
           "home": null,
@@ -6208,13 +6237,14 @@
       "scoring": {
         "pick": "1",
         "prob": 69.7,
-        "ev": null,
-        "edge": null,
+        "ev": -0.144,
+        "edge": -13.1,
         "sources": 3,
         "components": {
           "forebet": 0.67,
           "h2h": 0.818,
-          "form": 0.6
+          "form": 0.6,
+          "odds": 0.909
         }
       },
       "predictionGrade": "D",
@@ -6250,7 +6280,9 @@
       "qualifies": true,
       "channelQualifies": false,
       "emailQualifies": true,
-      "skipReasons": [],
+      "skipReasons": [
+        "kurs_faworyta_1.88>1.86"
+      ],
       "forebet": {
         "prediction": "1",
         "probability": 47.0,
@@ -7203,12 +7235,12 @@
       "marketGapPp": null,
       "predictionGradeRaw": null,
       "sofascore": {
-        "found": false,
-        "votes": null,
-        "homeProb": null,
-        "awayProb": null,
+        "found": true,
+        "votes": 162,
+        "homeProb": 58,
+        "awayProb": 42,
         "url": "https://www.sofascore.com/ice-hockey/match/16492109",
-        "orientation": "mismatch",
+        "orientation": "direct",
         "unavailable": false,
         "skipReason": "zly_mecz"
       },
@@ -7241,7 +7273,8 @@
           "forebet": 0.47,
           "h2h": 0.6,
           "form": 0.45,
-          "odds": 0.537
+          "odds": 0.537,
+          "sofascore": 0.42
         }
       },
       "predictionGrade": "D",
@@ -11293,12 +11326,12 @@
       "marketGapPp": null,
       "predictionGradeRaw": null,
       "sofascore": {
-        "found": false,
-        "votes": null,
-        "homeProb": null,
-        "awayProb": null,
+        "found": true,
+        "votes": 193,
+        "homeProb": 33,
+        "awayProb": 67,
         "url": "https://www.sofascore.com/ice-hockey/match/16492104",
-        "orientation": "mismatch",
+        "orientation": "direct",
         "unavailable": false,
         "skipReason": "zly_mecz"
       },
@@ -11319,7 +11352,8 @@
         "prediction": "Slovan Bratislava’s dominant current form and superior historical head-to-head record make them the clear favorites to secure a road victory. Despite Zilina's recent winning streak, the statistical gap in consistency favors the visitors.",
         "confidence": 72,
         "recommendation": "MEDIUM",
-        "reasoning": "Slovan Bratislava enters this matchup with an impressive 9-game winning streak, demonstrating elite form compared to Zilina’s mixed results. Historically, Slovan has dominated this fixture, winning 7 of the last 10 meetings (70% win rate). While Zilina has shown resilience at home, their 30% home H2H win rate against Slovan suggests they struggle to contain this specific opponent. The bookmaker odds of 1.8 for an away win align with the PicklyPro model’s 49% probability, indicating that the market correctly identifies Slovan as the side with the higher win expectancy. Although Zilina has won their last five games, the overall quality and consistency of Slovan Bratislava provide a more reliable betting profile."
+        "reasoning": "Slovan Bratislava enters this matchup with an impressive 9-game winning streak, demonstrating elite form compared to Zilina’s mixed results. Historically, Slovan has dominated this fixture, winning 7 of the last 10 meetings (70% win rate). While Zilina has shown resilience at home, their 30% home H2H win rate against Slovan suggests they struggle to contain this specific opponent. The bookmaker odds of 1.8 for an away win align with the PicklyPro model’s 49% probability, indicating that the market correctly identifies Slovan as the side with the higher win expectancy. Although Zilina has won their last five games, the overall quality and consistency of Slovan Bratislava provide a more reliable betting profile.",
+        "provider": "gemini:gemini-3.1-flash-lite"
       },
       "scoring": {
         "pick": "2",
@@ -11331,7 +11365,8 @@
           "forebet": 0.49,
           "h2h": 0.786,
           "form": 0.65,
-          "odds": 0.556
+          "odds": 0.556,
+          "sofascore": 0.67
         }
       },
       "predictionGrade": "C",
@@ -14365,12 +14400,12 @@
       "marketGapPp": null,
       "predictionGradeRaw": null,
       "sofascore": {
-        "found": false,
-        "votes": null,
-        "homeProb": null,
-        "awayProb": null,
+        "found": true,
+        "votes": 172,
+        "homeProb": 76,
+        "awayProb": 24,
         "url": "https://www.sofascore.com/ice-hockey/match/16310736",
-        "orientation": "mismatch",
+        "orientation": "direct",
         "unavailable": false,
         "skipReason": "zly_mecz"
       },
@@ -14391,7 +14426,8 @@
         "prediction": "Vitkovice is expected to leverage their historical dominance and home-ice advantage to secure a victory against a struggling Litvinov side. Despite recent inconsistencies, the statistical edge provided by the model and bookmaker pricing points toward a home win.",
         "confidence": 68,
         "recommendation": "MEDIUM",
-        "reasoning": "Vitkovice holds a solid 60% win rate in the last 10 head-to-head meetings, providing a psychological edge despite their recent 3-7 overall form. While Vitkovice has struggled lately, their home-specific form (6-4 in the last 10) is significantly more stable than Litvinov’s inconsistent 4-6 away record. The bookmaker odds of 1.621 imply an approximate 61.7% probability of a home win, which aligns well with the PicklyPro model’s 53% projection and the 16 percentage point gap favoring the home side. Litvinov’s recent form is erratic, and they have failed to demonstrate the consistency required to overcome the home-ice advantage in Ostrava. Overall, the risk is moderate given Vitkovice's recent losing streak, but the historical data and venue trends favor the home team."
+        "reasoning": "Vitkovice holds a solid 60% win rate in the last 10 head-to-head meetings, providing a psychological edge despite their recent 3-7 overall form. While Vitkovice has struggled lately, their home-specific form (6-4 in the last 10) is significantly more stable than Litvinov’s inconsistent 4-6 away record. The bookmaker odds of 1.621 imply an approximate 61.7% probability of a home win, which aligns well with the PicklyPro model’s 53% projection and the 16 percentage point gap favoring the home side. Litvinov’s recent form is erratic, and they have failed to demonstrate the consistency required to overcome the home-ice advantage in Ostrava. Overall, the risk is moderate given Vitkovice's recent losing streak, but the historical data and venue trends favor the home team.",
+        "provider": "gemini:gemini-3.5-flash-lite"
       },
       "scoring": {
         "pick": "1",
@@ -14403,7 +14439,8 @@
           "forebet": 0.53,
           "h2h": 0.636,
           "form": 0.4,
-          "odds": 0.617
+          "odds": 0.617,
+          "sofascore": 0.76
         }
       },
       "predictionGrade": "D",
@@ -15396,7 +15433,7 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 148,
+        "votes": 156,
         "homeProb": 80,
         "awayProb": 20,
         "url": "https://www.sofascore.com/ice-hockey/match/16310737",
@@ -15421,7 +15458,8 @@
         "prediction": "Kometa Brno will leverage their slight historical and home-ice advantages to edge out Mountfield HK in a tight Extraliga matchup. The PicklyPro model projects a 49% chance of a home victory, aligning with the implied bookmaker odds.",
         "confidence": 58,
         "recommendation": "MEDIUM",
-        "reasoning": "The head-to-head history is perfectly deadlocked over the last 10 meetings, with both Kometa Brno and Mountfield HK claiming 5 wins each. Recent form for both sides shows volatility, as Kometa alternates wins and losses (L-W-W-W-L-L-W-L-W-L) while Mountfield mirrors this inconsistency. However, Kometa Brno holds a steady 60% success rate across their last 10 home matches (W-W-L-W-L-W-L-W-L-W), giving them a marginal edge over Mountfield's shaky 40% away win rate. Bookmaker odds of 1.746 for the home win reflect a moderate favorite status, backed by a 9 percentage point gap over the model's 49% projection. Overall risk remains elevated due to fluctuating form lines, but home ice tilts the expected value toward Brno."
+        "reasoning": "The head-to-head history is perfectly deadlocked over the last 10 meetings, with both Kometa Brno and Mountfield HK claiming 5 wins each. Recent form for both sides shows volatility, as Kometa alternates wins and losses (L-W-W-W-L-L-W-L-W-L) while Mountfield mirrors this inconsistency. However, Kometa Brno holds a steady 60% success rate across their last 10 home matches (W-W-L-W-L-W-L-W-L-W), giving them a marginal edge over Mountfield's shaky 40% away win rate. Bookmaker odds of 1.746 for the home win reflect a moderate favorite status, backed by a 9 percentage point gap over the model's 49% projection. Overall risk remains elevated due to fluctuating form lines, but home ice tilts the expected value toward Brno.",
+        "provider": "gemini:gemini-3.1-flash-lite"
       },
       "scoring": {
         "pick": "1",
@@ -17449,12 +17487,12 @@
       "marketGapPp": null,
       "predictionGradeRaw": null,
       "sofascore": {
-        "found": false,
-        "votes": null,
-        "homeProb": null,
-        "awayProb": null,
+        "found": true,
+        "votes": 130,
+        "homeProb": 43,
+        "awayProb": 57,
         "url": "https://www.sofascore.com/ice-hockey/match/16492108",
-        "orientation": "mismatch",
+        "orientation": "direct",
         "unavailable": false,
         "skipReason": "zly_mecz"
       },
@@ -17475,7 +17513,8 @@
         "prediction": "Liptovsky Mikulas will leverage their exceptional home ice dominance to edge out Kosice. The balanced 1.87 bookmaker odds underestimate the hosts' remarkable 90% recent home winning streak.",
         "confidence": 68,
         "recommendation": "MEDIUM",
-        "reasoning": "Head-to-head history shows Kosice leading the last 10 meetings with 6 wins to Liptovsky Mikulas's 4, reflecting a historical 40% home win rate for the hosts. However, looking at recent venue-specific form, Liptovsky Mikulas has been nearly invincible at home, winning 9 out of their last 10 matches on home ice (W-W-L-W-W-W-W-W-W-W). In contrast, Kosice has struggled on the road with a shaky 4-6 record in their last 10 away games. Bookmakers have priced this as a dead-heat coin flip with identical odds of 1.87 for both teams, aligning with the Forebet and Poisson model prediction of a 50.0% home win probability. The primary risk involves Kosice's overall momentum—featuring 7 wins in their last 10 games—and their historical edge in the matchup, making this a competitive battle despite the contrasting home/away splits."
+        "reasoning": "Head-to-head history shows Kosice leading the last 10 meetings with 6 wins to Liptovsky Mikulas's 4, reflecting a historical 40% home win rate for the hosts. However, looking at recent venue-specific form, Liptovsky Mikulas has been nearly invincible at home, winning 9 out of their last 10 matches on home ice (W-W-L-W-W-W-W-W-W-W). In contrast, Kosice has struggled on the road with a shaky 4-6 record in their last 10 away games. Bookmakers have priced this as a dead-heat coin flip with identical odds of 1.87 for both teams, aligning with the Forebet and Poisson model prediction of a 50.0% home win probability. The primary risk involves Kosice's overall momentum—featuring 7 wins in their last 10 games—and their historical edge in the matchup, making this a competitive battle despite the contrasting home/away splits.",
+        "provider": "gemini:gemini-3.1-flash-lite"
       },
       "scoring": {
         "pick": "1",
@@ -17487,7 +17526,8 @@
           "forebet": 0.5,
           "h2h": 0.429,
           "form": 0.4,
-          "odds": 0.535
+          "odds": 0.535,
+          "sofascore": 0.43
         }
       },
       "predictionGrade": "D",
@@ -18478,12 +18518,12 @@
       "marketGapPp": null,
       "predictionGradeRaw": null,
       "sofascore": {
-        "found": false,
-        "votes": null,
-        "homeProb": null,
-        "awayProb": null,
+        "found": true,
+        "votes": 172,
+        "homeProb": 76,
+        "awayProb": 24,
         "url": "https://www.sofascore.com/ice-hockey/match/16310739",
-        "orientation": "mismatch",
+        "orientation": "direct",
         "unavailable": false,
         "skipReason": "zly_mecz"
       },
@@ -18504,7 +18544,8 @@
         "prediction": "Liberec will leverage their dominant home form and favorable odds to defeat Kladno in regulation. The statistical models heavily back the hosts to secure the victory.",
         "confidence": 75,
         "recommendation": "HIGH",
-        "reasoning": "Head-to-head history shows Kladno holding a slight edge with 6 wins in the last 10 meetings, but recent trends heavily favor Liberec. Liberec boasts a stellar home record of 7 wins in their last 10 games at their venue. Meanwhile, Kladno's away form is inconsistent, balancing 5 wins and 5 losses over their last 10 road trips. Bookmaker odds price Liberec at 1.51, translating to an implied probability of roughly 66%, which aligns closely with the Forebet model's 60.0% home win prediction. Overall risk is moderate given Kladno's historical success in the matchup, but Liberec's current momentum at home outweighs the H2H deficit."
+        "reasoning": "Head-to-head history shows Kladno holding a slight edge with 6 wins in the last 10 meetings, but recent trends heavily favor Liberec. Liberec boasts a stellar home record of 7 wins in their last 10 games at their venue. Meanwhile, Kladno's away form is inconsistent, balancing 5 wins and 5 losses over their last 10 road trips. Bookmaker odds price Liberec at 1.51, translating to an implied probability of roughly 66%, which aligns closely with the Forebet model's 60.0% home win prediction. Overall risk is moderate given Kladno's historical success in the matchup, but Liberec's current momentum at home outweighs the H2H deficit.",
+        "provider": "gemini:gemini-3.1-flash-lite"
       },
       "scoring": {
         "pick": "1",
@@ -18516,7 +18557,8 @@
           "forebet": 0.6,
           "h2h": 0.357,
           "form": 0.6,
-          "odds": 0.662
+          "odds": 0.662,
+          "sofascore": 0.76
         }
       },
       "predictionGrade": "D",
@@ -20510,12 +20552,12 @@
       "marketGapPp": null,
       "predictionGradeRaw": null,
       "sofascore": {
-        "found": false,
-        "votes": null,
-        "homeProb": null,
-        "awayProb": null,
+        "found": true,
+        "votes": 47,
+        "homeProb": 47,
+        "awayProb": 53,
         "url": "https://www.sofascore.com/ice-hockey/match/16817583",
-        "orientation": "mismatch",
+        "orientation": "direct",
         "unavailable": false,
         "skipReason": "zly_mecz"
       },
@@ -20536,7 +20578,8 @@
         "prediction": "Nove Zamky is expected to leverage home-ice advantage to edge out HK Levice in a tightly contested matchup, supported by a 51.0% model probability and favorable bookmaker odds.",
         "confidence": 62,
         "recommendation": "MEDIUM",
-        "reasoning": "Head-to-head history slightly favors HK Levice, who has won 4 of the last 6 meetings, leaving Nove Zamky with a modest 33% home H2H win rate. However, recent form for both teams shows inconsistency, with Nove Zamky holding a 5-5 record in their last 10 games, mirroring HK Levice's identical 5-5 overall stretch. Venue trends reveal vulnerability on the road for Levice, who went 3-7 in their last 10 away games, whereas Nove Zamky holds a slightly more stable 5-5 home record. Bookmaker odds price Nove Zamky at 1.662 (implying roughly 60% probability), creating a slight value gap compared to the Poisson-based model output of 51.0% home win. Overall, this carries moderate risk given the historical H2H deficit, but home venue struggles for the visitors tilt the balance toward Nove Zamky."
+        "reasoning": "Head-to-head history slightly favors HK Levice, who has won 4 of the last 6 meetings, leaving Nove Zamky with a modest 33% home H2H win rate. However, recent form for both teams shows inconsistency, with Nove Zamky holding a 5-5 record in their last 10 games, mirroring HK Levice's identical 5-5 overall stretch. Venue trends reveal vulnerability on the road for Levice, who went 3-7 in their last 10 away games, whereas Nove Zamky holds a slightly more stable 5-5 home record. Bookmaker odds price Nove Zamky at 1.662 (implying roughly 60% probability), creating a slight value gap compared to the Poisson-based model output of 51.0% home win. Overall, this carries moderate risk given the historical H2H deficit, but home venue struggles for the visitors tilt the balance toward Nove Zamky.",
+        "provider": "gemini:gemini-3.1-flash-lite"
       },
       "scoring": {
         "pick": "1",
@@ -20548,7 +20591,8 @@
           "forebet": 0.51,
           "h2h": 0.25,
           "form": 0.4,
-          "odds": 0.602
+          "odds": 0.602,
+          "sofascore": 0.47
         }
       },
       "predictionGrade": "D",
@@ -22561,12 +22605,12 @@
       "marketGapPp": null,
       "predictionGradeRaw": null,
       "sofascore": {
-        "found": false,
-        "votes": null,
-        "homeProb": null,
-        "awayProb": null,
+        "found": true,
+        "votes": 49,
+        "homeProb": 98,
+        "awayProb": 2,
         "url": "https://www.sofascore.com/ice-hockey/match/16817623",
-        "orientation": "mismatch",
+        "orientation": "direct",
         "unavailable": false,
         "skipReason": "zly_mecz"
       },
@@ -22587,7 +22631,8 @@
         "prediction": "Topolcany leverages their historically dominant head-to-head record against Trnava to secure a crucial home victory. The 1.613 odds and statistical models heavily favor the hosts in this 1. Liga matchup.",
         "confidence": 68,
         "recommendation": "MEDIUM",
-        "reasoning": "The historical head-to-head data strongly favors Topolcany, who have won 9 out of the last 10 meetings against Trnava, translating to a commanding 90% home H2H win rate. While both teams exhibit inconsistent overall and venue-specific form with alternating wins and losses, Topolcany's psychological edge in this fixture is undeniable. Bookmaker odds of 1.613 imply a probability of roughly 62%, which aligns closely with the PicklyPro Poisson model projecting a 57% chance of a home win (a solid 23 percentage point gap over the away side). Trnava's poor historical conversion rate at this venue mitigates some of their recent sporadic success. Overall, the risk is moderate given both teams' erratic recent stretches, but the sheer historical dominance provides a reliable anchor for backing the hosts."
+        "reasoning": "The historical head-to-head data strongly favors Topolcany, who have won 9 out of the last 10 meetings against Trnava, translating to a commanding 90% home H2H win rate. While both teams exhibit inconsistent overall and venue-specific form with alternating wins and losses, Topolcany's psychological edge in this fixture is undeniable. Bookmaker odds of 1.613 imply a probability of roughly 62%, which aligns closely with the PicklyPro Poisson model projecting a 57% chance of a home win (a solid 23 percentage point gap over the away side). Trnava's poor historical conversion rate at this venue mitigates some of their recent sporadic success. Overall, the risk is moderate given both teams' erratic recent stretches, but the sheer historical dominance provides a reliable anchor for backing the hosts.",
+        "provider": "gemini:gemini-3.1-flash-lite"
       },
       "scoring": {
         "pick": "1",
@@ -22599,7 +22644,8 @@
           "forebet": 0.57,
           "h2h": 0.778,
           "form": 0.55,
-          "odds": 0.62
+          "odds": 0.62,
+          "sofascore": 0.98
         }
       },
       "predictionGrade": "C",
@@ -22619,7 +22665,15 @@
         "skip_reason": null
       },
       "sidesReversed": false,
-      "oddsOrientationUnknown": false
+      "oddsOrientationUnknown": false,
+      "aiDecision": {
+        "source": "gemini-decision-1",
+        "approveProb": 0.498,
+        "action": "PUBLISH_STANDARD",
+        "trapRisk": "medium",
+        "editorialScore": 0.108,
+        "confidence": 0.47
+      }
     },
     {
       "homeTeam": "Zvolen",
@@ -23589,12 +23643,12 @@
       "marketGapPp": null,
       "predictionGradeRaw": null,
       "sofascore": {
-        "found": false,
-        "votes": null,
-        "homeProb": null,
-        "awayProb": null,
+        "found": true,
+        "votes": 145,
+        "homeProb": 85,
+        "awayProb": 15,
         "url": "https://www.sofascore.com/ice-hockey/match/16492106",
-        "orientation": "mismatch",
+        "orientation": "direct",
         "unavailable": false,
         "skipReason": "zly_mecz"
       },
@@ -23615,7 +23669,8 @@
         "prediction": "Zvolen utilizes their historical edge and home advantage to edge out Dukla Trencin in a tightly contested match staying under the 5.5 goal threshold.",
         "confidence": 62,
         "recommendation": "MEDIUM",
-        "reasoning": "Zvolen holds a solid 60% win rate across the last 10 head-to-head meetings against Dukla Trencin, establishing a clear psychological and tactical edge. While both teams display fluctuating recent form—Zvolen going 5-5 and Trencin struggling at 4-6 in their last ten overall—venue trends heavily highlight Trencin's away vulnerabilities, where they have dropped 7 of their last 10 matches. Bookmaker odds price Zvolen at 1.621 (implying roughly a 61.7% win probability), which aligns closely with the Forebet model's 52.0% home win projection and the 14 percentage point model gap. Overall risk is moderate due to Zvolen's own inconsistent home form (5-5 in their last 10 at home), but the combination of H2H dominance and Trencin's poor travel record tips the scales toward the hosts."
+        "reasoning": "Zvolen holds a solid 60% win rate across the last 10 head-to-head meetings against Dukla Trencin, establishing a clear psychological and tactical edge. While both teams display fluctuating recent form—Zvolen going 5-5 and Trencin struggling at 4-6 in their last ten overall—venue trends heavily highlight Trencin's away vulnerabilities, where they have dropped 7 of their last 10 matches. Bookmaker odds price Zvolen at 1.621 (implying roughly a 61.7% win probability), which aligns closely with the Forebet model's 52.0% home win projection and the 14 percentage point model gap. Overall risk is moderate due to Zvolen's own inconsistent home form (5-5 in their last 10 at home), but the combination of H2H dominance and Trencin's poor travel record tips the scales toward the hosts.",
+        "provider": "gemini:gemini-3.1-flash-lite"
       },
       "scoring": {
         "pick": "1",
@@ -23627,7 +23682,8 @@
           "forebet": 0.52,
           "h2h": 0.625,
           "form": 0.55,
-          "odds": 0.617
+          "odds": 0.617,
+          "sofascore": 0.85
         }
       },
       "predictionGrade": "D",
@@ -23647,7 +23703,15 @@
         "skip_reason": null
       },
       "sidesReversed": false,
-      "oddsOrientationUnknown": false
+      "oddsOrientationUnknown": false,
+      "aiDecision": {
+        "source": "gemini-decision-1",
+        "approveProb": 0.351,
+        "action": "PUBLISH_STANDARD",
+        "trapRisk": "medium",
+        "editorialScore": 0.162,
+        "confidence": 0.487
+      }
     },
     {
       "homeTeam": "Krakow",
@@ -24661,7 +24725,15 @@
         "skip_reason": null
       },
       "sidesReversed": false,
-      "oddsOrientationUnknown": false
+      "oddsOrientationUnknown": false,
+      "aiDecision": {
+        "source": "gemini-decision-1",
+        "approveProb": 0.292,
+        "action": "PUBLISH_STANDARD",
+        "trapRisk": "medium",
+        "editorialScore": 0.122,
+        "confidence": 0.506
+      }
     },
     {
       "homeTeam": "Mlada Boleslav U20",
@@ -25626,12 +25698,12 @@
       "marketGapPp": -0.5,
       "predictionGradeRaw": null,
       "sofascore": {
-        "found": false,
-        "votes": null,
-        "homeProb": null,
-        "awayProb": null,
+        "found": true,
+        "votes": 24,
+        "homeProb": 79,
+        "awayProb": 21,
         "url": "https://www.sofascore.com/ice-hockey/match/17799294",
-        "orientation": "mismatch",
+        "orientation": "direct",
         "unavailable": false,
         "skipReason": "zly_mecz"
       },
@@ -25664,7 +25736,8 @@
           "forebet": 0.43,
           "h2h": 0.571,
           "form": 0.5,
-          "odds": 0.488
+          "odds": 0.488,
+          "sofascore": 0.79
         }
       },
       "predictionGrade": "D",
@@ -26653,12 +26726,12 @@
       "marketGapPp": null,
       "predictionGradeRaw": null,
       "sofascore": {
-        "found": false,
-        "votes": null,
-        "homeProb": null,
-        "awayProb": null,
+        "found": true,
+        "votes": 72,
+        "homeProb": 96,
+        "awayProb": 4,
         "url": "https://www.sofascore.com/ice-hockey/match/16972990",
-        "orientation": "mismatch",
+        "orientation": "direct",
         "unavailable": false,
         "skipReason": "zly_mecz"
       },
@@ -26679,7 +26752,8 @@
         "prediction": "Zhlobin is heavily favored to defeat Molodechno, supported by an imposing 90% recent overall win rate and strong home dominance. The statistical models and bookmaker odds align closely, pointing toward a comfortable victory for the hosts.",
         "confidence": 82,
         "recommendation": "HIGH",
-        "reasoning": "Zhlobin enters this fixture in phenomenal form, winning 9 of their last 10 matches overall and matching that exact 90% success rate specifically at home (W-W-W-L-W-W-W-W-W-W). In contrast, Molodechno has struggled deeply on the road, dropping 6 of their last 10 away games despite a late flurry of wins. Head-to-head history also tilts in favor of the hosts, who hold a 60% win rate over the last 10 encounters. The bookmaker odds of 1.578 (implying roughly a 63.3% probability) combined with the Forebet and Poisson model projection of 71% suggest there is decent value on the home side. Overall risk is moderated by Zhlobin's exceptional consistency and Molodechno's shaky away form."
+        "reasoning": "Zhlobin enters this fixture in phenomenal form, winning 9 of their last 10 matches overall and matching that exact 90% success rate specifically at home (W-W-W-L-W-W-W-W-W-W). In contrast, Molodechno has struggled deeply on the road, dropping 6 of their last 10 away games despite a late flurry of wins. Head-to-head history also tilts in favor of the hosts, who hold a 60% win rate over the last 10 encounters. The bookmaker odds of 1.578 (implying roughly a 63.3% probability) combined with the Forebet and Poisson model projection of 71% suggest there is decent value on the home side. Overall risk is moderated by Zhlobin's exceptional consistency and Molodechno's shaky away form.",
+        "provider": "gemini:gemini-3.1-flash-lite"
       },
       "scoring": {
         "pick": "1",
@@ -26691,7 +26765,8 @@
           "forebet": 0.71,
           "h2h": 0.625,
           "form": 0.75,
-          "odds": 0.634
+          "odds": 0.634,
+          "sofascore": 0.96
         }
       },
       "predictionGrade": "C",
@@ -26711,7 +26786,15 @@
         "skip_reason": null
       },
       "sidesReversed": false,
-      "oddsOrientationUnknown": false
+      "oddsOrientationUnknown": false,
+      "aiDecision": {
+        "source": "gemini-decision-1",
+        "approveProb": 0.802,
+        "action": "PUBLISH_STRONG",
+        "trapRisk": "low",
+        "editorialScore": 0.196,
+        "confidence": 0.641
+      }
     },
     {
       "homeTeam": "Sparta Prague",
@@ -28702,12 +28785,12 @@
       "marketGapPp": null,
       "predictionGradeRaw": null,
       "sofascore": {
-        "found": false,
-        "votes": null,
-        "homeProb": null,
-        "awayProb": null,
+        "found": true,
+        "votes": 52,
+        "homeProb": 15,
+        "awayProb": 85,
         "url": "https://www.sofascore.com/ice-hockey/match/16817629",
-        "orientation": "mismatch",
+        "orientation": "direct",
         "unavailable": false,
         "skipReason": "zly_mecz"
       },
@@ -28725,10 +28808,11 @@
         }
       },
       "ai": {
-        "prediction": null,
-        "confidence": null,
-        "recommendation": null,
-        "reasoning": null
+        "prediction": "Skalica is expected to secure an away victory, leveraging their dominant historical record against TEBS Bratislava and superior Elo rating.",
+        "confidence": 78,
+        "recommendation": "HIGH",
+        "reasoning": "Skalica holds a commanding 90% win rate in the last 10 head-to-head meetings, establishing a clear psychological and tactical edge. While TEBS Bratislava has struggled with consistency, losing four of their last five overall, Skalica has shown better form with three wins in their last five outings. The PicklyPro model identifies a 13-percentage-point gap in favor of the away side, aligning with the bookmaker odds of 1.649. Although TEBS Bratislava plays at home, their 10% H2H win rate suggests they struggle significantly against this specific opponent regardless of venue. The Elo ratings (1506.8 for Skalica vs 1484.1 for TEBS) further confirm that Skalica is the statistically stronger side heading into this matchup.",
+        "provider": "gemini:gemini-3.1-flash-lite"
       },
       "scoring": {
         "pick": "2",
@@ -28740,7 +28824,8 @@
           "forebet": 0.49,
           "h2h": 0.909,
           "form": 0.55,
-          "odds": 0.606
+          "odds": 0.606,
+          "sofascore": 0.85
         }
       },
       "predictionGrade": "C",
@@ -28760,7 +28845,15 @@
         "skip_reason": null
       },
       "sidesReversed": false,
-      "oddsOrientationUnknown": false
+      "oddsOrientationUnknown": false,
+      "aiDecision": {
+        "source": "gemini-decision-1",
+        "approveProb": 0.485,
+        "action": "PUBLISH_STANDARD",
+        "trapRisk": "medium",
+        "editorialScore": 0.095,
+        "confidence": 0.476
+      }
     },
     {
       "homeTeam": "Katowice",
@@ -29723,12 +29816,12 @@
       "marketGapPp": null,
       "predictionGradeRaw": null,
       "sofascore": {
-        "found": false,
-        "votes": null,
-        "homeProb": null,
-        "awayProb": null,
+        "found": true,
+        "votes": 86,
+        "homeProb": 16,
+        "awayProb": 84,
         "url": "https://www.sofascore.com/ice-hockey/match/16838801",
-        "orientation": "mismatch",
+        "orientation": "direct",
         "unavailable": false,
         "skipReason": "zly_mecz"
       },
@@ -29761,7 +29854,8 @@
           "forebet": 0.63,
           "h2h": 0.833,
           "form": 0.7,
-          "odds": 0.6
+          "odds": 0.6,
+          "sofascore": 0.84
         }
       },
       "predictionGrade": "B",
@@ -29781,7 +29875,15 @@
         "skip_reason": null
       },
       "sidesReversed": false,
-      "oddsOrientationUnknown": false
+      "oddsOrientationUnknown": false,
+      "aiDecision": {
+        "source": "gemini-decision-1",
+        "approveProb": 0.828,
+        "action": "PUBLISH_STRONG",
+        "trapRisk": "medium",
+        "editorialScore": 0.204,
+        "confidence": 0.656
+      }
     },
     {
       "homeTeam": "Graz99ers",
@@ -30741,12 +30843,12 @@
       "marketGapPp": 2.2,
       "predictionGradeRaw": null,
       "sofascore": {
-        "found": false,
-        "votes": null,
-        "homeProb": null,
-        "awayProb": null,
+        "found": true,
+        "votes": 233,
+        "homeProb": 84,
+        "awayProb": 16,
         "url": "https://www.sofascore.com/ice-hockey/match/16665033",
-        "orientation": "mismatch",
+        "orientation": "direct",
         "unavailable": false,
         "skipReason": "zly_mecz"
       },
@@ -30779,7 +30881,8 @@
           "forebet": 0.52,
           "h2h": 0.722,
           "form": 0.45,
-          "odds": 0.532
+          "odds": 0.532,
+          "sofascore": 0.84
         }
       },
       "predictionGrade": "C",
@@ -30799,7 +30902,15 @@
         "skip_reason": null
       },
       "sidesReversed": false,
-      "oddsOrientationUnknown": false
+      "oddsOrientationUnknown": false,
+      "aiDecision": {
+        "source": "gemini-decision-1",
+        "approveProb": 0.528,
+        "action": "PUBLISH_STRONG",
+        "trapRisk": "medium",
+        "editorialScore": 0.269,
+        "confidence": 0.464
+      }
     },
     {
       "homeTeam": "Torun",
@@ -33750,12 +33861,12 @@
       "marketGapPp": null,
       "predictionGradeRaw": null,
       "sofascore": {
-        "found": false,
-        "votes": null,
-        "homeProb": null,
-        "awayProb": null,
+        "found": true,
+        "votes": 69,
+        "homeProb": 70,
+        "awayProb": 30,
         "url": "https://www.sofascore.com/ice-hockey/match/16838802",
-        "orientation": "mismatch",
+        "orientation": "direct",
         "unavailable": false,
         "skipReason": "zly_mecz"
       },
@@ -33788,7 +33899,8 @@
           "forebet": 0.49,
           "h2h": 0.375,
           "form": 0.7,
-          "odds": 0.611
+          "odds": 0.611,
+          "sofascore": 0.3
         }
       },
       "predictionGrade": "D",
@@ -34778,12 +34890,12 @@
       "marketGapPp": null,
       "predictionGradeRaw": null,
       "sofascore": {
-        "found": false,
-        "votes": null,
-        "homeProb": null,
-        "awayProb": null,
+        "found": true,
+        "votes": 87,
+        "homeProb": 68,
+        "awayProb": 32,
         "url": "https://www.sofascore.com/ice-hockey/match/16698217",
-        "orientation": "mismatch",
+        "orientation": "direct",
         "unavailable": false,
         "skipReason": "zly_mecz"
       },
@@ -34816,7 +34928,8 @@
           "forebet": 0.46,
           "h2h": 0.533,
           "form": 0.6,
-          "odds": 0.512
+          "odds": 0.512,
+          "sofascore": 0.68
         }
       },
       "predictionGrade": "D",
@@ -35799,12 +35912,12 @@
       "marketGapPp": 11.1,
       "predictionGradeRaw": null,
       "sofascore": {
-        "found": false,
-        "votes": null,
-        "homeProb": null,
-        "awayProb": null,
+        "found": true,
+        "votes": 69,
+        "homeProb": 9,
+        "awayProb": 91,
         "url": "https://www.sofascore.com/ice-hockey/match/16775978",
-        "orientation": "mismatch",
+        "orientation": "direct",
         "unavailable": false,
         "skipReason": "zly_mecz"
       },
@@ -35836,7 +35949,8 @@
         "components": {
           "forebet": 0.42,
           "form": 0.6,
-          "odds": 0.345
+          "odds": 0.345,
+          "sofascore": 0.91
         }
       },
       "predictionGrade": "C",
@@ -39826,7 +39940,15 @@
         "skip_reason": null
       },
       "sidesReversed": false,
-      "oddsOrientationUnknown": false
+      "oddsOrientationUnknown": false,
+      "aiDecision": {
+        "source": "gemini-decision-1",
+        "approveProb": 0.74,
+        "action": "PUBLISH_STRONG",
+        "trapRisk": "medium",
+        "editorialScore": 0.291,
+        "confidence": 0.568
+      }
     },
     {
       "homeTeam": "Villach",
@@ -41821,12 +41943,12 @@
       "marketGapPp": null,
       "predictionGradeRaw": null,
       "sofascore": {
-        "found": false,
-        "votes": null,
-        "homeProb": null,
-        "awayProb": null,
+        "found": true,
+        "votes": 137,
+        "homeProb": 48,
+        "awayProb": 52,
         "url": "https://www.sofascore.com/ice-hockey/match/16698218",
-        "orientation": "mismatch",
+        "orientation": "direct",
         "unavailable": false,
         "skipReason": "zly_mecz"
       },
@@ -41859,7 +41981,8 @@
           "forebet": 0.45,
           "h2h": 0.4,
           "form": 0.4,
-          "odds": 0.549
+          "odds": 0.549,
+          "sofascore": 0.48
         }
       },
       "predictionGrade": "D",
@@ -43846,7 +43969,7 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 38,
+        "votes": 40,
         "homeProb": 8,
         "awayProb": 92,
         "url": "https://www.sofascore.com/ice-hockey/match/16839718",
@@ -43904,7 +44027,15 @@
         "skip_reason": null
       },
       "sidesReversed": false,
-      "oddsOrientationUnknown": false
+      "oddsOrientationUnknown": false,
+      "aiDecision": {
+        "source": "gemini-decision-1",
+        "approveProb": 0.506,
+        "action": "PUBLISH_STANDARD",
+        "trapRisk": "medium",
+        "editorialScore": 0.101,
+        "confidence": 0.446
+      }
     },
     {
       "homeTeam": "Stuttgart",
@@ -45873,7 +46004,7 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 198,
+        "votes": 207,
         "homeProb": 67,
         "awayProb": 33,
         "url": "https://www.sofascore.com/ice-hockey/match/16341049",
@@ -47940,12 +48071,12 @@
       "marketGapPp": null,
       "predictionGradeRaw": null,
       "sofascore": {
-        "found": false,
-        "votes": null,
-        "homeProb": null,
-        "awayProb": null,
+        "found": true,
+        "votes": 278,
+        "homeProb": 56,
+        "awayProb": 44,
         "url": "https://www.sofascore.com/ice-hockey/match/16341051",
-        "orientation": "mismatch",
+        "orientation": "direct",
         "unavailable": false,
         "skipReason": "zly_mecz"
       },
@@ -47978,7 +48109,8 @@
           "forebet": 0.48,
           "h2h": 0.273,
           "form": 0.45,
-          "odds": 0.602
+          "odds": 0.602,
+          "sofascore": 0.56
         }
       },
       "predictionGrade": "D",
@@ -48962,7 +49094,7 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 64,
+        "votes": 66,
         "homeProb": 14,
         "awayProb": 86,
         "url": "https://www.sofascore.com/ice-hockey/match/16484501",
@@ -51025,9 +51157,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 250,
-        "homeProb": 77,
-        "awayProb": 23,
+        "votes": 259,
+        "homeProb": 76,
+        "awayProb": 24,
         "url": "https://www.sofascore.com/ice-hockey/match/16341052",
         "orientation": "direct",
         "unavailable": false,
@@ -52112,7 +52244,15 @@
         "skip_reason": null
       },
       "sidesReversed": false,
-      "oddsOrientationUnknown": false
+      "oddsOrientationUnknown": false,
+      "aiDecision": {
+        "source": "gemini-decision-1",
+        "approveProb": 0.466,
+        "action": "PUBLISH_STANDARD",
+        "trapRisk": "medium",
+        "editorialScore": 0.404,
+        "confidence": 0.491
+      }
     },
     {
       "homeTeam": "Chur",
@@ -55144,12 +55284,12 @@
       "marketGapPp": null,
       "predictionGradeRaw": null,
       "sofascore": {
-        "found": false,
-        "votes": null,
-        "homeProb": null,
-        "awayProb": null,
+        "found": true,
+        "votes": 101,
+        "homeProb": 18,
+        "awayProb": 82,
         "url": "https://www.sofascore.com/ice-hockey/match/16355362",
-        "orientation": "mismatch",
+        "orientation": "direct",
         "unavailable": false,
         "skipReason": "zly_mecz"
       },
@@ -55182,7 +55322,8 @@
           "forebet": 0.5,
           "h2h": 0.667,
           "form": 0.6,
-          "odds": 0.617
+          "odds": 0.617,
+          "sofascore": 0.82
         }
       },
       "predictionGrade": "C",
@@ -55202,7 +55343,15 @@
         "skip_reason": null
       },
       "sidesReversed": false,
-      "oddsOrientationUnknown": false
+      "oddsOrientationUnknown": false,
+      "aiDecision": {
+        "source": "gemini-decision-1",
+        "approveProb": 0.354,
+        "action": "PUBLISH_STANDARD",
+        "trapRisk": "medium",
+        "editorialScore": 0.116,
+        "confidence": 0.504
+      }
     },
     {
       "homeTeam": "Vipiteno",
@@ -56171,12 +56320,12 @@
       "marketGapPp": null,
       "predictionGradeRaw": null,
       "sofascore": {
-        "found": false,
-        "votes": null,
-        "homeProb": null,
-        "awayProb": null,
+        "found": true,
+        "votes": 61,
+        "homeProb": 80,
+        "awayProb": 20,
         "url": "https://www.sofascore.com/ice-hockey/match/16775983",
-        "orientation": "mismatch",
+        "orientation": "direct",
         "unavailable": false,
         "skipReason": "zly_mecz"
       },
@@ -56209,7 +56358,8 @@
           "forebet": 0.51,
           "h2h": 0.692,
           "form": 0.65,
-          "odds": 0.503
+          "odds": 0.503,
+          "sofascore": 0.8
         }
       },
       "predictionGrade": "C",
@@ -57188,12 +57338,12 @@
       "marketGapPp": null,
       "predictionGradeRaw": null,
       "sofascore": {
-        "found": false,
-        "votes": null,
-        "homeProb": null,
-        "awayProb": null,
+        "found": true,
+        "votes": 62,
+        "homeProb": 21,
+        "awayProb": 79,
         "url": "https://www.sofascore.com/ice-hockey/match/16775982",
-        "orientation": "mismatch",
+        "orientation": "direct",
         "unavailable": false,
         "skipReason": "zly_mecz"
       },
@@ -57226,7 +57376,8 @@
           "forebet": 0.52,
           "h2h": 0.5,
           "form": 0.5,
-          "odds": 0.58
+          "odds": 0.58,
+          "sofascore": 0.21
         }
       },
       "predictionGrade": "D",
@@ -58212,12 +58363,12 @@
       "marketGapPp": 13.6,
       "predictionGradeRaw": null,
       "sofascore": {
-        "found": false,
-        "votes": null,
-        "homeProb": null,
-        "awayProb": null,
+        "found": true,
+        "votes": 32,
+        "homeProb": 81,
+        "awayProb": 19,
         "url": "https://www.sofascore.com/ice-hockey/match/16839720",
-        "orientation": "mismatch",
+        "orientation": "direct",
         "unavailable": false,
         "skipReason": "zly_mecz"
       },
@@ -58250,7 +58401,8 @@
           "forebet": 0.53,
           "h2h": 0.833,
           "form": 0.55,
-          "odds": 0.435
+          "odds": 0.435,
+          "sofascore": 0.81
         }
       },
       "predictionGrade": "B",
@@ -58270,7 +58422,15 @@
         "skip_reason": null
       },
       "sidesReversed": false,
-      "oddsOrientationUnknown": false
+      "oddsOrientationUnknown": false,
+      "aiDecision": {
+        "source": "gemini-decision-1",
+        "approveProb": 0.741,
+        "action": "PUBLISH_STRONG",
+        "trapRisk": "medium",
+        "editorialScore": 0.171,
+        "confidence": 0.665
+      }
     },
     {
       "homeTeam": "Neuilly Sur Marne",
@@ -59241,9 +59401,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 32,
-        "homeProb": 31,
-        "awayProb": 69,
+        "votes": 33,
+        "homeProb": 30,
+        "awayProb": 70,
         "url": "https://www.sofascore.com/ice-hockey/match/16839717",
         "orientation": "direct",
         "unavailable": false,
@@ -60272,12 +60432,12 @@
       "marketGapPp": 9.4,
       "predictionGradeRaw": null,
       "sofascore": {
-        "found": false,
-        "votes": null,
-        "homeProb": null,
-        "awayProb": null,
+        "found": true,
+        "votes": 36,
+        "homeProb": 94,
+        "awayProb": 6,
         "url": "https://www.sofascore.com/ice-hockey/match/16839723",
-        "orientation": "mismatch",
+        "orientation": "direct",
         "unavailable": false,
         "skipReason": "zly_mecz"
       },
@@ -60310,7 +60470,8 @@
           "forebet": 0.57,
           "h2h": 1.0,
           "form": 0.6,
-          "odds": 0.541
+          "odds": 0.541,
+          "sofascore": 0.94
         }
       },
       "predictionGrade": "B",
@@ -60330,7 +60491,15 @@
         "skip_reason": null
       },
       "sidesReversed": false,
-      "oddsOrientationUnknown": false
+      "oddsOrientationUnknown": false,
+      "aiDecision": {
+        "source": "gemini-decision-1",
+        "approveProb": 0.681,
+        "action": "PUBLISH_STRONG",
+        "trapRisk": "medium",
+        "editorialScore": 0.142,
+        "confidence": 0.763
+      }
     },
     {
       "homeTeam": "Strasbourg",
@@ -61289,12 +61458,12 @@
       "marketGapPp": 6.6,
       "predictionGradeRaw": null,
       "sofascore": {
-        "found": false,
-        "votes": null,
-        "homeProb": null,
-        "awayProb": null,
+        "found": true,
+        "votes": 34,
+        "homeProb": 85,
+        "awayProb": 15,
         "url": "https://www.sofascore.com/ice-hockey/match/16839722",
-        "orientation": "mismatch",
+        "orientation": "direct",
         "unavailable": false,
         "skipReason": "zly_mecz"
       },
@@ -61327,7 +61496,8 @@
           "forebet": 0.45,
           "h2h": 0.571,
           "form": 0.45,
-          "odds": 0.435
+          "odds": 0.435,
+          "sofascore": 0.85
         }
       },
       "predictionGrade": "D",
@@ -63371,12 +63541,12 @@
       "marketGapPp": null,
       "predictionGradeRaw": null,
       "sofascore": {
-        "found": false,
-        "votes": null,
-        "homeProb": null,
-        "awayProb": null,
+        "found": true,
+        "votes": 128,
+        "homeProb": 27,
+        "awayProb": 73,
         "url": "https://www.sofascore.com/ice-hockey/match/16355360",
-        "orientation": "mismatch",
+        "orientation": "direct",
         "unavailable": false,
         "skipReason": "zly_mecz"
       },
@@ -63409,7 +63579,8 @@
           "forebet": 0.56,
           "h2h": 0.5,
           "form": 0.6,
-          "odds": 0.62
+          "odds": 0.62,
+          "sofascore": 0.73
         }
       },
       "predictionGrade": "C",
@@ -65356,12 +65527,12 @@
       "marketGapPp": 3.8,
       "predictionGradeRaw": null,
       "sofascore": {
-        "found": false,
-        "votes": null,
-        "homeProb": null,
-        "awayProb": null,
+        "found": true,
+        "votes": 32,
+        "homeProb": 84,
+        "awayProb": 16,
         "url": "https://www.sofascore.com/ice-hockey/match/16839716",
-        "orientation": "mismatch",
+        "orientation": "direct",
         "unavailable": false,
         "skipReason": "zly_mecz"
       },
@@ -65393,7 +65564,8 @@
         "components": {
           "forebet": 0.45,
           "form": 0.55,
-          "odds": 0.465
+          "odds": 0.465,
+          "sofascore": 0.84
         }
       },
       "predictionGrade": "D",
@@ -65413,7 +65585,15 @@
         "skip_reason": null
       },
       "sidesReversed": false,
-      "oddsOrientationUnknown": false
+      "oddsOrientationUnknown": false,
+      "aiDecision": {
+        "source": "gemini-decision-1",
+        "approveProb": 0.649,
+        "action": "PUBLISH_STRONG",
+        "trapRisk": "medium",
+        "editorialScore": 0.145,
+        "confidence": 0.453
+      }
     },
     {
       "homeTeam": "Cergy-Pontoise",
@@ -67435,12 +67615,12 @@
       "marketGapPp": null,
       "predictionGradeRaw": null,
       "sofascore": {
-        "found": false,
-        "votes": null,
-        "homeProb": null,
-        "awayProb": null,
+        "found": true,
+        "votes": 82,
+        "homeProb": 18,
+        "awayProb": 82,
         "url": "https://www.sofascore.com/ice-hockey/match/16355363",
-        "orientation": "mismatch",
+        "orientation": "direct",
         "unavailable": false,
         "skipReason": "zly_mecz"
       },
@@ -67473,7 +67653,8 @@
           "forebet": 0.51,
           "h2h": 0.625,
           "form": 0.65,
-          "odds": 0.587
+          "odds": 0.587,
+          "sofascore": 0.82
         }
       },
       "predictionGrade": "C",
@@ -69499,9 +69680,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 59,
-        "homeProb": 14,
-        "awayProb": 86,
+        "votes": 64,
+        "homeProb": 19,
+        "awayProb": 81,
         "url": "https://www.sofascore.com/ice-hockey/match/16501024",
         "orientation": "direct",
         "unavailable": false,
@@ -71404,12 +71585,12 @@
       "marketGapPp": 19.1,
       "predictionGradeRaw": null,
       "sofascore": {
-        "found": false,
-        "votes": null,
-        "homeProb": null,
-        "awayProb": null,
+        "found": true,
+        "votes": 104,
+        "homeProb": 91,
+        "awayProb": 9,
         "url": "https://www.sofascore.com/ice-hockey/match/16813182",
-        "orientation": "mismatch",
+        "orientation": "direct",
         "unavailable": false,
         "skipReason": "zly_mecz"
       },
@@ -71442,7 +71623,8 @@
           "forebet": 0.41,
           "h2h": 0.5,
           "form": 0.55,
-          "odds": 0.25
+          "odds": 0.25,
+          "sofascore": 0.09
         }
       },
       "predictionGrade": "C",
@@ -71462,7 +71644,15 @@
         "skip_reason": null
       },
       "sidesReversed": false,
-      "oddsOrientationUnknown": false
+      "oddsOrientationUnknown": false,
+      "aiDecision": {
+        "source": "gemini-decision-1",
+        "approveProb": 0.038,
+        "action": "SKIP_TRAP",
+        "trapRisk": "high",
+        "editorialScore": 0.166,
+        "confidence": 0.976
+      }
     }
   ],
   "engine": "pickly_v1"

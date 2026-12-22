@@ -825,12 +825,12 @@
       "marketGapPp": 7.8,
       "predictionGradeRaw": null,
       "sofascore": {
-        "found": false,
-        "votes": null,
-        "homeProb": null,
-        "awayProb": null,
+        "found": true,
+        "votes": 342,
+        "homeProb": 27,
+        "awayProb": 68,
         "url": "https://www.sofascore.com/cricket/match/15836325",
-        "orientation": "mismatch",
+        "orientation": "direct",
         "unavailable": false,
         "skipReason": "zly_mecz"
       },
@@ -851,7 +851,8 @@
         "prediction": "India Women are heavily favored by statistical models and bookmakers to secure an away victory against South Africa Women in this Women's ODI fixture.",
         "confidence": 70,
         "recommendation": "MEDIUM",
-        "reasoning": "The statistical model (PicklyPro Engine) strongly favors the visitors with a 70.0% probability of an away win, creating a substantial 40 percentage-point gap. Bookmaker odds further validate this outlook, pricing India W at a clear favorite of 1.49 compared to South Africa W at 2.45. While South Africa W holds a historical 6-4 advantage across the last 10 head-to-head meetings (translating to a 60% home H2H win rate), India W enters this match with a blistering current form stringing together multiple wins in their last 10 outings (W-W-D-W-W-W-W-W-W-W). Overall risk is moderate considering South Africa's historical edge in direct clashes, but India's superior momentum and market backing heavily tilt the scales."
+        "reasoning": "The statistical model (PicklyPro Engine) strongly favors the visitors with a 70.0% probability of an away win, creating a substantial 40 percentage-point gap. Bookmaker odds further validate this outlook, pricing India W at a clear favorite of 1.49 compared to South Africa W at 2.45. While South Africa W holds a historical 6-4 advantage across the last 10 head-to-head meetings (translating to a 60% home H2H win rate), India W enters this match with a blistering current form stringing together multiple wins in their last 10 outings (W-W-D-W-W-W-W-W-W-W). Overall risk is moderate considering South Africa's historical edge in direct clashes, but India's superior momentum and market backing heavily tilt the scales.",
+        "provider": "gemini:gemini-3.1-flash-lite"
       },
       "scoring": {
         "pick": "2",
@@ -863,7 +864,8 @@
           "forebet": 0.7,
           "h2h": 0.368,
           "form": 0.65,
-          "odds": 0.671
+          "odds": 0.671,
+          "sofascore": 0.68
         }
       },
       "predictionGrade": "C",
@@ -883,7 +885,15 @@
         "skip_reason": null
       },
       "sidesReversed": false,
-      "oddsOrientationUnknown": false
+      "oddsOrientationUnknown": false,
+      "aiDecision": {
+        "source": "gemini-decision-1",
+        "approveProb": 0.085,
+        "action": "SKIP_TRAP",
+        "trapRisk": "high",
+        "editorialScore": 0.222,
+        "confidence": 0.965
+      }
     },
     {
       "homeTeam": "India",
