@@ -1,0 +1,3047 @@
+{
+  "date": "2026-12-22",
+  "sport": "field_hockey",
+  "source": "pickly_engine",
+  "engine": "pickly_v1",
+  "generatedAt": "2026-12-22T09:44:52.167617+00:00",
+  "matches": [
+    {
+      "homeTeam": "Netherlands",
+      "awayTeam": "Germany",
+      "time": "11:30",
+      "kickoffUtc": "2026-12-22T10:30:00Z",
+      "kickoffSource": "livesport",
+      "league": "FIH Pro League",
+      "country": "World",
+      "source": "pickly_engine",
+      "matchUrl": "https://www.livesport.com/pl/mecz/dtMUrqXq/",
+      "forebetUrl": null,
+      "qualifies": false,
+      "channelQualifies": false,
+      "emailQualifies": false,
+      "skipReasons": [
+        "brak_kursow"
+      ],
+      "forebet": {
+        "prediction": "2",
+        "probability": 43.0,
+        "homeProb": 38,
+        "drawProb": 19,
+        "awayProb": 43,
+        "exactScore": "2-1",
+        "avgGoals": 4.26,
+        "overUnder": "Under 4.5",
+        "btts": null,
+        "favorite": "away",
+        "gap": 5,
+        "engine": "pickly_v1"
+      },
+      "picklyEngine": {
+        "version": "pickly_v1",
+        "model": "poisson_dixon_coles",
+        "competition_type": "league",
+        "uncertainty_factor": 1.0,
+        "signals_used": [
+          "form10",
+          "h2h",
+          "standings",
+          "stat_model"
+        ],
+        "sub_models": {
+          "stat_model": {
+            "home": 45.7,
+            "draw": 20.2,
+            "away": 34.1
+          },
+          "form10": {
+            "home": 36.5,
+            "draw": 20.2,
+            "away": 43.3
+          },
+          "standings": {
+            "home": 22.9,
+            "draw": 20.2,
+            "away": 56.9
+          },
+          "h2h": {
+            "home": 33.5,
+            "draw": 7.9,
+            "away": 58.6
+          }
+        },
+        "steam_pct": null,
+        "elo": {},
+        "h2h_effective_n": 3.07,
+        "home_10": {
+          "count": 10,
+          "comp_count": 10,
+          "friendlies_excluded": 0,
+          "wins": 3,
+          "draws": 1,
+          "losses": 6,
+          "ot_wins": 0,
+          "ot_losses": 0,
+          "weighted_win_rate": 0.2954,
+          "weighted_scored": 2.344,
+          "weighted_conceded": 2.638,
+          "avg_scored": 2.4,
+          "avg_conceded": 2.4,
+          "goal_diff": 0,
+          "clean_sheet_rate": 0.0,
+          "btts_rate": 1.0,
+          "over25_rate": 1.0,
+          "momentum": 0.3,
+          "retirement_flag": false,
+          "days_since_last": 1.6,
+          "matches_7d": 4,
+          "matches_14d": 5,
+          "fatigue_penalty": 0.12,
+          "by_comp_type": {
+            "league": {
+              "n": 5,
+              "w": 1,
+              "d": 0,
+              "l": 4,
+              "gf": 11,
+              "ga": 14,
+              "form": [
+                "W",
+                "L",
+                "L",
+                "L",
+                "L"
+              ]
+            },
+            "domestic_cup": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            },
+            "local_cup": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            },
+            "international_cup": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            },
+            "friendly": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            },
+            "national_official": {
+              "n": 5,
+              "w": 2,
+              "d": 1,
+              "l": 2,
+              "gf": 13,
+              "ga": 10,
+              "form": [
+                "L",
+                "L",
+                "D",
+                "W",
+                "W"
+              ]
+            }
+          }
+        },
+        "away_10": {
+          "count": 10,
+          "comp_count": 10,
+          "friendlies_excluded": 0,
+          "wins": 6,
+          "draws": 1,
+          "losses": 3,
+          "ot_wins": 0,
+          "ot_losses": 0,
+          "weighted_win_rate": 0.5778,
+          "weighted_scored": 1.663,
+          "weighted_conceded": 1.39,
+          "avg_scored": 1.8,
+          "avg_conceded": 1.3,
+          "goal_diff": 5,
+          "clean_sheet_rate": 0.1,
+          "btts_rate": 0.8,
+          "over25_rate": 0.7,
+          "momentum": -0.6,
+          "retirement_flag": false,
+          "days_since_last": 1.8,
+          "matches_7d": 4,
+          "matches_14d": 5,
+          "fatigue_penalty": 0.12,
+          "by_comp_type": {
+            "league": {
+              "n": 5,
+              "w": 3,
+              "d": 0,
+              "l": 2,
+              "gf": 9,
+              "ga": 7,
+              "form": [
+                "L",
+                "L",
+                "W",
+                "W",
+                "W"
+              ]
+            },
+            "domestic_cup": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            },
+            "local_cup": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            },
+            "international_cup": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            },
+            "friendly": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            },
+            "national_official": {
+              "n": 5,
+              "w": 3,
+              "d": 1,
+              "l": 1,
+              "gf": 9,
+              "ga": 6,
+              "form": [
+                "W",
+                "W",
+                "W",
+                "L",
+                "D"
+              ]
+            }
+          }
+        },
+        "home_venue_10": {
+          "count": 10,
+          "comp_count": 10,
+          "friendlies_excluded": 0,
+          "wins": 5,
+          "draws": 1,
+          "losses": 4,
+          "ot_wins": 0,
+          "ot_losses": 0,
+          "weighted_win_rate": 0.4249,
+          "weighted_scored": 2.978,
+          "weighted_conceded": 2.46,
+          "avg_scored": 3.3,
+          "avg_conceded": 2.3,
+          "goal_diff": 10,
+          "clean_sheet_rate": 0.0,
+          "btts_rate": 1.0,
+          "over25_rate": 1.0,
+          "momentum": -0.9,
+          "retirement_flag": false,
+          "days_since_last": 7.9,
+          "matches_7d": 0,
+          "matches_14d": 1,
+          "fatigue_penalty": 0.0,
+          "by_comp_type": {
+            "league": {
+              "n": 4,
+              "w": 2,
+              "d": 0,
+              "l": 2,
+              "gf": 15,
+              "ga": 12,
+              "form": [
+                "L",
+                "W",
+                "L",
+                "W"
+              ]
+            },
+            "domestic_cup": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            },
+            "local_cup": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            },
+            "international_cup": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            },
+            "friendly": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            },
+            "national_official": {
+              "n": 6,
+              "w": 3,
+              "d": 1,
+              "l": 2,
+              "gf": 18,
+              "ga": 11,
+              "form": [
+                "L",
+                "L",
+                "D",
+                "W",
+                "W",
+                "W"
+              ]
+            }
+          }
+        },
+        "away_venue_10": {
+          "count": 10,
+          "comp_count": 10,
+          "friendlies_excluded": 0,
+          "wins": 4,
+          "draws": 1,
+          "losses": 5,
+          "ot_wins": 0,
+          "ot_losses": 0,
+          "weighted_win_rate": 0.4827,
+          "weighted_scored": 1.967,
+          "weighted_conceded": 1.977,
+          "avg_scored": 1.8,
+          "avg_conceded": 2.1,
+          "goal_diff": -3,
+          "clean_sheet_rate": 0.1,
+          "btts_rate": 0.8,
+          "over25_rate": 0.8,
+          "momentum": -0.3,
+          "retirement_flag": false,
+          "days_since_last": 2.7,
+          "matches_7d": 2,
+          "matches_14d": 3,
+          "fatigue_penalty": 0.025,
+          "by_comp_type": {
+            "league": {
+              "n": 8,
+              "w": 3,
+              "d": 0,
+              "l": 5,
+              "gf": 16,
+              "ga": 20,
+              "form": [
+                "L",
+                "W",
+                "W",
+                "L",
+                "L",
+                "W",
+                "L",
+                "L"
+              ]
+            },
+            "domestic_cup": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            },
+            "local_cup": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            },
+            "international_cup": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            },
+            "friendly": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            },
+            "national_official": {
+              "n": 2,
+              "w": 1,
+              "d": 1,
+              "l": 0,
+              "gf": 2,
+              "ga": 1,
+              "form": [
+                "W",
+                "D"
+              ]
+            }
+          }
+        },
+        "standings": {
+          "home": {
+            "rank": 6,
+            "name": "Netherlands",
+            "team_id": "vwyYIkoG",
+            "played": 5,
+            "wins": 1,
+            "wins_reg": 1,
+            "wins_ot": 0,
+            "draws": 0,
+            "losses": 4,
+            "losses_reg": 4,
+            "losses_ot": 0,
+            "gf": 11,
+            "ga": 14,
+            "gf_pg": 2.2,
+            "ga_pg": 2.8,
+            "points": 3,
+            "ppg": 0.6,
+            "total_teams": 9,
+            "rank_pct": 0.375
+          },
+          "away": {
+            "rank": 3,
+            "name": "Germany",
+            "team_id": "YVMxg2M7",
+            "played": 5,
+            "wins": 3,
+            "wins_reg": 3,
+            "wins_ot": 0,
+            "draws": 0,
+            "losses": 2,
+            "losses_reg": 2,
+            "losses_ot": 0,
+            "gf": 9,
+            "ga": 7,
+            "gf_pg": 1.8,
+            "ga_pg": 1.4,
+            "points": 9,
+            "ppg": 1.8,
+            "total_teams": 9,
+            "rank_pct": 0.75
+          }
+        },
+        "fatigue": {
+          "home_days_rest": 1.6,
+          "away_days_rest": 1.8,
+          "home_matches_7d": 4,
+          "away_matches_7d": 4,
+          "home_penalty": 0.12,
+          "away_penalty": 0.12
+        },
+        "over_under": "Under 4.5",
+        "over_under_prob": 57.8,
+        "btts": null,
+        "btts_prob": null,
+        "fair_odds": {
+          "home": 2.63,
+          "draw": 5.26,
+          "away": 2.33
+        }
+      },
+      "h2h": {
+        "total": 10,
+        "homeWins": 3,
+        "awayWins": 7,
+        "lastDate": "17.12.2026",
+        "lastScore": "2-1",
+        "effectiveTotal": 3.5,
+        "homeWinsEff": 1.0,
+        "awayWinsEff": 2.5,
+        "allStale": false,
+        "meetings": [
+          {
+            "date": "2026-12-17",
+            "home": "Germany",
+            "away": "Netherlands",
+            "score": "2-1",
+            "winner": "Germany"
+          },
+          {
+            "date": "2026-06-20",
+            "home": "Netherlands",
+            "away": "Germany",
+            "score": "5-3",
+            "winner": "Netherlands"
+          },
+          {
+            "date": "2026-06-13",
+            "home": "Netherlands",
+            "away": "Germany",
+            "score": "2-3",
+            "winner": "Germany"
+          },
+          {
+            "date": "2025-08-16",
+            "home": "Netherlands",
+            "away": "Germany",
+            "score": "1-2",
+            "winner": "Germany"
+          },
+          {
+            "date": "2024-12-07",
+            "home": "Netherlands",
+            "away": "Germany",
+            "score": "2-3",
+            "winner": "Germany"
+          },
+          {
+            "date": "2024-11-30",
+            "home": "Netherlands",
+            "away": "Germany",
+            "score": "2-1",
+            "winner": "Netherlands"
+          },
+          {
+            "date": "2024-08-08",
+            "home": "Germany",
+            "away": "Netherlands",
+            "score": "1-2",
+            "winner": "Netherlands"
+          },
+          {
+            "date": "2024-07-31",
+            "home": "Germany",
+            "away": "Netherlands",
+            "score": "1-0",
+            "winner": "Germany"
+          },
+          {
+            "date": "2024-06-27",
+            "home": "Netherlands",
+            "away": "Germany",
+            "score": "1-2",
+            "winner": "Germany"
+          },
+          {
+            "date": "2024-06-23",
+            "home": "Netherlands",
+            "away": "Germany",
+            "score": "2-3",
+            "winner": "Germany"
+          }
+        ],
+        "last": {
+          "date": "2026-12-17",
+          "score": "2-1",
+          "winner": "Germany",
+          "home": "Germany",
+          "away": "Netherlands"
+        },
+        "edge": {
+          "team": "Germany",
+          "wins": 3,
+          "draws": 0,
+          "losses": 7,
+          "record": "3-0-7",
+          "even": false
+        },
+        "line": "H2H: Germany 7-0-3 (last: 2026-12-17 Germany 2-1 Netherlands)"
+      },
+      "form": {
+        "home": [
+          "W",
+          "L",
+          "L",
+          "L",
+          "L",
+          "L",
+          "L",
+          "D",
+          "W",
+          "W"
+        ],
+        "away": [
+          "L",
+          "L",
+          "W",
+          "W",
+          "W",
+          "W",
+          "W",
+          "W",
+          "L",
+          "D"
+        ],
+        "homeAtHome": [
+          "L",
+          "L",
+          "L",
+          "D",
+          "W",
+          "W",
+          "W",
+          "W",
+          "L",
+          "W"
+        ],
+        "awayAtAway": [
+          "L",
+          "W",
+          "W",
+          "W",
+          "D",
+          "L",
+          "L",
+          "W",
+          "L",
+          "L"
+        ],
+        "homeDated": [
+          {
+            "date": "20.12.2026",
+            "result": "W",
+            "score": "3-4",
+            "event": "FIH Pro League",
+            "opponent": "Spain",
+            "at_home": false,
+            "comp_type": "league"
+          },
+          {
+            "date": "19.12.2026",
+            "result": "L",
+            "score": "3-2",
+            "event": "FIH Pro League",
+            "opponent": "Belgium",
+            "at_home": false,
+            "comp_type": "league"
+          },
+          {
+            "date": "17.12.2026",
+            "result": "L",
+            "score": "2-1",
+            "event": "FIH Pro League",
+            "opponent": "Germany",
+            "at_home": false,
+            "comp_type": "league"
+          },
+          {
+            "date": "16.12.2026",
+            "result": "L",
+            "score": "3-2",
+            "event": "FIH Pro League",
+            "opponent": "Spain",
+            "at_home": false,
+            "comp_type": "league"
+          },
+          {
+            "date": "14.12.2026",
+            "result": "L",
+            "score": "2-3",
+            "event": "FIH Pro League",
+            "opponent": "Belgium",
+            "at_home": true,
+            "comp_type": "league"
+          },
+          {
+            "date": "30.08.2026",
+            "result": "L",
+            "score": "1-2",
+            "event": "World Cup",
+            "opponent": "Argentina",
+            "at_home": true,
+            "comp_type": "national_official"
+          },
+          {
+            "date": "28.08.2026",
+            "result": "L",
+            "score": "3-4",
+            "event": "World Cup",
+            "opponent": "Spain",
+            "at_home": true,
+            "comp_type": "national_official"
+          },
+          {
+            "date": "24.08.2026",
+            "result": "D",
+            "score": "2-2",
+            "event": "World Cup",
+            "opponent": "England",
+            "at_home": true,
+            "comp_type": "national_official"
+          },
+          {
+            "date": "22.08.2026",
+            "result": "W",
+            "score": "3-1",
+            "event": "World Cup",
+            "opponent": "India",
+            "at_home": true,
+            "comp_type": "national_official"
+          },
+          {
+            "date": "20.08.2026",
+            "result": "W",
+            "score": "4-1",
+            "event": "World Cup",
+            "opponent": "Japan",
+            "at_home": true,
+            "comp_type": "national_official"
+          }
+        ],
+        "awayDated": [
+          {
+            "date": "20.12.2026",
+            "result": "L",
+            "score": "0-2",
+            "event": "FIH Pro League",
+            "opponent": "Belgium",
+            "at_home": true,
+            "comp_type": "league"
+          },
+          {
+            "date": "19.12.2026",
+            "result": "L",
+            "score": "2-1",
+            "event": "FIH Pro League",
+            "opponent": "Spain",
+            "at_home": false,
+            "comp_type": "league"
+          },
+          {
+            "date": "17.12.2026",
+            "result": "W",
+            "score": "2-1",
+            "event": "FIH Pro League",
+            "opponent": "Netherlands",
+            "at_home": true,
+            "comp_type": "league"
+          },
+          {
+            "date": "16.12.2026",
+            "result": "W",
+            "score": "1-4",
+            "event": "FIH Pro League",
+            "opponent": "Belgium",
+            "at_home": false,
+            "comp_type": "league"
+          },
+          {
+            "date": "14.12.2026",
+            "result": "W",
+            "score": "1-2",
+            "event": "FIH Pro League",
+            "opponent": "Spain",
+            "at_home": false,
+            "comp_type": "league"
+          },
+          {
+            "date": "30.08.2026",
+            "result": "W",
+            "score": "0-1",
+            "event": "World Cup",
+            "opponent": "Spain",
+            "at_home": false,
+            "comp_type": "national_official"
+          },
+          {
+            "date": "28.08.2026",
+            "result": "W",
+            "score": "2-1",
+            "event": "World Cup",
+            "opponent": "Argentina",
+            "at_home": true,
+            "comp_type": "national_official"
+          },
+          {
+            "date": "23.08.2026",
+            "result": "W",
+            "score": "4-2",
+            "event": "World Cup",
+            "opponent": "Australia",
+            "at_home": true,
+            "comp_type": "national_official"
+          },
+          {
+            "date": "21.08.2026",
+            "result": "L",
+            "score": "1-2",
+            "event": "World Cup",
+            "opponent": "Spain",
+            "at_home": true,
+            "comp_type": "national_official"
+          },
+          {
+            "date": "19.08.2026",
+            "result": "D",
+            "score": "1-1",
+            "event": "World Cup",
+            "opponent": "France",
+            "at_home": false,
+            "comp_type": "national_official"
+          }
+        ],
+        "surface": null,
+        "homeSurface": [],
+        "awaySurface": [],
+        "surfaceIsProxy": null,
+        "source": "livesport_feed",
+        "homeSeason": [
+          "W",
+          "L",
+          "L",
+          "L",
+          "L"
+        ],
+        "awaySeason": [
+          "L",
+          "L",
+          "W",
+          "W",
+          "W"
+        ],
+        "homeAtHomeSeason": [
+          "L"
+        ],
+        "awayAtAwaySeason": [
+          "L",
+          "W",
+          "W"
+        ],
+        "homeSeasonMatches": 5,
+        "awaySeasonMatches": 5,
+        "homeSeasonStart": "2026-12-14",
+        "awaySeasonStart": "2026-12-14",
+        "homeClean": [
+          "W",
+          "L",
+          "L",
+          "L",
+          "L",
+          "L",
+          "L",
+          "D",
+          "W",
+          "W"
+        ],
+        "awayClean": [
+          "L",
+          "L",
+          "W",
+          "W",
+          "W",
+          "W",
+          "W",
+          "W",
+          "L",
+          "D"
+        ],
+        "homeAtHomeClean": [
+          "L",
+          "L",
+          "L",
+          "D",
+          "W",
+          "W",
+          "W",
+          "W",
+          "L",
+          "W"
+        ],
+        "awayAtAwayClean": [
+          "L",
+          "W",
+          "W",
+          "W",
+          "D",
+          "L",
+          "L",
+          "W",
+          "L",
+          "L"
+        ],
+        "homeCup": [
+          "L",
+          "L",
+          "D",
+          "W",
+          "W"
+        ],
+        "awayCup": [
+          "W",
+          "W",
+          "W",
+          "L",
+          "D"
+        ],
+        "homeCupCompetitions": [
+          "World Cup"
+        ],
+        "awayCupCompetitions": [
+          "World Cup"
+        ],
+        "homeCompetitions": [
+          "FIH Pro League",
+          "World Cup"
+        ],
+        "awayCompetitions": [
+          "FIH Pro League",
+          "World Cup"
+        ],
+        "friendliesExcluded": 0
+      },
+      "category": "reprezentacje",
+      "nationalFriendly": false,
+      "seasonMatchCount": 5,
+      "earlySeason": false,
+      "seasonFormConflict": false,
+      "staleModel": false,
+      "marketGapPp": null,
+      "predictionGradeRaw": null,
+      "sofascore": {
+        "found": null,
+        "votes": null,
+        "homeProb": null,
+        "awayProb": null,
+        "url": null,
+        "orientation": null,
+        "unavailable": null,
+        "skipReason": null
+      },
+      "odds": {
+        "home": null,
+        "draw": null,
+        "away": null,
+        "source": null,
+        "bookmaker": null,
+        "note": "brak_kursow|sofascore_zle_dopasowanie",
+        "forebet": {
+          "home": null,
+          "draw": null,
+          "away": null
+        }
+      },
+      "ai": {
+        "prediction": null,
+        "confidence": null,
+        "recommendation": null,
+        "reasoning": null
+      },
+      "scoring": {
+        "pick": "2",
+        "prob": 56.8,
+        "ev": null,
+        "edge": null,
+        "sources": 3,
+        "components": {
+          "forebet": 0.43,
+          "h2h": 0.714,
+          "form": 0.65
+        }
+      },
+      "predictionGrade": "F",
+      "dataQuality": {
+        "sources_available": 2,
+        "quality_score": 0.55,
+        "h2h_available": true,
+        "h2h_neutral": false,
+        "forebet_available": true,
+        "sofascore_available": false,
+        "gemini_available": false,
+        "odds_available": false,
+        "form_available": true,
+        "h2h_count": 3,
+        "consensus_strength": "none",
+        "market_model_gap": null,
+        "skip_reason": "no_odds"
+      },
+      "sidesReversed": false,
+      "oddsOrientationUnknown": false
+    },
+    {
+      "homeTeam": "Spain W",
+      "awayTeam": "Belgium W",
+      "time": "14:00",
+      "kickoffUtc": "2026-12-22T13:00:00Z",
+      "kickoffSource": "livesport",
+      "league": "FIH Pro League Women",
+      "country": "World",
+      "source": "pickly_engine",
+      "matchUrl": "https://www.livesport.com/pl/mecz/Ye4AYVml/",
+      "forebetUrl": null,
+      "qualifies": false,
+      "channelQualifies": false,
+      "emailQualifies": false,
+      "skipReasons": [
+        "brak_kursow"
+      ],
+      "forebet": {
+        "prediction": "2",
+        "probability": 62.0,
+        "homeProb": 18,
+        "drawProb": 20,
+        "awayProb": 62,
+        "exactScore": "0-2",
+        "avgGoals": 3.19,
+        "overUnder": "Under 4.5",
+        "btts": null,
+        "favorite": "away",
+        "gap": 44,
+        "engine": "pickly_v1"
+      },
+      "picklyEngine": {
+        "version": "pickly_v1",
+        "model": "poisson_dixon_coles",
+        "competition_type": "league",
+        "uncertainty_factor": 1.0,
+        "signals_used": [
+          "form10",
+          "h2h",
+          "standings",
+          "stat_model"
+        ],
+        "sub_models": {
+          "stat_model": {
+            "home": 15.2,
+            "draw": 19.7,
+            "away": 65.2
+          },
+          "form10": {
+            "home": 17.7,
+            "draw": 19.7,
+            "away": 62.6
+          },
+          "standings": {
+            "home": 15.4,
+            "draw": 19.7,
+            "away": 64.9
+          },
+          "h2h": {
+            "home": 33.6,
+            "draw": 24.3,
+            "away": 42.2
+          }
+        },
+        "steam_pct": null,
+        "elo": {},
+        "h2h_effective_n": 4.57,
+        "home_10": {
+          "count": 10,
+          "comp_count": 10,
+          "friendlies_excluded": 0,
+          "wins": 3,
+          "draws": 1,
+          "losses": 6,
+          "ot_wins": 0,
+          "ot_losses": 0,
+          "weighted_win_rate": 0.2377,
+          "weighted_scored": 1.398,
+          "weighted_conceded": 3.482,
+          "avg_scored": 1.4,
+          "avg_conceded": 2.8,
+          "goal_diff": -14,
+          "clean_sheet_rate": 0.1,
+          "btts_rate": 0.6,
+          "over25_rate": 0.9,
+          "momentum": -1.0,
+          "retirement_flag": false,
+          "days_since_last": 1.8,
+          "matches_7d": 4,
+          "matches_14d": 5,
+          "fatigue_penalty": 0.12,
+          "by_comp_type": {
+            "league": {
+              "n": 5,
+              "w": 1,
+              "d": 0,
+              "l": 4,
+              "gf": 7,
+              "ga": 19,
+              "form": [
+                "L",
+                "L",
+                "L",
+                "L",
+                "W"
+              ]
+            },
+            "domestic_cup": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            },
+            "local_cup": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            },
+            "international_cup": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            },
+            "friendly": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            },
+            "national_official": {
+              "n": 5,
+              "w": 2,
+              "d": 1,
+              "l": 2,
+              "gf": 7,
+              "ga": 9,
+              "form": [
+                "W",
+                "L",
+                "L",
+                "W",
+                "D"
+              ]
+            }
+          }
+        },
+        "away_10": {
+          "count": 10,
+          "comp_count": 10,
+          "friendlies_excluded": 0,
+          "wins": 8,
+          "draws": 1,
+          "losses": 1,
+          "ot_wins": 0,
+          "ot_losses": 0,
+          "weighted_win_rate": 0.9217,
+          "weighted_scored": 1.43,
+          "weighted_conceded": 0.413,
+          "avg_scored": 1.4,
+          "avg_conceded": 0.5,
+          "goal_diff": 9,
+          "clean_sheet_rate": 0.5,
+          "btts_rate": 0.4,
+          "over25_rate": 0.4,
+          "momentum": 1.0,
+          "retirement_flag": false,
+          "days_since_last": 2.0,
+          "matches_7d": 4,
+          "matches_14d": 5,
+          "fatigue_penalty": 0.12,
+          "by_comp_type": {
+            "league": {
+              "n": 5,
+              "w": 5,
+              "d": 0,
+              "l": 0,
+              "gf": 8,
+              "ga": 2,
+              "form": [
+                "W",
+                "W",
+                "W",
+                "W",
+                "W"
+              ]
+            },
+            "domestic_cup": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            },
+            "local_cup": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            },
+            "international_cup": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            },
+            "friendly": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            },
+            "national_official": {
+              "n": 5,
+              "w": 3,
+              "d": 1,
+              "l": 1,
+              "gf": 6,
+              "ga": 3,
+              "form": [
+                "W",
+                "L",
+                "D",
+                "W",
+                "W"
+              ]
+            }
+          }
+        },
+        "home_venue_10": {
+          "count": 10,
+          "comp_count": 10,
+          "friendlies_excluded": 0,
+          "wins": 4,
+          "draws": 1,
+          "losses": 5,
+          "ot_wins": 0,
+          "ot_losses": 0,
+          "weighted_win_rate": 0.3049,
+          "weighted_scored": 1.5,
+          "weighted_conceded": 3.378,
+          "avg_scored": 1.6,
+          "avg_conceded": 2.8,
+          "goal_diff": -12,
+          "clean_sheet_rate": 0.0,
+          "btts_rate": 0.8,
+          "over25_rate": 0.9,
+          "momentum": -1.0,
+          "retirement_flag": false,
+          "days_since_last": 1.8,
+          "matches_7d": 4,
+          "matches_14d": 5,
+          "fatigue_penalty": 0.12,
+          "by_comp_type": {
+            "league": {
+              "n": 7,
+              "w": 3,
+              "d": 0,
+              "l": 4,
+              "gf": 11,
+              "ga": 21,
+              "form": [
+                "L",
+                "L",
+                "L",
+                "L",
+                "W",
+                "W",
+                "W"
+              ]
+            },
+            "domestic_cup": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            },
+            "local_cup": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            },
+            "international_cup": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            },
+            "friendly": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            },
+            "national_official": {
+              "n": 3,
+              "w": 1,
+              "d": 1,
+              "l": 1,
+              "gf": 5,
+              "ga": 7,
+              "form": [
+                "L",
+                "D",
+                "W"
+              ]
+            }
+          }
+        },
+        "away_venue_10": {
+          "count": 10,
+          "comp_count": 10,
+          "friendlies_excluded": 0,
+          "wins": 7,
+          "draws": 1,
+          "losses": 2,
+          "ot_wins": 0,
+          "ot_losses": 0,
+          "weighted_win_rate": 0.8024,
+          "weighted_scored": 1.829,
+          "weighted_conceded": 0.8,
+          "avg_scored": 2.2,
+          "avg_conceded": 1.0,
+          "goal_diff": 12,
+          "clean_sheet_rate": 0.2,
+          "btts_rate": 0.6,
+          "over25_rate": 0.5,
+          "momentum": 0.9,
+          "retirement_flag": false,
+          "days_since_last": 2.0,
+          "matches_7d": 2,
+          "matches_14d": 3,
+          "fatigue_penalty": 0.05,
+          "by_comp_type": {
+            "league": {
+              "n": 7,
+              "w": 6,
+              "d": 0,
+              "l": 1,
+              "gf": 18,
+              "ga": 7,
+              "form": [
+                "W",
+                "W",
+                "W",
+                "L",
+                "W",
+                "W",
+                "W"
+              ]
+            },
+            "domestic_cup": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            },
+            "local_cup": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            },
+            "international_cup": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            },
+            "friendly": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            },
+            "national_official": {
+              "n": 3,
+              "w": 1,
+              "d": 1,
+              "l": 1,
+              "gf": 4,
+              "ga": 3,
+              "form": [
+                "L",
+                "W",
+                "D"
+              ]
+            }
+          }
+        },
+        "standings": {
+          "home": {
+            "rank": 6,
+            "name": "Spain W",
+            "team_id": "6HSNrXx5",
+            "played": 5,
+            "wins": 1,
+            "wins_reg": 0,
+            "wins_ot": 0,
+            "draws": 0,
+            "losses": 4,
+            "losses_reg": 4,
+            "losses_ot": 0,
+            "gf": 6,
+            "ga": 19,
+            "gf_pg": 1.2,
+            "ga_pg": 3.8,
+            "points": 2,
+            "ppg": 0.4,
+            "total_teams": 9,
+            "rank_pct": 0.375
+          },
+          "away": {
+            "rank": 1,
+            "name": "Belgium W",
+            "team_id": "fwuWDBtB",
+            "played": 5,
+            "wins": 5,
+            "wins_reg": 5,
+            "wins_ot": 0,
+            "draws": 0,
+            "losses": 0,
+            "losses_reg": 0,
+            "losses_ot": 0,
+            "gf": 8,
+            "ga": 2,
+            "gf_pg": 1.6,
+            "ga_pg": 0.4,
+            "points": 15,
+            "ppg": 3.0,
+            "total_teams": 9,
+            "rank_pct": 1.0
+          }
+        },
+        "fatigue": {
+          "home_days_rest": 1.8,
+          "away_days_rest": 2.0,
+          "home_matches_7d": 4,
+          "away_matches_7d": 4,
+          "home_penalty": 0.12,
+          "away_penalty": 0.12
+        },
+        "over_under": "Under 4.5",
+        "over_under_prob": 78.2,
+        "btts": null,
+        "btts_prob": null,
+        "fair_odds": {
+          "home": 5.56,
+          "draw": 5.0,
+          "away": 1.61
+        }
+      },
+      "h2h": {
+        "total": 10,
+        "homeWins": 4,
+        "awayWins": 4,
+        "lastDate": "17.12.2026",
+        "lastScore": "1-2",
+        "effectiveTotal": 6.0,
+        "homeWinsEff": 2.0,
+        "awayWinsEff": 2.5,
+        "allStale": false,
+        "meetings": [
+          {
+            "date": "2026-12-17",
+            "home": "Spain W",
+            "away": "Belgium W",
+            "score": "1-2",
+            "winner": "Belgium W"
+          },
+          {
+            "date": "2026-08-18",
+            "home": "Spain W",
+            "away": "Belgium W",
+            "score": "1-1",
+            "winner": "draw"
+          },
+          {
+            "date": "2026-02-08",
+            "home": "Spain W",
+            "away": "Belgium W",
+            "score": "1-0",
+            "winner": "Spain W"
+          },
+          {
+            "date": "2026-02-05",
+            "home": "Spain W",
+            "away": "Belgium W",
+            "score": "3-5",
+            "winner": "Belgium W"
+          },
+          {
+            "date": "2025-08-17",
+            "home": "Spain W",
+            "away": "Belgium W",
+            "score": "1-0",
+            "winner": "Spain W"
+          },
+          {
+            "date": "2025-08-10",
+            "home": "Belgium W",
+            "away": "Spain W",
+            "score": "2-2",
+            "winner": "draw"
+          },
+          {
+            "date": "2025-06-18",
+            "home": "Belgium W",
+            "away": "Spain W",
+            "score": "0-1",
+            "winner": "Spain W"
+          },
+          {
+            "date": "2025-06-17",
+            "home": "Belgium W",
+            "away": "Spain W",
+            "score": "6-0",
+            "winner": "Belgium W"
+          },
+          {
+            "date": "2024-08-05",
+            "home": "Belgium W",
+            "away": "Spain W",
+            "score": "2-0",
+            "winner": "Belgium W"
+          },
+          {
+            "date": "2024-02-09",
+            "home": "Spain W",
+            "away": "Belgium W",
+            "score": "5-3",
+            "winner": "Spain W"
+          }
+        ],
+        "last": {
+          "date": "2026-12-17",
+          "score": "1-2",
+          "winner": "Belgium W",
+          "home": "Spain W",
+          "away": "Belgium W"
+        },
+        "edge": {
+          "team": "even",
+          "wins": 4,
+          "draws": 2,
+          "losses": 4,
+          "record": "4-2-4",
+          "even": true
+        },
+        "line": "H2H: Spain W 4-2-4 (even) (last: 2026-12-17 Spain W 1-2 Belgium W)"
+      },
+      "form": {
+        "home": [
+          "L",
+          "L",
+          "L",
+          "L",
+          "W",
+          "W",
+          "L",
+          "L",
+          "W",
+          "D"
+        ],
+        "away": [
+          "W",
+          "W",
+          "W",
+          "W",
+          "W",
+          "W",
+          "L",
+          "D",
+          "W",
+          "W"
+        ],
+        "homeAtHome": [
+          "L",
+          "L",
+          "L",
+          "L",
+          "W",
+          "L",
+          "D",
+          "W",
+          "W",
+          "W"
+        ],
+        "awayAtAway": [
+          "W",
+          "W",
+          "W",
+          "L",
+          "W",
+          "D",
+          "L",
+          "W",
+          "W",
+          "W"
+        ],
+        "homeDated": [
+          {
+            "date": "20.12.2026",
+            "result": "L",
+            "score": "0-4",
+            "event": "FIH Pro League Women",
+            "opponent": "Netherlands W",
+            "at_home": true,
+            "comp_type": "league"
+          },
+          {
+            "date": "19.12.2026",
+            "result": "L",
+            "score": "4-7",
+            "event": "FIH Pro League Women",
+            "opponent": "Germany W",
+            "at_home": true,
+            "comp_type": "league"
+          },
+          {
+            "date": "17.12.2026",
+            "result": "L",
+            "score": "1-2",
+            "event": "FIH Pro League Women",
+            "opponent": "Belgium W",
+            "at_home": true,
+            "comp_type": "league"
+          },
+          {
+            "date": "16.12.2026",
+            "result": "L",
+            "score": "0-5",
+            "event": "FIH Pro League Women",
+            "opponent": "Netherlands W",
+            "at_home": true,
+            "comp_type": "league"
+          },
+          {
+            "date": "14.12.2026",
+            "result": "W",
+            "score": "2-1",
+            "event": "FIH Pro League Women",
+            "opponent": "Germany W",
+            "at_home": true,
+            "comp_type": "league"
+          },
+          {
+            "date": "27.08.2026",
+            "result": "W",
+            "score": "1-2",
+            "event": "World Cup Women",
+            "opponent": "China W",
+            "at_home": false,
+            "comp_type": "national_official"
+          },
+          {
+            "date": "24.08.2026",
+            "result": "L",
+            "score": "1-4",
+            "event": "World Cup Women",
+            "opponent": "Germany W",
+            "at_home": true,
+            "comp_type": "national_official"
+          },
+          {
+            "date": "22.08.2026",
+            "result": "L",
+            "score": "3-0",
+            "event": "World Cup Women",
+            "opponent": "Argentina W",
+            "at_home": false,
+            "comp_type": "national_official"
+          },
+          {
+            "date": "20.08.2026",
+            "result": "W",
+            "score": "0-3",
+            "event": "World Cup Women",
+            "opponent": "New Zealand W",
+            "at_home": false,
+            "comp_type": "national_official"
+          },
+          {
+            "date": "18.08.2026",
+            "result": "D",
+            "score": "1-1",
+            "event": "World Cup Women",
+            "opponent": "Belgium W",
+            "at_home": true,
+            "comp_type": "national_official"
+          }
+        ],
+        "awayDated": [
+          {
+            "date": "20.12.2026",
+            "result": "W",
+            "score": "0-1",
+            "event": "FIH Pro League Women",
+            "opponent": "Germany W",
+            "at_home": false,
+            "comp_type": "league"
+          },
+          {
+            "date": "19.12.2026",
+            "result": "W",
+            "score": "1-0",
+            "event": "FIH Pro League Women",
+            "opponent": "Netherlands W",
+            "at_home": true,
+            "comp_type": "league"
+          },
+          {
+            "date": "17.12.2026",
+            "result": "W",
+            "score": "1-2",
+            "event": "FIH Pro League Women",
+            "opponent": "Spain W",
+            "at_home": false,
+            "comp_type": "league"
+          },
+          {
+            "date": "16.12.2026",
+            "result": "W",
+            "score": "3-1",
+            "event": "FIH Pro League Women",
+            "opponent": "Germany W",
+            "at_home": true,
+            "comp_type": "league"
+          },
+          {
+            "date": "14.12.2026",
+            "result": "W",
+            "score": "0-1",
+            "event": "FIH Pro League Women",
+            "opponent": "Netherlands W",
+            "at_home": false,
+            "comp_type": "league"
+          },
+          {
+            "date": "29.08.2026",
+            "result": "W",
+            "score": "1-0",
+            "event": "World Cup Women",
+            "opponent": "Australia W",
+            "at_home": true,
+            "comp_type": "national_official"
+          },
+          {
+            "date": "27.08.2026",
+            "result": "L",
+            "score": "1-0",
+            "event": "World Cup Women",
+            "opponent": "Netherlands W",
+            "at_home": false,
+            "comp_type": "national_official"
+          },
+          {
+            "date": "24.08.2026",
+            "result": "D",
+            "score": "0-0",
+            "event": "World Cup Women",
+            "opponent": "Argentina W",
+            "at_home": true,
+            "comp_type": "national_official"
+          },
+          {
+            "date": "22.08.2026",
+            "result": "W",
+            "score": "1-3",
+            "event": "World Cup Women",
+            "opponent": "Germany W",
+            "at_home": false,
+            "comp_type": "national_official"
+          },
+          {
+            "date": "20.08.2026",
+            "result": "W",
+            "score": "2-1",
+            "event": "World Cup Women",
+            "opponent": "Ireland W",
+            "at_home": true,
+            "comp_type": "national_official"
+          }
+        ],
+        "surface": null,
+        "homeSurface": [],
+        "awaySurface": [],
+        "surfaceIsProxy": null,
+        "source": "livesport_feed",
+        "homeSeason": [
+          "L",
+          "L",
+          "L",
+          "L",
+          "W"
+        ],
+        "awaySeason": [
+          "W",
+          "W",
+          "W",
+          "W",
+          "W"
+        ],
+        "homeAtHomeSeason": [
+          "L",
+          "L",
+          "L",
+          "L",
+          "W"
+        ],
+        "awayAtAwaySeason": [
+          "W",
+          "W",
+          "W"
+        ],
+        "homeSeasonMatches": 5,
+        "awaySeasonMatches": 5,
+        "homeSeasonStart": "2026-12-14",
+        "awaySeasonStart": "2026-12-14",
+        "homeClean": [
+          "L",
+          "L",
+          "L",
+          "L",
+          "W",
+          "W",
+          "L",
+          "L",
+          "W",
+          "D"
+        ],
+        "awayClean": [
+          "W",
+          "W",
+          "W",
+          "W",
+          "W",
+          "W",
+          "L",
+          "D",
+          "W",
+          "W"
+        ],
+        "homeAtHomeClean": [
+          "L",
+          "L",
+          "L",
+          "L",
+          "W",
+          "L",
+          "D",
+          "W",
+          "W",
+          "W"
+        ],
+        "awayAtAwayClean": [
+          "W",
+          "W",
+          "W",
+          "L",
+          "W",
+          "D",
+          "L",
+          "W",
+          "W",
+          "W"
+        ],
+        "homeCup": [
+          "W",
+          "L",
+          "L",
+          "W",
+          "D"
+        ],
+        "awayCup": [
+          "W",
+          "L",
+          "D",
+          "W",
+          "W"
+        ],
+        "homeCupCompetitions": [
+          "World Cup Women"
+        ],
+        "awayCupCompetitions": [
+          "World Cup Women"
+        ],
+        "homeCompetitions": [
+          "FIH Pro League Women",
+          "World Cup Women"
+        ],
+        "awayCompetitions": [
+          "FIH Pro League Women",
+          "World Cup Women"
+        ],
+        "friendliesExcluded": 0
+      },
+      "category": "reprezentacje",
+      "nationalFriendly": false,
+      "seasonMatchCount": 5,
+      "earlySeason": false,
+      "seasonFormConflict": false,
+      "staleModel": false,
+      "marketGapPp": null,
+      "predictionGradeRaw": null,
+      "sofascore": {
+        "found": null,
+        "votes": null,
+        "homeProb": null,
+        "awayProb": null,
+        "url": null,
+        "orientation": null,
+        "unavailable": null,
+        "skipReason": null
+      },
+      "odds": {
+        "home": null,
+        "draw": null,
+        "away": null,
+        "source": null,
+        "bookmaker": null,
+        "note": "brak_kursow|sofascore_zle_dopasowanie",
+        "forebet": {
+          "home": null,
+          "draw": null,
+          "away": null
+        }
+      },
+      "ai": {
+        "prediction": null,
+        "confidence": null,
+        "recommendation": null,
+        "reasoning": null
+      },
+      "scoring": {
+        "pick": "2",
+        "prob": 59.1,
+        "ev": null,
+        "edge": null,
+        "sources": 3,
+        "components": {
+          "forebet": 0.62,
+          "h2h": 0.417,
+          "form": 0.75
+        }
+      },
+      "predictionGrade": "F",
+      "dataQuality": {
+        "sources_available": 2,
+        "quality_score": 0.55,
+        "h2h_available": true,
+        "h2h_neutral": false,
+        "forebet_available": true,
+        "sofascore_available": false,
+        "gemini_available": false,
+        "odds_available": false,
+        "form_available": true,
+        "h2h_count": 6,
+        "consensus_strength": "none",
+        "market_model_gap": null,
+        "skip_reason": "no_odds"
+      },
+      "sidesReversed": false,
+      "oddsOrientationUnknown": false
+    },
+    {
+      "homeTeam": "Spain",
+      "awayTeam": "Belgium",
+      "time": "16:30",
+      "kickoffUtc": "2026-12-22T15:30:00Z",
+      "kickoffSource": "livesport",
+      "league": "FIH Pro League",
+      "country": "World",
+      "source": "pickly_engine",
+      "matchUrl": "https://www.livesport.com/pl/mecz/46PxsN1d/",
+      "forebetUrl": null,
+      "qualifies": false,
+      "channelQualifies": false,
+      "emailQualifies": false,
+      "skipReasons": [
+        "brak_kursow"
+      ],
+      "forebet": {
+        "prediction": "2",
+        "probability": 49.0,
+        "homeProb": 30,
+        "drawProb": 21,
+        "awayProb": 49,
+        "exactScore": "1-2",
+        "avgGoals": 4.06,
+        "overUnder": "Under 4.5",
+        "btts": null,
+        "favorite": "away",
+        "gap": 19,
+        "engine": "pickly_v1"
+      },
+      "picklyEngine": {
+        "version": "pickly_v1",
+        "model": "poisson_dixon_coles",
+        "competition_type": "league",
+        "uncertainty_factor": 1.0,
+        "signals_used": [
+          "form10",
+          "h2h",
+          "standings",
+          "stat_model"
+        ],
+        "sub_models": {
+          "stat_model": {
+            "home": 36.0,
+            "draw": 20.9,
+            "away": 43.1
+          },
+          "form10": {
+            "home": 25.3,
+            "draw": 20.9,
+            "away": 53.8
+          },
+          "standings": {
+            "home": 22.9,
+            "draw": 20.9,
+            "away": 56.2
+          },
+          "h2h": {
+            "home": 28.9,
+            "draw": 18.9,
+            "away": 52.3
+          }
+        },
+        "steam_pct": null,
+        "elo": {},
+        "h2h_effective_n": 4.9,
+        "home_10": {
+          "count": 10,
+          "comp_count": 10,
+          "friendlies_excluded": 0,
+          "wins": 5,
+          "draws": 1,
+          "losses": 4,
+          "ot_wins": 0,
+          "ot_losses": 0,
+          "weighted_win_rate": 0.4577,
+          "weighted_scored": 2.033,
+          "weighted_conceded": 2.081,
+          "avg_scored": 2.0,
+          "avg_conceded": 1.8,
+          "goal_diff": 2,
+          "clean_sheet_rate": 0.0,
+          "btts_rate": 0.9,
+          "over25_rate": 0.8,
+          "momentum": -0.3,
+          "retirement_flag": false,
+          "days_since_last": 1.8,
+          "matches_7d": 4,
+          "matches_14d": 5,
+          "fatigue_penalty": 0.12,
+          "by_comp_type": {
+            "league": {
+              "n": 5,
+              "w": 2,
+              "d": 0,
+              "l": 3,
+              "gf": 10,
+              "ga": 11,
+              "form": [
+                "L",
+                "W",
+                "L",
+                "W",
+                "L"
+              ]
+            },
+            "domestic_cup": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            },
+            "local_cup": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            },
+            "international_cup": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            },
+            "friendly": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            },
+            "national_official": {
+              "n": 5,
+              "w": 3,
+              "d": 1,
+              "l": 1,
+              "gf": 10,
+              "ga": 7,
+              "form": [
+                "L",
+                "W",
+                "D",
+                "W",
+                "W"
+              ]
+            }
+          }
+        },
+        "away_10": {
+          "count": 10,
+          "comp_count": 10,
+          "friendlies_excluded": 0,
+          "wins": 6,
+          "draws": 2,
+          "losses": 2,
+          "ot_wins": 0,
+          "ot_losses": 0,
+          "weighted_win_rate": 0.7808,
+          "weighted_scored": 2.227,
+          "weighted_conceded": 1.693,
+          "avg_scored": 2.2,
+          "avg_conceded": 1.8,
+          "goal_diff": 4,
+          "clean_sheet_rate": 0.1,
+          "btts_rate": 0.8,
+          "over25_rate": 0.6,
+          "momentum": 0.9,
+          "retirement_flag": false,
+          "days_since_last": 2.0,
+          "matches_7d": 4,
+          "matches_14d": 5,
+          "fatigue_penalty": 0.12,
+          "by_comp_type": {
+            "league": {
+              "n": 5,
+              "w": 4,
+              "d": 0,
+              "l": 1,
+              "gf": 11,
+              "ga": 9,
+              "form": [
+                "W",
+                "W",
+                "W",
+                "L",
+                "W"
+              ]
+            },
+            "domestic_cup": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            },
+            "local_cup": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            },
+            "international_cup": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            },
+            "friendly": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            },
+            "national_official": {
+              "n": 5,
+              "w": 2,
+              "d": 2,
+              "l": 1,
+              "gf": 11,
+              "ga": 9,
+              "form": [
+                "W",
+                "D",
+                "D",
+                "W",
+                "L"
+              ]
+            }
+          }
+        },
+        "home_venue_10": {
+          "count": 10,
+          "comp_count": 10,
+          "friendlies_excluded": 0,
+          "wins": 3,
+          "draws": 1,
+          "losses": 6,
+          "ot_wins": 0,
+          "ot_losses": 0,
+          "weighted_win_rate": 0.361,
+          "weighted_scored": 1.951,
+          "weighted_conceded": 2.187,
+          "avg_scored": 1.8,
+          "avg_conceded": 2.0,
+          "goal_diff": -2,
+          "clean_sheet_rate": 0.0,
+          "btts_rate": 0.8,
+          "over25_rate": 0.7,
+          "momentum": -0.3,
+          "retirement_flag": false,
+          "days_since_last": 1.8,
+          "matches_7d": 4,
+          "matches_14d": 5,
+          "fatigue_penalty": 0.12,
+          "by_comp_type": {
+            "league": {
+              "n": 6,
+              "w": 2,
+              "d": 0,
+              "l": 4,
+              "gf": 14,
+              "ga": 16,
+              "form": [
+                "L",
+                "W",
+                "L",
+                "W",
+                "L",
+                "L"
+              ]
+            },
+            "domestic_cup": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            },
+            "local_cup": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            },
+            "international_cup": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            },
+            "friendly": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            },
+            "national_official": {
+              "n": 4,
+              "w": 1,
+              "d": 1,
+              "l": 2,
+              "gf": 4,
+              "ga": 4,
+              "form": [
+                "L",
+                "D",
+                "L",
+                "W"
+              ]
+            }
+          }
+        },
+        "away_venue_10": {
+          "count": 10,
+          "comp_count": 10,
+          "friendlies_excluded": 0,
+          "wins": 7,
+          "draws": 2,
+          "losses": 1,
+          "ot_wins": 0,
+          "ot_losses": 0,
+          "weighted_win_rate": 0.8778,
+          "weighted_scored": 2.501,
+          "weighted_conceded": 1.268,
+          "avg_scored": 2.5,
+          "avg_conceded": 1.4,
+          "goal_diff": 11,
+          "clean_sheet_rate": 0.1,
+          "btts_rate": 0.8,
+          "over25_rate": 0.6,
+          "momentum": 1.0,
+          "retirement_flag": false,
+          "days_since_last": 2.0,
+          "matches_7d": 2,
+          "matches_14d": 3,
+          "fatigue_penalty": 0.05,
+          "by_comp_type": {
+            "league": {
+              "n": 6,
+              "w": 6,
+              "d": 0,
+              "l": 0,
+              "gf": 19,
+              "ga": 8,
+              "form": [
+                "W",
+                "W",
+                "W",
+                "W",
+                "W",
+                "W"
+              ]
+            },
+            "domestic_cup": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            },
+            "local_cup": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            },
+            "international_cup": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            },
+            "friendly": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            },
+            "national_official": {
+              "n": 4,
+              "w": 1,
+              "d": 2,
+              "l": 1,
+              "gf": 6,
+              "ga": 6,
+              "form": [
+                "W",
+                "D",
+                "D",
+                "L"
+              ]
+            }
+          }
+        },
+        "standings": {
+          "home": {
+            "rank": 5,
+            "name": "Spain",
+            "team_id": "bVHRrnee",
+            "played": 5,
+            "wins": 2,
+            "wins_reg": 2,
+            "wins_ot": 0,
+            "draws": 0,
+            "losses": 3,
+            "losses_reg": 3,
+            "losses_ot": 0,
+            "gf": 10,
+            "ga": 11,
+            "gf_pg": 2.0,
+            "ga_pg": 2.2,
+            "points": 6,
+            "ppg": 1.2,
+            "total_teams": 9,
+            "rank_pct": 0.5
+          },
+          "away": {
+            "rank": 1,
+            "name": "Belgium",
+            "team_id": "AF043gCS",
+            "played": 5,
+            "wins": 4,
+            "wins_reg": 4,
+            "wins_ot": 0,
+            "draws": 0,
+            "losses": 1,
+            "losses_reg": 1,
+            "losses_ot": 0,
+            "gf": 11,
+            "ga": 9,
+            "gf_pg": 2.2,
+            "ga_pg": 1.8,
+            "points": 12,
+            "ppg": 2.4,
+            "total_teams": 9,
+            "rank_pct": 1.0
+          }
+        },
+        "fatigue": {
+          "home_days_rest": 1.8,
+          "away_days_rest": 2.0,
+          "home_matches_7d": 4,
+          "away_matches_7d": 4,
+          "home_penalty": 0.12,
+          "away_penalty": 0.12
+        },
+        "over_under": "Under 4.5",
+        "over_under_prob": 61.6,
+        "btts": null,
+        "btts_prob": null,
+        "fair_odds": {
+          "home": 3.33,
+          "draw": 4.76,
+          "away": 2.04
+        }
+      },
+      "h2h": {
+        "total": 10,
+        "homeWins": 4,
+        "awayWins": 5,
+        "lastDate": "17.12.2026",
+        "lastScore": "1-2",
+        "effectiveTotal": 6.5,
+        "homeWinsEff": 2.0,
+        "awayWinsEff": 3.5,
+        "allStale": false,
+        "meetings": [
+          {
+            "date": "2026-12-17",
+            "home": "Spain",
+            "away": "Belgium",
+            "score": "1-2",
+            "winner": "Belgium"
+          },
+          {
+            "date": "2026-08-23",
+            "home": "Spain",
+            "away": "Belgium",
+            "score": "1-1",
+            "winner": "draw"
+          },
+          {
+            "date": "2026-06-21",
+            "home": "Belgium",
+            "away": "Spain",
+            "score": "3-2",
+            "winner": "Belgium"
+          },
+          {
+            "date": "2026-06-16",
+            "home": "Belgium",
+            "away": "Spain",
+            "score": "3-1",
+            "winner": "Belgium"
+          },
+          {
+            "date": "2026-01-08",
+            "home": "Belgium",
+            "away": "Spain",
+            "score": "5-6",
+            "winner": "Spain"
+          },
+          {
+            "date": "2025-08-12",
+            "home": "Spain",
+            "away": "Belgium",
+            "score": "2-1",
+            "winner": "Spain"
+          },
+          {
+            "date": "2025-06-18",
+            "home": "Belgium",
+            "away": "Spain",
+            "score": "6-3",
+            "winner": "Belgium"
+          },
+          {
+            "date": "2025-06-17",
+            "home": "Belgium",
+            "away": "Spain",
+            "score": "1-2",
+            "winner": "Spain"
+          },
+          {
+            "date": "2024-08-04",
+            "home": "Belgium",
+            "away": "Spain",
+            "score": "2-3",
+            "winner": "Spain"
+          },
+          {
+            "date": "2024-06-01",
+            "home": "Belgium",
+            "away": "Spain",
+            "score": "4-1",
+            "winner": "Belgium"
+          }
+        ],
+        "last": {
+          "date": "2026-12-17",
+          "score": "1-2",
+          "winner": "Belgium",
+          "home": "Spain",
+          "away": "Belgium"
+        },
+        "edge": {
+          "team": "Belgium",
+          "wins": 4,
+          "draws": 1,
+          "losses": 5,
+          "record": "4-1-5",
+          "even": false
+        },
+        "line": "H2H: Belgium 5-1-4 (last: 2026-12-17 Spain 1-2 Belgium)"
+      },
+      "form": {
+        "home": [
+          "L",
+          "W",
+          "L",
+          "W",
+          "L",
+          "L",
+          "W",
+          "D",
+          "W",
+          "W"
+        ],
+        "away": [
+          "W",
+          "W",
+          "W",
+          "L",
+          "W",
+          "W",
+          "D",
+          "D",
+          "W",
+          "L"
+        ],
+        "homeAtHome": [
+          "L",
+          "W",
+          "L",
+          "W",
+          "L",
+          "L",
+          "D",
+          "L",
+          "W",
+          "L"
+        ],
+        "awayAtAway": [
+          "W",
+          "W",
+          "W",
+          "W",
+          "D",
+          "D",
+          "L",
+          "W",
+          "W",
+          "W"
+        ],
+        "homeDated": [
+          {
+            "date": "20.12.2026",
+            "result": "L",
+            "score": "3-4",
+            "event": "FIH Pro League",
+            "opponent": "Netherlands",
+            "at_home": true,
+            "comp_type": "league"
+          },
+          {
+            "date": "19.12.2026",
+            "result": "W",
+            "score": "2-1",
+            "event": "FIH Pro League",
+            "opponent": "Germany",
+            "at_home": true,
+            "comp_type": "league"
+          },
+          {
+            "date": "17.12.2026",
+            "result": "L",
+            "score": "1-2",
+            "event": "FIH Pro League",
+            "opponent": "Belgium",
+            "at_home": true,
+            "comp_type": "league"
+          },
+          {
+            "date": "16.12.2026",
+            "result": "W",
+            "score": "3-2",
+            "event": "FIH Pro League",
+            "opponent": "Netherlands",
+            "at_home": true,
+            "comp_type": "league"
+          },
+          {
+            "date": "14.12.2026",
+            "result": "L",
+            "score": "1-2",
+            "event": "FIH Pro League",
+            "opponent": "Germany",
+            "at_home": true,
+            "comp_type": "league"
+          },
+          {
+            "date": "30.08.2026",
+            "result": "L",
+            "score": "0-1",
+            "event": "World Cup",
+            "opponent": "Germany",
+            "at_home": true,
+            "comp_type": "national_official"
+          },
+          {
+            "date": "28.08.2026",
+            "result": "W",
+            "score": "3-4",
+            "event": "World Cup",
+            "opponent": "Netherlands",
+            "at_home": false,
+            "comp_type": "national_official"
+          },
+          {
+            "date": "23.08.2026",
+            "result": "D",
+            "score": "1-1",
+            "event": "World Cup",
+            "opponent": "Belgium",
+            "at_home": true,
+            "comp_type": "national_official"
+          },
+          {
+            "date": "21.08.2026",
+            "result": "W",
+            "score": "1-2",
+            "event": "World Cup",
+            "opponent": "Germany",
+            "at_home": false,
+            "comp_type": "national_official"
+          },
+          {
+            "date": "20.08.2026",
+            "result": "W",
+            "score": "1-3",
+            "event": "World Cup",
+            "opponent": "Ireland",
+            "at_home": false,
+            "comp_type": "national_official"
+          }
+        ],
+        "awayDated": [
+          {
+            "date": "20.12.2026",
+            "result": "W",
+            "score": "0-2",
+            "event": "FIH Pro League",
+            "opponent": "Germany",
+            "at_home": false,
+            "comp_type": "league"
+          },
+          {
+            "date": "19.12.2026",
+            "result": "W",
+            "score": "3-2",
+            "event": "FIH Pro League",
+            "opponent": "Netherlands",
+            "at_home": true,
+            "comp_type": "league"
+          },
+          {
+            "date": "17.12.2026",
+            "result": "W",
+            "score": "1-2",
+            "event": "FIH Pro League",
+            "opponent": "Spain",
+            "at_home": false,
+            "comp_type": "league"
+          },
+          {
+            "date": "16.12.2026",
+            "result": "L",
+            "score": "1-4",
+            "event": "FIH Pro League",
+            "opponent": "Germany",
+            "at_home": true,
+            "comp_type": "league"
+          },
+          {
+            "date": "14.12.2026",
+            "result": "W",
+            "score": "2-3",
+            "event": "FIH Pro League",
+            "opponent": "Netherlands",
+            "at_home": false,
+            "comp_type": "league"
+          },
+          {
+            "date": "28.08.2026",
+            "result": "W",
+            "score": "3-4",
+            "event": "World Cup",
+            "opponent": "India",
+            "at_home": false,
+            "comp_type": "national_official"
+          },
+          {
+            "date": "23.08.2026",
+            "result": "D",
+            "score": "1-1",
+            "event": "World Cup",
+            "opponent": "Spain",
+            "at_home": false,
+            "comp_type": "national_official"
+          },
+          {
+            "date": "21.08.2026",
+            "result": "D",
+            "score": "1-1",
+            "event": "World Cup",
+            "opponent": "Australia",
+            "at_home": false,
+            "comp_type": "national_official"
+          },
+          {
+            "date": "19.08.2026",
+            "result": "W",
+            "score": "5-3",
+            "event": "World Cup",
+            "opponent": "Malaysia",
+            "at_home": true,
+            "comp_type": "national_official"
+          },
+          {
+            "date": "17.08.2026",
+            "result": "L",
+            "score": "1-0",
+            "event": "World Cup",
+            "opponent": "Germany",
+            "at_home": false,
+            "comp_type": "national_official"
+          }
+        ],
+        "surface": null,
+        "homeSurface": [],
+        "awaySurface": [],
+        "surfaceIsProxy": null,
+        "source": "livesport_feed",
+        "homeSeason": [
+          "L",
+          "W",
+          "L",
+          "W",
+          "L"
+        ],
+        "awaySeason": [
+          "W",
+          "W",
+          "W",
+          "L",
+          "W"
+        ],
+        "homeAtHomeSeason": [
+          "L",
+          "W",
+          "L",
+          "W",
+          "L"
+        ],
+        "awayAtAwaySeason": [
+          "W",
+          "W",
+          "W"
+        ],
+        "homeSeasonMatches": 5,
+        "awaySeasonMatches": 5,
+        "homeSeasonStart": "2026-12-14",
+        "awaySeasonStart": "2026-12-14",
+        "homeClean": [
+          "L",
+          "W",
+          "L",
+          "W",
+          "L",
+          "L",
+          "W",
+          "D",
+          "W",
+          "W"
+        ],
+        "awayClean": [
+          "W",
+          "W",
+          "W",
+          "L",
+          "W",
+          "W",
+          "D",
+          "D",
+          "W",
+          "L"
+        ],
+        "homeAtHomeClean": [
+          "L",
+          "W",
+          "L",
+          "W",
+          "L",
+          "L",
+          "D",
+          "L",
+          "W",
+          "L"
+        ],
+        "awayAtAwayClean": [
+          "W",
+          "W",
+          "W",
+          "W",
+          "D",
+          "D",
+          "L",
+          "W",
+          "W",
+          "W"
+        ],
+        "homeCup": [
+          "L",
+          "W",
+          "D",
+          "W",
+          "W"
+        ],
+        "awayCup": [
+          "W",
+          "D",
+          "D",
+          "W",
+          "L"
+        ],
+        "homeCupCompetitions": [
+          "World Cup"
+        ],
+        "awayCupCompetitions": [
+          "World Cup"
+        ],
+        "homeCompetitions": [
+          "FIH Pro League",
+          "World Cup"
+        ],
+        "awayCompetitions": [
+          "FIH Pro League",
+          "World Cup"
+        ],
+        "friendliesExcluded": 0
+      },
+      "category": "reprezentacje",
+      "nationalFriendly": false,
+      "seasonMatchCount": 5,
+      "earlySeason": false,
+      "seasonFormConflict": false,
+      "staleModel": false,
+      "marketGapPp": null,
+      "predictionGradeRaw": null,
+      "sofascore": {
+        "found": null,
+        "votes": null,
+        "homeProb": null,
+        "awayProb": null,
+        "url": null,
+        "orientation": null,
+        "unavailable": null,
+        "skipReason": null
+      },
+      "odds": {
+        "home": null,
+        "draw": null,
+        "away": null,
+        "source": null,
+        "bookmaker": null,
+        "note": "brak_kursow|sofascore_zle_dopasowanie",
+        "forebet": {
+          "home": null,
+          "draw": null,
+          "away": null
+        }
+      },
+      "ai": {
+        "prediction": null,
+        "confidence": null,
+        "recommendation": null,
+        "reasoning": null
+      },
+      "scoring": {
+        "pick": "2",
+        "prob": 52.3,
+        "ev": null,
+        "edge": null,
+        "sources": 3,
+        "components": {
+          "forebet": 0.49,
+          "h2h": 0.538,
+          "form": 0.567
+        }
+      },
+      "predictionGrade": "F",
+      "dataQuality": {
+        "sources_available": 2,
+        "quality_score": 0.55,
+        "h2h_available": true,
+        "h2h_neutral": false,
+        "forebet_available": true,
+        "sofascore_available": false,
+        "gemini_available": false,
+        "odds_available": false,
+        "form_available": true,
+        "h2h_count": 6,
+        "consensus_strength": "none",
+        "market_model_gap": null,
+        "skip_reason": "no_odds"
+      },
+      "sidesReversed": false,
+      "oddsOrientationUnknown": false
+    }
+  ]
+}

@@ -1,0 +1,1030 @@
+{
+  "date": "2026-12-22",
+  "sport": "floorball",
+  "source": "pickly_engine",
+  "engine": "pickly_v1",
+  "generatedAt": "2026-12-22T09:43:48.577580+00:00",
+  "matches": [
+    {
+      "homeTeam": "Chodov",
+      "awayTeam": "Hattrick Brno",
+      "time": "19:00",
+      "kickoffUtc": "2026-12-22T18:00:00Z",
+      "kickoffSource": "pinnacle",
+      "league": "Livesport Superliga",
+      "country": "Czech Republic",
+      "source": "pickly_engine",
+      "matchUrl": "https://www.livesport.com/pl/mecz/IomSLiIi/",
+      "forebetUrl": null,
+      "qualifies": false,
+      "channelQualifies": false,
+      "emailQualifies": false,
+      "skipReasons": [
+        "kurs_ponizej_progu"
+      ],
+      "forebet": {
+        "prediction": "1",
+        "probability": 67.0,
+        "homeProb": 67,
+        "drawProb": 11,
+        "awayProb": 22,
+        "exactScore": "6-5",
+        "avgGoals": 12.07,
+        "overUnder": "Over 9.5",
+        "btts": null,
+        "favorite": "home",
+        "gap": 45,
+        "engine": "pickly_v1"
+      },
+      "picklyEngine": {
+        "version": "pickly_v1",
+        "model": "poisson_dixon_coles",
+        "competition_type": "league",
+        "uncertainty_factor": 1.0,
+        "signals_used": [
+          "form10",
+          "h2h",
+          "market",
+          "standings",
+          "stat_model"
+        ],
+        "sub_models": {
+          "stat_model": {
+            "home": 65.5,
+            "draw": 10.1,
+            "away": 24.4
+          },
+          "market": {
+            "home": 72.9,
+            "draw": 12.5,
+            "away": 14.6
+          },
+          "form10": {
+            "home": 44.0,
+            "draw": 10.1,
+            "away": 46.0
+          },
+          "standings": {
+            "home": 61.3,
+            "draw": 10.1,
+            "away": 28.6
+          },
+          "h2h": {
+            "home": 74.3,
+            "draw": 8.6,
+            "away": 17.1
+          }
+        },
+        "steam_pct": null,
+        "elo": {},
+        "h2h_effective_n": 2.67,
+        "home_10": {
+          "count": 10,
+          "comp_count": 10,
+          "friendlies_excluded": 0,
+          "wins": 2,
+          "draws": 0,
+          "losses": 8,
+          "ot_wins": 0,
+          "ot_losses": 3,
+          "weighted_win_rate": 0.1863,
+          "weighted_scored": 5.469,
+          "weighted_conceded": 6.311,
+          "avg_scored": 5.3,
+          "avg_conceded": 6.2,
+          "goal_diff": -9,
+          "clean_sheet_rate": 0.0,
+          "btts_rate": 1.0,
+          "over25_rate": 1.0,
+          "momentum": -0.6,
+          "retirement_flag": false,
+          "days_since_last": 3.1,
+          "matches_7d": 1,
+          "matches_14d": 1,
+          "fatigue_penalty": 0.0,
+          "by_comp_type": {
+            "league": {
+              "n": 9,
+              "w": 2,
+              "d": 0,
+              "l": 7,
+              "gf": 50,
+              "ga": 57,
+              "form": [
+                "L",
+                "L",
+                "W",
+                "L",
+                "L",
+                "L",
+                "L",
+                "L",
+                "W"
+              ]
+            },
+            "domestic_cup": {
+              "n": 1,
+              "w": 0,
+              "d": 0,
+              "l": 1,
+              "gf": 3,
+              "ga": 5,
+              "form": [
+                "L"
+              ]
+            },
+            "local_cup": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            },
+            "international_cup": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            },
+            "friendly": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            },
+            "national_official": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            }
+          }
+        },
+        "away_10": {
+          "count": 10,
+          "comp_count": 10,
+          "friendlies_excluded": 0,
+          "wins": 3,
+          "draws": 0,
+          "losses": 7,
+          "ot_wins": 0,
+          "ot_losses": 0,
+          "weighted_win_rate": 0.2882,
+          "weighted_scored": 4.54,
+          "weighted_conceded": 6.094,
+          "avg_scored": 4.5,
+          "avg_conceded": 5.9,
+          "goal_diff": -14,
+          "clean_sheet_rate": 0.0,
+          "btts_rate": 1.0,
+          "over25_rate": 1.0,
+          "momentum": -0.6,
+          "retirement_flag": false,
+          "days_since_last": 2.1,
+          "matches_7d": 2,
+          "matches_14d": 2,
+          "fatigue_penalty": 0.05,
+          "by_comp_type": {
+            "league": {
+              "n": 8,
+              "w": 2,
+              "d": 0,
+              "l": 6,
+              "gf": 36,
+              "ga": 45,
+              "form": [
+                "L",
+                "W",
+                "L",
+                "W",
+                "L",
+                "L",
+                "L",
+                "L"
+              ]
+            },
+            "domestic_cup": {
+              "n": 2,
+              "w": 1,
+              "d": 0,
+              "l": 1,
+              "gf": 9,
+              "ga": 14,
+              "form": [
+                "L",
+                "W"
+              ]
+            },
+            "local_cup": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            },
+            "international_cup": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            },
+            "friendly": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            },
+            "national_official": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            }
+          }
+        },
+        "home_venue_10": {
+          "count": 10,
+          "comp_count": 10,
+          "friendlies_excluded": 0,
+          "wins": 4,
+          "draws": 0,
+          "losses": 6,
+          "ot_wins": 1,
+          "ot_losses": 1,
+          "weighted_win_rate": 0.3913,
+          "weighted_scored": 5.528,
+          "weighted_conceded": 6.569,
+          "avg_scored": 5.5,
+          "avg_conceded": 6.8,
+          "goal_diff": -13,
+          "clean_sheet_rate": 0.0,
+          "btts_rate": 1.0,
+          "over25_rate": 1.0,
+          "momentum": -0.3,
+          "retirement_flag": false,
+          "days_since_last": 3.1,
+          "matches_7d": 1,
+          "matches_14d": 1,
+          "fatigue_penalty": 0.0,
+          "by_comp_type": {
+            "league": {
+              "n": 10,
+              "w": 4,
+              "d": 0,
+              "l": 6,
+              "gf": 55,
+              "ga": 68,
+              "form": [
+                "L",
+                "W",
+                "L",
+                "L",
+                "W",
+                "L",
+                "W",
+                "W",
+                "L",
+                "L"
+              ]
+            },
+            "domestic_cup": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            },
+            "local_cup": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            },
+            "international_cup": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            },
+            "friendly": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            },
+            "national_official": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            }
+          }
+        },
+        "away_venue_10": {
+          "count": 10,
+          "comp_count": 10,
+          "friendlies_excluded": 0,
+          "wins": 3,
+          "draws": 0,
+          "losses": 7,
+          "ot_wins": 0,
+          "ot_losses": 0,
+          "weighted_win_rate": 0.3166,
+          "weighted_scored": 5.077,
+          "weighted_conceded": 5.692,
+          "avg_scored": 5.1,
+          "avg_conceded": 5.9,
+          "goal_diff": -8,
+          "clean_sheet_rate": 0.0,
+          "btts_rate": 1.0,
+          "over25_rate": 1.0,
+          "momentum": -0.6,
+          "retirement_flag": false,
+          "days_since_last": 2.1,
+          "matches_7d": 2,
+          "matches_14d": 2,
+          "fatigue_penalty": 0.05,
+          "by_comp_type": {
+            "league": {
+              "n": 8,
+              "w": 2,
+              "d": 0,
+              "l": 6,
+              "gf": 42,
+              "ga": 45,
+              "form": [
+                "L",
+                "W",
+                "W",
+                "L",
+                "L",
+                "L",
+                "L",
+                "L"
+              ]
+            },
+            "domestic_cup": {
+              "n": 2,
+              "w": 1,
+              "d": 0,
+              "l": 1,
+              "gf": 9,
+              "ga": 14,
+              "form": [
+                "L",
+                "W"
+              ]
+            },
+            "local_cup": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            },
+            "international_cup": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            },
+            "friendly": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            },
+            "national_official": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            }
+          }
+        },
+        "standings": {
+          "home": {
+            "rank": 9,
+            "name": "Chodov",
+            "team_id": "UPTtizKG",
+            "played": 14,
+            "wins": 6,
+            "wins_reg": 5,
+            "wins_ot": 1,
+            "draws": 0,
+            "losses": 8,
+            "losses_reg": 5,
+            "losses_ot": 2,
+            "gf": 82,
+            "ga": 87,
+            "gf_pg": 5.857,
+            "ga_pg": 6.214,
+            "points": 20,
+            "ppg": 1.43,
+            "total_teams": 14,
+            "rank_pct": 0.3846
+          },
+          "away": {
+            "rank": 12,
+            "name": "Hattrick Brno",
+            "team_id": "IV8sjl9C",
+            "played": 13,
+            "wins": 2,
+            "wins_reg": 2,
+            "wins_ot": 0,
+            "draws": 0,
+            "losses": 11,
+            "losses_reg": 11,
+            "losses_ot": 0,
+            "gf": 59,
+            "ga": 82,
+            "gf_pg": 4.538,
+            "ga_pg": 6.308,
+            "points": 6,
+            "ppg": 0.46,
+            "total_teams": 14,
+            "rank_pct": 0.1538
+          }
+        },
+        "fatigue": {
+          "home_days_rest": 3.1,
+          "away_days_rest": 2.1,
+          "home_matches_7d": 1,
+          "away_matches_7d": 2,
+          "home_penalty": 0.0,
+          "away_penalty": 0.05
+        },
+        "over_under": "Over 9.5",
+        "over_under_prob": 76.4,
+        "btts": null,
+        "btts_prob": null,
+        "fair_odds": {
+          "home": 1.49,
+          "draw": 9.09,
+          "away": 4.55
+        }
+      },
+      "h2h": {
+        "total": 10,
+        "homeWins": 10,
+        "awayWins": 0,
+        "lastDate": "28.09.2026",
+        "lastScore": "4-8",
+        "effectiveTotal": 3.0,
+        "homeWinsEff": 3.0,
+        "awayWinsEff": 0.0,
+        "allStale": false,
+        "meetings": [
+          {
+            "date": "2026-09-28",
+            "home": "Hattrick Brno",
+            "away": "Chodov",
+            "score": "4-8",
+            "winner": "Chodov"
+          },
+          {
+            "date": "2026-01-25",
+            "home": "Hattrick Brno",
+            "away": "Chodov",
+            "score": "3-8",
+            "winner": "Chodov"
+          },
+          {
+            "date": "2025-12-02",
+            "home": "Hattrick Brno",
+            "away": "Chodov",
+            "score": "3-4",
+            "winner": "Chodov"
+          },
+          {
+            "date": "2025-11-15",
+            "home": "Chodov",
+            "away": "Hattrick Brno",
+            "score": "10-8",
+            "winner": "Chodov"
+          },
+          {
+            "date": "2022-02-13",
+            "home": "Hattrick Brno",
+            "away": "Chodov",
+            "score": "4-8",
+            "winner": "Chodov"
+          },
+          {
+            "date": "2021-10-03",
+            "home": "Chodov",
+            "away": "Hattrick Brno",
+            "score": "8-4",
+            "winner": "Chodov"
+          },
+          {
+            "date": "2021-02-14",
+            "home": "Chodov",
+            "away": "Hattrick Brno",
+            "score": "10-7",
+            "winner": "Chodov"
+          },
+          {
+            "date": "2020-09-28",
+            "home": "Hattrick Brno",
+            "away": "Chodov",
+            "score": "6-7",
+            "winner": "Chodov"
+          },
+          {
+            "date": "2019-11-24",
+            "home": "Hattrick Brno",
+            "away": "Chodov",
+            "score": "7-8",
+            "winner": "Chodov"
+          },
+          {
+            "date": "2019-09-15",
+            "home": "Chodov",
+            "away": "Hattrick Brno",
+            "score": "13-5",
+            "winner": "Chodov"
+          }
+        ],
+        "last": {
+          "date": "2026-09-28",
+          "score": "4-8",
+          "winner": "Chodov",
+          "home": "Hattrick Brno",
+          "away": "Chodov"
+        },
+        "edge": {
+          "team": "Chodov",
+          "wins": 10,
+          "draws": 0,
+          "losses": 0,
+          "record": "10-0-0",
+          "even": false
+        },
+        "line": "H2H: Chodov 10-0-0 (last: 2026-09-28 Hattrick Brno 4-8 Chodov)"
+      },
+      "form": {
+        "home": [
+          "L",
+          "L",
+          "W",
+          "L",
+          "L",
+          "L",
+          "L",
+          "L",
+          "L",
+          "W"
+        ],
+        "away": [
+          "L",
+          "L",
+          "W",
+          "L",
+          "W",
+          "L",
+          "L",
+          "L",
+          "W",
+          "L"
+        ],
+        "homeAtHome": [
+          "L",
+          "W",
+          "L",
+          "L",
+          "W",
+          "L",
+          "W",
+          "W",
+          "L",
+          "L"
+        ],
+        "awayAtAway": [
+          "L",
+          "L",
+          "W",
+          "W",
+          "L",
+          "L",
+          "W",
+          "L",
+          "L",
+          "L"
+        ],
+        "homeDated": [
+          {
+            "date": "19.12.2026",
+            "result": "L",
+            "score": "4-6",
+            "event": "Livesport Superliga",
+            "opponent": "Kladno",
+            "at_home": true,
+            "comp_type": "league"
+          },
+          {
+            "date": "23.11.2026",
+            "result": "L",
+            "score": "7-6",
+            "event": "Livesport Superliga",
+            "opponent": "Stresovice",
+            "at_home": false,
+            "comp_type": "league"
+          },
+          {
+            "date": "17.11.2026",
+            "result": "W",
+            "score": "10-3",
+            "event": "Livesport Superliga",
+            "opponent": "Usti nad Labem",
+            "at_home": true,
+            "comp_type": "league"
+          },
+          {
+            "date": "15.11.2026",
+            "result": "L",
+            "score": "6-4",
+            "event": "Livesport Superliga",
+            "opponent": "Pardubice",
+            "at_home": false,
+            "comp_type": "league"
+          },
+          {
+            "date": "08.11.2026",
+            "result": "L",
+            "score": "3-10",
+            "event": "Livesport Superliga",
+            "opponent": "Vary Bohemians",
+            "at_home": true,
+            "comp_type": "league"
+          },
+          {
+            "date": "01.11.2026",
+            "result": "L",
+            "score": "8-5",
+            "event": "Livesport Superliga",
+            "opponent": "Liberec",
+            "at_home": false,
+            "comp_type": "league"
+          },
+          {
+            "date": "28.10.2026",
+            "result": "L",
+            "score": "7-6",
+            "event": "Livesport Superliga",
+            "opponent": "Vitkovice",
+            "at_home": false,
+            "comp_type": "league"
+          },
+          {
+            "date": "24.10.2026",
+            "result": "L",
+            "score": "7-8",
+            "event": "Livesport Superliga",
+            "opponent": "Sparta Prague",
+            "at_home": true,
+            "comp_type": "league"
+          },
+          {
+            "date": "20.10.2026",
+            "result": "L",
+            "score": "5-3",
+            "event": "Czech Cup",
+            "opponent": "Wizards Praha",
+            "at_home": false,
+            "comp_type": "domestic_cup"
+          },
+          {
+            "date": "10.10.2026",
+            "result": "W",
+            "score": "5-2",
+            "event": "Livesport Superliga",
+            "opponent": "Ceska Lipa",
+            "at_home": true,
+            "comp_type": "league"
+          }
+        ],
+        "awayDated": [
+          {
+            "date": "20.12.2026",
+            "result": "L",
+            "score": "6-3",
+            "event": "Livesport Superliga",
+            "opponent": "Sparta Prague",
+            "at_home": false,
+            "comp_type": "league"
+          },
+          {
+            "date": "16.12.2026",
+            "result": "L",
+            "score": "8-1",
+            "event": "Czech Cup",
+            "opponent": "Vitkovice",
+            "at_home": false,
+            "comp_type": "domestic_cup"
+          },
+          {
+            "date": "29.11.2026",
+            "result": "W",
+            "score": "5-7",
+            "event": "Livesport Superliga",
+            "opponent": "Liberec",
+            "at_home": false,
+            "comp_type": "league"
+          },
+          {
+            "date": "22.11.2026",
+            "result": "L",
+            "score": "5-12",
+            "event": "Livesport Superliga",
+            "opponent": "Mlada Boleslav",
+            "at_home": true,
+            "comp_type": "league"
+          },
+          {
+            "date": "15.11.2026",
+            "result": "W",
+            "score": "2-9",
+            "event": "Livesport Superliga",
+            "opponent": "Ostrava",
+            "at_home": false,
+            "comp_type": "league"
+          },
+          {
+            "date": "05.11.2026",
+            "result": "L",
+            "score": "3-6",
+            "event": "Livesport Superliga",
+            "opponent": "Kladno",
+            "at_home": true,
+            "comp_type": "league"
+          },
+          {
+            "date": "01.11.2026",
+            "result": "L",
+            "score": "7-6",
+            "event": "Livesport Superliga",
+            "opponent": "Bulldogs Brno",
+            "at_home": false,
+            "comp_type": "league"
+          },
+          {
+            "date": "24.10.2026",
+            "result": "L",
+            "score": "3-2",
+            "event": "Livesport Superliga",
+            "opponent": "Usti nad Labem",
+            "at_home": false,
+            "comp_type": "league"
+          },
+          {
+            "date": "21.10.2026",
+            "result": "W",
+            "score": "6-8",
+            "event": "Czech Cup",
+            "opponent": "Koprivnice",
+            "at_home": false,
+            "comp_type": "domestic_cup"
+          },
+          {
+            "date": "11.10.2026",
+            "result": "L",
+            "score": "1-4",
+            "event": "Livesport Superliga",
+            "opponent": "Pardubice",
+            "at_home": true,
+            "comp_type": "league"
+          }
+        ],
+        "surface": null,
+        "homeSurface": [],
+        "awaySurface": [],
+        "surfaceIsProxy": null,
+        "source": "livesport_feed",
+        "homeSeason": [
+          "L",
+          "L",
+          "W",
+          "L",
+          "L",
+          "L",
+          "L",
+          "L"
+        ],
+        "awaySeason": [
+          "L",
+          "L",
+          "W",
+          "L",
+          "W",
+          "L",
+          "L",
+          "L"
+        ],
+        "homeAtHomeSeason": [
+          "L",
+          "W",
+          "L",
+          "L"
+        ],
+        "awayAtAwaySeason": [
+          "L",
+          "L",
+          "W",
+          "W",
+          "L",
+          "L"
+        ],
+        "homeSeasonMatches": 8,
+        "awaySeasonMatches": 8,
+        "homeSeasonStart": "2026-10-23",
+        "awaySeasonStart": "2026-10-23",
+        "homeClean": [
+          "L",
+          "L",
+          "W",
+          "L",
+          "L",
+          "L",
+          "L",
+          "L",
+          "L",
+          "W"
+        ],
+        "awayClean": [
+          "L",
+          "L",
+          "W",
+          "L",
+          "W",
+          "L",
+          "L",
+          "L",
+          "W",
+          "L"
+        ],
+        "homeAtHomeClean": [
+          "L",
+          "W",
+          "L",
+          "L",
+          "W",
+          "L",
+          "W",
+          "W",
+          "L",
+          "L"
+        ],
+        "awayAtAwayClean": [
+          "L",
+          "L",
+          "W",
+          "W",
+          "L",
+          "L",
+          "W",
+          "L",
+          "L",
+          "L"
+        ],
+        "homeCup": [
+          "L"
+        ],
+        "awayCup": [
+          "L",
+          "W"
+        ],
+        "homeCupCompetitions": [
+          "Czech Cup"
+        ],
+        "awayCupCompetitions": [
+          "Czech Cup"
+        ],
+        "homeCompetitions": [
+          "Livesport Superliga",
+          "Czech Cup"
+        ],
+        "awayCompetitions": [
+          "Livesport Superliga",
+          "Czech Cup"
+        ],
+        "friendliesExcluded": 0
+      },
+      "category": null,
+      "nationalFriendly": false,
+      "seasonMatchCount": 8,
+      "earlySeason": false,
+      "seasonFormConflict": false,
+      "staleModel": false,
+      "marketGapPp": -5.9,
+      "predictionGradeRaw": null,
+      "sofascore": {
+        "found": null,
+        "votes": null,
+        "homeProb": null,
+        "awayProb": null,
+        "url": null,
+        "orientation": null,
+        "unavailable": null,
+        "skipReason": null
+      },
+      "odds": {
+        "home": 1.2,
+        "draw": 7.0,
+        "away": 6.0,
+        "source": "pinnacle",
+        "bookmaker": "Pinnacle",
+        "note": null,
+        "forebet": {
+          "home": null,
+          "draw": null,
+          "away": null
+        }
+      },
+      "ai": {
+        "prediction": null,
+        "confidence": null,
+        "recommendation": null,
+        "reasoning": null
+      },
+      "scoring": {
+        "pick": "1",
+        "prob": 73.1,
+        "ev": -0.123,
+        "edge": -10.2,
+        "sources": 4,
+        "components": {
+          "forebet": 0.67,
+          "h2h": 1.0,
+          "form": 0.45,
+          "odds": 0.833
+        }
+      },
+      "predictionGrade": "C",
+      "dataQuality": {
+        "sources_available": 2,
+        "quality_score": 0.8,
+        "h2h_available": true,
+        "h2h_neutral": false,
+        "forebet_available": true,
+        "sofascore_available": false,
+        "gemini_available": false,
+        "odds_available": true,
+        "form_available": true,
+        "h2h_count": 3,
+        "consensus_strength": "weak",
+        "market_model_gap": -10.233,
+        "skip_reason": null
+      },
+      "sidesReversed": false,
+      "oddsOrientationUnknown": false
+    }
+  ]
+}
