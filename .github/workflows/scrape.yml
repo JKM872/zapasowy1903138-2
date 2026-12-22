@@ -3,7 +3,7 @@ name: Sports Scraper Pipeline
 on:
   # Stage 2 of 3: runs strictly after Forebet Scraper Pipeline finishes
   workflow_run:
-    workflows: ['Forebet Scraper Pipeline (Forebet-first)']
+    workflows: ['PicklyPro Engine (Livesport-first)']
     types: [completed]
 
   # Independent daytime backup refreshes (08:43, 13:43, 18:43 CET) so the board

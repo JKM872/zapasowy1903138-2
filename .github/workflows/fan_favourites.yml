@@ -10,7 +10,7 @@ on:
   # The 06:00 cron often runs before the morning scrape has finished, leaving
   # the new day empty until 10:00; rebuild as soon as the scrapers commit.
   workflow_run:
-    workflows: ['Sports Scraper Pipeline', 'Forebet Scraper Pipeline (Forebet-first)']
+    workflows: ['Sports Scraper Pipeline', 'PicklyPro Engine (Livesport-first)']
     types: [completed]
   workflow_dispatch:
     inputs:

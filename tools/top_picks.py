@@ -403,10 +403,22 @@ def _without_russia(ms: List[Dict[str, Any]], sport: str) -> List[Dict[str, Any]
                                      label=f'TOP {sport}', sport=sport)
 
 
+def _engine_match_files(day: str) -> List[tuple]:
+    """Return sorted (sport, path) pairs for both *_forebet.json and *_pickly.json."""
+    out: List[tuple] = []
+    for suffix in ('_forebet.json', '_pickly.json'):
+        prefix = f'matches_{day}_'
+        for p in sorted(glob.glob(os.path.join(ROOT, 'results', f'{prefix}*{suffix}'))):
+            base = os.path.basename(p)
+            sport = base[len(prefix):-len(suffix)]
+            out.append((sport, p))
+    return sorted(out, key=lambda x: (x[0], x[1]))
+
+
 def collect(day: str, grades=DEFAULT_GRADES) -> List[Dict[str, Any]]:
     out = []
-    for p in sorted(glob.glob(os.path.join(ROOT, 'results', f'matches_{day}_*_forebet.json'))):
-        sport = os.path.basename(p)[len(f'matches_{day}_'):-len('_forebet.json')]
+    seen = set()
+    for sport, p in _engine_match_files(day):
         if sport in EXCLUDED_SPORTS:
             continue
         try:
@@ -414,9 +426,13 @@ def collect(day: str, grades=DEFAULT_GRADES) -> List[Dict[str, Any]]:
         except Exception:
             continue
         for m in _without_russia(ms, sport):
+            k = (sport, str(m.get('homeTeam') or '').lower(), str(m.get('awayTeam') or '').lower())
+            if k in seen:
+                continue
             if m.get('qualifies') and (m.get('predictionGrade') or '') in grades:
                 r = evaluate(m, sport, day)
                 if r:
+                    seen.add(k)
                     out.append(r)
     return sorted(out, key=lambda r: (r['time'] or '99:99'))
 
@@ -467,8 +483,8 @@ def enrich_injuries(m: Dict[str, Any], sport: str, day: str, side: Optional[str]
 def collect_enriched(day: str, grades=DEFAULT_GRADES) -> List[Dict[str, Any]]:
     """Jak collect(), ale kandydatom bez Fan Vote dociąga go przed oceną."""
     out = []
-    for p in sorted(glob.glob(os.path.join(ROOT, 'results', f'matches_{day}_*_forebet.json'))):
-        sport = os.path.basename(p)[len(f'matches_{day}_'):-len('_forebet.json')]
+    seen = set()
+    for sport, p in _engine_match_files(day):
         if sport in EXCLUDED_SPORTS:
             continue
         try:
@@ -476,6 +492,9 @@ def collect_enriched(day: str, grades=DEFAULT_GRADES) -> List[Dict[str, Any]]:
         except Exception:
             continue
         for m in _without_russia(ms, sport):
+            k = (sport, str(m.get('homeTeam') or '').lower(), str(m.get('awayTeam') or '').lower())
+            if k in seen:
+                continue
             if not (m.get('qualifies') and (m.get('predictionGrade') or '') in grades):
                 continue
             if not evaluate(m, sport, day):     # bez szans — nie pytamy SofaScore
@@ -485,6 +504,7 @@ def collect_enriched(day: str, grades=DEFAULT_GRADES) -> List[Dict[str, Any]]:
                 enrich_injuries(m, sport, day)
             r = evaluate(m, sport, day)
             if r:
+                seen.add(k)
                 out.append(r)
     return sorted(out, key=lambda r: (r['time'] or '99:99'))
 
@@ -494,17 +514,20 @@ TEAM_MATCH_MIN = 0.5
 
 
 def recency_flagged(day: str) -> List[tuple]:
-    """(sport, home, away) meczów Forebet z flagą recency na dany dzień."""
+    """(sport, home, away) meczów z flagą recency na dany dzień."""
     out = []
-    for p in sorted(glob.glob(os.path.join(ROOT, 'results', f'matches_{day}_*_forebet.json'))):
-        sport = os.path.basename(p)[len(f'matches_{day}_'):-len('_forebet.json')]
+    seen = set()
+    for sport, p in _engine_match_files(day):
         try:
             ms = json.load(open(p, encoding='utf-8-sig')).get('matches') or []
         except Exception:
             continue
         for m in ms:
             if any(m.get(k) for k in RECENCY_FLAGS):
-                out.append((sport, m.get('homeTeam') or '', m.get('awayTeam') or ''))
+                k = (sport, m.get('homeTeam') or '', m.get('awayTeam') or '')
+                if k not in seen:
+                    seen.add(k)
+                    out.append(k)
     return out
 
 
@@ -804,15 +827,14 @@ if __name__ == '__main__':
     for a in sys.argv[1:]:
         if a.startswith('--grades='):
             grades = tuple(a.split('=', 1)[1].split(','))
-    _fb = sorted(glob.glob(os.path.join(ROOT, 'results', f'matches_{day}_*_forebet.json')))
+    _fb = _engine_match_files(day)
     _status_p = os.path.join(ROOT, 'results', f'status_top_{day}.json')
 
     def _status(state, cand, n):
         from datetime import datetime as _dt, timezone as _tz
         with open(_status_p, 'w', encoding='utf-8') as fh:
             json.dump({'day': day, 'state': state,
-                       'forebetSports': [os.path.basename(p)[len(f'matches_{day}_'):-len('_forebet.json')]
-                                         for p in _fb],
+                       'forebetSports': sorted({sp for sp, _ in _fb}),
                        'candidates': cand, 'picks': n, 'mailed': len(load_ledger(day)['sent']),
                        'updatedAt': _dt.now(_tz.utc).strftime('%Y-%m-%dT%H:%M:%SZ')}, fh, indent=1)
     if not _fb:

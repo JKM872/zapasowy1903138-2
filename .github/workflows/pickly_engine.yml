@@ -1,0 +1,338 @@
+name: PicklyPro Engine (Livesport-first)
+
+# 100% Forebet-free quantitative engine pipeline.
+# Discovers EVERY upcoming match across every active head-to-head sport on
+# Livesport via pure-HTTP structured feeds, analyzes last 10+ matches with
+# competition hierarchy (league / international cup / domestic cup / local cup
+# / friendly / national), venue & tennis surface splits, H2H, live standings,
+# chronological Elo, Pinnacle/Livesport/Superbet/SofaScore odds, SofaScore Fan
+# Vote, and AI analysis.
+
+on:
+  schedule:
+    # 5 dynamic refreshes/day on non-round minute :23 (off-peak GitHub Actions):
+    # 03:23, 07:23, 11:23, 15:23, 19:23 CET (winter).
+    - cron: '23 2,6,10,14,18 * * *'
+
+  workflow_dispatch:
+    inputs:
+      sport:
+        description: 'Sport (all = wszystkie 24 sporty)'
+        required: false
+        default: 'all'
+        type: choice
+        options:
+          - all
+          - football
+          - basketball
+          - volleyball
+          - handball
+          - hockey
+          - tennis
+          - baseball
+          - rugby
+          - table_tennis
+          - extended_team
+          - extended_individual
+      date:
+        description: 'Data YYYY-MM-DD (puste = dziś UTC)'
+        required: false
+        default: ''
+      max_matches:
+        description: 'Limit meczów na sport (0 = wszystkie)'
+        required: false
+        default: '0'
+      send_email:
+        description: 'Wysłać e-mail?'
+        required: false
+        default: true
+        type: boolean
+      resend:
+        description: 'Wysłać ponownie mecze już wysłane dziś?'
+        required: false
+        default: false
+        type: boolean
+
+concurrency:
+  group: pickly-engine
+  cancel-in-progress: false
+
+env:
+  PYTHONIOENCODING: utf-8
+  PYTHONUNBUFFERED: '1'
+
+jobs:
+  run-engine:
+    runs-on: ubuntu-latest
+    timeout-minutes: 210
+
+    strategy:
+      fail-fast: false
+      max-parallel: 11
+      matrix:
+        sport:
+          - football
+          - basketball
+          - volleyball
+          - handball
+          - hockey
+          - tennis
+          - baseball
+          - rugby
+          - table_tennis
+          - extended_team
+          - extended_individual
+
+    steps:
+      - name: Record job start
+        run: echo "JOB_START_TS=$(date +%s)" >> "$GITHUB_ENV"
+
+      - name: Check if this sport should run
+        id: gate
+        run: |
+          REQUESTED="${{ github.event.inputs.sport }}"
+          if [ -z "$REQUESTED" ] || [ "$REQUESTED" = "all" ] || [ "$REQUESTED" = "${{ matrix.sport }}" ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=false" >> "$GITHUB_OUTPUT"
+            echo "⏭️ Pomijam ${{ matrix.sport }} (wybrano: $REQUESTED)"
+          fi
+
+      - name: Checkout code
+        if: steps.gate.outputs.run == 'true'
+        uses: actions/checkout@v6
+
+      - name: Setup Python 3.11
+        if: steps.gate.outputs.run == 'true'
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install Python dependencies
+        if: steps.gate.outputs.run == 'true'
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt curl-cffi 'requests[socks]' 'PySocks>=1.7.1'
+          python -c "from curl_cffi import requests; print('curl_cffi OK')"
+
+      - name: Setup Cloudflare WARP (SOCKS5 on :1080)
+        if: steps.gate.outputs.run == 'true'
+        continue-on-error: true
+        run: bash tools/setup_warp.sh
+
+      - name: Setup Tor (SOCKS5 on :9050)
+        if: steps.gate.outputs.run == 'true'
+        continue-on-error: true
+        env:
+          SOFASCORE_XRW: ${{ secrets.SOFASCORE_XRW }}
+        run: bash tools/setup_tor.sh
+
+      - name: AI backend preflight
+        if: steps.gate.outputs.run == 'true'
+        continue-on-error: true
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEYS: ${{ secrets.GEMINI_API_KEYS }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GROQ_API_KEY_2: ${{ secrets.GROQ_API_KEY_2 }}
+          GROQ_API_KEY_3: ${{ secrets.GROQ_API_KEY_3 }}
+          GROQ_API_KEY_4: ${{ secrets.GROQ_API_KEY_4 }}
+          GROQ_API_KEYS: ${{ secrets.GROQ_API_KEYS }}
+        run: python tools/check_ai_backend.py
+
+      - name: Run PicklyPro Engine - ${{ matrix.sport }}
+        if: steps.gate.outputs.run == 'true'
+        env:
+          JOB_START_TS: ${{ env.JOB_START_TS }}
+          FOREBET_JOB_LIMIT_SECONDS: "11400"
+          FOREBET_OUTPUT_RESERVE_SECONDS: "720"
+          SOFASCORE_LISTING_CACHE_DIR: /tmp/sofa_listing
+          SOFASCORE_COOKIES: ${{ secrets.SOFASCORE_COOKIES }}
+          SOFASCORE_PROXY: ${{ env.WARP_PROXY || 'socks5h://localhost:9050' }}
+          SOFASCORE_RELAY: ${{ secrets.SOFASCORE_RELAY }}
+          SOFASCORE_PROXY_PRIMARY: "1"
+          SOFASCORE_XRW: ${{ secrets.SOFASCORE_XRW }}
+          FANVOTE_ATTEMPTS: "3"
+          FANVOTE_ROTATE_TOR: "1"
+          PICKLY_SOFASCORE_MAX: "250"
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEYS: ${{ secrets.GEMINI_API_KEYS }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GROQ_API_KEY_2: ${{ secrets.GROQ_API_KEY_2 }}
+          GROQ_API_KEY_3: ${{ secrets.GROQ_API_KEY_3 }}
+          GROQ_API_KEY_4: ${{ secrets.GROQ_API_KEY_4 }}
+          GROQ_API_KEYS: ${{ secrets.GROQ_API_KEYS }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TELEGRAM_ENABLED: ${{ vars.TELEGRAM_ENABLED || 'false' }}
+        run: |
+          TARGET_DATE="${{ github.event.inputs.date }}"
+          if [ -z "$TARGET_DATE" ]; then
+            TARGET_DATE=$(date -u +%Y-%m-%d)
+          fi
+          echo "TARGET_DATE=$TARGET_DATE" >> "$GITHUB_ENV"
+
+          case "${{ matrix.sport }}" in
+            football)            DELAY=0   ;;
+            basketball)          DELAY=15  ;;
+            volleyball)          DELAY=30  ;;
+            handball)            DELAY=45  ;;
+            hockey)              DELAY=60  ;;
+            tennis)              DELAY=75  ;;
+            baseball)            DELAY=90  ;;
+            rugby)               DELAY=105 ;;
+            table_tennis)        DELAY=120 ;;
+            extended_team)       DELAY=135 ;;
+            extended_individual) DELAY=150 ;;
+            *)                   DELAY=0   ;;
+          esac
+          if [ "$DELAY" -gt 0 ]; then
+            echo "⏳ Staggering start by ${DELAY}s (Groq/SofaScore politeness)"
+            sleep "$DELAY"
+          fi
+
+          MAX_ARG=""
+          if [ -n "${{ github.event.inputs.max_matches }}" ] && [ "${{ github.event.inputs.max_matches }}" != "0" ]; then
+            MAX_ARG="--max-matches ${{ github.event.inputs.max_matches }}"
+          fi
+
+          EMAIL_ARGS=""
+          if [ "${{ github.event.inputs.send_email }}" = "false" ]; then
+            EMAIL_ARGS="--no-email"
+          fi
+          if [ "${{ github.event.inputs.resend }}" = "true" ]; then
+            EMAIL_ARGS="$EMAIL_ARGS --resend"
+          fi
+
+          python -u pickly_engine_pipeline.py \
+            --sport "${{ matrix.sport }}" \
+            --date "$TARGET_DATE" \
+            $MAX_ARG \
+            $EMAIL_ARGS \
+            --to "${{ secrets.EMAIL_RECIPIENT }}" \
+            --from-email "${{ secrets.EMAIL_SENDER }}" \
+            --password "${{ secrets.EMAIL_PASSWORD }}" \
+            --provider gmail
+
+      - name: Summary - ${{ matrix.sport }}
+        if: always() && steps.gate.outputs.run == 'true'
+        run: |
+          TARGET_DATE="${{ github.event.inputs.date }}"
+          [ -z "$TARGET_DATE" ] && TARGET_DATE=$(date -u +%Y-%m-%d)
+          echo "### PicklyPro Engine — ${{ matrix.sport }} ($TARGET_DATE)" >> "$GITHUB_STEP_SUMMARY"
+          python - "$TARGET_DATE" <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import glob, json, sys
+          day = sys.argv[1]
+          files = sorted(glob.glob(f"outputs/pickly_summary_*_{day}.json"))
+          if not files:
+              print("⚠️ Brak pliku podsumowania.")
+          for p in files:
+              s = json.load(open(p, encoding='utf-8'))
+              print(f"- **{s.get('sport')}**: odkryto **{s.get('total_discovered', 0)}**, "
+                    f"przetworzono **{s.get('processed', 0)}**, "
+                    f"kursy **{s.get('with_odds', 0)}** "
+                    f"(Pinnacle {s.get('odds_pinnacle', 0)}, LS {s.get('odds_livesport', 0)}, "
+                    f"SB {s.get('odds_superbet', 0)}, SS {s.get('odds_sofascore', 0)}), "
+                    f"H2H **{s.get('with_h2h', 0)}**, tabele **{s.get('with_standings', 0)}**, "
+                    f"Fan Vote **{s.get('with_fanvote', 0)}**, AI **{s.get('with_ai', 0)}**, "
+                    f"zakwalifikowane **{s.get('qualified', 0)}** ({s.get('elapsed_s', 0)}s)")
+          PY
+
+      - name: Upload results - ${{ matrix.sport }}
+        if: always() && steps.gate.outputs.run == 'true'
+        uses: actions/upload-artifact@v7
+        with:
+          name: pickly-${{ matrix.sport }}-${{ github.run_id }}
+          path: |
+            results/matches_${{ env.TARGET_DATE }}_*_forebet.json
+            results/matches_${{ env.TARGET_DATE }}_*_pickly.json
+            outputs/pickly_*
+            outputs/forebet_*
+            outputs/mailed_manifest_${{ env.TARGET_DATE }}_pickly_*
+          retention-days: 14
+          if-no-files-found: warn
+
+  commit-results:
+    needs: run-engine
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - name: Download artifacts
+        uses: actions/download-artifact@v8
+        with:
+          path: artifacts
+          merge-multiple: false
+
+      - name: Collect and merge results
+        run: |
+          mkdir -p results outputs
+          echo "📦 Scalam wyniki PicklyPro Engine (*_forebet.json oraz *_pickly.json)..."
+          find artifacts \( -name '*_forebet.json' -o -name '*_pickly.json' \) -path '*/results/*' | sort | while read f; do
+            fname=$(basename "$f")
+            python3 tools/merge_daily_matches.py "results/$fname" "$f"
+          done
+          echo "📦 Zbieram manifesty maili..."
+          find artifacts \( -name 'mailed_manifest_*.json' -o -name 'pickly_mailed_*.json' \) | while read f; do
+            fname=$(basename "$f")
+            cp "$f" "outputs/$fname"
+          done
+          ls -la results/*_forebet.json results/*_pickly.json 2>/dev/null || echo "Brak plików wynikowych"
+
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add results/*_forebet.json 2>/dev/null || true
+          git add results/*_pickly.json 2>/dev/null || true
+          git add outputs/mailed_manifest_*.json 2>/dev/null || true
+          git add outputs/pickly_mailed_*.json 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo "ℹ️ Brak nowych wyników PicklyPro Engine do commita"
+          else
+            TODAY=$(date -u +%Y-%m-%d)
+            git commit -m "data: pickly engine results for $TODAY [skip ci]"
+            pushed=false
+            for attempt in 1 2 3 4 5 6; do
+              if git push origin HEAD:main; then
+                echo "✅ Wyniki PicklyPro Engine zacommitowane (próba $attempt)"
+                pushed=true
+                break
+              fi
+              echo "⚠️ Push odrzucony (próba $attempt) — rebase na origin/main..."
+              git pull --rebase -X theirs origin main || git rebase --abort 2>/dev/null || true
+              sleep $(( (RANDOM % 6) + 2 ))
+            done
+            if [ "$pushed" != "true" ]; then
+              echo "::warning::Nie udało się wypushować wyników PicklyPro Engine"
+              exit 1
+            fi
+          fi
+
+      - name: Deploy to Heroku (instant site refresh)
+        if: always()
+        env:
+          HEROKU_API_KEY: ${{ secrets.HEROKU_API_KEY }}
+        run: |
+          if [ -z "$HEROKU_API_KEY" ]; then
+            echo "⚠️ HEROKU_API_KEY not set — skipping Heroku deploy"
+            exit 0
+          fi
+          curl -s -X POST https://api.heroku.com/apps/pickly/builds \
+            -d '{"source_blob":{"url":"https://github.com/JKM872/zapasowy1903138-2/tarball/main"}}' \
+            -H "Content-Type: application/json" \
+            -H "Accept: application/vnd.heroku+json; version=3" \
+            -H "Authorization: Bearer $HEROKU_API_KEY" \
+            && echo "✅ Heroku build triggered after PicklyPro Engine commit" \
+            || echo "⚠️ Heroku deploy failed (non-critical)"

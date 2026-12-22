@@ -21,7 +21,7 @@ from typing import Any, Dict, List, Optional
 
 ROOT = Path(__file__).resolve().parent.parent
 
-WORKFLOWS = ['scrape_forebet.yml', 'scrape.yml', 'scrape_away.yml',
+WORKFLOWS = ['pickly_engine.yml', 'scrape_forebet.yml', 'scrape.yml', 'scrape_away.yml',
              'oddssafari_dropping.yml', 'top_picks.yml', 'daily_digest.yml',
              'fan_favourites.yml', 'scrape_table_tennis_aiscore_home.yml',
              'scrape_table_tennis_aiscore_away.yml', 'coupons.yml',
@@ -42,6 +42,7 @@ ALERT, WARN = 'ALERT', 'WARN'
 RE_ANSI = re.compile(r'\x1b\[[0-9;]*[A-Za-z]')
 RE_TS = re.compile(r'^\S*\d{4}-\d\d-\d\dT[\d:.]+Z\s?')
 RE_FOREBET = re.compile(r'Forebet (\w+) (\d{4}-\d\d-\d\d): (\d+) meczów \(HTML=')
+RE_PICKLY = re.compile(r'PicklyPro Engine (\w+) (\d{4}-\d\d-\d\d): (\d+) meczów')
 RE_FV_SUMMARY = re.compile(r'Fan Vote: (\d+)/(\d+) z głosami')
 RE_FV_FOUND = re.compile(r'Fan Vote: (\d+) found / (\d+) not_found')
 # Tylko teksty limitu Google. „N złych odpowiedzi z rzędu” to zepsuty przekaźnik,
@@ -115,6 +116,14 @@ def parse_log(text: str, workflow: str, url: str = '') -> List[Dict[str, Any]]:
             if n < minimum:
                 issues.append(_issue(ALERT, workflow, sport, 'forebet_low',
                                      f'Forebet {sport}: {n} meczów (min {minimum})', url))
+            continue
+        m = RE_PICKLY.search(line)
+        if m:
+            sport, n = m.group(1), int(m.group(3))
+            minimum = FOREBET_MIN.get(sport, FOREBET_MIN_DEFAULT)
+            if n < minimum:
+                issues.append(_issue(ALERT, workflow, sport, 'forebet_low',
+                                     f'PicklyPro Engine {sport}: {n} meczów (min {minimum})', url))
             continue
         m = RE_FV_SUMMARY.search(line)
         if m:

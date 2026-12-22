@@ -6,7 +6,7 @@ on:
     - cron: '13 4,12 * * *'
   workflow_run:
     workflows:
-      - 'Forebet Scraper Pipeline (Forebet-first)'
+      - 'PicklyPro Engine (Livesport-first)'
       - 'Over/Under, BTTS & Sets O/U Pipeline (Pinnacle + LiveSport + Forebet)'
     types: [completed]
   workflow_dispatch:

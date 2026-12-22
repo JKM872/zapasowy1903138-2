@@ -9,7 +9,7 @@ on:
     # Every 30 min: the availability agent must see line-ups (~60 min before kick-off).
     - cron: '15,45 5-21 * * *'
   workflow_run:
-    workflows: ["Forebet Scraper Pipeline (Forebet-first)"]
+    workflows: ["PicklyPro Engine (Livesport-first)", "Forebet Scraper Pipeline (Forebet-first)"]
     types: [completed]
   workflow_dispatch:
     inputs:
@@ -51,15 +51,21 @@ jobs:
         run: |
           D="${{ github.event.inputs.date }}"; [ -z "$D" ] && D=$(date -u +%F)
           echo "DAY=$D" >> "$GITHUB_ENV"
+          for id in $(gh run list -R "$GITHUB_REPOSITORY" --workflow pickly_engine.yml -L 6 \
+                        --json databaseId,createdAt -q ".[] | select(.createdAt | startswith(\"$D\")) | .databaseId"); do
+            mkdir -p "/tmp/art/$id"
+            gh run download "$id" -R "$GITHUB_REPOSITORY" -p 'pickly-*' -D "/tmp/art/$id" 2>/dev/null || true
+          done
           for id in $(gh run list -R "$GITHUB_REPOSITORY" --workflow scrape_forebet.yml -L 6 \
                         --json databaseId,createdAt -q ".[] | select(.createdAt | startswith(\"$D\")) | .databaseId"); do
             mkdir -p "/tmp/art/$id"
+            gh run download "$id" -R "$GITHUB_REPOSITORY" -p 'pickly-*' -D "/tmp/art/$id" 2>/dev/null || true
             gh run download "$id" -R "$GITHUB_REPOSITORY" -p 'forebet-*' -D "/tmp/art/$id" 2>/dev/null || true
           done
           # najnowszy plik danego sportu wygrywa
-          find /tmp/art -name "matches_${D}_*_forebet.json" -printf '%T@ %p\n' 2>/dev/null | sort -n \
+          find /tmp/art \( -name "matches_${D}_*_forebet.json" -o -name "matches_${D}_*_pickly.json" \) -printf '%T@ %p\n' 2>/dev/null | sort -n \
             | cut -d' ' -f2- | while read f; do cp "$f" results/; done
-          ls results/matches_${D}_*_forebet.json 2>/dev/null || echo "brak wyników Forebet na $D"
+          ls results/matches_${D}_*_forebet.json results/matches_${D}_*_pickly.json 2>/dev/null || echo "brak wyników na $D"
       - name: Availability agent (injuries, suspensions, benched stars)
         timeout-minutes: 30
         env:

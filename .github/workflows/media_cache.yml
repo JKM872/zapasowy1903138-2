@@ -9,7 +9,7 @@ on:
   schedule:
     - cron: '37 6,14 * * *'
   workflow_run:
-    workflows: ["Forebet Scraper Pipeline (Forebet-first)", "Sports Scraper Pipeline"]
+    workflows: ["PicklyPro Engine (Livesport-first)", "Sports Scraper Pipeline"]
     types: [completed]
   workflow_dispatch:
     inputs:

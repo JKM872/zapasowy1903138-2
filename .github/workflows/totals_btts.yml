@@ -12,7 +12,7 @@ on:
     - cron: '47 3,9,15,21 * * *'
   workflow_run:
     workflows:
-      - 'Forebet Scraper Pipeline (Forebet-first)'
+      - 'PicklyPro Engine (Livesport-first)'
       - 'Sports Scraper Pipeline'
     types: [completed]
   workflow_dispatch:
