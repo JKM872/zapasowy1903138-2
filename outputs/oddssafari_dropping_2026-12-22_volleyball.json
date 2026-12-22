@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at": "2026-12-22T04:36:09.470589+01:00",
+    "generated_at": "2026-12-22T12:27:26.531354+01:00",
     "target_date": "2026-12-22",
     "filter": {
       "min_odds": 1.35,
@@ -8,50 +8,28 @@
       "per_sport_range": true
     },
     "totals": {
-      "events": 8,
-      "qualified": 2
+      "events": 11,
+      "qualified": 5
     },
     "enrichment_status_counts": {
-      "enriched": 1,
+      "enriched": 3,
       "resolve_failed": 1,
-      "process_match_error": 0
+      "process_match_error": 0,
+      "enriched_sofascore_only": 1
     },
     "skip_reason_counts": {
       "odds_out_of_range": 6
     },
     "odds_change_counts": {
-      "down": 1,
-      "up": 0,
-      "flat": 5,
-      "new": 2
+      "down": 4,
+      "up": 1,
+      "flat": 1,
+      "new": 5
     },
-    "elapsed_seconds": 1115.3,
+    "elapsed_seconds": 320.7,
     "dry_run": false
   },
   "events": [
-    {
-      "league": "Turkey - Efeler Ligi",
-      "match_url": "https://www.oddssafari.com/matches/volleyball/turkey/efeler-ligi/onikisubat-bld-vs-alanya-bld/43857025?MarketTypeID=701",
-      "match_id": "43857025",
-      "sport_slug": "volleyball",
-      "sport": "volleyball",
-      "home_team": "Onikisubat Bld",
-      "away_team": "Alanya Bld",
-      "event_date": "22/12",
-      "event_time": "16:00",
-      "outcome": "2",
-      "open_odds": 1.75,
-      "current_odds": 1.33,
-      "drop_pct": 24.0,
-      "max_odds": 1.36,
-      "sport_page_id": "70",
-      "notes": [],
-      "qualifies": false,
-      "skip_reason": "odds_out_of_range",
-      "dropped_outcome": "2",
-      "focus_team": "away",
-      "away_team_focus": true
-    },
     {
       "league": "Iran - Super League",
       "match_url": "https://www.oddssafari.com/matches/volleyball/iran/super-league/shahdab-yazd-vs-mes-songon/45183172?MarketTypeID=701",
@@ -64,9 +42,9 @@
       "event_time": "12:30",
       "outcome": "1",
       "open_odds": 1.55,
-      "current_odds": 1.18,
-      "drop_pct": 24.0,
-      "max_odds": 1.18,
+      "current_odds": 1.15,
+      "drop_pct": 26.0,
+      "max_odds": 1.15,
       "sport_page_id": "70",
       "notes": [],
       "qualifies": false,
@@ -77,47 +55,13 @@
       "odds_change": {
         "prev_odds": 1.18,
         "prev_seen_at": "2026-12-21T21:40:06+00:00",
-        "current_odds": 1.18,
-        "change_pct": 0.0,
-        "direction": "flat",
+        "current_odds": 1.15,
+        "change_pct": -2.54,
+        "direction": "down",
         "runs_seen": 3,
         "first_odds": 1.28,
         "first_seen_at": "2026-12-20T19:59:55+00:00",
-        "change_from_first_pct": -7.81
-      }
-    },
-    {
-      "league": "France - Ligue A",
-      "match_url": "https://www.oddssafari.com/matches/volleyball/france/ligue-a/nice-vs-montpellier/43857037?MarketTypeID=701",
-      "match_id": "43857037",
-      "sport_slug": "volleyball",
-      "sport": "volleyball",
-      "home_team": "Nice",
-      "away_team": "Montpellier",
-      "event_date": "22/12",
-      "event_time": "19:00",
-      "outcome": "2",
-      "open_odds": 4.1,
-      "current_odds": 3.22,
-      "drop_pct": 22.0,
-      "max_odds": 3.45,
-      "sport_page_id": "70",
-      "notes": [],
-      "qualifies": false,
-      "skip_reason": "odds_out_of_range",
-      "dropped_outcome": "2",
-      "focus_team": "away",
-      "away_team_focus": true,
-      "odds_change": {
-        "prev_odds": 3.24,
-        "prev_seen_at": "2026-12-21T21:40:06+00:00",
-        "current_odds": 3.22,
-        "change_pct": -0.62,
-        "direction": "down",
-        "runs_seen": 2,
-        "first_odds": 3.24,
-        "first_seen_at": "2026-12-21T21:40:06+00:00",
-        "change_from_first_pct": -0.62
+        "change_from_first_pct": -10.16
       }
     },
     {
@@ -132,9 +76,9 @@
       "event_time": "12:30",
       "outcome": "1",
       "open_odds": 1.69,
-      "current_odds": 1.31,
-      "drop_pct": 22.0,
-      "max_odds": 1.31,
+      "current_odds": 1.25,
+      "drop_pct": 26.0,
+      "max_odds": 1.25,
       "sport_page_id": "70",
       "notes": [],
       "qualifies": false,
@@ -145,13 +89,47 @@
       "odds_change": {
         "prev_odds": 1.31,
         "prev_seen_at": "2026-12-21T21:40:06+00:00",
-        "current_odds": 1.31,
-        "change_pct": 0.0,
-        "direction": "flat",
+        "current_odds": 1.25,
+        "change_pct": -4.58,
+        "direction": "down",
         "runs_seen": 3,
         "first_odds": 1.41,
         "first_seen_at": "2026-12-20T20:02:35+00:00",
-        "change_from_first_pct": -7.09
+        "change_from_first_pct": -11.35
+      }
+    },
+    {
+      "league": "France - Ligue A",
+      "match_url": "https://www.oddssafari.com/matches/volleyball/france/ligue-a/nice-vs-montpellier/43857037?MarketTypeID=701",
+      "match_id": "43857037",
+      "sport_slug": "volleyball",
+      "sport": "volleyball",
+      "home_team": "Nice",
+      "away_team": "Montpellier",
+      "event_date": "22/12",
+      "event_time": "19:00",
+      "outcome": "2",
+      "open_odds": 4.1,
+      "current_odds": 3.11,
+      "drop_pct": 24.0,
+      "max_odds": 3.3,
+      "sport_page_id": "70",
+      "notes": [],
+      "qualifies": false,
+      "skip_reason": "odds_out_of_range",
+      "dropped_outcome": "2",
+      "focus_team": "away",
+      "away_team_focus": true,
+      "odds_change": {
+        "prev_odds": 3.24,
+        "prev_seen_at": "2026-12-21T21:40:06+00:00",
+        "current_odds": 3.11,
+        "change_pct": -4.01,
+        "direction": "down",
+        "runs_seen": 2,
+        "first_odds": 3.24,
+        "first_seen_at": "2026-12-21T21:40:06+00:00",
+        "change_from_first_pct": -4.01
       }
     },
     {
@@ -166,9 +144,9 @@
       "event_time": "14:30",
       "outcome": "2",
       "open_odds": 2.38,
-      "current_odds": 1.88,
-      "drop_pct": 21.0,
-      "max_odds": 1.95,
+      "current_odds": 1.93,
+      "drop_pct": 19.0,
+      "max_odds": 2.07,
       "sport_page_id": "70",
       "notes": [],
       "qualifies": true,
@@ -235,16 +213,16 @@
         "home_odds": null,
         "draw_odds": null,
         "away_odds": null,
-        "forebet_prediction": null,
-        "forebet_probability": null,
-        "forebet_over_under": null,
+        "forebet_prediction": "1",
+        "forebet_probability": 52.0,
+        "forebet_over_under": "Over 3.5",
         "forebet_btts": null,
-        "forebet_exact_score": null,
-        "forebet_avg_goals": null,
-        "sofascore_home_win_prob": 49,
+        "forebet_exact_score": "1-3",
+        "forebet_avg_goals": 4.12,
+        "sofascore_home_win_prob": 53,
         "sofascore_draw_prob": null,
-        "sofascore_away_win_prob": 51,
-        "sofascore_total_votes": 79,
+        "sofascore_away_win_prob": 47,
+        "sofascore_total_votes": 186,
         "h2h_last5": [
           {
             "date": "12.12.26",
@@ -293,43 +271,267 @@
         "last_h2h_away": null,
         "form_advantage": false,
         "venue_form_source": "livesport_h2h_pages",
-        "away_advantage": false
+        "away_advantage": false,
+        "forebet_home_prob": 52,
+        "forebet_away_prob": 48
       },
       "enrichment_error": null
     },
     {
-      "league": "Serbia - Liga",
-      "match_url": "https://www.oddssafari.com/matches/volleyball/serbia/liga/nis-vs-karadjordje/45588631?MarketTypeID=701",
-      "match_id": "45588631",
+      "league": "Turkey - Efeler Ligi",
+      "match_url": "https://www.oddssafari.com/matches/volleyball/turkey/efeler-ligi/onikisubat-bld-vs-alanya-bld/43857025?MarketTypeID=701",
+      "match_id": "43857025",
       "sport_slug": "volleyball",
       "sport": "volleyball",
-      "home_team": "Nis",
-      "away_team": "Karadjordje",
+      "home_team": "Onikisubat Bld",
+      "away_team": "Alanya Bld",
       "event_date": "22/12",
       "event_time": "16:00",
-      "outcome": "1",
-      "open_odds": 3.8,
-      "current_odds": 3.32,
-      "drop_pct": 13.0,
-      "max_odds": 3.4,
+      "outcome": "2",
+      "open_odds": 1.75,
+      "current_odds": 1.42,
+      "drop_pct": 19.0,
+      "max_odds": 1.62,
       "sport_page_id": "70",
       "notes": [],
-      "qualifies": false,
-      "skip_reason": "odds_out_of_range",
-      "dropped_outcome": "1",
-      "focus_team": "home",
-      "away_team_focus": false,
-      "odds_change": {
-        "prev_odds": 3.32,
-        "prev_seen_at": "2026-12-21T22:14:23+00:00",
-        "current_odds": 3.32,
-        "change_pct": 0.0,
-        "direction": "flat",
-        "runs_seen": 2,
-        "first_odds": 3.32,
-        "first_seen_at": "2026-12-21T22:14:23+00:00",
-        "change_from_first_pct": 0.0
-      }
+      "qualifies": true,
+      "skip_reason": null,
+      "dropped_outcome": "2",
+      "focus_team": "away",
+      "away_team_focus": true,
+      "enrichment_status": "enriched",
+      "livesport_url": "https://www.livesport.com/pl/mecz/siatkowka/alanya-bld-63ZVqQDr/onikisubat-WdG5j7np/?mid=4nokDqdf",
+      "livesport_confidence": 1.0,
+      "enrichment": {
+        "home_team": "Onikisubat",
+        "away_team": "Alanya Bld",
+        "match_time": "22.12.2026 16:00",
+        "sport": "volleyball",
+        "league": null,
+        "h2h_count": 5,
+        "home_wins_in_h2h_last5": 1,
+        "away_wins_in_h2h_last5": 0,
+        "win_rate": 0.0,
+        "qualifies": false,
+        "home_form": [
+          "W",
+          "L",
+          "L",
+          "L",
+          "L"
+        ],
+        "away_form": [
+          "L",
+          "L",
+          "W",
+          "L",
+          "L"
+        ],
+        "home_form_overall": [
+          "W",
+          "L",
+          "L",
+          "L",
+          "L"
+        ],
+        "away_form_overall": [
+          "L",
+          "L",
+          "W",
+          "L",
+          "L"
+        ],
+        "home_form_home": [
+          "L",
+          "L",
+          "W",
+          "W",
+          "L"
+        ],
+        "away_form_away": [
+          "L",
+          "L",
+          "L",
+          "L",
+          "L"
+        ],
+        "home_odds": null,
+        "draw_odds": null,
+        "away_odds": null,
+        "forebet_prediction": "2",
+        "forebet_probability": 63.0,
+        "forebet_over_under": "Over 3.5",
+        "forebet_btts": null,
+        "forebet_exact_score": "3-1",
+        "forebet_avg_goals": 4.12,
+        "sofascore_home_win_prob": 48,
+        "sofascore_draw_prob": null,
+        "sofascore_away_win_prob": 52,
+        "sofascore_total_votes": 122,
+        "h2h_last5": [
+          {
+            "date": "19.12.26",
+            "home": "Gaziantep Genclik",
+            "away": "Onikisubat",
+            "score": "2-3",
+            "winner": "away",
+            "raw": "19.12.26 Gaziantep Genclik 2-3 Onikisubat"
+          },
+          {
+            "date": "05.12.26",
+            "home": "Fenerbahce",
+            "away": "Onikisubat",
+            "score": "3-0",
+            "winner": "home",
+            "raw": "05.12.26 Fenerbahce 3-0 Onikisubat"
+          },
+          {
+            "date": "29.11.26",
+            "home": "Onikisubat",
+            "away": "Istanbul GSK",
+            "score": "2-3",
+            "winner": "away",
+            "raw": "29.11.26 Onikisubat 2-3 Istanbul GSK"
+          },
+          {
+            "date": "24.11.26",
+            "home": "Onikisubat",
+            "away": "Ziraat Bankasi",
+            "score": "0-3",
+            "winner": "away",
+            "raw": "24.11.26 Onikisubat 0-3 Ziraat Bankasi"
+          },
+          {
+            "date": "21.11.26",
+            "home": "Sultanbeyli",
+            "away": "Onikisubat",
+            "score": "3-2",
+            "winner": "home",
+            "raw": "21.11.26 Sultanbeyli 3-2 Onikisubat"
+          }
+        ],
+        "last_h2h_date": null,
+        "last_h2h_score": null,
+        "last_h2h_home": null,
+        "last_h2h_away": null,
+        "form_advantage": false,
+        "venue_form_source": "livesport_h2h_pages",
+        "away_advantage": false,
+        "forebet_home_prob": 37,
+        "forebet_away_prob": 63
+      },
+      "enrichment_error": null
+    },
+    {
+      "league": "Iran - Super League",
+      "match_url": "https://www.oddssafari.com/matches/volleyball/iran/super-league/tabiaat-vs-paykan/45183170?MarketTypeID=701",
+      "match_id": "45183170",
+      "sport_slug": "volleyball",
+      "sport": "volleyball",
+      "home_team": "Tabiaat",
+      "away_team": "Paykan",
+      "event_date": "23/12",
+      "event_time": "12:30",
+      "outcome": "2",
+      "open_odds": 1.82,
+      "current_odds": 1.54,
+      "drop_pct": 15.0,
+      "max_odds": 1.54,
+      "sport_page_id": "70",
+      "notes": [],
+      "qualifies": true,
+      "skip_reason": null,
+      "dropped_outcome": "2",
+      "focus_team": "away",
+      "away_team_focus": true,
+      "enrichment_status": "enriched_sofascore_only",
+      "livesport_url": null,
+      "livesport_confidence": 0.0,
+      "enrichment": {
+        "home_form": [
+          "L",
+          "W",
+          "W",
+          "W",
+          "W"
+        ],
+        "home_form_overall": [
+          "L",
+          "W",
+          "W",
+          "W",
+          "W"
+        ],
+        "form_source": "sofascore_api",
+        "away_form": [
+          "L",
+          "W",
+          "L",
+          "W",
+          "W"
+        ],
+        "away_form_overall": [
+          "L",
+          "W",
+          "L",
+          "W",
+          "W"
+        ],
+        "h2h_count": 2,
+        "home_wins_in_h2h_last5": 0,
+        "away_wins_in_h2h_last5": 2,
+        "h2h_source": "sofascore_api",
+        "win_rate": 0.571,
+        "sofascore_event_id": 17087643,
+        "sofascore_home_team_id": 496714,
+        "sofascore_away_team_id": 46500,
+        "home_team": "Tabiaat",
+        "away_team": "Paykan",
+        "sport": "volleyball",
+        "league": "Iran - Super League",
+        "match_time": "12:30",
+        "home_form_home": [
+          "L",
+          "W",
+          "W",
+          "W",
+          "L"
+        ],
+        "away_form_away": [
+          "L",
+          "W",
+          "L",
+          "W",
+          "W"
+        ],
+        "venue_form_source": "sofascore_api",
+        "h2h_last5": [
+          {
+            "date": "28.10.26",
+            "home": "Paykan Tehran",
+            "away": "Tabiaat",
+            "score": "3:2",
+            "winner": "home"
+          },
+          {
+            "date": "10.02.26",
+            "home": "Tabiaat",
+            "away": "Paykan Tehran",
+            "score": "0:3",
+            "winner": "away"
+          }
+        ],
+        "draws_in_h2h_last5": 0,
+        "last_h2h_date": "28.10.26",
+        "last_h2h_score": "3:2",
+        "last_h2h_home": "Paykan Tehran",
+        "last_h2h_away": "Tabiaat",
+        "sofascore_home_win_prob": 42,
+        "sofascore_draw_prob": null,
+        "sofascore_away_win_prob": 58,
+        "sofascore_total_votes": 31
+      },
+      "enrichment_error": null
     },
     {
       "league": "France - Ligue A",
@@ -343,9 +545,9 @@
       "event_time": "19:00",
       "outcome": "2",
       "open_odds": 3.2,
-      "current_odds": 2.83,
-      "drop_pct": 12.0,
-      "max_odds": 3.0,
+      "current_odds": 2.76,
+      "drop_pct": 14.0,
+      "max_odds": 2.87,
       "sport_page_id": "70",
       "notes": [],
       "qualifies": false,
@@ -356,13 +558,13 @@
       "odds_change": {
         "prev_odds": 2.83,
         "prev_seen_at": "2026-12-21T22:15:26+00:00",
-        "current_odds": 2.83,
-        "change_pct": 0.0,
-        "direction": "flat",
+        "current_odds": 2.76,
+        "change_pct": -2.47,
+        "direction": "down",
         "runs_seen": 2,
         "first_odds": 2.83,
         "first_seen_at": "2026-12-21T22:15:26+00:00",
-        "change_from_first_pct": 0.0
+        "change_from_first_pct": -2.47
       }
     },
     {
@@ -377,9 +579,9 @@
       "event_time": "21:30",
       "outcome": "2",
       "open_odds": 2.63,
-      "current_odds": 2.3,
-      "drop_pct": 12.0,
-      "max_odds": 2.42,
+      "current_odds": 2.29,
+      "drop_pct": 13.0,
+      "max_odds": 2.37,
       "sport_page_id": "70",
       "notes": [],
       "qualifies": true,
@@ -390,18 +592,296 @@
       "odds_change": {
         "prev_odds": 2.3,
         "prev_seen_at": "2026-12-21T22:15:26+00:00",
-        "current_odds": 2.3,
-        "change_pct": 0.0,
+        "current_odds": 2.29,
+        "change_pct": -0.43,
         "direction": "flat",
         "runs_seen": 3,
         "first_odds": 2.29,
         "first_seen_at": "2026-12-20T20:04:08+00:00",
-        "change_from_first_pct": 0.44
+        "change_from_first_pct": 0.0
       },
       "enrichment_status": "resolve_failed",
       "livesport_url": null,
       "livesport_confidence": 0.0,
       "enrichment": null,
+      "enrichment_error": null
+    },
+    {
+      "league": "Serbia - Liga",
+      "match_url": "https://www.oddssafari.com/matches/volleyball/serbia/liga/nis-vs-karadjordje/45588631?MarketTypeID=701",
+      "match_id": "45588631",
+      "sport_slug": "volleyball",
+      "sport": "volleyball",
+      "home_team": "Nis",
+      "away_team": "Karadjordje",
+      "event_date": "22/12",
+      "event_time": "16:00",
+      "outcome": "1",
+      "open_odds": 3.8,
+      "current_odds": 3.35,
+      "drop_pct": 12.0,
+      "max_odds": 3.4,
+      "sport_page_id": "70",
+      "notes": [],
+      "qualifies": false,
+      "skip_reason": "odds_out_of_range",
+      "dropped_outcome": "1",
+      "focus_team": "home",
+      "away_team_focus": false,
+      "odds_change": {
+        "prev_odds": 3.32,
+        "prev_seen_at": "2026-12-21T22:14:23+00:00",
+        "current_odds": 3.35,
+        "change_pct": 0.9,
+        "direction": "up",
+        "runs_seen": 2,
+        "first_odds": 3.32,
+        "first_seen_at": "2026-12-21T22:14:23+00:00",
+        "change_from_first_pct": 0.9
+      }
+    },
+    {
+      "league": "France - Ligue B",
+      "match_url": "https://www.oddssafari.com/matches/volleyball/france/ligue-b/nancy-vs-cambrai-volley/43857028?MarketTypeID=701",
+      "match_id": "43857028",
+      "sport_slug": "volleyball",
+      "sport": "volleyball",
+      "home_team": "Nancy",
+      "away_team": "Cambrai Volley",
+      "event_date": "22/12",
+      "event_time": "19:00",
+      "outcome": "1",
+      "open_odds": 1.35,
+      "current_odds": 1.19,
+      "drop_pct": 12.0,
+      "max_odds": 1.21,
+      "sport_page_id": "70",
+      "notes": [],
+      "qualifies": false,
+      "skip_reason": "odds_out_of_range",
+      "dropped_outcome": "1",
+      "focus_team": "home",
+      "away_team_focus": false
+    },
+    {
+      "league": "Qatar - Volleyball League",
+      "match_url": "https://www.oddssafari.com/matches/volleyball/qatar/volleyball-league/al-arabi-doha-vs-al-wakra/50397145?MarketTypeID=701",
+      "match_id": "50397145",
+      "sport_slug": "volleyball",
+      "sport": "volleyball",
+      "home_team": "Al Arabi Doha",
+      "away_team": "Al Wakra",
+      "event_date": "22/12",
+      "event_time": "14:00",
+      "outcome": "1",
+      "open_odds": 1.85,
+      "current_odds": 1.65,
+      "drop_pct": 11.0,
+      "max_odds": 1.67,
+      "sport_page_id": "70",
+      "notes": [],
+      "qualifies": true,
+      "skip_reason": null,
+      "dropped_outcome": "1",
+      "focus_team": "home",
+      "away_team_focus": false,
+      "enrichment_status": "enriched",
+      "livesport_url": "https://www.livesport.com/pl/mecz/siatkowka/al-arabi-n3wXoayh/al-wakrah-M5rJEDHs/?mid=Yqb6857E",
+      "livesport_confidence": 0.667,
+      "enrichment": {
+        "home_team": "Al Arabi",
+        "away_team": "Al Wakrah",
+        "match_time": "22.12.2026 14:00",
+        "sport": "volleyball",
+        "league": null,
+        "h2h_count": 5,
+        "home_wins_in_h2h_last5": 3,
+        "away_wins_in_h2h_last5": 2,
+        "win_rate": 0.6,
+        "qualifies": true,
+        "home_form": [
+          "L",
+          "W",
+          "W",
+          "W",
+          "W"
+        ],
+        "away_form": [
+          "W",
+          "W",
+          "W",
+          "W",
+          "L"
+        ],
+        "home_form_overall": [
+          "L",
+          "W",
+          "W",
+          "W",
+          "W"
+        ],
+        "away_form_overall": [
+          "W",
+          "W",
+          "W",
+          "W",
+          "L"
+        ],
+        "home_form_home": [
+          "L",
+          "W",
+          "W",
+          "W",
+          "W"
+        ],
+        "away_form_away": [
+          "W",
+          "W",
+          "W",
+          "W",
+          "L"
+        ],
+        "home_odds": 1.6,
+        "draw_odds": null,
+        "away_odds": 2.1,
+        "forebet_prediction": "2",
+        "forebet_probability": 53.0,
+        "forebet_over_under": "Over 3.5",
+        "forebet_btts": null,
+        "forebet_exact_score": "3-1",
+        "forebet_avg_goals": 4.12,
+        "sofascore_home_win_prob": 0,
+        "sofascore_draw_prob": null,
+        "sofascore_away_win_prob": 100,
+        "sofascore_total_votes": 35,
+        "h2h_last5": [
+          {
+            "date": "24.03.26",
+            "home": "Al Wakrah",
+            "away": "Al Arabi",
+            "score": "0-3",
+            "winner": "away",
+            "raw": "24.03.26 Al Wakrah 0-3 Al Arabi"
+          },
+          {
+            "date": "10.12.25",
+            "home": "Al Wakrah",
+            "away": "Al Arabi",
+            "score": "3-1",
+            "winner": "home",
+            "raw": "10.12.25 Al Wakrah 3-1 Al Arabi"
+          },
+          {
+            "date": "12.03.25",
+            "home": "Al Wakrah",
+            "away": "Al Arabi",
+            "score": "0-3",
+            "winner": "away",
+            "raw": "12.03.25 Al Wakrah 0-3 Al Arabi"
+          },
+          {
+            "date": "19.12.24",
+            "home": "Al Arabi",
+            "away": "Al Wakrah",
+            "score": "0-3",
+            "winner": "away",
+            "raw": "19.12.24 Al Arabi 0-3 Al Wakrah"
+          },
+          {
+            "date": "20.02.24",
+            "home": "Al Arabi",
+            "away": "Al Wakrah",
+            "score": "3-0",
+            "winner": "home",
+            "raw": "20.02.24 Al Arabi 3-0 Al Wakrah"
+          }
+        ],
+        "last_h2h_date": "24.03.26",
+        "last_h2h_score": "0-3",
+        "last_h2h_home": "Al Wakrah",
+        "last_h2h_away": "Al Arabi",
+        "form_advantage": false,
+        "home_season_form": [
+          "L",
+          "W",
+          "W",
+          "W",
+          "W"
+        ],
+        "away_season_form": [
+          "W",
+          "W",
+          "W",
+          "W",
+          "L"
+        ],
+        "season_home_form": [
+          "L",
+          "W",
+          "W",
+          "W",
+          "W"
+        ],
+        "season_away_form": [
+          "W",
+          "W",
+          "W",
+          "W"
+        ],
+        "home_season_match_count": 5,
+        "away_season_match_count": 5,
+        "season_match_count": 5,
+        "early_season": false,
+        "season_form_conflict": false,
+        "home_form_nf": [
+          "L",
+          "W",
+          "W",
+          "W",
+          "W"
+        ],
+        "away_form_nf": [
+          "W",
+          "W",
+          "W",
+          "W",
+          "L"
+        ],
+        "home_form_home_nf": [
+          "L",
+          "W",
+          "W",
+          "W",
+          "W"
+        ],
+        "away_form_away_nf": [
+          "W",
+          "W",
+          "W",
+          "W",
+          "L"
+        ],
+        "home_friendlies_excluded": 0,
+        "away_friendlies_excluded": 0,
+        "home_home_friendlies_excluded": 0,
+        "away_away_friendlies_excluded": 0,
+        "friendlies_excluded": 0,
+        "home_cup_form": [],
+        "away_cup_form": [],
+        "home_cup_competitions": [],
+        "away_cup_competitions": [],
+        "home_form_competitions": [
+          "Volleyball League (Katar)"
+        ],
+        "away_form_competitions": [
+          "Volleyball League (Katar)"
+        ],
+        "national_friendly": false,
+        "venue_form_source": "livesport_h2h_pages",
+        "away_advantage": false,
+        "forebet_home_prob": 47,
+        "forebet_away_prob": 53
+      },
       "enrichment_error": null
     }
   ],
@@ -418,9 +898,9 @@
       "event_time": "14:30",
       "outcome": "2",
       "open_odds": 2.38,
-      "current_odds": 1.88,
-      "drop_pct": 21.0,
-      "max_odds": 1.95,
+      "current_odds": 1.93,
+      "drop_pct": 19.0,
+      "max_odds": 2.07,
       "sport_page_id": "70",
       "notes": [],
       "qualifies": true,
@@ -487,16 +967,16 @@
         "home_odds": null,
         "draw_odds": null,
         "away_odds": null,
-        "forebet_prediction": null,
-        "forebet_probability": null,
-        "forebet_over_under": null,
+        "forebet_prediction": "1",
+        "forebet_probability": 52.0,
+        "forebet_over_under": "Over 3.5",
         "forebet_btts": null,
-        "forebet_exact_score": null,
-        "forebet_avg_goals": null,
-        "sofascore_home_win_prob": 49,
+        "forebet_exact_score": "1-3",
+        "forebet_avg_goals": 4.12,
+        "sofascore_home_win_prob": 53,
         "sofascore_draw_prob": null,
-        "sofascore_away_win_prob": 51,
-        "sofascore_total_votes": 79,
+        "sofascore_away_win_prob": 47,
+        "sofascore_total_votes": 186,
         "h2h_last5": [
           {
             "date": "12.12.26",
@@ -545,7 +1025,265 @@
         "last_h2h_away": null,
         "form_advantage": false,
         "venue_form_source": "livesport_h2h_pages",
-        "away_advantage": false
+        "away_advantage": false,
+        "forebet_home_prob": 52,
+        "forebet_away_prob": 48
+      },
+      "enrichment_error": null
+    },
+    {
+      "league": "Turkey - Efeler Ligi",
+      "match_url": "https://www.oddssafari.com/matches/volleyball/turkey/efeler-ligi/onikisubat-bld-vs-alanya-bld/43857025?MarketTypeID=701",
+      "match_id": "43857025",
+      "sport_slug": "volleyball",
+      "sport": "volleyball",
+      "home_team": "Onikisubat Bld",
+      "away_team": "Alanya Bld",
+      "event_date": "22/12",
+      "event_time": "16:00",
+      "outcome": "2",
+      "open_odds": 1.75,
+      "current_odds": 1.42,
+      "drop_pct": 19.0,
+      "max_odds": 1.62,
+      "sport_page_id": "70",
+      "notes": [],
+      "qualifies": true,
+      "skip_reason": null,
+      "dropped_outcome": "2",
+      "focus_team": "away",
+      "away_team_focus": true,
+      "enrichment_status": "enriched",
+      "livesport_url": "https://www.livesport.com/pl/mecz/siatkowka/alanya-bld-63ZVqQDr/onikisubat-WdG5j7np/?mid=4nokDqdf",
+      "livesport_confidence": 1.0,
+      "enrichment": {
+        "home_team": "Onikisubat",
+        "away_team": "Alanya Bld",
+        "match_time": "22.12.2026 16:00",
+        "sport": "volleyball",
+        "league": null,
+        "h2h_count": 5,
+        "home_wins_in_h2h_last5": 1,
+        "away_wins_in_h2h_last5": 0,
+        "win_rate": 0.0,
+        "qualifies": false,
+        "home_form": [
+          "W",
+          "L",
+          "L",
+          "L",
+          "L"
+        ],
+        "away_form": [
+          "L",
+          "L",
+          "W",
+          "L",
+          "L"
+        ],
+        "home_form_overall": [
+          "W",
+          "L",
+          "L",
+          "L",
+          "L"
+        ],
+        "away_form_overall": [
+          "L",
+          "L",
+          "W",
+          "L",
+          "L"
+        ],
+        "home_form_home": [
+          "L",
+          "L",
+          "W",
+          "W",
+          "L"
+        ],
+        "away_form_away": [
+          "L",
+          "L",
+          "L",
+          "L",
+          "L"
+        ],
+        "home_odds": null,
+        "draw_odds": null,
+        "away_odds": null,
+        "forebet_prediction": "2",
+        "forebet_probability": 63.0,
+        "forebet_over_under": "Over 3.5",
+        "forebet_btts": null,
+        "forebet_exact_score": "3-1",
+        "forebet_avg_goals": 4.12,
+        "sofascore_home_win_prob": 48,
+        "sofascore_draw_prob": null,
+        "sofascore_away_win_prob": 52,
+        "sofascore_total_votes": 122,
+        "h2h_last5": [
+          {
+            "date": "19.12.26",
+            "home": "Gaziantep Genclik",
+            "away": "Onikisubat",
+            "score": "2-3",
+            "winner": "away",
+            "raw": "19.12.26 Gaziantep Genclik 2-3 Onikisubat"
+          },
+          {
+            "date": "05.12.26",
+            "home": "Fenerbahce",
+            "away": "Onikisubat",
+            "score": "3-0",
+            "winner": "home",
+            "raw": "05.12.26 Fenerbahce 3-0 Onikisubat"
+          },
+          {
+            "date": "29.11.26",
+            "home": "Onikisubat",
+            "away": "Istanbul GSK",
+            "score": "2-3",
+            "winner": "away",
+            "raw": "29.11.26 Onikisubat 2-3 Istanbul GSK"
+          },
+          {
+            "date": "24.11.26",
+            "home": "Onikisubat",
+            "away": "Ziraat Bankasi",
+            "score": "0-3",
+            "winner": "away",
+            "raw": "24.11.26 Onikisubat 0-3 Ziraat Bankasi"
+          },
+          {
+            "date": "21.11.26",
+            "home": "Sultanbeyli",
+            "away": "Onikisubat",
+            "score": "3-2",
+            "winner": "home",
+            "raw": "21.11.26 Sultanbeyli 3-2 Onikisubat"
+          }
+        ],
+        "last_h2h_date": null,
+        "last_h2h_score": null,
+        "last_h2h_home": null,
+        "last_h2h_away": null,
+        "form_advantage": false,
+        "venue_form_source": "livesport_h2h_pages",
+        "away_advantage": false,
+        "forebet_home_prob": 37,
+        "forebet_away_prob": 63
+      },
+      "enrichment_error": null
+    },
+    {
+      "league": "Iran - Super League",
+      "match_url": "https://www.oddssafari.com/matches/volleyball/iran/super-league/tabiaat-vs-paykan/45183170?MarketTypeID=701",
+      "match_id": "45183170",
+      "sport_slug": "volleyball",
+      "sport": "volleyball",
+      "home_team": "Tabiaat",
+      "away_team": "Paykan",
+      "event_date": "23/12",
+      "event_time": "12:30",
+      "outcome": "2",
+      "open_odds": 1.82,
+      "current_odds": 1.54,
+      "drop_pct": 15.0,
+      "max_odds": 1.54,
+      "sport_page_id": "70",
+      "notes": [],
+      "qualifies": true,
+      "skip_reason": null,
+      "dropped_outcome": "2",
+      "focus_team": "away",
+      "away_team_focus": true,
+      "enrichment_status": "enriched_sofascore_only",
+      "livesport_url": null,
+      "livesport_confidence": 0.0,
+      "enrichment": {
+        "home_form": [
+          "L",
+          "W",
+          "W",
+          "W",
+          "W"
+        ],
+        "home_form_overall": [
+          "L",
+          "W",
+          "W",
+          "W",
+          "W"
+        ],
+        "form_source": "sofascore_api",
+        "away_form": [
+          "L",
+          "W",
+          "L",
+          "W",
+          "W"
+        ],
+        "away_form_overall": [
+          "L",
+          "W",
+          "L",
+          "W",
+          "W"
+        ],
+        "h2h_count": 2,
+        "home_wins_in_h2h_last5": 0,
+        "away_wins_in_h2h_last5": 2,
+        "h2h_source": "sofascore_api",
+        "win_rate": 0.571,
+        "sofascore_event_id": 17087643,
+        "sofascore_home_team_id": 496714,
+        "sofascore_away_team_id": 46500,
+        "home_team": "Tabiaat",
+        "away_team": "Paykan",
+        "sport": "volleyball",
+        "league": "Iran - Super League",
+        "match_time": "12:30",
+        "home_form_home": [
+          "L",
+          "W",
+          "W",
+          "W",
+          "L"
+        ],
+        "away_form_away": [
+          "L",
+          "W",
+          "L",
+          "W",
+          "W"
+        ],
+        "venue_form_source": "sofascore_api",
+        "h2h_last5": [
+          {
+            "date": "28.10.26",
+            "home": "Paykan Tehran",
+            "away": "Tabiaat",
+            "score": "3:2",
+            "winner": "home"
+          },
+          {
+            "date": "10.02.26",
+            "home": "Tabiaat",
+            "away": "Paykan Tehran",
+            "score": "0:3",
+            "winner": "away"
+          }
+        ],
+        "draws_in_h2h_last5": 0,
+        "last_h2h_date": "28.10.26",
+        "last_h2h_score": "3:2",
+        "last_h2h_home": "Paykan Tehran",
+        "last_h2h_away": "Tabiaat",
+        "sofascore_home_win_prob": 42,
+        "sofascore_draw_prob": null,
+        "sofascore_away_win_prob": 58,
+        "sofascore_total_votes": 31
       },
       "enrichment_error": null
     },
@@ -561,9 +1299,9 @@
       "event_time": "21:30",
       "outcome": "2",
       "open_odds": 2.63,
-      "current_odds": 2.3,
-      "drop_pct": 12.0,
-      "max_odds": 2.42,
+      "current_odds": 2.29,
+      "drop_pct": 13.0,
+      "max_odds": 2.37,
       "sport_page_id": "70",
       "notes": [],
       "qualifies": true,
@@ -574,18 +1312,239 @@
       "odds_change": {
         "prev_odds": 2.3,
         "prev_seen_at": "2026-12-21T22:15:26+00:00",
-        "current_odds": 2.3,
-        "change_pct": 0.0,
+        "current_odds": 2.29,
+        "change_pct": -0.43,
         "direction": "flat",
         "runs_seen": 3,
         "first_odds": 2.29,
         "first_seen_at": "2026-12-20T20:04:08+00:00",
-        "change_from_first_pct": 0.44
+        "change_from_first_pct": 0.0
       },
       "enrichment_status": "resolve_failed",
       "livesport_url": null,
       "livesport_confidence": 0.0,
       "enrichment": null,
+      "enrichment_error": null
+    },
+    {
+      "league": "Qatar - Volleyball League",
+      "match_url": "https://www.oddssafari.com/matches/volleyball/qatar/volleyball-league/al-arabi-doha-vs-al-wakra/50397145?MarketTypeID=701",
+      "match_id": "50397145",
+      "sport_slug": "volleyball",
+      "sport": "volleyball",
+      "home_team": "Al Arabi Doha",
+      "away_team": "Al Wakra",
+      "event_date": "22/12",
+      "event_time": "14:00",
+      "outcome": "1",
+      "open_odds": 1.85,
+      "current_odds": 1.65,
+      "drop_pct": 11.0,
+      "max_odds": 1.67,
+      "sport_page_id": "70",
+      "notes": [],
+      "qualifies": true,
+      "skip_reason": null,
+      "dropped_outcome": "1",
+      "focus_team": "home",
+      "away_team_focus": false,
+      "enrichment_status": "enriched",
+      "livesport_url": "https://www.livesport.com/pl/mecz/siatkowka/al-arabi-n3wXoayh/al-wakrah-M5rJEDHs/?mid=Yqb6857E",
+      "livesport_confidence": 0.667,
+      "enrichment": {
+        "home_team": "Al Arabi",
+        "away_team": "Al Wakrah",
+        "match_time": "22.12.2026 14:00",
+        "sport": "volleyball",
+        "league": null,
+        "h2h_count": 5,
+        "home_wins_in_h2h_last5": 3,
+        "away_wins_in_h2h_last5": 2,
+        "win_rate": 0.6,
+        "qualifies": true,
+        "home_form": [
+          "L",
+          "W",
+          "W",
+          "W",
+          "W"
+        ],
+        "away_form": [
+          "W",
+          "W",
+          "W",
+          "W",
+          "L"
+        ],
+        "home_form_overall": [
+          "L",
+          "W",
+          "W",
+          "W",
+          "W"
+        ],
+        "away_form_overall": [
+          "W",
+          "W",
+          "W",
+          "W",
+          "L"
+        ],
+        "home_form_home": [
+          "L",
+          "W",
+          "W",
+          "W",
+          "W"
+        ],
+        "away_form_away": [
+          "W",
+          "W",
+          "W",
+          "W",
+          "L"
+        ],
+        "home_odds": 1.6,
+        "draw_odds": null,
+        "away_odds": 2.1,
+        "forebet_prediction": "2",
+        "forebet_probability": 53.0,
+        "forebet_over_under": "Over 3.5",
+        "forebet_btts": null,
+        "forebet_exact_score": "3-1",
+        "forebet_avg_goals": 4.12,
+        "sofascore_home_win_prob": 0,
+        "sofascore_draw_prob": null,
+        "sofascore_away_win_prob": 100,
+        "sofascore_total_votes": 35,
+        "h2h_last5": [
+          {
+            "date": "24.03.26",
+            "home": "Al Wakrah",
+            "away": "Al Arabi",
+            "score": "0-3",
+            "winner": "away",
+            "raw": "24.03.26 Al Wakrah 0-3 Al Arabi"
+          },
+          {
+            "date": "10.12.25",
+            "home": "Al Wakrah",
+            "away": "Al Arabi",
+            "score": "3-1",
+            "winner": "home",
+            "raw": "10.12.25 Al Wakrah 3-1 Al Arabi"
+          },
+          {
+            "date": "12.03.25",
+            "home": "Al Wakrah",
+            "away": "Al Arabi",
+            "score": "0-3",
+            "winner": "away",
+            "raw": "12.03.25 Al Wakrah 0-3 Al Arabi"
+          },
+          {
+            "date": "19.12.24",
+            "home": "Al Arabi",
+            "away": "Al Wakrah",
+            "score": "0-3",
+            "winner": "away",
+            "raw": "19.12.24 Al Arabi 0-3 Al Wakrah"
+          },
+          {
+            "date": "20.02.24",
+            "home": "Al Arabi",
+            "away": "Al Wakrah",
+            "score": "3-0",
+            "winner": "home",
+            "raw": "20.02.24 Al Arabi 3-0 Al Wakrah"
+          }
+        ],
+        "last_h2h_date": "24.03.26",
+        "last_h2h_score": "0-3",
+        "last_h2h_home": "Al Wakrah",
+        "last_h2h_away": "Al Arabi",
+        "form_advantage": false,
+        "home_season_form": [
+          "L",
+          "W",
+          "W",
+          "W",
+          "W"
+        ],
+        "away_season_form": [
+          "W",
+          "W",
+          "W",
+          "W",
+          "L"
+        ],
+        "season_home_form": [
+          "L",
+          "W",
+          "W",
+          "W",
+          "W"
+        ],
+        "season_away_form": [
+          "W",
+          "W",
+          "W",
+          "W"
+        ],
+        "home_season_match_count": 5,
+        "away_season_match_count": 5,
+        "season_match_count": 5,
+        "early_season": false,
+        "season_form_conflict": false,
+        "home_form_nf": [
+          "L",
+          "W",
+          "W",
+          "W",
+          "W"
+        ],
+        "away_form_nf": [
+          "W",
+          "W",
+          "W",
+          "W",
+          "L"
+        ],
+        "home_form_home_nf": [
+          "L",
+          "W",
+          "W",
+          "W",
+          "W"
+        ],
+        "away_form_away_nf": [
+          "W",
+          "W",
+          "W",
+          "W",
+          "L"
+        ],
+        "home_friendlies_excluded": 0,
+        "away_friendlies_excluded": 0,
+        "home_home_friendlies_excluded": 0,
+        "away_away_friendlies_excluded": 0,
+        "friendlies_excluded": 0,
+        "home_cup_form": [],
+        "away_cup_form": [],
+        "home_cup_competitions": [],
+        "away_cup_competitions": [],
+        "home_form_competitions": [
+          "Volleyball League (Katar)"
+        ],
+        "away_form_competitions": [
+          "Volleyball League (Katar)"
+        ],
+        "national_friendly": false,
+        "venue_form_source": "livesport_h2h_pages",
+        "away_advantage": false,
+        "forebet_home_prob": 47,
+        "forebet_away_prob": 53
+      },
       "enrichment_error": null
     }
   ]
