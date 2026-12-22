@@ -481,19 +481,30 @@
   "aiSummarySig": "2026-12-22T09:26:22.171564+00:00|False"
  },
  "tennis|Takahata R.|Matsuda R.": {
-  "checkedAt": "2026-12-22T09:26:22.171564+00:00",
-  "source": null,
+  "checkedAt": "2026-12-22T20:23:07.423504+00:00",
+  "source": "llm",
   "confirmed": false,
   "side": "away",
+  "home": [],
+  "away": [],
+  "sources": [
+   "https://exa.ai/search?q=Riku+Takahata+injury",
+   "https://exa.ai/search?q=Ryuki+Matsuda+injury",
+   "https://www.tennis.com/tournaments/yokohama-keio-challenger/matches/r-matsuda-vs-y-takahashi-2026-11-23",
+   "https://results.tennisdata.com/en/results/5e999fd1-eed3-44b9-aee6-e1e34bb28935",
+   "https://www.atptour.com/en/scores/stats-centre/archive/2026/6626/qs010"
+  ],
+  "lineup": null,
   "board": "ok",
   "top_block": false,
-  "unknown": true,
-  "llmAt": "2026-12-22T09:26:22.171564+00:00",
+  "netStars": 0,
+  "netKey": 0,
+  "llmAt": "2026-12-22T20:23:07.423504+00:00",
   "sport": "tennis",
   "signals": [],
-  "status": "unknown",
+  "status": "no_key_absence",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-22T09:26:22.171564+00:00|False"
+  "aiSummarySig": "2026-12-22T20:23:07.423504+00:00|False"
  },
  "basketball|Plzen|Olomoucko": {
   "checkedAt": "2026-12-22T10:25:38.007121+00:00",
@@ -1451,58 +1462,64 @@
   "aiSummarySig": "2026-12-22T17:49:23.515607+00:00|False"
  },
  "basketball|Texas Tech|Duke": {
-  "checkedAt": "2026-12-22T10:53:09.761066+00:00",
+  "checkedAt": "2026-12-22T20:23:07.423504+00:00",
   "source": "search",
   "confirmed": false,
   "side": "home",
   "home": [
    {
+    "name": "JT Toppin",
+    "importance": "key",
+    "status": "out",
+    "reason": "knee injury (torn ACL rehab)",
+    "url": "https://www.actionnetwork.com/ncaab-game/ttu-duke-score-odds-december-22-2026/298445"
+   },
+   {
+    "name": "Donovan Atwell",
+    "importance": "other",
+    "status": "doubtful",
+    "reason": "knee injury",
+    "url": "https://www.actionnetwork.com/ncaab-game/ttu-duke-score-odds-december-22-2026/298445"
+   },
+   {
+    "name": "Bassala Bagayoko",
+    "importance": "other",
+    "status": "doubtful",
+    "reason": "ankle injury",
+    "url": "https://www.instagram.com/p/DhL1HKYj6-y"
+   }
+  ],
+  "away": [
+   {
     "name": "Patrick Ngongba",
     "importance": "star",
     "status": "out",
-    "reason": "ankle",
+    "reason": "ankle injury",
     "url": "https://www.actionnetwork.com/ncaab-game/ttu-duke-score-odds-december-22-2026/298445"
    },
    {
     "name": "Maxime Meyer",
     "importance": "other",
     "status": "out",
-    "reason": "hip surgery",
-    "url": "https://www.actionnetwork.com/ncaab-game/ttu-duke-score-odds-december-22-2026/298445"
-   }
-  ],
-  "away": [
-   {
-    "name": "JT Toppin",
-    "importance": "star",
-    "status": "out",
-    "reason": "knee / torn ACL",
+    "reason": "hip injury (out for season)",
     "url": "https://www.actionnetwork.com/ncaab-game/ttu-duke-score-odds-december-22-2026/298445"
    }
   ],
   "sources": [
-   "https://www.actionnetwork.com/ncaab-game/ttu-duke-score-odds-december-22-2026/298445"
+   "https://www.actionnetwork.com/ncaab-game/ttu-duke-score-odds-december-22-2026/298445",
+   "https://www.instagram.com/p/DhL1HKYj6-y"
   ],
   "lineup": null,
   "board": "ok",
   "top_block": false,
-  "netStars": 0,
+  "netStars": -1,
   "netKey": 0,
-  "llmAt": "2026-12-22T10:53:09.761066+00:00",
+  "llmAt": "2026-12-22T20:23:07.423504+00:00",
   "sport": "basketball",
-  "signals": [
-   {
-    "kind": "star_out",
-    "name": "Patrick Ngongba",
-    "share": null,
-    "basis": "market value",
-    "reason": "ankle",
-    "source": "search"
-   }
-  ],
-  "status": "star_out",
-  "aiSummary": "Texas Tech misses star Patrick Ngongba (ankle) and Maxime Meyer (hip surgery), while Duke misses star JT Toppin (torn ACL). These key absences affect both sides equally and do not weaken our pick.",
-  "aiSummarySig": "2026-12-22T10:53:09.761066+00:00|False"
+  "signals": [],
+  "status": "no_key_absence",
+  "aiSummary": "Texas Tech's absence of key player JT Toppin is a significant blow, while Duke's loss of star Patrick Ngongba also hurts their lineup. These absences weaken our pick.",
+  "aiSummarySig": "2026-12-22T20:23:07.423504+00:00|False"
  },
  "basketball|New Hampshire Wildcats|Fairfield": {
   "checkedAt": "2026-12-22T17:49:23.515607+00:00",
@@ -4150,7 +4167,7 @@
   },
   "aiSummary": "No confirmed team news yet",
   "aiSummarySig": "2026-12-22T18:15:47.597402+00:00|False",
-  "lastFailAt": "2026-12-22T19:40:44.320037+00:00",
+  "lastFailAt": "2026-12-22T20:23:07.423504+00:00",
   "signals": [],
   "status": "no_key_absence"
  },
@@ -5873,5 +5890,983 @@
   "status": "no_key_absence",
   "aiSummary": "No confirmed team news yet",
   "aiSummarySig": "2026-12-22T19:40:44.320037+00:00|False"
+ },
+ "hockey|Sweden U20|Canada U20": {
+  "checkedAt": "2026-12-22T20:23:07.423504+00:00",
+  "source": "llm",
+  "confirmed": false,
+  "side": "home",
+  "home": [],
+  "away": [],
+  "sources": [
+   "https://hockey-odds.com/national-team-friendlies/sweden-u20-canada-u20/",
+   "https://www.tsn.ca/hockey-canada/article/canada-set-for-final-wjc-tune-up-vs-sweden-at-6pm-et-on-tsn/",
+   "https://hockeynews.se/matcher/sweden-u20-canada-u20-2026-12-22-449749",
+   "https://www.swehockey.se/media/rhmh0dwh/swe20-schedule-pre-camp-2025-web.pdf",
+   "https://www.tvmatchen.nu/sport/ishockey/sverige-kanada-traningsmatch-jvm-2027-tv/"
+  ],
+  "lineup": null,
+  "board": "ok",
+  "top_block": false,
+  "netStars": 0,
+  "netKey": 0,
+  "llmAt": "2026-12-22T20:23:07.423504+00:00",
+  "sport": "hockey",
+  "eventId": 16813182,
+  "teams": {
+   "home": 79759,
+   "away": 389272
+  },
+  "competition": {
+   "name": "MHL",
+   "ts": 1797942600,
+   "tier": 1
+  },
+  "keyPlayers": {
+   "home": []
+  },
+  "nextFixture": {
+   "home": {
+    "ts": 1798268400,
+    "tournament": "MHL",
+    "round": "",
+    "tier": 1,
+    "eid": 16813202
+   }
+  },
+  "signals": [],
+  "status": "no_key_absence",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-22T20:23:07.423504+00:00|False"
+ },
+ "hockey|Vegas Golden Knights|Carolina Hurricanes": {
+  "checkedAt": "2026-12-22T20:23:07.423504+00:00",
+  "source": "search",
+  "confirmed": false,
+  "side": "away",
+  "home": [
+   {
+    "name": "Brett Howden",
+    "importance": "star",
+    "status": "out",
+    "reason": "arm injury (Injured Reserve)",
+    "url": "https://insidetherink.com/nhl-game-preview-carolina-hurricanes-at-vegas-golden-knights-with-line-combinations-12-21-2026/"
+   },
+   {
+    "name": "Victor Olofsson",
+    "importance": "key",
+    "status": "out",
+    "reason": "undisclosed injury",
+    "url": "https://www.nhl.com/news/carolina-hurricanes-vegas-golden-knights-game-preview-december-21-2026"
+   }
+  ],
+  "away": [],
+  "sources": [
+   "https://insidetherink.com/nhl-game-preview-carolina-hurricanes-at-vegas-golden-knights-with-line-combinations-12-21-2026/",
+   "https://www.nhl.com/news/carolina-hurricanes-vegas-golden-knights-game-preview-december-21-2026"
+  ],
+  "lineup": null,
+  "board": "ok",
+  "top_block": false,
+  "netStars": -1,
+  "netKey": -2,
+  "llmAt": "2026-12-22T20:23:07.423504+00:00",
+  "lineupInfo": {
+   "confirmed": true,
+   "lineup": {
+    "home": [
+     {
+      "name": "P. Wotherspoon",
+      "id": 852586,
+      "star": false
+     },
+     {
+      "name": "J. Rondbjerg",
+      "id": 898947,
+      "star": false
+     },
+     {
+      "name": "M. Gatcomb",
+      "id": 1627513,
+      "star": false
+     },
+     {
+      "name": "J. Lauzon",
+      "id": 898238,
+      "star": false
+     },
+     {
+      "name": "R. Lavoie",
+      "id": 1012747,
+      "star": false
+     },
+     {
+      "name": "B. Bowman",
+      "id": 1941182,
+      "star": false
+     },
+     {
+      "name": "T. Connelly",
+      "id": 1821469,
+      "star": false
+     },
+     {
+      "name": "N. Dowd",
+      "id": 606890,
+      "star": false
+     },
+     {
+      "name": "W. Karlsson",
+      "id": 143229,
+      "star": false
+     },
+     {
+      "name": "T. Hertl",
+      "id": 179667,
+      "star": false
+     },
+     {
+      "name": "B. McNabb",
+      "id": 214738,
+      "star": false
+     }
+    ],
+    "away": [
+     {
+      "name": "M. Jankowski",
+      "id": 852588,
+      "star": false
+     },
+     {
+      "name": "S. Walker",
+      "id": 948767,
+      "star": false
+     },
+     {
+      "name": "A. Svechnikov",
+      "id": 918063,
+      "star": false
+     },
+     {
+      "name": "K. Miller",
+      "id": 968459,
+      "star": false
+     },
+     {
+      "name": "A. Nikishin",
+      "id": 994431,
+      "star": false
+     },
+     {
+      "name": "B. Bussi",
+      "id": 1399053,
+      "star": false
+     },
+     {
+      "name": "S. Jarvis",
+      "id": 1096484,
+      "star": false
+     },
+     {
+      "name": "L. Stankoven",
+      "id": 1170172,
+      "star": false
+     },
+     {
+      "name": "J. Blake",
+      "id": 1458085,
+      "star": false
+     },
+     {
+      "name": "T. Hall",
+      "id": 134989,
+      "star": false
+     },
+     {
+      "name": "N. Ehlers",
+      "id": 305218,
+      "star": false
+     }
+    ]
+   },
+   "squad": {
+    "home": [
+     {
+      "id": 852586,
+      "name": "P. Wotherspoon",
+      "sub": false
+     },
+     {
+      "id": 898947,
+      "name": "J. Rondbjerg",
+      "sub": false
+     },
+     {
+      "id": 1627513,
+      "name": "M. Gatcomb",
+      "sub": false
+     },
+     {
+      "id": 898238,
+      "name": "J. Lauzon",
+      "sub": false
+     },
+     {
+      "id": 1012747,
+      "name": "R. Lavoie",
+      "sub": false
+     },
+     {
+      "id": 1941182,
+      "name": "B. Bowman",
+      "sub": false
+     },
+     {
+      "id": 1821469,
+      "name": "T. Connelly",
+      "sub": false
+     },
+     {
+      "id": 606890,
+      "name": "N. Dowd",
+      "sub": false
+     },
+     {
+      "id": 143229,
+      "name": "W. Karlsson",
+      "sub": false
+     },
+     {
+      "id": 179667,
+      "name": "T. Hertl",
+      "sub": false
+     },
+     {
+      "id": 214738,
+      "name": "B. McNabb",
+      "sub": false
+     },
+     {
+      "id": 231062,
+      "name": "M. Stone",
+      "sub": false
+     },
+     {
+      "id": 875541,
+      "name": "R. Andersson",
+      "sub": false
+     },
+     {
+      "id": 790444,
+      "name": "S. Theodore",
+      "sub": false
+     },
+     {
+      "id": 794844,
+      "name": "J. Eichel",
+      "sub": false
+     },
+     {
+      "id": 815572,
+      "name": "N. Hanifin",
+      "sub": false
+     },
+     {
+      "id": 852569,
+      "name": "M. Marner",
+      "sub": false
+     },
+     {
+      "id": 869252,
+      "name": "I. Barbashev",
+      "sub": false
+     },
+     {
+      "id": 873338,
+      "name": "A. Hill",
+      "sub": false
+     }
+    ],
+    "away": [
+     {
+      "id": 852588,
+      "name": "M. Jankowski",
+      "sub": false
+     },
+     {
+      "id": 948767,
+      "name": "S. Walker",
+      "sub": false
+     },
+     {
+      "id": 918063,
+      "name": "A. Svechnikov",
+      "sub": false
+     },
+     {
+      "id": 968459,
+      "name": "K. Miller",
+      "sub": false
+     },
+     {
+      "id": 994431,
+      "name": "A. Nikishin",
+      "sub": false
+     },
+     {
+      "id": 1399053,
+      "name": "B. Bussi",
+      "sub": false
+     },
+     {
+      "id": 1096484,
+      "name": "S. Jarvis",
+      "sub": false
+     },
+     {
+      "id": 1170172,
+      "name": "L. Stankoven",
+      "sub": false
+     },
+     {
+      "id": 1458085,
+      "name": "J. Blake",
+      "sub": false
+     },
+     {
+      "id": 134989,
+      "name": "T. Hall",
+      "sub": false
+     },
+     {
+      "id": 305218,
+      "name": "N. Ehlers",
+      "sub": false
+     },
+     {
+      "id": 788026,
+      "name": "S. Aho",
+      "sub": false
+     },
+     {
+      "id": 31015,
+      "name": "J. Staal",
+      "sub": false
+     },
+     {
+      "id": 789982,
+      "name": "J. Martinook",
+      "sub": false
+     },
+     {
+      "id": 608900,
+      "name": "S. Gostisbehere",
+      "sub": false
+     },
+     {
+      "id": 816908,
+      "name": "J. Slavin",
+      "sub": false
+     },
+     {
+      "id": 860533,
+      "name": "W. Carrier",
+      "sub": false
+     },
+     {
+      "id": 930632,
+      "name": "E. Robinson",
+      "sub": false
+     },
+     {
+      "id": 898289,
+      "name": "J. Chatfield",
+      "sub": false
+     }
+    ]
+   }
+  },
+  "sport": "hockey",
+  "eventId": 16551011,
+  "teams": {
+   "home": 257523,
+   "away": 3680
+  },
+  "competition": {
+   "name": "NHL",
+   "ts": 1797908400,
+   "tier": 1
+  },
+  "keyPlayers": {
+   "away": [
+    {
+     "id": 1170172,
+     "name": "L. Stankoven",
+     "goalie": false,
+     "apps": 5,
+     "starts": 5,
+     "avg": 1.2,
+     "last": 0.0,
+     "share": 0.154,
+     "minutes": 15.7,
+     "unit": "pts"
+    },
+    {
+     "id": 1458085,
+     "name": "J. Blake",
+     "goalie": false,
+     "apps": 5,
+     "starts": 5,
+     "avg": 1.2,
+     "last": 1.0,
+     "share": 0.154,
+     "minutes": 17.8,
+     "unit": "pts"
+    },
+    {
+     "id": 788026,
+     "name": "S. Aho",
+     "goalie": false,
+     "apps": 5,
+     "starts": 5,
+     "avg": 1.0,
+     "last": 1.0,
+     "share": 0.128,
+     "minutes": 18.9,
+     "unit": "pts"
+    },
+    {
+     "id": 956433,
+     "name": "P. Kochetkov",
+     "goalie": true,
+     "apps": 3,
+     "starts": 3,
+     "avg": 20.7,
+     "last": 0.0,
+     "share": 0.564,
+     "minutes": 61.6,
+     "unit": "saves"
+    }
+   ]
+  },
+  "nextFixture": {
+   "away": {
+    "ts": 1798329600,
+    "tournament": "NHL",
+    "round": "",
+    "tier": 1,
+    "eid": 16551028
+   }
+  },
+  "signals": [
+   {
+    "kind": "star_out",
+    "name": "P. Kochetkov",
+    "share": 0.564,
+    "unit": "saves",
+    "reason": "not in the matchday squad",
+    "source": "sofascore"
+   }
+  ],
+  "status": "star_out",
+  "aiSummary": "Vegas Golden Knights are missing star Brett Howden and key player Victor Olofsson, while Carolina Hurricanes have no reported absences. This strengthens our pick for Carolina.",
+  "aiSummarySig": "2026-12-22T20:23:07.423504+00:00|False"
+ },
+ "table_tennis|Boltnekov D.|Sharpay V.": {
+  "checkedAt": "2026-12-22T20:23:07.423504+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "away",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "llmAt": "2026-12-22T20:23:07.423504+00:00",
+  "sport": "table_tennis",
+  "signals": [],
+  "status": "unknown",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-22T20:23:07.423504+00:00|False"
+ },
+ "table_tennis|Lukianevych V.|Buianover H.": {
+  "checkedAt": "2026-12-22T20:23:07.423504+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "home",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "llmAt": "2026-12-22T20:23:07.423504+00:00",
+  "sport": "table_tennis",
+  "signals": [],
+  "status": "unknown",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-22T20:23:07.423504+00:00|False"
+ },
+ "table_tennis|Kasyanov A.|Lushchyk A.": {
+  "checkedAt": "2026-12-22T20:23:07.423504+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "home",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "llmAt": "2026-12-22T20:23:07.423504+00:00",
+  "sport": "table_tennis",
+  "signals": [],
+  "status": "unknown",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-22T20:23:07.423504+00:00|False"
+ },
+ "table_tennis|Kondratenko V.|Mykhailo Khalenko": {
+  "checkedAt": "2026-12-22T20:23:07.423504+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "away",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "llmAt": "2026-12-22T20:23:07.423504+00:00",
+  "sport": "table_tennis",
+  "signals": [],
+  "status": "unknown",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-22T20:23:07.423504+00:00|False"
+ },
+ "table_tennis|Mytsyk O.|Serhii Hovorunets": {
+  "checkedAt": "2026-12-22T20:23:07.423504+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "home",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "llmAt": "2026-12-22T20:23:07.423504+00:00",
+  "sport": "table_tennis",
+  "signals": [],
+  "status": "unknown",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-22T20:23:07.423504+00:00|False"
+ },
+ "table_tennis|Lukianevych V.|Kruglyak V.": {
+  "checkedAt": "2026-12-22T20:23:07.423504+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "home",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "llmAt": "2026-12-22T20:23:07.423504+00:00",
+  "sport": "table_tennis",
+  "signals": [],
+  "status": "unknown",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-22T20:23:07.423504+00:00|False"
+ },
+ "table_tennis|Chuhai S.|Badai M.": {
+  "checkedAt": "2026-12-22T20:23:07.423504+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "away",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "llmAt": "2026-12-22T20:23:07.423504+00:00",
+  "sport": "table_tennis",
+  "signals": [],
+  "status": "unknown",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-22T20:23:07.423504+00:00|False"
+ },
+ "table_tennis|Semenets S.|Serhii Hovorunets": {
+  "checkedAt": "2026-12-22T20:23:07.423504+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "home",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "llmAt": "2026-12-22T20:23:07.423504+00:00",
+  "sport": "table_tennis",
+  "signals": [],
+  "status": "unknown",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-22T20:23:07.423504+00:00|False"
+ },
+ "table_tennis|Kuksa Z.|Sabuka D.": {
+  "checkedAt": "2026-12-22T20:23:07.423504+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "home",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "llmAt": "2026-12-22T20:23:07.423504+00:00",
+  "sport": "table_tennis",
+  "signals": [],
+  "status": "unknown",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-22T20:23:07.423504+00:00|False"
+ },
+ "table_tennis|Provaznik P.|Bruk M.": {
+  "checkedAt": "2026-12-22T20:23:07.423504+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "away",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "llmAt": "2026-12-22T20:23:07.423504+00:00",
+  "sport": "table_tennis",
+  "signals": [],
+  "status": "unknown",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-22T20:23:07.423504+00:00|False"
+ },
+ "table_tennis|Boltnekov D.|Chumak V.": {
+  "checkedAt": "2026-12-22T20:23:07.423504+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "home",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "llmAt": "2026-12-22T20:23:07.423504+00:00",
+  "sport": "table_tennis",
+  "signals": [],
+  "status": "unknown",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-22T20:23:07.423504+00:00|False"
+ },
+ "table_tennis|Mytsyk O.|Yakimenko S.": {
+  "checkedAt": "2026-12-22T20:23:07.423504+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "away",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "llmAt": "2026-12-22T20:23:07.423504+00:00",
+  "sport": "table_tennis",
+  "signals": [],
+  "status": "unknown",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-22T20:23:07.423504+00:00|False"
+ },
+ "table_tennis|Riadynskyi Y.|Hrytsenko E.": {
+  "checkedAt": "2026-12-22T20:23:07.423504+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "home",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "llmAt": "2026-12-22T20:23:07.423504+00:00",
+  "sport": "table_tennis",
+  "signals": [],
+  "status": "unknown",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-22T20:23:07.423504+00:00|False"
+ },
+ "table_tennis|Kolbasenko O.|Hrabskyi A.": {
+  "checkedAt": "2026-12-22T20:23:07.423504+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "home",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "llmAt": "2026-12-22T20:23:07.423504+00:00",
+  "sport": "table_tennis",
+  "signals": [],
+  "status": "unknown",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-22T20:23:07.423504+00:00|False"
+ },
+ "table_tennis|Marushchak V.|Hrabskyi A.": {
+  "checkedAt": "2026-12-22T20:23:07.423504+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "home",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "llmAt": "2026-12-22T20:23:07.423504+00:00",
+  "sport": "table_tennis",
+  "signals": [],
+  "status": "unknown",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-22T20:23:07.423504+00:00|False"
+ },
+ "table_tennis|Ponomarenko T.|Skachenko S.": {
+  "checkedAt": "2026-12-22T20:23:07.423504+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "away",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "llmAt": "2026-12-22T20:23:07.423504+00:00",
+  "sport": "table_tennis",
+  "signals": [],
+  "status": "unknown",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-22T20:23:07.423504+00:00|False"
+ },
+ "table_tennis|Molochko A.|Nazar Danyliuk": {
+  "checkedAt": "2026-12-22T20:23:07.423504+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "away",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "llmAt": "2026-12-22T20:23:07.423504+00:00",
+  "sport": "table_tennis",
+  "signals": [],
+  "status": "unknown",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-22T20:23:07.423504+00:00|False"
+ },
+ "table_tennis|Chumak V.|Kaganovych V.": {
+  "checkedAt": "2026-12-22T20:23:07.423504+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "home",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "llmAt": "2026-12-22T20:23:07.423504+00:00",
+  "sport": "table_tennis",
+  "signals": [],
+  "status": "unknown",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-22T20:23:07.423504+00:00|False"
+ },
+ "table_tennis|Mytsyk O.|Mykhailo Khalenko": {
+  "checkedAt": "2026-12-22T20:23:07.423504+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "home",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "llmAt": "2026-12-22T20:23:07.423504+00:00",
+  "sport": "table_tennis",
+  "signals": [],
+  "status": "unknown",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-22T20:23:07.423504+00:00|False"
+ },
+ "table_tennis|Artem Yurkov|Hrabskyi A.": {
+  "checkedAt": "2026-12-22T20:23:07.423504+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "home",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "llmAt": "2026-12-22T20:23:07.423504+00:00",
+  "sport": "table_tennis",
+  "signals": [],
+  "status": "unknown",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-22T20:23:07.423504+00:00|False"
+ },
+ "table_tennis|Abalmaz S.|Hnoievoi R.": {
+  "checkedAt": "2026-12-22T20:23:07.423504+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "away",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "llmAt": "2026-12-22T20:23:07.423504+00:00",
+  "sport": "table_tennis",
+  "signals": [],
+  "status": "unknown",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-22T20:23:07.423504+00:00|False"
+ },
+ "table_tennis|Serhii Hovorunets|Yakimenko S.": {
+  "checkedAt": "2026-12-22T20:23:07.423504+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "home",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "llmAt": "2026-12-22T20:23:07.423504+00:00",
+  "sport": "table_tennis",
+  "signals": [],
+  "status": "unknown",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-22T20:23:07.423504+00:00|False"
+ },
+ "table_tennis|Semenets S.|Kondratenko V.": {
+  "checkedAt": "2026-12-22T20:23:07.423504+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "away",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "llmAt": "2026-12-22T20:23:07.423504+00:00",
+  "sport": "table_tennis",
+  "signals": [],
+  "status": "unknown",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-22T20:23:07.423504+00:00|False"
+ },
+ "table_tennis|Chumak V.|Hainiuk V.": {
+  "checkedAt": "2026-12-22T20:23:07.423504+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "home",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "llmAt": "2026-12-22T20:23:07.423504+00:00",
+  "sport": "table_tennis",
+  "signals": [],
+  "status": "unknown",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-22T20:23:07.423504+00:00|False"
+ },
+ "table_tennis|Vitalii Khamurda|Skachenko S.": {
+  "checkedAt": "2026-12-22T20:23:07.423504+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "away",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "llmAt": "2026-12-22T20:23:07.423504+00:00",
+  "sport": "table_tennis",
+  "signals": [],
+  "status": "unknown",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-22T20:23:07.423504+00:00|False"
+ },
+ "table_tennis|Kolbasenko O.|Marushchak V.": {
+  "checkedAt": "2026-12-22T20:23:07.423504+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "away",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "llmAt": "2026-12-22T20:23:07.423504+00:00",
+  "sport": "table_tennis",
+  "signals": [],
+  "status": "unknown",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-22T20:23:07.423504+00:00|False"
+ },
+ "tennis|FC Porto|Nacional": {
+  "checkedAt": "2026-12-22T20:23:07.423504+00:00",
+  "source": "search",
+  "confirmed": false,
+  "side": "home",
+  "home": [
+   {
+    "name": "Santiago Giménez",
+    "importance": "key",
+    "status": "out",
+    "reason": "injury",
+    "url": "https://www.fotmob.com/matches/fc-porto-vs-nacional/3axjor"
+   },
+   {
+    "name": "Vasco Sousa",
+    "importance": "other",
+    "status": "out",
+    "reason": "injury",
+    "url": "https://www.fotmob.com/matches/fc-porto-vs-nacional/3axjor"
+   },
+   {
+    "name": "Martim Fernandes",
+    "importance": "key",
+    "status": "out",
+    "reason": "injury",
+    "url": "https://onefootball.com/en/news/injuries-force-farioli-into-several-changes-at-fc-porto-for-nacional-clash-42392583"
+   },
+   {
+    "name": "Jakub Kiwior",
+    "importance": "key",
+    "status": "out",
+    "reason": "injury",
+    "url": "https://onefootball.com/en/news/injuries-force-farioli-into-several-changes-at-fc-porto-for-nacional-clash-42392583"
+   },
+   {
+    "name": "William Gomes",
+    "importance": "key",
+    "status": "out",
+    "reason": "injury",
+    "url": "https://onefootball.com/en/news/injuries-force-farioli-into-several-changes-at-fc-porto-for-nacional-clash-42392583"
+   },
+   {
+    "name": "Samu",
+    "importance": "key",
+    "status": "doubtful",
+    "reason": "injury",
+    "url": "https://onefootball.com/en/news/injuries-force-farioli-into-several-changes-at-fc-porto-for-nacional-clash-42392583"
+   }
+  ],
+  "away": [
+   {
+    "name": "Léo Santos",
+    "importance": "other",
+    "status": "out",
+    "reason": "injury",
+    "url": "https://www.fotmob.com/matches/fc-porto-vs-nacional/3axjor"
+   }
+  ],
+  "sources": [
+   "https://www.fotmob.com/matches/fc-porto-vs-nacional/3axjor",
+   "https://onefootball.com/en/news/injuries-force-farioli-into-several-changes-at-fc-porto-for-nacional-clash-42392583"
+  ],
+  "lineup": null,
+  "board": "downgrade",
+  "top_block": true,
+  "netStars": 0,
+  "netKey": 4,
+  "llmAt": "2026-12-22T20:23:07.423504+00:00",
+  "sport": "tennis",
+  "signals": [],
+  "status": "no_key_absence",
+  "aiSummary": "Match: FC Porto vs Nacional (tennis). Our pick: FC Porto (home).",
+  "aiSummarySig": "2026-12-22T20:23:07.423504+00:00|False"
+ },
+ "volleyball|FC Porto|Nacional": {
+  "checkedAt": "2026-12-22T20:23:07.423504+00:00",
+  "source": "llm",
+  "confirmed": false,
+  "side": "home",
+  "home": [
+   {
+    "name": "Santiago Giménez",
+    "importance": "key",
+    "status": "out",
+    "reason": "Lesão no tornozelo"
+   }
+  ],
+  "away": [],
+  "sources": [
+   "https://fcportonews.info/injuries",
+   "https://www.fotmob.com/matches/fc-porto-vs-nacional/3axjor",
+   "https://starting11.com/fc-porto/injuries",
+   "https://www.tufutbolero.com/en/news/martim-fernandes-misses-famalicao-trip-with-adductor-problem-824f3e",
+   "https://www.sportsgambler.com/injuries/football/portugal-primeira-liga/"
+  ],
+  "lineup": null,
+  "board": "ok",
+  "top_block": false,
+  "netStars": 0,
+  "netKey": 1,
+  "llmAt": "2026-12-22T20:23:07.423504+00:00",
+  "sport": "volleyball",
+  "signals": [],
+  "status": "no_key_absence",
+  "aiSummary": "FC Porto (home) faces Nacional (away) in a volleyball match. FC Porto is without key player Santiago Giménez (out: Lesão no tornozelo).",
+  "aiSummarySig": "2026-12-22T20:23:07.423504+00:00|False"
  }
 }
