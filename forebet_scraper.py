@@ -128,6 +128,53 @@ _forebet_cache = {}
 _forebet_html_cache = {}
 _FOREBET_HTML_CACHE_TTL = 3600  # 1 godzina - mecze dzienne się nie zmieniają
 
+# Process-wide circuit breaker / negative cache when Forebet is blocked or unreachable.
+_FOREBET_BLOCK_COOLDOWN_S = int(os.getenv('FOREBET_BLOCK_COOLDOWN_S', '1800'))
+_forebet_blocked_until: float = 0.0
+_forebet_block_reason: Optional[str] = None
+_forebet_failed_keys: Dict[str, float] = {}
+
+_CF_BLOCK_MARKERS = (
+    'cf-browser-verification',
+    'challenge-platform',
+    'just a moment',
+    'verifying you are human',
+    'checking your browser',
+    'loading-verifying',
+    'lds-ring',
+    'attention required! | cloudflare',
+)
+
+
+def _is_cf_block_html(html: Optional[str]) -> bool:
+    """Return True when HTML looks like a Cloudflare anti-bot challenge page."""
+    if not html:
+        return False
+    html_lower = html.lower()
+    return any(marker in html_lower for marker in _CF_BLOCK_MARKERS)
+
+
+def is_forebet_blocked() -> bool:
+    """Return True while the process-wide Forebet fail-fast circuit breaker is open."""
+    return time.time() < _forebet_blocked_until
+
+
+def _mark_forebet_blocked(reason: str) -> None:
+    """Open the process-wide Forebet circuit breaker for _FOREBET_BLOCK_COOLDOWN_S seconds."""
+    global _forebet_blocked_until, _forebet_block_reason
+    _forebet_blocked_until = time.time() + _FOREBET_BLOCK_COOLDOWN_S
+    _forebet_block_reason = reason
+    cooldown_min = max(1, _FOREBET_BLOCK_COOLDOWN_S // 60)
+    print(f"   ⚠️ Forebet unavailable ({reason}) - fail-fast active for {cooldown_min} min; skipping further Forebet lookups in this run")
+
+
+def reset_forebet_circuit_breaker() -> None:
+    """Reset circuit breaker and negative cache state (intended for unit tests)."""
+    global _forebet_blocked_until, _forebet_block_reason
+    _forebet_blocked_until = 0.0
+    _forebet_block_reason = None
+    _forebet_failed_keys.clear()
+
 
 def prefetch_forebet_html(sport: str, match_date: str = None) -> bool:
     """
@@ -156,6 +203,15 @@ def prefetch_forebet_html(sport: str, match_date: str = None) -> bool:
         if cache_age < _FOREBET_HTML_CACHE_TTL:
             print(f"   📋 Forebet {sport}: Już w cache ({len(cached_html)} znaków, {cache_age:.0f}s)")
             return True
+
+    if is_forebet_blocked():
+        print(f"   ⏭️ Forebet {sport}: skipped (fail-fast active: {_forebet_block_reason or 'blocked'})")
+        return False
+
+    failed_at = _forebet_failed_keys.get(sport_cache_key)
+    if failed_at is not None and (time.time() - failed_at) < _FOREBET_BLOCK_COOLDOWN_S:
+        print(f"   ⏭️ Forebet {sport}: skipped (negative cache hit)")
+        return False
     
     print(f"   🔥 Forebet {sport}: Prefetch HTML...")
     
@@ -196,44 +252,49 @@ def prefetch_forebet_html(sport: str, match_date: str = None) -> bool:
     try:
         from curl_cffi import requests as curl_requests
         print(f"   🔥 Forebet {sport}: Próbuję curl_cffi...")
-        resp = curl_requests.get(url, impersonate='chrome', timeout=20)
+        resp = curl_requests.get(url, impersonate='chrome', timeout=15)
+        if resp.status_code in (403, 503) or _is_cf_block_html(resp.text):
+            _forebet_failed_keys[sport_cache_key] = time.time()
+            _mark_forebet_blocked(f"HTTP {resp.status_code} / Cloudflare anti-bot challenge")
+            return False
         if resp.status_code == 200:
             curl_html = resp.text
             is_forebet_curl = 'rcnt' in curl_html or 'fprc' in curl_html or 'forepr' in curl_html
-            is_cf_block = 'cf-browser-verification' in curl_html or 'challenge-platform' in curl_html
             html_lower_curl = curl_html.lower()
             sport_matches_curl = any(kw in html_lower_curl for kw in keywords)
             
-            if is_forebet_curl and not is_cf_block and sport_matches_curl:
+            if is_forebet_curl and sport_matches_curl:
                 soup = BeautifulSoup(curl_html, 'html.parser')
                 _forebet_html_cache[sport_cache_key] = (curl_html, soup, time.time())
                 print(f"   ✅ Forebet {sport}: curl_cffi SUCCESS! ({len(curl_html)} znaków)")
                 return True
             else:
-                print(f"   ⚠️ curl_cffi: forebet={is_forebet_curl}, cf_block={is_cf_block}, sport={sport_matches_curl}")
+                print(f"   ⚠️ curl_cffi: forebet={is_forebet_curl}, sport={sport_matches_curl}")
     except ImportError:
         pass
     except Exception as e:
         print(f"   ⚠️ curl_cffi error: {e}")
     
-    # 🔥 METODA 2: Cloudflare Bypass (FlareSolverr etc.) - fallback
-    # Retry loop - w CI mniej prób dla szybkości
-    max_retries = 2 if IS_CI_CD else 3
+    # 🔥 METODA 2: Cloudflare Bypass (FlareSolverr etc.) - single fail-fast attempt
+    if is_forebet_blocked():
+        return False
+    max_retries = 1
     for attempt in range(max_retries):
         try:
             fetch_url = url
-            if attempt > 0:
-                cache_buster = int(time.time())
-                fetch_url = f"{url}{'&' if '?' in url else '?'}_cb={cache_buster}"
-                print(f"   🔄 Retry {attempt + 1}/{max_retries}...")
-                time.sleep(1.5 if IS_CI_CD else 3)
-            
             if CLOUDFLARE_BYPASS_AVAILABLE:
                 html_content = fetch_forebet_with_bypass(fetch_url, debug=False, sport=sport_lower)
             else:
                 print(f"   ⚠️ Cloudflare Bypass niedostępny")
+                _forebet_failed_keys[sport_cache_key] = time.time()
+                _mark_forebet_blocked("Forebet blocked or unreachable")
                 return False
             
+            if html_content and _is_cf_block_html(html_content):
+                _forebet_failed_keys[sport_cache_key] = time.time()
+                _mark_forebet_blocked("Cloudflare anti-bot challenge")
+                return False
+
             if html_content:
                 is_forebet = (
                     'rcnt' in html_content or
@@ -250,12 +311,14 @@ def prefetch_forebet_html(sport: str, match_date: str = None) -> bool:
                     print(f"   ✅ Forebet {sport}: Prefetch SUCCESS! ({len(html_content)} znaków)")
                     return True
                 elif is_forebet and not sport_matches:
-                    print(f"   ⚠️ Forebet {sport}: HTML nie pasuje do sportu, retry...")
+                    print(f"   ⚠️ Forebet {sport}: HTML nie pasuje do sportu")
                     continue
         except Exception as e:
             print(f"   ⚠️ Prefetch error: {e}")
     
-    print(f"   ❌ Forebet {sport}: Prefetch FAILED po {max_retries} próbach")
+    _forebet_failed_keys[sport_cache_key] = time.time()
+    _mark_forebet_blocked("Forebet blocked or unreachable")
+    print(f"   ❌ Forebet {sport}: Prefetch FAILED (fail-fast)")
     return False
 
 
@@ -1037,6 +1100,45 @@ def search_forebet_prediction(
         - error (str): Komunikat błędu jeśli wystąpił
     """
     
+    result = {
+        'success': False,
+        'prediction': None,
+        'probability': None,
+        'home_prob': None,
+        'draw_prob': None,
+        'away_prob': None,
+        'over_under': None,
+        'btts': None,
+        'avg_goals': None,
+        'match_time': None,
+        'league': None,
+        'error': None
+    }
+
+    # Fast cache and circuit-breaker checks BEFORE starting Xvfb, network, or Selenium.
+    cached = _get_cached_forebet(sport, home_team, away_team, match_date)
+    if cached:
+        print(f"      📋 Forebet (cache hit): {cached.get('prediction', 'N/A')}")
+        return cached
+
+    if is_forebet_blocked():
+        result['error'] = f"Forebet unavailable ({_forebet_block_reason or 'blocked'})"
+        return result
+
+    # 🔥 CACHE HTML PER SPORT + DATA - najważniejsza optymalizacja!
+    sport_lower = sport.lower()
+    # WAŻNE: Cache per data + sport, bo Forebet pokazuje mecze tylko dla konkretnej daty!
+    sport_cache_key = f"{sport_lower}_{match_date}"
+
+    failed_at = _forebet_failed_keys.get(sport_cache_key)
+    if (
+        failed_at is not None
+        and (time.time() - failed_at) < _FOREBET_BLOCK_COOLDOWN_S
+        and sport_cache_key not in _forebet_html_cache
+    ):
+        result['error'] = f"Forebet unavailable ({_forebet_block_reason or 'recent fetch failed'})"
+        return result
+
     # Auto-detect CI/CD environment (GitHub Actions, GitLab CI, etc.)
     if use_xvfb is None:
         import os
@@ -1057,37 +1159,9 @@ def search_forebet_prediction(
             print(f"      ⚠️ Xvfb failed: {e}, using headless mode")
             headless = True
     
-    # Sprawdź cache (z kluczem sport/home/away/date)
-    cached = _get_cached_forebet(sport, home_team, away_team, match_date)
-    if cached:
-        print(f"      📋 Forebet (cache hit): {cached.get('prediction', 'N/A')}")
-        if xvfb_display:
-            xvfb_display.stop()
-        return cached
-    
-    result = {
-        'success': False,
-        'prediction': None,
-        'probability': None,
-        'home_prob': None,
-        'draw_prob': None,
-        'away_prob': None,
-        'over_under': None,
-        'btts': None,
-        'avg_goals': None,
-        'match_time': None,
-        'league': None,
-        'error': None
-    }
-    
     own_driver = False
     html_content = None
     soup = None
-    
-    # 🔥 CACHE HTML PER SPORT + DATA - najważniejsza optymalizacja!
-    sport_lower = sport.lower()
-    # WAŻNE: Cache per data + sport, bo Forebet pokazuje mecze tylko dla konkretnej daty!
-    sport_cache_key = f"{sport_lower}_{match_date}"
     
     if sport_cache_key in _forebet_html_cache:
         cached_html, cached_soup, cache_time = _forebet_html_cache[sport_cache_key]
@@ -1126,20 +1200,27 @@ def search_forebet_prediction(
             _curl_url = f"{_base_url_curl}?date={match_date}" if match_date and match_date != _today_curl else _base_url_curl
             
             print(f"      🔥 curl_cffi: Próbuję pobrać {sport} → {_curl_url}")
-            _curl_resp = curl_requests.get(_curl_url, impersonate='chrome', timeout=20)
+            _curl_resp = curl_requests.get(_curl_url, impersonate='chrome', timeout=15)
             
+            if _curl_resp.status_code in (403, 503) or _is_cf_block_html(_curl_resp.text):
+                _forebet_failed_keys[sport_cache_key] = time.time()
+                _mark_forebet_blocked(f"HTTP {_curl_resp.status_code} / Cloudflare anti-bot challenge")
+                result['error'] = 'Forebet blocked by Cloudflare challenge'
+                if xvfb_display:
+                    xvfb_display.stop()
+                return result
+
             if _curl_resp.status_code == 200:
                 _curl_html = _curl_resp.text
                 _is_fb = 'rcnt' in _curl_html or 'fprc' in _curl_html or 'forepr' in _curl_html
-                _is_cf = 'cf-browser-verification' in _curl_html or 'challenge-platform' in _curl_html
                 
-                if _is_fb and not _is_cf:
+                if _is_fb:
                     html_content = _curl_html
                     soup = BeautifulSoup(html_content, 'html.parser')
                     _forebet_html_cache[sport_cache_key] = (html_content, soup, time.time())
                     print(f"      ✅ curl_cffi SUCCESS! ({len(html_content)} znaków)")
                 else:
-                    print(f"      ⚠️ curl_cffi: forebet={_is_fb}, cf_block={_is_cf}")
+                    print(f"      ⚠️ curl_cffi: forebet={_is_fb}")
             else:
                 print(f"      ⚠️ curl_cffi: status {_curl_resp.status_code}")
         except ImportError:
@@ -1196,27 +1277,16 @@ def search_forebet_prediction(
             }
             keywords = sport_check_keywords.get(sport_lower, ['predictions'])
             
-            # 🔥 RETRY LOOP - 2 próby z różnymi sesjami FlareSolverr
-            max_retries = 2
+            # 🔥 Single fail-fast attempt in CI (never hang retrying Cloudflare challenges)
+            max_retries = 1
             for retry_attempt in range(max_retries):
                 try:
-                    # 🔥 Przy kolejnej próbie - dodaj timestamp do URL żeby ominąć cache
                     fetch_url = url
-                    if retry_attempt > 0:
-                        cache_buster = int(time.time())
-                        fetch_url = f"{url}{'&' if '?' in url else '?'}_cb={cache_buster}"
-                        print(f"      🔄 Retry {retry_attempt + 1}/{max_retries} z cache buster: {fetch_url}")
-                    
                     html_content = fetch_forebet_with_bypass(fetch_url, debug=True, sport=sport_lower)
                     
                     if html_content:
                         # 🔥 WERYFIKACJA: Sprawdź czy to prawdziwa strona Forebet!
-                        is_cloudflare = (
-                            'loading-verifying' in html_content or
-                            'lds-ring' in html_content or
-                            'checking your browser' in html_content.lower() or
-                            'verifying you are human' in html_content.lower()
-                        )
+                        is_cloudflare = _is_cf_block_html(html_content)
                         
                         is_forebet = (
                             'rcnt' in html_content or
@@ -1242,9 +1312,6 @@ def search_forebet_prediction(
                             break  # SUKCES - wyjdź z retry loop
                         elif is_forebet and not sport_matches:
                             print(f"      ⚠️ Forebet HTML nie zawiera sportu {sport}! (FlareSolverr cache?)")
-                            if retry_attempt < max_retries - 1:
-                                print(f"      🔄 Czekam 3s i próbuję ponownie z nową sesją...")
-                                time.sleep(3)  # Czekaj przed retry
                             html_content = None  # NIE cachuj
                         else:
                             print(f"      ⚠️ Bypass zwrócił nieznany HTML")
@@ -1255,6 +1322,14 @@ def search_forebet_prediction(
                 except Exception as e:
                     print(f"      ⚠️ Cloudflare Bypass error: {e}")
                     html_content = None
+
+            if html_content is None:
+                _forebet_failed_keys[sport_cache_key] = time.time()
+                _mark_forebet_blocked("Forebet unavailable in CI")
+                result['error'] = 'Forebet blocked or unavailable in CI'
+                if xvfb_display:
+                    xvfb_display.stop()
+                return result
         
         # Lokalnie - curl_cffi (najszybsza metoda) → Puppeteer → Selenium fallback
         elif not IS_CI_CD:

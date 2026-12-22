@@ -803,8 +803,8 @@ def get_flaresolverr_session(url: str) -> Optional[Dict[str, Any]]:
     try:
         resp = requests.post(
             endpoint,
-            json={'cmd': 'request.get', 'url': url, 'maxTimeout': 120000},
-            timeout=150,
+            json={'cmd': 'request.get', 'url': url, 'maxTimeout': 45000},
+            timeout=60,
         )
         if resp.status_code != 200:
             print(f"   ⚠️ FlareSolverr HTTP {resp.status_code} — brak sesji CF")
@@ -844,6 +844,9 @@ def _html_from_puppeteer(sport: str, match_date: Optional[str],
     session = get_flaresolverr_session(build_sport_url(sport, match_date))
     if session:
         cookies_file = _write_cf_session(session)
+    elif os.getenv('CI') == 'true' or os.getenv('GITHUB_ACTIONS') == 'true':
+        print("   ⚠️ Forebet unavailable in CI (no session) - skipping Puppeteer")
+        return None
 
     try:
         return fb.fetch_forebet_with_puppeteer(
@@ -924,17 +927,26 @@ def fetch_forebet_day_html(sport: str, match_date: Optional[str] = None,
     if match_date is None:
         match_date = datetime.now().strftime('%Y-%m-%d')
 
+    if getattr(fb, 'is_forebet_blocked', lambda: False)():
+        print(f"   ⏭️ Forebet {sport}: blocked/fail-fast active - skipping")
+        return None
+
     # 18.10 koszykówka: Puppeteer dostał pustą stronę (9.5 KB, 0 wierszy —
     # blokada Cloudflare), a szybkie metody dały 3 mecze zamiast ~330.
-    # Pusta strona to zwykle chwilowy challenge — ponawiamy Puppeteera
-    # po przerwie (świeża sesja CF) zanim zejdziemy do gorszych metod.
-    attempts: List[str] = (['puppeteer', 'puppeteer', 'puppeteer', 'fast'] if prefer_puppeteer
-                           else ['fast', 'puppeteer', 'puppeteer'])
+    # W CI ograniczamy próby, żeby nie wisieć na blokadzie antybotowej.
+    is_ci = os.getenv('CI') == 'true' or os.getenv('GITHUB_ACTIONS') == 'true'
+    if prefer_puppeteer:
+        attempts: List[str] = ['puppeteer', 'fast'] if is_ci else ['puppeteer', 'puppeteer', 'puppeteer', 'fast']
+    else:
+        attempts = ['fast', 'puppeteer'] if is_ci else ['fast', 'puppeteer', 'puppeteer']
     tried_pp = 0
 
     best_html = None
     best_fresh = 0
     for method in attempts:
+        if getattr(fb, 'is_forebet_blocked', lambda: False)():
+            print(f"   ⏭️ Forebet {sport}: fail-fast triggered - stopping further attempts")
+            break
         if method == 'puppeteer':
             if best_fresh >= 20:      # mamy już pełną listę — nie ponawiamy
                 continue

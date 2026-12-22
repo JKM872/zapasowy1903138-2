@@ -398,15 +398,13 @@ class CloudflareBypass:
         # 🔥 W CI/CD - FlareSolverr PIERWSZA (Puppeteer nie działa na GitHub Actions!)
         if IS_CI:
             methods = [
-                ('flaresolverr', self._try_flaresolverr),  # 🔥 DZIAŁA W CI/CD!
-                ('flaresolverr_session', self._try_flaresolverr_with_session),
+                ('flaresolverr', self._try_flaresolverr),
                 ('zenrows', self._try_zenrows),  # API services
                 ('scraperapi', self._try_scraperapi),
                 ('scrapingbee', self._try_scrapingbee),
                 # Puppeteer pominięty - nie działa na GitHub Actions
                 ('curl_cffi', self._try_curl_cffi),
                 ('cloudscraper', self._try_cloudscraper),
-                ('archive', self._try_archive),  # Fallback
             ]
         else:
             methods = [
@@ -447,7 +445,8 @@ class CloudflareBypass:
                             self.log(f"✅ SUKCES z metodą: {method_name}")
                             return html
                         else:
-                            self.log(f"⚠️ {method_name}: Cloudflare challenge wykryty, strona nie przeszła")
+                            self.log(f"⚠️ {method_name}: Cloudflare anti-bot challenge wykryty - fail-fast, przerywam kaskadę")
+                            break
                     else:
                         self.log(f"⚠️ {method_name}: za krótka odpowiedź ({len(html) if html else 0} znaków)")
                 except Exception as e:
@@ -471,8 +470,8 @@ class CloudflareBypass:
             self.log("⚠️ FlareSolverr health check failed - skipping FlareSolverr")
             return None
         
-        # 🔥 Forebet wymaga DUŻO czasu - próbujemy 3 razy
-        timeouts = [120000, 180000, 300000]  # 2, 3, 5 minut
+        # Fail-fast single attempt cap (avoid hanging CI jobs on Cloudflare challenges)
+        timeouts = [45000]
         
         # 🍪 GDPR Consent cookies - Forebet używa FundingChoices (fc)
         consent_cookies = [
@@ -500,7 +499,7 @@ class CloudflareBypass:
         
         for attempt, flare_timeout in enumerate(timeouts, 1):
             try:
-                self.log(f"🐳 FlareSolverr (próba {attempt}/3, timeout: {flare_timeout//1000}s)")
+                self.log(f"🐳 FlareSolverr (próba {attempt}/{len(timeouts)}, timeout: {flare_timeout//1000}s)")
                 
                 # 🍪 Wstrzyknij cookies consent w żądaniu
                 payload = {
@@ -514,7 +513,7 @@ class CloudflareBypass:
                     FLARESOLVERR_URL,
                     headers={"Content-Type": "application/json"},
                     json=payload,
-                    timeout=flare_timeout // 1000 + 60  # timeout + 60 sekund buffer
+                    timeout=flare_timeout // 1000 + 15
                 )
                 
                 if response.status_code == 200:
@@ -557,25 +556,13 @@ class CloudflareBypass:
                             # Jeśli mamy Cloudflare indicators LUB brak Forebet indicators - FAIL!
                             
                             if is_cloudflare_challenge:
-                                self.log(f"⚠️ Próba {attempt}: Cloudflare challenge (loading-verifying={has_loading_verifying}, lds-ring={has_lds_ring})")
-                                if attempt < len(timeouts):
-                                    self.log(f"   Próbuję ponownie z dłuższym timeout...")
-                                    time.sleep(5)  # Krótka pauza
-                                    continue
-                                else:
-                                    self.log(f"❌ Wszystkie próby wyczerpane - Cloudflare nie został ominięty")
-                                    return None
+                                self.log(f"⚠️ Próba {attempt}: Cloudflare challenge (loading-verifying={has_loading_verifying}, lds-ring={has_lds_ring}) - przerywam natychmiast")
+                                return None
                             
                             # 🔥 KRYTYCZNE: Wymaga elementów Forebet!
                             if not is_forebet_page:
                                 self.log(f"⚠️ Próba {attempt}: Brak elementów Forebet (rcnt={has_rcnt}, tr_0/1={has_match_rows})")
-                                if attempt < len(timeouts):
-                                    self.log(f"   Próbuję ponownie z dłuższym timeout...")
-                                    time.sleep(5)
-                                    continue
-                                else:
-                                    self.log(f"❌ Wszystkie próby wyczerpane - brak elementów Forebet")
-                                    return None
+                                return None
                             
                             # ✅ SUKCES: Ma elementy Forebet i NIE ma Cloudflare challenge!
                             self.log(f"🐳 FlareSolverr SUCCESS! ({len(html)} znaków)")
@@ -606,10 +593,8 @@ class CloudflareBypass:
                     self.log("   Hint: docker run -d -p 8191:8191 ghcr.io/flaresolverr/flaresolverr:latest")
                 return None  # Nie ma sensu próbować dalej
             except requests.exceptions.Timeout:
-                self.log(f"⚠️ FlareSolverr: timeout próby {attempt} ({flare_timeout//1000}s)")
-                if attempt < len(timeouts):
-                    self.log(f"   Próbuję ponownie z dłuższym timeout ({timeouts[attempt]//1000}s)...")
-                continue  # Spróbuj z dłuższym timeout
+                self.log(f"⚠️ FlareSolverr: timeout próby {attempt} ({flare_timeout//1000}s) - fail-fast")
+                return None
             except Exception as e:
                 self.log(f"⚠️ FlareSolverr error: {type(e).__name__}: {str(e)[:80]}")
                 if IS_CI:
