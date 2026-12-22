@@ -84,7 +84,7 @@ concurrency:
 jobs:
   dropping-odds:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 55
     permissions:
       contents: write
 
@@ -93,15 +93,6 @@ jobs:
       max-parallel: 6
       matrix:
         sport: [football, basketball, tennis, hockey, handball, volleyball, esports, baseball, rugby]
-
-    services:
-      flaresolverr:
-        image: ghcr.io/flaresolverr/flaresolverr:latest
-        ports:
-          - 8191:8191
-        env:
-          LOG_LEVEL: info
-          CAPTCHA_SOLVER: none
 
     steps:
       - name: Skip non-selected sports / off-schedule run
@@ -129,13 +120,6 @@ jobs:
           python-version: '3.11'
           cache: 'pip'
 
-      - name: Setup Node.js
-        if: steps.skip-check.outputs.skip != 'true'
-        uses: actions/setup-node@v6
-        with:
-          node-version: '24'
-          cache: 'npm'
-
       - name: Install Chrome
         if: steps.skip-check.outputs.skip != 'true'
         run: |
@@ -143,7 +127,6 @@ jobs:
           sudo apt-get install -y google-chrome-stable
           CHROME_PATH="$(command -v google-chrome || command -v google-chrome-stable)"
           echo "CHROME_BIN=${CHROME_PATH}" >> $GITHUB_ENV
-          echo "PUPPETEER_EXECUTABLE_PATH=${CHROME_PATH}" >> $GITHUB_ENV
 
       - name: Install ChromeDriver
         if: steps.skip-check.outputs.skip != 'true'
@@ -165,30 +148,7 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
           sudo apt-get update && sudo apt-get install -y libcurl4-openssl-dev libssl-dev
-          pip install curl-cffi cloudscraper httpx[http2]
-          pip install 'requests[socks]' 'PySocks>=1.7.1'
-
-      - name: Install Node.js dependencies
-        if: steps.skip-check.outputs.skip != 'true'
-        run: npm ci || npm install
-
-      - name: Wait for FlareSolverr
-        if: steps.skip-check.outputs.skip != 'true'
-        run: |
-          echo "Waiting for FlareSolverr..."
-          for i in {1..30}; do
-            if curl -s http://localhost:8191/health | grep -q '"status"'; then
-              echo "FlareSolverr is ready"
-              break
-            fi
-            echo "Waiting... ($i/30)"
-            sleep 2
-          done
-
-      - name: Setup Tor (SOCKS5 on :9050)
-        if: steps.skip-check.outputs.skip != 'true'
-        continue-on-error: true
-        run: bash tools/setup_tor.sh
+          pip install curl-cffi cloudscraper httpx[http2] 'requests[socks]' 'PySocks>=1.7.1'
 
       - name: Resolve target date
         if: steps.skip-check.outputs.skip != 'true'
@@ -204,13 +164,13 @@ jobs:
       - name: Run OddsSafari dropping-odds pipeline (${{ matrix.sport }})
         if: steps.skip-check.outputs.skip != 'true'
         env:
-          FLARESOLVERR_URL: "http://localhost:8191/v1"
+          ODDSSAFFARI_BUDGET_S: "1800"
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           GEMINI_API_KEYS: ${{ secrets.GEMINI_API_KEYS }}
-          SOFASCORE_PROXY: "socks5h://localhost:9050"
           SOFASCORE_RELAY: ${{ secrets.SOFASCORE_RELAY }}
-          SOFASCORE_PROXY_PRIMARY: "1"
+          SOFASCORE_LISTING_CACHE_DIR: /tmp/sofa_listing
           SOFASCORE_COOKIES: ${{ secrets.SOFASCORE_COOKIES }}
         run: |
           TARGET_DATE="${{ steps.resolve-date.outputs.target }}"

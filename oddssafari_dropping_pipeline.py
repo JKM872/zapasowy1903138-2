@@ -636,7 +636,7 @@ def _enrich_row(
                 url,
                 driver,
                 away_team_focus=away_focus,
-                use_forebet=use_forebet,
+                use_forebet=False,
                 use_sofascore=use_sofascore,
                 sport=sport,
             )
@@ -1102,26 +1102,20 @@ def _fill_votes_and_forebet(
                     f" ({votes.get('sofascore_total_votes')} głosów)"
                 )
 
-    if use_forebet and not enrichment.get("forebet_prediction") and driver is not None:
+    if use_forebet and not enrichment.get("forebet_prediction"):
         try:
-            from forebet_scraper import search_forebet_prediction
+            from pickly_prediction_engine import lookup_or_predict_pickly
 
-            fb = search_forebet_prediction(
+            fb = lookup_or_predict_pickly(
                 home_team,
                 away_team,
-                match_date=date or "",
-                driver=driver,
                 sport=sport,
-                # Forebet wymaga trybu widocznego — tak samo jak w głównym
-                # pipeline; w CI obsługuje to xvfb (use_xvfb auto-detect).
-                headless=False,
+                date_str=date or "",
             )
         except Exception as exc:
-            logger.debug("Forebet lookup failed: %s", exc)
+            logger.debug("PicklyPro Engine lookup failed: %s", exc)
             fb = None
 
-        # Główny pipeline bramkuje na 'success' — bez tego częściowy wynik
-        # trafiałby do maila jako pełna predykcja.
         if isinstance(fb, dict) and fb.get("success"):
             for key in (
                 "prediction", "probability", "exact_score", "over_under",
@@ -1132,7 +1126,7 @@ def _fill_votes_and_forebet(
                     enrichment[f"forebet_{key}"] = val
             changed = True
             print(
-                f"   🔮 Forebet: {fb.get('prediction')}"
+                f"   🚀 PicklyPro Engine ({fb.get('source')}): {fb.get('prediction')}"
                 f" ({fb.get('probability')}%)"
             )
 
@@ -1465,6 +1459,8 @@ def main(argv: Optional[List[str]] = None) -> int:
         # the events that carry the most signal are the ones with form data.
         rows.sort(key=lambda r: (r.drop_pct or 0.0), reverse=True)
         enrich_budget = args.max_enrich if args.max_enrich and args.max_enrich > 0 else None
+        time_budget_s = int(os.getenv("ODDSSAFFARI_BUDGET_S", "0") or "0")
+        time_deadline = (time.time() + time_budget_s) if time_budget_s > 0 else None
         enriched_so_far = 0
         # Set to an error string once the browser proves unusable, so we stop
         # retrying it for every remaining row.
@@ -1501,7 +1497,9 @@ def main(argv: Optional[List[str]] = None) -> int:
             )
             enrichment: Optional[Dict[str, Any]] = None
 
-            budget_left = enrich_budget is None or enriched_so_far < enrich_budget
+            budget_left = (enrich_budget is None or enriched_so_far < enrich_budget) and (
+                time_deadline is None or time.time() < time_deadline
+            )
 
             if qualifies and not args.dry_run and not budget_left:
                 # Still reported, just without form/H2H.

@@ -5778,10 +5778,14 @@ _GROQ_MODULE = None
 # Model można nadpisać env var `SOFASCORE_GEMINI_MODELS=model1,model2,...`.
 _GEMINI_MODEL_CHAIN_DEFAULT = [
     'gemini-4-hydrogen',
+    'gemini-4-neon',
     'gemini-3.8-flash',
+    'gemini-3.7-flash',
     'gemini-3.6-flash',
     'gemini-3.5-flash-lite',
     'gemini-3.1-flash-lite',
+    'gemma-4-31b-it',
+    'gemma-4-26b-a4b-it',
 ]
 _GEMINI_MODEL_CHAIN: List[str] = [
     m.strip() for m in (

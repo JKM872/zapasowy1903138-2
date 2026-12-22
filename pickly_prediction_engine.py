@@ -22,11 +22,44 @@ import gzip
 import json
 import math
 import os
+import re
 from typing import Any, Dict, List, Optional, Tuple
 
 import competition_classifier as cc
 import elo_ratings as er
 import recency
+
+ENGINE_VERSION = 'pickly_v2'
+LEARNED_PARAMS_PATH = os.path.join(
+    os.path.dirname(os.path.abspath(__file__)), 'outputs', 'pickly_learned_params.json'
+)
+_LEARNED_CACHE: Dict[str, Any] = {'path': None, 'mtime': None, 'data': {}}
+_PICKLY_FILE_CACHE: Dict[Tuple[str, str], Tuple[float, List[Dict[str, Any]]]] = {}
+_LS_DAY_CACHE: Dict[Tuple[str, str], Tuple[float, List[Dict[str, Any]], Dict[str, Any]]] = {}
+
+
+def load_learned_params(path: Optional[str] = None, force: bool = False) -> Dict[str, Any]:
+    """Load promoted self-learned parameters from JSON with mtime caching."""
+    target = path or LEARNED_PARAMS_PATH
+    if not target or not os.path.isfile(target):
+        return {}
+    try:
+        mtime = os.path.getmtime(target)
+    except OSError:
+        return {}
+    if not force and _LEARNED_CACHE['path'] == target and _LEARNED_CACHE['mtime'] == mtime:
+        return _LEARNED_CACHE['data']
+    try:
+        with open(target, encoding='utf-8') as fh:
+            data = json.load(fh)
+        if not isinstance(data, dict):
+            data = {}
+    except (OSError, ValueError):
+        data = {}
+    _LEARNED_CACHE['path'] = target
+    _LEARNED_CACHE['mtime'] = mtime
+    _LEARNED_CACHE['data'] = data
+    return data
 
 # ---------------------------------------------------------------------------
 # Sport configurations
@@ -64,30 +97,36 @@ _SET_SPORTS = frozenset({
 })
 
 _ENSEMBLE_WEIGHTS_DEFAULT: Dict[str, float] = {
-    'stat_model': 0.30,
-    'market': 0.26,
-    'form10': 0.14,
-    'standings': 0.10,
-    'h2h': 0.08,
+    'market': 0.32,
+    'stat_model': 0.22,
+    'season_form': 0.12,
+    'form10': 0.08,
+    'standings': 0.07,
+    'h2h': 0.05,
     'elo': 0.07,
-    'sofascore': 0.05,
+    'sofascore_rating': 0.04,
+    'sofascore': 0.03,
 }
 _ENSEMBLE_WEIGHTS_TENNIS: Dict[str, float] = {
-    'stat_model': 0.34,
-    'market': 0.25,
-    'form10': 0.16,
-    'h2h': 0.10,
+    'market': 0.34,
+    'stat_model': 0.22,
+    'season_form': 0.10,
+    'form10': 0.09,
+    'h2h': 0.07,
     'elo': 0.09,
-    'sofascore': 0.06,
+    'sofascore_rating': 0.06,
+    'sofascore': 0.03,
 }
 _ENSEMBLE_WEIGHTS_BASEBALL: Dict[str, float] = {
-    'market': 0.38,
-    'stat_model': 0.24,
-    'standings': 0.14,
-    'elo': 0.10,
-    'h2h': 0.08,
-    'sofascore': 0.06,
+    'market': 0.42,
+    'stat_model': 0.20,
+    'season_form': 0.12,
+    'standings': 0.09,
+    'elo': 0.09,
+    'h2h': 0.05,
+    'sofascore': 0.03,
 }
+_DEFAULT_SOFASCORE_TEMP = 2.6
 
 _GRAND_SLAM_RE_WORDS = (
     'australian open', 'french open', 'roland garros', 'wimbledon', 'us open',
@@ -156,32 +195,54 @@ def _round_int_probs(ph: float, pd: float, pa: float, two_way: bool) -> Tuple[in
     return floors[0], floors[1], floors[2]
 
 
+def _apply_temperature(
+    probs: Tuple[float, float, float],
+    temp: float,
+    two_way: bool,
+) -> Tuple[float, float, float]:
+    """Temperature scaling in log-probability space (temp > 1 softens overconfidence)."""
+    t = max(0.25, min(6.0, float(temp or 1.0)))
+    if abs(t - 1.0) < 1e-4:
+        return _norm_probs(probs[0], probs[1], probs[2], two_way=two_way)
+    inv_t = 1.0 / t
+    ph = max(1e-6, probs[0]) ** inv_t
+    pa = max(1e-6, probs[2]) ** inv_t
+    pd = 0.0 if two_way else (max(1e-6, probs[1]) ** inv_t)
+    return _norm_probs(ph, pd, pa, two_way=two_way)
+
+
 def _blend_weighted_score(
     ov_val: Optional[float], ov_n: int,
     vn_val: Optional[float], vn_n: int,
     st_val: Optional[float], st_n: int,
     prior: float,
     m0: float = 4.0,
+    se_val: Optional[float] = None,
+    se_n: int = 0,
 ) -> float:
-    """Blend overall (50%), venue (35%), and standings (15%) with Empirical-Bayes shrinkage."""
+    """Blend full-season (35%), last-10 (30%), venue (22%), and standings (13%) with EB shrinkage."""
     num = 0.0
     den = 0.0
+    if se_val is not None and se_n > 0:
+        w = 0.35 * min(1.0, se_n / 12.0)
+        num += w * se_val
+        den += w
     if ov_val is not None and ov_n > 0:
-        w = 0.50 * min(1.0, ov_n / 6.0)
+        w = (0.30 if (se_val is not None and se_n > 0) else 0.50) * min(1.0, ov_n / 6.0)
         num += w * ov_val
         den += w
     if vn_val is not None and vn_n > 0:
-        w = 0.35 * min(1.0, vn_n / 4.0)
+        w = (0.22 if (se_val is not None and se_n > 0) else 0.35) * min(1.0, vn_n / 4.0)
         num += w * vn_val
         den += w
     if st_val is not None and st_n > 0:
-        w = 0.15 * min(1.0, st_n / 8.0)
+        w = (0.13 if (se_val is not None and se_n > 0) else 0.15) * min(1.0, st_n / 8.0)
         num += w * st_val
         den += w
     if den <= 0.0:
         return prior
     obs = num / den
-    eff_n = min(10.0, ov_n * 0.6 + vn_n * 0.4 + st_n * 0.15)
+    eff_n = min(18.0, se_n * 0.45 + ov_n * 0.55 + vn_n * 0.35 + st_n * 0.15)
     return _shrink(obs, eff_n, prior, m0=m0)
 
 
@@ -365,7 +426,12 @@ class EloLookup:
         self.aliases = aliases or {}
 
     @classmethod
-    def for_sport(cls, sport: str, root: Optional[str] = None) -> 'EloLookup':
+    def for_sport(
+        cls,
+        sport: str,
+        root: Optional[str] = None,
+        learned_params: Optional[Dict[str, Any]] = None,
+    ) -> 'EloLookup':
         sport_l = (sport or 'football').lower()
         base = root or os.path.dirname(os.path.abspath(__file__))
         idx_path = os.path.join(base, 'outputs', 'team_index', f'{sport_l}.json.gz')
@@ -404,9 +470,20 @@ class EloLookup:
                 total += 1
                 if g[3] == g[4]:
                     draws += 1
-        draw_share = (draws / total) if (has_draw and total > 0) else 0.0
-        ha = 0.0 if sport_l in _TWO_WAY_SPORTS - {'basketball', 'american_football'} else (40.0 if has_draw else 20.0)
-        model = er.EloModel(sport=sport_l, k=24.0, home_advantage=ha, draw_share=draw_share)
+        lp = learned_params if learned_params is not None else load_learned_params()
+        elo_cfg = ((lp.get('sports') or {}).get(sport_l) or {}).get('elo') or {}
+
+        default_ds = (draws / total) if (has_draw and total > 0) else 0.0
+        default_ha = 0.0 if sport_l in _TWO_WAY_SPORTS - {'basketball', 'american_football'} else (40.0 if has_draw else 20.0)
+        k_val = float(elo_cfg.get('k_factor', 24.0))
+        ha_val = float(elo_cfg.get('home_adv', default_ha))
+        ds_val = float(elo_cfg.get('draw_share', default_ds)) if has_draw else 0.0
+        # Keep regulation draw share realistic if replay store uses final OT scores (e.g. hockey)
+        if has_draw and ds_val <= 0.02 and sport_l in ('football', 'handball', 'rugby'):
+            ds_val = {'football': 0.25, 'handball': 0.08, 'rugby': 0.04}[sport_l]
+        elif sport_l == 'hockey' and ds_val <= 0.05:
+            ds_val = 0.20
+        model = er.EloModel(sport=sport_l, k=k_val, home_advantage=ha_val, draw_share=ds_val)
 
         for g in games_sorted:
             if len(g) < 5:
@@ -458,33 +535,45 @@ def _poisson_dixon_coles_model(
     h_st: Optional[Dict[str, Any]], a_st: Optional[Dict[str, Any]],
     h2h_rows: List[Dict[str, Any]],
     home_team: str, away_team: str,
+    h_se: Optional[Dict[str, Any]] = None,
+    a_se: Optional[Dict[str, Any]] = None,
+    core_cfg: Optional[Dict[str, Any]] = None,
 ) -> Dict[str, Any]:
     bh, ba, max_g, total_line, rho = _POISSON_PARAMS.get(sport, _POISSON_PARAMS['football'])
-    avg_base = (bh + ba) / 2.0
+    cfg = core_cfg or {}
+    bh = float(cfg.get('base_home', bh))
+    ba = float(cfg.get('base_away', ba))
+    rho = float(cfg.get('rho_dc', rho))
+    m0 = float(cfg.get('m0', 4.0))
+    avg_base = max(0.2, (bh + ba) / 2.0)
 
     h_att = _blend_weighted_score(
         h_ov.get('weighted_scored'), h_ov.get('comp_count', 0),
         h_vn.get('weighted_scored'), h_vn.get('comp_count', 0),
         (h_st or {}).get('gf_pg'), (h_st or {}).get('played', 0),
-        prior=bh,
+        prior=bh, m0=m0,
+        se_val=(h_se or {}).get('weighted_scored'), se_n=(h_se or {}).get('comp_count', 0),
     )
     h_def = _blend_weighted_score(
         h_ov.get('weighted_conceded'), h_ov.get('comp_count', 0),
         h_vn.get('weighted_conceded'), h_vn.get('comp_count', 0),
         (h_st or {}).get('ga_pg'), (h_st or {}).get('played', 0),
-        prior=ba,
+        prior=ba, m0=m0,
+        se_val=(h_se or {}).get('weighted_conceded'), se_n=(h_se or {}).get('comp_count', 0),
     )
     a_att = _blend_weighted_score(
         a_ov.get('weighted_scored'), a_ov.get('comp_count', 0),
         a_vn.get('weighted_scored'), a_vn.get('comp_count', 0),
         (a_st or {}).get('gf_pg'), (a_st or {}).get('played', 0),
-        prior=ba,
+        prior=ba, m0=m0,
+        se_val=(a_se or {}).get('weighted_scored'), se_n=(a_se or {}).get('comp_count', 0),
     )
     a_def = _blend_weighted_score(
         a_ov.get('weighted_conceded'), a_ov.get('comp_count', 0),
         a_vn.get('weighted_conceded'), a_vn.get('comp_count', 0),
         (a_st or {}).get('ga_pg'), (a_st or {}).get('played', 0),
-        prior=bh,
+        prior=bh, m0=m0,
+        se_val=(a_se or {}).get('weighted_conceded'), se_n=(a_se or {}).get('comp_count', 0),
     )
 
     lh = bh * (h_att / avg_base) * (a_def / avg_base)
@@ -562,33 +651,47 @@ def _gaussian_margin_model(
     h_ov: Dict[str, Any], a_ov: Dict[str, Any],
     h_vn: Dict[str, Any], a_vn: Dict[str, Any],
     h_st: Optional[Dict[str, Any]], a_st: Optional[Dict[str, Any]],
+    h_se: Optional[Dict[str, Any]] = None,
+    a_se: Optional[Dict[str, Any]] = None,
+    core_cfg: Optional[Dict[str, Any]] = None,
 ) -> Dict[str, Any]:
     base_pts, home_adv, sigma, has_draw, default_line = _GAUSSIAN_PARAMS.get(
         sport, _GAUSSIAN_PARAMS['basketball']
     )
+    cfg = core_cfg or {}
+    base_pts = float(cfg.get('base_pts', base_pts))
+    home_adv = float(cfg.get('home_adv', home_adv))
+    sigma = max(1.0, float(cfg.get('sigma', sigma)))
+    draw_width = max(0.25, float(cfg.get('draw_width', 0.5)))
+    m0 = float(cfg.get('m0', 4.0))
+
     h_att = _blend_weighted_score(
         h_ov.get('weighted_scored'), h_ov.get('comp_count', 0),
         h_vn.get('weighted_scored'), h_vn.get('comp_count', 0),
         (h_st or {}).get('gf_pg'), (h_st or {}).get('played', 0),
-        prior=base_pts,
+        prior=base_pts, m0=m0,
+        se_val=(h_se or {}).get('weighted_scored'), se_n=(h_se or {}).get('comp_count', 0),
     )
     h_def = _blend_weighted_score(
         h_ov.get('weighted_conceded'), h_ov.get('comp_count', 0),
         h_vn.get('weighted_conceded'), h_vn.get('comp_count', 0),
         (h_st or {}).get('ga_pg'), (h_st or {}).get('played', 0),
-        prior=base_pts,
+        prior=base_pts, m0=m0,
+        se_val=(h_se or {}).get('weighted_conceded'), se_n=(h_se or {}).get('comp_count', 0),
     )
     a_att = _blend_weighted_score(
         a_ov.get('weighted_scored'), a_ov.get('comp_count', 0),
         a_vn.get('weighted_scored'), a_vn.get('comp_count', 0),
         (a_st or {}).get('gf_pg'), (a_st or {}).get('played', 0),
-        prior=base_pts,
+        prior=base_pts, m0=m0,
+        se_val=(a_se or {}).get('weighted_scored'), se_n=(a_se or {}).get('comp_count', 0),
     )
     a_def = _blend_weighted_score(
         a_ov.get('weighted_conceded'), a_ov.get('comp_count', 0),
         a_vn.get('weighted_conceded'), a_vn.get('comp_count', 0),
         (a_st or {}).get('ga_pg'), (a_st or {}).get('played', 0),
-        prior=base_pts,
+        prior=base_pts, m0=m0,
+        se_val=(a_se or {}).get('weighted_conceded'), se_n=(a_se or {}).get('comp_count', 0),
     )
 
     mu_h = max(0.5, ((h_att + a_def) / 2.0) + home_adv / 2.0)
@@ -596,8 +699,8 @@ def _gaussian_margin_model(
     margin = mu_h - mu_a
 
     if has_draw:
-        p_away = _norm_cdf((-0.5 - margin) / sigma)
-        p_home = 1.0 - _norm_cdf((0.5 - margin) / sigma)
+        p_away = _norm_cdf((-draw_width - margin) / sigma)
+        p_home = 1.0 - _norm_cdf((draw_width - margin) / sigma)
         p_draw = max(0.01, 1.0 - p_home - p_away)
         p_home, p_draw, p_away = _norm_probs(p_home, p_draw, p_away, two_way=False)
     else:
@@ -634,18 +737,21 @@ def _set_markov_model(
     h_st: Optional[Dict[str, Any]], a_st: Optional[Dict[str, Any]],
     h2h_prob_home: Optional[float],
     league: str = '',
+    core_cfg: Optional[Dict[str, Any]] = None,
 ) -> Dict[str, Any]:
+    cfg = core_cfg or {}
+    sr_w = float(cfg.get('sr_weight', 0.45))
     if sport == 'tennis':
         sets_to_win = 3 if _is_grand_slam(league) else 2
-        h_sr = _set_ratio(h_raw, 10)
-        a_sr = _set_ratio(a_raw, 10)
+        h_sr = _set_ratio(h_raw, 15)
+        a_sr = _set_ratio(a_raw, 15)
         h_wr = h_ov.get('weighted_win_rate', 0.5)
         a_wr = a_ov.get('weighted_win_rate', 0.5)
-        h_ov_str = 0.55 * h_wr + 0.45 * (h_sr if h_sr is not None else h_wr)
-        a_ov_str = 0.55 * a_wr + 0.45 * (a_sr if a_sr is not None else a_wr)
+        h_ov_str = (1.0 - sr_w) * h_wr + sr_w * (h_sr if h_sr is not None else h_wr)
+        a_ov_str = (1.0 - sr_w) * a_wr + sr_w * (a_sr if a_sr is not None else a_wr)
 
-        hs_sr = _set_ratio(h_surf_raw, 10)
-        as_sr = _set_ratio(a_surf_raw, 10)
+        hs_sr = _set_ratio(h_surf_raw, 20)
+        as_sr = _set_ratio(a_surf_raw, 20)
         hs_n = len(h_surf_raw)
         as_n = len(a_surf_raw)
         has_surf = hs_n >= 3 and as_n >= 3 and hs_sr is not None and as_sr is not None
@@ -657,8 +763,8 @@ def _set_markov_model(
         num = 0.35 * diff_ov
         den = 0.35
         if has_surf:
-            hs_wr = sum(1 for m in h_surf_raw[:10] if m.get('result') == 'W') / max(1, len(h_surf_raw[:10]))
-            as_wr = sum(1 for m in a_surf_raw[:10] if m.get('result') == 'W') / max(1, len(a_surf_raw[:10]))
+            hs_wr = sum(1 for m in h_surf_raw[:15] if m.get('result') == 'W') / max(1, len(h_surf_raw[:15]))
+            as_wr = sum(1 for m in a_surf_raw[:15] if m.get('result') == 'W') / max(1, len(a_surf_raw[:15]))
             diff_sf = (0.55 * hs_wr + 0.45 * hs_sr) - (0.55 * as_wr + 0.45 * as_sr)  # type: ignore[operator]
             num += 0.45 * diff_sf
             den += 0.45
@@ -666,36 +772,41 @@ def _set_markov_model(
             num += 0.12 * (h2h_prob_home - 0.5)
             den += 0.12
         diff = (num / den) + h_mom_adj + ret_adj
-        p_set = _clamp(0.5 + diff * 0.65, 0.18, 0.82)
+        set_scale = float(cfg.get('set_scale', 0.65))
+        p_set = _clamp(0.5 + diff * set_scale, 0.18, 0.82)
         p_home, dist = _bo_n_dist(p_set, sets_to_win)
         model_name = 'set_tennis_markov'
         line = 2.5 if sets_to_win == 2 else 3.5
 
     elif sport == 'volleyball':
         sets_to_win = 3
-        h_sr = _set_ratio(h_raw, 10, fivb_weight=True)
-        a_sr = _set_ratio(a_raw, 10, fivb_weight=True)
-        h_str = 0.60 * (h_sr if h_sr is not None else h_ov.get('weighted_win_rate', 0.5)) + 0.40 * h_ov.get('weighted_win_rate', 0.5)
-        a_str = 0.60 * (a_sr if a_sr is not None else a_ov.get('weighted_win_rate', 0.5)) + 0.40 * a_ov.get('weighted_win_rate', 0.5)
+        h_sr = _set_ratio(h_raw, 15, fivb_weight=True)
+        a_sr = _set_ratio(a_raw, 15, fivb_weight=True)
+        v_sr_w = float(cfg.get('sr_weight', 0.60))
+        h_str = v_sr_w * (h_sr if h_sr is not None else h_ov.get('weighted_win_rate', 0.5)) + (1.0 - v_sr_w) * h_ov.get('weighted_win_rate', 0.5)
+        a_str = v_sr_w * (a_sr if a_sr is not None else a_ov.get('weighted_win_rate', 0.5)) + (1.0 - v_sr_w) * a_ov.get('weighted_win_rate', 0.5)
         if h_st and a_st and h_st.get('ppg') is not None and a_st.get('ppg') is not None:
             sp_diff = (float(h_st['ppg']) - float(a_st['ppg'])) / 3.0
         else:
             sp_diff = 0.0
-        diff = (h_str - a_str) * 0.75 + sp_diff * 0.25 + 0.05  # modest home court advantage
-        p_set = _clamp(0.5 + diff * 0.65, 0.18, 0.82)
+        ha = float(cfg.get('home_adv', 0.05))
+        set_scale = float(cfg.get('set_scale', 0.65))
+        diff = (h_str - a_str) * 0.75 + sp_diff * 0.25 + ha
+        p_set = _clamp(0.5 + diff * set_scale, 0.18, 0.82)
         p_home, dist = _bo_n_dist(p_set, sets_to_win)
         model_name = 'set_volleyball_fivb'
         line = 3.5
 
     else:
-        # Table tennis / badminton / beach volleyball / darts / snooker / esports
         sets_to_win = 3 if sport == 'table_tennis' else 2
-        h_sr = _set_ratio(h_raw, 10)
-        a_sr = _set_ratio(a_raw, 10)
-        h_str = 0.55 * h_ov.get('weighted_win_rate', 0.5) + 0.45 * (h_sr if h_sr is not None else h_ov.get('weighted_win_rate', 0.5))
-        a_str = 0.55 * a_ov.get('weighted_win_rate', 0.5) + 0.45 * (a_sr if a_sr is not None else a_ov.get('weighted_win_rate', 0.5))
-        diff = (h_str - a_str) + (h_ov.get('momentum', 0.0) - a_ov.get('momentum', 0.0)) * 0.05
-        p_set = _clamp(0.5 + diff * 0.60, 0.18, 0.82)
+        h_sr = _set_ratio(h_raw, 15)
+        a_sr = _set_ratio(a_raw, 15)
+        h_str = (1.0 - sr_w) * h_ov.get('weighted_win_rate', 0.5) + sr_w * (h_sr if h_sr is not None else h_ov.get('weighted_win_rate', 0.5))
+        a_str = (1.0 - sr_w) * a_ov.get('weighted_win_rate', 0.5) + sr_w * (a_sr if a_sr is not None else a_ov.get('weighted_win_rate', 0.5))
+        ha = float(cfg.get('home_adv', 0.0))
+        set_scale = float(cfg.get('set_scale', 0.60))
+        diff = (h_str - a_str) + (h_ov.get('momentum', 0.0) - a_ov.get('momentum', 0.0)) * 0.05 + ha
+        p_set = _clamp(0.5 + diff * set_scale, 0.18, 0.82)
         p_home, dist = _bo_n_dist(p_set, sets_to_win)
         model_name = 'set_generic_markov'
         line = (2.5 if sets_to_win == 2 else 3.5)
@@ -722,40 +833,50 @@ def _pythagorean_baseball_model(
     h_ov: Dict[str, Any], a_ov: Dict[str, Any],
     h_vn: Dict[str, Any], a_vn: Dict[str, Any],
     h_st: Optional[Dict[str, Any]], a_st: Optional[Dict[str, Any]],
+    h_se: Optional[Dict[str, Any]] = None,
+    a_se: Optional[Dict[str, Any]] = None,
+    core_cfg: Optional[Dict[str, Any]] = None,
 ) -> Dict[str, Any]:
-    exp = 1.83
+    cfg = core_cfg or {}
+    exp = float(cfg.get('pyth_exp', 1.83))
+    ha = float(cfg.get('home_adv', 0.03))
+    m0 = float(cfg.get('m0', 5.0))
     base_runs = 4.5
     h_rs = _blend_weighted_score(
         h_ov.get('weighted_scored'), h_ov.get('comp_count', 0),
         h_vn.get('weighted_scored'), h_vn.get('comp_count', 0),
         (h_st or {}).get('gf_pg'), (h_st or {}).get('played', 0),
-        prior=base_runs, m0=5.0,
+        prior=base_runs, m0=m0,
+        se_val=(h_se or {}).get('weighted_scored'), se_n=(h_se or {}).get('comp_count', 0),
     )
     h_ra = _blend_weighted_score(
         h_ov.get('weighted_conceded'), h_ov.get('comp_count', 0),
         h_vn.get('weighted_conceded'), h_vn.get('comp_count', 0),
         (h_st or {}).get('ga_pg'), (h_st or {}).get('played', 0),
-        prior=base_runs, m0=5.0,
+        prior=base_runs, m0=m0,
+        se_val=(h_se or {}).get('weighted_conceded'), se_n=(h_se or {}).get('comp_count', 0),
     )
     a_rs = _blend_weighted_score(
         a_ov.get('weighted_scored'), a_ov.get('comp_count', 0),
         a_vn.get('weighted_scored'), a_vn.get('comp_count', 0),
         (a_st or {}).get('gf_pg'), (a_st or {}).get('played', 0),
-        prior=base_runs, m0=5.0,
+        prior=base_runs, m0=m0,
+        se_val=(a_se or {}).get('weighted_scored'), se_n=(a_se or {}).get('comp_count', 0),
     )
     a_ra = _blend_weighted_score(
         a_ov.get('weighted_conceded'), a_ov.get('comp_count', 0),
         a_vn.get('weighted_conceded'), a_vn.get('comp_count', 0),
         (a_st or {}).get('ga_pg'), (a_st or {}).get('played', 0),
-        prior=base_runs, m0=5.0,
+        prior=base_runs, m0=m0,
+        se_val=(a_se or {}).get('weighted_conceded'), se_n=(a_se or {}).get('comp_count', 0),
     )
 
     sh = (h_rs ** exp) / max(1e-6, (h_rs ** exp) + (h_ra ** exp))
     sa = (a_rs ** exp) / max(1e-6, (a_rs ** exp) + (a_ra ** exp))
-    # Log5 head-to-head formula + ~3% MLB home-field edge
+    # Log5 head-to-head formula + MLB home-field edge
     denom = sh * (1.0 - sa) + sa * (1.0 - sh)
     p_home = (sh * (1.0 - sa)) / denom if denom > 0 else 0.5
-    p_home = _clamp(p_home + 0.03, 0.15, 0.85)
+    p_home = _clamp(p_home + ha, 0.15, 0.85)
     p_home, _, p_away = _norm_probs(p_home, 0.0, 1.0 - p_home, two_way=True)
 
     mu_h = ((h_rs + a_ra) / 2.0) + 0.15
@@ -811,8 +932,10 @@ def predict_match(
     odds: Optional[Dict[str, Any]] = None,
     sofascore: Optional[Dict[str, Any]] = None,
     today_date: Any = None,
+    sofascore_deep: Optional[Dict[str, Any]] = None,
+    learned_params: Optional[Dict[str, Any]] = None,
 ) -> Dict[str, Any]:
-    """Produce a complete sport-specific 1X2/2-way prediction with transparent breakdown."""
+    """Produce a complete sport-specific 1X2/2-way prediction (pickly_v2)."""
     from datetime import date as _date
     today = today_date or _date.today()
 
@@ -826,6 +949,11 @@ def predict_match(
     )
     ref_ts = match.get('kickoff_ts')
 
+    lp = learned_params if learned_params is not None else load_learned_params()
+    sp_lp = ((lp.get('sports') or {}).get(sport)) or {}
+    core_cfg = sp_lp.get('core') or {}
+    learned_version = sp_lp.get('version') or (lp.get('updated_at') if sp_lp else None)
+
     h_raw_ov = h2h_bundle.get('home_overall') or []
     a_raw_ov = h2h_bundle.get('away_overall') or []
     h_raw_vn = h2h_bundle.get('home_venue') or []
@@ -833,15 +961,58 @@ def predict_match(
     h_raw_sf = h2h_bundle.get('home_surface') or []
     a_raw_sf = h2h_bundle.get('away_surface') or []
     h2h_rows = h2h_bundle.get('h2h_overall') or []
+    h2h_venue = h2h_bundle.get('h2h_venue') or []
+    h2h_surface = h2h_bundle.get('h2h_surface') or []
 
-    # Summarize last 10 matches with competition hierarchy & rest/fatigue
+    # Summarize BOTH last-10 and FULL SEASON with competition hierarchy & rest/fatigue
     h_ov = cc.summarize_last_n(h_raw_ov, n=10, target_type=comp_type, target_comp=league, sport=sport, ref_ts=ref_ts)
     a_ov = cc.summarize_last_n(a_raw_ov, n=10, target_type=comp_type, target_comp=league, sport=sport, ref_ts=ref_ts)
     h_vn = cc.summarize_last_n(h_raw_vn, n=10, target_type=comp_type, target_comp=league, sport=sport, ref_ts=ref_ts)
     a_vn = cc.summarize_last_n(a_raw_vn, n=10, target_type=comp_type, target_comp=league, sport=sport, ref_ts=ref_ts)
+    h_se = cc.summarize_season(h_raw_ov, target_type=comp_type, target_comp=league, sport=sport, ref_ts=ref_ts, today_date=today)
+    a_se = cc.summarize_season(a_raw_ov, target_type=comp_type, target_comp=league, sport=sport, ref_ts=ref_ts, today_date=today)
+    h2h_full = cc.summarize_h2h_full(h2h_rows, h2h_venue, h2h_surface, home_team, away_team, today_date=today)
 
-    # Recency-weighted H2H signal
+    ss_deep = sofascore_deep or {}
+
+    # Fill missing standings from SofaScore pregame-form when Livesport has none
+    if (not home_standing or not away_standing) and ss_deep.get('home_position') and ss_deep.get('away_position'):
+        hp_pos, ap_pos = int(ss_deep['home_position']), int(ss_deep['away_position'])
+        max_pos = max(hp_pos, ap_pos, 16)
+        denom = max(1, max_pos - 1)
+        home_standing = home_standing or {
+            'rank': hp_pos, 'total_teams': max_pos,
+            'rank_pct': round(max(0.0, min(1.0, 1.0 - (hp_pos - 1) / denom)), 4),
+            'points': ss_deep.get('home_points'), 'ppg': None, 'played': 0, 'source': 'sofascore',
+        }
+        away_standing = away_standing or {
+            'rank': ap_pos, 'total_teams': max_pos,
+            'rank_pct': round(max(0.0, min(1.0, 1.0 - (ap_pos - 1) / denom)), 4),
+            'points': ss_deep.get('away_points'), 'ppg': None, 'played': 0, 'source': 'sofascore',
+        }
+
+    # Recency-weighted H2H signal (overall + venue + tennis surface + SofaScore teamDuel fallback)
     h2h_probs, h2h_eff = _h2h_signal_probs(h2h_rows, home_team, away_team, two_way, today)
+    if h2h_probs is not None and (h2h_full.get('venue_total') or 0) >= 2:
+        vh, va = float(h2h_full['venue_home_wins']), float(h2h_full['venue_away_wins'])
+        vt = float(h2h_full['venue_total'])
+        vp = _norm_probs((vh + 0.8) / (vt + 1.6), h2h_probs[1], (va + 0.8) / (vt + 1.6), two_way=two_way)
+        h2h_probs = _norm_probs(0.75 * h2h_probs[0] + 0.25 * vp[0], 0.75 * h2h_probs[1] + 0.25 * vp[1], 0.75 * h2h_probs[2] + 0.25 * vp[2], two_way=two_way)
+    if h2h_probs is not None and sport == 'tennis' and (h2h_full.get('surface_total') or 0) >= 2:
+        sh_w, sa_w = float(h2h_full['surface_home_wins']), float(h2h_full['surface_away_wins'])
+        st_n = float(h2h_full['surface_total'])
+        sp_p = _norm_probs((sh_w + 0.7) / (st_n + 1.4), 0.0, (sa_w + 0.7) / (st_n + 1.4), two_way=True)
+        h2h_probs = _norm_probs(0.65 * h2h_probs[0] + 0.35 * sp_p[0], 0.0, 0.65 * h2h_probs[2] + 0.35 * sp_p[2], two_way=True)
+    if h2h_probs is None and isinstance(ss_deep.get('ss_h2h'), dict):
+        duel = ss_deep['ss_h2h']
+        dtot = float(duel.get('total') or 0)
+        if dtot >= 2:
+            hw, aw, dr = float(duel.get('home_wins') or 0), float(duel.get('away_wins') or 0), float(duel.get('draws') or 0)
+            if two_way:
+                h2h_probs = _norm_probs((hw + 1.0) / (hw + aw + 2.0), 0.0, (aw + 1.0) / (hw + aw + 2.0), two_way=True)
+            else:
+                h2h_probs = _norm_probs((hw + 0.8) / (dtot + 2.0), (dr + 0.4) / (dtot + 2.0), (aw + 0.8) / (dtot + 2.0), two_way=False)
+            h2h_eff = max(h2h_eff, dtot * 0.7)
     h2h_prob_home = h2h_probs[0] if h2h_probs else None
 
     # 1. Core sport-specific statistical model
@@ -849,19 +1020,25 @@ def predict_match(
         stat = _poisson_dixon_coles_model(
             sport, h_ov, a_ov, h_vn, a_vn,
             home_standing, away_standing, h2h_rows, home_team, away_team,
+            h_se=h_se, a_se=a_se, core_cfg=core_cfg,
         )
     elif sport in _GAUSSIAN_PARAMS:
         stat = _gaussian_margin_model(
             sport, h_ov, a_ov, h_vn, a_vn, home_standing, away_standing,
+            h_se=h_se, a_se=a_se, core_cfg=core_cfg,
         )
     elif sport in _SET_SPORTS:
         stat = _set_markov_model(
             sport, h_ov, a_ov, h_vn, a_vn,
             h_raw_ov, a_raw_ov, h_raw_sf, a_raw_sf,
             home_standing, away_standing, h2h_prob_home, league=league,
+            core_cfg=core_cfg,
         )
     elif sport == 'baseball':
-        stat = _pythagorean_baseball_model(h_ov, a_ov, h_vn, a_vn, home_standing, away_standing)
+        stat = _pythagorean_baseball_model(
+            h_ov, a_ov, h_vn, a_vn, home_standing, away_standing,
+            h_se=h_se, a_se=a_se, core_cfg=core_cfg,
+        )
     else:
         stat = _winrate_form_model(h_ov, a_ov, h2h_prob_home)
 
@@ -884,7 +1061,18 @@ def predict_match(
     if mkt is not None and open_mkt is not None:
         steam_pct = round((mkt[0] - open_mkt[0]) * 100.0, 2)
 
-    # 3. Last-10 competition-weighted form signal
+    # 3. Full-season form & goal/point differential signal
+    if h_se['comp_count'] >= 3 and a_se['comp_count'] >= 3:
+        se_diff = (h_se['weighted_win_rate'] - a_se['weighted_win_rate']) * 0.78
+        if two_way:
+            seh = _clamp(0.5 + se_diff * 0.5, 0.12, 0.88)
+            signals['season_form'] = _norm_probs(seh, 0.0, 1.0 - seh, True)
+        else:
+            rem = max(0.35, 1.0 - base_draw)
+            se_share = _clamp(0.5 + se_diff * 0.5, 0.12, 0.88)
+            signals['season_form'] = _norm_probs(se_share * rem, base_draw, (1.0 - se_share) * rem, False)
+
+    # 4. Last-10 competition-weighted form signal
     if h_ov['comp_count'] > 0 and a_ov['comp_count'] > 0:
         f_diff = (h_ov['weighted_win_rate'] - a_ov['weighted_win_rate']) * 0.72
         if h_vn['comp_count'] > 0 and a_vn['comp_count'] > 0:
@@ -898,7 +1086,7 @@ def predict_match(
             fh_share = _clamp(0.5 + f_diff * 0.5, 0.12, 0.88)
             signals['form10'] = _norm_probs(fh_share * rem, base_draw, (1.0 - fh_share) * rem, False)
 
-    # 4. Live league standings signal
+    # 5. Live league standings signal
     if home_standing and away_standing:
         rp_diff = float(home_standing.get('rank_pct', 0.5)) - float(away_standing.get('rank_pct', 0.5))
         hp, ap = home_standing.get('ppg'), away_standing.get('ppg')
@@ -915,11 +1103,11 @@ def predict_match(
             sh_share = _clamp(0.5 + s_diff * 0.42, 0.15, 0.85)
             signals['standings'] = _norm_probs(sh_share * rem, base_draw, (1.0 - sh_share) * rem, False)
 
-    # 5. Recency-weighted H2H signal
+    # 6. Recency-weighted H2H signal
     if h2h_probs is not None:
         signals['h2h'] = h2h_probs
 
-    # 6. Chronological Elo signal
+    # 7. Chronological Elo signal
     elo_meta: Dict[str, Any] = {}
     if elo_lookup is not None:
         ep = elo_lookup.predict(home_team, away_team)
@@ -931,19 +1119,42 @@ def predict_match(
                 signals['elo'] = _norm_probs(ep[0], ep[1], ep[2], False)
             elo_meta = elo_lookup.ratings_pair(home_team, away_team)
 
-    # 7. SofaScore Fan Vote signal
+    # 8. SofaScore deep quality signal (avgRating delta OR world ranking delta)
+    hr_avg, ar_avg = ss_deep.get('home_avg_rating'), ss_deep.get('away_avg_rating')
+    h_rank, a_rank = ss_deep.get('home_ranking'), ss_deep.get('away_ranking')
+    rating_delta: Optional[float] = None
+    if hr_avg is not None and ar_avg is not None:
+        rating_delta = (float(hr_avg) - float(ar_avg)) / 0.80
+    elif h_rank and a_rank and int(h_rank) > 0 and int(a_rank) > 0:
+        rating_delta = math.log((float(a_rank) + 5.0) / (float(h_rank) + 5.0)) / 2.2
+    if rating_delta is not None:
+        r_share = _clamp(0.5 + rating_delta * 0.28, 0.14, 0.86)
+        if two_way:
+            signals['sofascore_rating'] = _norm_probs(r_share, 0.0, 1.0 - r_share, True)
+        else:
+            rem = max(0.35, 1.0 - base_draw)
+            signals['sofascore_rating'] = _norm_probs(r_share * rem, base_draw, (1.0 - r_share) * rem, False)
+
+    # 9. SofaScore Fan Vote (temperature-calibrated to cure crowd overconfidence!)
     ss_d = sofascore or {}
+    ss_temp = float(sp_lp.get('sofascore_temp', _DEFAULT_SOFASCORE_TEMP))
     if ss_d.get('sofascore_found') and ss_d.get('sofascore_home_win_prob') is not None:
         try:
             ssh = float(ss_d['sofascore_home_win_prob']) / 100.0
             ssd = float(ss_d.get('sofascore_draw_prob') or 0.0) / 100.0
             ssa = float(ss_d['sofascore_away_win_prob']) / 100.0
-            signals['sofascore'] = _norm_probs(ssh, ssd, ssa, two_way=two_way)
+            raw_ss = _norm_probs(ssh, ssd, ssa, two_way=two_way)
+            signals['sofascore'] = _apply_temperature(raw_ss, ss_temp, two_way=two_way)
         except (TypeError, ValueError):
             pass
 
-    # Choose sport-specific ensemble weights and renormalize over available signals
-    if sport == 'tennis':
+    # Choose learned sport weights (or balanced v2 defaults)
+    if isinstance(sp_lp.get('weights'), dict) and sp_lp['weights']:
+        w_map = {str(k): float(v) for k, v in sp_lp['weights'].items() if isinstance(v, (int, float)) and v >= 0}
+        # Always allow sofascore_rating a modest share even if older learned set predates it
+        if 'sofascore_rating' not in w_map:
+            w_map['sofascore_rating'] = 0.04
+    elif sport == 'tennis':
         w_map = _ENSEMBLE_WEIGHTS_TENNIS
     elif sport == 'baseball':
         w_map = _ENSEMBLE_WEIGHTS_BASEBALL
@@ -971,6 +1182,13 @@ def predict_match(
         ea = _clamp(ea - fatigue_diff, 0.05, 0.94)
         eh, ed, ea = _norm_probs(eh, ed, ea, two_way=two_way)
 
+    # SofaScore injury / key-absence adjustment (bounded [-0.10, +0.10])
+    inj_impact = _clamp(float(ss_deep.get('injury_impact') or 0.0), -0.10, 0.10)
+    if abs(inj_impact) > 1e-4:
+        eh = _clamp(eh + inj_impact, 0.04, 0.95)
+        ea = _clamp(ea - inj_impact, 0.04, 0.95)
+        eh, ed, ea = _norm_probs(eh, ed, ea, two_way=two_way)
+
     # Competition-context uncertainty dampening (cup rotation risk) + low-sample shrinkage
     unc = cc.cup_uncertainty_factor(comp_type)
     min_sample = min(h_ov['comp_count'], a_ov['comp_count'])
@@ -982,6 +1200,10 @@ def predict_match(
         ed = unc * ed + (1.0 - unc) * prior_d
         ea = unc * ea + (1.0 - unc) * prior_a
         eh, ed, ea = _norm_probs(eh, ed, ea, two_way=two_way)
+
+    # Final learned temperature calibration
+    final_temp = float(sp_lp.get('temperature', 1.0))
+    eh, ed, ea = _apply_temperature((eh, ed, ea), final_temp, two_way=two_way)
 
     hp_i, dp_i, ap_i = _round_int_probs(eh, ed, ea, two_way=two_way)
     if two_way:
@@ -1007,7 +1229,6 @@ def predict_match(
         'away': round(100.0 / ap_i, 2) if ap_i > 0 else None,
     }
 
-    # Sub-model breakdown rounded for transparency
     sub_models = {
         k: {'home': round(v[0] * 100.0, 1), 'draw': round(v[1] * 100.0, 1) if not two_way else None, 'away': round(v[2] * 100.0, 1)}
         for k, v in signals.items()
@@ -1031,7 +1252,10 @@ def predict_match(
         'fair_odds': fair_odds,
         'confidence': round(float(max(hp_i, dp_i or 0, ap_i)), 1),
         'pickly_engine': {
-            'version': 'pickly_v1',
+            'version': ENGINE_VERSION,
+            'learned_version': learned_version,
+            'temperature': round(final_temp, 3),
+            'sofascore_temp': round(ss_temp, 3),
             'model': stat.get('model'),
             'competition_type': comp_type,
             'uncertainty_factor': round(unc, 3),
@@ -1040,14 +1264,19 @@ def predict_match(
             'steam_pct': steam_pct,
             'elo': elo_meta,
             'h2h_effective_n': round(h2h_eff, 2),
+            'h2h_full': h2h_full,
             'home_10': h_ov,
             'away_10': a_ov,
+            'home_season': h_se,
+            'away_season': a_se,
             'home_venue_10': h_vn,
             'away_venue_10': a_vn,
             'standings': {
                 'home': home_standing,
                 'away': away_standing,
             } if (home_standing or away_standing) else None,
+            'sofascore_deep': ss_deep if ss_deep.get('available') else None,
+            'injury_impact': inj_impact if abs(inj_impact) > 1e-4 else 0.0,
             'fatigue': {
                 'home_days_rest': h_ov.get('days_since_last'),
                 'away_days_rest': a_ov.get('days_since_last'),
@@ -1065,4 +1294,176 @@ def predict_match(
     }
 
 
-__all__ = ['EloLookup', 'predict_match']
+def _match_tokens_simple(name: str) -> set:
+    import unicodedata
+    s = unicodedata.normalize('NFKD', str(name or '')).encode('ascii', 'ignore').decode('ascii').lower()
+    parts = [p for p in re.findall(r'[a-z0-9]+', s) if p not in (
+        'fc', 'sc', 'ac', 'as', 'if', 'sk', 'fk', 'nk', 'ks', 'mks', 'cf', 'cd', 'ca', 'club', 'team',
+    )]
+    toks = {p for p in parts if len(p) >= 4}
+    return toks or {p for p in parts if len(p) >= 2}
+
+
+def _tok_sim(a: set, b: set) -> float:
+    if not a or not b:
+        return 0.0
+    hits = sum(1 for x in a if any(x == y or (len(x) >= 5 and y.startswith(x)) or (len(y) >= 5 and x.startswith(y)) for y in b))
+    return hits / min(len(a), len(b))
+
+
+def _load_cached_pickly_rows(sport: str, date_str: str, results_dir: str) -> List[Dict[str, Any]]:
+    key = (date_str, sport)
+    candidates = [
+        os.path.join(results_dir, f'matches_{date_str}_{sport}_forebet.json'),
+        os.path.join(results_dir, f'matches_{date_str}_{sport}_pickly.json'),
+    ]
+    for path in candidates:
+        if not os.path.isfile(path):
+            continue
+        try:
+            mtime = os.path.getmtime(path)
+        except OSError:
+            continue
+        cached = _PICKLY_FILE_CACHE.get(key)
+        if cached and cached[0] == mtime:
+            return cached[1]
+        try:
+            data = json.load(open(path, encoding='utf-8-sig'))
+            rows = data.get('matches', data) if isinstance(data, dict) else data
+            if isinstance(rows, list) and rows:
+                _PICKLY_FILE_CACHE[key] = (mtime, rows)
+                return rows
+        except (OSError, ValueError):
+            continue
+    return []
+
+
+def lookup_or_predict_pickly(
+    home_team: str,
+    away_team: str,
+    sport: str,
+    date_str: str,
+    odds: Optional[Dict[str, Any]] = None,
+    sofascore: Optional[Dict[str, Any]] = None,
+    results_dir: str = 'results',
+    use_live_feed: bool = True,
+) -> Dict[str, Any]:
+    """Drop-in Forebet replacement: cache lookup first, pure-HTTP Livesport fallback second."""
+    sport_l = (sport or 'football').lower()
+    if sport_l == 'soccer':
+        sport_l = 'football'
+    elif sport_l == 'ice-hockey':
+        sport_l = 'hockey'
+    th, ta = _match_tokens_simple(home_team), _match_tokens_simple(away_team)
+
+    # 1. Check today's PicklyPro Engine JSON output on disk
+    for row in _load_cached_pickly_rows(sport_l, date_str, results_dir):
+        rh = _match_tokens_simple(row.get('homeTeam') or '')
+        ra = _match_tokens_simple(row.get('awayTeam') or '')
+        direct = min(_tok_sim(th, rh), _tok_sim(ta, ra))
+        rev = min(_tok_sim(th, ra), _tok_sim(ta, rh))
+        if max(direct, rev) < 0.5:
+            continue
+        fb = row.get('forebet') or {}
+        if fb.get('homeProb') is None or fb.get('awayProb') is None:
+            continue
+        flip = rev > direct
+        hp, dp, ap = fb.get('homeProb'), fb.get('drawProb'), fb.get('awayProb')
+        pred = fb.get('prediction')
+        if flip:
+            hp, ap = ap, hp
+            pred = {'1': '2', '2': '1'}.get(str(pred), pred)
+        return {
+            'success': True,
+            'found': True,
+            'source': 'pickly_engine_cache',
+            'prediction': pred,
+            'probability': fb.get('probability'),
+            'home_prob': hp,
+            'draw_prob': dp,
+            'away_prob': ap,
+            'exact_score': fb.get('exactScore'),
+            'avg_goals': fb.get('avgGoals'),
+            'over_under': fb.get('overUnder'),
+            'btts': fb.get('btts'),
+        }
+
+    # 2. Pure-HTTP Livesport live fallback (zero Selenium, zero Forebet)
+    if not use_live_feed:
+        return {'success': False, 'found': False, 'error': 'not_in_cache'}
+    try:
+        import time as _time
+        import livesport_feed_client as lfc
+        if sport_l not in lfc.LIVESPORT_SPORTS:
+            return {'success': False, 'found': False, 'error': f'unsupported_sport:{sport_l}'}
+        client = lfc.LivesportFeedClient()
+        dk = (sport_l, date_str)
+        cached_day = _LS_DAY_CACHE.get(dk)
+        if cached_day and (_time.time() - cached_day[0]) < 1800:
+            day_matches, bulk_odds = cached_day[1], cached_day[2]
+        else:
+            day_matches = client.fetch_day_matches(sport_l, date_str, include_started=True)
+            bulk_odds = client.fetch_day_bulk_odds(sport_l, date_str)
+            _LS_DAY_CACHE[dk] = (_time.time(), day_matches, bulk_odds)
+
+        best_m, best_s, flip = None, 0.0, False
+        for m in day_matches:
+            mh = _match_tokens_simple(m.get('home_team') or '')
+            ma = _match_tokens_simple(m.get('away_team') or '')
+            d = min(_tok_sim(th, mh), _tok_sim(ta, ma))
+            r = min(_tok_sim(th, ma), _tok_sim(ta, mh))
+            sc, fl = (d, False) if d >= r else (r, True)
+            if sc > best_s:
+                best_m, best_s, flip = m, sc, fl
+        if not best_m or best_s < 0.5:
+            return {'success': False, 'found': False, 'error': 'not_found_on_livesport'}
+
+        eid = best_m['event_id']
+        h2h_b = client.fetch_h2h(eid, best_m['home_team'], best_m['away_team'], sport_l,
+                                 current_surface=best_m.get('surface'), limit=50)
+        h_st = a_st = None
+        if sport_l not in ('tennis', 'table_tennis', 'badminton', 'darts', 'snooker', 'mma', 'boxing'):
+            tbl = client.fetch_standings(eid, stage_id=best_m.get('stage_id'))
+            if tbl:
+                h_st = lfc.lookup_standing(tbl, best_m['home_team'], best_m.get('home_id'))
+                a_st = lfc.lookup_standing(tbl, best_m['away_team'], best_m.get('away_id'))
+        use_odds = odds or bulk_odds.get(eid)
+        pred = predict_match(
+            match=best_m,
+            h2h_bundle=h2h_b,
+            home_standing=h_st,
+            away_standing=a_st,
+            odds=use_odds,
+            sofascore=sofascore,
+        )
+        hp, dp, ap = pred['home_prob'], pred['draw_prob'], pred['away_prob']
+        pv = pred['prediction']
+        if flip:
+            hp, ap = ap, hp
+            pv = {'1': '2', '2': '1'}.get(str(pv), pv)
+        return {
+            'success': True,
+            'found': True,
+            'source': 'pickly_engine_live',
+            'prediction': pv,
+            'probability': pred['probability'],
+            'home_prob': hp,
+            'draw_prob': dp,
+            'away_prob': ap,
+            'exact_score': pred['exact_score'],
+            'avg_goals': pred['avg_goals'],
+            'over_under': pred['over_under'],
+            'btts': pred['btts'],
+        }
+    except Exception as e:
+        return {'success': False, 'found': False, 'error': f'{type(e).__name__}: {e}'}
+
+
+__all__ = [
+    'ENGINE_VERSION',
+    'LEARNED_PARAMS_PATH',
+    'EloLookup',
+    'load_learned_params',
+    'lookup_or_predict_pickly',
+    'predict_match',
+]

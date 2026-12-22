@@ -40,11 +40,12 @@ import time
 from typing import Dict, Optional, Any
 
 try:
-    import google.generativeai as genai
+    import requests as _requests
     GEMINI_AVAILABLE = True
 except ImportError:
+    _requests = None
     GEMINI_AVAILABLE = False
-    print("⚠️ google-generativeai not installed. Run: pip install google-generativeai")
+    print("⚠️ requests not installed. Gemini REST disabled.")
 
 
 # ============================================
@@ -52,33 +53,63 @@ except ImportError:
 # ============================================
 
 # API Key (pobierz z: https://makersuite.google.com/app/apikey)
-# Można też ustawić jako zmienną środowiskową: GEMINI_API_KEY
+# Można też ustawić jako zmienną środowiskową: GEMINI_API_KEY / GEMINI_API_KEYS
 try:
     from gemini_config import GEMINI_API_KEY
 except ImportError:
     GEMINI_API_KEY = os.getenv('GEMINI_API_KEY', None)
 
-# Model - Gemini 4 Hydrogen / 3.8 Flash (current generation)
-GEMINI_MODEL = "models/gemini-4-hydrogen"
+# Model - Gemini 4 Hydrogen / Neon / Carbon / 3.x Flash / Gemma 4 (free tier)
+GEMINI_MODEL = "gemini-4-hydrogen"
 
-# v8.0 — łańcuch najnowszych modeli Gemini próbowanych w kolejności przy quota/404.
-# Pierwszy działający zostaje zapamiętany w `_GEMINI_ACTIVE_MODEL`.
+# v9.0 — pełny łańcuch darmowych modeli Gemini 4 / 3.x / Gemma 4 / 2.5 próbowanych
+# przez REST API z rotacją WSZYSTKICH kluczy (bez przestarzałego google-generativeai).
 # Override przez env var: GEMINI_MODEL_CHAIN=model1,model2,...
 _GEMINI_MODEL_CHAIN_DEFAULT = [
-    "models/gemini-4-hydrogen",
-    "models/gemini-4-neon",
-    "models/gemini-3.8-flash",
-    "models/gemini-3.6-flash",
-    "models/gemini-3.5-flash-lite",
-    "models/gemini-3.1-flash-lite",
+    "gemini-4-hydrogen",
+    "gemini-4-neon",
+    "gemini-4-carbon",
+    "gemini-3.8-flash",
+    "gemini-3.7-flash",
+    "gemini-3.6-flash",
+    "gemini-3.5-flash",
+    "gemini-3.5-flash-lite",
+    "gemini-3.1-flash-lite",
+    "gemma-4-31b-it",
+    "gemma-4-26b-a4b-it",
+    "gemini-2.5-flash",
+    "gemini-2.5-flash-lite",
 ]
 GEMINI_MODEL_CHAIN = [
-    m.strip() for m in (
+    m.strip().removeprefix('models/') for m in (
         os.getenv('GEMINI_MODEL_CHAIN', '').strip()
         or ','.join(_GEMINI_MODEL_CHAIN_DEFAULT)
     ).split(',') if m.strip()
 ]
 _GEMINI_ACTIVE_MODEL: Optional[str] = None
+_GEMINI_COOLDOWNS: Dict[tuple, float] = {}
+_GEMINI_KEY_CURSOR = 0
+
+
+def reset_gemini_cooldowns() -> None:
+    global _GEMINI_KEY_CURSOR, _GEMINI_ACTIVE_MODEL
+    _GEMINI_COOLDOWNS.clear()
+    _GEMINI_KEY_CURSOR = 0
+    _GEMINI_ACTIVE_MODEL = None
+
+
+def _resolve_gemini_keys() -> list:
+    keys: list = []
+    try:
+        import groq_client
+        for k in groq_client.gemini_keys():
+            if k and k not in keys:
+                keys.append(k)
+    except Exception:
+        pass
+    if GEMINI_API_KEY and GEMINI_API_KEY not in keys:
+        keys.insert(0, GEMINI_API_KEY)
+    return keys
 
 
 def _is_quota_or_rate_error(exc: BaseException) -> bool:
@@ -168,20 +199,10 @@ def analyze_match(
     )
 
     # ------------------------------------------------------------------
-    # Backend selection.
-    # Gemini is tried first only when it is genuinely usable. When the SDK or
-    # key is missing — the state this repo has been in for its whole history,
-    # 0 predictions across 160k matches — we go straight to Groq instead of
-    # returning a SKIP placeholder.
+    # Backend selection (multi-key Gemini REST -> multi-key Groq).
     # ------------------------------------------------------------------
-    gemini_usable = GEMINI_AVAILABLE and bool(GEMINI_API_KEY)
-
-    if gemini_usable:
-        try:
-            genai.configure(api_key=GEMINI_API_KEY)
-        except Exception as e:
-            print(f"   ⚠️ Gemini config error ({e}) — próbuję Groq")
-            gemini_usable = False
+    gemini_keys = _resolve_gemini_keys() if GEMINI_AVAILABLE else []
+    gemini_usable = bool(GEMINI_AVAILABLE and _requests is not None and gemini_keys)
 
     if not gemini_usable:
         groq_result = _analyze_with_groq(prompt)
@@ -190,65 +211,76 @@ def analyze_match(
         return {
             'prediction': 'Brak dostępnego backendu AI',
             'confidence': 0,
-            'reasoning': ('Gemini: brak SDK lub klucza; Groq: brak GROQ_API_KEY '
+            'reasoning': ('Gemini: brak requests lub klucza; Groq: brak GROQ_API_KEY '
                           'lub błąd API'),
             'recommendation': 'SKIP',
             'error': 'No AI backend available',
         }
 
-    # v7.3 — rotacja modeli z chain. Pierwszy działający → cache.
-    global _GEMINI_ACTIVE_MODEL
-    chain = list(GEMINI_MODEL_CHAIN)
+    # v9.0 — rotacja po WSZYSTKICH kluczach × WSZYSTKICH darmowych modelach
+    # Gemini 4 / 3.x / Gemma 4 / 2.5 z cooldownem per (key, model).
+    global _GEMINI_ACTIVE_MODEL, _GEMINI_KEY_CURSOR
+    chain = [m.removeprefix('models/') for m in GEMINI_MODEL_CHAIN]
     if _GEMINI_ACTIVE_MODEL and _GEMINI_ACTIVE_MODEL in chain:
         chain.remove(_GEMINI_ACTIVE_MODEL)
         chain.insert(0, _GEMINI_ACTIVE_MODEL)
 
-    last_err: Optional[BaseException] = None
-    for model_name in chain:
-        try:
-            model = genai.GenerativeModel(model_name)
-        except Exception as e:
-            last_err = e
-            if _is_model_unavailable_error(e):
-                print(f"   🔁 Gemini ({model_name}): model niedostępny — rotuję")
+    endpoint = 'https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent'
+    order = [gemini_keys[(_GEMINI_KEY_CURSOR + i) % len(gemini_keys)] for i in range(len(gemini_keys))]
+    now = time.time()
+    last_err: Optional[str] = None
+
+    for key in order:
+        for model_name in chain:
+            if _GEMINI_COOLDOWNS.get((key, model_name), 0) > now:
                 continue
-            return {
-                'prediction': 'Błąd inicjalizacji modelu',
-                'confidence': 0,
-                'reasoning': str(e),
-                'recommendation': 'SKIP',
-                'error': f'Model init error: {e}'
-            }
-
-        # Per-model retry z krótkim backoffem dla transient errors
-        for attempt in range(MAX_RETRIES + 1):
             try:
-                response = model.generate_content(prompt)
-                result = _parse_gemini_response(response.text)
-                _GEMINI_ACTIVE_MODEL = model_name
-                return result
+                resp = _requests.post(
+                    endpoint.format(m=model_name),
+                    headers={'x-goog-api-key': key},
+                    json={
+                        'contents': [{'parts': [{'text': prompt}]}],
+                        'generationConfig': {'temperature': 0.2, 'maxOutputTokens': 700},
+                    },
+                    timeout=max(REQUEST_TIMEOUT, 20),
+                )
             except Exception as e:
-                last_err = e
-                if _is_quota_or_rate_error(e):
-                    print(f"   🔁 Gemini ({model_name}): quota/429 — rotuję")
-                    break  # przerwij retry, przejdź do kolejnego modelu
-                if _is_model_unavailable_error(e):
-                    print(f"   🔁 Gemini ({model_name}): model niedostępny — rotuję")
-                    break
-                if attempt < MAX_RETRIES:
-                    print(f"   ⚠️ Gemini ({model_name}) attempt {attempt + 1}/{MAX_RETRIES + 1}: {type(e).__name__}: {str(e)[:80]}")
-                    time.sleep(2)
-                # ostatnia próba - wyjdź z attempt loopa, ale NIE rotuj
-                # (transient błąd, niezwiązany z modelem)
+                last_err = f'{type(e).__name__}: {str(e)[:80]}'
+                _GEMINI_COOLDOWNS[(key, model_name)] = now + 60
+                continue
 
-        # Jeśli pętla retry skończyła się BEZ break (= bez quota/model error),
-        # to znaczy ostatni attempt rzucił, ale to nie quota — nie rotujemy.
-        if not (_is_quota_or_rate_error(last_err) or _is_model_unavailable_error(last_err)):
-            break
+            if resp.status_code == 200:
+                try:
+                    parts = (resp.json().get('candidates') or [{}])[0].get('content', {}).get('parts') or []
+                    text = ''.join(p.get('text', '') for p in parts).strip()
+                except Exception as e:
+                    last_err = f'parse:{type(e).__name__}'
+                    continue
+                if text:
+                    result = _parse_gemini_response(text)
+                    result['ai_provider'] = f'gemini:{model_name}'
+                    result['error'] = None
+                    _GEMINI_ACTIVE_MODEL = model_name
+                    _GEMINI_KEY_CURSOR = gemini_keys.index(key)
+                    if len(gemini_keys) > 1:
+                        result['ai_key_index'] = _GEMINI_KEY_CURSOR + 1
+                    return result
+                last_err = 'empty_response'
+                continue
 
-    # Gemini chain exhausted — fall back to Groq before giving up, so a
-    # quota-exhausted Gemini key does not silently disable AI analysis.
-    print(f"   ↻ Gemini wyczerpany ({len(chain)} modeli) — przechodzę na Groq")
+            if resp.status_code in (429, 503):
+                _GEMINI_COOLDOWNS[(key, model_name)] = now + (60 if resp.status_code == 503 else 600)
+                last_err = f'HTTP {resp.status_code}'
+                continue
+            if resp.status_code in (400, 404):
+                _GEMINI_COOLDOWNS[(key, model_name)] = now + 24 * 3600
+                last_err = f'HTTP {resp.status_code}'
+                continue
+            last_err = f'HTTP {resp.status_code}'
+            _GEMINI_COOLDOWNS[(key, model_name)] = now + 120
+
+    # Gemini chain exhausted — fall back to Groq before giving up.
+    print(f"   ↻ Gemini wyczerpany ({len(gemini_keys)} kluczy × {len(chain)} modeli) — przechodzę na Groq")
     groq_result = _analyze_with_groq(prompt)
     if groq_result is not None:
         return groq_result
@@ -258,7 +290,7 @@ def analyze_match(
         'confidence': 0,
         'reasoning': str(last_err) if last_err else 'unknown',
         'recommendation': 'SKIP',
-        'error': f'API error: {type(last_err).__name__ if last_err else "?"}'
+        'error': f'API error: {last_err or "?"}'
     }
 
 
@@ -292,9 +324,7 @@ def _analyze_with_groq(prompt: str) -> Optional[Dict[str, Any]]:
         _warn_groq_unavailable(f'brak modułu ({e})')
         return None
 
-    keys = groq_client.api_keys()
-    key = keys[0] if keys else None
-    if not key:
+    if not groq_client.api_key():
         # Silence here is what hid the outage: with Gemini's quota gone and no
         # Groq key, every match recorded 'Błąd API' and nothing said why. In CI
         # this is the difference between a five-second fix and a week of

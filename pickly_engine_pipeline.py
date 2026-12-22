@@ -41,7 +41,7 @@ import recency
 import russia_filter
 
 SOURCE = 'pickly_engine'
-ENGINE_VERSION = 'pickly_v1'
+ENGINE_VERSION = 'pickly_v2'
 PRIMARY_BOOKMAKER = 'pinnacle'
 LIVESPORT_FALLBACK_BOOKMAKERS = [
     b.strip() for b in os.getenv('PICKLY_LS_BOOKMAKERS', 'bet365,william_hill,unibet').split(',') if b.strip()
@@ -81,6 +81,8 @@ FORM_GATE_SPORTS = {s.strip() for s in os.getenv('PICKLY_FORM_GATE_SPORTS', '').
 FAV_ODDS_GATE = os.getenv('PICKLY_FAV_ODDS_GATE', '1').strip().lower() not in ('0', 'false', 'no')
 AI_ANALYSIS_MAX_PER_SPORT = int(os.getenv('PICKLY_AI_MAX_PER_SPORT', '12'))
 SOFASCORE_MAX_PER_SPORT = int(os.getenv('PICKLY_SOFASCORE_MAX', '250'))
+SOFASCORE_DEEP_MAX_PER_SPORT = int(os.getenv('PICKLY_SS_DEEP_MAX', '60'))
+DECISION_MAX_PER_SPORT = int(os.getenv('PICKLY_DECISION_MAX', '20'))
 JOB_LIMIT_SECONDS = int(os.getenv('FOREBET_JOB_LIMIT_SECONDS', str(int(3.2 * 3600))))
 OUTPUT_RESERVE_SECONDS = int(os.getenv('FOREBET_OUTPUT_RESERVE_SECONDS', str(12 * 60)))
 ENRICH_TIME_BUDGET_SECONDS = int(os.getenv('PICKLY_ENRICH_BUDGET_SECONDS', str(int(3.0 * 3600))))
@@ -304,6 +306,43 @@ def _name_overlap_pair(a: str, b: str) -> float:
     return recency.name_overlap(a or '', b or '')
 
 
+_GENDER_WOMEN_TOKENS = frozenset({
+    'k', 'w', 'f', 'women', 'woman', 'ladies', 'fem', 'femenino', 'damen', 'kobiety', 'frauen', 'dames',
+})
+_CLUB_NOISE_TOKENS = frozenset({
+    'fc', 'sc', 'ac', 'as', 'ks', 'mks', 'gks', 'vc', 'bc', 'hc', 'hbc', 'sk',
+    'fk', 'nk', 'bk', 'if', 'cf', 'cd', 'ca', 'ud', 'rcd', 'ssc', 'bsc', 'ec',
+    'kv', 'ok', 'vk', 'kk', 'rk', 'club', 'team', 'volleyball', 'handball',
+    'basketball', 'hockey', 'united', 'city', 'sport', 'sports',
+})
+
+
+def _clean_team_for_match(name: str) -> Tuple[str, bool]:
+    """Return (cleaned_ascii_name, is_women_team) for robust cross-source matching."""
+    import unicodedata
+    s = unicodedata.normalize('NFKD', str(name or '')).encode('ascii', 'ignore').decode('ascii').lower()
+    s = re.sub(r'[^a-z0-9\s]', ' ', s)
+    parts = [p for p in s.split() if p]
+    is_women = any(p in _GENDER_WOMEN_TOKENS for p in parts)
+    cleaned = [p for p in parts if p not in _GENDER_WOMEN_TOKENS and p not in _CLUB_NOISE_TOKENS]
+    if not cleaned:
+        cleaned = [p for p in parts if p not in _GENDER_WOMEN_TOKENS]
+    return ' '.join(cleaned), is_women
+
+
+def _verify_team_sim(raw_a: str, raw_b: str) -> float:
+    from difflib import SequenceMatcher
+    clean_a, fem_a = _clean_team_for_match(raw_a)
+    clean_b, fem_b = _clean_team_for_match(raw_b)
+    if fem_a != fem_b:
+        return 0.0
+    ov_raw = _name_overlap_pair(raw_a, raw_b)
+    ta, tb = _name_tokens(clean_a), _name_tokens(clean_b)
+    ov_tok = _token_overlap(ta, tb)
+    seq = SequenceMatcher(None, clean_a, clean_b).ratio() if (len(clean_a) >= 4 and len(clean_b) >= 4) else 0.0
+    return max(ov_raw, ov_tok, seq)
+
+
 def _verify_sofascore_event(event_id: int, home_team: str, away_team: str,
                             date_str: Optional[str] = None, max_days_off: int = 2) -> Optional[str]:
     if event_id not in _SS_EVENT_CACHE:
@@ -320,21 +359,37 @@ def _verify_sofascore_event(event_id: int, home_team: str, away_team: str,
     ss_away = str((ev.get('awayTeam') or {}).get('name') or '')
     if not ss_home or not ss_away:
         return None
-    direct = min(_name_overlap_pair(home_team, ss_home), _name_overlap_pair(away_team, ss_away))
-    rev = min(_name_overlap_pair(home_team, ss_away), _name_overlap_pair(away_team, ss_home))
-    if max(direct, rev) < 0.45:
-        return None
-    orient = 'direct' if direct >= rev else 'reversed'
+    direct = min(_verify_team_sim(home_team, ss_home), _verify_team_sim(away_team, ss_away))
+    rev = min(_verify_team_sim(home_team, ss_away), _verify_team_sim(away_team, ss_home))
+    best = max(direct, rev)
+
+    date_ok_tight = False
     ts = ev.get('startTimestamp')
     if date_str and ts:
         try:
             ss_date = datetime.fromtimestamp(int(ts), timezone.utc).date()
             want = datetime.strptime(date_str, '%Y-%m-%d').date()
-            if abs((ss_date - want).days) > max_days_off:
+            diff_days = abs((ss_date - want).days)
+            if diff_days > max_days_off:
                 return None
+            date_ok_tight = diff_days <= 1
         except (TypeError, ValueError):
             pass
-    return orient
+
+    if best < 0.45:
+        if best >= 0.35 and date_ok_tight:
+            try:
+                from sofascore_scraper import teams_match
+                d_ok = teams_match(home_team, ss_home) and teams_match(away_team, ss_away)
+                r_ok = teams_match(home_team, ss_away) and teams_match(away_team, ss_home)
+                if not (d_ok or r_ok):
+                    return None
+                orient = 'direct' if d_ok else 'reversed'
+                return orient
+            except Exception:
+                return None
+        return None
+    return 'direct' if direct >= rev else 'reversed'
 
 
 def _orient_fan_vote(vote: Dict[str, Any], home_team: str, away_team: str,
@@ -714,6 +769,7 @@ def run_ai_analysis(row: Dict[str, Any]) -> Dict[str, Any]:
     out = {
         'gemini_prediction': None, 'gemini_confidence': None,
         'gemini_reasoning': None, 'gemini_recommendation': None,
+        'ai_provider': None,
     }
     try:
         from gemini_analyzer import analyze_match
@@ -724,6 +780,10 @@ def run_ai_analysis(row: Dict[str, Any]) -> Dict[str, Any]:
         return '-'.join(seq[:10]) if seq else 'N/A'
 
     pe = row.get('pickly_engine') or {}
+    h_se = pe.get('home_season') or {}
+    a_se = pe.get('away_season') or {}
+    elo = pe.get('elo') or {}
+    ss_deep = pe.get('sofascore_deep') or {}
     fav = 'home' if row.get('favorite') == 'home' else 'away'
     h2h_data = {
         'home_wins': row.get('home_wins_in_h2h_last5', 0),
@@ -734,8 +794,14 @@ def run_ai_analysis(row: Dict[str, Any]) -> Dict[str, Any]:
     extra = (
         f"Source: PicklyPro Engine {ENGINE_VERSION} ({pe.get('model')}, comp={pe.get('competition_type')}). "
         f"Model: {row.get('forebet_fav_prob')}% {fav} (gap {row.get('forebet_gap')}pp), "
-        f"O/U={row.get('forebet_over_under')}, BTTS={row.get('forebet_btts')}, "
+        f"fairOdds={pe.get('fair_odds')}, O/U={row.get('forebet_over_under')}, BTTS={row.get('forebet_btts')}, "
         f"League: {row.get('league') or 'n/a'}. "
+        f"Season: H={h_se.get('wins', 0)}-{h_se.get('draws', 0)}-{h_se.get('losses', 0)} "
+        f"A={a_se.get('wins', 0)}-{a_se.get('draws', 0)}-{a_se.get('losses', 0)}. "
+        f"Elo: H={elo.get('home')} A={elo.get('away')}. "
+        f"SofaScore avgRating: H={ss_deep.get('home_avg_rating')} A={ss_deep.get('away_avg_rating')}, "
+        f"missing H={ss_deep.get('missing_home', 0)}(key={ss_deep.get('key_missing_home', 0)}) "
+        f"A={ss_deep.get('missing_away', 0)}(key={ss_deep.get('key_missing_away', 0)}). "
         f"Fan Vote: {row.get('sofascore_home_win_prob')}%/{row.get('sofascore_away_win_prob')}% "
         f"({row.get('sofascore_total_votes') or 0} votes)."
     )
@@ -759,6 +825,7 @@ def run_ai_analysis(row: Dict[str, Any]) -> Dict[str, Any]:
         out['gemini_confidence'] = res.get('confidence')
         out['gemini_reasoning'] = res.get('reasoning')
         out['gemini_recommendation'] = res.get('recommendation')
+        out['ai_provider'] = res.get('ai_provider')
     except Exception as e:
         print(f"      ⚠️ AI błąd: {type(e).__name__}: {e}")
     return out
@@ -927,7 +994,11 @@ def write_outputs(rows: List[Dict[str, Any]], sport: str, date_str: str) -> Dict
                     'confidence': r.get('gemini_confidence'),
                     'recommendation': r.get('gemini_recommendation'),
                     'reasoning': r.get('gemini_reasoning'),
+                    'provider': r.get('ai_provider'),
                 },
+                'aiDecision': r.get('ai_decision'),
+                'injuries': r.get('injuries'),
+                'injuryCounts': r.get('injury_counts'),
                 'scoring': {
                     'pick': r.get('scoring_pick'),
                     'prob': r.get('scoring_prob'),
@@ -976,7 +1047,7 @@ def _fetch_match_bundle(
 ) -> Tuple[Dict[str, Any], Dict[str, Any], Optional[Dict[str, Any]], Optional[Dict[str, Any]]]:
     eid = match['event_id']
     home, away = match['home_team'], match['away_team']
-    h2h = client.fetch_h2h(eid, home, away, sport, current_surface=match.get('surface'), limit=15)
+    h2h = client.fetch_h2h(eid, home, away, sport, current_surface=match.get('surface'), limit=50)
     h_st = a_st = None
     if sport not in ('tennis', 'table_tennis', 'badminton', 'darts', 'snooker', 'mma', 'boxing'):
         table = client.fetch_standings(eid, stage_id=match.get('stage_id'))
@@ -1095,9 +1166,12 @@ def run_sport(
             pass
 
     ss_calls = 0
+    ss_deep_calls = 0
     ai_calls = 0
+    dec_calls = 0
     rows: List[Dict[str, Any]] = []
     today_d = date.today()
+    learned_params = ppe.load_learned_params()
 
     for idx, (m, h2h_b, h_st, a_st) in enumerate(fetched, 1):
         home, away = m['home_team'], m['away_team']
@@ -1111,6 +1185,7 @@ def run_sport(
         ok_odds, odds_reason = _odds_gate(sport, odds.get('home_odds'), odds.get('away_odds'), min_odds, max_odds)
 
         vote: Dict[str, Any] = {}
+        ss_deep: Dict[str, Any] = {}
         if use_sofascore and ok_odds and ss_calls < sofascore_max and time.time() < deadline:
             try:
                 import sofascore_fanvote as fanvote
@@ -1118,8 +1193,23 @@ def run_sport(
                     ss_calls += 1
                     vote = fanvote.get_fan_vote(home, away, sport, date_str)
                     _orient_fan_vote(vote, home, away, date_str)
+                    orient = vote.get('sofascore_orientation')
+                    if orient in ('direct', 'reversed') and ss_deep_calls < SOFASCORE_DEEP_MAX_PER_SPORT:
+                        ss_url = str(vote.get('sofascore_url') or '')
+                        hit_eid = re.search(r'/match/(\d+)', ss_url)
+                        if hit_eid:
+                            import sofascore_enrichment as ss_enrich
+                            ev_id_int = int(hit_eid.group(1))
+                            ss_deep_calls += 1
+                            ss_deep = ss_enrich.fetch_deep_enrichment(
+                                ev_id_int, orient, sport,
+                                event_obj=_SS_EVENT_CACHE.get(ev_id_int),
+                                need_h2h=not bool(h2h_b.get('h2h_overall')),
+                            )
+                            if ss_deep.get('ground_type') and not m.get('surface'):
+                                m['surface'] = ss_deep['ground_type']
             except Exception as e:
-                print(f"      ⚠️ Fan Vote błąd ({home}): {type(e).__name__}")
+                print(f"      ⚠️ Fan Vote / SofaScore Deep błąd ({home}): {type(e).__name__}")
 
         pred = ppe.predict_match(
             match=m,
@@ -1130,6 +1220,8 @@ def run_sport(
             odds=odds,
             sofascore=vote,
             today_date=today_d,
+            sofascore_deep=ss_deep,
+            learned_params=learned_params,
         )
 
         hf, hf_dated = _build_dated_form(h2h_b.get('home_overall') or [], 10)
@@ -1193,6 +1285,12 @@ def run_sport(
         }
         if vote:
             row.update(vote)
+        if isinstance(ss_deep.get('injuries'), dict):
+            row['injuries'] = ss_deep['injuries']
+            row['injury_counts'] = {
+                'home': int(ss_deep.get('missing_home') or 0),
+                'away': int(ss_deep.get('missing_away') or 0),
+            }
 
         try:
             apply_recency(row, today=today_d)
@@ -1216,6 +1314,30 @@ def run_sport(
         if use_ai and row.get('qualifies') and ai_calls < AI_ANALYSIS_MAX_PER_SPORT and time.time() < deadline:
             row.update(run_ai_analysis(row))
             ai_calls += 1
+
+        if (use_ai and row.get('qualifies') and str(row.get('prediction_grade') or '') in ('A', 'B')
+                and dec_calls < DECISION_MAX_PER_SPORT and time.time() < deadline):
+            try:
+                from tools import gemini_manager as gm
+                dec = gm.evaluate_pick({
+                    'sport': sport,
+                    'match': f'{home} vs {away}',
+                    'league': row.get('league'),
+                    'pick': row.get('scoring_pick'),
+                    'grade': row.get('prediction_grade'),
+                    'edgePct': row.get('scoring_edge'),
+                    'modelProbPct': row.get('scoring_prob'),
+                    'odds': row.get('home_odds') if row.get('favorite') == 'home' else row.get('away_odds'),
+                    'homeForm': ''.join(row.get('home_form') or []),
+                    'awayForm': ''.join(row.get('away_form') or []),
+                    'injuryRisk': bool((ss_deep.get('key_missing_home') or 0) >= 2 and row.get('favorite') == 'home')
+                                  or bool((ss_deep.get('key_missing_away') or 0) >= 2 and row.get('favorite') == 'away'),
+                })
+                if isinstance(dec, dict):
+                    row['ai_decision'] = dec
+                    dec_calls += 1
+            except Exception:
+                pass
 
         rows.append(row)
         if idx <= 5 or idx % 50 == 0 or idx == len(fetched):
@@ -1298,6 +1420,8 @@ def run_sport(
 
     with_odds = sum(1 for r in rows if r.get('home_odds') is not None and r.get('away_odds') is not None)
     with_fv = sum(1 for r in rows if r.get('sofascore_found'))
+    with_ss_deep = sum(1 for r in rows if (r.get('pickly_engine') or {}).get('sofascore_deep'))
+    with_dec = sum(1 for r in rows if r.get('ai_decision'))
     summary = {
         'sport': sport,
         'date': date_str,
@@ -1314,13 +1438,16 @@ def run_sport(
         'with_h2h': sum(1 for r in rows if (r.get('h2h_count') or 0) > 0),
         'with_standings': sum(1 for r in rows if (r.get('pickly_engine') or {}).get('standings')),
         'with_fanvote': with_fv,
+        'with_ss_deep': with_ss_deep,
         'with_ai': sum(1 for r in rows if r.get('gemini_recommendation')),
+        'with_decision': with_dec,
         'budget_hit': budget_hit,
         'elapsed_s': round(time.time() - t_start, 1),
         'outputs': paths,
     }
     print(f"   📋 PicklyPro Engine {sport} {date_str}: {len(rows)} meczów "
-          f"(z kursami={with_odds}, zakwalifikowane={qualified}, Fan Vote={with_fv})")
+          f"(z kursami={with_odds}, zakwalifikowane={qualified}, Fan Vote={with_fv}, "
+          f"SS-Deep={with_ss_deep}, AI={summary['with_ai']}, Dec={with_dec})")
     with open(os.path.join('outputs', f'pickly_summary_{sport}_{date_str}.json'), 'w', encoding='utf-8') as fh:
         json.dump(summary, fh, ensure_ascii=False, indent=2, default=str)
     return summary

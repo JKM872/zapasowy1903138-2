@@ -294,6 +294,9 @@ def model_candidates(key: Optional[str] = None) -> List[str]:
             _available_cache = set()
     if _available_cache:
         ordered = [m for m in ordered if m in _available_cache]
+        # Append any other live chat models visible on the account so new free
+        # Groq models are tried automatically instead of silently ignored.
+        ordered.extend(m for m in sorted(_available_cache) if m not in ordered)
     return [m for m in ordered
             if m and m not in RETIRED_MODELS and m not in _dead_models
             and not is_non_chat_model(m)]
@@ -530,12 +533,25 @@ def chat(prompt: str, max_tokens: int = 800, temperature: float = 0.0,
 # Klucze: GEMINI_API_KEYS (po przecinku, różne konta Google) + GEMINI_API_KEY,
 # GEMINI_API_KEY_2. Rotacja klucz × model z cooldownem po 429/503, jak w Groq.
 GEMINI_ENDPOINT = 'https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent'
+GEMINI_MODELS_DEFAULT = (
+    'gemini-4-hydrogen,gemini-4-neon,gemini-4-carbon,gemini-3.8-flash,'
+    'gemini-3.7-flash,gemini-3.6-flash,gemini-3.5-flash,gemini-3.5-flash-lite,'
+    'gemini-3.1-flash-lite,gemma-4-31b-it,gemma-4-26b-a4b-it,'
+    'gemini-2.5-flash,gemini-2.5-flash-lite'
+)
 GEMINI_MODELS: List[str] = [m.strip() for m in os.getenv(
     'GEMINI_MODELS',
-    'gemini-4-hydrogen,gemini-3.8-flash,gemini-3.6-flash,gemini-3.5-flash-lite,gemini-3.1-flash-lite'
+    GEMINI_MODELS_DEFAULT
 ).split(',') if m.strip()]
 _gem_cooldowns: dict = {}
 _gem_cursor = 0
+
+
+def reset_gemini_cooldowns() -> None:
+    """Clear Gemini per-(key, model) cooldowns (used by tests and manual retries)."""
+    global _gem_cursor
+    _gem_cooldowns.clear()
+    _gem_cursor = 0
 
 
 def gemini_keys() -> List[str]:
@@ -591,6 +607,9 @@ def gemini_chat(prompt: str, max_tokens: int = 800, temperature: float = 0.0,
                 continue
             if r.status_code == 404:
                 _gem_cooldowns[(key, model)] = now + 24 * 3600   # brak modelu na koncie
+                continue
+            if r.status_code == 400 and re.search(r'not supported|invalid|unknown model', r.text or '', re.I):
+                _gem_cooldowns[(key, model)] = now + 24 * 3600
                 continue
             log(f"      ⚠️ Gemini [{model}] klucz {ki + 1}: HTTP {r.status_code}")
     log(f"      ⛔ Gemini: {len(keys)} kluczy × {len(GEMINI_MODELS)} modeli — brak odpowiedzi")

@@ -30,7 +30,7 @@ from email_notifier import (
     SPORT_LABEL,
     create_html_email,
 )
-from forebet_scraper import search_forebet_prediction
+from pickly_prediction_engine import lookup_or_predict_pickly
 from sofascore_scraper import search_event_via_api, get_votes_via_api
 
 
@@ -82,7 +82,7 @@ def load_morning_manifest(date: str) -> List[Dict[str, Any]]:
 
 
 def refresh_forebet(match: Dict[str, Any], headless: bool = True) -> Dict[str, Any]:
-    """Re-fetch Forebet prediction for a single match."""
+    """Re-fetch prediction from PicklyPro Engine v2 (100% Forebet-free)."""
     home = match.get('home_team', '')
     away = match.get('away_team', '')
     date = match.get('match_date', '')
@@ -92,13 +92,11 @@ def refresh_forebet(match: Dict[str, Any], headless: bool = True) -> Dict[str, A
         return {}
 
     try:
-        result = search_forebet_prediction(
+        result = lookup_or_predict_pickly(
             home_team=home,
             away_team=away,
-            match_date=date,
             sport=sport,
-            headless=headless,
-            timeout=15,
+            date_str=date,
         )
         if result and result.get('success'):
             return {
@@ -106,7 +104,7 @@ def refresh_forebet(match: Dict[str, Any], headless: bool = True) -> Dict[str, A
                 'forebet_probability': result.get('probability'),
             }
     except Exception as e:
-        print(f"      ⚠️  Forebet error for {home} vs {away}: {e}")
+        print(f"      ⚠️  PicklyPro Engine error for {home} vs {away}: {e}")
 
     return {}
 

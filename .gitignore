@@ -58,6 +58,8 @@ outputs/*
 # GitHub warns about and which buys nothing — result_store.json is the durable
 # record, this is a view of it.
 !outputs/scoring_calibration.json
+!outputs/pickly_learned_params.json
+!outputs/pickly_mailed_*.json
 !outputs/tennis_calibration.json
 # The Dropping Odds workflow commits these; without the exception its
 # `git add` was a silent no-op.

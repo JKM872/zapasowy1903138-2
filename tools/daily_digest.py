@@ -342,32 +342,27 @@ def ai_summary(day: str, data: Dict[str, List[List[Any]]]) -> str:
         return f'AI błąd: {type(e).__name__}'
 
 
-GEMINI_MODELS = os.getenv('GEMINI_MODELS', 'gemini-4-hydrogen,gemini-3.8-flash,gemini-3.6-flash,gemini-3.5-flash-lite').split(',')
+GEMINI_MODELS = [m.strip() for m in os.getenv(
+    'GEMINI_MODELS',
+    'gemini-4-hydrogen,gemini-4-neon,gemini-4-carbon,gemini-3.8-flash,'
+    'gemini-3.7-flash,gemini-3.6-flash,gemini-3.5-flash,gemini-3.5-flash-lite,'
+    'gemini-3.1-flash-lite,gemma-4-31b-it,gemma-4-26b-a4b-it,'
+    'gemini-2.5-flash,gemini-2.5-flash-lite'
+).split(',') if m.strip()]
 
 
 def gemini_chat(prompt: str) -> Optional[str]:
-    """Gemini REST, rotacja modeli; klucze GEMINI_API_KEY[_2]."""
-    import requests
-    keys = [k for k in re.split(r'[,\s]+', os.getenv('GEMINI_API_KEYS', '')) if k]
-    keys += [k for k in (os.getenv('GEMINI_API_KEY_2'), os.getenv('GEMINI_API_KEY')) if k and k not in keys]
-    for key in keys:
-        for m in GEMINI_MODELS:
-            try:
-                r = requests.post(
-                    f'https://generativelanguage.googleapis.com/v1beta/models/{m.strip()}:generateContent',
-                    headers={'x-goog-api-key': key},
-                    json={'contents': [{'parts': [{'text': prompt}]}],
-                          'generationConfig': {'temperature': 0.3, 'maxOutputTokens': 1200}},
-                    timeout=25)
-                if r.ok:
-                    parts = (r.json().get('candidates') or [{}])[0].get('content', {}).get('parts') or []
-                    txt = ''.join(p.get('text', '') for p in parts).strip()
-                    if txt:
-                        print(f'   🤖 Gemini [{m}] odpowiedział')
-                        return f"{txt}\n\n— Gemini ({m})"
-                print(f'   ⚠️ Gemini [{m}]: HTTP {r.status_code}')
-            except Exception as e:
-                print(f'   ⚠️ Gemini [{m}]: {type(e).__name__}')
+    """Gemini REST via groq_client.gemini_chat (wszystkie klucze × darmowe modele)."""
+    try:
+        import groq_client
+        meta: Dict[str, Any] = {}
+        txt = groq_client.gemini_chat(prompt, max_tokens=1200, temperature=0.3, timeout=25, meta=meta)
+        if txt:
+            used = str(meta.get('model') or 'gemini').removeprefix('gemini:')
+            print(f'   🤖 Gemini [{used}] odpowiedział')
+            return f"{txt}\n\n— Gemini ({used})"
+    except Exception as e:
+        print(f'   ⚠️ Gemini fallback error: {type(e).__name__}')
     return None
 
 

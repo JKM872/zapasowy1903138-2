@@ -34,6 +34,8 @@ LONG_RUN_S = 120   # cancelled/timed_out run shorter than this never really ran
 # Minimalna liczba meczów z listingu Forebet per sport (poniżej => ALERT).
 FOREBET_MIN = {'football': 200, 'basketball': 30, 'hockey': 30,
                'volleyball': 30, 'handball': 30, 'tennis': 20}
+PICKLY_MIN = {'football': 25, 'basketball': 10, 'hockey': 5,
+              'volleyball': 5, 'handball': 5, 'tennis': 10}
 FOREBET_MIN_DEFAULT = 0
 FANVOTE_MIN_MATCHES = 20      # Fan Vote 0% przy > tylu meczach => ALERT
 
@@ -120,7 +122,7 @@ def parse_log(text: str, workflow: str, url: str = '') -> List[Dict[str, Any]]:
         m = RE_PICKLY.search(line)
         if m:
             sport, n = m.group(1), int(m.group(3))
-            minimum = FOREBET_MIN.get(sport, FOREBET_MIN_DEFAULT)
+            minimum = PICKLY_MIN.get(sport, FOREBET_MIN_DEFAULT)
             if n < minimum:
                 issues.append(_issue(ALERT, workflow, sport, 'forebet_low',
                                      f'PicklyPro Engine {sport}: {n} meczów (min {minimum})', url))
@@ -234,8 +236,10 @@ def check_outputs(day: str, now: dt.datetime, root: Optional[Path] = None) -> Li
             if not path.exists():
                 missing(name)
                 continue
-            n = _rows(_load(path))
-            if n == 0 or n < FOREBET_MIN.get(sport, FOREBET_MIN_DEFAULT):
+            data = _load(path)
+            n = _rows(data)
+            mins = PICKLY_MIN if (isinstance(data, dict) and data.get('source') == 'pickly_engine') else FOREBET_MIN
+            if n == 0 or n < mins.get(sport, FOREBET_MIN_DEFAULT):
                 empty(name)
         for sport in TEAM_SPORTS:
             name = f'matches_{day}_{sport}.json'

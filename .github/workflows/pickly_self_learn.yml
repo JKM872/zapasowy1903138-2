@@ -1,0 +1,75 @@
+name: PicklyPro Continuous Self-Learning
+
+on:
+  schedule:
+    # Daily 07:17 UTC — after check_results.yml & forebet_audit.yml settle yesterday's matches
+    - cron: '17 7 * * *'
+  workflow_dispatch:
+    inputs:
+      sport:
+        description: 'Sport (all = all supported sports)'
+        required: false
+        default: 'all'
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pickly-self-learn
+  cancel-in-progress: false
+
+env:
+  PYTHONIOENCODING: utf-8
+  PYTHONUNBUFFERED: '1'
+
+jobs:
+  learn:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - name: Setup Python 3.11
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: pip install -q requests
+
+      - name: Run walk-forward self-learning & champion-challenger promotion
+        run: |
+          SPORT="${{ github.event.inputs.sport || 'all' }}"
+          python -u pickly_self_learn.py --sports "$SPORT" --promote
+          if [ -f results/pickly_learning_report.md ]; then
+            cat results/pickly_learning_report.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Commit promoted learned parameters
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add outputs/pickly_learned_params.json results/pickly_learning_report.md 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo "No learned parameter changes to commit"
+            exit 0
+          fi
+          DAY=$(date -u +%Y-%m-%d)
+          git commit -m "data: self-learned PicklyPro params ${DAY} [skip ci]"
+          pushed=false
+          for attempt in 1 2 3 4 5; do
+            if git push origin HEAD:main; then
+              pushed=true
+              break
+            fi
+            git fetch origin main || true
+            git pull --rebase -X theirs origin main || git rebase --abort 2>/dev/null || true
+            sleep $(( attempt * 3 ))
+          done
+          [ "$pushed" = "true" ] || exit 1

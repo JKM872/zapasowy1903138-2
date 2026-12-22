@@ -14,8 +14,10 @@ Public API:
 """
 from __future__ import annotations
 
+import math
 import re
 import unicodedata
+from datetime import date, datetime, timedelta, timezone
 from typing import Any, Dict, List, Optional, Tuple
 
 COMP_TYPES: Tuple[str, ...] = (
@@ -773,10 +775,381 @@ def summarize_last_n(
     }
 
 
+def _parse_match_date(m: Dict[str, Any]) -> Optional[date]:
+    """Extract a datetime.date from date_iso, date (DD.MM.YYYY), or timestamp."""
+    di = str(m.get('date_iso') or '').strip()
+    if len(di) >= 10:
+        try:
+            return date.fromisoformat(di[:10])
+        except ValueError:
+            pass
+    d_raw = str(m.get('date') or '').strip()
+    if d_raw:
+        mt = re.match(r'^(\d{1,2})\.(\d{1,2})\.(\d{4}|\d{2})', d_raw)
+        if mt:
+            dd, mm, yy = int(mt.group(1)), int(mt.group(2)), mt.group(3)
+            year = int(yy) if len(yy) == 4 else (2000 + int(yy) if int(yy) <= 50 else 1900 + int(yy))
+            try:
+                return date(year, mm, dd)
+            except ValueError:
+                pass
+    ts = m.get('timestamp')
+    if ts is not None:
+        try:
+            return datetime.fromtimestamp(float(ts), timezone.utc).date()
+        except (OSError, OverflowError, TypeError, ValueError):
+            pass
+    return None
+
+
+def _norm_team_simple(name: Any) -> set:
+    s = unicodedata.normalize('NFKD', str(name or '')).encode('ascii', 'ignore').decode('ascii').lower()
+    toks = [t for t in re.findall(r'[a-z0-9]+', s) if len(t) >= 3 and t not in (
+        'fc', 'sc', 'ac', 'as', 'if', 'sk', 'fk', 'nk', 'ks', 'mks', 'cf', 'cd', 'ca', 'club', 'team',
+    )]
+    if not toks:
+        toks = [t for t in re.findall(r'[a-z0-9]+', s) if len(t) >= 2]
+    return set(toks)
+
+
+def _match_side(name: str, home_team: str, away_team: str) -> Optional[str]:
+    tn = _norm_team_simple(name)
+    th = _norm_team_simple(home_team)
+    ta = _norm_team_simple(away_team)
+    if not tn:
+        return None
+    oh = (len(tn & th) / max(1, min(len(tn), len(th)))) if th else 0.0
+    oa = (len(tn & ta) / max(1, min(len(tn), len(ta)))) if ta else 0.0
+    if oh >= 0.45 and oh >= oa:
+        return 'home'
+    if oa >= 0.45 and oa > oh:
+        return 'away'
+    return None
+
+
+def _empty_split() -> Dict[str, Any]:
+    return {'n': 0, 'w': 0, 'd': 0, 'l': 0, 'gf': 0.0, 'ga': 0.0,
+            'avg_scored': None, 'avg_conceded': None, 'win_rate': None}
+
+
+def _finalize_split(sp: Dict[str, Any]) -> Dict[str, Any]:
+    n = sp['n']
+    if n > 0:
+        sp['avg_scored'] = round(sp['gf'] / n, 3)
+        sp['avg_conceded'] = round(sp['ga'] / n, 3)
+        sp['win_rate'] = round((sp['w'] + 0.5 * sp['d']) / n, 4)
+    sp['gf'] = round(sp['gf'], 2)
+    sp['ga'] = round(sp['ga'], 2)
+    return sp
+
+
+def summarize_season(
+    matches: List[Dict[str, Any]],
+    target_type: str = 'league',
+    target_comp: str = '',
+    sport: str = 'football',
+    ref_ts: Optional[int] = None,
+    today_date: Optional[date] = None,
+    decay: float = 0.96,
+) -> Dict[str, Any]:
+    """Full-season analytics across up to 50 newest matches, with tier & venue splits.
+
+    Detects current season boundary via ``recency.season_start(dated, today)``
+    (falling back to ``today - 240 days``). If fewer than 3 matches lie on/after
+    the season boundary, falls back to the newest 35 matches with
+    ``season_fallback=True``.
+    """
+    sport_l = (sport or 'football').lower()
+    is_hockey = sport_l in ('hockey', 'ice-hockey')
+    target_norm = _norm_comp_label(target_comp)
+    today = today_date or date.today()
+    if ref_ts and today_date is None:
+        try:
+            today = datetime.fromtimestamp(float(ref_ts), timezone.utc).date()
+        except (OSError, OverflowError, TypeError, ValueError):
+            pass
+
+    raw_slice = [m for m in (matches or []) if isinstance(m, dict)][:50]
+    dated_for_recency: List[Dict[str, Any]] = []
+    parsed_pairs: List[Tuple[Dict[str, Any], Optional[date]]] = []
+    for m in raw_slice:
+        dt_obj = _parse_match_date(m)
+        parsed_pairs.append((m, dt_obj))
+        if dt_obj is not None:
+            dated_for_recency.append({'date': dt_obj})
+
+    s_start: date = today - timedelta(days=240)
+    try:
+        import recency as _rec
+        s_start_cand, _method = _rec.season_start(dated_for_recency, today)
+        if isinstance(s_start_cand, date):
+            # recency falls back to 60d when no gap exists; prefer wider 240d floor for full season
+            if _method == 'gap':
+                s_start = s_start_cand
+            else:
+                s_start = min(s_start_cand, today - timedelta(days=240))
+    except Exception:
+        pass
+
+    in_season = [m for m, dt_obj in parsed_pairs if dt_obj is not None and dt_obj >= s_start]
+    season_fallback = False
+    if len(in_season) >= 3:
+        selected = in_season
+    else:
+        selected = raw_slice[:35]
+        season_fallback = True
+
+    by_comp_type: Dict[str, Dict[str, Any]] = {
+        k: _empty_comp_bucket()
+        for k in ('league', 'domestic_cup', 'local_cup', 'international_cup', 'friendly', 'national_official')
+    }
+    home_split = _empty_split()
+    away_split = _empty_split()
+
+    competitive: List[Dict[str, Any]] = []
+    friendlies_only: List[Dict[str, Any]] = []
+    friendlies_excluded = 0
+
+    for m in selected:
+        ct = m.get('comp_type') or classify_competition(
+            m.get('competition') or m.get('event') or '',
+            m.get('country') or '',
+            sport=sport_l,
+        )
+        if ct not in by_comp_type:
+            ct = 'league'
+        res = str(m.get('result') or '').upper()[:1]
+        if res not in ('W', 'D', 'L'):
+            continue
+        gf = m.get('gf')
+        ga = m.get('ga')
+        gf_val = float(gf) if gf is not None else None
+        ga_val = float(ga) if ga is not None else None
+
+        bucket = by_comp_type[ct]
+        bucket['n'] += 1
+        if res == 'W':
+            bucket['w'] += 1
+        elif res == 'D':
+            bucket['d'] += 1
+        else:
+            bucket['l'] += 1
+        if gf_val is not None:
+            bucket['gf'] += int(round(gf_val))
+        if ga_val is not None:
+            bucket['ga'] += int(round(ga_val))
+        bucket['form'].append(res)
+
+        if ct == 'friendly':
+            friendlies_excluded += 1
+            friendlies_only.append({**m, '_ct': ct, '_res': res, '_gf': gf_val, '_ga': ga_val})
+        else:
+            competitive.append({**m, '_ct': ct, '_res': res, '_gf': gf_val, '_ga': ga_val})
+
+    used = competitive if competitive else friendlies_only
+    if not competitive and friendlies_only:
+        friendlies_excluded = 0
+
+    wins = draws = losses = 0
+    w_res_sum = w_res_den = 0.0
+    w_gf_sum = w_ga_sum = w_score_den = 0.0
+    gf_list: List[float] = []
+    ga_list: List[float] = []
+    cs_count = btts_count = o25_count = score_count = 0
+    recent_pts: List[float] = []
+
+    for i, m in enumerate(used):
+        res = m['_res']
+        is_ot = bool(m.get('ot'))
+        ct = m['_ct']
+        hist_comp = _norm_comp_label(m.get('competition') or m.get('event') or '')
+        same_comp = bool(target_norm and hist_comp and (target_norm == hist_comp or target_norm in hist_comp or hist_comp in target_norm))
+        cw = competition_weight(target_type, ct, same_comp=same_comp)
+        tw = (decay ** i) * cw
+
+        if res == 'W':
+            wins += 1
+            pts = (0.75 if is_hockey else 1.0) if is_ot else 1.0
+        elif res == 'D':
+            draws += 1
+            pts = 0.45 if sport_l == 'football' else 0.50
+        else:
+            losses += 1
+            pts = (0.35 if is_hockey else 0.0) if is_ot else 0.0
+
+        recent_pts.append(pts)
+        w_res_sum += pts * tw
+        w_res_den += tw
+
+        gf_val, ga_val = m['_gf'], m['_ga']
+        at_home = m.get('at_home')
+        if at_home is True or at_home is False:
+            sp = home_split if at_home else away_split
+            sp['n'] += 1
+            if res == 'W':
+                sp['w'] += 1
+            elif res == 'D':
+                sp['d'] += 1
+            else:
+                sp['l'] += 1
+            if gf_val is not None:
+                sp['gf'] += gf_val
+            if ga_val is not None:
+                sp['ga'] += ga_val
+
+        if gf_val is not None and ga_val is not None:
+            gf_list.append(gf_val)
+            ga_list.append(ga_val)
+            w_gf_sum += gf_val * tw
+            w_ga_sum += ga_val * tw
+            w_score_den += tw
+            score_count += 1
+            if ga_val == 0:
+                cs_count += 1
+            if gf_val > 0 and ga_val > 0:
+                btts_count += 1
+            if (gf_val + ga_val) > 2.5:
+                o25_count += 1
+
+    comp_n = len(used)
+    win_rate = (wins + 0.5 * draws) / comp_n if comp_n > 0 else 0.5
+    if sport_l in ('football', 'handball', 'rugby', 'rugby_league', 'floorball', 'bandy', 'field_hockey', 'futsal', 'water_polo'):
+        ppg = (3.0 * wins + draws) / comp_n if comp_n > 0 else None
+    elif is_hockey:
+        ppg = (2.0 * wins + draws) / comp_n if comp_n > 0 else None
+    else:
+        ppg = wins / comp_n if comp_n > 0 else None
+
+    scoring_std: Optional[float] = None
+    if score_count >= 2:
+        mean_gf = sum(gf_list) / score_count
+        var = sum((x - mean_gf) ** 2 for x in gf_list) / (score_count - 1)
+        scoring_std = round(math.sqrt(max(0.0, var)), 3)
+
+    trend_5 = round((sum(recent_pts[:5]) / min(5, comp_n)) - win_rate, 4) if comp_n >= 3 else 0.0
+    trend_10 = round((sum(recent_pts[:10]) / min(10, comp_n)) - win_rate, 4) if comp_n >= 5 else 0.0
+
+    return {
+        'season_start': s_start.isoformat(),
+        'season_fallback': season_fallback,
+        'count': len(selected),
+        'comp_count': comp_n,
+        'friendlies_excluded': friendlies_excluded,
+        'wins': wins,
+        'draws': draws,
+        'losses': losses,
+        'ppg': round(ppg, 3) if ppg is not None else None,
+        'win_rate': round(win_rate, 4),
+        'weighted_win_rate': round(w_res_sum / w_res_den, 4) if w_res_den > 0 else 0.5,
+        'avg_scored': round(sum(gf_list) / score_count, 3) if score_count > 0 else None,
+        'avg_conceded': round(sum(ga_list) / score_count, 3) if score_count > 0 else None,
+        'weighted_scored': round(w_gf_sum / w_score_den, 3) if w_score_den > 0 else None,
+        'weighted_conceded': round(w_ga_sum / w_score_den, 3) if w_score_den > 0 else None,
+        'goal_diff': int(round(sum(gf_list) - sum(ga_list))) if score_count > 0 else 0,
+        'scoring_std': scoring_std,
+        'clean_sheet_rate': round(cs_count / score_count, 3) if score_count > 0 else None,
+        'btts_rate': round(btts_count / score_count, 3) if score_count > 0 else None,
+        'over25_rate': round(o25_count / score_count, 3) if score_count > 0 else None,
+        'by_comp_type': by_comp_type,
+        'home_split': _finalize_split(home_split),
+        'away_split': _finalize_split(away_split),
+        'trend_5_vs_season': trend_5,
+        'trend_10_vs_season': trend_10,
+    }
+
+
+def summarize_h2h_full(
+    h2h_overall: List[Dict[str, Any]],
+    h2h_venue: Optional[List[Dict[str, Any]]],
+    h2h_surface: Optional[List[Dict[str, Any]]],
+    home_team: str,
+    away_team: str,
+    today_date: Optional[date] = None,
+) -> Dict[str, Any]:
+    """Deep H2H breakdown across up to 25 overall, 15 venue, and 15 surface meetings."""
+    def _tallies(rows: List[Dict[str, Any]], limit: int) -> Tuple[int, int, int, int, List[float], List[float], int, int]:
+        hw = aw = dr = tot = 0
+        hg: List[float] = []
+        ag: List[float] = []
+        h_streak = a_streak = 0
+        streak_side: Optional[str] = None
+        for r in (rows or [])[:limit]:
+            if not isinstance(r, dict):
+                continue
+            w = r.get('winner')
+            row_h = str(r.get('home') or '')
+            row_a = str(r.get('away') or '')
+            h_is_row_home = _match_side(row_h, home_team, away_team) == 'home'
+            if w == 'draw':
+                dr += 1
+                tot += 1
+                if streak_side is None:
+                    streak_side = 'draw'
+            elif w in ('home', 'away'):
+                wname = row_h if w == 'home' else row_a
+                side = _match_side(wname, home_team, away_team)
+                if side == 'home':
+                    hw += 1
+                    tot += 1
+                    if streak_side in (None, 'home'):
+                        streak_side = 'home'
+                        h_streak += 1
+                elif side == 'away':
+                    aw += 1
+                    tot += 1
+                    if streak_side in (None, 'away'):
+                        streak_side = 'away'
+                        a_streak += 1
+                else:
+                    continue
+            else:
+                continue
+            ku, kt = r.get('ku'), r.get('kt')
+            if ku is not None and kt is not None:
+                if h_is_row_home:
+                    hg.append(float(ku))
+                    ag.append(float(kt))
+                else:
+                    hg.append(float(kt))
+                    ag.append(float(ku))
+        return tot, hw, aw, dr, hg, ag, h_streak, a_streak
+
+    ov = [r for r in (h2h_overall or []) if isinstance(r, dict)]
+    tot, hw, aw, dr, hg, ag, hs, as_ = _tallies(ov, 25)
+    v_tot, v_hw, v_aw, _, _, _, _, _ = _tallies(h2h_venue or [], 15)
+    s_tot, s_hw, s_aw, _, _, _, _, _ = _tallies(h2h_surface or [], 15)
+
+    avg_hg = round(sum(hg) / len(hg), 2) if hg else None
+    avg_ag = round(sum(ag) / len(ag), 2) if ag else None
+    avg_tot = round((sum(hg) + sum(ag)) / len(hg), 2) if hg else None
+    last = ov[0] if ov else {}
+    return {
+        'total': tot,
+        'home_wins': hw,
+        'away_wins': aw,
+        'draws': dr,
+        'avg_home_goals': avg_hg,
+        'avg_away_goals': avg_ag,
+        'avg_total_goals': avg_tot,
+        'venue_total': v_tot,
+        'venue_home_wins': v_hw,
+        'venue_away_wins': v_aw,
+        'surface_total': s_tot,
+        'surface_home_wins': s_hw,
+        'surface_away_wins': s_aw,
+        'home_streak': hs,
+        'away_streak': as_,
+        'last_date': last.get('date'),
+        'last_score': last.get('score'),
+    }
+
+
 __all__ = [
     'COMP_TYPES',
     'classify_competition',
     'competition_weight',
     'cup_uncertainty_factor',
     'summarize_last_n',
+    'summarize_season',
+    'summarize_h2h_full',
 ]

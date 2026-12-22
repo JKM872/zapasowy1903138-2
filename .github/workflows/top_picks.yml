@@ -67,6 +67,7 @@ jobs:
             | cut -d' ' -f2- | while read f; do cp "$f" results/; done
           ls results/matches_${D}_*_forebet.json results/matches_${D}_*_pickly.json 2>/dev/null || echo "brak wyników na $D"
       - name: Availability agent (injuries, suspensions, benched stars)
+        continue-on-error: true
         timeout-minutes: 30
         env:
           AVAIL_BUDGET_S: '1200'

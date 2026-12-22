@@ -46,17 +46,6 @@ jobs:
       fail-fast: false
       max-parallel: 6
     
-    services:
-      # FlareSolverr for Cloudflare bypass
-      flaresolverr:
-        image: ghcr.io/flaresolverr/flaresolverr:latest
-        ports:
-          - 8191:8191
-        env:
-          LOG_LEVEL: info
-          CAPTCHA_SOLVER: none
-      # WARP setup as docker run step nizej (services: nie wspiera --cap-add)
-    
     steps:
       # 1. Checkout repository
       - name: Checkout code
@@ -69,14 +58,7 @@ jobs:
           python-version: '3.11'
           cache: 'pip'
       
-      # 3. Setup Node.js (for Puppeteer)
-      - name: Setup Node.js
-        uses: actions/setup-node@v6
-        with:
-          node-version: '24'
-          cache: 'npm'
-      
-      # 4. Setup Chrome (pre-installed on ubuntu-latest, no apt/snap needed)
+      # 3. Setup Chrome (pre-installed on ubuntu-latest, no apt/snap needed)
       - name: Setup Chrome (pre-installed)
         run: |
           CHROME_PATH=$(which google-chrome-stable || which google-chrome || echo "")
@@ -85,56 +67,16 @@ jobs:
             exit 1
           fi
           echo "CHROME_BIN=$CHROME_PATH" >> $GITHUB_ENV
-          echo "PUPPETEER_EXECUTABLE_PATH=$CHROME_PATH" >> $GITHUB_ENV
           echo "✅ Chrome: $($CHROME_PATH --version)"
       
-      # 5. Install Python dependencies
+      # 4. Install Python dependencies
       - name: Install Python dependencies
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
-          # 🔥 Cloudflare Bypass packages (curl_cffi is PRIMARY bypass method)
           sudo apt-get update && sudo apt-get install -y libcurl4-openssl-dev libssl-dev
-          pip install curl-cffi cloudscraper httpx[http2]
-          # v9.0: SOCKS5 proxy support for WARP
-          pip install 'requests[socks]' 'PySocks>=1.7.1'
+          pip install curl-cffi cloudscraper httpx[http2] 'requests[socks]' 'PySocks>=1.7.1'
           python -c "from curl_cffi import requests; print('curl_cffi OK')"
-      
-      # 6. Install Node.js dependencies (Puppeteer)
-      - name: Install Node.js dependencies
-        run: npm ci || npm install
-      
-      # 7. Wait for FlareSolverr to be ready
-      - name: Wait for FlareSolverr
-        run: |
-          echo "⏳ Waiting for FlareSolverr to be ready..."
-          FLARESOLVERR_READY=false
-          for i in {1..30}; do
-            if curl -s http://localhost:8191/health | grep -q '"status"'; then
-              echo "✅ FlareSolverr health endpoint responding!"
-              TEST_RESPONSE=$(curl -s -X POST http://localhost:8191/v1 \
-                -H "Content-Type: application/json" \
-                -d '{"cmd":"request.get","url":"https://www.google.com","maxTimeout":10000}' \
-                --max-time 15 2>/dev/null || echo "TIMEOUT")
-              if echo "$TEST_RESPONSE" | grep -q '"status":"ok"'; then
-                echo "✅ FlareSolverr verified - working correctly!"
-                FLARESOLVERR_READY=true
-                break
-              fi
-            fi
-            echo "Waiting... ($i/30)"
-            sleep 2
-          done
-          if [ "$FLARESOLVERR_READY" != "true" ]; then
-            echo "⚠️ FlareSolverr may not be fully ready, continuing anyway..."
-          fi
-
-      # 7b. Setup Cloudflare WARP proxy (v10.1 — SofaScore CF bypass).
-      # setup_warp.sh: stawia WARP, sonduje SofaScore przez to IP i rotuje
-      # IP gdy spalone (curl_cffi/Chrome TLS). Spojne ze scrape.yml.
-      - name: Setup Tor (SOCKS5 on :9050)
-        continue-on-error: true
-        run: bash tools/setup_tor.sh
       
       # 8. Run the scraper for this sport — AWAY TEAM FOCUS + REQUIRE FORM
       # AI preflight: says outright which backend will answer. The AI signal
@@ -157,13 +99,10 @@ jobs:
 
       - name: Run scraper (AWAY) - ${{ matrix.sport }}
         env:
-          FLARESOLVERR_URL: "http://localhost:8191/v1"
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           GEMINI_API_KEYS: ${{ secrets.GEMINI_API_KEYS }}
-          # Dodatkowe klucze Groq — rotacja przy 429. Puste sekrety sa
-          # nieszkodliwe. Sens maja WYLACZNIE klucze z OSOBNYCH kont:
-          # klucze jednego konta dziela limit i nic nie dodaja.
           GROQ_API_KEY_2: ${{ secrets.GROQ_API_KEY_2 }}
           GROQ_API_KEY_3: ${{ secrets.GROQ_API_KEY_3 }}
           GROQ_API_KEY_4: ${{ secrets.GROQ_API_KEY_4 }}
@@ -174,12 +113,9 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           TELEGRAM_ENABLED: ${{ vars.TELEGRAM_ENABLED || 'false' }}
-          # v8.1: SofaScore CF bypass via manual cookies
           SOFASCORE_COOKIES: ${{ secrets.SOFASCORE_COOKIES }}
-          # v9.0: SofaScore via Cloudflare WARP proxy
-          SOFASCORE_PROXY: "socks5h://localhost:9050"
           SOFASCORE_RELAY: ${{ secrets.SOFASCORE_RELAY }}
-          SOFASCORE_PROXY_PRIMARY: "1"
+          SOFASCORE_LISTING_CACHE_DIR: /tmp/sofa_listing
         run: |
           echo "🏃 Scraping ${{ matrix.sport }} (AWAY FOCUS)..."
           TODAY=$(date +%Y-%m-%d)
@@ -190,7 +126,7 @@ jobs:
             --from-email "${{ secrets.EMAIL_SENDER }}" \
             --password "${{ secrets.EMAIL_PASSWORD }}" \
             --provider gmail \
-            --use-forebet \
+            --use-pickly \
             --use-sofascore \
             --use-odds \
             --use-gemini \

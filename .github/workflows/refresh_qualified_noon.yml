@@ -25,16 +25,7 @@ env:
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
-
-    services:
-      flaresolverr:
-        image: ghcr.io/flaresolverr/flaresolverr:latest
-        ports:
-          - 8191:8191
-        env:
-          LOG_LEVEL: info
-          CAPTCHA_SOLVER: none
+    timeout-minutes: 30
 
     steps:
       - name: Checkout code
@@ -46,53 +37,10 @@ jobs:
           python-version: '3.11'
           cache: 'pip'
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v6
-        with:
-          node-version: '24'
-          cache: 'npm'
-
-      - name: Setup Chrome (pre-installed)
-        run: |
-          CHROME_PATH=$(which google-chrome-stable || which google-chrome || echo "")
-          if [ -z "$CHROME_PATH" ]; then
-            echo "::error::Chrome not found on runner"
-            exit 1
-          fi
-          echo "CHROME_BIN=$CHROME_PATH" >> $GITHUB_ENV
-          echo "PUPPETEER_EXECUTABLE_PATH=$CHROME_PATH" >> $GITHUB_ENV
-          echo "✅ Chrome: $($CHROME_PATH --version)"
-
       - name: Install Python dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install -r requirements.txt
-          sudo apt-get update && sudo apt-get install -y libcurl4-openssl-dev libssl-dev
-          pip install curl-cffi cloudscraper httpx[http2]
-          # v10.1: SOCKS5 proxy support for WARP via SOFASCORE_PROXY env
-          pip install 'requests[socks]' 'PySocks>=1.7.1'
-
-      - name: Install Node.js dependencies
-        run: npm ci || npm install
-
-      - name: Wait for FlareSolverr
-        run: |
-          echo "⏳ Waiting for FlareSolverr..."
-          for i in {1..30}; do
-            if curl -s http://localhost:8191/health | grep -q '"status"'; then
-              echo "✅ FlareSolverr ready"
-              break
-            fi
-            echo "Waiting... ($i/30)"
-            sleep 2
-          done
-
-      # v10.9: Tor (SOCKS5 :9050) — czyste IP exit omija blokade datacenter
-      # SofaScore (Azure GHA + WARP blokowane mimo tokenu). Sonda + rotacja
-      # exitu w tools/setup_tor.sh.
-      - name: Setup Tor (SOCKS5 on :9050)
-        continue-on-error: true
-        run: bash tools/setup_tor.sh
+          pip install -r requirements.txt curl-cffi 'requests[socks]' 'PySocks>=1.7.1'
 
       - name: Determine date
         id: date
@@ -129,26 +77,21 @@ jobs:
         timeout-minutes: 15
         env:
           AVAIL_BUDGET_S: '600'
-          SOFASCORE_PROXY: "socks5h://localhost:9050"
           SOFASCORE_RELAY: ${{ secrets.SOFASCORE_RELAY }}
-          SOFASCORE_PROXY_PRIMARY: "1"
+          SOFASCORE_LISTING_CACHE_DIR: /tmp/sofa_listing
           SOFASCORE_COOKIES: ${{ secrets.SOFASCORE_COOKIES }}
         run: |
           python tools/availability_agent.py "${{ steps.date.outputs.today }}" --all-qualifying --no-llm || echo "availability agent failed – mail shows 'brak danych'"
 
-      # ── Run noon refresh ──
+      # ── Run noon refresh (pure HTTP PicklyPro Engine v2 + SofaScore Relay) ──
       - name: Run noon refresh
         if: steps.manifest.outputs.exists == 'true'
         env:
-          FLARESOLVERR_URL: "http://localhost:8191/v1"
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_API_KEYS: ${{ secrets.GEMINI_API_KEYS }}
           GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
-          # v10.9: SofaScore przez Tor (socks5h = DNS przez Tor). proxy-primary,
-          # bo direct (IP datacenter GHA) jest blokowane.
-          SOFASCORE_PROXY: "socks5h://localhost:9050"
           SOFASCORE_RELAY: ${{ secrets.SOFASCORE_RELAY }}
-          SOFASCORE_PROXY_PRIMARY: "1"
+          SOFASCORE_LISTING_CACHE_DIR: /tmp/sofa_listing
           SOFASCORE_COOKIES: ${{ secrets.SOFASCORE_COOKIES }}
           # Sekrety przez env, nie wklejane do polecenia: haslo aplikacji Gmaila
           # ma spacje (cztery grupy po cztery znaki), a wczesniej bylo skladane

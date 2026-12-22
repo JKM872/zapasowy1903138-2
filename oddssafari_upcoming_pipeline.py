@@ -954,6 +954,8 @@ def main(argv: Optional[List[str]] = None) -> int:
         )
 
         enrich_budget = args.max_enrich if args.max_enrich > 0 else None
+        time_budget_s = int(os.getenv("ODDSSAFFARI_BUDGET_S", "0") or "0")
+        time_deadline = (time.time() + time_budget_s) if time_budget_s > 0 else None
         enriched_count = 0
         browser_unavailable: Optional[str] = None
         enrichments: Dict[int, Dict[str, Any]] = {}
@@ -985,7 +987,9 @@ def main(argv: Optional[List[str]] = None) -> int:
                 fixture, candidate, qualifies, _reason, _score = evaluated[idx]
                 if not qualifies or candidate is None:
                     continue
-                if enrich_budget is not None and enriched_count >= enrich_budget:
+                if (enrich_budget is not None and enriched_count >= enrich_budget) or (
+                    time_deadline is not None and time.time() >= time_deadline
+                ):
                     enrichments[idx] = {
                         "status": "skipped_enrich_budget",
                         "livesport_url": None,

@@ -116,24 +116,13 @@ jobs:
           pip install -r requirements.txt curl-cffi 'requests[socks]' 'PySocks>=1.7.1'
           python -c "from curl_cffi import requests; print('curl_cffi OK')"
 
-      - name: Setup Cloudflare WARP (SOCKS5 on :1080)
-        if: steps.gate.outputs.run == 'true'
-        continue-on-error: true
-        run: bash tools/setup_warp.sh
-
-      - name: Setup Tor (SOCKS5 on :9050)
-        if: steps.gate.outputs.run == 'true'
-        continue-on-error: true
-        env:
-          SOFASCORE_XRW: ${{ secrets.SOFASCORE_XRW }}
-        run: bash tools/setup_tor.sh
-
       - name: AI backend preflight
         if: steps.gate.outputs.run == 'true'
         continue-on-error: true
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_API_KEYS: ${{ secrets.GEMINI_API_KEYS }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           GROQ_API_KEY_2: ${{ secrets.GROQ_API_KEY_2 }}
           GROQ_API_KEY_3: ${{ secrets.GROQ_API_KEY_3 }}
@@ -149,15 +138,15 @@ jobs:
           FOREBET_OUTPUT_RESERVE_SECONDS: "720"
           SOFASCORE_LISTING_CACHE_DIR: /tmp/sofa_listing
           SOFASCORE_COOKIES: ${{ secrets.SOFASCORE_COOKIES }}
-          SOFASCORE_PROXY: ${{ env.WARP_PROXY || 'socks5h://localhost:9050' }}
           SOFASCORE_RELAY: ${{ secrets.SOFASCORE_RELAY }}
-          SOFASCORE_PROXY_PRIMARY: "1"
           SOFASCORE_XRW: ${{ secrets.SOFASCORE_XRW }}
           FANVOTE_ATTEMPTS: "3"
-          FANVOTE_ROTATE_TOR: "1"
           PICKLY_SOFASCORE_MAX: "250"
+          PICKLY_SS_DEEP_MAX: "60"
+          PICKLY_DECISION_MAX: "20"
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_API_KEYS: ${{ secrets.GEMINI_API_KEYS }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           GROQ_API_KEY_2: ${{ secrets.GROQ_API_KEY_2 }}
           GROQ_API_KEY_3: ${{ secrets.GROQ_API_KEY_3 }}
@@ -238,7 +227,8 @@ jobs:
                     f"(Pinnacle {s.get('odds_pinnacle', 0)}, LS {s.get('odds_livesport', 0)}, "
                     f"SB {s.get('odds_superbet', 0)}, SS {s.get('odds_sofascore', 0)}), "
                     f"H2H **{s.get('with_h2h', 0)}**, tabele **{s.get('with_standings', 0)}**, "
-                    f"Fan Vote **{s.get('with_fanvote', 0)}**, AI **{s.get('with_ai', 0)}**, "
+                    f"Fan Vote **{s.get('with_fanvote', 0)}**, SS-Deep **{s.get('with_ss_deep', 0)}**, "
+                    f"AI **{s.get('with_ai', 0)}**, Dec **{s.get('with_decision', 0)}**, "
                     f"zakwalifikowane **{s.get('qualified', 0)}** ({s.get('elapsed_s', 0)}s)")
           PY
 

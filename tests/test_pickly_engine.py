@@ -221,7 +221,7 @@ def test_engine_multisport_models_and_probability_sums():
         else:
             assert res['draw_prob'] is not None
             assert res['home_prob'] + res['draw_prob'] + res['away_prob'] == 100
-        assert res['pickly_engine']['version'] == 'pickly_v1'
+        assert res['pickly_engine']['version'] == 'pickly_v2'
         assert res['exact_score'] is not None
 
 
@@ -335,8 +335,9 @@ def test_pipeline_end_to_end_schema_compat(monkeypatch, tmp_path):
     doc = json.loads(out_path.read_text(encoding='utf-8'))
     m = doc['matches'][0]
     assert m['source'] == 'pickly_engine'
-    assert m['forebet']['engine'] == 'pickly_v1'
+    assert m['forebet']['engine'] == 'pickly_v2'
     assert m['picklyEngine']['steam_pct'] is not None
+    assert m['picklyEngine']['home_season']['comp_count'] >= 1
     assert m['form']['home'] == ['W'] * 10
     assert m['form']['homeClean'] == ['W'] * 10
 
@@ -349,3 +350,189 @@ def test_pipeline_end_to_end_schema_compat(monkeypatch, tmp_path):
     assert norm['forebet']['btts'] is not None
     # Verify top_picks can evaluate it cleanly (no crash)
     tp.evaluate(m, 'football', '2026-12-22')
+
+
+# ---------------------------------------------------------------------------
+# Phase 2 Tests: Full-Season, H2H-Full, SofaScore Deep, AI Multi-Key, v2
+# ---------------------------------------------------------------------------
+
+def test_summarize_season_and_h2h_full():
+    from datetime import date as _d
+    matches = []
+    for i in range(18):
+        day_str = f'2026-{12 - (i // 10):02d}-{25 - (i % 10) * 2:02d}'
+        matches.append({
+            'date': f'{day_str[8:]}.{day_str[5:7]}.{day_str[:4]}',
+            'date_iso': day_str,
+            'result': 'W' if i < 12 else ('D' if i < 15 else 'L'),
+            'gf': 2 if i < 12 else 1,
+            'ga': 0 if i < 10 else 1,
+            'at_home': (i % 2 == 0),
+            'competition': 'Premier League',
+            'comp_type': 'league',
+        })
+    # Add a friendly that should be excluded
+    matches.insert(0, {
+        'date': '26.12.2026', 'date_iso': '2026-12-26',
+        'result': 'L', 'gf': 0, 'ga': 5, 'at_home': True,
+        'competition': 'Club Friendly', 'comp_type': 'friendly',
+    })
+    se = cc.summarize_season(matches, target_type='league', sport='football', today_date=_d(2026, 12, 27))
+    assert se['friendlies_excluded'] == 1
+    assert se['comp_count'] == 18
+    assert se['wins'] == 12 and se['draws'] == 3 and se['losses'] == 3
+    assert se['scoring_std'] is not None and se['scoring_std'] >= 0
+    assert se['home_split']['n'] + se['away_split']['n'] == 18
+    assert se['trend_5_vs_season'] > 0
+
+    h2h_ov = [
+        {'home': 'Alpha FC', 'away': 'Beta FC', 'winner': 'home', 'ku': 3, 'kt': 1, 'date': '01.11.2026', 'score': '3-1'},
+        {'home': 'Beta FC', 'away': 'Alpha FC', 'winner': 'away', 'ku': 0, 'kt': 2, 'date': '01.08.2026', 'score': '0-2'},
+        {'home': 'Alpha FC', 'away': 'Beta FC', 'winner': 'draw', 'ku': 1, 'kt': 1, 'date': '01.02.2026', 'score': '1-1'},
+    ]
+    full = cc.summarize_h2h_full(h2h_ov, [h2h_ov[0]], [], 'Alpha FC', 'Beta FC')
+    assert full['total'] == 3 and full['home_wins'] == 2 and full['draws'] == 1
+    assert full['home_streak'] == 2 and full['venue_home_wins'] == 1
+
+
+def test_sofascore_deep_enrichment_and_reversed_orientation():
+    import sofascore_enrichment as se_mod
+    se_mod.clear_cache()
+
+    class _FakeSS:
+        @staticmethod
+        def is_sofascore_unreachable():
+            return False
+
+        @staticmethod
+        def _api_get_json(url, timeout=10):
+            if url.endswith('/pregame-form'):
+                return {
+                    'homeTeam': {'position': 2, 'value': '40', 'avgRating': '7.12', 'form': ['W', 'W', 'D']},
+                    'awayTeam': {'position': 15, 'value': '14', 'avgRating': '6.55', 'form': ['L', 'L', 'W']},
+                }
+            if url.endswith('/h2h'):
+                return {'teamDuel': {'homeWins': 5, 'awayWins': 2, 'draws': 1}}
+            return None
+
+        @staticmethod
+        def get_missing_players(eid):
+            return {
+                'available': True,
+                'home': [{'name': 'Star A', 'key': True, 'type': 'missing'}],
+                'away': [
+                    {'name': 'Star B', 'key': True, 'type': 'missing'},
+                    {'name': 'Star C', 'key': True, 'type': 'missing'},
+                ],
+            }
+
+    ev_obj = {
+        'homeTeam': {'id': 1, 'ranking': 8},
+        'awayTeam': {'id': 2, 'ranking': 45},
+        'groundType': 'Red clay',
+        'tournament': {'name': 'Serie A'},
+        'season': {'id': 99},
+    }
+    direct = se_mod.fetch_deep_enrichment(12345, 'direct', 'football', event_obj=ev_obj, need_h2h=True, ss_module=_FakeSS)
+    assert direct['available'] is True
+    assert direct['home_position'] == 2 and direct['away_position'] == 15
+    assert direct['home_avg_rating'] == pytest.approx(7.12)
+    assert direct['ground_type'] == 'clay'
+    assert direct['injury_impact'] > 0
+    assert direct['ss_h2h']['home_wins'] == 5
+
+    rev = se_mod.fetch_deep_enrichment(12345, 'reversed', 'football', event_obj=ev_obj, need_h2h=True, ss_module=_FakeSS)
+    assert rev['home_position'] == 15 and rev['away_position'] == 2
+    assert rev['home_ranking'] == 45 and rev['away_ranking'] == 8
+    assert rev['injury_impact'] == pytest.approx(-direct['injury_impact'])
+    assert rev['ss_h2h']['home_wins'] == 2
+
+
+def test_verify_sofascore_event_handles_polish_women_and_club_prefixes(monkeypatch):
+    pep._SS_EVENT_CACHE[9991] = {
+        'homeTeam': {'name': 'Chemik Police Women'},
+        'awayTeam': {'name': 'Developres Rzeszow Women'},
+        'startTimestamp': 1797930000,
+    }
+    orient = pep._verify_sofascore_event(9991, 'Chemik Police K', 'KS Developres Rzeszów K', date_str='2026-12-22')
+    assert orient == 'direct'
+    # Women vs Men must NEVER cross-match
+    pep._SS_EVENT_CACHE[9992] = {
+        'homeTeam': {'name': 'Chemik Police'},
+        'awayTeam': {'name': 'Developres Rzeszow'},
+        'startTimestamp': 1797930000,
+    }
+    assert pep._verify_sofascore_event(9992, 'Chemik Police K', 'Developres Rzeszow K', date_str='2026-12-22') is None
+
+
+def test_predict_match_v2_uses_learned_params_and_injury_impact():
+    match = {'sport': 'football', 'home_team': 'Alpha FC', 'away_team': 'Beta FC', 'league': 'Premier League', 'competition_type': 'league'}
+    h2h = {'home_overall': [], 'away_overall': [], 'home_venue': [], 'away_venue': [], 'h2h_overall': []}
+    ss = {'sofascore_found': True, 'sofascore_home_win_prob': 95, 'sofascore_draw_prob': 3, 'sofascore_away_win_prob': 2}
+    lp = {'sports': {'football': {'temperature': 1.2, 'sofascore_temp': 3.0, 'weights': {'market': 0.5, 'sofascore': 0.5}, 'version': 'test-v2'}}}
+    base = ppe.predict_match(match, h2h, odds={'home_odds': 2.0, 'draw_odds': 3.4, 'away_odds': 3.6}, sofascore=ss, learned_params=lp)
+    assert base['pickly_engine']['version'] == 'pickly_v2'
+    assert base['pickly_engine']['learned_version'] == 'test-v2'
+    # Temperature-calibrated Fan Vote should be much softer than 95%
+    assert base['pickly_engine']['sub_models']['sofascore']['home'] < 75.0
+    inj = ppe.predict_match(
+        match, h2h,
+        odds={'home_odds': 2.0, 'draw_odds': 3.4, 'away_odds': 3.6},
+        sofascore=ss,
+        sofascore_deep={'available': True, 'injury_impact': -0.08},
+        learned_params=lp,
+    )
+    assert inj['home_prob'] < base['home_prob']
+
+
+def test_lookup_or_predict_pickly_reads_cache(tmp_path):
+    res_dir = tmp_path / 'results'
+    res_dir.mkdir()
+    p = res_dir / 'matches_2026-12-22_football_forebet.json'
+    p.write_text(json.dumps({
+        'date': '2026-12-22', 'sport': 'football', 'source': 'pickly_engine',
+        'matches': [{
+            'homeTeam': 'Arsenal', 'awayTeam': 'Chelsea',
+            'forebet': {'prediction': '1', 'probability': 62, 'homeProb': 62, 'drawProb': 21, 'awayProb': 17, 'exactScore': '2-1', 'avgGoals': 2.7, 'overUnder': 'Over 2.5', 'btts': 'Yes'},
+        }],
+    }), encoding='utf-8')
+    ppe._PICKLY_FILE_CACHE.clear()
+    hit = ppe.lookup_or_predict_pickly('Arsenal FC', 'Chelsea FC', 'football', '2026-12-22', results_dir=str(res_dir), use_live_feed=False)
+    assert hit['success'] is True and hit['source'] == 'pickly_engine_cache'
+    assert hit['prediction'] == '1' and hit['home_prob'] == 62
+    rev = ppe.lookup_or_predict_pickly('Chelsea', 'Arsenal', 'football', '2026-12-22', results_dir=str(res_dir), use_live_feed=False)
+    assert rev['prediction'] == '2' and rev['home_prob'] == 17 and rev['away_prob'] == 62
+
+
+def test_gemini_analyzer_multi_key_rest_rotation(monkeypatch):
+    from unittest.mock import MagicMock
+    import gemini_analyzer as ga
+    import groq_client as gc
+
+    ga.reset_gemini_cooldowns()
+    monkeypatch.setattr(ga, 'GEMINI_AVAILABLE', True)
+    monkeypatch.setattr(ga, 'GEMINI_API_KEY', 'k1')
+    monkeypatch.setattr(gc, 'gemini_keys', lambda: ['k1', 'k2'])
+    monkeypatch.setattr(ga, 'GEMINI_MODEL_CHAIN', ['gemini-4-hydrogen', 'gemma-4-31b-it'])
+
+    calls = []
+
+    def fake_post(url, headers=None, json=None, timeout=None):
+        calls.append((headers['x-goog-api-key'], url.split('/models/')[1].split(':')[0]))
+        resp = MagicMock()
+        if headers['x-goog-api-key'] == 'k1':
+            resp.status_code = 429
+            resp.text = 'quota'
+            return resp
+        resp.status_code = 200
+        resp.json.return_value = {'candidates': [{'content': {'parts': [{'text': 'PICK: 1\nPREDICTION: OK\nCONFIDENCE: 74\nREASONING: Solid\nRECOMMENDATION: HIGH\n'}]}}]}
+        return resp
+
+    monkeypatch.setattr(ga._requests, 'post', fake_post)
+    out = ga.analyze_match('Team A', 'Team B', sport='football')
+    assert out['error'] is None
+    assert out['pick'] == '1'
+    assert out['ai_provider'] == 'gemini:gemini-4-hydrogen'
+    assert out['ai_key_index'] == 2
+    assert len(calls) >= 3
+

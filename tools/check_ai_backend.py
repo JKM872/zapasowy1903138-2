@@ -26,15 +26,15 @@ def main() -> int:
 
     usable = []
 
-    # --- Gemini -------------------------------------------------------
+    # --- Gemini (REST multi-key, no deprecated SDK) -------------------
     try:
-        from gemini_analyzer import GEMINI_AVAILABLE, GEMINI_API_KEY
-        if not GEMINI_AVAILABLE:
-            print('  Gemini : ❌ brak SDK (google-generativeai)')
-        elif not GEMINI_API_KEY:
-            print('  Gemini : ❌ brak GEMINI_API_KEY')
+        import groq_client
+        g_keys = groq_client.gemini_keys()
+        if not g_keys:
+            print('  Gemini : ❌ brak GEMINI_API_KEY / GEMINI_API_KEYS')
         else:
-            print('  Gemini : ✅ SDK i klucz obecne')
+            print(f'  Gemini : ✅ REST aktywny ({len(g_keys)} kluczy × {len(groq_client.GEMINI_MODELS)} darmowych modeli: '
+                  f'{groq_client.GEMINI_MODELS[0]} … {groq_client.GEMINI_MODELS[-1]})')
             usable.append('gemini')
     except Exception as e:
         print(f'  Gemini : ❌ {type(e).__name__}: {str(e)[:60]}')

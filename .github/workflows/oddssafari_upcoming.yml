@@ -200,20 +200,6 @@ jobs:
       matrix:
         sport: ${{ fromJson(needs.plan.outputs.sports) }}
 
-    # SofaScore is the form source that carries this pipeline, and Cloudflare
-    # challenges GitHub's IP ranges far harder than a home connection.
-    # sofascore_scraper reads FLARESOLVERR_URL and warms curl_cffi with the
-    # cf_clearance cookies FlareSolverr wins; without it the form data quietly
-    # collapses in CI while working fine locally.
-    services:
-      flaresolverr:
-        image: ghcr.io/flaresolverr/flaresolverr:latest
-        ports:
-          - 8191:8191
-        env:
-          LOG_LEVEL: info
-          CAPTCHA_SOLVER: none
-
     steps:
       - name: Checkout code
         uses: actions/checkout@v6
@@ -224,16 +210,6 @@ jobs:
           python-version: '3.11'
           cache: 'pip'
 
-      # forebet_scraper prefers Puppeteer Extra + Stealth (its documented best
-      # method for CI) and looks for node_modules/puppeteer-extra, falling back
-      # to curl_cffi only when Node is absent.
-      - name: Setup Node.js
-        if: github.event.inputs.dry_run != 'true'
-        uses: actions/setup-node@v6
-        with:
-          node-version: '24'
-          cache: 'npm'
-
       - name: Install Chrome
         if: github.event.inputs.dry_run != 'true'
         run: |
@@ -241,7 +217,6 @@ jobs:
           sudo apt-get install -y google-chrome-stable
           CHROME_PATH="$(command -v google-chrome || command -v google-chrome-stable)"
           echo "CHROME_BIN=${CHROME_PATH}" >> $GITHUB_ENV
-          echo "PUPPETEER_EXECUTABLE_PATH=${CHROME_PATH}" >> $GITHUB_ENV
 
       - name: Install ChromeDriver
         if: github.event.inputs.dry_run != 'true'
@@ -251,50 +226,13 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           sudo apt-get update && sudo apt-get install -y libcurl4-openssl-dev libssl-dev
-          pip install -r requirements.txt
-          # requirements.txt carries no SOCKS extra, but SOFASCORE_PROXY below is
-          # a socks5h:// URL — requests raises "Missing dependencies for SOCKS
-          # support" without these.
-          pip install 'requests[socks]' 'PySocks>=1.7.1'
-
-      - name: Install Node.js dependencies
-        if: github.event.inputs.dry_run != 'true'
-        run: npm ci || npm install
-
-      # Forebet refuses to render headless, so forebet_scraper runs Chrome on a
-      # virtual display when it detects CI. Without Xvfb the Forebet step fails
-      # and predictions are simply missing from the report.
-      - name: Install Xvfb (Forebet needs a visible display)
-        if: github.event.inputs.dry_run != 'true'
-        run: |
-          sudo apt-get install -y xvfb
-          Xvfb :99 -screen 0 1920x1080x24 > /dev/null 2>&1 &
-          echo "DISPLAY=:99" >> $GITHUB_ENV
-
-      - name: Wait for FlareSolverr
-        if: github.event.inputs.dry_run != 'true'
-        run: |
-          echo "Waiting for FlareSolverr..."
-          for i in {1..30}; do
-            if curl -s http://localhost:8191/health | grep -q '"status"'; then
-              echo "FlareSolverr is ready"
-              break
-            fi
-            echo "Waiting... ($i/30)"
-            sleep 2
-          done
-
-      - name: Setup Tor (SOCKS5 on :9050)
-        if: github.event.inputs.dry_run != 'true'
-        continue-on-error: true
-        run: bash tools/setup_tor.sh
+          pip install -r requirements.txt 'requests[socks]' 'PySocks>=1.7.1'
 
       - name: Run upcoming-odds pipeline (${{ matrix.sport }} / ${{ needs.plan.outputs.block }})
         env:
-          FLARESOLVERR_URL: "http://localhost:8191/v1"
-          SOFASCORE_PROXY: "socks5h://localhost:9050"
+          ODDSSAFFARI_BUDGET_S: "2400"
           SOFASCORE_RELAY: ${{ secrets.SOFASCORE_RELAY }}
-          SOFASCORE_PROXY_PRIMARY: "1"
+          SOFASCORE_LISTING_CACHE_DIR: /tmp/sofa_listing
           SOFASCORE_COOKIES: ${{ secrets.SOFASCORE_COOKIES }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_API_KEYS: ${{ secrets.GEMINI_API_KEYS }}

@@ -513,7 +513,7 @@ def parse_h2h_feed(
     away_team: str,
     sport: str,
     current_surface: Optional[str] = None,
-    limit: int = 15,
+    limit: int = 50,
 ) -> Dict[str, Any]:
     """Parse df_hh_1_{event_id} into structured form, venue, surface, and H2H lists."""
     bundle = _empty_h2h_bundle()
@@ -858,7 +858,7 @@ class LivesportFeedClient:
         away_team: str,
         sport: str,
         current_surface: Optional[str] = None,
-        limit: int = 15,
+        limit: int = 50,
     ) -> Dict[str, Any]:
         raw = self._fetch_text(f'df_hh_1_{event_id}')
         return parse_h2h_feed(raw, home_team, away_team, sport,

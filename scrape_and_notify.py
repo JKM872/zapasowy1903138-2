@@ -559,23 +559,16 @@ def scrape_and_send_email(
                 print(f"   ✓ Gemini AI: analiza")
             print("="*70)
             
-            # 🔥 PRE-FETCH: Pobierz HTML Forebet dla wszystkich sportów na raz
+            # Replace Forebet completely with PicklyPro Engine v2 (zero Cloudflare/FlareSolverr)
+            PICKLY_AVAILABLE = False
             if use_forebet:
                 try:
-                    from forebet_scraper import prefetch_all_sports, search_forebet_prediction
-                    FOREBET_AVAILABLE = True
-                    print(f"\n🔥 PRE-FETCH: Pobieranie HTML Forebet dla wszystkich sportów...")
-                    unique_sports = list(set(sports))
-                    prefetch_results = prefetch_all_sports(unique_sports, date)
-                    for sport_name, success in prefetch_results.items():
-                        status = "✅" if success else "❌"
-                        print(f"   {status} {sport_name}")
-                except ImportError as ie:
-                    FOREBET_AVAILABLE = False
-                    print(f"   ⚠️ Forebet scraper niedostępny: ImportError - {ie}")
+                    from pickly_prediction_engine import lookup_or_predict_pickly
+                    PICKLY_AVAILABLE = True
+                    print(f"\n🚀 PicklyPro Engine v2 aktywny (zamiast Forebet — zero Cloudflare)")
                 except Exception as e:
-                    FOREBET_AVAILABLE = False
-                    print(f"   ⚠️ Forebet scraper niedostępny: {type(e).__name__} - {e}")
+                    PICKLY_AVAILABLE = False
+                    print(f"   ⚠️ PicklyPro Engine niedostępny: {type(e).__name__} - {e}")
             
             # Import SofaScore jeśli potrzebny
             sofascore_unavailable_reason: Optional[str] = None
@@ -637,28 +630,30 @@ def scrape_and_send_email(
                     match_date = date
                 row['match_date'] = match_date
                 
-                # FOREBET
-                if use_forebet and FOREBET_AVAILABLE:
+                # PICKLYPRO ENGINE v2 (replaces Forebet completely)
+                if use_forebet and PICKLY_AVAILABLE:
                     try:
-                        forebet_result = search_forebet_prediction(
+                        pickly_result = lookup_or_predict_pickly(
                             home_team=home_team,
                             away_team=away_team,
-                            match_date=match_date,
-                            sport=current_sport
+                            sport=current_sport,
+                            date_str=match_date,
                         )
-                        
-                        if forebet_result.get('success') or forebet_result.get('found'):
-                            row['forebet_prediction'] = forebet_result.get('prediction')
-                            row['forebet_probability'] = forebet_result.get('probability')
-                            row['forebet_exact_score'] = forebet_result.get('exact_score')
-                            row['forebet_over_under'] = forebet_result.get('over_under')
-                            row['forebet_btts'] = forebet_result.get('btts')
-                            row['forebet_avg_goals'] = forebet_result.get('avg_goals')
-                            print(f"   ✅ Forebet: {row['forebet_prediction']} ({row['forebet_probability']}%)")
+                        if pickly_result.get('success') or pickly_result.get('found'):
+                            row['forebet_prediction'] = pickly_result.get('prediction')
+                            row['forebet_probability'] = pickly_result.get('probability')
+                            row['forebet_home_prob'] = pickly_result.get('home_prob')
+                            row['forebet_draw_prob'] = pickly_result.get('draw_prob')
+                            row['forebet_away_prob'] = pickly_result.get('away_prob')
+                            row['forebet_exact_score'] = pickly_result.get('exact_score')
+                            row['forebet_over_under'] = pickly_result.get('over_under')
+                            row['forebet_btts'] = pickly_result.get('btts')
+                            row['forebet_avg_goals'] = pickly_result.get('avg_goals')
+                            print(f"   ✅ PicklyPro Engine ({pickly_result.get('source')}): {row['forebet_prediction']} ({row['forebet_probability']}%)")
                         else:
-                            print(f"   ⚠️ Forebet: nie znaleziono ({forebet_result.get('error', 'brak')})")
+                            print(f"   ⚠️ PicklyPro Engine: brak meczu ({pickly_result.get('error', 'brak')})")
                     except Exception as e:
-                        print(f"   ❌ Forebet błąd: {str(e)[:50]}")
+                        print(f"   ❌ PicklyPro Engine błąd: {str(e)[:50]}")
                 
                 # SOFASCORE
                 # Kontrakt: pola sofascore_* MUSZĄ istnieć w każdym kwalifikującym
@@ -1515,8 +1510,8 @@ WAŻNE dla Gmail:
                        help='🏃 Szukaj meczów gdzie GOŚCIE mają >=60%% H2H (zamiast gospodarzy)')
     parser.add_argument('--require-form-advantage', action='store_true',
                        help='🔒 Forma jako WYMAGANY warunek kwalifikacji (nie tylko bonus)')
-    parser.add_argument('--use-forebet', action='store_true',
-                       help='🎯 Pobieraj predykcje z Forebet.com (wymaga widocznej przeglądarki)')
+    parser.add_argument('--use-pickly', '--use-forebet', dest='use_forebet', action='store_true',
+                       help='🎯 Użyj predykcji PicklyPro Engine v2 (zastępuje Forebet)')
     parser.add_argument('--use-sofascore', action='store_true', default=True,
                        help='🗳️ Pobieraj Fan Vote z SofaScore.com (domyślnie włączone)')
     parser.add_argument('--no-sofascore', action='store_true',
