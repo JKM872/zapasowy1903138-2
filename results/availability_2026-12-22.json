@@ -1377,25 +1377,38 @@
   "aiSummarySig": "2026-12-22T17:49:23.515607+00:00|False"
  },
  "basketball|Hebraica y Macabi|Penarol": {
-  "checkedAt": "2026-12-22T17:49:23.515607+00:00",
+  "checkedAt": "2026-12-22T20:50:53.842786+00:00",
   "source": "llm",
   "confirmed": false,
   "side": "away",
   "home": [],
-  "away": [],
+  "away": [
+   {
+    "name": "Nicola Pomoli",
+    "importance": "key",
+    "status": "doubtful",
+    "reason": "recovering from a torn muscle (desgarro)"
+   },
+   {
+    "name": "Skyler Hogan",
+    "importance": "star",
+    "status": "out",
+    "reason": "injury; will miss the classic"
+   }
+  ],
   "sources": [
+   "https://ladiaria.com.uy/deporte/articulo/2026/4/liga-uruguaya-entre-desprolijidades-y-suspensiones-se-viene-el-clasico/",
    "https://www.elpais.com.uy/ovacion/basquetbol/hebraica-macabi-vs-penarol-en-vivo-el-carbonero-visita-el-romeo-schinca-en-busca-de-cerrar-invicto-el-2026",
-   "https://www.elobservador.com.uy/basquetbol/liga-uruguaya-basquetbol-penarol-vencio-hebraica-macabi-estirar-su-invicto-12-partidos-y-este-martes-nacional-cierra-su-2026-contra-larranaga-n6067967",
    "https://www.flashscore.com/match/basketball/hebraica-y-macabi-MFaJqpJr/penarol-uruguay-MXYlyhRi/summary/lineups/",
-   "https://www.elpais.com.uy/ovacion/basquetbol/hebraica-macabi-vs-penarol-por-la-liga-uruguaya-de-basquetbol-dia-hora-y-donde-ver-un-cruce-clave-para-el-mirasol",
-   "https://www.flashscore.com/match/basketball/hebraica-y-macabi-MFaJqpJr/penarol-uruguay-MXYlyhRi/"
+   "https://www.elobservador.com.uy/basquetbol/liga-uruguaya-basquetbol-penarol-vencio-hebraica-macabi-estirar-su-invicto-12-partidos-y-este-martes-nacional-cierra-su-2026-contra-larranaga-n6067967",
+   "https://www.elpais.com.uy/ovacion/basquetbol/hebraica-macabi-vs-penarol-por-la-liga-uruguaya-de-basquetbol-dia-hora-y-donde-ver-un-cruce-clave-para-el-mirasol"
   ],
   "lineup": null,
-  "board": "ok",
-  "top_block": false,
-  "netStars": 0,
-  "netKey": 0,
-  "llmAt": "2026-12-22T17:49:23.515607+00:00",
+  "board": "downgrade",
+  "top_block": true,
+  "netStars": 1,
+  "netKey": 1,
+  "llmAt": "2026-12-22T20:50:53.842786+00:00",
   "sport": "basketball",
   "eventId": 17323688,
   "teams": {
@@ -1457,9 +1470,7 @@
    }
   },
   "signals": [],
-  "status": "no_key_absence",
-  "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-22T17:49:23.515607+00:00|False"
+  "status": "no_key_absence"
  },
  "basketball|Texas Tech|Duke": {
   "checkedAt": "2026-12-22T20:23:07.423504+00:00",
@@ -4167,7 +4178,7 @@
   },
   "aiSummary": "No confirmed team news yet",
   "aiSummarySig": "2026-12-22T18:15:47.597402+00:00|False",
-  "lastFailAt": "2026-12-22T20:23:07.423504+00:00",
+  "lastFailAt": "2026-12-22T20:50:53.842786+00:00",
   "signals": [],
   "status": "no_key_absence"
  },
@@ -6868,5 +6879,571 @@
   "status": "no_key_absence",
   "aiSummary": "FC Porto (home) faces Nacional (away) in a volleyball match. FC Porto is without key player Santiago Giménez (out: Lesão no tornozelo).",
   "aiSummarySig": "2026-12-22T20:23:07.423504+00:00|False"
+ },
+ "volleyball|Madison K|Nebraska K": {
+  "checkedAt": "2026-12-22T20:50:53.842786+00:00",
+  "source": "llm",
+  "confirmed": false,
+  "side": "away",
+  "home": [],
+  "away": [
+   {
+    "name": "Bergen Reilly",
+    "importance": "key",
+    "status": "out",
+    "reason": "Inactive"
+   }
+  ],
+  "sources": [
+   "https://www.lovb.com/roster-report",
+   "https://www.lovb.com/2026/schedule/lovb-nebraska-volleyball-vs-lovb-madison-volleyball/fe818924-d2f1-4bd5-b9eb-31b72e1a8950",
+   "https://lovb.com/2026/schedule/Madison-Nebraska/2168f852-4495-4b93-94b5-272d027a8988",
+   "https://www.lovb.com/teams/lovb-nebraska-volleyball/schedule/2026-27",
+   "https://www.lovb.com/teams/lovb-nebraska-volleyball/schedule/2026"
+  ],
+  "lineup": null,
+  "board": "ok",
+  "top_block": false,
+  "netStars": 0,
+  "netKey": 1,
+  "llmAt": "2026-12-22T20:50:53.842786+00:00",
+  "sport": "volleyball",
+  "eventId": 17639814,
+  "teams": {
+   "home": 1044707,
+   "away": 1149538
+  },
+  "competition": {
+   "name": "LOVB Pro",
+   "ts": 1797901200,
+   "tier": 1
+  },
+  "keyPlayers": {
+   "away": []
+  },
+  "nextFixture": {
+   "away": {
+    "ts": 1798074000,
+    "tournament": "LOVB Pro",
+    "round": "",
+    "tier": 1,
+    "eid": 17639816
+   }
+  },
+  "signals": [],
+  "status": "no_key_absence",
+  "aiSummary": "Nebraska’s key player Bergen Reilly is out, which slightly weakens our pick.",
+  "aiSummarySig": "2026-12-22T20:50:53.842786+00:00|False"
+ },
+ "basketball|Montana State|Northwest": {
+  "checkedAt": "2026-12-22T20:50:53.842786+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "home",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "infoOnly": true,
+  "infoVerdict": "ok",
+  "sport": "basketball",
+  "eventId": 17460964,
+  "teams": {
+   "home": 86710,
+   "away": 236973
+  },
+  "competition": {
+   "name": "NCAA Men",
+   "ts": 1797969600,
+   "tier": 1
+  },
+  "keyPlayers": {
+   "home": [
+    {
+     "id": 1436570,
+     "name": "J. Miller",
+     "goalie": false,
+     "apps": 5,
+     "starts": 0,
+     "avg": 13.8,
+     "last": 14.0,
+     "share": 0.169,
+     "minutes": 24.2,
+     "unit": "pts"
+    },
+    {
+     "id": 2342690,
+     "name": "C. Holden",
+     "goalie": false,
+     "apps": 5,
+     "starts": 0,
+     "avg": 13.2,
+     "last": 15.0,
+     "share": 0.162,
+     "minutes": 29.2,
+     "unit": "pts"
+    },
+    {
+     "id": 1908691,
+     "name": "J. Steppe",
+     "goalie": false,
+     "apps": 5,
+     "starts": 0,
+     "avg": 9.8,
+     "last": 8.0,
+     "share": 0.12,
+     "minutes": 23.0,
+     "unit": "pts"
+    }
+   ]
+  },
+  "nextFixture": {
+   "home": {
+    "ts": 1798750800,
+    "tournament": "NCAA Men's Division I",
+    "round": "",
+    "tier": 1,
+    "eid": 17461299
+   }
+  },
+  "signals": [],
+  "status": "unknown"
+ },
+ "basketball|Northern Colorado W|North Texas W": {
+  "checkedAt": "2026-12-22T20:50:53.842786+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "away",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "infoOnly": true,
+  "infoVerdict": "ok",
+  "sport": "basketball",
+  "eventId": 17457883,
+  "teams": {
+   "home": 271151,
+   "away": 271027
+  },
+  "competition": {
+   "name": "NCAA Women's Division I",
+   "ts": 1797969600,
+   "tier": 1
+  },
+  "keyPlayers": {
+   "away": [
+    {
+     "id": 2811204,
+     "name": "K. Graham",
+     "goalie": false,
+     "apps": 5,
+     "starts": 0,
+     "avg": 12.8,
+     "last": 18.0,
+     "share": 0.173,
+     "minutes": 20.0,
+     "unit": "pts"
+    },
+    {
+     "id": 2401427,
+     "name": "C. Spencer",
+     "goalie": false,
+     "apps": 5,
+     "starts": 0,
+     "avg": 11.6,
+     "last": 7.0,
+     "share": 0.156,
+     "minutes": 29.4,
+     "unit": "pts"
+    },
+    {
+     "id": 2811197,
+     "name": "K. Barber",
+     "goalie": false,
+     "apps": 5,
+     "starts": 0,
+     "avg": 10.2,
+     "last": 12.0,
+     "share": 0.137,
+     "minutes": 21.6,
+     "unit": "pts"
+    }
+   ]
+  },
+  "nextFixture": {
+   "away": {
+    "ts": 1798677000,
+    "tournament": "NCAA Women's Division I",
+    "round": "",
+    "tier": 1,
+    "eid": 17226911
+   }
+  },
+  "signals": [],
+  "status": "unknown"
+ },
+ "basketball|Long Beach State|Portland": {
+  "checkedAt": "2026-12-22T20:50:53.842786+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "home",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "infoOnly": true,
+  "infoVerdict": "ok",
+  "sport": "basketball",
+  "eventId": 17460974,
+  "teams": {
+   "home": 66376,
+   "away": 87196
+  },
+  "competition": {
+   "name": "NCAA Men's Division I",
+   "ts": 1797976800,
+   "tier": 1
+  },
+  "keyPlayers": {
+   "home": [
+    {
+     "id": 1607069,
+     "name": "M. Adams",
+     "goalie": false,
+     "apps": 5,
+     "starts": 0,
+     "avg": 20.2,
+     "last": 4.0,
+     "share": 0.28,
+     "minutes": 35.2,
+     "unit": "pts"
+    },
+    {
+     "id": 2754199,
+     "name": "J. Tengan",
+     "goalie": false,
+     "apps": 5,
+     "starts": 0,
+     "avg": 13.0,
+     "last": 12.0,
+     "share": 0.18,
+     "minutes": 35.2,
+     "unit": "pts"
+    },
+    {
+     "id": 1601119,
+     "name": "N. Amenhauser",
+     "goalie": false,
+     "apps": 5,
+     "starts": 0,
+     "avg": 12.0,
+     "last": 2.0,
+     "share": 0.166,
+     "minutes": 23.2,
+     "unit": "pts"
+    }
+   ]
+  },
+  "nextFixture": {
+   "home": {
+    "ts": 1798768800,
+    "tournament": "NCAA Men's Division I",
+    "round": "",
+    "tier": 1,
+    "eid": 17461321
+   }
+  },
+  "signals": [],
+  "status": "unknown"
+ },
+ "basketball|Rhode Island|Buffalo": {
+  "checkedAt": "2026-12-22T20:50:53.842786+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "home",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "infoOnly": true,
+  "infoVerdict": "ok",
+  "sport": "basketball",
+  "eventId": 17460976,
+  "teams": {
+   "home": 87206,
+   "away": 86862
+  },
+  "competition": {
+   "name": "NCAA Men's Division I",
+   "ts": 1797980400,
+   "tier": 1
+  },
+  "keyPlayers": {
+   "home": [
+    {
+     "id": 1909088,
+     "name": "J. Hinton",
+     "goalie": false,
+     "apps": 4,
+     "starts": 0,
+     "avg": 16.0,
+     "last": 0.0,
+     "share": 0.159,
+     "minutes": 34.0,
+     "unit": "pts"
+    },
+    {
+     "id": 1882501,
+     "name": "M. Deniušas",
+     "goalie": false,
+     "apps": 4,
+     "starts": 0,
+     "avg": 15.8,
+     "last": 19.0,
+     "share": 0.156,
+     "minutes": 26.5,
+     "unit": "pts"
+    },
+    {
+     "id": 1441276,
+     "name": "D. Williamson",
+     "goalie": false,
+     "apps": 5,
+     "starts": 0,
+     "avg": 12.6,
+     "last": 13.0,
+     "share": 0.156,
+     "minutes": 30.4,
+     "unit": "pts"
+    }
+   ]
+  },
+  "nextFixture": {
+   "home": {
+    "ts": 1798675200,
+    "tournament": "NCAA Men's Division I",
+    "round": "",
+    "tier": 1,
+    "eid": 17461245
+   }
+  },
+  "signals": [],
+  "status": "unknown"
+ },
+ "basketball|Drexel|Norfolk State": {
+  "checkedAt": "2026-12-22T20:50:53.842786+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "home",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "infoOnly": true,
+  "infoVerdict": "ok",
+  "sport": "basketball",
+  "eventId": 17460977,
+  "teams": {
+   "home": 86682,
+   "away": 66380
+  },
+  "competition": {
+   "name": "NCAA Men's Division I",
+   "ts": 1797980400,
+   "tier": 1
+  },
+  "keyPlayers": {
+   "home": [
+    {
+     "id": 1457751,
+     "name": "A. Abram",
+     "goalie": false,
+     "apps": 5,
+     "starts": 0,
+     "avg": 13.4,
+     "last": 4.0,
+     "share": 0.208,
+     "minutes": 32.0,
+     "unit": "pts"
+    },
+    {
+     "id": 2882375,
+     "name": "L. Pittman",
+     "goalie": false,
+     "apps": 5,
+     "starts": 0,
+     "avg": 9.4,
+     "last": 12.0,
+     "share": 0.146,
+     "minutes": 31.4,
+     "unit": "pts"
+    },
+    {
+     "id": 2882378,
+     "name": "L. Lorenzano-White",
+     "goalie": false,
+     "apps": 5,
+     "starts": 0,
+     "avg": 9.4,
+     "last": 13.0,
+     "share": 0.146,
+     "minutes": 29.0,
+     "unit": "pts"
+    }
+   ]
+  },
+  "nextFixture": {
+   "home": {
+    "ts": 1798477200,
+    "tournament": "NCAA Men",
+    "round": "",
+    "tier": 1,
+    "eid": 17461035
+   }
+  },
+  "signals": [],
+  "status": "unknown"
+ },
+ "basketball|Arkansas State W|Southern Indiana W": {
+  "checkedAt": "2026-12-22T20:50:53.842786+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "home",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "infoOnly": true,
+  "infoVerdict": "ok",
+  "sport": "basketball",
+  "eventId": 16748359,
+  "teams": {
+   "home": 271228,
+   "away": 452975
+  },
+  "competition": {
+   "name": "NCAA Women's Division I",
+   "ts": 1797980400,
+   "tier": 1
+  },
+  "keyPlayers": {
+   "home": [
+    {
+     "id": 1608322,
+     "name": "C. Rose",
+     "goalie": false,
+     "apps": 5,
+     "starts": 0,
+     "avg": 18.2,
+     "last": 23.0,
+     "share": 0.233,
+     "minutes": 29.6,
+     "unit": "pts"
+    },
+    {
+     "id": 1602859,
+     "name": "A. Gray",
+     "goalie": false,
+     "apps": 5,
+     "starts": 0,
+     "avg": 14.0,
+     "last": 12.0,
+     "share": 0.179,
+     "minutes": 29.8,
+     "unit": "pts"
+    },
+    {
+     "id": 2400529,
+     "name": "A. Ruddock",
+     "goalie": false,
+     "apps": 5,
+     "starts": 0,
+     "avg": 10.4,
+     "last": 12.0,
+     "share": 0.133,
+     "minutes": 26.4,
+     "unit": "pts"
+    }
+   ]
+  },
+  "nextFixture": {
+   "home": {
+    "ts": 1798678800,
+    "tournament": "NCAA Women's Division I",
+    "round": "",
+    "tier": 1,
+    "eid": 16748182
+   }
+  },
+  "signals": [],
+  "status": "unknown"
+ },
+ "basketball|Creighton Bluejays W|Butler W": {
+  "checkedAt": "2026-12-22T20:50:53.842786+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "away",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "infoOnly": true,
+  "infoVerdict": "ok",
+  "sport": "basketball",
+  "eventId": 17126813,
+  "teams": {
+   "home": 249070,
+   "away": 271251
+  },
+  "competition": {
+   "name": "NCAA Women's Division I",
+   "ts": 1797980400,
+   "tier": 1
+  },
+  "keyPlayers": {
+   "away": [
+    {
+     "id": 1604989,
+     "name": "S. Jackson",
+     "goalie": false,
+     "apps": 5,
+     "starts": 0,
+     "avg": 13.0,
+     "last": 8.0,
+     "share": 0.165,
+     "minutes": 29.8,
+     "unit": "pts"
+    },
+    {
+     "id": 1973851,
+     "name": "T. Singer",
+     "goalie": false,
+     "apps": 5,
+     "starts": 0,
+     "avg": 12.4,
+     "last": 14.0,
+     "share": 0.157,
+     "minutes": 33.2,
+     "unit": "pts"
+    },
+    {
+     "id": 1599417,
+     "name": "L. Krasovec",
+     "goalie": false,
+     "apps": 5,
+     "starts": 0,
+     "avg": 10.4,
+     "last": 8.0,
+     "share": 0.132,
+     "minutes": 23.0,
+     "unit": "pts"
+    }
+   ]
+  },
+  "nextFixture": {
+   "away": {
+    "ts": 1798671600,
+    "tournament": "NCAA Women's Division I",
+    "round": "",
+    "tier": 1,
+    "eid": 17126832
+   }
+  },
+  "signals": [],
+  "status": "unknown"
  }
 }
