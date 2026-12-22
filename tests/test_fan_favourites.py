@@ -85,7 +85,7 @@ def test_1x2_60_still_rejected_by_odds_limit_and_rival_rule(tmp_path):
 
 def test_odds_limits_are_the_standard_per_sport_limits(tmp_path):
     assert fl.odds_limit('football') == {'min': 1.5, 'source': 'standard'}
-    assert fl.odds_limit('basketball')['min'] == 1.3
+    assert fl.odds_limit('basketball')['min'] == 1.35
     assert fl.odds_limit('hockey') == {'min': 1.5, 'source': 'standard'}
     assert fl.odds_limit('baseball')['min'] == 1.4
     assert fl.odds_limit('rugby')['min'] == 1.35

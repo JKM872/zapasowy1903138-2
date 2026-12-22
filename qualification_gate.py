@@ -25,19 +25,30 @@ from zoneinfo import ZoneInfo
 
 _WARSAW_TZ: ZoneInfo = ZoneInfo("Europe/Warsaw")
 
-# ── Per-sport minimum odds thresholds ──────────────────────────────────────
+# ── Per-sport minimum odds thresholds (global hard floor: 1.35) ────────────
+GLOBAL_MIN_ODDS: float = 1.35
 SPORT_MIN_ODDS: Dict[str, float] = {
     "football": 1.50,
-    "basketball": 1.30,
+    "basketball": 1.35,
     "handball": 1.45,
-    "volleyball": 1.30,
+    "volleyball": 1.35,
     "hockey": 1.50,
     "tennis": 1.35,
     "table_tennis": 1.35,
     "table-tennis": 1.35,
     "baseball": 1.40,
 }
-SPORT_MIN_ODDS_FALLBACK = 1.35
+SPORT_MIN_ODDS_FALLBACK: float = GLOBAL_MIN_ODDS
+
+
+def min_odds_for_sport(sport: str, min_odds: float = 0.0) -> float:
+    """Effective minimum odds for *sport*, never lower than GLOBAL_MIN_ODDS (1.35)."""
+    base = max(SPORT_MIN_ODDS.get(sport, SPORT_MIN_ODDS_FALLBACK), GLOBAL_MIN_ODDS)
+    try:
+        extra = float(min_odds or 0.0)
+    except (TypeError, ValueError):
+        extra = 0.0
+    return max(base, extra)
 
 # ── SofaScore fan vote thresholds (dominant vote %) ────────────────────────
 # Tennis is a 2-way sport where 55/45 splits are common and meaningful; a
@@ -85,7 +96,7 @@ def _passes_odds_filter(sport: str, match: Dict[str, Any]) -> bool:
         ho_f, ao_f = float(ho), float(ao)
     except (ValueError, TypeError):
         return True
-    threshold = SPORT_MIN_ODDS.get(sport, SPORT_MIN_ODDS_FALLBACK)
+    threshold = min_odds_for_sport(sport)
     return ho_f >= threshold and ao_f >= threshold
 
 

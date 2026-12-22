@@ -42,6 +42,10 @@ on:
         description: 'Limit meczów na sport (0 = wszystkie)'
         required: false
         default: '0'
+      min_odds:
+        description: 'Minimalny kurs (podłoga globalna, domyślnie 1.35; wyższe progi sportowe działają automatycznie)'
+        required: false
+        default: '1.35'
       send_email:
         description: 'Wysłać e-mail?'
         required: false
@@ -197,9 +201,15 @@ jobs:
             EMAIL_ARGS="$EMAIL_ARGS --resend"
           fi
 
+          MIN_ODDS="${{ github.event.inputs.min_odds }}"
+          if [ -z "$MIN_ODDS" ]; then
+            MIN_ODDS="1.35"
+          fi
+
           python -u pickly_engine_pipeline.py \
             --sport "${{ matrix.sport }}" \
             --date "$TARGET_DATE" \
+            --min-odds "$MIN_ODDS" \
             $MAX_ARG \
             $EMAIL_ARGS \
             --to "${{ secrets.EMAIL_RECIPIENT }}" \

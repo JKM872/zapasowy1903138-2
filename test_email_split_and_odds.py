@@ -114,8 +114,9 @@ class TestPassesSportOddsThreshold:
 
     def test_basketball_lower_threshold(self) -> None:
         from email_notifier import _passes_sport_odds_threshold
-        # 1.35 >= 1.30 basketball threshold
+        # basketball threshold raised to 1.35 (global floor)
         assert _passes_sport_odds_threshold('basketball', 1.35, 1.35) is True
+        assert _passes_sport_odds_threshold('basketball', 1.30, 1.30) is False
 
     def test_basketball_below(self) -> None:
         from email_notifier import _passes_sport_odds_threshold
@@ -142,10 +143,16 @@ class TestPassesSportOddsThreshold:
 
     def test_volleyball_threshold(self) -> None:
         from email_notifier import _passes_sport_odds_threshold
-        # volleyball threshold = 1.30
-        assert _passes_sport_odds_threshold('volleyball', 1.30, 1.10) is False
-        assert _passes_sport_odds_threshold('volleyball', 1.20, 1.20) is False
-        assert _passes_sport_odds_threshold('volleyball', 1.30, 1.30) is True
+        # volleyball threshold raised to 1.35 (global floor)
+        assert _passes_sport_odds_threshold('volleyball', 1.35, 1.10) is False
+        assert _passes_sport_odds_threshold('volleyball', 1.30, 1.30) is False
+        assert _passes_sport_odds_threshold('volleyball', 1.35, 1.35) is True
+
+    def test_baseball_threshold(self) -> None:
+        from email_notifier import _passes_sport_odds_threshold
+        # baseball threshold = 1.40
+        assert _passes_sport_odds_threshold('baseball', 1.40, 1.40) is True
+        assert _passes_sport_odds_threshold('baseball', 1.35, 1.35) is False
 
     def test_unknown_sport_uses_fallback(self) -> None:
         from email_notifier import _passes_sport_odds_threshold
@@ -391,7 +398,7 @@ class TestSplitEmailsBySport:
 
     @patch('email_notifier.smtplib.SMTP')
     def test_per_sport_different_thresholds(self, mock_smtp: Any, tmp_path: Any) -> None:
-        """Match that passes basketball threshold (1.3) but would fail football (1.5)."""
+        """Match that passes basketball threshold (1.35) but would fail football (1.5)."""
         from email_notifier import send_split_emails_by_sport
         matches = [
             dict(sport='basketball', home_team='BballTeam', away_team='X',

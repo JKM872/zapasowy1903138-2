@@ -35,19 +35,20 @@ _API_BASE = "https://api.telegram.org/bot{token}"
 _MAX_MSG_LEN = 4096
 _TIMEOUT = 15  # seconds
 
-# Per-sport minimum odds thresholds (mirrored from email_notifier)
+# Per-sport minimum odds thresholds (mirrored from qualification_gate; hard floor 1.35)
+_GLOBAL_MIN_ODDS = 1.35
 _SPORT_MIN_ODDS: Dict[str, float] = {
     "football": 1.50,
-    "basketball": 1.30,
+    "basketball": 1.35,
     "handball": 1.45,
-    "volleyball": 1.30,
+    "volleyball": 1.35,
     "hockey": 1.50,
     "tennis": 1.35,
     "table_tennis": 1.35,
     "table-tennis": 1.35,
     "baseball": 1.40,
 }
-_SPORT_MIN_ODDS_FALLBACK = 1.35
+_SPORT_MIN_ODDS_FALLBACK = _GLOBAL_MIN_ODDS
 
 # SofaScore fan vote thresholds (dominant vote %)
 # NOTE: tennis intentionally falls back to the 80% default here (the primary

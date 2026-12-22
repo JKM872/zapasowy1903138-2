@@ -536,3 +536,40 @@ def test_gemini_analyzer_multi_key_rest_rotation(monkeypatch):
     assert out['ai_key_index'] == 2
     assert len(calls) >= 3
 
+
+def test_odds_gate_enforces_sport_thresholds_and_135_floor():
+    import api_server
+    import pickly_engine_pipeline as pep
+    import qualification_gate as qg
+
+    expected = {
+        'football': 1.50,
+        'hockey': 1.50,
+        'handball': 1.45,
+        'baseball': 1.40,
+        'basketball': 1.35,
+        'volleyball': 1.35,
+        'tennis': 1.35,
+        'rugby': 1.35,
+    }
+    for sp, thr in expected.items():
+        assert qg.min_odds_for_sport(sp) == thr
+        assert pep.effective_min_odds(sp, 0.0) == thr
+        assert pep.effective_min_odds(sp, 1.10) == thr
+        assert pep._odds_gate(sp, thr, thr, min_odds=0.0) == (True, None)
+        assert pep._odds_gate(sp, round(thr - 0.05, 2), thr, min_odds=0.0) == (False, 'kurs_ponizej_progu')
+        assert api_server._passes_sport_odds_threshold(sp, thr, thr) is True
+        assert api_server._passes_sport_odds_threshold(sp, round(thr - 0.05, 2), 3.0) is False
+
+    # AND condition rejects mismatched sides
+    assert pep._odds_gate('football', 1.20, 5.50) == (False, 'kurs_ponizej_progu')
+    assert pep._odds_gate('football', 1.45, 3.00) == (False, 'kurs_ponizej_progu')
+    assert pep._odds_gate('football', None, 3.00) == (False, 'brak_kursow')
+    assert pep._odds_gate('football', float('nan'), 3.00) == (False, 'brak_kursow')
+    assert pep._odds_gate('football', 2.80, 3.00, max_odds=2.50) == (False, 'kurs_powyzej_maksimum')
+    assert pep._odds_gate('football', 2.10, 3.00, max_odds=2.50) == (True, None)
+    assert api_server._passes_sport_odds_threshold('football', 1.20, 5.50) is False
+    assert api_server._passes_sport_odds_threshold('basketball', 1.30, 1.30) is False
+    assert api_server._passes_sport_odds_threshold('basketball', 1.35, 1.35) is True
+
+

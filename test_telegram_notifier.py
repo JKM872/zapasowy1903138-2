@@ -271,8 +271,9 @@ class TestOddsFilter:
 
     def test_different_sport_threshold(self):
         mod = _load_module()
-        # Basketball threshold is 1.30
-        assert mod._passes_odds_filter("basketball", 1.30, 1.30) is True
+        # Basketball threshold raised to 1.35 (global floor)
+        assert mod._passes_odds_filter("basketball", 1.35, 1.35) is True
+        assert mod._passes_odds_filter("basketball", 1.30, 1.30) is False
         assert mod._passes_odds_filter("basketball", 1.20, 1.50) is False
 
 

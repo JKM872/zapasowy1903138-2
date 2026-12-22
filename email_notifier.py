@@ -2129,15 +2129,19 @@ def _save_empty_manifest_marker(date: str, reason: str) -> str:
     return path
 
 
+GLOBAL_MIN_ODDS: float = 1.35
 SPORT_MIN_ODDS: Dict[str, float] = {
     'football': 1.50,
-    'basketball': 1.30,
+    'basketball': 1.35,
     'handball': 1.45,
-    'volleyball': 1.30,
+    'volleyball': 1.35,
     'hockey': 1.50,
     'tennis': 1.35,
+    'table_tennis': 1.35,
+    'table-tennis': 1.35,
+    'baseball': 1.40,
 }
-SPORT_MIN_ODDS_FALLBACK: float = 1.35
+SPORT_MIN_ODDS_FALLBACK: float = GLOBAL_MIN_ODDS
 
 
 def _passes_sport_odds_threshold(sport: str, home_odds: Any, away_odds: Any,
@@ -2146,11 +2150,12 @@ def _passes_sport_odds_threshold(sport: str, home_odds: Any, away_odds: Any,
 
     Rules:
       - threshold is looked up per sport; unknown sports use SPORT_MIN_ODDS_FALLBACK
-      - if min_odds_threshold > 0, effective threshold = max(sport_threshold, min_odds_threshold)
+      - hard global floor of GLOBAL_MIN_ODDS (1.35) always applies
+      - if min_odds_threshold > 0, effective threshold = max(threshold, min_odds_threshold)
       - condition is AND: float(home_odds) >= threshold AND float(away_odds) >= threshold
       - if either odds is missing / unparseable the match is rejected
     """
-    threshold = SPORT_MIN_ODDS.get(sport, SPORT_MIN_ODDS_FALLBACK)
+    threshold = max(SPORT_MIN_ODDS.get(sport, SPORT_MIN_ODDS_FALLBACK), GLOBAL_MIN_ODDS)
     if min_odds_threshold > 0:
         threshold = max(threshold, min_odds_threshold)
     ho_ok = False
@@ -2610,7 +2615,7 @@ def main():
             password=args.password,
             provider=args.provider,
             sort_by=args.sort,
-            min_odds_threshold=args.min_odds if args.min_odds > 0 else 1.19,
+            min_odds_threshold=args.min_odds if args.min_odds > 0 else GLOBAL_MIN_ODDS,
             grade_filter=grade_filter,
         )
     else:

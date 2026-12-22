@@ -548,22 +548,56 @@ def _form_points(form: Any) -> Optional[float]:
     return sum(3 if c == 'W' else (1 if c == 'D' else 0) for c in seq) / (3.0 * len(seq))
 
 
+GLOBAL_MIN_ODDS: float = 1.35
+try:
+    from qualification_gate import (
+        SPORT_MIN_ODDS as _QG_SPORT_MIN_ODDS,
+        SPORT_MIN_ODDS_FALLBACK as _QG_FALLBACK,
+    )
+    SPORT_MIN_ODDS: Dict[str, float] = {k: max(float(v), GLOBAL_MIN_ODDS) for k, v in _QG_SPORT_MIN_ODDS.items()}
+    SPORT_MIN_ODDS_FALLBACK: float = max(float(_QG_FALLBACK), GLOBAL_MIN_ODDS)
+except Exception:
+    SPORT_MIN_ODDS = {
+        'football': 1.50,
+        'basketball': 1.35,
+        'handball': 1.45,
+        'volleyball': 1.35,
+        'hockey': 1.50,
+        'tennis': 1.35,
+        'table_tennis': 1.35,
+        'table-tennis': 1.35,
+        'baseball': 1.40,
+    }
+    SPORT_MIN_ODDS_FALLBACK = GLOBAL_MIN_ODDS
+
+
+def effective_min_odds(sport: str, min_odds: float = 0.0) -> float:
+    """Return effective minimum odds for *sport*, never below GLOBAL_MIN_ODDS (1.35)."""
+    base = max(SPORT_MIN_ODDS.get(sport, SPORT_MIN_ODDS_FALLBACK), GLOBAL_MIN_ODDS)
+    try:
+        extra = float(min_odds or 0.0)
+    except (TypeError, ValueError):
+        extra = 0.0
+    return max(base, extra)
+
+
 def _odds_gate(sport: str, home_odds: Any, away_odds: Any,
-               min_odds: float = 0.0, max_odds: float = 0.0) -> Tuple[bool, Optional[str]]:
+               min_odds: float = GLOBAL_MIN_ODDS, max_odds: float = 0.0) -> Tuple[bool, Optional[str]]:
+    import math as _math
     if home_odds is None or away_odds is None:
         return False, 'brak_kursow'
     try:
-        from email_notifier import _passes_sport_odds_threshold
-        if not _passes_sport_odds_threshold(sport, home_odds, away_odds, min_odds):
-            return False, 'kurs_ponizej_progu'
-    except Exception:
-        pass
+        ho, ao = float(home_odds), float(away_odds)
+    except (TypeError, ValueError):
+        return False, 'brak_kursow'
+    if _math.isnan(ho) or _math.isnan(ao) or ho <= 1.0 or ao <= 1.0:
+        return False, 'brak_kursow'
+    threshold = effective_min_odds(sport, min_odds)
+    if ho < threshold or ao < threshold:
+        return False, 'kurs_ponizej_progu'
     if max_odds and max_odds > 0:
-        try:
-            if float(home_odds) > max_odds and float(away_odds) > max_odds:
-                return False, 'kurs_powyzej_maksimum'
-        except (TypeError, ValueError):
-            pass
+        if ho > max_odds and ao > max_odds:
+            return False, 'kurs_powyzej_maksimum'
     return True, None
 
 
@@ -1263,6 +1297,7 @@ def run_sport(
             'home_odds': odds.get('home_odds'),
             'draw_odds': odds.get('draw_odds'),
             'away_odds': odds.get('away_odds'),
+            'odds_threshold': effective_min_odds(sport, min_odds),
             'odds_source': odds.get('odds_source'),
             'bookmaker': odds.get('bookmaker'),
             'odds_note': odds.get('reason'),
@@ -1458,7 +1493,7 @@ def main() -> None:
     ap.add_argument('--sport', required=True, help='Sport, comma-separated list, or alias (all, core, extended_team, extended_individual)')
     ap.add_argument('--date', default=datetime.now(timezone.utc).strftime('%Y-%m-%d'))
     ap.add_argument('--max-matches', type=int, default=0)
-    ap.add_argument('--min-odds', type=float, default=0.0)
+    ap.add_argument('--min-odds', type=float, default=GLOBAL_MIN_ODDS)
     ap.add_argument('--max-odds', type=float, default=0.0)
     ap.add_argument('--min-score', type=float, default=DEFAULT_MIN_SCORE)
     ap.add_argument('--min-sources', type=int, default=2)

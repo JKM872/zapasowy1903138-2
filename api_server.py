@@ -42,22 +42,26 @@ import subscription_store
 from tools import pro_vault
 
 # ---------------------------------------------------------------------------
-# Per-sport minimum odds thresholds (same as email_notifier)
+# Per-sport minimum odds thresholds (same as qualification_gate; hard floor 1.35)
 # ---------------------------------------------------------------------------
+GLOBAL_MIN_ODDS = 1.35
 SPORT_MIN_ODDS = {
     'football': 1.50,
-    'basketball': 1.30,
+    'basketball': 1.35,
     'handball': 1.45,
-    'volleyball': 1.30,
+    'volleyball': 1.35,
     'hockey': 1.50,
     'tennis': 1.35,
+    'table_tennis': 1.35,
+    'table-tennis': 1.35,
+    'baseball': 1.40,
 }
-SPORT_MIN_ODDS_FALLBACK = 1.35
+SPORT_MIN_ODDS_FALLBACK = GLOBAL_MIN_ODDS
 
 
 def _passes_sport_odds_threshold(sport, home_odds, away_odds):
-    """Return True when at least ONE of home/away odds meets the sport's threshold."""
-    threshold = SPORT_MIN_ODDS.get(sport, SPORT_MIN_ODDS_FALLBACK)
+    """Return True when BOTH home AND away odds meet the sport's threshold (>= 1.35)."""
+    threshold = max(SPORT_MIN_ODDS.get(sport, SPORT_MIN_ODDS_FALLBACK), GLOBAL_MIN_ODDS)
     ho_ok = False
     ao_ok = False
     try:
@@ -70,7 +74,7 @@ def _passes_sport_odds_threshold(sport, home_odds, away_odds):
             ao_ok = float(away_odds) >= threshold
     except (ValueError, TypeError):
         pass
-    return ho_ok or ao_ok
+    return ho_ok and ao_ok
 
 
 def safe_value(val, default=None):
@@ -1259,7 +1263,7 @@ def get_matches():
     if not include_no_odds:
         all_matches = [m for m in all_matches if _has_odds(m)]
 
-    # ── Per-sport odds threshold filter (OR condition) ──────────────
+    # ── Per-sport odds threshold filter (AND condition, floor 1.35) ──
     if only_qualifying:
         before = len(all_matches)
         all_matches = [
