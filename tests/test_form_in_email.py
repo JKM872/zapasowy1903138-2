@@ -1,11 +1,5 @@
-"""The form the engine used has to be the form the reader sees.
-
-Previously the card showed five circles out of a longer run while the engine
-scored six, so the mail and the prediction disagreed about which matches
-mattered. Both now use a window of ten, and these tests pin that together —
-plus the scorelines, which is what makes a winning run readable as "beat
-somebody" rather than just green.
-"""
+"""Email form & match-history display is capped to the last 5 matches for readability,
+while the prediction/scoring engines continue to analyze the full 10+/season window."""
 
 import football_scoring_engine as fse
 import pytest
@@ -20,8 +14,9 @@ def recent(n, outcome='W', at_home=True):
 
 
 class TestWindowsAgree:
-    def test_email_shows_as_many_as_the_engine_scores(self):
-        assert FORM_ICONS_SHOWN == fse.FORM_DECAY_WINDOW
+    def test_email_display_is_capped_at_five(self):
+        assert FORM_ICONS_SHOWN == 5
+        assert RECENT_MATCHES_SHOWN == 5
 
     def test_engine_window_is_ten(self):
         assert fse.FORM_DECAY_WINDOW == 10
@@ -78,7 +73,7 @@ class TestRenderRecentMatches:
         assert _render_recent_matches(['a', 'b'], 'x') == ''
 
 
-class TestCardShowsTenAndTheDetails:
+class TestCardShowsFiveAndTheDetails:
     @pytest.fixture
     def match(self):
         return {
@@ -96,16 +91,39 @@ class TestCardShowsTenAndTheDetails:
             'scoring_pick': '1', 'scoring_prob': 58.0,
         }
 
-    def test_renders_all_ten_icons_not_five(self, match):
+    def test_renders_five_icons_per_row_not_ten(self, match):
         html = create_html_email([match], '2026-08-01', cards_only=True)
-        # Ten results, all green/red/yellow circles, appear for the home side.
-        assert html.count('🟢') + html.count('🔴') + html.count('🟡') >= 20
+        assert '(ostatnie 5)' in html
+        assert '(ostatnie 10)' not in html
+        # 5 icons each for home overall, home venue, away overall, away venue = 20
+        assert html.count('🟢') + html.count('🔴') + html.count('🟡') == 20
 
-    def test_recent_match_details_reach_the_card(self, match):
+    def test_recent_match_details_cap_at_five(self, match):
         html = create_html_email([match], '2026-08-01', cards_only=True)
         assert 'Ostatnie mecze Alpha' in html
         assert 'Ostatnie mecze Beta' in html
-        assert 'Rywal 7' in html
+        assert 'Rywal 5' in html
+        assert 'Rywal 6' not in html
+        assert 'Rywal 7' not in html
+
+    def test_form_schema_lines_cap_at_five_but_keep_season_count(self):
+        import form_schema as fs
+        lines = '\n'.join(fs.form_lines({
+            'home': list('WWWWWLLLLL'),
+            'away': list('LLLLLWWWWW'),
+            'homeAtHome': list('WWWWWW'),
+            'awayAtAway': list('DDDDDD'),
+            'homeCup': list('WWLLWW'),
+            'homeSeason': list('WWWWWLLLLL'),
+            'awaySeason': list('LLLLLWWWWW'),
+            'homeSeasonMatches': 10,
+            'awaySeasonMatches': 10,
+        }, 'Alpha', 'Beta'))
+        assert 'Ogólna WWWWW / LLLLL' in lines
+        assert 'U siebie WWWWW' in lines
+        assert 'Na wyjeździe DDDDD' in lines
+        assert 'Puchary Alpha: WWLLW' in lines
+        assert '(10 / 10 m.)' in lines
 
     def test_venue_form_still_labelled(self, match):
         html = create_html_email([match], '2026-08-01', cards_only=True)

@@ -200,8 +200,13 @@ def _as_list(v: Any) -> List[str]:
     return []
 
 
-def _f(v: Any) -> str:
+FORM_DISPLAY_LIMIT = 5
+
+
+def _f(v: Any, limit: Optional[int] = FORM_DISPLAY_LIMIT) -> str:
     lst = _as_list(v)
+    if limit is not None and limit > 0:
+        lst = lst[:limit]
     return ''.join(lst) if lst else '—'
 
 
@@ -254,7 +259,7 @@ def form_lines(b: Dict[str, Any], home: str = '', away: str = '') -> List[str]:
              f"  Na wyjeździe {_f(b.get('awayAtAway'))}"]
     cups = []
     for side, name in (('home', home), ('away', away)):
-        res = _as_list(b.get(f'{side}Cup'))
+        res = _as_list(b.get(f'{side}Cup'))[:FORM_DISPLAY_LIMIT]
         if res:
             comps = ', '.join(_as_list(b.get(f'{side}CupCompetitions')))
             label = f"{name}: " if name else ''

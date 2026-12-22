@@ -131,10 +131,10 @@ def parse_form_list(form_data: Any) -> List[str]:
 # samego okna (football_scoring_engine.FORM_DECAY_WINDOW), więc czytelnik widzi
 # dokładnie te mecze, na których oparta jest predykcja — a nie pierwsze pięć
 # z dłuższej serii, jak było wcześniej.
-FORM_ICONS_SHOWN = 10
+FORM_ICONS_SHOWN = 5
 
 # Ile z nich rozpisujemy z datą, wynikiem i przeciwnikiem.
-RECENT_MATCHES_SHOWN = 10
+RECENT_MATCHES_SHOWN = 5
 
 
 def _render_recent_matches(recent: Any, title: str,
