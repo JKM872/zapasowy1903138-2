@@ -24625,9 +24625,9 @@
       "source": "pickly_engine",
       "matchUrl": "https://www.livesport.com/pl/mecz/n7tl8wzH/",
       "forebetUrl": null,
-      "qualifies": false,
+      "qualifies": true,
       "channelQualifies": false,
-      "emailQualifies": false,
+      "emailQualifies": true,
       "skipReasons": [
         "brak_kursow"
       ],
@@ -25448,24 +25448,24 @@
       "earlySeason": false,
       "seasonFormConflict": false,
       "staleModel": false,
-      "marketGapPp": null,
+      "marketGapPp": 2.1,
       "predictionGradeRaw": null,
       "sofascore": {
-        "found": null,
+        "found": false,
         "votes": null,
         "homeProb": null,
         "awayProb": null,
-        "url": null,
-        "orientation": null,
-        "unavailable": null,
-        "skipReason": null
+        "url": "https://www.sofascore.com/basketball/match/17126961",
+        "orientation": "mismatch",
+        "unavailable": false,
+        "skipReason": "zly_mecz"
       },
       "odds": {
-        "home": null,
+        "home": 1.4,
         "draw": null,
-        "away": null,
-        "source": null,
-        "bookmaker": null,
+        "away": 3.1,
+        "source": "pinnacle",
+        "bookmaker": "Pinnacle",
         "note": "brak_kursow|sofascore_zle_dopasowanie",
         "forebet": {
           "home": null,
@@ -25482,12 +25482,13 @@
       "scoring": {
         "pick": "1",
         "prob": 49.2,
-        "ev": null,
-        "edge": null,
+        "ev": -0.127,
+        "edge": -9.1,
         "sources": 2,
         "components": {
           "forebet": 0.54,
-          "form": 0.4
+          "form": 0.4,
+          "odds": 0.714
         }
       },
       "predictionGrade": "F",
@@ -49803,13 +49804,13 @@
       "marketGapPp": -26.6,
       "predictionGradeRaw": null,
       "sofascore": {
-        "found": null,
-        "votes": null,
-        "homeProb": null,
-        "awayProb": null,
-        "url": null,
-        "orientation": null,
-        "unavailable": null,
+        "found": true,
+        "votes": 415,
+        "homeProb": 28,
+        "awayProb": 72,
+        "url": "https://www.sofascore.com/basketball/match/17460950",
+        "orientation": "direct",
+        "unavailable": false,
         "skipReason": null
       },
       "odds": {
@@ -49826,10 +49827,11 @@
         }
       },
       "ai": {
-        "prediction": null,
-        "confidence": null,
-        "recommendation": null,
-        "reasoning": null
+        "prediction": "Western Kentucky is heavily favored by models and bookmakers to secure a road victory. Their superior Elo rating and historical dominance over Tulane point to a decisive away win.",
+        "confidence": 74,
+        "recommendation": "MEDIUM",
+        "reasoning": "Western Kentucky holds a distinct historical edge, having won all of the last 3 head-to-head meetings against Tulane. The predictive models heavily favor the visitors, with the Forebet engine projecting a 68.0% probability of an away win and fair odds calculated at 1.47. Bookmaker odds align with this assessment, pricing Western Kentucky at 1.388 to secure the victory. Furthermore, Western Kentucky boasts a higher Elo rating of 1520.2 compared to Tulane's 1441.7, underscoring the talent gap. While Western Kentucky's away form can occasionally fluctuate, their overall profile and matchup history make them clear favorites.",
+        "provider": "gemini:gemini-3.5-flash-lite"
       },
       "scoring": {
         "pick": "2",
@@ -49840,7 +49842,8 @@
         "components": {
           "forebet": 0.53,
           "form": 0.55,
-          "odds": 0.827
+          "odds": 0.827,
+          "sofascore": 0.72
         }
       },
       "predictionGrade": "C",
@@ -49860,7 +49863,15 @@
         "skip_reason": null
       },
       "sidesReversed": false,
-      "oddsOrientationUnknown": false
+      "oddsOrientationUnknown": false,
+      "aiDecision": {
+        "source": "gemini-decision-1",
+        "approveProb": 0.067,
+        "action": "SKIP_TRAP",
+        "trapRisk": "high",
+        "editorialScore": 0.104,
+        "confidence": 0.937
+      }
     },
     {
       "homeTeam": "William & Mary",
@@ -50741,9 +50752,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 189,
-        "homeProb": 39,
-        "awayProb": 61,
+        "votes": 410,
+        "homeProb": 43,
+        "awayProb": 57,
         "url": "https://www.sofascore.com/basketball/match/17460951",
         "orientation": "direct",
         "unavailable": false,
@@ -50763,10 +50774,11 @@
         }
       },
       "ai": {
-        "prediction": null,
-        "confidence": null,
-        "recommendation": null,
-        "reasoning": null
+        "prediction": "William & Mary is projected to leverage their dominant home-court advantage and superior Elo rating to defeat Coastal Carolina. The PicklyPro statistical engine supports a comfortable home victory with a 66.0% win probability.",
+        "confidence": 72,
+        "recommendation": "MEDIUM",
+        "reasoning": "With no prior head-to-head meetings recorded, this matchup must be evaluated through underlying metrics and form trends. William & Mary holds a strong 8-0-5 home record this season, supported by a superior Elo rating of 1582.9 compared to Coastal Carolina's 1478.6. Coastal Carolina has shown vulnerability on the road with an away record of 8-0-6 and recent struggles featuring three losses in their last four outings. Bookmaker odds price William & Mary at 1.407, implying roughly a 71% probability of success, which aligns closely with the model's 66% projection. Overall risk is moderate given Coastal Carolina's alternating streaks, but the venue advantage heavily favors the hosts.",
+        "provider": "gemini:gemini-3.5-flash-lite"
       },
       "scoring": {
         "pick": "1",
@@ -55530,7 +55542,7 @@
       "earlySeason": false,
       "seasonFormConflict": false,
       "staleModel": false,
-      "marketGapPp": null,
+      "marketGapPp": 2.6,
       "predictionGradeRaw": null,
       "sofascore": {
         "found": null,
@@ -55543,11 +55555,11 @@
         "skipReason": null
       },
       "odds": {
-        "home": null,
+        "home": 1.04,
         "draw": null,
-        "away": null,
-        "source": null,
-        "bookmaker": null,
+        "away": 11.0,
+        "source": "livesport_bulk",
+        "bookmaker": "Livesport (bukm. 1149)",
         "note": "brak_kursow|sofascore_bez_kursow",
         "forebet": {
           "home": null,
@@ -55564,13 +55576,14 @@
       "scoring": {
         "pick": "1",
         "prob": 73.3,
-        "ev": null,
-        "edge": null,
+        "ev": -0.122,
+        "edge": -11.7,
         "sources": 3,
         "components": {
           "forebet": 0.74,
           "h2h": 0.75,
-          "form": 0.7
+          "form": 0.7,
+          "odds": 0.962
         }
       },
       "predictionGrade": "D",
@@ -56410,7 +56423,7 @@
       "earlySeason": false,
       "seasonFormConflict": false,
       "staleModel": false,
-      "marketGapPp": null,
+      "marketGapPp": -0.7,
       "predictionGradeRaw": null,
       "sofascore": {
         "found": null,
@@ -56423,11 +56436,11 @@
         "skipReason": null
       },
       "odds": {
-        "home": null,
+        "home": 1.02,
         "draw": null,
-        "away": null,
-        "source": null,
-        "bookmaker": null,
+        "away": 13.0,
+        "source": "livesport_bulk",
+        "bookmaker": "Livesport (bukm. 1149)",
         "note": "brak_kursow|sofascore_zle_dopasowanie",
         "forebet": {
           "home": null,
@@ -56444,12 +56457,13 @@
       "scoring": {
         "pick": "1",
         "prob": 58.7,
-        "ev": null,
-        "edge": null,
+        "ev": -0.185,
+        "edge": -18.1,
         "sources": 2,
         "components": {
           "forebet": 0.66,
-          "form": 0.45
+          "form": 0.45,
+          "odds": 0.98
         }
       },
       "predictionGrade": "D",
@@ -57323,7 +57337,7 @@
       "earlySeason": false,
       "seasonFormConflict": false,
       "staleModel": false,
-      "marketGapPp": null,
+      "marketGapPp": -0.6,
       "predictionGradeRaw": null,
       "sofascore": {
         "found": null,
@@ -57336,11 +57350,11 @@
         "skipReason": null
       },
       "odds": {
-        "home": null,
+        "home": 1.02,
         "draw": null,
-        "away": null,
-        "source": null,
-        "bookmaker": null,
+        "away": 15.0,
+        "source": "pinnacle",
+        "bookmaker": "Pinnacle",
         "note": "brak_kursow|sofascore_bez_kursow",
         "forebet": {
           "home": null,
@@ -57357,13 +57371,14 @@
       "scoring": {
         "pick": "1",
         "prob": 62.8,
-        "ev": null,
-        "edge": null,
+        "ev": -0.205,
+        "edge": -20.1,
         "sources": 3,
         "components": {
           "forebet": 0.67,
           "h2h": 0.667,
-          "form": 0.5
+          "form": 0.5,
+          "odds": 0.98
         }
       },
       "predictionGrade": "D",
@@ -59171,7 +59186,7 @@
       "earlySeason": false,
       "seasonFormConflict": false,
       "staleModel": false,
-      "marketGapPp": null,
+      "marketGapPp": 3.1,
       "predictionGradeRaw": null,
       "sofascore": {
         "found": null,
@@ -59184,11 +59199,11 @@
         "skipReason": null
       },
       "odds": {
-        "home": null,
+        "home": 6.25,
         "draw": null,
-        "away": null,
-        "source": null,
-        "bookmaker": null,
+        "away": 1.11,
+        "source": "livesport_bulk",
+        "bookmaker": "Livesport (bukm. 1149)",
         "note": "brak_kursow|sofascore_bez_kursow",
         "forebet": {
           "home": null,
@@ -59205,12 +59220,13 @@
       "scoring": {
         "pick": "2",
         "prob": 72.2,
-        "ev": null,
-        "edge": null,
+        "ev": -0.044,
+        "edge": -3.9,
         "sources": 2,
         "components": {
           "forebet": 0.68,
-          "form": 0.8
+          "form": 0.8,
+          "odds": 0.901
         }
       },
       "predictionGrade": "D",
@@ -61001,7 +61017,7 @@
       "earlySeason": false,
       "seasonFormConflict": false,
       "staleModel": false,
-      "marketGapPp": null,
+      "marketGapPp": 2.0,
       "predictionGradeRaw": null,
       "sofascore": {
         "found": null,
@@ -61014,11 +61030,11 @@
         "skipReason": null
       },
       "odds": {
-        "home": null,
+        "home": 1.06,
         "draw": null,
-        "away": null,
-        "source": null,
-        "bookmaker": null,
+        "away": 9.5,
+        "source": "pinnacle",
+        "bookmaker": "Pinnacle",
         "note": "brak_kursow|sofascore_zle_dopasowanie",
         "forebet": {
           "home": null,
@@ -61035,12 +61051,13 @@
       "scoring": {
         "pick": "1",
         "prob": 60.9,
-        "ev": null,
-        "edge": null,
+        "ev": -0.13,
+        "edge": -12.3,
         "sources": 2,
         "components": {
           "forebet": 0.64,
-          "form": 0.55
+          "form": 0.55,
+          "odds": 0.943
         }
       },
       "predictionGrade": "D",
@@ -73359,10 +73376,11 @@
         }
       },
       "ai": {
-        "prediction": null,
-        "confidence": null,
-        "recommendation": null,
-        "reasoning": null
+        "prediction": "Leganes W is favored to secure a home victory, backed by their dominant home court advantage and strong quantitative model projections despite Estepona W holding a slightly higher Elo rating.",
+        "confidence": 68,
+        "recommendation": "MEDIUM",
+        "reasoning": "The head-to-head history is dead even at 1-1 over their last two meetings, highlighting a historically competitive matchup. However, venue-specific form heavily favors Leganes W, who boast a strong 7-2-1 record in their last 10 home matches, compared to Estepona W's dismal 2-0-8 away record. The PicklyPro gaussian margin model gives Leganes W a 64.0% win probability, creating a notable gap over the bookmaker odds of 1.503 (implying roughly 66.5% probability), which offers reasonable market value. While Estepona W enters with better overall recent form (6-4 vs Leganes's 4-6) and a higher Elo rating (1517.6 vs 1444.6), their inability to win consistently on the road neutralizes these advantages. Overall risk is moderate due to Estepona's higher Elo and better recent momentum.",
+        "provider": "gemini:gemini-3.5-flash-lite"
       },
       "scoring": {
         "pick": "1",
@@ -77037,7 +77055,7 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 905,
+        "votes": 1544,
         "homeProb": 17,
         "awayProb": 83,
         "url": "https://www.sofascore.com/basketball/match/16561757",
@@ -77059,10 +77077,11 @@
         }
       },
       "ai": {
-        "prediction": null,
-        "confidence": null,
-        "recommendation": null,
-        "reasoning": null
+        "prediction": "Chemnitz is expected to secure a road victory, leveraging their superior Elo rating and consistent performance metrics compared to a struggling Slask Wroclaw side. The statistical model heavily favors the visitors, aligning with the current bookmaker pricing.",
+        "confidence": 78,
+        "recommendation": "HIGH",
+        "reasoning": "Chemnitz enters this matchup with a higher Elo rating of 1521.8 compared to Slask Wroclaw’s 1459.5, indicating a clear gap in overall team quality. While Slask Wroclaw has struggled significantly with a 3-7 record in their last ten games, Chemnitz maintains a more balanced 5-5 trend. The PicklyPro engine identifies a substantial 30 percentage point gap in win probability, favoring the away side at 65.0%. Bookmaker odds of 1.513 for Chemnitz reflect this disparity, offering a fair value compared to the calculated fair odds of 1.54. Given the home team's inconsistent 4-6 record at home and the overwhelming 83% fan sentiment, the data points toward a decisive away performance.",
+        "provider": "gemini:gemini-3.1-flash-lite"
       },
       "scoring": {
         "pick": "2",
@@ -78000,7 +78019,7 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 976,
+        "votes": 1699,
         "homeProb": 38,
         "awayProb": 62,
         "url": "https://www.sofascore.com/basketball/match/16561756",
@@ -78022,10 +78041,11 @@
         }
       },
       "ai": {
-        "prediction": null,
-        "confidence": null,
-        "recommendation": null,
-        "reasoning": null
+        "prediction": "JL Bourg is expected to secure a road victory, leveraging their superior Elo rating and historical dominance in this matchup to overcome Trento’s home-court efforts.",
+        "confidence": 78,
+        "recommendation": "HIGH",
+        "reasoning": "JL Bourg holds a significant historical advantage, winning 4 of the last 5 head-to-head meetings, which establishes a clear psychological and tactical edge. The Elo rating gap of 85.8 points (1525.2 vs 1439.4) strongly favors the visitors, aligning with the PicklyPro model’s 59% win probability. While Trento has shown flashes of form, their inconsistent home record (5-5 in their last 10) contrasts with JL Bourg’s higher ceiling. The bookmaker odds of 1.585 for an away win offer reasonable value, especially considering the model’s fair odds calculation of 1.69. Overall, the statistical disparity between the two sides suggests that JL Bourg is the more reliable side to back in this Eurocup fixture.",
+        "provider": "gemini:gemini-3.1-flash-lite"
       },
       "scoring": {
         "pick": "1",
@@ -78058,7 +78078,15 @@
         "skip_reason": null
       },
       "sidesReversed": false,
-      "oddsOrientationUnknown": false
+      "oddsOrientationUnknown": false,
+      "aiDecision": {
+        "source": "gemini-decision-1",
+        "approveProb": 0.223,
+        "action": "SKIP_TRAP",
+        "trapRisk": "medium",
+        "editorialScore": 0.229,
+        "confidence": 0.712
+      }
     },
     {
       "homeTeam": "Orlovik",
@@ -78993,13 +79021,13 @@
       "marketGapPp": -19.3,
       "predictionGradeRaw": null,
       "sofascore": {
-        "found": null,
-        "votes": null,
-        "homeProb": null,
-        "awayProb": null,
-        "url": null,
-        "orientation": null,
-        "unavailable": null,
+        "found": true,
+        "votes": 233,
+        "homeProb": 19,
+        "awayProb": 81,
+        "url": "https://www.sofascore.com/basketball/match/17795534",
+        "orientation": "direct",
+        "unavailable": false,
         "skipReason": null
       },
       "odds": {
@@ -79016,10 +79044,11 @@
         }
       },
       "ai": {
-        "prediction": null,
-        "confidence": null,
-        "recommendation": null,
-        "reasoning": null
+        "prediction": "Siroki Brijeg is expected to maintain their historical dominance over Orlovik, leveraging superior Elo ratings and a consistent head-to-head advantage to secure an away victory.",
+        "confidence": 82,
+        "recommendation": "HIGH",
+        "reasoning": "Siroki Brijeg holds a commanding 6-0 record against Orlovik in their last six meetings, indicating a clear tactical mismatch. While Orlovik has shown resilience at home with a 7-3 record this season, their Elo rating of 1579.6 trails Siroki Brijeg’s 1619.6, confirming the visitors' higher quality. The PicklyPro engine aligns with this assessment, projecting a 67% win probability for the away side, which is significantly higher than the implied probability of the bookmaker odds (approx. 73%). Although Siroki Brijeg has experienced some inconsistency with a 12-8 overall record, their away performance remains competitive. The betting market offers fair value on the away side, and the overwhelming 81% fan sentiment further supports the expectation of a Siroki Brijeg win.",
+        "provider": "gemini:gemini-3.1-flash-lite"
       },
       "scoring": {
         "pick": "2",
@@ -79031,7 +79060,8 @@
           "forebet": 0.53,
           "h2h": 1.0,
           "form": 0.4,
-          "odds": 0.822
+          "odds": 0.822,
+          "sofascore": 0.81
         }
       },
       "predictionGrade": "B",
@@ -79051,7 +79081,15 @@
         "skip_reason": null
       },
       "sidesReversed": false,
-      "oddsOrientationUnknown": false
+      "oddsOrientationUnknown": false,
+      "aiDecision": {
+        "source": "gemini-decision-1",
+        "approveProb": 0.137,
+        "action": "SKIP_TRAP",
+        "trapRisk": "medium",
+        "editorialScore": 0.092,
+        "confidence": 0.815
+      }
     },
     {
       "homeTeam": "Gernika Bizkaia W",
@@ -80977,9 +81015,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 119,
-        "homeProb": 13,
-        "awayProb": 87,
+        "votes": 303,
+        "homeProb": 14,
+        "awayProb": 86,
         "url": "https://www.sofascore.com/basketball/match/16689303",
         "orientation": "direct",
         "unavailable": false,
@@ -80999,10 +81037,11 @@
         }
       },
       "ai": {
-        "prediction": null,
-        "confidence": null,
-        "recommendation": null,
-        "reasoning": null
+        "prediction": "Fairfield is well-positioned to secure an away victory against New Hampshire, backed by superior recent form and a strong historical edge in the matchup.",
+        "confidence": 74,
+        "recommendation": "MEDIUM",
+        "reasoning": "Fairfield enters this contest with a dominant 7-3 record over their last 10 games, sharply contrasting with New Hampshire's struggles (3-7 in their last 10). Historically, Fairfield also holds the upper hand in the head-to-head series, winning 5 of the last 8 meetings while limiting New Hampshire to a meager 38% home H2H win rate. The advanced PicklyPro engine and bookmaker odds both heavily favor the visitors, pricing Fairfield at roughly 1.592 (implied ~63%) and projecting a 67.0% away win probability with a 34 percentage-point performance gap. Furthermore, Fairfield boasts a solid 8-4 away record this season compared to New Hampshire's sub-.500 home mark (6-8). Overall risk is mitigated by the clear statistical divergence between the two programs, though road games in NCAA basketball always carry inherent variance.",
+        "provider": "gemini:gemini-3.5-flash-lite"
       },
       "scoring": {
         "pick": "2",
@@ -85636,9 +85675,9 @@
       "source": "pickly_engine",
       "matchUrl": "https://www.livesport.com/pl/mecz/fXqd6H4T/",
       "forebetUrl": null,
-      "qualifies": false,
+      "qualifies": true,
       "channelQualifies": false,
-      "emailQualifies": false,
+      "emailQualifies": true,
       "skipReasons": [
         "brak_kursow"
       ],
@@ -86462,24 +86501,24 @@
       "earlySeason": false,
       "seasonFormConflict": false,
       "staleModel": false,
-      "marketGapPp": null,
+      "marketGapPp": 1.8,
       "predictionGradeRaw": null,
       "sofascore": {
-        "found": null,
+        "found": false,
         "votes": null,
         "homeProb": null,
         "awayProb": null,
-        "url": null,
-        "orientation": null,
-        "unavailable": null,
-        "skipReason": null
+        "url": "https://www.sofascore.com/basketball/match/17135763",
+        "orientation": "mismatch",
+        "unavailable": false,
+        "skipReason": "zly_mecz"
       },
       "odds": {
-        "home": null,
+        "home": 2.05,
         "draw": null,
-        "away": null,
-        "source": null,
-        "bookmaker": null,
+        "away": 1.8,
+        "source": "pinnacle",
+        "bookmaker": "Pinnacle",
         "note": "brak_kursow|sofascore_zle_dopasowanie",
         "forebet": {
           "home": null,
@@ -86496,12 +86535,13 @@
       "scoring": {
         "pick": "1",
         "prob": 47.4,
-        "ev": null,
-        "edge": null,
+        "ev": 0.043,
+        "edge": 2.4,
         "sources": 2,
         "components": {
           "forebet": 0.54,
-          "form": 0.35
+          "form": 0.35,
+          "odds": 0.556
         }
       },
       "predictionGrade": "F",
@@ -95333,7 +95373,7 @@
       "earlySeason": false,
       "seasonFormConflict": false,
       "staleModel": false,
-      "marketGapPp": null,
+      "marketGapPp": -1.4,
       "predictionGradeRaw": null,
       "sofascore": {
         "found": null,
@@ -95346,11 +95386,11 @@
         "skipReason": null
       },
       "odds": {
-        "home": null,
+        "home": 1.01,
         "draw": null,
-        "away": null,
-        "source": null,
-        "bookmaker": null,
+        "away": 17.0,
+        "source": "pinnacle",
+        "bookmaker": "Pinnacle",
         "note": "brak_kursow|sofascore_bez_kursow",
         "forebet": {
           "home": null,
@@ -95367,12 +95407,13 @@
       "scoring": {
         "pick": "1",
         "prob": 46.8,
-        "ev": null,
-        "edge": null,
+        "ev": -0.214,
+        "edge": -21.2,
         "sources": 2,
         "components": {
           "forebet": 0.53,
-          "form": 0.35
+          "form": 0.35,
+          "odds": 0.99
         }
       },
       "predictionGrade": "F",
@@ -97096,7 +97137,7 @@
       "earlySeason": false,
       "seasonFormConflict": false,
       "staleModel": false,
-      "marketGapPp": null,
+      "marketGapPp": -0.1,
       "predictionGradeRaw": null,
       "sofascore": {
         "found": null,
@@ -97109,11 +97150,11 @@
         "skipReason": null
       },
       "odds": {
-        "home": null,
+        "home": 1.25,
         "draw": null,
-        "away": null,
-        "source": null,
-        "bookmaker": null,
+        "away": 4.2,
+        "source": "pinnacle",
+        "bookmaker": "Pinnacle",
         "note": "brak_kursow|sofascore_zle_dopasowanie",
         "forebet": {
           "home": null,
@@ -97130,12 +97171,13 @@
       "scoring": {
         "pick": "2",
         "prob": 67.8,
-        "ev": null,
-        "edge": null,
+        "ev": -0.213,
+        "edge": -17.1,
         "sources": 2,
         "components": {
           "forebet": 0.64,
-          "form": 0.75
+          "form": 0.75,
+          "odds": 0.8
         }
       },
       "predictionGrade": "D",
@@ -98072,10 +98114,11 @@
         }
       },
       "ai": {
-        "prediction": null,
-        "confidence": null,
-        "recommendation": null,
-        "reasoning": null
+        "prediction": "The Antwerp Giants are positioned to secure a home victory, supported by their dominant home-court record and AEK Athens' significant struggles on the road. The statistical model and current odds align to favor the home side as the more reliable outcome.",
+        "confidence": 78,
+        "recommendation": "HIGH",
+        "reasoning": "Antwerp Giants maintain an impressive home record, winning 8 of their last 10 games at home, which contrasts sharply with AEK Athens' poor away form, where they have lost 6 of their last 8 road matches. While the head-to-head record is slightly in favor of AEK (3-2), the current momentum heavily favors Antwerp, who have won 7 of their last 10 games overall compared to AEK’s 4 of 10. The PicklyPro model assigns a 57% win probability to the home side, creating a clear value gap against the bookmaker's implied probability of approximately 56%. With an Elo rating of 1705.2 for Antwerp versus 1535.8 for AEK, the talent and performance disparity is statistically significant. The risk is moderate, as AEK remains a competitive international side, but the home-court advantage is the decisive factor here.",
+        "provider": "gemini:gemini-3.1-flash-lite"
       },
       "scoring": {
         "pick": "1",
@@ -99073,7 +99116,7 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 154,
+        "votes": 272,
         "homeProb": 80,
         "awayProb": 20,
         "url": "https://www.sofascore.com/basketball/match/16476565",
@@ -100029,9 +100072,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 90,
-        "homeProb": 59,
-        "awayProb": 41,
+        "votes": 205,
+        "homeProb": 69,
+        "awayProb": 31,
         "url": "https://www.sofascore.com/basketball/match/16476566",
         "orientation": "direct",
         "unavailable": false,
@@ -100051,10 +100094,11 @@
         }
       },
       "ai": {
-        "prediction": null,
-        "confidence": null,
-        "recommendation": null,
-        "reasoning": null
+        "prediction": "ETB Miners are expected to leverage their superior home-court performance to edge out Paderborn in a tightly contested matchup. The statistical model and betting market both lean toward the home side, reflecting a slight edge in efficiency and venue comfort.",
+        "confidence": 62,
+        "recommendation": "MEDIUM",
+        "reasoning": "The ETB Miners demonstrate a stark contrast between their overall form (4-6 in last 10) and their robust home record, where they have secured 7 wins in their last 10 appearances. Conversely, Paderborn has struggled significantly on the road, losing 6 of their last 9 away games. While the H2H record is split at 1-1, the Miners' Elo rating of 1475.7 slightly edges Paderborn’s 1465.5, confirming a marginal talent advantage. The bookmaker odds of 1.826 for the home win align with the PicklyPro model's 53% probability, suggesting the market views this as a narrow contest. Given the Miners' ability to protect their home court, they are the safer play despite their inconsistent overall season trajectory.",
+        "provider": "gemini:gemini-3.1-flash-lite"
       },
       "scoring": {
         "pick": "1",
@@ -100957,9 +101001,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 378,
-        "homeProb": 28,
-        "awayProb": 72,
+        "votes": 644,
+        "homeProb": 29,
+        "awayProb": 71,
         "url": "https://www.sofascore.com/basketball/match/17230817",
         "orientation": "direct",
         "unavailable": false,
@@ -100979,10 +101023,11 @@
         }
       },
       "ai": {
-        "prediction": null,
-        "confidence": null,
-        "recommendation": null,
-        "reasoning": null
+        "prediction": "Szombathely is expected to leverage their superior tactical pedigree and the 60% probability model to secure an away victory against Salon Vilpas. Despite the home team's recent momentum, the visitors hold the historical edge and a higher statistical likelihood of winning.",
+        "confidence": 65,
+        "recommendation": "MEDIUM",
+        "reasoning": "Szombathely holds a 100% win rate in the head-to-head series, establishing a psychological advantage despite the limited sample size. While Salon Vilpas has shown strong recent form (7-3 in their last 10), their home record is inconsistent, featuring three losses in their last ten appearances. The PicklyPro model identifies a significant 20 percentage point gap in favor of the visitors, aligning with the bookmaker odds that price Szombathely as the clear favorite at 1.602. Although the Elo ratings suggest a slight edge for the home side (1661.2 vs 1618.7), the international cup context and the 71% fan sentiment favor the away side. The risk remains moderate due to Salon Vilpas's ability to string together wins, but the overall data points toward a Szombathely victory.",
+        "provider": "gemini:gemini-3.1-flash-lite"
       },
       "scoring": {
         "pick": "1",
@@ -101014,7 +101059,15 @@
         "skip_reason": null
       },
       "sidesReversed": false,
-      "oddsOrientationUnknown": false
+      "oddsOrientationUnknown": false,
+      "aiDecision": {
+        "source": "gemini-decision-1",
+        "approveProb": 0.073,
+        "action": "SKIP_TRAP",
+        "trapRisk": "medium",
+        "editorialScore": 0.174,
+        "confidence": 0.944
+      }
     },
     {
       "homeTeam": "Estudiantes W",
@@ -104751,9 +104804,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 7336,
-        "homeProb": 48,
-        "awayProb": 52,
+        "votes": 10698,
+        "homeProb": 51,
+        "awayProb": 49,
         "url": "https://www.sofascore.com/basketball/match/16670650",
         "orientation": "direct",
         "unavailable": false,
@@ -104773,10 +104826,11 @@
         }
       },
       "ai": {
-        "prediction": null,
-        "confidence": null,
-        "recommendation": null,
-        "reasoning": null
+        "prediction": "Hapoel Tel Aviv is positioned to capitalize on their home-court advantage and superior head-to-head history against a Partizan side that has struggled with consistency on the road. The statistical model and bookmaker pricing both heavily favor the home side to secure the victory.",
+        "confidence": 72,
+        "recommendation": "MEDIUM",
+        "reasoning": "Hapoel Tel Aviv holds a 67% win rate in recent head-to-head meetings, providing a psychological edge heading into this matchup. While Hapoel’s overall form is erratic (5-5 in their last ten), their home-court performance is significantly more stable, winning 6 of their last 10 games at home. Conversely, Partizan has struggled away from home, losing 5 of their last 10 road games, which aligns with the Forebet model’s 61% home win probability. The bookmaker odds of 1.481 imply a win probability of approximately 67.5%, suggesting that the market views Hapoel as a clear favorite despite the model's more conservative \"fair odds\" calculation of 1.64. Given the 22 percentage point gap identified by the PicklyPro engine, there is a clear value proposition in backing the home team.",
+        "provider": "gemini:gemini-3.1-flash-lite"
       },
       "scoring": {
         "pick": "1",
@@ -107657,9 +107711,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 137,
-        "homeProb": 17,
-        "awayProb": 83,
+        "votes": 260,
+        "homeProb": 24,
+        "awayProb": 76,
         "url": "https://www.sofascore.com/basketball/match/16607043",
         "orientation": "direct",
         "unavailable": false,
@@ -107679,10 +107733,11 @@
         }
       },
       "ai": {
-        "prediction": null,
-        "confidence": null,
-        "recommendation": null,
-        "reasoning": null
+        "prediction": "Antibes is expected to secure a road victory, supported by a superior Elo rating and a significantly stronger season record compared to Aix Maurienne.",
+        "confidence": 78,
+        "recommendation": "HIGH",
+        "reasoning": "The statistical gap between these two teams is substantial, with Antibes holding a 12-6 season record compared to Aix Maurienne’s 6-10 mark. Antibes maintains a higher Elo rating of 1528.2 versus the home side's 1431.4, indicating a clear disparity in overall quality. While the historical H2H is deadlocked at 5-5, the current form and the PicklyPro model—which identifies a 16 percentage point gap in win probability—strongly favor the visitors. Although Aix Maurienne has shown flashes of competence at home, their inconsistent 6-10 overall record makes them vulnerable against a more stable Antibes squad. The bookmaker odds of 1.73 align closely with the model's fair odds of 1.72, confirming that the market correctly identifies Antibes as the clear favorite.",
+        "provider": "gemini:gemini-3.1-flash-lite"
       },
       "scoring": {
         "pick": "2",
@@ -110610,9 +110665,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 91,
-        "homeProb": 64,
-        "awayProb": 36,
+        "votes": 209,
+        "homeProb": 66,
+        "awayProb": 34,
         "url": "https://www.sofascore.com/basketball/match/16607041",
         "orientation": "direct",
         "unavailable": false,
@@ -112674,9 +112729,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 4647,
-        "homeProb": 12,
-        "awayProb": 88,
+        "votes": 7702,
+        "homeProb": 13,
+        "awayProb": 87,
         "url": "https://www.sofascore.com/basketball/match/16670651",
         "orientation": "direct",
         "unavailable": false,
@@ -113713,9 +113768,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 87,
-        "homeProb": 51,
-        "awayProb": 49,
+        "votes": 194,
+        "homeProb": 50,
+        "awayProb": 50,
         "url": "https://www.sofascore.com/basketball/match/16607045",
         "orientation": "direct",
         "unavailable": false,
@@ -115697,7 +115752,7 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 400,
+        "votes": 616,
         "homeProb": 86,
         "awayProb": 14,
         "url": "https://www.sofascore.com/basketball/match/16989091",
@@ -116708,11 +116763,16 @@
         "homeCup": [
           "W"
         ],
-        "awayCup": [],
+        "awayCup": [
+          "L",
+          "W"
+        ],
         "homeCupCompetitions": [
           "German Cup"
         ],
-        "awayCupCompetitions": [],
+        "awayCupCompetitions": [
+          "EuroLeague Super Cup"
+        ],
         "homeCompetitions": [
           "BBL",
           "Euroleague",
@@ -116734,9 +116794,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 5599,
-        "homeProb": 18,
-        "awayProb": 82,
+        "votes": 8950,
+        "homeProb": 19,
+        "awayProb": 81,
         "url": "https://www.sofascore.com/basketball/match/16670652",
         "orientation": "direct",
         "unavailable": false,
@@ -116792,7 +116852,15 @@
         "skip_reason": null
       },
       "sidesReversed": false,
-      "oddsOrientationUnknown": false
+      "oddsOrientationUnknown": false,
+      "aiDecision": {
+        "source": "gemini-decision-1",
+        "approveProb": 0.084,
+        "action": "SKIP_TRAP",
+        "trapRisk": "high",
+        "editorialScore": 0.28,
+        "confidence": 0.94
+      }
     },
     {
       "homeTeam": "Clemson",
@@ -120492,7 +120560,7 @@
       "earlySeason": false,
       "seasonFormConflict": false,
       "staleModel": false,
-      "marketGapPp": null,
+      "marketGapPp": 5.1,
       "predictionGradeRaw": null,
       "sofascore": {
         "found": null,
@@ -120505,11 +120573,11 @@
         "skipReason": null
       },
       "odds": {
-        "home": null,
+        "home": 1.16,
         "draw": null,
-        "away": null,
-        "source": null,
-        "bookmaker": null,
+        "away": 5.25,
+        "source": "pinnacle",
+        "bookmaker": "Pinnacle",
         "note": "brak_kursow|sofascore_zle_dopasowanie",
         "forebet": {
           "home": null,
@@ -120526,13 +120594,14 @@
       "scoring": {
         "pick": "1",
         "prob": 55.9,
-        "ev": null,
-        "edge": null,
+        "ev": -0.174,
+        "edge": -15.0,
         "sources": 3,
         "components": {
           "forebet": 0.59,
           "h2h": 0.6,
-          "form": 0.45
+          "form": 0.45,
+          "odds": 0.862
         }
       },
       "predictionGrade": "D",
@@ -122111,7 +122180,7 @@
       "earlySeason": false,
       "seasonFormConflict": false,
       "staleModel": false,
-      "marketGapPp": null,
+      "marketGapPp": 4.1,
       "predictionGradeRaw": null,
       "sofascore": {
         "found": null,
@@ -122124,11 +122193,11 @@
         "skipReason": null
       },
       "odds": {
-        "home": null,
+        "home": 1.18,
         "draw": null,
-        "away": null,
-        "source": null,
-        "bookmaker": null,
+        "away": 5.0,
+        "source": "pinnacle",
+        "bookmaker": "Pinnacle",
         "note": "brak_kursow|sofascore_bez_kursow",
         "forebet": {
           "home": null,
@@ -122145,12 +122214,13 @@
       "scoring": {
         "pick": "1",
         "prob": 53.9,
-        "ev": null,
-        "edge": null,
+        "ev": -0.114,
+        "edge": -9.6,
         "sources": 2,
         "components": {
           "forebet": 0.56,
-          "form": 0.5
+          "form": 0.5,
+          "odds": 0.847
         }
       },
       "predictionGrade": "F",
@@ -126584,7 +126654,7 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 87,
+        "votes": 200,
         "homeProb": 82,
         "awayProb": 18,
         "url": "https://www.sofascore.com/basketball/match/16607042",
@@ -127622,7 +127692,7 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 5058,
+        "votes": 8148,
         "homeProb": 22,
         "awayProb": 78,
         "url": "https://www.sofascore.com/basketball/match/16670660",
@@ -129558,9 +129628,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 910,
-        "homeProb": 60,
-        "awayProb": 40,
+        "votes": 1477,
+        "homeProb": 59,
+        "awayProb": 41,
         "url": "https://www.sofascore.com/basketball/match/16561749",
         "orientation": "direct",
         "unavailable": false,
@@ -134545,9 +134615,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 1120,
-        "homeProb": 69,
-        "awayProb": 31,
+        "votes": 1837,
+        "homeProb": 68,
+        "awayProb": 32,
         "url": "https://www.sofascore.com/basketball/match/16561760",
         "orientation": "direct",
         "unavailable": false,
@@ -135638,7 +135708,9 @@
       "qualifies": true,
       "channelQualifies": false,
       "emailQualifies": true,
-      "skipReasons": [],
+      "skipReasons": [
+        "kurs_ponizej_progu"
+      ],
       "forebet": {
         "prediction": "1",
         "probability": 69.0,
@@ -137433,9 +137505,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 65,
-        "homeProb": 94,
-        "awayProb": 6,
+        "votes": 96,
+        "homeProb": 92,
+        "awayProb": 8,
         "url": "https://www.sofascore.com/basketball/match/17460964",
         "orientation": "direct",
         "unavailable": false,
@@ -142121,11 +142193,11 @@
         "skipReason": null
       },
       "odds": {
-        "home": null,
+        "home": 1.0,
         "draw": null,
-        "away": null,
-        "source": null,
-        "bookmaker": null,
+        "away": 23.0,
+        "source": "pinnacle",
+        "bookmaker": "Pinnacle",
         "note": "brak_kursow|sofascore_bez_kursow",
         "forebet": {
           "home": null,
@@ -142142,8 +142214,8 @@
       "scoring": {
         "pick": "1",
         "prob": 65.4,
-        "ev": null,
-        "edge": null,
+        "ev": -0.346,
+        "edge": 65.4,
         "sources": 2,
         "components": {
           "forebet": 0.63,
@@ -142973,9 +143045,9 @@
       "source": "pickly_engine",
       "matchUrl": "https://www.livesport.com/pl/mecz/bqijjPCO/",
       "forebetUrl": null,
-      "qualifies": false,
+      "qualifies": true,
       "channelQualifies": false,
-      "emailQualifies": false,
+      "emailQualifies": true,
       "skipReasons": [
         "brak_kursow"
       ],
@@ -143778,24 +143850,24 @@
       "earlySeason": false,
       "seasonFormConflict": false,
       "staleModel": false,
-      "marketGapPp": null,
+      "marketGapPp": 2.8,
       "predictionGradeRaw": null,
       "sofascore": {
-        "found": null,
+        "found": false,
         "votes": null,
         "homeProb": null,
         "awayProb": null,
-        "url": null,
-        "orientation": null,
-        "unavailable": null,
-        "skipReason": null
+        "url": "https://www.sofascore.com/basketball/match/17100433",
+        "orientation": "mismatch",
+        "unavailable": false,
+        "skipReason": "zly_mecz"
       },
       "odds": {
-        "home": null,
+        "home": 1.8,
         "draw": null,
-        "away": null,
-        "source": null,
-        "bookmaker": null,
+        "away": 2.05,
+        "source": "pinnacle",
+        "bookmaker": "Pinnacle",
         "note": "brak_kursow|sofascore_zle_dopasowanie",
         "forebet": {
           "home": null,
@@ -143812,12 +143884,13 @@
       "scoring": {
         "pick": "1",
         "prob": 62.2,
-        "ev": null,
-        "edge": null,
+        "ev": 0.001,
+        "edge": 0.1,
         "sources": 2,
         "components": {
           "forebet": 0.66,
-          "form": 0.55
+          "form": 0.55,
+          "odds": 0.556
         }
       },
       "predictionGrade": "D",
@@ -147451,9 +147524,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 87,
-        "homeProb": 26,
-        "awayProb": 74,
+        "votes": 200,
+        "homeProb": 23,
+        "awayProb": 77,
         "url": "https://www.sofascore.com/basketball/match/16759146",
         "orientation": "direct",
         "unavailable": false,
@@ -157572,9 +157645,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 72,
-        "homeProb": 31,
-        "awayProb": 69,
+        "votes": 180,
+        "homeProb": 35,
+        "awayProb": 65,
         "url": "https://www.sofascore.com/basketball/match/17460974",
         "orientation": "direct",
         "unavailable": false,
@@ -158484,7 +158557,7 @@
       "earlySeason": false,
       "seasonFormConflict": false,
       "staleModel": false,
-      "marketGapPp": null,
+      "marketGapPp": 0.7,
       "predictionGradeRaw": null,
       "sofascore": {
         "found": null,
@@ -158497,11 +158570,11 @@
         "skipReason": null
       },
       "odds": {
-        "home": null,
+        "home": 4.6,
         "draw": null,
-        "away": null,
-        "source": null,
-        "bookmaker": null,
+        "away": 1.2,
+        "source": "pinnacle",
+        "bookmaker": "Pinnacle",
         "note": "brak_kursow|sofascore_zle_dopasowanie",
         "forebet": {
           "home": null,
@@ -158518,13 +158591,14 @@
       "scoring": {
         "pick": "2",
         "prob": 62.0,
-        "ev": null,
-        "edge": null,
+        "ev": -0.088,
+        "edge": -7.3,
         "sources": 3,
         "components": {
           "forebet": 0.52,
           "h2h": 0.667,
-          "form": 0.75
+          "form": 0.75,
+          "odds": 0.833
         }
       },
       "predictionGrade": "F",
@@ -164126,9 +164200,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 65,
-        "homeProb": 89,
-        "awayProb": 11,
+        "votes": 142,
+        "homeProb": 91,
+        "awayProb": 9,
         "url": "https://www.sofascore.com/basketball/match/17460976",
         "orientation": "direct",
         "unavailable": false,
@@ -164183,7 +164257,15 @@
         "skip_reason": null
       },
       "sidesReversed": false,
-      "oddsOrientationUnknown": false
+      "oddsOrientationUnknown": false,
+      "aiDecision": {
+        "source": "gemini-decision-1",
+        "approveProb": 0.372,
+        "action": "PUBLISH_STANDARD",
+        "trapRisk": "medium",
+        "editorialScore": 0.163,
+        "confidence": 0.489
+      }
     },
     {
       "homeTeam": "Loyola Marymount",
@@ -165051,9 +165133,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 52,
-        "homeProb": 40,
-        "awayProb": 60,
+        "votes": 121,
+        "homeProb": 30,
+        "awayProb": 70,
         "url": "https://www.sofascore.com/basketball/match/17460979",
         "orientation": "direct",
         "unavailable": false,
@@ -165132,7 +165214,9 @@
       "qualifies": true,
       "channelQualifies": true,
       "emailQualifies": true,
-      "skipReasons": [],
+      "skipReasons": [
+        "kurs_faworyta_1.97>1.89"
+      ],
       "forebet": {
         "prediction": "1",
         "probability": 66.0,
@@ -166039,9 +166123,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 64,
-        "homeProb": 91,
-        "awayProb": 9,
+        "votes": 138,
+        "homeProb": 83,
+        "awayProb": 17,
         "url": "https://www.sofascore.com/basketball/match/16800783",
         "orientation": "direct",
         "unavailable": false,
@@ -167034,7 +167118,9 @@
       "qualifies": true,
       "channelQualifies": true,
       "emailQualifies": true,
-      "skipReasons": [],
+      "skipReasons": [
+        "kurs_ponizej_progu"
+      ],
       "forebet": {
         "prediction": "1",
         "probability": 69.0,
@@ -170735,9 +170821,9 @@
       "source": "pickly_engine",
       "matchUrl": "https://www.livesport.com/pl/mecz/2Dcsxl0k/",
       "forebetUrl": null,
-      "qualifies": false,
+      "qualifies": true,
       "channelQualifies": false,
-      "emailQualifies": false,
+      "emailQualifies": true,
       "skipReasons": [
         "brak_kursow"
       ],
@@ -171587,24 +171673,24 @@
       "earlySeason": false,
       "seasonFormConflict": false,
       "staleModel": false,
-      "marketGapPp": null,
+      "marketGapPp": -2.2,
       "predictionGradeRaw": null,
       "sofascore": {
-        "found": null,
+        "found": false,
         "votes": null,
         "homeProb": null,
         "awayProb": null,
-        "url": null,
-        "orientation": null,
-        "unavailable": null,
-        "skipReason": null
+        "url": "https://www.sofascore.com/basketball/match/16748359",
+        "orientation": "mismatch",
+        "unavailable": false,
+        "skipReason": "zly_mecz"
       },
       "odds": {
-        "home": null,
+        "home": 2.05,
         "draw": null,
-        "away": null,
-        "source": null,
-        "bookmaker": null,
+        "away": 1.8,
+        "source": "pinnacle",
+        "bookmaker": "Pinnacle",
         "note": "brak_kursow|sofascore_zle_dopasowanie",
         "forebet": {
           "home": null,
@@ -171621,12 +171707,13 @@
       "scoring": {
         "pick": "1",
         "prob": 51.8,
-        "ev": null,
-        "edge": null,
+        "ev": -0.021,
+        "edge": -1.2,
         "sources": 2,
         "components": {
           "forebet": 0.58,
-          "form": 0.4
+          "form": 0.4,
+          "odds": 0.556
         }
       },
       "predictionGrade": "F",
@@ -171659,9 +171746,9 @@
       "source": "pickly_engine",
       "matchUrl": "https://www.livesport.com/pl/mecz/W4XC5IfB/",
       "forebetUrl": null,
-      "qualifies": false,
+      "qualifies": true,
       "channelQualifies": false,
-      "emailQualifies": false,
+      "emailQualifies": true,
       "skipReasons": [
         "brak_kursow"
       ],
@@ -172511,24 +172598,24 @@
       "earlySeason": false,
       "seasonFormConflict": false,
       "staleModel": false,
-      "marketGapPp": null,
+      "marketGapPp": 5.7,
       "predictionGradeRaw": null,
       "sofascore": {
-        "found": null,
+        "found": false,
         "votes": null,
         "homeProb": null,
         "awayProb": null,
-        "url": null,
-        "orientation": null,
-        "unavailable": null,
-        "skipReason": null
+        "url": "https://www.sofascore.com/basketball/match/17126813",
+        "orientation": "mismatch",
+        "unavailable": false,
+        "skipReason": "zly_mecz"
       },
       "odds": {
-        "home": null,
+        "home": 2.25,
         "draw": null,
-        "away": null,
-        "source": null,
-        "bookmaker": null,
+        "away": 1.68,
+        "source": "pinnacle",
+        "bookmaker": "Pinnacle",
         "note": "brak_kursow|sofascore_zle_dopasowanie",
         "forebet": {
           "home": null,
@@ -172545,13 +172632,14 @@
       "scoring": {
         "pick": "2",
         "prob": 45.4,
-        "ev": null,
-        "edge": null,
+        "ev": -0.178,
+        "edge": -10.6,
         "sources": 3,
         "components": {
           "forebet": 0.59,
           "h2h": 0.0,
-          "form": 0.75
+          "form": 0.75,
+          "odds": 0.595
         }
       },
       "predictionGrade": "F",
@@ -174321,7 +174409,7 @@
       "earlySeason": false,
       "seasonFormConflict": false,
       "staleModel": false,
-      "marketGapPp": null,
+      "marketGapPp": 1.6,
       "predictionGradeRaw": null,
       "sofascore": {
         "found": null,
@@ -174334,11 +174422,11 @@
         "skipReason": null
       },
       "odds": {
-        "home": 1.0,
+        "home": 1.01,
         "draw": null,
-        "away": 14.0,
-        "source": "livesport",
-        "bookmaker": "William Hill",
+        "away": 17.0,
+        "source": "pinnacle",
+        "bookmaker": "Pinnacle",
         "note": null,
         "forebet": {
           "home": null,
@@ -174360,7 +174448,8 @@
         "sources": 2,
         "components": {
           "forebet": 0.8,
-          "form": 0.8
+          "form": 0.8,
+          "odds": 0.99
         }
       },
       "predictionGrade": "D",
@@ -175223,7 +175312,7 @@
       "earlySeason": false,
       "seasonFormConflict": false,
       "staleModel": false,
-      "marketGapPp": null,
+      "marketGapPp": 0.9,
       "predictionGradeRaw": null,
       "sofascore": {
         "found": null,
@@ -175236,11 +175325,11 @@
         "skipReason": null
       },
       "odds": {
-        "home": 1.0,
+        "home": 1.01,
         "draw": null,
-        "away": 14.0,
-        "source": "livesport",
-        "bookmaker": "William Hill",
+        "away": 16.0,
+        "source": "pinnacle",
+        "bookmaker": "Pinnacle",
         "note": null,
         "forebet": {
           "home": null,
@@ -175262,7 +175351,8 @@
         "sources": 2,
         "components": {
           "forebet": 0.81,
-          "form": 0.8
+          "form": 0.8,
+          "odds": 0.99
         }
       },
       "predictionGrade": "D",
@@ -176203,9 +176293,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 99,
-        "homeProb": 87,
-        "awayProb": 13,
+        "votes": 236,
+        "homeProb": 83,
+        "awayProb": 17,
         "url": "https://www.sofascore.com/basketball/match/17460984",
         "orientation": "direct",
         "unavailable": false,
