@@ -157645,9 +157645,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 180,
-        "homeProb": 35,
-        "awayProb": 65,
+        "votes": 432,
+        "homeProb": 38,
+        "awayProb": 62,
         "url": "https://www.sofascore.com/basketball/match/17460974",
         "orientation": "direct",
         "unavailable": false,
@@ -157667,10 +157667,11 @@
         }
       },
       "ai": {
-        "prediction": null,
-        "confidence": null,
-        "recommendation": null,
-        "reasoning": null
+        "prediction": "Portland is projected to defeat Long Beach State on the road, supported by statistical models and a dominant historical head-to-head edge. The visitors hold a clear advantage despite playing away from home.",
+        "confidence": 70,
+        "recommendation": "MEDIUM",
+        "reasoning": "The head-to-head history heavily favors Portland, who has won the last 3 meetings against Long Beach State, resulting in a 0% home H2H win rate for LBSU. Quantitative models, including the PicklyPro Engine (gaussian_margin), give Portland a 64.0% probability of an away win with a substantial 28 percentage-point gap. Bookmaker odds align with this projection, pricing Portland at 1.424 (implying roughly 70% win probability), which matches our fair odds calculation of 1.56. Both teams exhibit inconsistent overall form (each going 4-6 in their last 10 games), but Portland's away record (6-0-8 season) slightly outperforms Long Beach State's home struggles (4-0-7 season). Overall risk remains moderate due to both teams' fluctuating recent performances, but the compounding statistical indicators point securely toward the away side.",
+        "provider": "gemini:gemini-3.5-flash-lite"
       },
       "scoring": {
         "pick": "1",
@@ -157702,7 +157703,15 @@
         "skip_reason": null
       },
       "sidesReversed": false,
-      "oddsOrientationUnknown": false
+      "oddsOrientationUnknown": false,
+      "aiDecision": {
+        "source": "gemini-decision-1",
+        "approveProb": 0.091,
+        "action": "SKIP_TRAP",
+        "trapRisk": "high",
+        "editorialScore": 0.093,
+        "confidence": 0.946
+      }
     },
     {
       "homeTeam": "Nevada W",
@@ -159435,7 +159444,7 @@
       "earlySeason": false,
       "seasonFormConflict": false,
       "staleModel": false,
-      "marketGapPp": null,
+      "marketGapPp": 5.6,
       "predictionGradeRaw": null,
       "sofascore": {
         "found": null,
@@ -159448,11 +159457,11 @@
         "skipReason": null
       },
       "odds": {
-        "home": null,
+        "home": 1.07,
         "draw": null,
-        "away": null,
-        "source": null,
-        "bookmaker": null,
+        "away": 9.0,
+        "source": "pinnacle",
+        "bookmaker": "Pinnacle",
         "note": "brak_kursow|sofascore_zle_dopasowanie",
         "forebet": {
           "home": null,
@@ -159469,12 +159478,13 @@
       "scoring": {
         "pick": "1",
         "prob": 66.8,
-        "ev": null,
-        "edge": null,
+        "ev": -0.107,
+        "edge": -10.0,
         "sources": 2,
         "components": {
           "forebet": 0.73,
-          "form": 0.55
+          "form": 0.55,
+          "odds": 0.935
         }
       },
       "predictionGrade": "D",
@@ -163382,7 +163392,9 @@
       "qualifies": true,
       "channelQualifies": true,
       "emailQualifies": true,
-      "skipReasons": [],
+      "skipReasons": [
+        "kurs_ponizej_progu"
+      ],
       "forebet": {
         "prediction": "1",
         "probability": 72.0,
@@ -165133,9 +165145,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 121,
-        "homeProb": 30,
-        "awayProb": 70,
+        "votes": 299,
+        "homeProb": 24,
+        "awayProb": 76,
         "url": "https://www.sofascore.com/basketball/match/17460979",
         "orientation": "direct",
         "unavailable": false,
@@ -165155,10 +165167,11 @@
         }
       },
       "ai": {
-        "prediction": null,
-        "confidence": null,
-        "recommendation": null,
-        "reasoning": null
+        "prediction": "Wyoming enters this matchup as the superior team with a significantly higher Elo rating and a dominant 10-3 away record, making them heavy favorites to secure the win. The statistical gap between the two programs is substantial, supported by both the PicklyPro model and current market pricing.",
+        "confidence": 82,
+        "recommendation": "HIGH",
+        "reasoning": "Wyoming holds a clear advantage in overall form, winning 8 of their last 10 games compared to Loyola Marymount’s inconsistent 4-6 stretch. The Elo rating differential of 162.1 (1625.1 vs 1463.0) highlights a significant talent and performance gap that favors the visitors. While Loyola Marymount is at home, their venue-specific form is poor, having lost 6 of their last 10 home games, whereas Wyoming has maintained a respectable 10-3 record on the road this season. The bookmaker odds of 1.424 align with the PicklyPro model’s 68% win probability, suggesting the market has accurately priced the disparity. Given the 36 percentage point gap in the model's projection, the risk of an upset is statistically low.",
+        "provider": "gemini:gemini-3.1-flash-lite"
       },
       "scoring": {
         "pick": "2",
@@ -166123,9 +166136,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 138,
-        "homeProb": 83,
-        "awayProb": 17,
+        "votes": 333,
+        "homeProb": 75,
+        "awayProb": 25,
         "url": "https://www.sofascore.com/basketball/match/16800783",
         "orientation": "direct",
         "unavailable": false,
@@ -166145,10 +166158,11 @@
         }
       },
       "ai": {
-        "prediction": null,
-        "confidence": null,
-        "recommendation": null,
-        "reasoning": null
+        "prediction": "Wofford (Home) vs. Western Carolina (Away)\nBasketball (NCAA)\n\n        *   H2H (Last 10): Wofford 7, Western Carolina 3. Wofford has a 70% H2H win rate.\n        *   Wofford Recent Form: W-W-L-L-L-L-W-W",
+        "confidence": 50,
+        "recommendation": "MEDIUM",
+        "reasoning": "Wofford (Home) vs. Western Carolina (Away)\nBasketball (NCAA)\n\n        *   H2H (Last 10): Wofford 7, Western Carolina 3. Wofford has a 70% H2H win rate.\n        *   Wofford Recent Form: W-W-L-L-L-L-W-W-W-L (Inconsistent, recent 3 wins followed by a loss).\n        *   Western Carolina Recent Form: L-L-W-W-W-L-W-L-L-L (Inconsistent, recent 3 losses).\n        *   Wofford Home Form: W-L-W-W-W-W-L-L-L-W (Generally strong at home).\n        *   Western Carolina Away Form: L-L-L-L-L-W-L-L-W-W (Very poor away form, mostly losses).\n        *   Forebet Prediction: 56.0% Away win.\n        *   Bookmaker Odds: Wofford (2.45), Western Carolina (1.585).\n        *   PicklyPro Engine: 56.0% Away win (gap 12pp), Fair Odds: Home 2.27, Away 1.79.\n        *   Elo: Wofford 1487.6, Western Carolina 1550.5.\n        *   Fan Vote: 75% Wofford, 25% Western Carolina.\n        *   O/U: Under 160.5.\n\n    *   *H2H:* Wofford dominates historically (70%).\n    *   *Form:* Wofford is slightly better recently (W-W-L-L-L-L-W-W-W-L) compared to Western Carolina (L-L-W-W-W-L-W-L-L-L).\n    *   *Venue:* This is the biggest contradiction. Wofford is decent at home, but Western Carolina is *terrible* away (L-L-L-L-L-W-L-L-W-W).\n    *   *Odds/Models:* The bookmakers and the Forebet/PicklyPro models favor Western Carolina (Away).\n        *   Bookie: 1.585 (implies ~63% probability).\n        *   Forebet/PicklyPro: 56% Away win.\n        *   Elo: Western Carolina (1550.5) > Wofford (1487.6).\n    *   *Fan Vote:* Heavily favors Wofford (75%).\n\n    *   The models (Forebet, PicklyPro) and Elo ratings strongly favor Western Carolina.\n    *   However, Western Carolina's away form is abysmal (mostly losses).\n    *   Wofford has the H2H advantage (7/10).\n    *   The odds (1.585 for Western Carolina) suggest they are the favorites, but the discrepancy between the models (56%) and the bookie (6",
+        "provider": "gemini:gemma-4-26b-a4b-it"
       },
       "scoring": {
         "pick": "1",
@@ -167989,9 +168003,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 49,
-        "homeProb": 92,
-        "awayProb": 8,
+        "votes": 304,
+        "homeProb": 88,
+        "awayProb": 12,
         "url": "https://www.sofascore.com/basketball/match/17460977",
         "orientation": "direct",
         "unavailable": false,
@@ -168011,10 +168025,11 @@
         }
       },
       "ai": {
-        "prediction": null,
-        "confidence": null,
-        "recommendation": null,
-        "reasoning": null
+        "prediction": "Drexel is heavily favored to defeat Norfolk State at home, backed by a strong home-court advantage and a glaring road-form crisis for the visitors. Statistical models give the home side a 74.0% win probability with an expected total staying Under 160.5 points.",
+        "confidence": 82,
+        "recommendation": "HIGH",
+        "reasoning": "Head-to-head history is evenly split at 1-1 over their last 2 meetings, but broader context heavily favors Drexel. Drexel boasts a solid 7-3 home-court trend in their last 10 games at the venue and a season home record of 6-6, whereas Norfolk State is enduring a disastrous 0-10 away skid and an overall 5-11 away/neutral stretch. Bookmaker odds price Drexel at 1.35 (implied probability of roughly 74%), which aligns perfectly with the PicklyPro gaussian_margin model predicting a 74.0% home win probability and a fair away price of 3.85. With both teams reporting zero key missing players, the talent and venue disparity make this a low-volatility matchup for the home side. Overall risk is minimal given Norfolk State's inability to secure wins on the road this season.",
+        "provider": "gemini:gemini-3.5-flash-lite"
       },
       "scoring": {
         "pick": "1",
@@ -170774,10 +170789,11 @@
         }
       },
       "ai": {
-        "prediction": null,
-        "confidence": null,
-        "recommendation": null,
-        "reasoning": null
+        "prediction": "Penn is heavily favored to secure a home victory, backed by stellar home form and a 70.0% model probability. American University's inconsistent away performances will likely struggle against Penn's momentum.",
+        "confidence": 78,
+        "recommendation": "HIGH",
+        "reasoning": "Penn enters this matchup with an impressive 8-2 record in their last 10 overall games and an even stronger 9-1 run at home. American University has struggled on the road with a sub-par 4-6 away record in their recent stretch. The bookmaker odds price Penn at 1.45 (implied probability ~68.9%), closely aligning with the PicklyPro gaussian margin model projection of 70.0% home win probability and a fair odds estimate of 1.43. Although American University won the lone head-to-head meeting, Penn's dominance in venue-specific metrics heavily shifts the projection. Overall risk is moderate, as single-game H2H history is minimal, but the massive home/away performance gap heavily mitigates this concern.",
+        "provider": "gemini:gemini-3.5-flash-lite"
       },
       "scoring": {
         "pick": "1",
@@ -171699,10 +171715,11 @@
         }
       },
       "ai": {
-        "prediction": null,
-        "confidence": null,
-        "recommendation": null,
-        "reasoning": null
+        "prediction": "Southern Indiana W is favored by the advanced predictive models to edge out Arkansas State W on the road. The matchup is expected to stay under the 160.5 total points line.",
+        "confidence": 55,
+        "recommendation": "LOW",
+        "reasoning": "With no prior head-to-head meetings on record, this matchup relies heavily on power ratings and current form dynamics. Southern Indiana holds a slight Elo advantage at 1490.3 compared to Arkansas State's 1456.3, aligning with the Forebet model giving them a 51.0% win probability. While Arkansas State boasts a solid 7-4 home record overall in recent stretches, their erratic recent form (W-W-L-L-L-L-W-L-W-L) creates vulnerability. Bookmakers currently price Southern Indiana at 1.8, reflecting an implied probability of roughly 55.6% that sits slightly ahead of the model's 51.0% fair odds estimate (1.96). Overall, this is a tightly contested game with narrow margins, making risk management crucial given Southern Indiana's shaky 7-7 away record this season.",
+        "provider": "gemini:gemini-3.5-flash-lite"
       },
       "scoring": {
         "pick": "1",
@@ -172624,10 +172641,11 @@
         }
       },
       "ai": {
-        "prediction": null,
-        "confidence": null,
-        "recommendation": null,
-        "reasoning": null
+        "prediction": "Butler W is favored to secure an away victory due to their flawless recent winning streak and strong quantitative model backing, despite Creighton's historical dominance in the head-to-head matchup.",
+        "confidence": 69,
+        "recommendation": "MEDIUM",
+        "reasoning": "Head-to-head data heavily favors Creighton Bluejays W, who have won the last 4 meetings with a 100% home H2H win rate. However, Butler W enters this matchup on a phenomenal 10-game winning streak (W-W-W-W-W-W-W-W-W-W) contrasting sharply with Creighton's inconsistent 5-5 recent form. The advanced model (pickly_v2 gaussian_margin) strongly backs the visitors with a 69.0% probability for an away win, supported by bookmaker odds offering 1.53 for Butler. Elo ratings reflect a tight contest with home at 1633.4 and away at 1663.4, highlighting Butler's slight edge. Overall risk is moderate because Butler must overcome historical precedent at this specific venue against a capable Creighton squad.",
+        "provider": "gemini:gemini-3.5-flash-lite"
       },
       "scoring": {
         "pick": "2",
@@ -176293,9 +176311,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 236,
-        "homeProb": 83,
-        "awayProb": 17,
+        "votes": 545,
+        "homeProb": 84,
+        "awayProb": 16,
         "url": "https://www.sofascore.com/basketball/match/17460984",
         "orientation": "direct",
         "unavailable": false,
@@ -176315,10 +176333,11 @@
         }
       },
       "ai": {
-        "prediction": null,
-        "confidence": null,
-        "recommendation": null,
-        "reasoning": null
+        "prediction": "Villanova (Home) vs. Providence (Away)\nBasketball (NCAA)\n\n        *   H2H: Villanova 7 wins, Providence 3 wins (Villanova 70% win rate).\n        *   Recent Form (Overall): Villanova (L-W-W-W-L-W-W-L-W",
+        "confidence": 50,
+        "recommendation": "MEDIUM",
+        "reasoning": "Villanova (Home) vs. Providence (Away)\nBasketball (NCAA)\n\n        *   H2H: Villanova 7 wins, Providence 3 wins (Villanova 70% win rate).\n        *   Recent Form (Overall): Villanova (L-W-W-W-L-W-W-L-W-W) - strong; Providence (L-W-W-L-W-L-L-W-W-W) - inconsistent.\n        *   Venue Form: Villanova at Home (W-W-W-W-W-W-L-L-L-W) - generally strong; Providence Away (L-L-L-L-L-W-L-W-W-L) - very poor.\n        *   Forebet Prediction: 54% Home win.\n        *   Bookmaker Odds: Villanova 1.87, Providence 1.99.\n        *   PicklyPro Engine: 54% Home win (gap 8pp), Fair Odds: Home 1.85, Away 2.17.\n        *   Elo: Villanova 1571.2, Providence 1554.9.\n        *   Fan Vote: 84% Villanova.\n        *   O/U: Under 160.5.\n\n    *   *H2H:* Villanova has a clear historical advantage (70%).\n    *   *Form:* Villanova is more consistent. Providence has had stretches of losses.\n    *   *Venue:* This is the biggest differentiator. Villanova is strong at home, while Providence has a terrible away record (L-L-L-L-L-W-L-W-W-L).\n    *   *Odds/Value:* Bookmaker odds for Villanova (1.87) are very close to the fair odds (1.85) provided by the engine, suggesting little value but a correct favorite. Providence at 1.99 is slightly higher than the fair odds (2.17), meaning the market might be slightly undervaluing Providence or the engine sees more value in the away side than the bookies do, *but* the engine still predicts a 54% home win.\n    *   *Elo:* Villanova (1571.2) > Providence (1554.9).\n    *   *Fan Sentiment:* Heavily favors Villanova (84%).\n\n    *   Villanova is the favorite based on H2H, Elo, and especially the massive disparity in home/away performance.\n    *   Providence's away form is a major red flag.\n    *   The margin is relatively thin (54% prediction), suggesting a competitive game, but the direction is clearly towards the home team.\n\n    *   PICK: 1 (Villanova win)\n    *   PREDICTION: Villanova is expected to leverage their significant home-court advantage and superior historical H2H record to secure a victory. While the odds are tight, Providence's poor away form makes them a risky underdog.\n    *   CONFIDENCE: 65 (The 54% prediction and close odds prevent a high confidence score, despite the away form disparity).",
+        "provider": "gemini:gemma-4-26b-a4b-it"
       },
       "scoring": {
         "pick": "1",
