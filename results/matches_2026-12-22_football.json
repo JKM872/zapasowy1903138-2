@@ -574,42 +574,51 @@
         "away": 1.6,
         "bookmaker": "Pinnacle"
       },
-      "forebet": null,
+      "forebet": {
+        "prediction": "1",
+        "probability": 41.0,
+        "exactScore": "1-1",
+        "overUnder": "Over 2.5",
+        "btts": "Yes",
+        "homeProb": 41,
+        "drawProb": 22,
+        "awayProb": 37
+      },
       "sofascore": {
         "home": 14,
         "draw": 12,
-        "away": 75,
-        "votes": 12659
+        "away": 74,
+        "votes": 14075
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
       "focusTeam": "away",
       "scoring": {
         "pick": "1",
-        "prob": 33.4,
-        "ev": 0.437,
-        "edge": 10.2,
-        "kelly": 3.3,
-        "confidence": 30.0,
-        "dataQuality": 0.73
+        "prob": 33.8,
+        "ev": 0.453,
+        "edge": 10.5,
+        "kelly": 3.4,
+        "confidence": 33.0,
+        "dataQuality": 0.91
       },
       "tennis": null,
       "baseball": null,
       "confidence": 0,
       "value_bet": true,
       "dataQuality": {
-        "sources_available": 3,
-        "quality_score": 0.85,
+        "sources_available": 4,
+        "quality_score": 1.0,
         "h2h_available": true,
         "h2h_neutral": false,
-        "forebet_available": false,
+        "forebet_available": true,
         "sofascore_available": true,
         "gemini_available": true,
         "odds_available": true,
         "form_available": true,
         "h2h_count": 5,
-        "consensus_strength": "none",
-        "market_model_gap": 10.144,
+        "consensus_strength": "weak",
+        "market_model_gap": 10.544,
         "skip_reason": null
       },
       "availability": {
@@ -628,18 +637,18 @@
       },
       "explanation": {
         "primary_factors": [
-          "Positive expected value: 0.44"
+          "Positive expected value: 0.45"
         ],
         "risk_factors": [
           "Fatigue risk: high",
           "Sources disagree on prediction"
         ],
-        "data_quality_note": "3/4 sources available (quality: 85%)",
+        "data_quality_note": "4/4 sources available (quality: 100%)",
         "availability_note": "",
-        "expected_edge": 10.2,
-        "consensus_note": "none (0 sources agree)"
+        "expected_edge": 10.5,
+        "consensus_note": "weak (1 sources agree)"
       },
-      "predictionGrade": "C"
+      "predictionGrade": "B"
     },
     {
       "id": -3597808843203166540,
@@ -880,47 +889,56 @@
       "category": null,
       "nationalFriendly": false,
       "odds": {
-        "home": 1.93,
+        "home": 1.88,
         "draw": 3.3,
         "away": 3.3,
         "bookmaker": "Pinnacle"
       },
-      "forebet": null,
+      "forebet": {
+        "prediction": "1",
+        "probability": 53.0,
+        "exactScore": "2-0",
+        "overUnder": "Under 2.5",
+        "btts": "No",
+        "homeProb": 53,
+        "drawProb": 24,
+        "awayProb": 23
+      },
       "sofascore": {
         "home": 68,
-        "draw": 17,
+        "draw": 18,
         "away": 14,
-        "votes": 3651
+        "votes": 4065
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
       "focusTeam": "away",
       "scoring": {
         "pick": "1",
-        "prob": 55.3,
-        "ev": 0.067,
-        "edge": 3.5,
-        "kelly": 1.8,
-        "confidence": 55.0,
-        "dataQuality": 0.82
+        "prob": 61.2,
+        "ev": 0.151,
+        "edge": 8.0,
+        "kelly": 4.3,
+        "confidence": 63.0,
+        "dataQuality": 0.91
       },
       "tennis": null,
       "baseball": null,
       "confidence": 0,
       "value_bet": true,
       "dataQuality": {
-        "sources_available": 3,
-        "quality_score": 0.85,
+        "sources_available": 4,
+        "quality_score": 1.0,
         "h2h_available": true,
         "h2h_neutral": false,
-        "forebet_available": false,
+        "forebet_available": true,
         "sofascore_available": true,
         "gemini_available": true,
         "odds_available": true,
         "form_available": true,
         "h2h_count": 5,
-        "consensus_strength": "moderate",
-        "market_model_gap": 3.487,
+        "consensus_strength": "strong",
+        "market_model_gap": 8.009,
         "skip_reason": null
       },
       "availability": {
@@ -939,18 +957,19 @@
       },
       "explanation": {
         "primary_factors": [
-          "Source consensus: moderate (2/3)",
+          "Positive expected value: 0.15",
+          "Source consensus: strong (3/4)",
           "Form advantage confirmed"
         ],
         "risk_factors": [
           "Fatigue risk: high"
         ],
-        "data_quality_note": "3/4 sources available (quality: 85%)",
+        "data_quality_note": "4/4 sources available (quality: 100%)",
         "availability_note": "",
-        "expected_edge": 3.5,
-        "consensus_note": "moderate (2 sources agree)"
+        "expected_edge": 8.0,
+        "consensus_note": "strong (3 sources agree)"
       },
-      "predictionGrade": "C"
+      "predictionGrade": "B"
     },
     {
       "id": 1422737250883771019,
@@ -1143,11 +1162,11 @@
           "L",
           "L"
         ],
-        "awayCup": [],
+        "awayCup": null,
         "homeCupCompetitions": [
           "Premier League Cup (Anglia)"
         ],
-        "awayCupCompetitions": [],
+        "awayCupCompetitions": null,
         "homeCompetitions": [
           "Professional Development League (Anglia)",
           "Premier League Cup (Anglia)"
@@ -1182,17 +1201,26 @@
       "category": null,
       "nationalFriendly": false,
       "odds": {
-        "home": 1.68,
+        "home": 1.7,
         "draw": 4.5,
-        "away": 3.25,
+        "away": 3.2,
         "bookmaker": "Pinnacle"
       },
-      "forebet": null,
+      "forebet": {
+        "prediction": "1",
+        "probability": 46.0,
+        "exactScore": "3-3",
+        "overUnder": "Over 2.5",
+        "btts": "Yes",
+        "homeProb": 46,
+        "drawProb": 17,
+        "awayProb": 37
+      },
       "sofascore": {
         "home": 61,
         "draw": 18,
         "away": 21,
-        "votes": 695
+        "votes": 795
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
@@ -1200,29 +1228,29 @@
       "scoring": {
         "pick": "2",
         "prob": 37.4,
-        "ev": 0.215,
-        "edge": 6.6,
-        "kelly": 2.4,
-        "confidence": 35.0,
-        "dataQuality": 0.82
+        "ev": 0.196,
+        "edge": 6.1,
+        "kelly": 2.2,
+        "confidence": 36.0,
+        "dataQuality": 0.91
       },
       "tennis": null,
       "baseball": null,
       "confidence": 0,
       "value_bet": true,
       "dataQuality": {
-        "sources_available": 3,
-        "quality_score": 0.8,
+        "sources_available": 4,
+        "quality_score": 1.0,
         "h2h_available": true,
         "h2h_neutral": false,
-        "forebet_available": false,
+        "forebet_available": true,
         "sofascore_available": true,
         "gemini_available": true,
         "odds_available": true,
         "form_available": true,
         "h2h_count": 1,
-        "consensus_strength": "weak",
-        "market_model_gap": -22.124,
+        "consensus_strength": "moderate",
+        "market_model_gap": -21.424,
         "skip_reason": null
       },
       "availability": {
@@ -1241,18 +1269,18 @@
       },
       "explanation": {
         "primary_factors": [
-          "Positive expected value: 0.21"
+          "Positive expected value: 0.20",
+          "Source consensus: moderate (2/4)"
         ],
         "risk_factors": [
-          "Fatigue risk: high",
-          "Sources disagree on prediction"
+          "Fatigue risk: high"
         ],
-        "data_quality_note": "3/4 sources available (quality: 80%)",
+        "data_quality_note": "4/4 sources available (quality: 100%)",
         "availability_note": "",
-        "expected_edge": 6.6,
-        "consensus_note": "weak (1 sources agree)"
+        "expected_edge": 6.1,
+        "consensus_note": "moderate (2 sources agree)"
       },
-      "predictionGrade": "D"
+      "predictionGrade": "C"
     },
     {
       "id": -5593395540755162050,
@@ -1440,12 +1468,12 @@
           "W",
           "L"
         ],
-        "homeCup": [],
+        "homeCup": null,
         "awayCup": [
           "L",
           "L"
         ],
-        "homeCupCompetitions": [],
+        "homeCupCompetitions": null,
         "awayCupCompetitions": [
           "Premier League Cup (Anglia)"
         ],
@@ -1490,42 +1518,51 @@
         "away": 2.25,
         "bookmaker": "Pinnacle"
       },
-      "forebet": null,
+      "forebet": {
+        "prediction": "1",
+        "probability": 42.0,
+        "exactScore": "3-2",
+        "overUnder": "Over 2.5",
+        "btts": "Yes",
+        "homeProb": 42,
+        "drawProb": 20,
+        "awayProb": 38
+      },
       "sofascore": {
-        "home": 32,
-        "draw": 24,
+        "home": 31,
+        "draw": 25,
         "away": 44,
-        "votes": 493
+        "votes": 560
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
       "focusTeam": "away",
       "scoring": {
         "pick": "X",
-        "prob": 25.0,
-        "ev": -0.001,
-        "edge": -0.0,
+        "prob": 24.3,
+        "ev": -0.029,
+        "edge": -0.7,
         "kelly": 0.0,
-        "confidence": 18.0,
-        "dataQuality": 0.82
+        "confidence": 19.0,
+        "dataQuality": 0.91
       },
       "tennis": null,
       "baseball": null,
       "confidence": 0,
       "value_bet": false,
       "dataQuality": {
-        "sources_available": 3,
-        "quality_score": 0.85,
+        "sources_available": 4,
+        "quality_score": 1.0,
         "h2h_available": true,
         "h2h_neutral": false,
-        "forebet_available": false,
+        "forebet_available": true,
         "sofascore_available": true,
         "gemini_available": true,
         "odds_available": true,
         "form_available": true,
         "h2h_count": 5,
-        "consensus_strength": "none",
-        "market_model_gap": -19.444,
+        "consensus_strength": "weak",
+        "market_model_gap": -20.144,
         "skip_reason": null
       },
       "availability": {
@@ -1548,12 +1585,12 @@
           "Fatigue risk: high",
           "Sources disagree on prediction"
         ],
-        "data_quality_note": "3/4 sources available (quality: 85%)",
+        "data_quality_note": "4/4 sources available (quality: 100%)",
         "availability_note": "",
-        "expected_edge": -0.0,
-        "consensus_note": "none (0 sources agree)"
+        "expected_edge": -0.7,
+        "consensus_note": "weak (1 sources agree)"
       },
-      "predictionGrade": "D"
+      "predictionGrade": "C"
     },
     {
       "id": 7796324182016483592,
@@ -2808,8 +2845,9 @@
       "sport": "football",
       "matchUrl": "https://www.livesport.com/pl/mecz/pilka-nozna/malole-MPeIl2Lh/st-eloi-lupopo-IVLgRZlm/?mid=8tqab61k",
       "qualifies": true,
-      "channelQualifies": false,
+      "channelQualifies": true,
       "channelSkipReasons": [
+        "base_qualification_failed",
         "match_already_started"
       ],
       "channelSkipWarnings": [
@@ -4260,28 +4298,28 @@
         "winRate": 0
       },
       "homeForm": [
+        "D",
         "L",
         "L",
         "W",
-        "W",
-        "L"
+        "W"
       ],
       "awayForm": [
+        "D",
         "W",
         "L",
         "L",
-        "W",
-        "L"
+        "W"
       ],
       "homeFormHome": [
+        "D",
         "L",
-        "W",
         "W",
         "W",
         "W"
       ],
       "awayFormAway": [
-        "L",
+        "D",
         "L",
         "L",
         "L",
@@ -4292,99 +4330,94 @@
       "seasonFormConflict": false,
       "form": {
         "home": [
+          "D",
           "L",
           "L",
           "W",
-          "W",
-          "L"
+          "W"
         ],
         "away": [
+          "D",
           "W",
           "L",
           "L",
-          "W",
-          "L"
+          "W"
         ],
         "homeAtHome": [
+          "D",
           "L",
-          "W",
           "W",
           "W",
           "W"
         ],
         "awayAtAway": [
-          "L",
+          "D",
           "L",
           "L",
           "L",
           "L"
         ],
         "homeClean": [
+          "D",
           "L",
           "L",
           "W",
-          "W",
-          "L"
+          "W"
         ],
         "awayClean": [
+          "D",
           "W",
           "L",
           "L",
-          "W",
-          "L"
+          "W"
         ],
         "homeAtHomeClean": [
+          "D",
           "L",
-          "W",
           "W",
           "W",
           "W"
         ],
         "awayAtAwayClean": [
-          "L",
+          "D",
           "L",
           "L",
           "L",
           "L"
         ],
-        "homeCup": [
-          "L"
-        ],
-        "awayCup": [],
-        "homeCupCompetitions": [
-          "I.League Cup (Indonezja)"
-        ],
-        "awayCupCompetitions": [],
+        "homeCup": null,
+        "awayCup": null,
+        "homeCupCompetitions": null,
+        "awayCupCompetitions": null,
         "homeCompetitions": [
-          "Super League (Indonezja)",
-          "I.League Cup (Indonezja)"
+          "Super League (Indonezja)"
         ],
         "awayCompetitions": [
           "Super League (Indonezja)"
         ],
         "homeSeason": [
+          "D",
           "L",
           "L",
           "W",
-          "W",
-          "L"
+          "W"
         ],
         "awaySeason": [
+          "D",
           "W",
           "L",
           "L",
-          "W",
-          "L"
+          "W"
         ],
         "homeAtHomeSeason": [
+          "D",
           "L",
-          "W",
           "W",
           "W",
           "W"
         ],
         "awayAtAwaySeason": [
-          "L",
+          "D",
           "L",
           "L",
           "L",
@@ -4402,7 +4435,16 @@
         "away": 5.5,
         "bookmaker": "Pinnacle"
       },
-      "forebet": null,
+      "forebet": {
+        "prediction": "1",
+        "probability": 67.0,
+        "exactScore": "2-1",
+        "overUnder": "Over 2.5",
+        "btts": "Yes",
+        "homeProb": 67,
+        "drawProb": 17,
+        "awayProb": 16
+      },
       "sofascore": {
         "home": 74,
         "draw": 17,
@@ -4414,30 +4456,30 @@
       "focusTeam": "away",
       "scoring": {
         "pick": "1",
-        "prob": 71.0,
-        "ev": -0.006,
-        "edge": -0.4,
+        "prob": 69.0,
+        "ev": -0.033,
+        "edge": -2.4,
         "kelly": 0.0,
-        "confidence": 46.0,
-        "dataQuality": 0.82
+        "confidence": 48.0,
+        "dataQuality": 0.91
       },
       "tennis": null,
       "baseball": null,
       "confidence": 0,
       "value_bet": false,
       "dataQuality": {
-        "sources_available": 3,
-        "quality_score": 0.8,
+        "sources_available": 4,
+        "quality_score": 1.0,
         "h2h_available": true,
         "h2h_neutral": false,
-        "forebet_available": false,
+        "forebet_available": true,
         "sofascore_available": true,
         "gemini_available": true,
         "odds_available": true,
         "form_available": true,
-        "h2h_count": 2,
-        "consensus_strength": "moderate",
-        "market_model_gap": -0.429,
+        "h2h_count": 3,
+        "consensus_strength": "strong",
+        "market_model_gap": -2.429,
         "skip_reason": null
       },
       "availability": {
@@ -4456,18 +4498,17 @@
       },
       "explanation": {
         "primary_factors": [
-          "Model probability: 71%",
-          "Source consensus: moderate (2/3)"
+          "Source consensus: strong (3/4)"
         ],
         "risk_factors": [
           "Fatigue risk: high"
         ],
-        "data_quality_note": "3/4 sources available (quality: 80%)",
+        "data_quality_note": "4/4 sources available (quality: 100%)",
         "availability_note": "",
-        "expected_edge": -0.4,
-        "consensus_note": "moderate (2 sources agree)"
+        "expected_edge": -2.4,
+        "consensus_note": "strong (3 sources agree)"
       },
-      "predictionGrade": "C"
+      "predictionGrade": "B"
     },
     {
       "id": -5472601822385680679,
@@ -4479,7 +4520,7 @@
       "country": "",
       "sport": "football",
       "matchUrl": "https://www.livesport.com/pl/mecz/pilka-nozna/garudayaksa-MFnTbofC/psim-yogyakarta-0tqnseis/?mid=jw8XN7F7",
-      "qualifies": false,
+      "qualifies": true,
       "channelQualifies": false,
       "channelSkipReasons": [
         "base_qualification_failed",
@@ -4495,53 +4536,219 @@
         "total": 1,
         "winRate": 0
       },
-      "homeForm": [],
-      "awayForm": [],
-      "homeFormHome": [],
-      "awayFormAway": [],
-      "formAdvantage": false,
+      "homeForm": [
+        "W",
+        "L",
+        "W",
+        "W",
+        "L"
+      ],
+      "awayForm": [
+        "L",
+        "W",
+        "L",
+        "L",
+        "L"
+      ],
+      "homeFormHome": [
+        "W",
+        "W",
+        "W",
+        "L",
+        "W"
+      ],
+      "awayFormAway": [
+        "L",
+        "W",
+        "L",
+        "D",
+        "L"
+      ],
+      "formAdvantage": true,
       "earlySeason": false,
       "seasonFormConflict": false,
       "form": {
-        "home": [],
-        "away": [],
-        "homeAtHome": [],
-        "awayAtAway": [],
-        "homeClean": null,
-        "awayClean": null,
-        "homeAtHomeClean": null,
-        "awayAtAwayClean": null,
+        "home": [
+          "W",
+          "L",
+          "W",
+          "W",
+          "L"
+        ],
+        "away": [
+          "L",
+          "W",
+          "L",
+          "L",
+          "L"
+        ],
+        "homeAtHome": [
+          "W",
+          "W",
+          "W",
+          "L",
+          "W"
+        ],
+        "awayAtAway": [
+          "L",
+          "W",
+          "L",
+          "D",
+          "L"
+        ],
+        "homeClean": [
+          "W",
+          "L",
+          "W",
+          "W",
+          "L"
+        ],
+        "awayClean": [
+          "L",
+          "W",
+          "L",
+          "L",
+          "L"
+        ],
+        "homeAtHomeClean": [
+          "W",
+          "W",
+          "W",
+          "L",
+          "W"
+        ],
+        "awayAtAwayClean": [
+          "L",
+          "W",
+          "L",
+          "D",
+          "L"
+        ],
         "homeCup": null,
         "awayCup": null,
         "homeCupCompetitions": null,
         "awayCupCompetitions": null,
-        "homeCompetitions": null,
-        "awayCompetitions": null,
-        "homeSeason": null,
-        "awaySeason": null,
-        "homeAtHomeSeason": null,
-        "awayAtAwaySeason": null,
-        "homeSeasonMatches": null,
-        "awaySeasonMatches": null,
-        "friendliesExcluded": null
+        "homeCompetitions": [
+          "Super League (Indonezja)"
+        ],
+        "awayCompetitions": [
+          "Super League (Indonezja)"
+        ],
+        "homeSeason": [
+          "W",
+          "L",
+          "W",
+          "W",
+          "L"
+        ],
+        "awaySeason": [
+          "L",
+          "W",
+          "L",
+          "L",
+          "L"
+        ],
+        "homeAtHomeSeason": [
+          "W",
+          "W",
+          "W",
+          "L",
+          "W"
+        ],
+        "awayAtAwaySeason": [
+          "L",
+          "W",
+          "L",
+          "D",
+          "L"
+        ],
+        "homeSeasonMatches": 5,
+        "awaySeasonMatches": 5,
+        "friendliesExcluded": 0
       },
       "category": null,
       "nationalFriendly": false,
-      "odds": null,
-      "forebet": null,
-      "sofascore": null,
-      "sofascoreFound": null,
+      "odds": {
+        "home": 1.7,
+        "draw": 3.5,
+        "away": 3.9,
+        "bookmaker": "Pinnacle"
+      },
+      "forebet": {
+        "prediction": "1",
+        "probability": 60.0,
+        "exactScore": "2-0",
+        "overUnder": "Over 2.5",
+        "btts": "Yes",
+        "homeProb": 60,
+        "drawProb": 21,
+        "awayProb": 19
+      },
+      "sofascore": {
+        "home": 56,
+        "draw": 23,
+        "away": 20,
+        "votes": 4252
+      },
+      "sofascoreFound": true,
       "sofascoreSkipReason": null,
       "focusTeam": "away",
-      "scoring": null,
+      "scoring": {
+        "pick": "1",
+        "prob": 61.2,
+        "ev": 0.04,
+        "edge": 2.4,
+        "kelly": 1.4,
+        "confidence": 63.0,
+        "dataQuality": 0.91
+      },
       "tennis": null,
       "baseball": null,
       "confidence": 0,
-      "value_bet": false,
-      "dataQuality": null,
-      "availability": null,
-      "explanation": null,
-      "predictionGrade": null
+      "value_bet": true,
+      "dataQuality": {
+        "sources_available": 4,
+        "quality_score": 1.0,
+        "h2h_available": true,
+        "h2h_neutral": false,
+        "forebet_available": true,
+        "sofascore_available": true,
+        "gemini_available": true,
+        "odds_available": true,
+        "form_available": true,
+        "h2h_count": 1,
+        "consensus_strength": "strong",
+        "market_model_gap": 2.376,
+        "skip_reason": null
+      },
+      "availability": {
+        "home_days_since_last": null,
+        "away_days_since_last": null,
+        "home_matches_last_7d": 5,
+        "away_matches_last_7d": 5,
+        "home_retirement_flag": false,
+        "away_retirement_flag": false,
+        "schedule_density_home": "normal",
+        "schedule_density_away": "normal",
+        "fatigue_risk": "high",
+        "availability_impact": 0.0,
+        "home_key_absences": 0,
+        "away_key_absences": 0
+      },
+      "explanation": {
+        "primary_factors": [
+          "Source consensus: strong (3/4)",
+          "Form advantage confirmed"
+        ],
+        "risk_factors": [
+          "Fatigue risk: high"
+        ],
+        "data_quality_note": "4/4 sources available (quality: 100%)",
+        "availability_note": "",
+        "expected_edge": 2.4,
+        "consensus_note": "strong (3 sources agree)"
+      },
+      "predictionGrade": "B"
     },
     {
       "id": -8403876868025786686,
@@ -4657,10 +4864,10 @@
           "L",
           "L"
         ],
-        "homeCup": [],
-        "awayCup": [],
-        "homeCupCompetitions": [],
-        "awayCupCompetitions": [],
+        "homeCup": null,
+        "awayCup": null,
+        "homeCupCompetitions": null,
+        "awayCupCompetitions": null,
         "homeCompetitions": [
           "Super League (Indonezja)"
         ],
@@ -4702,47 +4909,56 @@
       "category": null,
       "nationalFriendly": false,
       "odds": {
-        "home": 1.9,
+        "home": 1.93,
         "draw": 3.2,
         "away": 3.4,
         "bookmaker": "Pinnacle"
       },
-      "forebet": null,
+      "forebet": {
+        "prediction": "1",
+        "probability": 47.0,
+        "exactScore": "1-1",
+        "overUnder": "Over 2.5",
+        "btts": "Yes",
+        "homeProb": 47,
+        "drawProb": 24,
+        "awayProb": 29
+      },
       "sofascore": {
         "home": 42,
-        "draw": 20,
+        "draw": 21,
         "away": 37,
-        "votes": 3998
+        "votes": 4621
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
       "focusTeam": "away",
       "scoring": {
         "pick": "2",
-        "prob": 31.0,
-        "ev": 0.056,
-        "edge": 1.6,
-        "kelly": 0.6,
+        "prob": 30.3,
+        "ev": 0.032,
+        "edge": 0.9,
+        "kelly": 0.3,
         "confidence": 30.0,
-        "dataQuality": 0.82
+        "dataQuality": 0.91
       },
       "tennis": null,
       "baseball": null,
       "confidence": 0,
       "value_bet": true,
       "dataQuality": {
-        "sources_available": 3,
-        "quality_score": 0.85,
+        "sources_available": 4,
+        "quality_score": 1.0,
         "h2h_available": true,
         "h2h_neutral": false,
-        "forebet_available": false,
+        "forebet_available": true,
         "sofascore_available": true,
         "gemini_available": true,
         "odds_available": true,
         "form_available": true,
         "h2h_count": 5,
-        "consensus_strength": "weak",
-        "market_model_gap": -21.632,
+        "consensus_strength": "moderate",
+        "market_model_gap": -21.513,
         "skip_reason": null
       },
       "availability": {
@@ -4760,17 +4976,18 @@
         "away_key_absences": 0
       },
       "explanation": {
-        "primary_factors": [],
-        "risk_factors": [
-          "Fatigue risk: high",
-          "Sources disagree on prediction"
+        "primary_factors": [
+          "Source consensus: moderate (2/4)"
         ],
-        "data_quality_note": "3/4 sources available (quality: 85%)",
+        "risk_factors": [
+          "Fatigue risk: high"
+        ],
+        "data_quality_note": "4/4 sources available (quality: 100%)",
         "availability_note": "",
-        "expected_edge": 1.6,
-        "consensus_note": "weak (1 sources agree)"
+        "expected_edge": 0.9,
+        "consensus_note": "moderate (2 sources agree)"
       },
-      "predictionGrade": "D"
+      "predictionGrade": "C"
     },
     {
       "id": -6960612999987906513,
@@ -4787,6 +5004,9 @@
       "channelSkipReasons": [
         "odds_below_threshold",
         "match_already_started"
+      ],
+      "channelSkipWarnings": [
+        "fan_vote_missing"
       ],
       "channelSkipWarnings": [
         "fan_vote_missing"
@@ -5795,9 +6015,9 @@
       "sport": "football",
       "matchUrl": "https://www.livesport.com/pl/mecz/pilka-nozna/al-samail-bJtxRa3T/oman-club-nPxbG6zt/?mid=Ope2jemJ",
       "qualifies": true,
-      "channelQualifies": false,
+      "channelQualifies": true,
       "channelSkipReasons": [
-        "fan_vote_below_threshold:64/65"
+        "base_qualification_failed"
       ],
       "channelSkipWarnings": [
         "fan_vote_missing"
@@ -6297,11 +6517,11 @@
           "W",
           "L"
         ],
-        "awayCup": [],
+        "awayCup": null,
         "homeCupCompetitions": [
           "Liga Konferencji (Europa)"
         ],
-        "awayCupCompetitions": [],
+        "awayCupCompetitions": null,
         "homeCompetitions": [
           "Liga Konferencji (Europa)",
           "Liga Portugal (Portugalia)"
@@ -6347,42 +6567,51 @@
         "away": 7.1,
         "bookmaker": "oddssafari_coupon"
       },
-      "forebet": null,
+      "forebet": {
+        "prediction": "1",
+        "probability": 61.0,
+        "exactScore": "2-0",
+        "overUnder": "Over 2.5",
+        "btts": "Yes",
+        "homeProb": 61,
+        "drawProb": 19,
+        "awayProb": 20
+      },
       "sofascore": {
         "home": 82,
         "draw": 12,
         "away": 6,
-        "votes": 20047
+        "votes": 21662
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
       "focusTeam": "away",
       "scoring": {
         "pick": "1",
-        "prob": 73.3,
-        "ev": 0.1,
-        "edge": 6.7,
+        "prob": 77.1,
+        "ev": 0.119,
+        "edge": 8.2,
         "kelly": 5.0,
-        "confidence": 65.0,
-        "dataQuality": 0.82
+        "confidence": 70.0,
+        "dataQuality": 0.91
       },
       "tennis": null,
       "baseball": null,
       "confidence": 0,
       "value_bet": true,
       "dataQuality": {
-        "sources_available": 3,
-        "quality_score": 0.85,
+        "sources_available": 4,
+        "quality_score": 1.0,
         "h2h_available": true,
         "h2h_neutral": false,
-        "forebet_available": false,
+        "forebet_available": true,
         "sofascore_available": true,
         "gemini_available": true,
         "odds_available": true,
         "form_available": true,
         "h2h_count": 5,
-        "consensus_strength": "weak",
-        "market_model_gap": 6.633,
+        "consensus_strength": "strong",
+        "market_model_gap": 10.433,
         "skip_reason": null
       },
       "availability": {
@@ -6401,19 +6630,19 @@
       },
       "explanation": {
         "primary_factors": [
-          "Model probability: 73%",
-          "Form advantage confirmed"
+          "Model probability: 77%",
+          "Positive expected value: 0.12",
+          "Source consensus: strong (3/4)"
         ],
         "risk_factors": [
-          "Fatigue risk: high",
-          "Sources disagree on prediction"
+          "Fatigue risk: high"
         ],
-        "data_quality_note": "3/4 sources available (quality: 85%)",
+        "data_quality_note": "4/4 sources available (quality: 100%)",
         "availability_note": "",
-        "expected_edge": 6.7,
-        "consensus_note": "weak (1 sources agree)"
+        "expected_edge": 8.2,
+        "consensus_note": "strong (3 sources agree)"
       },
-      "predictionGrade": "C"
+      "predictionGrade": "B"
     },
     {
       "id": 8645427655327476913,
@@ -6531,11 +6760,11 @@
         "homeCup": [
           "D"
         ],
-        "awayCup": [],
+        "awayCup": null,
         "homeCupCompetitions": [
           "Liga Mistrzów (Europa)"
         ],
-        "awayCupCompetitions": [],
+        "awayCupCompetitions": null,
         "homeCompetitions": [
           "Taça de Portugal (Portugalia)",
           "Liga Portugal (Portugalia)",
@@ -6577,17 +6806,26 @@
       "category": null,
       "nationalFriendly": false,
       "odds": {
-        "home": 1.21,
+        "home": 1.2,
         "draw": 8.55,
         "away": 14.6,
         "bookmaker": "oddssafari_coupon"
       },
-      "forebet": null,
+      "forebet": {
+        "prediction": "1",
+        "probability": 80.0,
+        "exactScore": "3-0",
+        "overUnder": "Over 2.5",
+        "btts": "No",
+        "homeProb": 80,
+        "drawProb": 9,
+        "awayProb": 11
+      },
       "sofascore": {
-        "home": 90,
+        "home": 89,
         "draw": 7,
         "away": 3,
-        "votes": 22833
+        "votes": 24069
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
@@ -6595,29 +6833,29 @@
       "scoring": {
         "pick": "1",
         "prob": 99.0,
-        "ev": 0.168,
-        "edge": 14.3,
+        "ev": 0.148,
+        "edge": 12.8,
         "kelly": 5.0,
         "confidence": 81.0,
-        "dataQuality": 0.82
+        "dataQuality": 0.91
       },
       "tennis": null,
       "baseball": null,
       "confidence": 0,
       "value_bet": true,
       "dataQuality": {
-        "sources_available": 3,
-        "quality_score": 0.85,
+        "sources_available": 4,
+        "quality_score": 1.0,
         "h2h_available": true,
         "h2h_neutral": false,
-        "forebet_available": false,
+        "forebet_available": true,
         "sofascore_available": true,
         "gemini_available": true,
         "odds_available": true,
         "form_available": true,
         "h2h_count": 5,
-        "consensus_strength": "moderate",
-        "market_model_gap": 16.355,
+        "consensus_strength": "strong",
+        "market_model_gap": 15.667,
         "skip_reason": null
       },
       "availability": {
@@ -6637,16 +6875,16 @@
       "explanation": {
         "primary_factors": [
           "Model probability: 99%",
-          "Positive expected value: 0.17",
-          "Source consensus: moderate (2/3)"
+          "Positive expected value: 0.15",
+          "Source consensus: strong (3/4)"
         ],
         "risk_factors": [
           "Fatigue risk: high"
         ],
-        "data_quality_note": "3/4 sources available (quality: 85%)",
+        "data_quality_note": "4/4 sources available (quality: 100%)",
         "availability_note": "",
-        "expected_edge": 14.3,
-        "consensus_note": "moderate (2 sources agree)"
+        "expected_edge": 12.8,
+        "consensus_note": "strong (3 sources agree)"
       },
       "predictionGrade": "B"
     },
@@ -6763,11 +7001,11 @@
           "W",
           "W"
         ],
-        "homeCup": [],
+        "homeCup": null,
         "awayCup": [
           "W"
         ],
-        "homeCupCompetitions": [],
+        "homeCupCompetitions": null,
         "awayCupCompetitions": [
           "Premier League International Cup (Europa)"
         ],
@@ -6816,42 +7054,51 @@
         "away": 1.78,
         "bookmaker": "Pinnacle"
       },
-      "forebet": null,
+      "forebet": {
+        "prediction": "2",
+        "probability": 45.0,
+        "exactScore": "1-1",
+        "overUnder": "Over 2.5",
+        "btts": "Yes",
+        "homeProb": 32,
+        "drawProb": 23,
+        "awayProb": 45
+      },
       "sofascore": {
         "home": 24,
-        "draw": 19,
-        "away": 57,
-        "votes": 2429
+        "draw": 20,
+        "away": 56,
+        "votes": 2667
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
       "focusTeam": "away",
       "scoring": {
         "pick": "1",
-        "prob": 32.2,
-        "ev": 0.158,
-        "edge": 4.4,
-        "kelly": 1.5,
-        "confidence": 25.0,
-        "dataQuality": 0.82
+        "prob": 33.5,
+        "ev": 0.206,
+        "edge": 5.7,
+        "kelly": 2.0,
+        "confidence": 28.0,
+        "dataQuality": 0.91
       },
       "tennis": null,
       "baseball": null,
       "confidence": 0,
       "value_bet": true,
       "dataQuality": {
-        "sources_available": 3,
-        "quality_score": 0.85,
+        "sources_available": 4,
+        "quality_score": 1.0,
         "h2h_available": true,
         "h2h_neutral": false,
-        "forebet_available": false,
+        "forebet_available": true,
         "sofascore_available": true,
         "gemini_available": true,
         "odds_available": true,
         "form_available": true,
         "h2h_count": 5,
         "consensus_strength": "weak",
-        "market_model_gap": 4.422,
+        "market_model_gap": 5.722,
         "skip_reason": null
       },
       "availability": {
@@ -6870,18 +7117,18 @@
       },
       "explanation": {
         "primary_factors": [
-          "Positive expected value: 0.16"
+          "Positive expected value: 0.21"
         ],
         "risk_factors": [
           "Fatigue risk: high",
           "Sources disagree on prediction"
         ],
-        "data_quality_note": "3/4 sources available (quality: 85%)",
+        "data_quality_note": "4/4 sources available (quality: 100%)",
         "availability_note": "",
-        "expected_edge": 4.4,
+        "expected_edge": 5.7,
         "consensus_note": "weak (1 sources agree)"
       },
-      "predictionGrade": "D"
+      "predictionGrade": "C"
     },
     {
       "id": -3661821007012115125,
@@ -6894,7 +7141,7 @@
       "sport": "football",
       "matchUrl": "https://www.livesport.com/pl/mecz/pilka-nozna/braga-dhOGxtdl/estrela-da-amadora-MLRUusOb/?mid=4ShoiNxg",
       "qualifies": true,
-      "channelQualifies": true,
+      "channelQualifies": false,
       "channelSkipReasons": [
         "base_qualification_failed",
         "match_already_started"
@@ -6997,10 +7244,10 @@
           "L",
           "L"
         ],
-        "homeCup": [],
-        "awayCup": [],
-        "homeCupCompetitions": [],
-        "awayCupCompetitions": [],
+        "homeCup": null,
+        "awayCup": null,
+        "homeCupCompetitions": null,
+        "awayCupCompetitions": null,
         "homeCompetitions": [
           "Liga Next Gen U23 (Portugalia)"
         ],
@@ -7038,17 +7285,26 @@
       "category": null,
       "nationalFriendly": false,
       "odds": {
-        "home": 1.55,
-        "draw": 3.95,
-        "away": 4.3,
+        "home": 1.58,
+        "draw": 3.9,
+        "away": 4.1,
         "bookmaker": "Pinnacle"
       },
-      "forebet": null,
+      "forebet": {
+        "prediction": "1",
+        "probability": 55.0,
+        "exactScore": "1-1",
+        "overUnder": "Over 2.5",
+        "btts": "Yes",
+        "homeProb": 55,
+        "drawProb": 22,
+        "awayProb": 23
+      },
       "sofascore": {
         "home": 75,
         "draw": 18,
         "away": 8,
-        "votes": 1193
+        "votes": 1489
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
@@ -7056,29 +7312,29 @@
       "scoring": {
         "pick": "1",
         "prob": 61.2,
-        "ev": -0.051,
-        "edge": -3.3,
+        "ev": -0.033,
+        "edge": -2.1,
         "kelly": 0.0,
-        "confidence": 41.0,
-        "dataQuality": 0.82
+        "confidence": 45.0,
+        "dataQuality": 0.91
       },
       "tennis": null,
       "baseball": null,
       "confidence": 0,
       "value_bet": false,
       "dataQuality": {
-        "sources_available": 3,
-        "quality_score": 0.85,
+        "sources_available": 4,
+        "quality_score": 1.0,
         "h2h_available": true,
         "h2h_neutral": false,
-        "forebet_available": false,
+        "forebet_available": true,
         "sofascore_available": true,
         "gemini_available": true,
         "odds_available": true,
         "form_available": true,
         "h2h_count": 5,
-        "consensus_strength": "weak",
-        "market_model_gap": -3.316,
+        "consensus_strength": "moderate",
+        "market_model_gap": -2.091,
         "skip_reason": null
       },
       "availability": {
@@ -7096,17 +7352,18 @@
         "away_key_absences": 0
       },
       "explanation": {
-        "primary_factors": [],
-        "risk_factors": [
-          "Fatigue risk: high",
-          "Sources disagree on prediction"
+        "primary_factors": [
+          "Source consensus: moderate (2/4)"
         ],
-        "data_quality_note": "3/4 sources available (quality: 85%)",
+        "risk_factors": [
+          "Fatigue risk: high"
+        ],
+        "data_quality_note": "4/4 sources available (quality: 100%)",
         "availability_note": "",
-        "expected_edge": -3.3,
-        "consensus_note": "weak (1 sources agree)"
+        "expected_edge": -2.1,
+        "consensus_note": "moderate (2 sources agree)"
       },
-      "predictionGrade": "D"
+      "predictionGrade": "C"
     },
     {
       "id": -6170195935225485517,
@@ -7707,10 +7964,10 @@
           "L",
           "W"
         ],
-        "homeCup": [],
-        "awayCup": [],
-        "homeCupCompetitions": [],
-        "awayCupCompetitions": [],
+        "homeCup": null,
+        "awayCup": null,
+        "homeCupCompetitions": null,
+        "awayCupCompetitions": null,
         "homeCompetitions": [
           "Liga Next Gen U23 (Portugalia)"
         ],
@@ -7748,47 +8005,56 @@
       "category": null,
       "nationalFriendly": false,
       "odds": {
-        "home": 2.5,
-        "draw": 3.2,
+        "home": 2.55,
+        "draw": 3.25,
         "away": 2.35,
         "bookmaker": "Pinnacle"
       },
-      "forebet": null,
+      "forebet": {
+        "prediction": "1",
+        "probability": 44.0,
+        "exactScore": "2-1",
+        "overUnder": "Over 2.5",
+        "btts": "Yes",
+        "homeProb": 44,
+        "drawProb": 23,
+        "awayProb": 33
+      },
       "sofascore": {
         "home": 22,
-        "draw": 21,
-        "away": 57,
-        "votes": 916
+        "draw": 22,
+        "away": 56,
+        "votes": 1053
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
       "focusTeam": "away",
       "scoring": {
-        "pick": "X",
-        "prob": 30.5,
-        "ev": -0.024,
-        "edge": -0.7,
+        "pick": "1",
+        "prob": 37.8,
+        "ev": -0.035,
+        "edge": -1.4,
         "kelly": 0.0,
-        "confidence": 18.0,
-        "dataQuality": 0.82
+        "confidence": 16.0,
+        "dataQuality": 0.91
       },
       "tennis": null,
       "baseball": null,
       "confidence": 0,
       "value_bet": false,
       "dataQuality": {
-        "sources_available": 3,
-        "quality_score": 0.85,
+        "sources_available": 4,
+        "quality_score": 1.0,
         "h2h_available": true,
         "h2h_neutral": false,
-        "forebet_available": false,
+        "forebet_available": true,
         "sofascore_available": true,
         "gemini_available": true,
         "odds_available": true,
         "form_available": true,
         "h2h_count": 5,
-        "consensus_strength": "none",
-        "market_model_gap": -9.5,
+        "consensus_strength": "weak",
+        "market_model_gap": -1.416,
         "skip_reason": null
       },
       "availability": {
@@ -7813,12 +8079,12 @@
           "Fatigue risk: high",
           "Sources disagree on prediction"
         ],
-        "data_quality_note": "3/4 sources available (quality: 85%)",
+        "data_quality_note": "4/4 sources available (quality: 100%)",
         "availability_note": "",
-        "expected_edge": -0.7,
-        "consensus_note": "none (0 sources agree)"
+        "expected_edge": -1.4,
+        "consensus_note": "weak (1 sources agree)"
       },
-      "predictionGrade": "D"
+      "predictionGrade": "C"
     },
     {
       "id": 3464732185169808181,
@@ -8079,10 +8345,10 @@
           "D",
           "W"
         ],
-        "homeCup": [],
-        "awayCup": [],
-        "homeCupCompetitions": [],
-        "awayCupCompetitions": [],
+        "homeCup": null,
+        "awayCup": null,
+        "homeCupCompetitions": null,
+        "awayCupCompetitions": null,
         "homeCompetitions": [
           "Liga Next Gen U23 (Portugalia)"
         ],
@@ -8120,47 +8386,56 @@
       "category": null,
       "nationalFriendly": false,
       "odds": {
-        "home": 2.55,
+        "home": 2.25,
         "draw": 3.4,
-        "away": 2.25,
+        "away": 2.5,
         "bookmaker": "Pinnacle"
       },
-      "forebet": null,
+      "forebet": {
+        "prediction": "1",
+        "probability": 39.0,
+        "exactScore": "1-1",
+        "overUnder": "Over 2.5",
+        "btts": "Yes",
+        "homeProb": 39,
+        "drawProb": 24,
+        "awayProb": 37
+      },
       "sofascore": {
-        "home": 37,
+        "home": 38,
         "draw": 22,
         "away": 41,
-        "votes": 773
+        "votes": 881
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
       "focusTeam": "away",
       "scoring": {
-        "pick": "1",
-        "prob": 40.3,
-        "ev": 0.027,
-        "edge": 1.1,
-        "kelly": 0.4,
-        "confidence": 37.0,
-        "dataQuality": 0.82
+        "pick": "X",
+        "prob": 27.2,
+        "ev": -0.076,
+        "edge": -2.2,
+        "kelly": 0.0,
+        "confidence": 20.0,
+        "dataQuality": 0.91
       },
       "tennis": null,
       "baseball": null,
       "confidence": 0,
-      "value_bet": true,
+      "value_bet": false,
       "dataQuality": {
-        "sources_available": 3,
-        "quality_score": 0.85,
+        "sources_available": 4,
+        "quality_score": 1.0,
         "h2h_available": true,
         "h2h_neutral": false,
-        "forebet_available": false,
+        "forebet_available": true,
         "sofascore_available": true,
         "gemini_available": true,
         "odds_available": true,
         "form_available": true,
         "h2h_count": 4,
-        "consensus_strength": "none",
-        "market_model_gap": 1.084,
+        "consensus_strength": "weak",
+        "market_model_gap": -17.244,
         "skip_reason": null
       },
       "availability": {
@@ -8183,12 +8458,12 @@
           "Fatigue risk: high",
           "Sources disagree on prediction"
         ],
-        "data_quality_note": "3/4 sources available (quality: 85%)",
+        "data_quality_note": "4/4 sources available (quality: 100%)",
         "availability_note": "",
-        "expected_edge": 1.1,
-        "consensus_note": "none (0 sources agree)"
+        "expected_edge": -2.2,
+        "consensus_note": "weak (1 sources agree)"
       },
-      "predictionGrade": "D"
+      "predictionGrade": "C"
     },
     {
       "id": 1892075515218746318,
@@ -8381,11 +8656,11 @@
           "D",
           "D"
         ],
-        "awayCup": [],
+        "awayCup": null,
         "homeCupCompetitions": [
           "CAF Liga Mistrzów (Afryka)"
         ],
-        "awayCupCompetitions": [],
+        "awayCupCompetitions": null,
         "homeCompetitions": [
           "CAF Liga Mistrzów (Afryka)",
           "Betway Premiership (RPA)",
@@ -8426,12 +8701,21 @@
       "category": null,
       "nationalFriendly": false,
       "odds": null,
-      "forebet": null,
+      "forebet": {
+        "prediction": "1",
+        "probability": 77.0,
+        "exactScore": "1-0",
+        "overUnder": "Under 2.5",
+        "btts": "No",
+        "homeProb": 77,
+        "drawProb": 15,
+        "awayProb": 8
+      },
       "sofascore": {
         "home": 94,
         "draw": null,
         "away": 6,
-        "votes": 32
+        "votes": 34
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
@@ -8442,25 +8726,25 @@
         "ev": -999.0,
         "edge": 0.0,
         "kelly": 0.0,
-        "confidence": 62.0,
-        "dataQuality": 0.73
+        "confidence": 64.0,
+        "dataQuality": 0.82
       },
       "tennis": null,
       "baseball": null,
       "confidence": 0,
       "value_bet": false,
       "dataQuality": {
-        "sources_available": 3,
-        "quality_score": 0.6,
+        "sources_available": 4,
+        "quality_score": 0.8,
         "h2h_available": true,
         "h2h_neutral": false,
-        "forebet_available": false,
+        "forebet_available": true,
         "sofascore_available": true,
         "gemini_available": true,
         "odds_available": false,
         "form_available": true,
         "h2h_count": 5,
-        "consensus_strength": "moderate",
+        "consensus_strength": "strong",
         "market_model_gap": null,
         "skip_reason": "no_odds"
       },
@@ -8481,18 +8765,18 @@
       "explanation": {
         "primary_factors": [
           "Model probability: 94%",
-          "Source consensus: moderate (2/3)",
+          "Source consensus: strong (3/4)",
           "Form advantage confirmed"
         ],
         "risk_factors": [
           "Fatigue risk: high"
         ],
-        "data_quality_note": "3/4 sources available (quality: 60%)",
+        "data_quality_note": "4/4 sources available (quality: 80%)",
         "availability_note": "",
         "expected_edge": 0.0,
-        "consensus_note": "moderate (2 sources agree)"
+        "consensus_note": "strong (3 sources agree)"
       },
-      "predictionGrade": "C"
+      "predictionGrade": "B"
     },
     {
       "id": -6758990910701843712,
@@ -8813,10 +9097,10 @@
           "D",
           "D"
         ],
-        "homeCup": [],
-        "awayCup": [],
-        "homeCupCompetitions": [],
-        "awayCupCompetitions": [],
+        "homeCup": null,
+        "awayCup": null,
+        "homeCupCompetitions": null,
+        "awayCupCompetitions": null,
         "homeCompetitions": [
           "Premier League (Sudan)"
         ],
@@ -8854,41 +9138,50 @@
       "category": null,
       "nationalFriendly": false,
       "odds": null,
-      "forebet": null,
+      "forebet": {
+        "prediction": "1",
+        "probability": 47.0,
+        "exactScore": "0-0",
+        "overUnder": "Under 2.5",
+        "btts": "No",
+        "homeProb": 47,
+        "drawProb": 36,
+        "awayProb": 17
+      },
       "sofascore": {
         "home": 88,
-        "draw": 6,
-        "away": 6,
-        "votes": 69
+        "draw": 7,
+        "away": 5,
+        "votes": 75
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
       "focusTeam": "away",
       "scoring": {
         "pick": "1",
-        "prob": 61.2,
+        "prob": 47.7,
         "ev": -999.0,
         "edge": 0.0,
         "kelly": 0.0,
-        "confidence": 46.0,
-        "dataQuality": 0.73
+        "confidence": 42.0,
+        "dataQuality": 0.82
       },
       "tennis": null,
       "baseball": null,
       "confidence": 0,
       "value_bet": false,
       "dataQuality": {
-        "sources_available": 3,
-        "quality_score": 0.6,
+        "sources_available": 4,
+        "quality_score": 0.8,
         "h2h_available": true,
         "h2h_neutral": false,
-        "forebet_available": false,
+        "forebet_available": true,
         "sofascore_available": true,
         "gemini_available": true,
         "odds_available": false,
         "form_available": true,
         "h2h_count": 5,
-        "consensus_strength": "moderate",
+        "consensus_strength": "strong",
         "market_model_gap": null,
         "skip_reason": "no_odds"
       },
@@ -8908,18 +9201,18 @@
       },
       "explanation": {
         "primary_factors": [
-          "Source consensus: moderate (2/3)",
+          "Source consensus: strong (3/4)",
           "Form advantage confirmed"
         ],
         "risk_factors": [
           "Fatigue risk: high"
         ],
-        "data_quality_note": "3/4 sources available (quality: 60%)",
+        "data_quality_note": "4/4 sources available (quality: 80%)",
         "availability_note": "",
         "expected_edge": 0.0,
-        "consensus_note": "moderate (2 sources agree)"
+        "consensus_note": "strong (3 sources agree)"
       },
-      "predictionGrade": "D"
+      "predictionGrade": "C"
     },
     {
       "id": -1621257302556693969,
@@ -8995,7 +9288,228 @@
       "predictionGrade": null
     },
     {
-      "id": -4176857619970675237,
+      "id": 8718608491150665942,
+      "homeTeam": "Al-Hilal Omdurman II",
+      "awayTeam": "Al Rabita Alsaleem",
+      "time": "22.12.2026 16:00",
+      "date": "2026-12-22",
+      "league": null,
+      "country": "",
+      "sport": "football",
+      "matchUrl": "https://www.livesport.com/pl/mecz/pilka-nozna/al-hilal-omdurman-QDjxEN3c/al-rabita-alsaleem-pUqPqnvP/?mid=xGLQttjB",
+      "qualifies": false,
+      "channelQualifies": false,
+      "channelSkipReasons": [
+        "base_qualification_failed"
+      ],
+      "channelSkipWarnings": [
+        "fan_vote_missing"
+      ],
+      "h2h": {
+        "home": 5,
+        "draw": 0,
+        "away": 0,
+        "total": 5,
+        "winRate": 0
+      },
+      "homeForm": [
+        "W",
+        "W",
+        "W",
+        "W",
+        "W"
+      ],
+      "awayForm": [
+        "D",
+        "D",
+        "L",
+        "L",
+        "L"
+      ],
+      "homeFormHome": [
+        "W",
+        "W",
+        "W",
+        "W",
+        "W"
+      ],
+      "awayFormAway": [
+        "D",
+        "L",
+        "L"
+      ],
+      "formAdvantage": false,
+      "earlySeason": false,
+      "seasonFormConflict": false,
+      "form": {
+        "home": [
+          "W",
+          "W",
+          "W",
+          "W",
+          "W"
+        ],
+        "away": [
+          "D",
+          "D",
+          "L",
+          "L",
+          "L"
+        ],
+        "homeAtHome": [
+          "W",
+          "W",
+          "W",
+          "W",
+          "W"
+        ],
+        "awayAtAway": [
+          "D",
+          "L",
+          "L"
+        ],
+        "homeClean": [
+          "W",
+          "W",
+          "W",
+          "W",
+          "W"
+        ],
+        "awayClean": [
+          "D",
+          "D",
+          "L",
+          "L",
+          "L"
+        ],
+        "homeAtHomeClean": [
+          "W",
+          "W",
+          "W",
+          "W",
+          "W"
+        ],
+        "awayAtAwayClean": [
+          "D",
+          "L",
+          "L"
+        ],
+        "homeCup": null,
+        "awayCup": null,
+        "homeCupCompetitions": null,
+        "awayCupCompetitions": null,
+        "homeCompetitions": [
+          "Premier League (Sudan)"
+        ],
+        "awayCompetitions": [
+          "Premier League (Sudan)"
+        ],
+        "homeSeason": [
+          "W",
+          "W",
+          "W",
+          "W",
+          "W"
+        ],
+        "awaySeason": [
+          "D",
+          "D",
+          "L",
+          "L",
+          "L"
+        ],
+        "homeAtHomeSeason": null,
+        "awayAtAwaySeason": [
+          "D",
+          "L",
+          "L"
+        ],
+        "homeSeasonMatches": 5,
+        "awaySeasonMatches": 5,
+        "friendliesExcluded": 0
+      },
+      "category": null,
+      "nationalFriendly": false,
+      "odds": null,
+      "forebet": {
+        "prediction": "1",
+        "probability": 77.0,
+        "exactScore": "2-0",
+        "overUnder": "Under 2.5",
+        "btts": "No",
+        "homeProb": 77,
+        "drawProb": 15,
+        "awayProb": 8
+      },
+      "sofascore": {
+        "home": 76,
+        "draw": 16,
+        "away": 7,
+        "votes": 136
+      },
+      "sofascoreFound": true,
+      "sofascoreSkipReason": null,
+      "focusTeam": "away",
+      "scoring": {
+        "pick": "1",
+        "prob": 99.0,
+        "ev": -999.0,
+        "edge": 0.0,
+        "kelly": 0.0,
+        "confidence": 67.0,
+        "dataQuality": 0.82
+      },
+      "tennis": null,
+      "baseball": null,
+      "confidence": 0,
+      "value_bet": false,
+      "dataQuality": {
+        "sources_available": 4,
+        "quality_score": 0.8,
+        "h2h_available": true,
+        "h2h_neutral": false,
+        "forebet_available": true,
+        "sofascore_available": true,
+        "gemini_available": true,
+        "odds_available": false,
+        "form_available": true,
+        "h2h_count": 5,
+        "consensus_strength": "strong",
+        "market_model_gap": null,
+        "skip_reason": "no_odds"
+      },
+      "availability": {
+        "home_days_since_last": null,
+        "away_days_since_last": null,
+        "home_matches_last_7d": 5,
+        "away_matches_last_7d": 5,
+        "home_retirement_flag": false,
+        "away_retirement_flag": false,
+        "schedule_density_home": "normal",
+        "schedule_density_away": "normal",
+        "fatigue_risk": "high",
+        "availability_impact": 0.0,
+        "home_key_absences": 0,
+        "away_key_absences": 0
+      },
+      "explanation": {
+        "primary_factors": [
+          "Model probability: 99%",
+          "Source consensus: strong (3/4)",
+          "Form advantage confirmed"
+        ],
+        "risk_factors": [
+          "Fatigue risk: high"
+        ],
+        "data_quality_note": "4/4 sources available (quality: 80%)",
+        "availability_note": "",
+        "expected_edge": 0.0,
+        "consensus_note": "strong (3 sources agree)"
+      },
+      "predictionGrade": "B"
+    },
+    {
+      "id": -9044250813089608087,
       "homeTeam": "Tigres (MEX)",
       "awayTeam": "Juarez (MEX)",
       "time": "22.12.2026 14:00",
@@ -9684,10 +10198,10 @@
           "L",
           "L"
         ],
-        "homeCup": [],
-        "awayCup": [],
-        "homeCupCompetitions": [],
-        "awayCupCompetitions": [],
+        "homeCup": null,
+        "awayCup": null,
+        "homeCupCompetitions": null,
+        "awayCupCompetitions": null,
         "homeCompetitions": [
           "Premier League (Syria)"
         ],
@@ -9726,17 +10240,26 @@
       "category": null,
       "nationalFriendly": false,
       "odds": {
-        "home": 1.13,
-        "draw": 5.75,
+        "home": 1.15,
+        "draw": 6.0,
         "away": 13.0,
         "bookmaker": "Pinnacle"
       },
-      "forebet": null,
+      "forebet": {
+        "prediction": "1",
+        "probability": 71.0,
+        "exactScore": "2-0",
+        "overUnder": "Under 2.5",
+        "btts": "No",
+        "homeProb": 71,
+        "drawProb": 16,
+        "awayProb": 13
+      },
       "sofascore": {
         "home": 80,
-        "draw": 13,
-        "away": 6,
-        "votes": 540
+        "draw": 14,
+        "away": 7,
+        "votes": 589
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
@@ -9744,29 +10267,29 @@
       "scoring": {
         "pick": "1",
         "prob": 91.9,
-        "ev": 0.038,
-        "edge": 3.4,
+        "ev": 0.057,
+        "edge": 4.9,
         "kelly": 5.0,
-        "confidence": 77.0,
-        "dataQuality": 0.82
+        "confidence": 80.0,
+        "dataQuality": 0.91
       },
       "tennis": null,
       "baseball": null,
       "confidence": 0,
       "value_bet": true,
       "dataQuality": {
-        "sources_available": 3,
-        "quality_score": 0.85,
+        "sources_available": 4,
+        "quality_score": 1.0,
         "h2h_available": true,
         "h2h_neutral": false,
-        "forebet_available": false,
+        "forebet_available": true,
         "sofascore_available": true,
         "gemini_available": true,
         "odds_available": true,
         "form_available": true,
         "h2h_count": 5,
-        "consensus_strength": "moderate",
-        "market_model_gap": 3.404,
+        "consensus_strength": "strong",
+        "market_model_gap": 4.943,
         "skip_reason": null
       },
       "availability": {
@@ -9786,16 +10309,16 @@
       "explanation": {
         "primary_factors": [
           "Model probability: 92%",
-          "Source consensus: moderate (2/3)",
+          "Source consensus: strong (3/4)",
           "Form advantage confirmed"
         ],
         "risk_factors": [
           "Fatigue risk: high"
         ],
-        "data_quality_note": "3/4 sources available (quality: 85%)",
+        "data_quality_note": "4/4 sources available (quality: 100%)",
         "availability_note": "",
-        "expected_edge": 3.4,
-        "consensus_note": "moderate (2 sources agree)"
+        "expected_edge": 4.9,
+        "consensus_note": "strong (3 sources agree)"
       },
       "predictionGrade": "B"
     },
@@ -9810,7 +10333,7 @@
       "sport": "football",
       "matchUrl": "https://www.livesport.com/pl/mecz/pilka-nozna/celtic-n5q7wXwi/gretna-2008-fHB9z8mr/?mid=bJmksV96",
       "qualifies": true,
-      "channelQualifies": true,
+      "channelQualifies": false,
       "channelSkipReasons": [
         "base_qualification_failed"
       ],
@@ -9912,10 +10435,10 @@
           "W",
           "W"
         ],
-        "homeCup": [],
-        "awayCup": [],
-        "homeCupCompetitions": [],
-        "awayCupCompetitions": [],
+        "homeCup": null,
+        "awayCup": null,
+        "homeCupCompetitions": null,
+        "awayCupCompetitions": null,
         "homeCompetitions": [
           "Lowland League (Szkocja)"
         ],
@@ -9958,7 +10481,16 @@
         "away": 7.5,
         "bookmaker": "Pinnacle"
       },
-      "forebet": null,
+      "forebet": {
+        "prediction": "1",
+        "probability": 71.0,
+        "exactScore": "3-1",
+        "overUnder": "Over 2.5",
+        "btts": "Yes",
+        "homeProb": 71,
+        "drawProb": 11,
+        "awayProb": 18
+      },
       "sofascore": {
         "home": 85,
         "draw": 10,
@@ -9974,25 +10506,25 @@
         "ev": 0.055,
         "edge": 4.6,
         "kelly": 5.0,
-        "confidence": 76.0,
-        "dataQuality": 0.82
+        "confidence": 78.0,
+        "dataQuality": 0.91
       },
       "tennis": null,
       "baseball": null,
       "confidence": 0,
       "value_bet": true,
       "dataQuality": {
-        "sources_available": 3,
-        "quality_score": 0.85,
+        "sources_available": 4,
+        "quality_score": 1.0,
         "h2h_available": true,
         "h2h_neutral": false,
-        "forebet_available": false,
+        "forebet_available": true,
         "sofascore_available": true,
         "gemini_available": true,
         "odds_available": true,
         "form_available": true,
         "h2h_count": 5,
-        "consensus_strength": "moderate",
+        "consensus_strength": "strong",
         "market_model_gap": 4.567,
         "skip_reason": null
       },
@@ -10013,16 +10545,16 @@
       "explanation": {
         "primary_factors": [
           "Model probability: 88%",
-          "Source consensus: moderate (2/3)",
+          "Source consensus: strong (3/4)",
           "Form advantage confirmed"
         ],
         "risk_factors": [
           "Fatigue risk: high"
         ],
-        "data_quality_note": "3/4 sources available (quality: 85%)",
+        "data_quality_note": "4/4 sources available (quality: 100%)",
         "availability_note": "",
         "expected_edge": 4.6,
-        "consensus_note": "moderate (2 sources agree)"
+        "consensus_note": "strong (3 sources agree)"
       },
       "predictionGrade": "B"
     },
@@ -10385,45 +10917,54 @@
       "odds": {
         "home": 1.43,
         "draw": 4.0,
-        "away": 5.5,
+        "away": 5.75,
         "bookmaker": "Pinnacle"
       },
-      "forebet": null,
+      "forebet": {
+        "prediction": "1",
+        "probability": 62.0,
+        "exactScore": "1-0",
+        "overUnder": "Over 2.5",
+        "btts": "Yes",
+        "homeProb": 62,
+        "drawProb": 21,
+        "awayProb": 17
+      },
       "sofascore": {
         "home": 76,
-        "draw": 18,
-        "away": 5,
-        "votes": 2555
+        "draw": 19,
+        "away": 6,
+        "votes": 3078
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
       "focusTeam": "away",
       "scoring": {
         "pick": "2",
-        "prob": 18.3,
-        "ev": 0.008,
-        "edge": 0.1,
-        "kelly": 0.0,
-        "confidence": 19.0,
-        "dataQuality": 0.82
+        "prob": 18.0,
+        "ev": 0.036,
+        "edge": 0.6,
+        "kelly": 0.2,
+        "confidence": 22.0,
+        "dataQuality": 0.91
       },
       "tennis": null,
       "baseball": null,
       "confidence": 0,
       "value_bet": true,
       "dataQuality": {
-        "sources_available": 3,
-        "quality_score": 0.85,
+        "sources_available": 4,
+        "quality_score": 1.0,
         "h2h_available": true,
         "h2h_neutral": false,
-        "forebet_available": false,
+        "forebet_available": true,
         "sofascore_available": true,
         "gemini_available": true,
         "odds_available": true,
         "form_available": true,
         "h2h_count": 5,
-        "consensus_strength": "moderate",
-        "market_model_gap": -51.63,
+        "consensus_strength": "strong",
+        "market_model_gap": -51.93,
         "skip_reason": null
       },
       "availability": {
@@ -10442,18 +10983,18 @@
       },
       "explanation": {
         "primary_factors": [
-          "Source consensus: moderate (2/3)",
+          "Source consensus: strong (3/4)",
           "Form advantage confirmed"
         ],
         "risk_factors": [
           "Fatigue risk: high"
         ],
-        "data_quality_note": "3/4 sources available (quality: 85%)",
+        "data_quality_note": "4/4 sources available (quality: 100%)",
         "availability_note": "",
-        "expected_edge": 0.1,
-        "consensus_note": "moderate (2 sources agree)"
+        "expected_edge": 0.6,
+        "consensus_note": "strong (3 sources agree)"
       },
-      "predictionGrade": "C"
+      "predictionGrade": "B"
     },
     {
       "id": -2661742990119097095,
@@ -10573,11 +11114,11 @@
           "W",
           "W"
         ],
-        "awayCup": [],
+        "awayCup": null,
         "homeCupCompetitions": [
           "CAF Liga Mistrzów (Afryka)"
         ],
-        "awayCupCompetitions": [],
+        "awayCupCompetitions": null,
         "homeCompetitions": [
           "CAF Liga Mistrzów (Afryka)",
           "Ligue Professionnelle 1 (Tunezja)"
@@ -10620,26 +11161,35 @@
       "odds": {
         "home": 1.2,
         "draw": 4.9,
-        "away": 11.0,
+        "away": 10.0,
         "bookmaker": "Pinnacle"
       },
-      "forebet": null,
+      "forebet": {
+        "prediction": "1",
+        "probability": 66.0,
+        "exactScore": "2-0",
+        "overUnder": "Under 2.5",
+        "btts": "No",
+        "homeProb": 66,
+        "drawProb": 21,
+        "awayProb": 13
+      },
       "sofascore": {
-        "home": 85,
+        "home": 84,
         "draw": 10,
         "away": 5,
-        "votes": 5988
+        "votes": 6583
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
       "focusTeam": "away",
       "scoring": {
         "pick": "1",
-        "prob": 87.9,
-        "ev": 0.055,
-        "edge": 4.6,
-        "kelly": 5.0,
-        "confidence": 76.0,
+        "prob": 86.2,
+        "ev": 0.034,
+        "edge": 2.9,
+        "kelly": 4.3,
+        "confidence": 74.0,
         "dataQuality": 0.82
       },
       "tennis": null,
@@ -10647,18 +11197,18 @@
       "confidence": 0,
       "value_bet": true,
       "dataQuality": {
-        "sources_available": 3,
-        "quality_score": 0.85,
+        "sources_available": 4,
+        "quality_score": 1.0,
         "h2h_available": true,
         "h2h_neutral": false,
-        "forebet_available": false,
+        "forebet_available": true,
         "sofascore_available": true,
         "gemini_available": true,
         "odds_available": true,
         "form_available": true,
         "h2h_count": 5,
         "consensus_strength": "moderate",
-        "market_model_gap": 4.567,
+        "market_model_gap": 2.867,
         "skip_reason": null
       },
       "availability": {
@@ -10677,16 +11227,16 @@
       },
       "explanation": {
         "primary_factors": [
-          "Model probability: 88%",
-          "Source consensus: moderate (2/3)",
+          "Model probability: 86%",
+          "Source consensus: moderate (2/4)",
           "Form advantage confirmed"
         ],
         "risk_factors": [
           "Fatigue risk: high"
         ],
-        "data_quality_note": "3/4 sources available (quality: 85%)",
+        "data_quality_note": "4/4 sources available (quality: 100%)",
         "availability_note": "",
-        "expected_edge": 4.6,
+        "expected_edge": 2.9,
         "consensus_note": "moderate (2 sources agree)"
       },
       "predictionGrade": "B"
@@ -11188,10 +11738,10 @@
           "L",
           "L"
         ],
-        "homeCup": [],
-        "awayCup": [],
-        "homeCupCompetitions": [],
-        "awayCupCompetitions": [],
+        "homeCup": null,
+        "awayCup": null,
+        "homeCupCompetitions": null,
+        "awayCupCompetitions": null,
         "homeCompetitions": [
           "Ligue 2 (Tunezja)"
         ],
@@ -11235,23 +11785,32 @@
         "away": 4.7,
         "bookmaker": "Pinnacle"
       },
-      "forebet": null,
+      "forebet": {
+        "prediction": "1",
+        "probability": 50.0,
+        "exactScore": "1-0",
+        "overUnder": "Under 2.5",
+        "btts": "No",
+        "homeProb": 50,
+        "drawProb": 28,
+        "awayProb": 22
+      },
       "sofascore": {
-        "home": 72,
-        "draw": 19,
+        "home": 71,
+        "draw": 20,
         "away": 9,
-        "votes": 399
+        "votes": 447
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
       "focusTeam": "away",
       "scoring": {
         "pick": "2",
-        "prob": 23.8,
-        "ev": 0.119,
-        "edge": 2.5,
-        "kelly": 0.8,
-        "confidence": 31.0,
+        "prob": 21.6,
+        "ev": 0.015,
+        "edge": 0.3,
+        "kelly": 0.1,
+        "confidence": 28.0,
         "dataQuality": 0.82
       },
       "tennis": null,
@@ -11259,18 +11818,18 @@
       "confidence": 0,
       "value_bet": true,
       "dataQuality": {
-        "sources_available": 3,
-        "quality_score": 0.85,
+        "sources_available": 4,
+        "quality_score": 1.0,
         "h2h_available": true,
         "h2h_neutral": false,
-        "forebet_available": false,
+        "forebet_available": true,
         "sofascore_available": true,
         "gemini_available": true,
         "odds_available": true,
         "form_available": true,
         "h2h_count": 3,
-        "consensus_strength": "weak",
-        "market_model_gap": -35.024,
+        "consensus_strength": "moderate",
+        "market_model_gap": -37.224,
         "skip_reason": null
       },
       "availability": {
@@ -11289,18 +11848,17 @@
       },
       "explanation": {
         "primary_factors": [
-          "Positive expected value: 0.12"
+          "Source consensus: moderate (2/4)"
         ],
         "risk_factors": [
-          "Fatigue risk: high",
-          "Sources disagree on prediction"
+          "Fatigue risk: high"
         ],
-        "data_quality_note": "3/4 sources available (quality: 85%)",
+        "data_quality_note": "4/4 sources available (quality: 100%)",
         "availability_note": "",
-        "expected_edge": 2.5,
-        "consensus_note": "weak (1 sources agree)"
+        "expected_edge": 0.3,
+        "consensus_note": "moderate (2 sources agree)"
       },
-      "predictionGrade": "D"
+      "predictionGrade": "C"
     },
     {
       "id": 5434836175087106413,
@@ -11715,47 +12273,56 @@
       "category": null,
       "nationalFriendly": false,
       "odds": {
-        "home": 1.4,
-        "draw": 4.5,
-        "away": 6.25,
+        "home": 1.25,
+        "draw": 5.25,
+        "away": 9.5,
         "bookmaker": "Pinnacle"
       },
-      "forebet": null,
+      "forebet": {
+        "prediction": "1",
+        "probability": 54.0,
+        "exactScore": "1-1",
+        "overUnder": "Under 2.5",
+        "btts": "No",
+        "homeProb": 54,
+        "drawProb": 22,
+        "awayProb": 24
+      },
       "sofascore": {
         "home": 80,
         "draw": 13,
         "away": 7,
-        "votes": 6107
+        "votes": 7203
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
       "focusTeam": "away",
       "scoring": {
-        "pick": "1",
-        "prob": 69.0,
-        "ev": -0.033,
-        "edge": -2.4,
-        "kelly": 0.0,
-        "confidence": 54.0,
-        "dataQuality": 0.82
+        "pick": "2",
+        "prob": 12.2,
+        "ev": 0.162,
+        "edge": 1.7,
+        "kelly": 0.5,
+        "confidence": 29.0,
+        "dataQuality": 0.91
       },
       "tennis": null,
       "baseball": null,
       "confidence": 0,
-      "value_bet": false,
+      "value_bet": true,
       "dataQuality": {
-        "sources_available": 3,
-        "quality_score": 0.85,
+        "sources_available": 4,
+        "quality_score": 1.0,
         "h2h_available": true,
         "h2h_neutral": false,
-        "forebet_available": false,
+        "forebet_available": true,
         "sofascore_available": true,
         "gemini_available": true,
         "odds_available": true,
         "form_available": true,
         "h2h_count": 5,
         "consensus_strength": "moderate",
-        "market_model_gap": -2.429,
+        "market_model_gap": -67.8,
         "skip_reason": null
       },
       "availability": {
@@ -11774,15 +12341,16 @@
       },
       "explanation": {
         "primary_factors": [
-          "Source consensus: moderate (2/3)",
+          "Positive expected value: 0.16",
+          "Source consensus: moderate (2/4)",
           "Form advantage confirmed"
         ],
         "risk_factors": [
           "Fatigue risk: high"
         ],
-        "data_quality_note": "3/4 sources available (quality: 85%)",
+        "data_quality_note": "4/4 sources available (quality: 100%)",
         "availability_note": "",
-        "expected_edge": -2.4,
+        "expected_edge": 1.7,
         "consensus_note": "moderate (2 sources agree)"
       },
       "predictionGrade": "C"
@@ -12264,11 +12832,11 @@
           "D",
           "W"
         ],
-        "homeCup": [],
+        "homeCup": null,
         "awayCup": [
           "W"
         ],
-        "homeCupCompetitions": [],
+        "homeCupCompetitions": null,
         "awayCupCompetitions": [
           "Puchar (Turcja)"
         ],
@@ -12318,42 +12886,51 @@
         "away": 4.4,
         "bookmaker": "Pinnacle"
       },
-      "forebet": null,
+      "forebet": {
+        "prediction": "1",
+        "probability": 41.0,
+        "exactScore": "1-1",
+        "overUnder": "Over 2.5",
+        "btts": "Yes",
+        "homeProb": 41,
+        "drawProb": 23,
+        "awayProb": 36
+      },
       "sofascore": {
         "home": 70,
         "draw": 12,
         "away": 18,
-        "votes": 12956
+        "votes": 14079
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
       "focusTeam": "away",
       "scoring": {
         "pick": "2",
-        "prob": 23.7,
-        "ev": 0.041,
-        "edge": 0.9,
-        "kelly": 0.3,
-        "confidence": 28.0,
-        "dataQuality": 0.82
+        "prob": 24.2,
+        "ev": 0.065,
+        "edge": 1.5,
+        "kelly": 0.5,
+        "confidence": 30.0,
+        "dataQuality": 0.91
       },
       "tennis": null,
       "baseball": null,
       "confidence": 0,
       "value_bet": true,
       "dataQuality": {
-        "sources_available": 3,
-        "quality_score": 0.85,
+        "sources_available": 4,
+        "quality_score": 1.0,
         "h2h_available": true,
         "h2h_neutral": false,
-        "forebet_available": false,
+        "forebet_available": true,
         "sofascore_available": true,
         "gemini_available": true,
         "odds_available": true,
         "form_available": true,
         "h2h_count": 5,
-        "consensus_strength": "weak",
-        "market_model_gap": -36.906,
+        "consensus_strength": "moderate",
+        "market_model_gap": -36.406,
         "skip_reason": null
       },
       "availability": {
@@ -12371,17 +12948,18 @@
         "away_key_absences": 0
       },
       "explanation": {
-        "primary_factors": [],
-        "risk_factors": [
-          "Fatigue risk: high",
-          "Sources disagree on prediction"
+        "primary_factors": [
+          "Source consensus: moderate (2/4)"
         ],
-        "data_quality_note": "3/4 sources available (quality: 85%)",
+        "risk_factors": [
+          "Fatigue risk: high"
+        ],
+        "data_quality_note": "4/4 sources available (quality: 100%)",
         "availability_note": "",
-        "expected_edge": 0.9,
-        "consensus_note": "weak (1 sources agree)"
+        "expected_edge": 1.5,
+        "consensus_note": "moderate (2 sources agree)"
       },
-      "predictionGrade": "D"
+      "predictionGrade": "C"
     },
     {
       "id": -3692968478499067275,
@@ -12569,10 +13147,10 @@
           "D",
           "D"
         ],
-        "homeCup": [],
-        "awayCup": [],
-        "homeCupCompetitions": [],
-        "awayCupCompetitions": [],
+        "homeCup": null,
+        "awayCup": null,
+        "homeCupCompetitions": null,
+        "awayCupCompetitions": null,
         "homeCompetitions": [
           "Premier League (Uganda)"
         ],
@@ -12612,47 +13190,56 @@
       "category": null,
       "nationalFriendly": false,
       "odds": {
-        "home": 3.15,
-        "draw": 2.95,
-        "away": 2.4,
-        "bookmaker": "oddssafari_coupon"
+        "home": 2.95,
+        "draw": 2.85,
+        "away": 2.25,
+        "bookmaker": "Pinnacle"
       },
-      "forebet": null,
+      "forebet": {
+        "prediction": "1",
+        "probability": 35.0,
+        "exactScore": "0-0",
+        "overUnder": "Under 2.5",
+        "btts": "No",
+        "homeProb": 35,
+        "drawProb": 33,
+        "awayProb": 32
+      },
       "sofascore": {
         "home": 37,
         "draw": 37,
-        "away": 25,
-        "votes": 713
+        "away": 26,
+        "votes": 826
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
       "focusTeam": "away",
       "scoring": {
-        "pick": "X",
-        "prob": 35.2,
-        "ev": 0.039,
-        "edge": 1.3,
-        "kelly": 0.5,
-        "confidence": 30.0,
-        "dataQuality": 0.82
+        "pick": "1",
+        "prob": 37.8,
+        "ev": 0.116,
+        "edge": 3.9,
+        "kelly": 1.5,
+        "confidence": 35.0,
+        "dataQuality": 0.91
       },
       "tennis": null,
       "baseball": null,
       "confidence": 0,
       "value_bet": true,
       "dataQuality": {
-        "sources_available": 3,
-        "quality_score": 0.85,
+        "sources_available": 4,
+        "quality_score": 1.0,
         "h2h_available": true,
         "h2h_neutral": false,
-        "forebet_available": false,
+        "forebet_available": true,
         "sofascore_available": true,
         "gemini_available": true,
         "odds_available": true,
         "form_available": true,
         "h2h_count": 5,
-        "consensus_strength": "weak",
-        "market_model_gap": 3.454,
+        "consensus_strength": "moderate",
+        "market_model_gap": 3.902,
         "skip_reason": null
       },
       "availability": {
@@ -12670,17 +13257,19 @@
         "away_key_absences": 0
       },
       "explanation": {
-        "primary_factors": [],
-        "risk_factors": [
-          "Fatigue risk: high",
-          "Sources disagree on prediction"
+        "primary_factors": [
+          "Positive expected value: 0.12",
+          "Source consensus: moderate (2/4)"
         ],
-        "data_quality_note": "3/4 sources available (quality: 85%)",
+        "risk_factors": [
+          "Fatigue risk: high"
+        ],
+        "data_quality_note": "4/4 sources available (quality: 100%)",
         "availability_note": "",
-        "expected_edge": 1.3,
-        "consensus_note": "weak (1 sources agree)"
+        "expected_edge": 3.9,
+        "consensus_note": "moderate (2 sources agree)"
       },
-      "predictionGrade": "D"
+      "predictionGrade": "C"
     },
     {
       "id": 2917589807684827767,
@@ -13262,12 +13851,12 @@
           "L",
           "W"
         ],
-        "awayCup": [],
+        "awayCup": null,
         "homeCupCompetitions": [
           "Liga Mistrzów (Europa)",
           "Puchar Włoch (Włochy)"
         ],
-        "awayCupCompetitions": [],
+        "awayCupCompetitions": null,
         "homeCompetitions": [
           "Serie A (Włochy)",
           "Liga Mistrzów (Europa)",
@@ -13312,15 +13901,24 @@
       "odds": {
         "home": 1.778,
         "draw": 4.33,
-        "away": 4.6,
+        "away": 4.57,
         "bookmaker": "oddssafari_coupon"
       },
-      "forebet": null,
+      "forebet": {
+        "prediction": "1",
+        "probability": 50.0,
+        "exactScore": "2-1",
+        "overUnder": "Over 2.5",
+        "btts": "Yes",
+        "homeProb": 50,
+        "drawProb": 21,
+        "awayProb": 29
+      },
       "sofascore": {
-        "home": 58,
+        "home": 57,
         "draw": 12,
         "away": 31,
-        "votes": 54627
+        "votes": 57417
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
@@ -13328,28 +13926,28 @@
       "scoring": {
         "pick": "2",
         "prob": 22.6,
-        "ev": -0.006,
-        "edge": -0.1,
+        "ev": -0.007,
+        "edge": -0.2,
         "kelly": 0.0,
-        "confidence": 19.0,
-        "dataQuality": 0.82
+        "confidence": 21.0,
+        "dataQuality": 0.91
       },
       "tennis": null,
       "baseball": null,
       "confidence": 0,
       "value_bet": false,
       "dataQuality": {
-        "sources_available": 3,
-        "quality_score": 0.85,
+        "sources_available": 4,
+        "quality_score": 1.0,
         "h2h_available": true,
         "h2h_neutral": false,
-        "forebet_available": false,
+        "forebet_available": true,
         "sofascore_available": true,
         "gemini_available": true,
         "odds_available": true,
         "form_available": true,
         "h2h_count": 5,
-        "consensus_strength": "weak",
+        "consensus_strength": "moderate",
         "market_model_gap": -33.643,
         "skip_reason": null
       },
@@ -13368,17 +13966,18 @@
         "away_key_absences": 0
       },
       "explanation": {
-        "primary_factors": [],
-        "risk_factors": [
-          "Fatigue risk: high",
-          "Sources disagree on prediction"
+        "primary_factors": [
+          "Source consensus: moderate (2/4)"
         ],
-        "data_quality_note": "3/4 sources available (quality: 85%)",
+        "risk_factors": [
+          "Fatigue risk: high"
+        ],
+        "data_quality_note": "4/4 sources available (quality: 100%)",
         "availability_note": "",
-        "expected_edge": -0.1,
-        "consensus_note": "weak (1 sources agree)"
+        "expected_edge": -0.2,
+        "consensus_note": "moderate (2 sources agree)"
       },
-      "predictionGrade": "D"
+      "predictionGrade": "C"
     },
     {
       "id": 4234143259945180247,
@@ -14125,7 +14724,7 @@
       "predictionGrade": null
     },
     {
-      "id": 3822825150500272606,
+      "id": -570949950524250168,
       "homeTeam": "Tottenham",
       "awayTeam": "Bournemouth",
       "time": "26.12.2026 15:00",
@@ -14420,11 +15019,11 @@
         "homeCup": [
           "D"
         ],
-        "awayCup": [],
+        "awayCup": null,
         "homeCupCompetitions": [
           "Liga Mistrzów (Europa)"
         ],
-        "awayCupCompetitions": [],
+        "awayCupCompetitions": null,
         "homeCompetitions": [
           "Premier League (Anglia)",
           "Liga Mistrzów (Europa)"
@@ -14467,41 +15066,50 @@
       "category": null,
       "nationalFriendly": false,
       "odds": null,
-      "forebet": null,
+      "forebet": {
+        "prediction": "1",
+        "probability": 46.0,
+        "exactScore": "1-0",
+        "overUnder": "Under 2.5",
+        "btts": "No",
+        "homeProb": 46,
+        "drawProb": 25,
+        "awayProb": 29
+      },
       "sofascore": {
         "home": 67,
-        "draw": 12,
-        "away": 21,
-        "votes": 10169
+        "draw": 13,
+        "away": 20,
+        "votes": 10388
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
       "focusTeam": "away",
       "scoring": {
         "pick": "1",
-        "prob": 47.7,
+        "prob": 52.7,
         "ev": -999.0,
         "edge": 0.0,
         "kelly": 0.0,
-        "confidence": 36.0,
-        "dataQuality": 0.73
+        "confidence": 39.0,
+        "dataQuality": 0.82
       },
       "tennis": null,
       "baseball": null,
       "confidence": 0,
       "value_bet": false,
       "dataQuality": {
-        "sources_available": 3,
-        "quality_score": 0.6,
+        "sources_available": 4,
+        "quality_score": 0.8,
         "h2h_available": true,
         "h2h_neutral": false,
-        "forebet_available": false,
+        "forebet_available": true,
         "sofascore_available": true,
         "gemini_available": true,
         "odds_available": false,
         "form_available": true,
         "h2h_count": 5,
-        "consensus_strength": "moderate",
+        "consensus_strength": "strong",
         "market_model_gap": null,
         "skip_reason": "no_odds"
       },
@@ -14521,18 +15129,18 @@
       },
       "explanation": {
         "primary_factors": [
-          "Source consensus: moderate (2/3)",
+          "Source consensus: strong (3/4)",
           "Form advantage confirmed"
         ],
         "risk_factors": [
           "Fatigue risk: high"
         ],
-        "data_quality_note": "3/4 sources available (quality: 60%)",
+        "data_quality_note": "4/4 sources available (quality: 80%)",
         "availability_note": "",
         "expected_edge": 0.0,
-        "consensus_note": "moderate (2 sources agree)"
+        "consensus_note": "strong (3 sources agree)"
       },
-      "predictionGrade": "D"
+      "predictionGrade": "C"
     },
     {
       "id": -9095140396484315741,
@@ -14650,11 +15258,11 @@
         "homeCup": [
           "W"
         ],
-        "awayCup": [],
+        "awayCup": null,
         "homeCupCompetitions": [
           "Liga Mistrzów (Europa)"
         ],
-        "awayCupCompetitions": [],
+        "awayCupCompetitions": null,
         "homeCompetitions": [
           "Liga Portugal (Portugalia)",
           "Taça de Portugal (Portugalia)",
@@ -14696,16 +15304,25 @@
       "nationalFriendly": false,
       "odds": {
         "home": 3.9,
-        "draw": 3.8,
-        "away": 1.88,
+        "draw": 3.75,
+        "away": 1.95,
         "bookmaker": "oddssafari_coupon"
       },
-      "forebet": null,
+      "forebet": {
+        "prediction": "1",
+        "probability": 83.0,
+        "exactScore": "2-0",
+        "overUnder": "Over 2.5",
+        "btts": "No",
+        "homeProb": 83,
+        "drawProb": 11,
+        "awayProb": 6
+      },
       "sofascore": {
         "home": 89,
         "draw": 7,
         "away": 4,
-        "votes": 1381
+        "votes": 1401
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
@@ -14716,19 +15333,19 @@
         "ev": 0.571,
         "edge": 14.6,
         "kelly": 4.9,
-        "confidence": 52.0,
-        "dataQuality": 0.82
+        "confidence": 56.0,
+        "dataQuality": 0.91
       },
       "tennis": null,
       "baseball": null,
       "confidence": 0,
       "value_bet": true,
       "dataQuality": {
-        "sources_available": 3,
-        "quality_score": 0.85,
+        "sources_available": 4,
+        "quality_score": 1.0,
         "h2h_available": true,
         "h2h_neutral": false,
-        "forebet_available": false,
+        "forebet_available": true,
         "sofascore_available": true,
         "gemini_available": true,
         "odds_available": true,
@@ -14755,13 +15372,13 @@
       "explanation": {
         "primary_factors": [
           "Positive expected value: 0.57",
-          "Source consensus: moderate (2/3)",
+          "Source consensus: moderate (2/4)",
           "Form advantage confirmed"
         ],
         "risk_factors": [
           "Fatigue risk: high"
         ],
-        "data_quality_note": "3/4 sources available (quality: 85%)",
+        "data_quality_note": "4/4 sources available (quality: 100%)",
         "availability_note": "",
         "expected_edge": 14.6,
         "consensus_note": "moderate (2 sources agree)"
@@ -14954,12 +15571,12 @@
           "L",
           "W"
         ],
-        "homeCup": [],
+        "homeCup": null,
         "awayCup": [
           "D",
           "D"
         ],
-        "homeCupCompetitions": [],
+        "homeCupCompetitions": null,
         "awayCupCompetitions": [
           "Liga Konferencji (Europa)"
         ],
@@ -15004,35 +15621,44 @@
       "category": null,
       "nationalFriendly": false,
       "odds": null,
-      "forebet": null,
+      "forebet": {
+        "prediction": "2",
+        "probability": 49.0,
+        "exactScore": "0-1",
+        "overUnder": "Under 2.5",
+        "btts": "No",
+        "homeProb": 25,
+        "drawProb": 26,
+        "awayProb": 49
+      },
       "sofascore": {
         "home": 14,
         "draw": 10,
         "away": 77,
-        "votes": 7476
+        "votes": 7647
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
       "focusTeam": "away",
       "scoring": {
         "pick": "2",
-        "prob": 40.3,
+        "prob": 46.2,
         "ev": -999.0,
         "edge": 0.0,
         "kelly": 0.0,
-        "confidence": 24.0,
-        "dataQuality": 0.73
+        "confidence": 27.0,
+        "dataQuality": 0.82
       },
       "tennis": null,
       "baseball": null,
       "confidence": 0,
       "value_bet": false,
       "dataQuality": {
-        "sources_available": 3,
-        "quality_score": 0.6,
+        "sources_available": 4,
+        "quality_score": 0.8,
         "h2h_available": true,
         "h2h_neutral": false,
-        "forebet_available": false,
+        "forebet_available": true,
         "sofascore_available": true,
         "gemini_available": true,
         "odds_available": false,
@@ -15062,12 +15688,12 @@
           "Fatigue risk: high",
           "Sources disagree on prediction"
         ],
-        "data_quality_note": "3/4 sources available (quality: 60%)",
+        "data_quality_note": "4/4 sources available (quality: 80%)",
         "availability_note": "",
         "expected_edge": 0.0,
         "consensus_note": "none (0 sources agree)"
       },
-      "predictionGrade": "F"
+      "predictionGrade": "D"
     },
     {
       "id": 4202385666673007251,
@@ -15377,7 +16003,7 @@
       "predictionGrade": null
     },
     {
-      "id": 3019057469323855543,
+      "id": 914234096450417970,
       "homeTeam": "Galatasaray",
       "awayTeam": "Musspor",
       "time": "23.12.2026 17:30",
@@ -16643,7 +17269,996 @@
       "predictionGrade": "F"
     },
     {
-      "id": -7366494654000167915,
+      "id": 6713148390281269498,
+      "homeTeam": "Al Nassr Riyadh (SAU)",
+      "awayTeam": "Al Wasl (UAE)",
+      "time": "27.12.2026 16:00",
+      "date": "2026-12-22",
+      "league": null,
+      "country": "",
+      "sport": "football",
+      "matchUrl": "https://www.livesport.com/pl/mecz/pilka-nozna/al-nassr-h4I89ZuE/al-wasl-OQuUcn3P/",
+      "qualifies": false,
+      "channelQualifies": false,
+      "channelSkipReasons": [
+        "base_qualification_failed"
+      ],
+      "channelSkipWarnings": [
+        "fan_vote_missing"
+      ],
+      "h2h": {
+        "home": 3,
+        "draw": 0,
+        "away": 1,
+        "total": 4,
+        "winRate": 25
+      },
+      "homeForm": [
+        "W",
+        "W",
+        "W",
+        "W",
+        "W"
+      ],
+      "awayForm": [
+        "D",
+        "W",
+        "W",
+        "W",
+        "W"
+      ],
+      "homeFormHome": [
+        "W",
+        "W",
+        "W",
+        "W",
+        "W"
+      ],
+      "awayFormAway": [
+        "W",
+        "W",
+        "L",
+        "W",
+        "W"
+      ],
+      "formAdvantage": false,
+      "earlySeason": false,
+      "seasonFormConflict": false,
+      "form": {
+        "home": [
+          "W",
+          "W",
+          "W",
+          "W",
+          "W"
+        ],
+        "away": [
+          "D",
+          "W",
+          "W",
+          "W",
+          "W"
+        ],
+        "homeAtHome": [
+          "W",
+          "W",
+          "W",
+          "W",
+          "W"
+        ],
+        "awayAtAway": [
+          "W",
+          "W",
+          "L",
+          "W",
+          "W"
+        ],
+        "homeClean": [
+          "W",
+          "W",
+          "W",
+          "W",
+          "W"
+        ],
+        "awayClean": [
+          "D",
+          "W",
+          "W",
+          "W",
+          "W"
+        ],
+        "homeAtHomeClean": [
+          "W",
+          "W",
+          "W",
+          "W",
+          "W"
+        ],
+        "awayAtAwayClean": [
+          "W",
+          "W",
+          "L",
+          "W",
+          "W"
+        ],
+        "homeCup": [
+          "W",
+          "W"
+        ],
+        "awayCup": [
+          "W",
+          "W"
+        ],
+        "homeCupCompetitions": [
+          "Superpuchar (Arabia Saudyjska)",
+          "AFC Liga Mistrzów (Azja)"
+        ],
+        "awayCupCompetitions": [
+          "AFC Liga Mistrzów (Azja)"
+        ],
+        "homeCompetitions": [
+          "Superpuchar (Arabia Saudyjska)",
+          "Saudi Pro League (Arabia Saudyjska)",
+          "AFC Liga Mistrzów (Azja)"
+        ],
+        "awayCompetitions": [
+          "UAE League (ZEA)",
+          "AFC Liga Mistrzów (Azja)"
+        ],
+        "homeSeason": [
+          "W",
+          "W",
+          "W",
+          "W",
+          "W"
+        ],
+        "awaySeason": [
+          "D",
+          "W",
+          "W",
+          "W",
+          "W"
+        ],
+        "homeAtHomeSeason": [
+          "W",
+          "W",
+          "W",
+          "W",
+          "W"
+        ],
+        "awayAtAwaySeason": [
+          "W",
+          "W",
+          "L"
+        ],
+        "homeSeasonMatches": 5,
+        "awaySeasonMatches": 5,
+        "friendliesExcluded": 0
+      },
+      "category": null,
+      "nationalFriendly": false,
+      "odds": null,
+      "forebet": {
+        "prediction": "1",
+        "probability": 69.0,
+        "exactScore": "2-1",
+        "overUnder": "Over 2.5",
+        "btts": "Yes",
+        "homeProb": 69,
+        "drawProb": 15,
+        "awayProb": 16
+      },
+      "sofascore": {
+        "home": 89,
+        "draw": 6,
+        "away": 5,
+        "votes": 3864
+      },
+      "sofascoreFound": true,
+      "sofascoreSkipReason": null,
+      "focusTeam": "away",
+      "scoring": {
+        "pick": "1",
+        "prob": 73.3,
+        "ev": -999.0,
+        "edge": 0.0,
+        "kelly": 0.0,
+        "confidence": 53.0,
+        "dataQuality": 0.82
+      },
+      "tennis": null,
+      "baseball": null,
+      "confidence": 0,
+      "value_bet": false,
+      "dataQuality": {
+        "sources_available": 4,
+        "quality_score": 0.8,
+        "h2h_available": true,
+        "h2h_neutral": false,
+        "forebet_available": true,
+        "sofascore_available": true,
+        "gemini_available": true,
+        "odds_available": false,
+        "form_available": true,
+        "h2h_count": 4,
+        "consensus_strength": "strong",
+        "market_model_gap": null,
+        "skip_reason": "no_odds"
+      },
+      "availability": {
+        "home_days_since_last": null,
+        "away_days_since_last": null,
+        "home_matches_last_7d": 5,
+        "away_matches_last_7d": 5,
+        "home_retirement_flag": false,
+        "away_retirement_flag": false,
+        "schedule_density_home": "normal",
+        "schedule_density_away": "normal",
+        "fatigue_risk": "high",
+        "availability_impact": 0.0,
+        "home_key_absences": 0,
+        "away_key_absences": 0
+      },
+      "explanation": {
+        "primary_factors": [
+          "Model probability: 73%",
+          "Source consensus: strong (3/4)",
+          "Form advantage confirmed"
+        ],
+        "risk_factors": [
+          "Fatigue risk: high"
+        ],
+        "data_quality_note": "4/4 sources available (quality: 80%)",
+        "availability_note": "",
+        "expected_edge": 0.0,
+        "consensus_note": "strong (3 sources agree)"
+      },
+      "predictionGrade": "B"
+    },
+    {
+      "id": -2015806028271078748,
+      "homeTeam": "West Ham",
+      "awayTeam": "Norwich",
+      "time": "26.12.2026 15:00",
+      "date": "2026-12-22",
+      "league": null,
+      "country": "",
+      "sport": "football",
+      "matchUrl": "https://www.livesport.com/pl/mecz/pilka-nozna/norwich-Qo6off6p/west-ham-Cxq57r8g/",
+      "qualifies": false,
+      "channelQualifies": false,
+      "channelSkipReasons": [
+        "base_qualification_failed"
+      ],
+      "channelSkipWarnings": [
+        "fan_vote_missing"
+      ],
+      "h2h": {
+        "home": 4,
+        "draw": 0,
+        "away": 0,
+        "total": 5,
+        "winRate": 0
+      },
+      "homeForm": [
+        "W",
+        "W",
+        "L",
+        "D",
+        "W"
+      ],
+      "awayForm": [
+        "W",
+        "D",
+        "D",
+        "D",
+        "D"
+      ],
+      "homeFormHome": [
+        "W",
+        "L",
+        "W",
+        "D",
+        "L"
+      ],
+      "awayFormAway": [
+        "D",
+        "D",
+        "D",
+        "W",
+        "W"
+      ],
+      "formAdvantage": false,
+      "earlySeason": false,
+      "seasonFormConflict": false,
+      "form": {
+        "home": [
+          "W",
+          "W",
+          "L",
+          "D",
+          "W"
+        ],
+        "away": [
+          "W",
+          "D",
+          "D",
+          "D",
+          "D"
+        ],
+        "homeAtHome": [
+          "W",
+          "L",
+          "W",
+          "D",
+          "L"
+        ],
+        "awayAtAway": [
+          "D",
+          "D",
+          "D",
+          "W",
+          "W"
+        ],
+        "homeClean": [
+          "W",
+          "W",
+          "L",
+          "D",
+          "W"
+        ],
+        "awayClean": [
+          "W",
+          "D",
+          "D",
+          "D",
+          "D"
+        ],
+        "homeAtHomeClean": [
+          "W",
+          "L",
+          "W",
+          "D",
+          "L"
+        ],
+        "awayAtAwayClean": [
+          "D",
+          "D",
+          "D",
+          "W",
+          "W"
+        ],
+        "homeCup": [
+          "W",
+          "W",
+          "L",
+          "D",
+          "W"
+        ],
+        "awayCup": [
+          "W",
+          "D",
+          "D",
+          "D",
+          "D"
+        ],
+        "homeCupCompetitions": [
+          "Championship (Anglia)"
+        ],
+        "awayCupCompetitions": [
+          "Championship (Anglia)"
+        ],
+        "homeCompetitions": [
+          "Championship (Anglia)"
+        ],
+        "awayCompetitions": [
+          "Championship (Anglia)"
+        ],
+        "homeSeason": [
+          "W",
+          "W",
+          "L",
+          "D",
+          "W"
+        ],
+        "awaySeason": [
+          "W",
+          "D",
+          "D",
+          "D",
+          "D"
+        ],
+        "homeAtHomeSeason": [
+          "W",
+          "L",
+          "W",
+          "D",
+          "L"
+        ],
+        "awayAtAwaySeason": [
+          "D",
+          "D",
+          "D",
+          "W",
+          "W"
+        ],
+        "homeSeasonMatches": 5,
+        "awaySeasonMatches": 5,
+        "friendliesExcluded": 0
+      },
+      "category": null,
+      "nationalFriendly": false,
+      "odds": null,
+      "forebet": {
+        "prediction": "1",
+        "probability": 55.0,
+        "exactScore": "1-1",
+        "overUnder": "Over 2.5",
+        "btts": "Yes",
+        "homeProb": 55,
+        "drawProb": 22,
+        "awayProb": 23
+      },
+      "sofascore": {
+        "home": 82,
+        "draw": 10,
+        "away": 8,
+        "votes": 2633
+      },
+      "sofascoreFound": true,
+      "sofascoreSkipReason": null,
+      "focusTeam": "away",
+      "scoring": {
+        "pick": "1",
+        "prob": 61.2,
+        "ev": -999.0,
+        "edge": 0.0,
+        "kelly": 0.0,
+        "confidence": 48.0,
+        "dataQuality": 0.82
+      },
+      "tennis": null,
+      "baseball": null,
+      "confidence": 0,
+      "value_bet": false,
+      "dataQuality": {
+        "sources_available": 4,
+        "quality_score": 0.8,
+        "h2h_available": true,
+        "h2h_neutral": false,
+        "forebet_available": true,
+        "sofascore_available": true,
+        "gemini_available": true,
+        "odds_available": false,
+        "form_available": true,
+        "h2h_count": 5,
+        "consensus_strength": "strong",
+        "market_model_gap": null,
+        "skip_reason": "no_odds"
+      },
+      "availability": {
+        "home_days_since_last": null,
+        "away_days_since_last": null,
+        "home_matches_last_7d": 5,
+        "away_matches_last_7d": 5,
+        "home_retirement_flag": false,
+        "away_retirement_flag": false,
+        "schedule_density_home": "normal",
+        "schedule_density_away": "normal",
+        "fatigue_risk": "high",
+        "availability_impact": 0.0,
+        "home_key_absences": 0,
+        "away_key_absences": 0
+      },
+      "explanation": {
+        "primary_factors": [
+          "Source consensus: strong (3/4)"
+        ],
+        "risk_factors": [
+          "Fatigue risk: high"
+        ],
+        "data_quality_note": "4/4 sources available (quality: 80%)",
+        "availability_note": "",
+        "expected_edge": 0.0,
+        "consensus_note": "strong (3 sources agree)"
+      },
+      "predictionGrade": "C"
+    },
+    {
+      "id": -5974110997712749053,
+      "homeTeam": "Anderlecht",
+      "awayTeam": "St. Truiden",
+      "time": "27.12.2026 12:30",
+      "date": "2026-12-22",
+      "league": null,
+      "country": "",
+      "sport": "football",
+      "matchUrl": "https://www.livesport.com/pl/mecz/pilka-nozna/anderlecht-vslqAKNo/st-truiden-d2EjBxMM/",
+      "qualifies": false,
+      "channelQualifies": false,
+      "channelSkipReasons": [
+        "base_qualification_failed"
+      ],
+      "channelSkipWarnings": [
+        "fan_vote_missing"
+      ],
+      "h2h": {
+        "home": 3,
+        "draw": 0,
+        "away": 1,
+        "total": 5,
+        "winRate": 20
+      },
+      "homeForm": [
+        "W",
+        "W",
+        "L",
+        "W",
+        "W"
+      ],
+      "awayForm": [
+        "W",
+        "L",
+        "D",
+        "W",
+        "L"
+      ],
+      "homeFormHome": [
+        "W",
+        "L",
+        "W",
+        "W",
+        "W"
+      ],
+      "awayFormAway": [
+        "L",
+        "D",
+        "L",
+        "W",
+        "D"
+      ],
+      "formAdvantage": false,
+      "earlySeason": false,
+      "seasonFormConflict": false,
+      "form": {
+        "home": [
+          "W",
+          "W",
+          "L",
+          "W",
+          "W"
+        ],
+        "away": [
+          "W",
+          "L",
+          "D",
+          "W",
+          "L"
+        ],
+        "homeAtHome": [
+          "W",
+          "L",
+          "W",
+          "W",
+          "W"
+        ],
+        "awayAtAway": [
+          "L",
+          "D",
+          "L",
+          "W",
+          "D"
+        ],
+        "homeClean": [
+          "W",
+          "W",
+          "L",
+          "W",
+          "W"
+        ],
+        "awayClean": [
+          "W",
+          "L",
+          "D",
+          "W",
+          "L"
+        ],
+        "homeAtHomeClean": [
+          "W",
+          "L",
+          "W",
+          "W",
+          "W"
+        ],
+        "awayAtAwayClean": [
+          "L",
+          "D",
+          "L",
+          "W",
+          "D"
+        ],
+        "homeCup": [
+          "L",
+          "W"
+        ],
+        "awayCup": [
+          "L",
+          "W",
+          "L"
+        ],
+        "homeCupCompetitions": [
+          "Liga Europy (Europa)"
+        ],
+        "awayCupCompetitions": [
+          "Liga Konferencji (Europa)",
+          "Puchar Belgii (Belgia)"
+        ],
+        "homeCompetitions": [
+          "Jupiler League (Belgia)",
+          "Liga Europy (Europa)"
+        ],
+        "awayCompetitions": [
+          "Jupiler League (Belgia)",
+          "Liga Konferencji (Europa)",
+          "Puchar Belgii (Belgia)"
+        ],
+        "homeSeason": [
+          "W",
+          "W",
+          "L",
+          "W",
+          "W"
+        ],
+        "awaySeason": [
+          "W",
+          "L",
+          "D",
+          "W",
+          "L"
+        ],
+        "homeAtHomeSeason": [
+          "W",
+          "L",
+          "W",
+          "W",
+          "W"
+        ],
+        "awayAtAwaySeason": [
+          "L",
+          "D",
+          "L",
+          "W",
+          "D"
+        ],
+        "homeSeasonMatches": 5,
+        "awaySeasonMatches": 5,
+        "friendliesExcluded": 0
+      },
+      "category": null,
+      "nationalFriendly": false,
+      "odds": null,
+      "forebet": {
+        "prediction": "1",
+        "probability": 55.0,
+        "exactScore": "2-1",
+        "overUnder": "Over 2.5",
+        "btts": "Yes",
+        "homeProb": 55,
+        "drawProb": 22,
+        "awayProb": 23
+      },
+      "sofascore": {
+        "home": 85,
+        "draw": 8,
+        "away": 6,
+        "votes": 1462
+      },
+      "sofascoreFound": true,
+      "sofascoreSkipReason": null,
+      "focusTeam": "away",
+      "scoring": {
+        "pick": "1",
+        "prob": 69.0,
+        "ev": -999.0,
+        "edge": 0.0,
+        "kelly": 0.0,
+        "confidence": 51.0,
+        "dataQuality": 0.82
+      },
+      "tennis": null,
+      "baseball": null,
+      "confidence": 0,
+      "value_bet": false,
+      "dataQuality": {
+        "sources_available": 4,
+        "quality_score": 0.8,
+        "h2h_available": true,
+        "h2h_neutral": false,
+        "forebet_available": true,
+        "sofascore_available": true,
+        "gemini_available": true,
+        "odds_available": false,
+        "form_available": true,
+        "h2h_count": 5,
+        "consensus_strength": "strong",
+        "market_model_gap": null,
+        "skip_reason": "no_odds"
+      },
+      "availability": {
+        "home_days_since_last": null,
+        "away_days_since_last": null,
+        "home_matches_last_7d": 5,
+        "away_matches_last_7d": 5,
+        "home_retirement_flag": false,
+        "away_retirement_flag": false,
+        "schedule_density_home": "normal",
+        "schedule_density_away": "normal",
+        "fatigue_risk": "high",
+        "availability_impact": 0.0,
+        "home_key_absences": 0,
+        "away_key_absences": 0
+      },
+      "explanation": {
+        "primary_factors": [
+          "Source consensus: strong (3/4)",
+          "Form advantage confirmed"
+        ],
+        "risk_factors": [
+          "Fatigue risk: high"
+        ],
+        "data_quality_note": "4/4 sources available (quality: 80%)",
+        "availability_note": "",
+        "expected_edge": 0.0,
+        "consensus_note": "strong (3 sources agree)"
+      },
+      "predictionGrade": "B"
+    },
+    {
+      "id": -7275976546609572721,
+      "homeTeam": "Club Brugge",
+      "awayTeam": "Charleroi",
+      "time": "26.12.2026 12:30",
+      "date": "2026-12-22",
+      "league": null,
+      "country": "",
+      "sport": "football",
+      "matchUrl": "https://www.livesport.com/pl/mecz/pilka-nozna/charleroi-WIPDJ0hb/club-brugge-rgTHIK74/",
+      "qualifies": false,
+      "channelQualifies": false,
+      "channelSkipReasons": [
+        "base_qualification_failed"
+      ],
+      "channelSkipWarnings": [
+        "fan_vote_missing"
+      ],
+      "h2h": {
+        "home": 3,
+        "draw": 0,
+        "away": 1,
+        "total": 5,
+        "winRate": 20
+      },
+      "homeForm": [
+        "D",
+        "W",
+        "L",
+        "L",
+        "L"
+      ],
+      "awayForm": [
+        "L",
+        "L",
+        "W",
+        "D",
+        "D"
+      ],
+      "homeFormHome": [
+        "W",
+        "L",
+        "L",
+        "D",
+        "W"
+      ],
+      "awayFormAway": [
+        "L",
+        "W",
+        "L",
+        "D",
+        "W"
+      ],
+      "formAdvantage": false,
+      "earlySeason": false,
+      "seasonFormConflict": false,
+      "form": {
+        "home": [
+          "D",
+          "W",
+          "L",
+          "L",
+          "L"
+        ],
+        "away": [
+          "L",
+          "L",
+          "W",
+          "D",
+          "D"
+        ],
+        "homeAtHome": [
+          "W",
+          "L",
+          "L",
+          "D",
+          "W"
+        ],
+        "awayAtAway": [
+          "L",
+          "W",
+          "L",
+          "D",
+          "W"
+        ],
+        "homeClean": [
+          "D",
+          "W",
+          "L",
+          "L",
+          "L"
+        ],
+        "awayClean": [
+          "L",
+          "L",
+          "W",
+          "D",
+          "D"
+        ],
+        "homeAtHomeClean": [
+          "W",
+          "L",
+          "L",
+          "D",
+          "W"
+        ],
+        "awayAtAwayClean": [
+          "L",
+          "W",
+          "L",
+          "D",
+          "W"
+        ],
+        "homeCup": [
+          "L",
+          "L"
+        ],
+        "awayCup": [
+          "W"
+        ],
+        "homeCupCompetitions": [
+          "Liga Mistrzów (Europa)",
+          "Puchar Belgii (Belgia)"
+        ],
+        "awayCupCompetitions": [
+          "Puchar Belgii (Belgia)"
+        ],
+        "homeCompetitions": [
+          "Jupiler League (Belgia)",
+          "Liga Mistrzów (Europa)",
+          "Puchar Belgii (Belgia)"
+        ],
+        "awayCompetitions": [
+          "Jupiler League (Belgia)",
+          "Puchar Belgii (Belgia)"
+        ],
+        "homeSeason": [
+          "D",
+          "W",
+          "L",
+          "L",
+          "L"
+        ],
+        "awaySeason": [
+          "L",
+          "L",
+          "W",
+          "D",
+          "D"
+        ],
+        "homeAtHomeSeason": [
+          "W",
+          "L",
+          "L",
+          "D",
+          "W"
+        ],
+        "awayAtAwaySeason": [
+          "L",
+          "W",
+          "L"
+        ],
+        "homeSeasonMatches": 5,
+        "awaySeasonMatches": 5,
+        "friendliesExcluded": 0
+      },
+      "category": null,
+      "nationalFriendly": false,
+      "odds": null,
+      "forebet": {
+        "prediction": "1",
+        "probability": 65.0,
+        "exactScore": "2-1",
+        "overUnder": "Over 2.5",
+        "btts": "Yes",
+        "homeProb": 65,
+        "drawProb": 18,
+        "awayProb": 17
+      },
+      "sofascore": {
+        "home": 86,
+        "draw": 9,
+        "away": 5,
+        "votes": 2588
+      },
+      "sofascoreFound": true,
+      "sofascoreSkipReason": null,
+      "focusTeam": "away",
+      "scoring": {
+        "pick": "1",
+        "prob": 61.2,
+        "ev": -999.0,
+        "edge": 0.0,
+        "kelly": 0.0,
+        "confidence": 41.0,
+        "dataQuality": 0.82
+      },
+      "tennis": null,
+      "baseball": null,
+      "confidence": 0,
+      "value_bet": false,
+      "dataQuality": {
+        "sources_available": 4,
+        "quality_score": 0.8,
+        "h2h_available": true,
+        "h2h_neutral": false,
+        "forebet_available": true,
+        "sofascore_available": true,
+        "gemini_available": true,
+        "odds_available": false,
+        "form_available": true,
+        "h2h_count": 5,
+        "consensus_strength": "moderate",
+        "market_model_gap": null,
+        "skip_reason": "no_odds"
+      },
+      "availability": {
+        "home_days_since_last": null,
+        "away_days_since_last": null,
+        "home_matches_last_7d": 5,
+        "away_matches_last_7d": 5,
+        "home_retirement_flag": false,
+        "away_retirement_flag": false,
+        "schedule_density_home": "normal",
+        "schedule_density_away": "normal",
+        "fatigue_risk": "high",
+        "availability_impact": 0.0,
+        "home_key_absences": 0,
+        "away_key_absences": 0
+      },
+      "explanation": {
+        "primary_factors": [
+          "Source consensus: moderate (2/4)"
+        ],
+        "risk_factors": [
+          "Fatigue risk: high"
+        ],
+        "data_quality_note": "4/4 sources available (quality: 80%)",
+        "availability_note": "",
+        "expected_edge": 0.0,
+        "consensus_note": "moderate (2 sources agree)"
+      },
+      "predictionGrade": "C"
+    },
+    {
+      "id": 8069402876936914550,
       "homeTeam": "Celtic",
       "awayTeam": "Motherwell",
       "time": "26.12.2026 15:00",
@@ -16758,11 +18373,11 @@
         "homeCup": [
           "W"
         ],
-        "awayCup": [],
+        "awayCup": null,
         "homeCupCompetitions": [
           "Liga Europy (Europa)"
         ],
-        "awayCupCompetitions": [],
+        "awayCupCompetitions": null,
         "homeCompetitions": [
           "Premiership (Szkocja)",
           "Liga Europy (Europa)"
@@ -16804,23 +18419,32 @@
       "category": null,
       "nationalFriendly": false,
       "odds": null,
-      "forebet": null,
+      "forebet": {
+        "prediction": "1",
+        "probability": 78.0,
+        "exactScore": "2-0",
+        "overUnder": "Over 2.5",
+        "btts": "Yes",
+        "homeProb": 78,
+        "drawProb": 13,
+        "awayProb": 9
+      },
       "sofascore": {
         "home": 89,
         "draw": 8,
         "away": 4,
-        "votes": 1973
+        "votes": 2020
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
       "focusTeam": "away",
       "scoring": {
         "pick": "1",
-        "prob": 86.2,
+        "prob": 91.9,
         "ev": -999.0,
         "edge": 0.0,
         "kelly": 0.0,
-        "confidence": 57.0,
+        "confidence": 61.0,
         "dataQuality": 0.73
       },
       "tennis": null,
@@ -16828,11 +18452,11 @@
       "confidence": 0,
       "value_bet": false,
       "dataQuality": {
-        "sources_available": 3,
-        "quality_score": 0.6,
+        "sources_available": 4,
+        "quality_score": 0.8,
         "h2h_available": true,
         "h2h_neutral": false,
-        "forebet_available": false,
+        "forebet_available": true,
         "sofascore_available": true,
         "gemini_available": true,
         "odds_available": false,
@@ -16858,14 +18482,14 @@
       },
       "explanation": {
         "primary_factors": [
-          "Model probability: 86%",
-          "Source consensus: moderate (2/3)",
+          "Model probability: 92%",
+          "Source consensus: moderate (2/4)",
           "Form advantage confirmed"
         ],
         "risk_factors": [
           "Fatigue risk: high"
         ],
-        "data_quality_note": "3/4 sources available (quality: 60%)",
+        "data_quality_note": "4/4 sources available (quality: 80%)",
         "availability_note": "",
         "expected_edge": 0.0,
         "consensus_note": "moderate (2 sources agree)"
@@ -17284,23 +18908,32 @@
       "category": null,
       "nationalFriendly": false,
       "odds": null,
-      "forebet": null,
+      "forebet": {
+        "prediction": "1",
+        "probability": 56.0,
+        "exactScore": "1-0",
+        "overUnder": "Over 2.5",
+        "btts": "Yes",
+        "homeProb": 56,
+        "drawProb": 23,
+        "awayProb": 21
+      },
       "sofascore": {
-        "home": 80,
-        "draw": 10,
+        "home": 81,
+        "draw": 9,
         "away": 10,
-        "votes": 1100
+        "votes": 1124
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
       "focusTeam": "away",
       "scoring": {
         "pick": "1",
-        "prob": 47.7,
+        "prob": 55.3,
         "ev": -999.0,
         "edge": 0.0,
         "kelly": 0.0,
-        "confidence": 24.0,
+        "confidence": 31.0,
         "dataQuality": 0.73
       },
       "tennis": null,
@@ -17308,17 +18941,17 @@
       "confidence": 0,
       "value_bet": false,
       "dataQuality": {
-        "sources_available": 3,
-        "quality_score": 0.6,
+        "sources_available": 4,
+        "quality_score": 0.8,
         "h2h_available": true,
         "h2h_neutral": false,
-        "forebet_available": false,
+        "forebet_available": true,
         "sofascore_available": true,
         "gemini_available": true,
         "odds_available": false,
         "form_available": true,
         "h2h_count": 5,
-        "consensus_strength": "weak",
+        "consensus_strength": "moderate",
         "market_model_gap": null,
         "skip_reason": "no_odds"
       },
@@ -17338,18 +18971,18 @@
       },
       "explanation": {
         "primary_factors": [
+          "Source consensus: moderate (2/4)",
           "Form advantage confirmed"
         ],
         "risk_factors": [
-          "Fatigue risk: high",
-          "Sources disagree on prediction"
+          "Fatigue risk: high"
         ],
-        "data_quality_note": "3/4 sources available (quality: 60%)",
+        "data_quality_note": "4/4 sources available (quality: 80%)",
         "availability_note": "",
         "expected_edge": 0.0,
-        "consensus_note": "weak (1 sources agree)"
+        "consensus_note": "moderate (2 sources agree)"
       },
-      "predictionGrade": "F"
+      "predictionGrade": "C"
     },
     {
       "id": 3551567301266261985,
@@ -17519,23 +19152,32 @@
       "category": null,
       "nationalFriendly": false,
       "odds": null,
-      "forebet": null,
+      "forebet": {
+        "prediction": "1",
+        "probability": 39.0,
+        "exactScore": "1-1",
+        "overUnder": "Over 2.5",
+        "btts": "Yes",
+        "homeProb": 39,
+        "drawProb": 22,
+        "awayProb": 39
+      },
       "sofascore": {
         "home": 86,
         "draw": 5,
         "away": 10,
-        "votes": 3696
+        "votes": 3759
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
       "focusTeam": "away",
       "scoring": {
         "pick": "1",
-        "prob": 47.7,
+        "prob": 40.3,
         "ev": -999.0,
         "edge": 0.0,
         "kelly": 0.0,
-        "confidence": 30.0,
+        "confidence": 28.0,
         "dataQuality": 0.73
       },
       "tennis": null,
@@ -17543,17 +19185,17 @@
       "confidence": 0,
       "value_bet": false,
       "dataQuality": {
-        "sources_available": 3,
-        "quality_score": 0.6,
+        "sources_available": 4,
+        "quality_score": 0.8,
         "h2h_available": true,
         "h2h_neutral": false,
-        "forebet_available": false,
+        "forebet_available": true,
         "sofascore_available": true,
         "gemini_available": true,
         "odds_available": false,
         "form_available": true,
         "h2h_count": 5,
-        "consensus_strength": "weak",
+        "consensus_strength": "moderate",
         "market_model_gap": null,
         "skip_reason": "no_odds"
       },
@@ -17572,17 +19214,18 @@
         "away_key_absences": 0
       },
       "explanation": {
-        "primary_factors": [],
-        "risk_factors": [
-          "Fatigue risk: high",
-          "Sources disagree on prediction"
+        "primary_factors": [
+          "Source consensus: moderate (2/4)"
         ],
-        "data_quality_note": "3/4 sources available (quality: 60%)",
+        "risk_factors": [
+          "Fatigue risk: high"
+        ],
+        "data_quality_note": "4/4 sources available (quality: 80%)",
         "availability_note": "",
         "expected_edge": 0.0,
-        "consensus_note": "weak (1 sources agree)"
+        "consensus_note": "moderate (2 sources agree)"
       },
-      "predictionGrade": "F"
+      "predictionGrade": "D"
     },
     {
       "id": -1942807095336177680,
@@ -17826,12 +19469,21 @@
       "category": null,
       "nationalFriendly": false,
       "odds": null,
-      "forebet": null,
+      "forebet": {
+        "prediction": "1",
+        "probability": 65.0,
+        "exactScore": "2-1",
+        "overUnder": "Over 2.5",
+        "btts": "Yes",
+        "homeProb": 65,
+        "drawProb": 18,
+        "awayProb": 17
+      },
       "sofascore": {
         "home": 85,
         "draw": 10,
         "away": 5,
-        "votes": 991
+        "votes": 1013
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
@@ -17842,7 +19494,7 @@
         "ev": -999.0,
         "edge": 0.0,
         "kelly": 0.0,
-        "confidence": 38.0,
+        "confidence": 41.0,
         "dataQuality": 0.73
       },
       "tennis": null,
@@ -17850,11 +19502,11 @@
       "confidence": 0,
       "value_bet": false,
       "dataQuality": {
-        "sources_available": 3,
-        "quality_score": 0.6,
+        "sources_available": 4,
+        "quality_score": 0.8,
         "h2h_available": true,
         "h2h_neutral": false,
-        "forebet_available": false,
+        "forebet_available": true,
         "sofascore_available": true,
         "gemini_available": true,
         "odds_available": false,
@@ -17880,18 +19532,18 @@
       },
       "explanation": {
         "primary_factors": [
-          "Source consensus: moderate (2/3)",
+          "Source consensus: moderate (2/4)",
           "Form advantage confirmed"
         ],
         "risk_factors": [
           "Fatigue risk: high"
         ],
-        "data_quality_note": "3/4 sources available (quality: 60%)",
+        "data_quality_note": "4/4 sources available (quality: 80%)",
         "availability_note": "",
         "expected_edge": 0.0,
         "consensus_note": "moderate (2 sources agree)"
       },
-      "predictionGrade": "D"
+      "predictionGrade": "C"
     },
     {
       "id": -5412925066601905664,
