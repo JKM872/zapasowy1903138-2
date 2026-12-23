@@ -83579,7 +83579,7 @@
       "earlySeason": false,
       "seasonFormConflict": false,
       "staleModel": false,
-      "marketGapPp": null,
+      "marketGapPp": 3.1,
       "predictionGradeRaw": null,
       "sofascore": {
         "found": null,
@@ -83592,11 +83592,11 @@
         "skipReason": null
       },
       "odds": {
-        "home": null,
+        "home": 1.18,
         "draw": null,
-        "away": null,
-        "source": null,
-        "bookmaker": null,
+        "away": 5.0,
+        "source": "pinnacle",
+        "bookmaker": "Pinnacle",
         "note": "brak_kursow|sofascore_zle_dopasowanie",
         "forebet": {
           "home": null,
@@ -83617,13 +83617,14 @@
       "scoring": {
         "pick": "1",
         "prob": 51.9,
-        "ev": null,
-        "edge": null,
+        "ev": -0.244,
+        "edge": -20.7,
         "sources": 3,
         "components": {
           "forebet": 0.65,
           "h2h": 0.333,
-          "form": 0.5
+          "form": 0.5,
+          "odds": 0.847
         }
       },
       "predictionGrade": "F",
@@ -84726,7 +84727,7 @@
       "earlySeason": false,
       "seasonFormConflict": false,
       "staleModel": false,
-      "marketGapPp": null,
+      "marketGapPp": 4.5,
       "predictionGradeRaw": null,
       "sofascore": {
         "found": null,
@@ -84739,11 +84740,11 @@
         "skipReason": null
       },
       "odds": {
-        "home": null,
+        "home": 1.05,
         "draw": null,
-        "away": null,
-        "source": null,
-        "bookmaker": null,
+        "away": 10.0,
+        "source": "pinnacle",
+        "bookmaker": "Pinnacle",
         "note": "brak_kursow|sofascore_zle_dopasowanie",
         "forebet": {
           "home": null,
@@ -84764,12 +84765,13 @@
       "scoring": {
         "pick": "1",
         "prob": 64.4,
-        "ev": null,
-        "edge": null,
+        "ev": -0.135,
+        "edge": -12.8,
         "sources": 2,
         "components": {
           "forebet": 0.72,
-          "form": 0.5
+          "form": 0.5,
+          "odds": 0.952
         }
       },
       "predictionGrade": "D",
@@ -85978,7 +85980,7 @@
       "earlySeason": false,
       "seasonFormConflict": false,
       "staleModel": false,
-      "marketGapPp": null,
+      "marketGapPp": 4.4,
       "predictionGradeRaw": null,
       "sofascore": {
         "found": null,
@@ -85991,11 +85993,11 @@
         "skipReason": null
       },
       "odds": {
-        "home": null,
+        "home": 1.25,
         "draw": null,
-        "away": null,
-        "source": null,
-        "bookmaker": null,
+        "away": 4.1,
+        "source": "pinnacle",
+        "bookmaker": "Pinnacle",
         "note": "brak_kursow|sofascore_zle_dopasowanie",
         "forebet": {
           "home": null,
@@ -86016,13 +86018,14 @@
       "scoring": {
         "pick": "1",
         "prob": 71.4,
-        "ev": null,
-        "edge": null,
+        "ev": 0.017,
+        "edge": 1.3,
         "sources": 3,
         "components": {
           "forebet": 0.59,
           "h2h": 1.0,
-          "form": 0.6
+          "form": 0.6,
+          "odds": 0.8
         }
       },
       "predictionGrade": "D",
@@ -92299,7 +92302,7 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 207,
+        "votes": 512,
         "homeProb": 78,
         "awayProb": 22,
         "url": "https://www.sofascore.com/basketball/match/17212187",
@@ -92321,11 +92324,11 @@
         }
       },
       "ai": {
-        "prediction": null,
-        "confidence": null,
-        "recommendation": null,
-        "reasoning": null,
-        "provider": null
+        "prediction": "Bakken Bears are heavily favored to secure a home victory against Denizli Basket, backed by superior home dominance and an impressive 24-4 season record. The data clearly points toward a comfortable win for the Danish side in this FIBA Europe Cup matchup.",
+        "confidence": 78,
+        "recommendation": "HIGH",
+        "reasoning": "The head-to-head history is short but favors Bakken Bears with a 100% home win rate from their single prior meeting. Bakken enters this match boasting an exceptional home form of 9 wins in their last 10 games, alongside an overall stellar 20-0-4 season record. In stark contrast, Denizli Basket struggles mightily on the road, managing just 1 win in their last 10 away fixtures and holding a sub-par 9-0-13 season record. Bookmaker odds of 1.498 (implied ~66.7%) align closely with the PicklyPro gaussian_margin model prediction of 65.0% home win probability, indicating a fair and accurate market assessment. Overall risk is relatively low given the vast disparity in venue-specific performance and Elo ratings (1724.4 for Bakken vs. 1479.0 for Denizli).",
+        "provider": "gemini:gemini-3.5-flash-lite"
       },
       "aiDecision": {
         "source": "gemini-decision-1",
@@ -93612,9 +93615,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 489,
-        "homeProb": 63,
-        "awayProb": 37,
+        "votes": 1026,
+        "homeProb": 65,
+        "awayProb": 35,
         "url": "https://www.sofascore.com/basketball/match/16611535",
         "orientation": "direct",
         "unavailable": false,
@@ -93634,15 +93637,21 @@
         }
       },
       "ai": {
-        "prediction": null,
-        "confidence": null,
-        "recommendation": null,
-        "reasoning": null,
-        "provider": null
+        "prediction": "Bonn’s superior momentum and recent winning streak outweigh Porto's home-court advantage, making the visitors the clear favorites to secure the win.",
+        "confidence": 72,
+        "recommendation": "MEDIUM",
+        "reasoning": "Bonn enters this matchup on a dominant 7-game winning streak, showcasing a level of consistency that contrasts sharply with Porto's recent inconsistency (2 losses in their last 5). While Porto maintains a strong home record (winning 9 of their last 10 at home), Bonn’s overall Elo rating of 1618.8 and the PicklyPro model’s 55% win probability suggest the visitors possess the higher ceiling. The bookmaker odds of 1.645 for Bonn imply an implied probability of approximately 60.8%, which aligns with the model's assessment of a clear edge for the away side. Although Porto has been formidable at home, their lack of H2H success against Bonn (0% win rate) suggests a tactical mismatch. The risk remains moderate given Bonn's historically poor away form (losing 4 of their last 5 on the road), but their current form surge is the primary driver for this selection.",
+        "provider": "gemini:gemini-3.1-flash-lite"
       },
       "aiDecision": null,
-      "injuries": null,
-      "injuryCounts": null,
+      "injuries": {
+        "home": [],
+        "away": []
+      },
+      "injuryCounts": {
+        "home": 0,
+        "away": 0
+      },
       "scoring": {
         "pick": "1",
         "prob": 52.3,
@@ -94849,13 +94858,13 @@
       "marketGapPp": 2.8,
       "predictionGradeRaw": null,
       "sofascore": {
-        "found": null,
-        "votes": null,
-        "homeProb": null,
-        "awayProb": null,
-        "url": null,
-        "orientation": null,
-        "unavailable": null,
+        "found": true,
+        "votes": 437,
+        "homeProb": 18,
+        "awayProb": 82,
+        "url": "https://www.sofascore.com/basketball/match/17206885",
+        "orientation": "direct",
+        "unavailable": false,
         "skipReason": null
       },
       "odds": {
@@ -94872,13 +94881,20 @@
         }
       },
       "ai": {
-        "prediction": null,
-        "confidence": null,
-        "recommendation": null,
-        "reasoning": null,
-        "provider": null
+        "prediction": "Promitheas is expected to secure a comfortable victory, leveraging their historical dominance over Opava and a superior talent profile in the FIBA Europe Cup. The statistical model and bookmaker odds align to suggest a high probability of an away win.",
+        "confidence": 82,
+        "recommendation": "HIGH",
+        "reasoning": "Promitheas holds a perfect 3-0 record against Opava in their last three meetings, establishing a clear psychological and tactical edge. While both teams have struggled with consistency recently, Opava’s home form is particularly concerning, with 8 losses in their last 10 home games. The PicklyPro engine identifies a significant 32 percentage point gap between the teams, reinforcing the 66% win probability for the visitors. Bookmaker odds of 1.461 for Promitheas reflect a strong implied probability of victory, offering a fair value compared to the model's calculated fair odds of 1.52. Overall, the combination of historical H2H superiority and Opava's inability to defend their home court makes an away win the most logical outcome.",
+        "provider": "gemini:gemini-3.1-flash-lite"
       },
-      "aiDecision": null,
+      "aiDecision": {
+        "source": "gemini-decision-1",
+        "approveProb": 0.089,
+        "action": "SKIP_TRAP",
+        "trapRisk": "medium",
+        "editorialScore": 0.104,
+        "confidence": 0.886
+      },
       "injuries": null,
       "injuryCounts": null,
       "scoring": {
@@ -94890,7 +94906,8 @@
         "components": {
           "forebet": 0.74,
           "form": 0.45,
-          "odds": 0.752
+          "odds": 0.752,
+          "sofascore": 0.82
         }
       },
       "predictionGrade": "B",
@@ -97423,9 +97440,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 211,
-        "homeProb": 37,
-        "awayProb": 63,
+        "votes": 515,
+        "homeProb": 46,
+        "awayProb": 54,
         "url": "https://www.sofascore.com/basketball/match/17212138",
         "orientation": "direct",
         "unavailable": false,
@@ -97445,11 +97462,11 @@
         }
       },
       "ai": {
-        "prediction": null,
-        "confidence": null,
-        "recommendation": null,
-        "reasoning": null,
-        "provider": null
+        "prediction": "Trepca is expected to leverage their strong home-court advantage and superior Elo rating to secure a victory against Trier. Despite the H2H deficit, Trepca’s consistent winning form at home makes them the statistically sound choice.",
+        "confidence": 68,
+        "recommendation": "MEDIUM",
+        "reasoning": "Trepca enters this matchup with a dominant home record, having won 8 of their last 10 games at their own venue. While Trier holds a 1-0 H2H advantage, Trepca’s higher Elo rating of 1688.3 compared to Trier’s 1641.0 suggests a higher baseline of performance. The bookmaker odds of 1.538 imply a win probability of approximately 65%, which aligns closely with the PicklyPro model’s 59% projection. Although Trier has shown strong overall form with 8 wins in their last 10, their away record is slightly more volatile than Trepca’s home consistency. The 18-percentage-point gap identified by the model provides a sufficient margin to favor the home side in this FIBA Europe Cup clash.",
+        "provider": "gemini:gemini-3.1-flash-lite"
       },
       "aiDecision": null,
       "injuries": null,
@@ -102323,13 +102340,13 @@
       "marketGapPp": 4.1,
       "predictionGradeRaw": null,
       "sofascore": {
-        "found": null,
-        "votes": null,
-        "homeProb": null,
-        "awayProb": null,
-        "url": null,
-        "orientation": null,
-        "unavailable": null,
+        "found": true,
+        "votes": 329,
+        "homeProb": 19,
+        "awayProb": 81,
+        "url": "https://www.sofascore.com/basketball/match/17212167",
+        "orientation": "direct",
+        "unavailable": false,
         "skipReason": null
       },
       "odds": {
@@ -102346,13 +102363,20 @@
         }
       },
       "ai": {
-        "prediction": null,
-        "confidence": null,
-        "recommendation": null,
-        "reasoning": null,
-        "provider": null
+        "prediction": "Korfez Basket is expected to secure a road victory, leveraging their superior Elo rating and consistent winning form against a Bashkimi side that struggles with consistency.",
+        "confidence": 78,
+        "recommendation": "HIGH",
+        "reasoning": "Korfez Basket enters this matchup with a higher Elo rating of 1551.9 compared to Bashkimi’s 1506.4, signaling a clear talent gap. While Bashkimi has shown strong home form (winning 8 of their last 10 at home), their overall season record of 12-10 is inferior to Korfez’s 14-9. The PicklyPro model identifies a significant 42-percentage-point gap, favoring the away side with a 71.0% win probability. Bookmaker odds of 1.358 align with the statistical expectation, offering a fair value assessment compared to the calculated fair odds of 1.41. Given the 81% fan sentiment and the analytical consensus, Korfez is well-positioned to capitalize on their superior international cup performance.",
+        "provider": "gemini:gemini-3.1-flash-lite"
       },
-      "aiDecision": null,
+      "aiDecision": {
+        "source": "gemini-decision-1",
+        "approveProb": 0.095,
+        "action": "SKIP_TRAP",
+        "trapRisk": "medium",
+        "editorialScore": 0.13,
+        "confidence": 0.898
+      },
       "injuries": null,
       "injuryCounts": null,
       "scoring": {
@@ -102364,7 +102388,8 @@
         "components": {
           "forebet": 0.78,
           "form": 0.6,
-          "odds": 0.784
+          "odds": 0.784,
+          "sofascore": 0.81
         }
       },
       "predictionGrade": "B",
@@ -104852,7 +104877,9 @@
       "qualifies": true,
       "channelQualifies": true,
       "emailQualifies": true,
-      "skipReasons": [],
+      "skipReasons": [
+        "kurs_ponizej_progu"
+      ],
       "forebet": {
         "prediction": "1",
         "probability": 63.0,
@@ -108796,9 +108823,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 4834,
-        "homeProb": 59,
-        "awayProb": 41,
+        "votes": 8666,
+        "homeProb": 60,
+        "awayProb": 40,
         "url": "https://www.sofascore.com/basketball/match/16670653",
         "orientation": "direct",
         "unavailable": false,
@@ -108818,11 +108845,11 @@
         }
       },
       "ai": {
-        "prediction": null,
-        "confidence": null,
-        "recommendation": null,
-        "reasoning": null,
-        "provider": null
+        "prediction": "Zalgiris Kaunas will leverage their dominant home-court advantage and superior recent momentum to secure a victory against Valencia. The statistical edge in Elo ratings and the 54% win probability model support a narrow but decisive home win.",
+        "confidence": 68,
+        "recommendation": "MEDIUM",
+        "reasoning": "Zalgiris Kaunas holds a solid 6-4 historical edge in head-to-head meetings and has demonstrated exceptional form at home, winning 7 of their last 10 games in Kaunas. While Valencia has shown resilience on the road, their overall form remains inconsistent compared to the home side's recent trajectory. The PicklyPro model identifies a clear value gap, setting fair odds for a home win at 1.85 compared to the current market price of 1.794. With an Elo rating of 1725.0 versus Valencia’s 1710.8, Zalgiris maintains a slight but meaningful performance advantage. The 60% fan sentiment further aligns with the data-driven expectation that the home crowd will provide the necessary boost to overcome Valencia's defensive efforts.",
+        "provider": "gemini:gemini-3.1-flash-lite"
       },
       "aiDecision": null,
       "injuries": null,
@@ -110132,9 +110159,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 105,
-        "homeProb": 81,
-        "awayProb": 19,
+        "votes": 249,
+        "homeProb": 84,
+        "awayProb": 16,
         "url": "https://www.sofascore.com/basketball/match/16476567",
         "orientation": "direct",
         "unavailable": false,
@@ -111414,9 +111441,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 1582,
-        "homeProb": 17,
-        "awayProb": 83,
+        "votes": 2622,
+        "homeProb": 19,
+        "awayProb": 81,
         "url": "https://www.sofascore.com/basketball/match/16561758",
         "orientation": "direct",
         "unavailable": false,
@@ -112683,9 +112710,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 160,
-        "homeProb": 80,
-        "awayProb": 20,
+        "votes": 436,
+        "homeProb": 79,
+        "awayProb": 21,
         "url": "https://www.sofascore.com/basketball/match/17461016",
         "orientation": "direct",
         "unavailable": false,
@@ -112705,11 +112732,11 @@
         }
       },
       "ai": {
-        "prediction": null,
-        "confidence": null,
-        "recommendation": null,
-        "reasoning": null,
-        "provider": null
+        "prediction": "Wagner is expected to leverage their significant home-court advantage and superior Elo rating to defeat a struggling NJIT side. The statistical gap between the two teams, particularly in away performance, points toward a comfortable home victory.",
+        "confidence": 82,
+        "recommendation": "HIGH",
+        "reasoning": "Wagner holds a slight historical edge in this matchup, winning 5 of the last 9 meetings (56%). While Wagner’s overall form is inconsistent (3-7 in their last 10), their performance at home is markedly better, having won 6 of their last 10 games at this venue. Conversely, NJIT is in a severe slump, losing 9 of their last 10 games overall and suffering through a dismal 1-9 record in their last 10 away games. The PicklyPro model aligns with the bookmaker odds, suggesting a 67% probability of a home win, with fair odds calculated at 1.49 compared to the market's 1.459. Given the disparity in venue-specific performance and the Elo rating gap (1467.5 vs 1386.7), Wagner is the clear statistical favorite.",
+        "provider": "gemini:gemini-3.1-flash-lite"
       },
       "aiDecision": null,
       "injuries": null,
@@ -113813,7 +113840,7 @@
       "earlySeason": false,
       "seasonFormConflict": false,
       "staleModel": false,
-      "marketGapPp": null,
+      "marketGapPp": 4.7,
       "predictionGradeRaw": null,
       "sofascore": {
         "found": null,
@@ -113826,11 +113853,11 @@
         "skipReason": null
       },
       "odds": {
-        "home": null,
+        "home": 4.9,
         "draw": null,
-        "away": null,
-        "source": null,
-        "bookmaker": null,
+        "away": 1.2,
+        "source": "pinnacle",
+        "bookmaker": "Pinnacle",
         "note": "brak_kursow|sofascore_zle_dopasowanie",
         "forebet": {
           "home": null,
@@ -113851,12 +113878,13 @@
       "scoring": {
         "pick": "2",
         "prob": 68.0,
-        "ev": null,
-        "edge": null,
+        "ev": -0.034,
+        "edge": -2.9,
         "sources": 2,
         "components": {
           "forebet": 0.67,
-          "form": 0.7
+          "form": 0.7,
+          "odds": 0.833
         }
       },
       "predictionGrade": "D",
@@ -114994,7 +115022,7 @@
       "earlySeason": false,
       "seasonFormConflict": false,
       "staleModel": false,
-      "marketGapPp": null,
+      "marketGapPp": 1.3,
       "predictionGradeRaw": null,
       "sofascore": {
         "found": null,
@@ -115007,11 +115035,11 @@
         "skipReason": null
       },
       "odds": {
-        "home": null,
+        "home": 1.3,
         "draw": null,
-        "away": null,
-        "source": null,
-        "bookmaker": null,
+        "away": 3.65,
+        "source": "pinnacle",
+        "bookmaker": "Pinnacle",
         "note": "brak_kursow|sofascore_zle_dopasowanie",
         "forebet": {
           "home": null,
@@ -115032,13 +115060,14 @@
       "scoring": {
         "pick": "1",
         "prob": 74.6,
-        "ev": null,
-        "edge": null,
+        "ev": 0.021,
+        "edge": 1.6,
         "sources": 3,
         "components": {
           "forebet": 0.66,
           "h2h": 1.0,
-          "form": 0.6
+          "form": 0.6,
+          "odds": 0.769
         }
       },
       "predictionGrade": "D",
@@ -116144,7 +116173,7 @@
       "earlySeason": false,
       "seasonFormConflict": false,
       "staleModel": false,
-      "marketGapPp": null,
+      "marketGapPp": 0.6,
       "predictionGradeRaw": null,
       "sofascore": {
         "found": null,
@@ -116157,11 +116186,11 @@
         "skipReason": null
       },
       "odds": {
-        "home": null,
+        "home": 1.07,
         "draw": null,
-        "away": null,
-        "source": null,
-        "bookmaker": null,
+        "away": 9.0,
+        "source": "pinnacle",
+        "bookmaker": "Pinnacle",
         "note": "brak_kursow|sofascore_zle_dopasowanie",
         "forebet": {
           "home": null,
@@ -116182,12 +116211,13 @@
       "scoring": {
         "pick": "2",
         "prob": 54.1,
-        "ev": null,
-        "edge": null,
+        "ev": -0.181,
+        "edge": -16.9,
         "sources": 2,
         "components": {
           "forebet": 0.51,
-          "form": 0.6
+          "form": 0.6,
+          "odds": 0.935
         }
       },
       "predictionGrade": "F",
@@ -117391,7 +117421,7 @@
       "earlySeason": false,
       "seasonFormConflict": false,
       "staleModel": false,
-      "marketGapPp": null,
+      "marketGapPp": 0.0,
       "predictionGradeRaw": null,
       "sofascore": {
         "found": null,
@@ -117404,11 +117434,11 @@
         "skipReason": null
       },
       "odds": {
-        "home": null,
+        "home": 19.0,
         "draw": null,
-        "away": null,
-        "source": null,
-        "bookmaker": null,
+        "away": 1.01,
+        "source": "pinnacle",
+        "bookmaker": "Pinnacle",
         "note": "brak_kursow|sofascore_zle_dopasowanie",
         "forebet": {
           "home": null,
@@ -117429,13 +117459,14 @@
       "scoring": {
         "pick": "2",
         "prob": 65.8,
-        "ev": null,
-        "edge": null,
+        "ev": -0.117,
+        "edge": -11.6,
         "sources": 3,
         "components": {
           "forebet": 0.52,
           "h2h": 1.0,
-          "form": 0.5
+          "form": 0.5,
+          "odds": 0.99
         }
       },
       "predictionGrade": "D",
@@ -119922,9 +119953,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 78,
-        "homeProb": 41,
-        "awayProb": 59,
+        "votes": 194,
+        "homeProb": 40,
+        "awayProb": 60,
         "url": "https://www.sofascore.com/basketball/match/16476570",
         "orientation": "direct",
         "unavailable": false,
@@ -119944,11 +119975,11 @@
         }
       },
       "ai": {
-        "prediction": null,
-        "confidence": null,
-        "recommendation": null,
-        "reasoning": null,
-        "provider": null
+        "prediction": "Wolmirstedt is the superior team based on current form and Elo ratings, making them the value play despite the bookmakers favoring the home side. They are likely to overcome the slight home-court advantage of Karlsruhe given their dominant 11-3 away record.",
+        "confidence": 65,
+        "recommendation": "MEDIUM",
+        "reasoning": "Wolmirstedt enters this matchup with a significantly stronger overall profile, boasting an 8-2 record in their last ten games compared to Karlsruhe’s 6-4. The Elo rating gap is substantial, with Wolmirstedt at 1601.2 versus Karlsruhe’s 1505.3, indicating a clear disparity in team quality. While Karlsruhe has a 50% H2H win rate, their home form is concerning, having lost 6 of their last 10 games at home. Conversely, Wolmirstedt has been excellent on the road with an 11-3 record this season, far outpacing Karlsruhe’s 6-8 home record. The bookmaker odds of 1.943 for an away win offer better value than the 1.8 for the home side, especially considering the PicklyPro model suggests fair odds of 2.0 for both sides.",
+        "provider": "gemini:gemini-3.1-flash-lite"
       },
       "aiDecision": null,
       "injuries": null,
@@ -121214,13 +121245,13 @@
       "marketGapPp": 3.7,
       "predictionGradeRaw": null,
       "sofascore": {
-        "found": null,
-        "votes": null,
-        "homeProb": null,
-        "awayProb": null,
-        "url": null,
-        "orientation": null,
-        "unavailable": null,
+        "found": true,
+        "votes": 219,
+        "homeProb": 60,
+        "awayProb": 40,
+        "url": "https://www.sofascore.com/basketball/match/16476568",
+        "orientation": "direct",
+        "unavailable": false,
         "skipReason": null
       },
       "odds": {
@@ -121237,11 +121268,11 @@
         }
       },
       "ai": {
-        "prediction": null,
-        "confidence": null,
-        "recommendation": null,
-        "reasoning": null,
-        "provider": null
+        "prediction": "Tübingen is expected to leverage their dominant home-court advantage and superior Elo rating to secure a victory against a struggling Bayreuth side. The statistical gap between the two teams, particularly in away performance, points toward a comfortable home win.",
+        "confidence": 82,
+        "recommendation": "HIGH",
+        "reasoning": "Tübingen displays a strong home-court presence with a 7-7 overall record that is bolstered by a consistent winning trend at their own venue, whereas Bayreuth has struggled significantly on the road with a 3-11 record. While Bayreuth holds a historical 7-3 edge in the last 10 head-to-head meetings, their current form is poor, having lost 7 of their last 10 games. The PicklyPro model highlights a significant 28-percentage-point gap in win probability, favoring Tübingen at 64.0%. Bookmaker odds of 1.422 reflect an implied probability of approximately 70%, suggesting that the market aligns with the model's assessment of Tübingen as the clear favorite. Given Bayreuth's dismal away form (losing 8 of their last 10 road games), the risk of an upset remains low.",
+        "provider": "gemini:gemini-3.1-flash-lite"
       },
       "aiDecision": null,
       "injuries": null,
@@ -121256,7 +121287,8 @@
           "forebet": 0.78,
           "h2h": 0.5,
           "form": 0.6,
-          "odds": 0.769
+          "odds": 0.769,
+          "sofascore": 0.6
         }
       },
       "predictionGrade": "C",
@@ -123705,13 +123737,13 @@
       "marketGapPp": 3.0,
       "predictionGradeRaw": null,
       "sofascore": {
-        "found": null,
-        "votes": null,
-        "homeProb": null,
-        "awayProb": null,
-        "url": null,
-        "orientation": null,
-        "unavailable": null,
+        "found": true,
+        "votes": 717,
+        "homeProb": 80,
+        "awayProb": 20,
+        "url": "https://www.sofascore.com/basketball/match/16611478",
+        "orientation": "direct",
+        "unavailable": false,
         "skipReason": null
       },
       "odds": {
@@ -123728,11 +123760,11 @@
         }
       },
       "ai": {
-        "prediction": null,
-        "confidence": null,
-        "recommendation": null,
-        "reasoning": null,
-        "provider": null
+        "prediction": "Cholet (Home) vs. Hapoel Holon (Away)\nBasketball (Champions League)\n\n        *   H2H: Cholet 2, Holon 3 (Holon leads slightly).\n        *   Cholet Recent Form: W-W-L-L-W-W-L-L-W-L (Mixed, 50% win rate",
+        "confidence": 50,
+        "recommendation": "MEDIUM",
+        "reasoning": "Cholet (Home) vs. Hapoel Holon (Away)\nBasketball (Champions League)\n\n        *   H2H: Cholet 2, Holon 3 (Holon leads slightly).\n        *   Cholet Recent Form: W-W-L-L-W-W-L-L-W-L (Mixed, 50% win rate in last 10).\n        *   Holon Recent Form: L-W-L-W-L-W-L-L-L-W (Inconsistent, 40% win rate in last 10).\n        *   Cholet Home Form: W-W-L-W-L-L-W-W-L-L (Mixed, 50% win rate at home).\n        *   Holon Away Form: W-W-L-W-W-L-W-L-L-L (Mixed, 50% win rate away).\n        *   Forebet Prediction: 69.0% home win.\n        *   Bookmaker Odds: Cholet 1.389, Holon 3.09.\n        *   PicklyPro Engine: 69.0% home win (gap 38pp), fairOdds: home 1.45, away 3.23.\n        *   Elo: Cholet 1524.3, Holon 1466.0.\n        *   Fan Vote: 80% Cholet.\n\n    *   *H2H:* Holon has a slight edge (3-2), but it's close.\n    *   *Form:* Both teams are struggling with consistency. Cholet is 5/10 in recent games; Holon is 4/10.\n    *   *Home/Away:* Cholet is 5/10 at home; Holon is 5/10 away. Neither has a dominant home/away advantage based on recent trends.\n    *   *Statistical Models:* Forebet and PicklyPro both strongly favor Cholet (69%).\n    *   *Odds/Value:* Bookmaker odds for Cholet (1.389) are slightly lower than the \"fair odds\" calculated by the engine (1.45), suggesting the market is slightly more aggressive on Cholet than the model, but still aligns with the direction.\n    *   *Elo:* Cholet (1524.3) > Holon (1466.0). This supports the home win.\n    *   *Fan Sentiment:* 80% favor Cholet.\n\n    *   The models (Forebet/PicklyPro) are the strongest indicators here, both landing on ~69%.\n    *   The Elo difference (58.3 points) favors Cholet.\n    *   However, the actual recent form of both teams is quite mediocre (50% and 40% win rates), which prevents a \"High Confidence\" rating.\n    *   The H2H is nearly even.\n\n    *   *PICK:* 1 (Home win)\n    *   *PREDICTION:* Cholet is expected to secure a home victory driven",
+        "provider": "gemini:gemma-4-26b-a4b-it"
       },
       "aiDecision": null,
       "injuries": null,
@@ -123747,7 +123779,8 @@
           "forebet": 0.75,
           "h2h": 0.75,
           "form": 0.55,
-          "odds": 0.758
+          "odds": 0.758,
+          "sofascore": 0.8
         }
       },
       "predictionGrade": "C",
@@ -128862,7 +128895,7 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 94,
+        "votes": 205,
         "homeProb": 87,
         "awayProb": 13,
         "url": "https://www.sofascore.com/basketball/match/16389771",
@@ -128884,11 +128917,11 @@
         }
       },
       "ai": {
-        "prediction": null,
-        "confidence": null,
-        "recommendation": null,
-        "reasoning": null,
-        "provider": null
+        "prediction": "Den Bosch is favored to secure a home victory over Leiden, backed by a superior home record, higher Elo rating, and strong model projections.",
+        "confidence": 65,
+        "recommendation": "MEDIUM",
+        "reasoning": "The historical head-to-head record is dead even at 5 wins apiece over the last 10 meetings, indicating competitive parity in direct matchups. However, recent form and venue-specific metrics heavily favor Den Bosch, who boast a solid 7-4 home record and a consistent 7-3 run in their last 10 overall games compared to Leiden's struggles (4-6 in last 10). The quantitative models reflect this edge, with the Forebet prediction and PicklyPro engine both assigning a 64% win probability to the home side. Bookmaker odds of 1.518 align reasonably well with the calculated fair odds of 1.56, offering fair value without extreme discrepancy. Overall risk is moderate given Leiden's decent 5-6 away record, but Den Bosch's stability at home makes them the reliable pick.",
+        "provider": "gemini:gemini-3.5-flash-lite"
       },
       "aiDecision": {
         "source": "gemini-decision-1",
@@ -130162,9 +130195,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 129,
-        "homeProb": 32,
-        "awayProb": 68,
+        "votes": 316,
+        "homeProb": 38,
+        "awayProb": 62,
         "url": "https://www.sofascore.com/basketball/match/17212168",
         "orientation": "direct",
         "unavailable": false,
@@ -130184,11 +130217,11 @@
         }
       },
       "ai": {
-        "prediction": null,
-        "confidence": null,
-        "recommendation": null,
-        "reasoning": null,
-        "provider": null
+        "prediction": "Valmiera Glass Via is expected to secure a crucial away victory, supported by superior recent form and a significant Elo ratings advantage over Manchester Basketball.",
+        "confidence": 64,
+        "recommendation": "MEDIUM",
+        "reasoning": "Valmiera enters this matchup with a much stronger overall form profile, winning 6 of their last 10 games compared to Manchester's struggles (2 wins in their last 10). The visitors also hold a clear edge in Elo ratings (1637.9 to 1486.0) and a superior seasonal record (15-8 away versus Manchester's 9-18 home record). Bookmaker odds of 1.826 align well with the advanced models, which give Valmiera a 56% probability of winning. However, the risk remains moderate since Valmiera's away form can fluctuate (5-5 in their last 10 on the road) and Manchester will be eager to reverse their home struggles. Overall, the data points decisively toward the Latvian side handling business on foreign soil.",
+        "provider": "gemini:gemini-3.5-flash-lite"
       },
       "aiDecision": null,
       "injuries": null,
@@ -130239,7 +130272,9 @@
       "qualifies": true,
       "channelQualifies": true,
       "emailQualifies": true,
-      "skipReasons": [],
+      "skipReasons": [
+        "kurs_ponizej_progu"
+      ],
       "forebet": {
         "prediction": "1",
         "probability": 71.0,
@@ -132783,9 +132818,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 151,
-        "homeProb": 10,
-        "awayProb": 90,
+        "votes": 399,
+        "homeProb": 9,
+        "awayProb": 91,
         "url": "https://www.sofascore.com/basketball/match/17461017",
         "orientation": "direct",
         "unavailable": false,
@@ -134068,9 +134103,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 415,
-        "homeProb": 49,
-        "awayProb": 51,
+        "votes": 744,
+        "homeProb": 53,
+        "awayProb": 47,
         "url": "https://www.sofascore.com/basketball/match/17231231",
         "orientation": "direct",
         "unavailable": false,
@@ -135382,9 +135417,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 1036,
-        "homeProb": 83,
-        "awayProb": 17,
+        "votes": 2041,
+        "homeProb": 84,
+        "awayProb": 16,
         "url": "https://www.sofascore.com/basketball/match/16561750",
         "orientation": "direct",
         "unavailable": false,
@@ -137974,9 +138009,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 3579,
-        "homeProb": 37,
-        "awayProb": 63,
+        "votes": 6303,
+        "homeProb": 35,
+        "awayProb": 65,
         "url": "https://www.sofascore.com/basketball/match/16670658",
         "orientation": "direct",
         "unavailable": false,
@@ -140610,9 +140645,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 368,
-        "homeProb": 83,
-        "awayProb": 17,
+        "votes": 666,
+        "homeProb": 85,
+        "awayProb": 15,
         "url": "https://www.sofascore.com/basketball/match/16989087",
         "orientation": "direct",
         "unavailable": false,
@@ -144471,7 +144506,7 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 159,
+        "votes": 279,
         "homeProb": 13,
         "awayProb": 87,
         "url": "https://www.sofascore.com/basketball/match/16731809",
@@ -145784,9 +145819,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 113,
-        "homeProb": 41,
-        "awayProb": 59,
+        "votes": 230,
+        "homeProb": 47,
+        "awayProb": 53,
         "url": "https://www.sofascore.com/basketball/match/16731810",
         "orientation": "direct",
         "unavailable": false,
@@ -147092,7 +147127,7 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 1032,
+        "votes": 1881,
         "homeProb": 81,
         "awayProb": 19,
         "url": "https://www.sofascore.com/basketball/match/16561752",
@@ -148343,9 +148378,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 99,
-        "homeProb": 40,
-        "awayProb": 60,
+        "votes": 203,
+        "homeProb": 41,
+        "awayProb": 59,
         "url": "https://www.sofascore.com/basketball/match/16731812",
         "orientation": "direct",
         "unavailable": false,
@@ -149706,9 +149741,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 4376,
-        "homeProb": 72,
-        "awayProb": 28,
+        "votes": 7371,
+        "homeProb": 70,
+        "awayProb": 30,
         "url": "https://www.sofascore.com/basketball/match/16670661",
         "orientation": "direct",
         "unavailable": false,
@@ -149784,7 +149819,9 @@
       "qualifies": true,
       "channelQualifies": true,
       "emailQualifies": true,
-      "skipReasons": [],
+      "skipReasons": [
+        "kurs_ponizej_progu"
+      ],
       "forebet": {
         "prediction": "2",
         "probability": 69.0,
@@ -152335,9 +152372,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 142,
-        "homeProb": 65,
-        "awayProb": 35,
+        "votes": 270,
+        "homeProb": 68,
+        "awayProb": 32,
         "url": "https://www.sofascore.com/basketball/match/16731813",
         "orientation": "direct",
         "unavailable": false,
@@ -152363,7 +152400,14 @@
         "reasoning": null,
         "provider": null
       },
-      "aiDecision": null,
+      "aiDecision": {
+        "source": "gemini-decision-1",
+        "approveProb": 0.539,
+        "action": "PUBLISH_STANDARD",
+        "trapRisk": "medium",
+        "editorialScore": 0.192,
+        "confidence": 0.461
+      },
       "injuries": null,
       "injuryCounts": null,
       "scoring": {
@@ -153674,9 +153718,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 86,
-        "homeProb": 29,
-        "awayProb": 71,
+        "votes": 186,
+        "homeProb": 28,
+        "awayProb": 72,
         "url": "https://www.sofascore.com/basketball/match/16389776",
         "orientation": "direct",
         "unavailable": false,
@@ -162399,9 +162443,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 128,
-        "homeProb": 27,
-        "awayProb": 73,
+        "votes": 243,
+        "homeProb": 29,
+        "awayProb": 71,
         "url": "https://www.sofascore.com/basketball/match/16731814",
         "orientation": "direct",
         "unavailable": false,
@@ -164928,9 +164972,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 107,
-        "homeProb": 81,
-        "awayProb": 19,
+        "votes": 214,
+        "homeProb": 86,
+        "awayProb": 14,
         "url": "https://www.sofascore.com/basketball/match/16731815",
         "orientation": "direct",
         "unavailable": false,
@@ -169924,9 +169968,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 285,
-        "homeProb": 40,
-        "awayProb": 60,
+        "votes": 485,
+        "homeProb": 41,
+        "awayProb": 59,
         "url": "https://www.sofascore.com/basketball/match/17012416",
         "orientation": "direct",
         "unavailable": false,
@@ -171257,9 +171301,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 350,
-        "homeProb": 13,
-        "awayProb": 87,
+        "votes": 574,
+        "homeProb": 12,
+        "awayProb": 88,
         "url": "https://www.sofascore.com/basketball/match/17012415",
         "orientation": "direct",
         "unavailable": false,
@@ -172537,9 +172581,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 225,
-        "homeProb": 64,
-        "awayProb": 36,
+        "votes": 410,
+        "homeProb": 65,
+        "awayProb": 35,
         "url": "https://www.sofascore.com/basketball/match/17012417",
         "orientation": "direct",
         "unavailable": false,
@@ -177649,9 +177693,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 126,
-        "homeProb": 65,
-        "awayProb": 35,
+        "votes": 291,
+        "homeProb": 66,
+        "awayProb": 34,
         "url": "https://www.sofascore.com/basketball/match/17461021",
         "orientation": "direct",
         "unavailable": false,
