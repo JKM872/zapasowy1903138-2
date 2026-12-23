@@ -198,10 +198,10 @@
         "awayProb": 92
       },
       "sofascore": {
-        "home": 6,
+        "home": 7,
         "draw": null,
-        "away": 94,
-        "votes": 139
+        "away": 93,
+        "votes": 163
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
@@ -692,10 +692,10 @@
         "awayProb": 54
       },
       "sofascore": {
-        "home": 43,
+        "home": 44,
         "draw": null,
-        "away": 57,
-        "votes": 155
+        "away": 56,
+        "votes": 202
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
@@ -1366,7 +1366,7 @@
         "home": 3,
         "draw": null,
         "away": 97,
-        "votes": 107
+        "votes": 125
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
@@ -2323,7 +2323,7 @@
         "home": 8,
         "draw": null,
         "away": 92,
-        "votes": 549
+        "votes": 639
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
@@ -2559,7 +2559,7 @@
         "home": 50,
         "draw": null,
         "away": 50,
-        "votes": 443
+        "votes": 509
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
@@ -3767,7 +3767,7 @@
         "home": 12,
         "draw": null,
         "away": 88,
-        "votes": 111
+        "votes": 116
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
@@ -6920,10 +6920,10 @@
       },
       "forebet": null,
       "sofascore": {
-        "home": 12,
+        "home": 13,
         "draw": null,
-        "away": 88,
-        "votes": 506
+        "away": 87,
+        "votes": 590
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
@@ -7168,10 +7168,10 @@
         "awayProb": 51
       },
       "sofascore": {
-        "home": 16,
+        "home": 18,
         "draw": null,
-        "away": 84,
-        "votes": 286
+        "away": 82,
+        "votes": 352
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
@@ -8497,7 +8497,7 @@
         "home": 6,
         "draw": null,
         "away": 94,
-        "votes": 165
+        "votes": 175
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
@@ -9796,7 +9796,7 @@
       "country": "",
       "sport": "volleyball",
       "matchUrl": "https://www.livesport.com/pl/mecz/siatkowka/calcit-kamnik-QLbRvUMh/novo-mesto-lErxrAMH/?mid=dlzn3v94",
-      "qualifies": false,
+      "qualifies": true,
       "channelQualifies": false,
       "channelSkipReasons": [
         "base_qualification_failed",
@@ -9812,53 +9812,221 @@
         "total": 5,
         "winRate": 40
       },
-      "homeForm": [],
-      "awayForm": [],
-      "homeFormHome": [],
-      "awayFormAway": [],
-      "formAdvantage": false,
-      "earlySeason": false,
+      "homeForm": [
+        "L",
+        "L",
+        "W",
+        "L",
+        "L"
+      ],
+      "awayForm": [
+        "W",
+        "W",
+        "W",
+        "W",
+        "W"
+      ],
+      "homeFormHome": [
+        "L",
+        "L",
+        "W",
+        "L",
+        "L"
+      ],
+      "awayFormAway": [
+        "W",
+        "W",
+        "W",
+        "W",
+        "W"
+      ],
+      "formAdvantage": true,
+      "earlySeason": true,
       "seasonFormConflict": false,
       "form": {
-        "home": [],
-        "away": [],
-        "homeAtHome": [],
-        "awayAtAway": [],
-        "homeClean": null,
-        "awayClean": null,
-        "homeAtHomeClean": null,
-        "awayAtAwayClean": null,
-        "homeCup": null,
-        "awayCup": null,
-        "homeCupCompetitions": null,
-        "awayCupCompetitions": null,
-        "homeCompetitions": null,
-        "awayCompetitions": null,
-        "homeSeason": null,
-        "awaySeason": null,
-        "homeAtHomeSeason": null,
-        "awayAtAwaySeason": null,
-        "homeSeasonMatches": null,
-        "awaySeasonMatches": null,
-        "friendliesExcluded": null
+        "home": [
+          "L",
+          "L",
+          "W",
+          "L",
+          "L"
+        ],
+        "away": [
+          "W",
+          "W",
+          "W",
+          "W",
+          "W"
+        ],
+        "homeAtHome": [
+          "L",
+          "L",
+          "W",
+          "L",
+          "L"
+        ],
+        "awayAtAway": [
+          "W",
+          "W",
+          "W",
+          "W",
+          "W"
+        ],
+        "homeClean": [
+          "L",
+          "L",
+          "W",
+          "L",
+          "L"
+        ],
+        "awayClean": [
+          "W",
+          "W",
+          "W",
+          "W",
+          "W"
+        ],
+        "homeAtHomeClean": [
+          "L",
+          "L",
+          "W",
+          "L",
+          "L"
+        ],
+        "awayAtAwayClean": [
+          "W",
+          "W",
+          "W",
+          "W",
+          "W"
+        ],
+        "homeCup": [
+          "L",
+          "L"
+        ],
+        "awayCup": [
+          "W"
+        ],
+        "homeCupCompetitions": [
+          "Puchar Słowenii Kobiety (Słowenia)"
+        ],
+        "awayCupCompetitions": [
+          "Puchar Słowenii Kobiety (Słowenia)"
+        ],
+        "homeCompetitions": [
+          "Puchar Słowenii Kobiety (Słowenia)",
+          "1. DOL Kobiety (Słowenia)"
+        ],
+        "awayCompetitions": [
+          "Puchar Słowenii Kobiety (Słowenia)",
+          "1. DOL Kobiety (Słowenia)"
+        ],
+        "homeSeason": [
+          "L"
+        ],
+        "awaySeason": [
+          "W",
+          "W",
+          "W",
+          "W",
+          "W"
+        ],
+        "homeAtHomeSeason": [
+          "L"
+        ],
+        "awayAtAwaySeason": [
+          "W",
+          "W",
+          "W",
+          "W",
+          "W"
+        ],
+        "homeSeasonMatches": 1,
+        "awaySeasonMatches": 5,
+        "friendliesExcluded": 0
       },
       "category": null,
       "nationalFriendly": false,
-      "odds": null,
-      "forebet": null,
-      "sofascore": null,
-      "sofascoreFound": null,
+      "odds": {
+        "home": 11.0,
+        "draw": null,
+        "away": 1.01,
+        "bookmaker": "Pinnacle"
+      },
+      "forebet": {
+        "prediction": "2",
+        "probability": 88.0,
+        "exactScore": "0-3",
+        "overUnder": "Over 3.5",
+        "btts": null,
+        "homeProb": 12,
+        "drawProb": null,
+        "awayProb": 88
+      },
+      "sofascore": {
+        "home": 15,
+        "draw": null,
+        "away": 85,
+        "votes": 55
+      },
+      "sofascoreFound": true,
       "sofascoreSkipReason": null,
       "focusTeam": "home",
-      "scoring": null,
+      "scoring": {
+        "pick": "2",
+        "prob": 94.5,
+        "ev": -0.045,
+        "edge": -4.5,
+        "kelly": 0.0,
+        "confidence": 65.0,
+        "dataQuality": 0.82
+      },
       "tennis": null,
       "baseball": null,
       "confidence": 0,
       "value_bet": false,
-      "dataQuality": null,
-      "availability": null,
-      "explanation": null,
-      "predictionGrade": null
+      "dataQuality": {
+        "sources_available": 4,
+        "quality_score": 1.0,
+        "h2h_available": true,
+        "h2h_neutral": false,
+        "forebet_available": true,
+        "sofascore_available": true,
+        "gemini_available": true,
+        "odds_available": true,
+        "form_available": true,
+        "h2h_count": 1,
+        "consensus_strength": "strong",
+        "market_model_gap": -4.51,
+        "skip_reason": null
+      },
+      "availability": {
+        "home_days_since_last": null,
+        "away_days_since_last": null,
+        "home_matches_last_7d": 5,
+        "away_matches_last_7d": 5,
+        "home_retirement_flag": false,
+        "away_retirement_flag": false,
+        "schedule_density_home": "normal",
+        "schedule_density_away": "normal",
+        "fatigue_risk": "high",
+        "availability_impact": 0.0
+      },
+      "explanation": {
+        "primary_factors": [
+          "Model probability: 94%",
+          "Source consensus: strong (3/4)",
+          "Form advantage confirmed"
+        ],
+        "risk_factors": [
+          "Fatigue risk: high"
+        ],
+        "data_quality_note": "4/4 sources available (quality: 100%)",
+        "availability_note": "",
+        "expected_edge": -4.5,
+        "consensus_note": "strong (3 sources agree)"
+      },
+      "predictionGrade": "B"
     },
     {
       "id": -921173404691106952,
@@ -9973,17 +10141,27 @@
           "W",
           "L"
         ],
-        "homeCup": [],
-        "awayCup": [],
-        "homeCupCompetitions": [],
-        "awayCupCompetitions": [],
+        "homeCup": [
+          "L"
+        ],
+        "awayCup": [
+          "W"
+        ],
+        "homeCupCompetitions": [
+          "Puchar Słowenii Kobiety (Słowenia)"
+        ],
+        "awayCupCompetitions": [
+          "Puchar Słowenii Kobiety (Słowenia)"
+        ],
         "homeCompetitions": [
           "1. DOL Women (Słowenia)"
         ],
         "awayCompetitions": [
           "1. DOL Kobiety (Słowenia)"
         ],
-        "homeSeason": [],
+        "homeSeason": [
+          "L"
+        ],
         "awaySeason": [
           "W",
           "L",
@@ -9991,7 +10169,9 @@
           "L",
           "W"
         ],
-        "homeAtHomeSeason": [],
+        "homeAtHomeSeason": [
+          "L"
+        ],
         "awayAtAwaySeason": [
           "W",
           "W",
@@ -10439,10 +10619,10 @@
         "awayProb": 74
       },
       "sofascore": {
-        "home": 5,
+        "home": 8,
         "draw": null,
-        "away": 95,
-        "votes": 41
+        "away": 92,
+        "votes": 50
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
@@ -12393,7 +12573,7 @@
         "home": 33,
         "draw": null,
         "away": 67,
-        "votes": 368
+        "votes": 443
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
