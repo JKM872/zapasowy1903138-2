@@ -1187,7 +1187,7 @@
   "aiSummarySig": "2026-12-23T17:37:39.642646+00:00|False"
  },
  "basketball|Pardubice|Reggiana": {
-  "checkedAt": "2026-12-23T17:37:39.642646+00:00",
+  "checkedAt": "2026-12-23T18:12:44.516114+00:00",
   "source": null,
   "confirmed": false,
   "side": "away",
@@ -1196,19 +1196,103 @@
   "unknown": true,
   "llmAt": "2026-12-23T17:37:39.642646+00:00",
   "sport": "basketball",
+  "eventId": 16611483,
+  "teams": {
+   "home": 7839,
+   "away": 5624
+  },
+  "competition": {
+   "name": "Champions League",
+   "ts": 1798054200,
+   "tier": 3
+  },
+  "keyPlayers": {
+   "away": [
+    {
+     "id": 957171,
+     "name": "J. Barford",
+     "goalie": false,
+     "apps": 5,
+     "starts": 5,
+     "avg": 16.6,
+     "last": 12.0,
+     "share": 0.209,
+     "minutes": 28.5,
+     "unit": "pts"
+    },
+    {
+     "id": 905901,
+     "name": "T. Caupain",
+     "goalie": false,
+     "apps": 5,
+     "starts": 1,
+     "avg": 13.8,
+     "last": 5.0,
+     "share": 0.173,
+     "minutes": 29.1,
+     "unit": "pts"
+    },
+    {
+     "id": 1196586,
+     "name": "S. Smith",
+     "goalie": false,
+     "apps": 5,
+     "starts": 3,
+     "avg": 9.8,
+     "last": 12.0,
+     "share": 0.123,
+     "minutes": 22.7,
+     "unit": "pts"
+    }
+   ]
+  },
+  "nextFixture": {
+   "away": {
+    "ts": 1798392600,
+    "tournament": "Lega A Basket",
+    "round": "",
+    "tier": 1,
+    "eid": 16722607
+   }
+  },
   "signals": [],
   "status": "unknown",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-23T17:37:39.642646+00:00|False"
+  "aiSummarySig": "2026-12-23T18:12:44.516114+00:00|False"
  },
  "basketball|Sebastiani Rieti|Avellino Basket": {
-  "checkedAt": "2026-12-23T12:17:44.010516+00:00",
-  "source": null,
+  "checkedAt": "2026-12-23T18:12:44.516114+00:00",
+  "source": "llm",
   "confirmed": false,
   "side": "away",
+  "home": [
+   {
+    "name": "Severini",
+    "importance": "key",
+    "status": "out",
+    "reason": "infortunio"
+   },
+   {
+    "name": "Jerkovic",
+    "importance": "other",
+    "status": "out",
+    "reason": "non giocante"
+   }
+  ],
+  "away": [],
+  "sources": [
+   "https://www.irpinianews.it/lhalley-campania-avellino-basket-rieti-caccia-di-punti-per-la-final-four/",
+   "https://sportando.basketball/serie-a2-la-preview-della-16-giornata/",
+   "https://www.rsrsebastianirieti.it/",
+   "https://www.tuttoavellino.it/basket/avellino-basket-stasera-rieti-dimenticare-livorno-147659",
+   "https://www.flashscore.com.au/match/basketball/avellino-basket-0UimZwUg/sebastiani-rieti-nm7HjKq9/summary/lineups/"
+  ],
+  "lineup": null,
   "board": "ok",
   "top_block": false,
-  "unknown": true,
+  "netStars": 0,
+  "netKey": -1,
+  "llmAt": "2026-12-23T18:12:44.516114+00:00",
   "sport": "basketball",
   "eventId": 16731814,
   "teams": {
@@ -1270,8 +1354,653 @@
    }
   },
   "signals": [],
-  "status": "unknown",
-  "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-23T12:17:44.010516+00:00|False"
+  "status": "no_key_absence",
+  "aiSummary": "Sebastiani Rieti is missing key player Severini due to injury, while Avellino Basket has no reported absences. This absence weakens the home team rather than our pick.",
+  "aiSummarySig": "2026-12-23T18:12:44.516114+00:00|False"
+ },
+ "basketball|Den Bosch|Leiden": {
+  "checkedAt": "2026-12-23T18:12:44.516114+00:00",
+  "source": "llm",
+  "confirmed": false,
+  "side": "home",
+  "home": [
+   {
+    "name": "Boy van Vliet",
+    "importance": "star",
+    "status": "out",
+    "reason": "ankle injury sustained in the game with Donar, expected to miss several weeks"
+   },
+   {
+    "name": "Lagio Grantsaan",
+    "importance": "key",
+    "status": "out",
+    "reason": "hand fracture suffered in training, six‑week recovery expected"
+   }
+  ],
+  "away": [],
+  "sources": [
+   "https://heroesdenbosch.com/en/news/enkelblessure-schakelt-captain-boy-van-vliet-uit",
+   "https://heroesdenbosch.com/en/news/injuries-grantsaan-vanvliet",
+   "https://www.bnxt.tv/en/livestream/s-heroes-den-bosch-zorg-and-zekerheid-leiden-54cubl",
+   "https://www.eredivisiebasketballleiden.nl/teams/eredivisie",
+   "https://scores.sir.sportradar.com/en/match/72319290"
+  ],
+  "lineup": null,
+  "board": "downgrade",
+  "top_block": true,
+  "netStars": 1,
+  "netKey": 2,
+  "llmAt": "2026-12-23T18:12:44.516114+00:00",
+  "sport": "basketball",
+  "eventId": 16389771,
+  "teams": {
+   "home": 6681,
+   "away": 52875
+  },
+  "competition": {
+   "name": "BNXT League",
+   "ts": 1798052400,
+   "tier": 1
+  },
+  "keyPlayers": {
+   "home": []
+  },
+  "nextFixture": {
+   "home": {
+    "ts": 1798313400,
+    "tournament": "BNXT League",
+    "round": "",
+    "tier": 1,
+    "eid": 16389779
+   }
+  },
+  "signals": [
+   {
+    "kind": "star_out",
+    "name": "Boy van Vliet",
+    "share": null,
+    "basis": "market value",
+    "reason": "ankle injury sustained in the game with Donar, expected to miss several weeks",
+    "source": "llm"
+   }
+  ],
+  "status": "star_out",
+  "aiSummary": "Den Bosch is missing star Boy van Vliet and key player Lagio Grantsaan due to injuries, while Leiden has no reported absences. These significant losses weaken our pick.",
+  "aiSummarySig": "2026-12-23T18:12:44.516114+00:00|False"
+ },
+ "basketball|Limoges|Gravelines-Dunkerque": {
+  "checkedAt": "2026-12-23T18:12:44.516114+00:00",
+  "source": "search",
+  "confirmed": false,
+  "side": "home",
+  "home": [
+   {
+    "name": "Nikola Jovanovic",
+    "importance": "star",
+    "status": "out",
+    "reason": "absent",
+    "url": "https://www.bebasket.fr/deux-absents-majeurs-a-limoges-dans-le-choc-pour-le-maintien-face-a-gravelines-dunkerque"
+   },
+   {
+    "name": "Mamadou Guisse",
+    "importance": "key",
+    "status": "out",
+    "reason": "absent",
+    "url": "https://www.bebasket.fr/deux-absents-majeurs-a-limoges-dans-le-choc-pour-le-maintien-face-a-gravelines-dunkerque"
+   }
+  ],
+  "away": [],
+  "sources": [
+   "https://www.bebasket.fr/deux-absents-majeurs-a-limoges-dans-le-choc-pour-le-maintien-face-a-gravelines-dunkerque"
+  ],
+  "lineup": null,
+  "board": "downgrade",
+  "top_block": true,
+  "netStars": 1,
+  "netKey": 2,
+  "llmAt": "2026-12-23T18:12:44.516114+00:00",
+  "sport": "basketball",
+  "eventId": 16989085,
+  "teams": {
+   "home": 44238,
+   "away": 3532
+  },
+  "competition": {
+   "name": "LNB Élite",
+   "ts": 1798052400,
+   "tier": 1
+  },
+  "keyPlayers": {
+   "home": [
+    {
+     "id": 955021,
+     "name": "L. Labeyrie",
+     "goalie": false,
+     "apps": 5,
+     "starts": 2,
+     "avg": 13.6,
+     "last": 4.0,
+     "share": 0.162,
+     "minutes": 24.8,
+     "unit": "pts"
+    },
+    {
+     "id": 1181843,
+     "name": "D. Horne",
+     "goalie": false,
+     "apps": 5,
+     "starts": 1,
+     "avg": 13.0,
+     "last": 22.0,
+     "share": 0.155,
+     "minutes": 21.3,
+     "unit": "pts"
+    },
+    {
+     "id": 904074,
+     "name": "G. Ware",
+     "goalie": false,
+     "apps": 5,
+     "starts": 3,
+     "avg": 11.4,
+     "last": 8.0,
+     "share": 0.136,
+     "minutes": 18.8,
+     "unit": "pts"
+    }
+   ]
+  },
+  "nextFixture": {
+   "home": {
+    "ts": 1798385400,
+    "tournament": "LNB Élite",
+    "round": "",
+    "tier": 1,
+    "eid": 16989092
+   }
+  },
+  "signals": [],
+  "status": "no_key_absence",
+  "aiSummary": "Limoges is missing star Nikola Jovanovic and key player Mamadou Guisse, while Gravelines-Dunkerque has no reported absences. These significant losses weaken our pick.",
+  "aiSummarySig": "2026-12-23T18:12:44.516114+00:00|False"
+ },
+ "basketball|Venezia|Maxima Roma": {
+  "checkedAt": "2026-12-23T18:12:44.516114+00:00",
+  "source": "search",
+  "confirmed": false,
+  "side": "home",
+  "home": [
+   {
+    "name": "Sir'Jabari Rice",
+    "importance": "key",
+    "status": "out",
+    "reason": "unknown",
+    "url": "https://basketballsphere.com/en/venezia-vs-maxima-roma-prediction-odds-serie-a-november-15-2026"
+   },
+   {
+    "name": "Louis Olinde",
+    "importance": "key",
+    "status": "out",
+    "reason": "unknown",
+    "url": "https://basketballsphere.com/en/venezia-vs-maxima-roma-prediction-odds-serie-a-november-15-2026"
+   }
+  ],
+  "away": [],
+  "sources": [
+   "https://basketballsphere.com/en/venezia-vs-maxima-roma-prediction-odds-serie-a-november-15-2026"
+  ],
+  "lineup": null,
+  "board": "downgrade",
+  "top_block": true,
+  "netStars": 0,
+  "netKey": 2,
+  "llmAt": "2026-12-23T18:12:44.516114+00:00",
+  "sport": "basketball",
+  "eventId": 16561750,
+  "teams": {
+   "home": 24510,
+   "away": 1249363
+  },
+  "competition": {
+   "name": "Eurocup",
+   "ts": 1798052400,
+   "tier": 3
+  },
+  "keyPlayers": {
+   "home": [
+    {
+     "id": 1522288,
+     "name": "G. Watson Jr.",
+     "goalie": false,
+     "apps": 5,
+     "starts": 5,
+     "avg": 15.4,
+     "last": 17.0,
+     "share": 0.162,
+     "minutes": 23.6,
+     "unit": "pts"
+    },
+    {
+     "id": 993689,
+     "name": "A. Tessitori",
+     "goalie": false,
+     "apps": 5,
+     "starts": 5,
+     "avg": 13.4,
+     "last": 15.0,
+     "share": 0.141,
+     "minutes": 22.8,
+     "unit": "pts"
+    },
+    {
+     "id": 1138315,
+     "name": "J. Parks",
+     "goalie": false,
+     "apps": 5,
+     "starts": 5,
+     "avg": 9.2,
+     "last": 13.0,
+     "share": 0.097,
+     "minutes": 24.5,
+     "unit": "pts"
+    }
+   ]
+  },
+  "nextFixture": {
+   "home": {
+    "ts": 1798313400,
+    "tournament": "Lega A Basket",
+    "round": "",
+    "tier": 1,
+    "eid": 16722638
+   }
+  },
+  "signals": [],
+  "status": "no_key_absence",
+  "aiSummary": "Venezia is missing key players Sir'Jabari Rice and Louis Olinde, while Maxima Roma has no reported absences. These missing key players weaken our pick for the home team.",
+  "aiSummarySig": "2026-12-23T18:12:44.516114+00:00|False"
+ },
+ "basketball|Dijon|Roanne": {
+  "checkedAt": "2026-12-23T18:12:44.516114+00:00",
+  "source": "llm",
+  "confirmed": false,
+  "side": "home",
+  "home": [
+   {
+    "name": "Shevon Thompson",
+    "importance": "key",
+    "status": "doubtful",
+    "reason": "illness, missed recent training sessions"
+   },
+   {
+    "name": "Justin Bibbins",
+    "importance": "key",
+    "status": "doubtful",
+    "reason": "illness, missed recent training sessions"
+   },
+   {
+    "name": "David Holston",
+    "importance": "star",
+    "status": "doubtful",
+    "reason": "uncertain fitness after recent injury, not training"
+   }
+  ],
+  "away": [
+   {
+    "name": "Harvey Gauthier",
+    "importance": "key",
+    "status": "out",
+    "reason": "hand injury sustained against Nancy, out for several weeks"
+   }
+  ],
+  "sources": [
+   "https://www.bebasket.fr/un-choc-possiblement-amoindri-entre-dijon-et-paris-des-cadres-en-moins-dans-les-deux-camps",
+   "https://www.bebasket.fr/nouveau-pepin-a-roanne-un-meneur-absent-pour-plusieurs-semaines-a-la-chorale",
+   "https://www.chorale-roanne.com/harvey-gauthier-indisponible-plusieurs-semaines/",
+   "https://basketballsphere.com/en/dijon-vs-roanne-prediction-odds-lnb-elite-december-23-2026/",
+   "https://basketguru.fr/team/jda-dijon-basket"
+  ],
+  "lineup": null,
+  "board": "ok",
+  "top_block": true,
+  "netStars": 0,
+  "netKey": -1,
+  "llmAt": "2026-12-23T18:12:44.516114+00:00",
+  "sport": "basketball",
+  "eventId": 16989087,
+  "teams": {
+   "home": 5627,
+   "away": 5631
+  },
+  "competition": {
+   "name": "LNB Élite",
+   "ts": 1798054200,
+   "tier": 1
+  },
+  "keyPlayers": {
+   "home": [
+    {
+     "id": 1410914,
+     "name": "S. Thompson",
+     "goalie": false,
+     "apps": 5,
+     "starts": 4,
+     "avg": 15.4,
+     "last": 19.0,
+     "share": 0.175,
+     "minutes": 19.7,
+     "unit": "pts"
+    },
+    {
+     "id": 1187756,
+     "name": "S. Melson",
+     "goalie": false,
+     "apps": 5,
+     "starts": 4,
+     "avg": 12.0,
+     "last": 4.0,
+     "share": 0.137,
+     "minutes": 28.1,
+     "unit": "pts"
+    },
+    {
+     "id": 1185778,
+     "name": "J. Bibbins",
+     "goalie": false,
+     "apps": 4,
+     "starts": 4,
+     "avg": 12.5,
+     "last": 0.0,
+     "share": 0.114,
+     "minutes": 28.4,
+     "unit": "pts"
+    }
+   ]
+  },
+  "nextFixture": {
+   "home": {
+    "ts": 1798313400,
+    "tournament": "LNB Élite",
+    "round": "",
+    "tier": 1,
+    "eid": 16989101
+   }
+  },
+  "signals": [],
+  "status": "no_key_absence",
+  "aiSummary": "Dijon faces significant uncertainty with three key players doubtful due to illness and injury, while Roanne is missing key player Harvey Gauthier for several weeks. These absences weaken our pick as Dijon's lineup is heavily compromised.",
+  "aiSummarySig": "2026-12-23T18:12:44.516114+00:00|False"
+ },
+ "basketball|Olimpia Milano|Paris": {
+  "checkedAt": "2026-12-23T18:12:44.516114+00:00",
+  "source": "llm",
+  "confirmed": false,
+  "side": "home",
+  "home": [
+   {
+    "name": "Devin Booker",
+    "importance": "star",
+    "status": "out",
+    "reason": "lesione tendinea alla coscia destra"
+   },
+   {
+    "name": "Marko Gudurić",
+    "importance": "key",
+    "status": "out",
+    "reason": "distorsione alla caviglia sinistra"
+   }
+  ],
+  "away": [
+   {
+    "name": "Tyson Etienne",
+    "importance": "key",
+    "status": "out",
+    "reason": "frattura a un dito della mano destra"
+   },
+   {
+    "name": "Frank Ntilikina",
+    "importance": "star",
+    "status": "doubtful",
+    "reason": "lieve problema al bicipite femorale"
+   },
+   {
+    "name": "T.J. Warren",
+    "importance": "other",
+    "status": "out",
+    "reason": "ha lasciato il club"
+   }
+  ],
+  "sources": [
+   "https://sportando.basketball/euroleague-injury-report-round-19-26-27-2/",
+   "https://parisbasketball.com/en/game/armani-olimpia-milan-paris-basketball-euroleague-2026-27-2/",
+   "https://www.euroleaguebasketball.com/en/news/game-center-round-19-el2627",
+   "https://sport.sky.it/basket/eurolega/2026/12/23/olimpia-milano-paris-basketball-eurolega-streaming-dove-vedere",
+   "https://basketnews.com/games/view/125835-armani-olimpia-milan-paris-basketball.html"
+  ],
+  "lineup": null,
+  "board": "downgrade",
+  "top_block": true,
+  "netStars": 1,
+  "netKey": 1,
+  "llmAt": "2026-12-23T18:12:44.516114+00:00",
+  "sport": "basketball",
+  "extra": {
+   "home": [
+    {
+     "name": "Devin Booker",
+     "status": "out",
+     "reason": "OUT (Thigh)",
+     "source": "rotowire",
+     "url": "https://www.rotowire.com/euro/injury-report.php",
+     "position": "C"
+    },
+    {
+     "name": "Marko Guduric",
+     "status": "out",
+     "reason": "OUT (Ankle)",
+     "source": "rotowire",
+     "url": "https://www.rotowire.com/euro/injury-report.php",
+     "position": "G"
+    }
+   ],
+   "away": []
+  },
+  "extraSources": [
+   "rotowire_euroleague"
+  ],
+  "eventId": 16670661,
+  "teams": {
+   "home": 3580,
+   "away": 295374
+  },
+  "competition": {
+   "name": "Euroleague",
+   "ts": 1798054200,
+   "tier": 3
+  },
+  "keyPlayers": {
+   "home": [
+    {
+     "id": 1133933,
+     "name": "M. Wright",
+     "goalie": false,
+     "apps": 4,
+     "starts": 4,
+     "avg": 18.2,
+     "last": 0.0,
+     "share": 0.18,
+     "minutes": 28.7,
+     "unit": "pts"
+    },
+    {
+     "id": 957477,
+     "name": "L. Bolmaro",
+     "goalie": false,
+     "apps": 5,
+     "starts": 2,
+     "avg": 14.0,
+     "last": 21.0,
+     "share": 0.172,
+     "minutes": 24.6,
+     "unit": "pts"
+    },
+    {
+     "id": 1415059,
+     "name": "R. Cole",
+     "goalie": false,
+     "apps": 5,
+     "starts": 1,
+     "avg": 8.6,
+     "last": 9.0,
+     "share": 0.106,
+     "minutes": 18.4,
+     "unit": "pts"
+    }
+   ]
+  },
+  "nextFixture": {
+   "home": {
+    "ts": 1798383600,
+    "tournament": "Lega A Basket",
+    "round": "",
+    "tier": 1,
+    "eid": 16722605
+   }
+  },
+  "signals": [],
+  "status": "no_key_absence",
+  "aiSummary": "Olimpia Milano is missing star Devin Booker and key player Marko Gudurić, while Paris is without key player Tyson Etienne and has star Frank Ntilikina listed as doubtful. These absences significantly weaken our pick, Olimpia Milano.",
+  "aiSummarySig": "2026-12-23T18:12:44.516114+00:00|False"
+ },
+ "basketball|Spirou Charleroi|Limburg": {
+  "checkedAt": "2026-12-23T18:12:44.516114+00:00",
+  "source": "llm",
+  "confirmed": false,
+  "side": "away",
+  "home": [],
+  "away": [
+   {
+    "name": "Aubin Gateretse",
+    "importance": "star",
+    "status": "out",
+    "reason": "kuitblessure (calf injury)"
+   },
+   {
+    "name": "Jonas Delalieux",
+    "importance": "key",
+    "status": "out",
+    "reason": "spierscheur (muscle tear)"
+   }
+  ],
+  "sources": [
+   "https://www.nieuwsblad.be/sport/sportregio/collectief-sterk-limburg-united-knoopt-tegen-leuven-opnieuw-aan-met-winst/166041138.html",
+   "https://www.spiroubasket.be/",
+   "https://www.spiroubasket.be/post/medical-update-joshua-heath",
+   "https://www.spiroubasket.be/post/on-oublie-le-championnat-place-%C3%A0-la-coupe-de-belgique",
+   "https://www.spiroubasket.be/actualit%C3%A9s"
+  ],
+  "lineup": null,
+  "board": "downgrade",
+  "top_block": true,
+  "netStars": 1,
+  "netKey": 2,
+  "llmAt": "2026-12-23T18:12:44.516114+00:00",
+  "sport": "basketball",
+  "eventId": 16389776,
+  "teams": {
+   "home": 24086,
+   "away": 173458
+  },
+  "competition": {
+   "name": "BNXT League",
+   "ts": 1798054200,
+   "tier": 1
+  },
+  "keyPlayers": {
+   "away": [
+    {
+     "id": 1644456,
+     "name": "V. Shahid",
+     "goalie": false,
+     "apps": 5,
+     "starts": 1,
+     "avg": 17.6,
+     "last": 21.0,
+     "share": 0.203,
+     "minutes": 25.6,
+     "unit": "pts"
+    },
+    {
+     "id": 1638949,
+     "name": "N. Baumann",
+     "goalie": false,
+     "apps": 5,
+     "starts": 2,
+     "avg": 14.0,
+     "last": 24.0,
+     "share": 0.161,
+     "minutes": 25.4,
+     "unit": "pts"
+    },
+    {
+     "id": 1180439,
+     "name": "A. Gateretse",
+     "goalie": false,
+     "apps": 4,
+     "starts": 3,
+     "avg": 12.8,
+     "last": 0.0,
+     "share": 0.118,
+     "minutes": 22.0,
+     "unit": "pts"
+    }
+   ]
+  },
+  "nextFixture": {
+   "away": {
+    "ts": 1799436600,
+    "tournament": "BNXT League",
+    "round": "",
+    "tier": 1,
+    "eid": 16389782
+   }
+  },
+  "signals": [],
+  "status": "no_key_absence",
+  "aiSummary": "Limburg is missing star Aubin Gateretse and key player Jonas Delalieux due to injuries, while Spirou Charleroi has no reported absences. These significant losses weaken our pick.",
+  "aiSummarySig": "2026-12-23T18:12:44.516114+00:00|False"
+ },
+ "basketball|Vigevano|Mestre": {
+  "checkedAt": "2026-12-23T18:12:44.516114+00:00",
+  "source": "llm",
+  "confirmed": false,
+  "side": "home",
+  "home": [],
+  "away": [
+   {
+    "name": "Zacchigna",
+    "importance": "other",
+    "status": "out",
+    "reason": "will be on the bench after a three‑week stop, unlikely to play"
+   }
+  ],
+  "sources": [
+   "https://edicola.ilgazzettino.it/articolo/27032958/gemini-in-emergenza-a-vigevano-convocati-anche-i-convalescenti",
+   "https://teamkeys.net/it/games/elachem-vigevano-1955-vs-gemini-mestre-177859/",
+   "https://basketball.realgm.com/international/league/54/Italian-Serie-A2-Basket/visual-depth-charts",
+   "https://www.athletedom.com/database/basketball/teams/vigevano-1955-24708",
+   "https://exa.ai/library/sports/event/zyzvlm42cdv"
+  ],
+  "lineup": null,
+  "board": "ok",
+  "top_block": false,
+  "netStars": 0,
+  "netKey": 0,
+  "llmAt": "2026-12-23T18:12:44.516114+00:00",
+  "sport": "basketball",
+  "signals": [],
+  "status": "no_key_absence",
+  "aiSummary": "Vigevano has no reported absences, while Mestre's Zacchigna is unlikely to play due to a three-week stop. This absence does not weaken our pick for Vigevano.",
+  "aiSummarySig": "2026-12-23T18:12:44.516114+00:00|False"
  }
 }
