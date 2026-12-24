@@ -1,38 +1,38 @@
 [
  {
-  "key": "cricket|Madhya vs Baroda|Baroda",
-  "verdict": "ODPUŚĆ",
-  "confidence": 2,
-  "reason": "Mecz krykieta z niską płynnością i brakiem szczegółowych danych o absencjach oraz specyfice boiska. Model zakłada wykluczenie ze względu na segmentację.",
-  "risks": [
-   "Brak pełnych danych statystycznych",
-   "Ryzyko specyfiki formatu krykieta"
-  ],
-  "match": "Madhya vs Baroda",
-  "pick": "Baroda",
-  "odds": 1.45,
-  "sport": "cricket",
-  "source": "TOP",
-  "injuryLine": ""
- },
- {
-  "key": "basketball|Brooklyn Nets vs San Antonio Spurs|San Antonio Spurs",
+  "key": "basketball|Boston Celtics vs Portland Trail Blazers|Boston Celtics",
   "verdict": "OBSERWUJ",
   "confidence": 4,
-  "reason": "San Antonio Spurs dominuje w bezpośrednich pojedynkach (5-0) i prezentuje wysoką formę wyjazdową. Wysokie prawdopodobieństwo wg Forebet (84%) i mocne poparcie kibiców (90%).",
+  "reason": "Boston Celtics są w świetnej formie u siebie i mierzą się z mocno osłabionymi Blazers. Kurs 1.23 oraz wysokie wskaźniki Forebet (83%) i SofaScore (90%) potwierdzają dużą przewagę gospodarzy.",
   "risks": [
-   "Liczne absencje w drużynie Spurs (m.in. D. Fox)",
-   "Potencjalne zmęczenie na wyjeździe",
+   "Niski kurs na zwycięstwo",
+   "Potencjalne rozluźnienie w rotacji gospodarzy",
    "Decision Manager: high trap risk"
   ],
   "decisionManager": {
    "source": "gemini-decision-1",
-   "approveProb": 0.151,
+   "approveProb": 0.239,
    "action": "SKIP_TRAP",
    "trapRisk": "medium",
-   "editorialScore": 0.28,
-   "confidence": 0.592
+   "editorialScore": 0.279,
+   "confidence": 0.359
   },
+  "match": "Boston Celtics vs Portland Trail Blazers",
+  "pick": "Boston Celtics",
+  "odds": 1.23,
+  "sport": "basketball",
+  "source": "Sports",
+  "injuryLine": "🩺 Absencje: Boston Celtics: A. Williams (kontuzja); Portland Trail Blazers: D. Lillard (kontuzja), J. Morant (kontuzja), S. Sharpe (kontuzja), V. Krejci (kontuzja)"
+ },
+ {
+  "key": "basketball|Brooklyn Nets vs San Antonio Spurs|San Antonio Spurs",
+  "verdict": "OBSERWUJ",
+  "confidence": 3,
+  "reason": "San Antonio Spurs mają świetną serię na wyjazdach i dominują w H2H, jednak lista absencji (w tym kluczowy D. Fox) stawia pod znakiem zapytania ich pełną dominację.",
+  "risks": [
+   "Absencje ważnych graczy w San Antonio",
+   "Potencjalna niespodzianka ze strony gospodarzy"
+  ],
   "match": "Brooklyn Nets vs San Antonio Spurs",
   "pick": "San Antonio Spurs",
   "odds": 1.23,
@@ -41,22 +41,79 @@
   "injuryLine": "🩺 Absencje: Brooklyn Nets: N. Traore (kontuzja); San Antonio Spurs: D. Fox (kontuzja), J. Quaintance (kontuzja), K. Johnson (kontuzja), M. Brown (wątpliwy)"
  },
  {
-  "key": "basketball|Henan K vs Shanxi Xing Rui K|Shanxi Xing Rui K",
+  "key": "basketball|Miami Heat vs Chicago Bulls|Miami Heat",
   "verdict": "OBSERWUJ",
-  "confidence": 4,
-  "reason": "Shanxi Xing Rui K ma wyraźną przewagę w H2H (5-0) oraz lepszą dyspozycję w meczach wyjazdowych. Wysokie wskaźniki analityczne i stabilne kursy (1.18).",
+  "confidence": 3,
+  "reason": "Miami Heat grają bardzo solidnie u siebie, a Chicago Bulls przyjeżdżają osłabieni brakiem kilku zawodników. Statystyki H2H i wysokie poparcie kibiców przemawiają za gospodarzami.",
   "risks": [
-   "Wpadka gospodarzy w ostatnim meczu",
-   "Niska przewaga punktowa w niektórych starciach",
+   "Nierówna forma ogólna Heat w ostatnich meczach",
+   "Brak pełnej dominacji w statystykach sezonowych",
    "Decision Manager: high trap risk"
   ],
   "decisionManager": {
    "source": "gemini-decision-1",
-   "approveProb": 0.214,
+   "approveProb": 0.203,
    "action": "SKIP_TRAP",
    "trapRisk": "medium",
-   "editorialScore": 0.106,
-   "confidence": 0.563
+   "editorialScore": 0.409,
+   "confidence": 0.626
+  },
+  "match": "Miami Heat vs Chicago Bulls",
+  "pick": "Miami Heat",
+  "odds": 1.3,
+  "sport": "basketball",
+  "source": "Sports",
+  "injuryLine": "🩺 Absencje: Chicago Bulls: C. Wilson (kontuzja), J. Smith (kontuzja), N. Essengue (kontuzja), P. Williams (kontuzja)"
+ },
+ {
+  "key": "basketball|Arizona State vs Idaho|Arizona State",
+  "verdict": "ODPUŚĆ",
+  "confidence": 1,
+  "reason": "Kurs 1.01 jest całkowicie nieopłacalny do gry, mimo ogromnej różnicy klas i statystyk na korzyść gospodarzy.",
+  "risks": [
+   "Minimalny zwrot z inwestycji przy kursie 1.01",
+   "Brak value w zakładzie"
+  ],
+  "match": "Arizona State vs Idaho",
+  "pick": "Arizona State",
+  "odds": 1.01,
+  "sport": "basketball",
+  "source": "Sports",
+  "injuryLine": ""
+ },
+ {
+  "key": "basketball|Sacramento Kings vs Dallas Mavericks|Dallas Mavericks",
+  "verdict": "OBSERWUJ",
+  "confidence": 2,
+  "reason": "Dallas Mavericks są faworytami na wyjeździe, ale ich skład jest zdziesiątkowany przez kontuzje (m.in. K. Irving i D. Lively II).",
+  "risks": [
+   "Duża liczba absencji po stronie gości",
+   "Niska pewność typu ze względu na osłabienia rotacji"
+  ],
+  "match": "Sacramento Kings vs Dallas Mavericks",
+  "pick": "Dallas Mavericks",
+  "odds": 1.4,
+  "sport": "basketball",
+  "source": "Sports",
+  "injuryLine": "🩺 Absencje: Sacramento Kings: B. Simmons (kontuzja), K. Murray (kontuzja), L. Black (kontuzja); Dallas Mavericks: D. Lively II (kontuzja), J. Howard (kontuzja), K. Irving (kontuzja), P. Washington (kontuzja), T. Lawal (kontuzja) +2"
+ },
+ {
+  "key": "basketball|Henan K vs Shanxi Xing Rui K|Shanxi Xing Rui K",
+  "verdict": "OBSERWUJ",
+  "confidence": 4,
+  "reason": "Shanxi Xing Rui K dominuje w bezpośrednich pojedynkach (5-0 w H2H) i prezentuje znacznie lepszą formę wyjazdową niż gospodynie u siebie.",
+  "risks": [
+   "Niski kurs na goście",
+   "Specyfika ligi kobiecej w Chinach",
+   "Decision Manager: high trap risk"
+  ],
+  "decisionManager": {
+   "source": "gemini-decision-1",
+   "approveProb": 0.22,
+   "action": "SKIP_TRAP",
+   "trapRisk": "medium",
+   "editorialScore": 0.108,
+   "confidence": 0.545
   },
   "match": "Henan K vs Shanxi Xing Rui K",
   "pick": "Shanxi Xing Rui K",
@@ -66,27 +123,75 @@
   "injuryLine": ""
  },
  {
+  "key": "basketball|Sichuan K vs Wuhan K|Sichuan K",
+  "verdict": "ODPUŚĆ",
+  "confidence": 1,
+  "reason": "Kurs 1.06 jest nieopłacalny, mimo że gospodynie mają miażdżącą przewagę w H2H i formzie.",
+  "risks": [
+   "Znikomy zysk przy kursie 1.06",
+   "Wysokie ryzyko niespodzianki w stosunku do potencjalnej wygranej"
+  ],
+  "match": "Sichuan K vs Wuhan K",
+  "pick": "Sichuan K",
+  "odds": 1.06,
+  "sport": "basketball",
+  "source": "Sports",
+  "injuryLine": ""
+ },
+ {
+  "key": "football|Besiktas vs Eskisehirspor|Besiktas",
+  "verdict": "ODPUŚĆ",
+  "confidence": 1,
+  "reason": "Kurs 1.02 jest nieopłacalny do gry. Dodatkowo model wskazuje anomalię i ujemne EV przy bardzo niskim kursie.",
+  "risks": [
+   "Symboliczny kurs główny",
+   "Stare dane H2H z 2016 roku i negatywne wskaźniki value"
+  ],
+  "match": "Besiktas vs Eskisehirspor",
+  "pick": "Besiktas",
+  "odds": 1.02,
+  "sport": "football",
+  "source": "Sports",
+  "injuryLine": "🩺 Absencje: Besiktas: E. Agbadou* (kontuzja), L. Trossard* (kontuzja)"
+ },
+ {
   "key": "football|Ceramica Cleopatra vs Al Ahly|Al Ahly",
   "verdict": "GRAJ",
   "confidence": 4,
-  "reason": "Al Ahly ma miażdżącą przewagę w historii spotkań (9-1-0) i świetną serię zwycięstw na wyjazdach. Kurs 1.735 na faworyta przy takim bilansie to dobra wartość.",
+  "reason": "Al Ahly ma miażdżącą przewagę w H2H (9 zwycięstw w 10 meczach) oraz świetną serię spotkań wyjazdowych. Kurs 1.80 oferuje bardzo dobre value przy wysokim prawdopodobieństwie według modelu i SofaScore.",
   "risks": [
-   "Niewielkie osłabienia kadrowe w gościach",
-   "Gospodarze potrafią czasem urwać punkty na własnym terenie"
+   "Gospodarze potrafią czasem urwać remis (ostatni mecz 1-1)",
+   "Napięty terminarz pucharo-ligowy"
   ],
   "decisionManager": {
    "source": "gemini-decision-1",
-   "approveProb": 0.464,
+   "approveProb": 0.581,
    "action": "PUBLISH_STANDARD",
    "trapRisk": "medium",
-   "editorialScore": 0.383,
-   "confidence": 0.429
+   "editorialScore": 0.22,
+   "confidence": 0.419
   },
   "match": "Ceramica Cleopatra vs Al Ahly",
   "pick": "Al Ahly",
-  "odds": 1.735,
+  "odds": 1.8,
   "sport": "football",
-  "source": "Forebet",
-  "injuryLine": "🩺 Absencje: Al Ahly: M. Magdy Afsha (kontuzja), T. Mohamed (kontuzja)"
+  "source": "Sports",
+  "injuryLine": ""
+ },
+ {
+  "key": "cricket|None|None",
+  "verdict": "ODPUŚĆ",
+  "confidence": 1,
+  "reason": "Brak szczegółowych danych analitycznych i statystycznych dla tego spotkania krykieta.",
+  "risks": [
+   "brak danych",
+   "nieznane składy i forma"
+  ],
+  "match": null,
+  "pick": null,
+  "odds": null,
+  "sport": "cricket",
+  "source": "TOP",
+  "injuryLine": ""
  }
 ]
