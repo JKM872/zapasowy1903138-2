@@ -1,0 +1,209 @@
+{
+  "meta": {
+    "generated_at": "2026-12-24T03:26:25.496396+01:00",
+    "target_date": "2026-12-24",
+    "filter": {
+      "min_odds": 1.35,
+      "max_odds": 2.5,
+      "per_sport_range": true
+    },
+    "totals": {
+      "events": 2,
+      "qualified": 1
+    },
+    "enrichment_status_counts": {
+      "enriched": 0,
+      "resolve_failed": 0,
+      "process_match_error": 0,
+      "enriched_sofascore_only": 1
+    },
+    "skip_reason_counts": {
+      "odds_out_of_range": 1
+    },
+    "odds_change_counts": {
+      "down": 0,
+      "up": 0,
+      "flat": 0,
+      "new": 2
+    },
+    "elapsed_seconds": 31.3,
+    "dry_run": false
+  },
+  "events": [
+    {
+      "league": "The Six Women (W)",
+      "match_url": "https://www.oddssafari.com/matches/tennis/the-six-women-w/swiatek-i.-vs-paolini-j./50995783?MarketTypeID=301",
+      "match_id": "50995783",
+      "sport_slug": "tennis",
+      "sport": "tennis",
+      "home_team": "Swiatek I.",
+      "away_team": "Paolini J.",
+      "event_date": "25/12",
+      "event_time": "09:30",
+      "outcome": "2",
+      "open_odds": 5.55,
+      "current_odds": 4.35,
+      "drop_pct": 22.0,
+      "max_odds": 5.0,
+      "sport_page_id": "30",
+      "notes": [],
+      "qualifies": false,
+      "skip_reason": "odds_out_of_range",
+      "dropped_outcome": "2",
+      "focus_team": "away",
+      "away_team_focus": true
+    },
+    {
+      "league": "Six Kings Slam",
+      "match_url": "https://www.oddssafari.com/matches/tennis/six-kings-slam/medvedev-d.-vs-musetti-l./51196416?MarketTypeID=301",
+      "match_id": "51196416",
+      "sport_slug": "tennis",
+      "sport": "tennis",
+      "home_team": "Medvedev D.",
+      "away_team": "Musetti L.",
+      "event_date": "27/12",
+      "event_time": "16:30",
+      "outcome": "2",
+      "open_odds": 2.75,
+      "current_odds": 2.26,
+      "drop_pct": 18.0,
+      "max_odds": 2.45,
+      "sport_page_id": "30",
+      "notes": [],
+      "qualifies": true,
+      "skip_reason": null,
+      "dropped_outcome": "2",
+      "focus_team": "away",
+      "away_team_focus": true,
+      "enrichment_status": "enriched_sofascore_only",
+      "livesport_url": null,
+      "livesport_confidence": 0.0,
+      "enrichment": {
+        "home_form": [
+          "L",
+          "W",
+          "L",
+          "W",
+          "L"
+        ],
+        "home_form_overall": [
+          "L",
+          "W",
+          "L",
+          "W",
+          "L"
+        ],
+        "form_source": "sofascore_api",
+        "away_form": [
+          "W",
+          "W",
+          "W",
+          "L",
+          "W"
+        ],
+        "away_form_overall": [
+          "W",
+          "W",
+          "W",
+          "L",
+          "W"
+        ],
+        "h2h_count": 3,
+        "home_wins_in_h2h_last5": 2,
+        "away_wins_in_h2h_last5": 1,
+        "h2h_source": "sofascore_api",
+        "win_rate": 0.333,
+        "sofascore_event_id": 17826404,
+        "sofascore_home_team_id": 163504,
+        "sofascore_away_team_id": 261015,
+        "home_team": "Medvedev D.",
+        "away_team": "Musetti L.",
+        "sport": "tennis",
+        "league": "Six Kings Slam",
+        "match_time": "16:30",
+        "sofascore_home_win_prob": 63,
+        "sofascore_draw_prob": null,
+        "sofascore_away_win_prob": 37,
+        "sofascore_total_votes": 481
+      },
+      "enrichment_error": null
+    }
+  ],
+  "qualified": [
+    {
+      "league": "Six Kings Slam",
+      "match_url": "https://www.oddssafari.com/matches/tennis/six-kings-slam/medvedev-d.-vs-musetti-l./51196416?MarketTypeID=301",
+      "match_id": "51196416",
+      "sport_slug": "tennis",
+      "sport": "tennis",
+      "home_team": "Medvedev D.",
+      "away_team": "Musetti L.",
+      "event_date": "27/12",
+      "event_time": "16:30",
+      "outcome": "2",
+      "open_odds": 2.75,
+      "current_odds": 2.26,
+      "drop_pct": 18.0,
+      "max_odds": 2.45,
+      "sport_page_id": "30",
+      "notes": [],
+      "qualifies": true,
+      "skip_reason": null,
+      "dropped_outcome": "2",
+      "focus_team": "away",
+      "away_team_focus": true,
+      "enrichment_status": "enriched_sofascore_only",
+      "livesport_url": null,
+      "livesport_confidence": 0.0,
+      "enrichment": {
+        "home_form": [
+          "L",
+          "W",
+          "L",
+          "W",
+          "L"
+        ],
+        "home_form_overall": [
+          "L",
+          "W",
+          "L",
+          "W",
+          "L"
+        ],
+        "form_source": "sofascore_api",
+        "away_form": [
+          "W",
+          "W",
+          "W",
+          "L",
+          "W"
+        ],
+        "away_form_overall": [
+          "W",
+          "W",
+          "W",
+          "L",
+          "W"
+        ],
+        "h2h_count": 3,
+        "home_wins_in_h2h_last5": 2,
+        "away_wins_in_h2h_last5": 1,
+        "h2h_source": "sofascore_api",
+        "win_rate": 0.333,
+        "sofascore_event_id": 17826404,
+        "sofascore_home_team_id": 163504,
+        "sofascore_away_team_id": 261015,
+        "home_team": "Medvedev D.",
+        "away_team": "Musetti L.",
+        "sport": "tennis",
+        "league": "Six Kings Slam",
+        "match_time": "16:30",
+        "sofascore_home_win_prob": 63,
+        "sofascore_draw_prob": null,
+        "sofascore_away_win_prob": 37,
+        "sofascore_total_votes": 481
+      },
+      "enrichment_error": null
+    }
+  ]
+}
