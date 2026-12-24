@@ -1,0 +1,92 @@
+[
+ {
+  "key": "cricket|Madhya vs Baroda|Baroda",
+  "verdict": "ODPUŚĆ",
+  "confidence": 2,
+  "reason": "Mecz krykieta z niską płynnością i brakiem szczegółowych danych o absencjach oraz specyfice boiska. Model zakłada wykluczenie ze względu na segmentację.",
+  "risks": [
+   "Brak pełnych danych statystycznych",
+   "Ryzyko specyfiki formatu krykieta"
+  ],
+  "match": "Madhya vs Baroda",
+  "pick": "Baroda",
+  "odds": 1.45,
+  "sport": "cricket",
+  "source": "TOP",
+  "injuryLine": ""
+ },
+ {
+  "key": "basketball|Brooklyn Nets vs San Antonio Spurs|San Antonio Spurs",
+  "verdict": "OBSERWUJ",
+  "confidence": 4,
+  "reason": "San Antonio Spurs dominuje w bezpośrednich pojedynkach (5-0) i prezentuje wysoką formę wyjazdową. Wysokie prawdopodobieństwo wg Forebet (84%) i mocne poparcie kibiców (90%).",
+  "risks": [
+   "Liczne absencje w drużynie Spurs (m.in. D. Fox)",
+   "Potencjalne zmęczenie na wyjeździe",
+   "Decision Manager: high trap risk"
+  ],
+  "decisionManager": {
+   "source": "gemini-decision-1",
+   "approveProb": 0.151,
+   "action": "SKIP_TRAP",
+   "trapRisk": "medium",
+   "editorialScore": 0.28,
+   "confidence": 0.592
+  },
+  "match": "Brooklyn Nets vs San Antonio Spurs",
+  "pick": "San Antonio Spurs",
+  "odds": 1.23,
+  "sport": "basketball",
+  "source": "Sports",
+  "injuryLine": "🩺 Absencje: Brooklyn Nets: N. Traore (kontuzja); San Antonio Spurs: D. Fox (kontuzja), J. Quaintance (kontuzja), K. Johnson (kontuzja), M. Brown (wątpliwy)"
+ },
+ {
+  "key": "basketball|Henan K vs Shanxi Xing Rui K|Shanxi Xing Rui K",
+  "verdict": "OBSERWUJ",
+  "confidence": 4,
+  "reason": "Shanxi Xing Rui K ma wyraźną przewagę w H2H (5-0) oraz lepszą dyspozycję w meczach wyjazdowych. Wysokie wskaźniki analityczne i stabilne kursy (1.18).",
+  "risks": [
+   "Wpadka gospodarzy w ostatnim meczu",
+   "Niska przewaga punktowa w niektórych starciach",
+   "Decision Manager: high trap risk"
+  ],
+  "decisionManager": {
+   "source": "gemini-decision-1",
+   "approveProb": 0.214,
+   "action": "SKIP_TRAP",
+   "trapRisk": "medium",
+   "editorialScore": 0.106,
+   "confidence": 0.563
+  },
+  "match": "Henan K vs Shanxi Xing Rui K",
+  "pick": "Shanxi Xing Rui K",
+  "odds": 1.18,
+  "sport": "basketball",
+  "source": "Sports",
+  "injuryLine": ""
+ },
+ {
+  "key": "football|Ceramica Cleopatra vs Al Ahly|Al Ahly",
+  "verdict": "GRAJ",
+  "confidence": 4,
+  "reason": "Al Ahly ma miażdżącą przewagę w historii spotkań (9-1-0) i świetną serię zwycięstw na wyjazdach. Kurs 1.735 na faworyta przy takim bilansie to dobra wartość.",
+  "risks": [
+   "Niewielkie osłabienia kadrowe w gościach",
+   "Gospodarze potrafią czasem urwać punkty na własnym terenie"
+  ],
+  "decisionManager": {
+   "source": "gemini-decision-1",
+   "approveProb": 0.464,
+   "action": "PUBLISH_STANDARD",
+   "trapRisk": "medium",
+   "editorialScore": 0.383,
+   "confidence": 0.429
+  },
+  "match": "Ceramica Cleopatra vs Al Ahly",
+  "pick": "Al Ahly",
+  "odds": 1.735,
+  "sport": "football",
+  "source": "Forebet",
+  "injuryLine": "🩺 Absencje: Al Ahly: M. Magdy Afsha (kontuzja), T. Mohamed (kontuzja)"
+ }
+]
