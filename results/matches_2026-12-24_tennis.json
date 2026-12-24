@@ -9,20 +9,19 @@
   },
   "matches": [
     {
-      "id": 7436746412142845705,
+      "id": 9189269028506660018,
       "homeTeam": "Jianu F. C.",
       "awayTeam": "Ciric A.",
-      "time": "24.12.2026 07:00",
+      "time": "24.12.2026 10:00",
       "date": "2026-12-24",
       "league": "",
       "country": "",
       "sport": "tennis",
-      "matchUrl": "https://www.livesport.com/pl/mecz/tenis/ciric-aleksa-ABfrnMNE/jianu-filip-cristian-CpC7C67k/?mid=SSrNyJU8",
+      "matchUrl": "https://www.livesport.com/pl/mecz/tenis/UeX0UzNr/",
       "qualifies": false,
       "channelQualifies": false,
       "channelSkipReasons": [
-        "base_qualification_failed",
-        "odds_below_threshold"
+        "base_qualification_failed"
       ],
       "channelSkipWarnings": [
         "fan_vote_missing"
@@ -79,28 +78,38 @@
       "focusTeam": "away",
       "scoring": {
         "pick": "1",
-        "prob": 82.1,
-        "ev": -0.072,
-        "edge": -6.4,
+        "prob": 65.7,
+        "ev": 0.0,
+        "edge": 0.0,
         "kelly": 0.0,
-        "confidence": 37.0,
+        "confidence": 31.0,
         "dataQuality": 0.14
       },
       "tennis": {
-        "surface": null,
-        "rankingA": null,
+        "surface": "clay",
+        "rankingA": 316,
         "rankingB": null,
-        "probA": 82.1,
-        "probB": 17.9,
+        "probA": 65.7,
+        "probB": 34.3,
         "lastH2H": null,
         "lastMatchA": null,
         "lastMatchB": null,
-        "surfaceFormA": [],
-        "surfaceFormB": [],
-        "skipReason": "odds_below_threshold: A (1.13) < 1.35"
+        "surfaceFormA": [
+          "W",
+          "W",
+          "W",
+          "W",
+          "W"
+        ],
+        "surfaceFormB": [
+          "W",
+          "L",
+          "W"
+        ],
+        "skipReason": "odds_missing"
       },
       "baseball": null,
-      "confidence": 37.0,
+      "confidence": 31.0,
       "value_bet": false,
       "dataQuality": null,
       "availability": null,
@@ -347,7 +356,9 @@
       "matchUrl": "https://www.livesport.com/pl/mecz/tenis/azkara-arda-raVvSv3g/gschiel-alexander-nRTrlbzH/?mid=CSfNes9k",
       "qualifies": true,
       "channelQualifies": true,
-      "channelSkipReasons": [],
+      "channelSkipReasons": [
+        "match_already_started"
+      ],
       "channelSkipWarnings": [],
       "h2h": {
         "home": 1,
@@ -432,7 +443,7 @@
         "home": 17,
         "draw": null,
         "away": 83,
-        "votes": 258
+        "votes": 712
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
@@ -590,7 +601,12 @@
       },
       "category": null,
       "nationalFriendly": false,
-      "odds": null,
+      "odds": {
+        "home": 6.25,
+        "draw": null,
+        "away": 1.07,
+        "bookmaker": "Pinnacle"
+      },
       "forebet": null,
       "sofascore": null,
       "sofascoreFound": null,
@@ -1089,16 +1105,40 @@
         "total": 0,
         "winRate": 0
       },
-      "homeForm": [],
-      "awayForm": [],
+      "homeForm": [
+        "L",
+        "W",
+        "L",
+        "L",
+        "L"
+      ],
+      "awayForm": [
+        "W",
+        "W",
+        "L",
+        "L",
+        "W"
+      ],
       "homeFormHome": [],
       "awayFormAway": [],
       "formAdvantage": false,
       "earlySeason": false,
       "seasonFormConflict": false,
       "form": {
-        "home": [],
-        "away": [],
+        "home": [
+          "L",
+          "W",
+          "L",
+          "L",
+          "L"
+        ],
+        "away": [
+          "W",
+          "W",
+          "L",
+          "L",
+          "W"
+        ],
         "homeAtHome": [],
         "awayAtAway": [],
         "homeClean": null,
@@ -1127,9 +1167,23 @@
         "away": 1.28,
         "bookmaker": "Pinnacle"
       },
-      "forebet": null,
-      "sofascore": null,
-      "sofascoreFound": null,
+      "forebet": {
+        "prediction": "2",
+        "probability": 69.0,
+        "exactScore": "0-2",
+        "overUnder": "Under 2.5",
+        "btts": null,
+        "homeProb": 31,
+        "drawProb": null,
+        "awayProb": 69
+      },
+      "sofascore": {
+        "home": 25,
+        "draw": null,
+        "away": 75,
+        "votes": 438
+      },
+      "sofascoreFound": true,
       "sofascoreSkipReason": null,
       "focusTeam": "away",
       "scoring": {
@@ -1157,10 +1211,44 @@
       "baseball": null,
       "confidence": 33.0,
       "value_bet": false,
-      "dataQuality": null,
-      "availability": null,
-      "explanation": null,
-      "predictionGrade": null
+      "dataQuality": {
+        "sources_available": 4,
+        "quality_score": 1.0,
+        "h2h_available": true,
+        "h2h_neutral": false,
+        "forebet_available": true,
+        "sofascore_available": true,
+        "gemini_available": true,
+        "odds_available": true,
+        "form_available": true,
+        "h2h_count": 1,
+        "consensus_strength": "strong",
+        "market_model_gap": -4.774,
+        "skip_reason": null
+      },
+      "availability": {
+        "home_days_since_last": null,
+        "away_days_since_last": null,
+        "home_matches_last_7d": 0,
+        "away_matches_last_7d": 0,
+        "home_retirement_flag": false,
+        "away_retirement_flag": false,
+        "schedule_density_home": "normal",
+        "schedule_density_away": "normal",
+        "fatigue_risk": "low",
+        "availability_impact": 0.0
+      },
+      "explanation": {
+        "primary_factors": [
+          "Source consensus: strong (3/4)"
+        ],
+        "risk_factors": [],
+        "data_quality_note": "4/4 sources available (quality: 100%)",
+        "availability_note": "",
+        "expected_edge": -4.8,
+        "consensus_note": "strong (3 sources agree)"
+      },
+      "predictionGrade": "B"
     },
     {
       "id": -6880791024506661800,
@@ -1778,9 +1866,23 @@
         "away": 1.65,
         "bookmaker": "Pinnacle"
       },
-      "forebet": null,
-      "sofascore": null,
-      "sofascoreFound": null,
+      "forebet": {
+        "prediction": "2",
+        "probability": 57.0,
+        "exactScore": "0-2",
+        "overUnder": "Under 2.5",
+        "btts": null,
+        "homeProb": 43,
+        "drawProb": null,
+        "awayProb": 57
+      },
+      "sofascore": {
+        "home": 22,
+        "draw": null,
+        "away": 78,
+        "votes": 492
+      },
+      "sofascoreFound": true,
       "sofascoreSkipReason": null,
       "focusTeam": "away",
       "scoring": {
@@ -1821,9 +1923,29 @@
       "confidence": 44.0,
       "value_bet": false,
       "dataQuality": 0.71,
-      "availability": null,
-      "explanation": null,
-      "predictionGrade": null
+      "availability": {
+        "home_days_since_last": null,
+        "away_days_since_last": null,
+        "home_matches_last_7d": 0,
+        "away_matches_last_7d": 0,
+        "home_retirement_flag": false,
+        "away_retirement_flag": false,
+        "schedule_density_home": "normal",
+        "schedule_density_away": "normal",
+        "fatigue_risk": "low",
+        "availability_impact": 0.0
+      },
+      "explanation": {
+        "primary_factors": [
+          "Source consensus: strong (3/4)"
+        ],
+        "risk_factors": [],
+        "data_quality_note": "4/4 sources available (quality: 100%)",
+        "availability_note": "",
+        "expected_edge": -2.7,
+        "consensus_note": "strong (3 sources agree)"
+      },
+      "predictionGrade": "B"
     },
     {
       "id": 6495777830238623949,
@@ -1837,7 +1959,9 @@
       "matchUrl": "https://www.livesport.com/pl/mecz/tenis/bosio-gabriele-z3kBxqS5/djonov-christian-6Z8e7Sbj/?mid=zwd7prbK",
       "qualifies": true,
       "channelQualifies": true,
-      "channelSkipReasons": [],
+      "channelSkipReasons": [
+        "match_already_started"
+      ],
       "channelSkipWarnings": [],
       "h2h": {
         "home": 3,
@@ -4131,7 +4255,9 @@
       "matchUrl": "https://www.livesport.com/pl/mecz/tenis/garnevska-valeria-2HYzI8S1/snigireva-anna-fZJYRjGU/?mid=l0f9484C",
       "qualifies": true,
       "channelQualifies": true,
-      "channelSkipReasons": [],
+      "channelSkipReasons": [
+        "match_already_started"
+      ],
       "channelSkipWarnings": [],
       "h2h": {
         "home": 2,
@@ -4213,10 +4339,10 @@
         "awayProb": 59
       },
       "sofascore": {
-        "home": 12,
+        "home": 10,
         "draw": null,
-        "away": 88,
-        "votes": 155
+        "away": 90,
+        "votes": 366
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
@@ -5610,8 +5736,13 @@
       "matchUrl": "https://www.livesport.com/pl/mecz/tenis/bhamidipaty-shrivalli-rashmikaa-CAwJMCz3/jakupovic-dalila-OhCrR0NO/?mid=Mc8vOiZj",
       "qualifies": true,
       "channelQualifies": true,
-      "channelSkipReasons": [],
-      "channelSkipWarnings": [],
+      "channelSkipReasons": [
+        "base_qualification_failed",
+        "match_already_started"
+      ],
+      "channelSkipWarnings": [
+        "fan_vote_missing"
+      ],
       "h2h": {
         "home": 0,
         "draw": 0,
@@ -6065,9 +6196,23 @@
         "away": 2.35,
         "bookmaker": "Pinnacle"
       },
-      "forebet": null,
-      "sofascore": null,
-      "sofascoreFound": null,
+      "forebet": {
+        "prediction": "1",
+        "probability": 63.0,
+        "exactScore": "0-2",
+        "overUnder": "Under 2.5",
+        "btts": null,
+        "homeProb": 63,
+        "drawProb": null,
+        "awayProb": 37
+      },
+      "sofascore": {
+        "home": 85,
+        "draw": null,
+        "away": 15,
+        "votes": 330
+      },
+      "sofascoreFound": true,
       "sofascoreSkipReason": null,
       "focusTeam": "home",
       "scoring": {
@@ -6108,9 +6253,29 @@
       "confidence": 46.0,
       "value_bet": false,
       "dataQuality": 0.71,
-      "availability": null,
-      "explanation": null,
-      "predictionGrade": null
+      "availability": {
+        "home_days_since_last": null,
+        "away_days_since_last": null,
+        "home_matches_last_7d": 0,
+        "away_matches_last_7d": 0,
+        "home_retirement_flag": false,
+        "away_retirement_flag": false,
+        "schedule_density_home": "normal",
+        "schedule_density_away": "normal",
+        "fatigue_risk": "low",
+        "availability_impact": 0.0
+      },
+      "explanation": {
+        "primary_factors": [
+          "Source consensus: moderate (2/4)"
+        ],
+        "risk_factors": [],
+        "data_quality_note": "4/4 sources available (quality: 100%)",
+        "availability_note": "",
+        "expected_edge": -3.7,
+        "consensus_note": "moderate (2 sources agree)"
+      },
+      "predictionGrade": "C"
     },
     {
       "id": 8087303313465258581,
@@ -6124,8 +6289,13 @@
       "matchUrl": "https://www.livesport.com/pl/mecz/tenis/chaudhari-vaidehi-zT0yq0KG/kolonus-zuzanna-CEC2ANyG/?mid=zD6Jzjuf",
       "qualifies": true,
       "channelQualifies": true,
-      "channelSkipReasons": [],
-      "channelSkipWarnings": [],
+      "channelSkipReasons": [
+        "base_qualification_failed",
+        "match_already_started"
+      ],
+      "channelSkipWarnings": [
+        "fan_vote_missing"
+      ],
       "h2h": {
         "home": 3,
         "draw": 0,
@@ -6296,8 +6466,13 @@
       "matchUrl": "https://www.livesport.com/pl/mecz/tenis/goto-reina-AiyK4R56/nepliy-elina-MX0lkYlJ/?mid=lQe4U8ED",
       "qualifies": true,
       "channelQualifies": true,
-      "channelSkipReasons": [],
-      "channelSkipWarnings": [],
+      "channelSkipReasons": [
+        "base_qualification_failed",
+        "match_already_started"
+      ],
+      "channelSkipWarnings": [
+        "fan_vote_missing"
+      ],
       "h2h": {
         "home": 2,
         "draw": 0,
@@ -6546,9 +6721,23 @@
         "away": 1.45,
         "bookmaker": "Pinnacle"
       },
-      "forebet": null,
-      "sofascore": null,
-      "sofascoreFound": null,
+      "forebet": {
+        "prediction": "2",
+        "probability": 66.0,
+        "exactScore": "0-2",
+        "overUnder": "Under 2.5",
+        "btts": null,
+        "homeProb": 34,
+        "drawProb": null,
+        "awayProb": 66
+      },
+      "sofascore": {
+        "home": 14,
+        "draw": null,
+        "away": 86,
+        "votes": 268
+      },
+      "sofascoreFound": true,
       "sofascoreSkipReason": null,
       "focusTeam": "away",
       "scoring": {
@@ -6589,9 +6778,29 @@
       "confidence": 46.0,
       "value_bet": false,
       "dataQuality": 0.71,
-      "availability": null,
-      "explanation": null,
-      "predictionGrade": null
+      "availability": {
+        "home_days_since_last": null,
+        "away_days_since_last": null,
+        "home_matches_last_7d": 0,
+        "away_matches_last_7d": 0,
+        "home_retirement_flag": false,
+        "away_retirement_flag": false,
+        "schedule_density_home": "normal",
+        "schedule_density_away": "normal",
+        "fatigue_risk": "low",
+        "availability_impact": 0.0
+      },
+      "explanation": {
+        "primary_factors": [
+          "Source consensus: strong (3/4)"
+        ],
+        "risk_factors": [],
+        "data_quality_note": "4/4 sources available (quality: 100%)",
+        "availability_note": "",
+        "expected_edge": -4.8,
+        "consensus_note": "strong (3 sources agree)"
+      },
+      "predictionGrade": "B"
     },
     {
       "id": 7280661684762616340,
@@ -6680,9 +6889,23 @@
         "away": 2.0,
         "bookmaker": "Pinnacle"
       },
-      "forebet": null,
-      "sofascore": null,
-      "sofascoreFound": null,
+      "forebet": {
+        "prediction": "1",
+        "probability": 57.0,
+        "exactScore": "2-0",
+        "overUnder": "Under 2.5",
+        "btts": null,
+        "homeProb": 57,
+        "drawProb": null,
+        "awayProb": 43
+      },
+      "sofascore": {
+        "home": 80,
+        "draw": null,
+        "away": 20,
+        "votes": 264
+      },
+      "sofascoreFound": true,
       "sofascoreSkipReason": null,
       "focusTeam": "home",
       "scoring": {
@@ -6723,9 +6946,29 @@
       "confidence": 43.0,
       "value_bet": false,
       "dataQuality": 0.71,
-      "availability": null,
-      "explanation": null,
-      "predictionGrade": null
+      "availability": {
+        "home_days_since_last": null,
+        "away_days_since_last": null,
+        "home_matches_last_7d": 0,
+        "away_matches_last_7d": 0,
+        "home_retirement_flag": false,
+        "away_retirement_flag": false,
+        "schedule_density_home": "normal",
+        "schedule_density_away": "normal",
+        "fatigue_risk": "low",
+        "availability_impact": 0.0
+      },
+      "explanation": {
+        "primary_factors": [
+          "Source consensus: moderate (2/4)"
+        ],
+        "risk_factors": [],
+        "data_quality_note": "4/4 sources available (quality: 100%)",
+        "availability_note": "",
+        "expected_edge": -2.9,
+        "consensus_note": "moderate (2 sources agree)"
+      },
+      "predictionGrade": "C"
     },
     {
       "id": 6339776529210735708,
@@ -6826,109 +7069,6 @@
       },
       "baseball": null,
       "confidence": 33.0,
-      "value_bet": false,
-      "dataQuality": null,
-      "availability": null,
-      "explanation": null,
-      "predictionGrade": null
-    },
-    {
-      "id": 9189269028506660018,
-      "homeTeam": "Jianu F. C.",
-      "awayTeam": "Ciric A.",
-      "time": "24.12.2026 10:00",
-      "date": "2026-12-24",
-      "league": "",
-      "country": "",
-      "sport": "tennis",
-      "matchUrl": "https://www.livesport.com/pl/mecz/tenis/UeX0UzNr/",
-      "qualifies": false,
-      "channelQualifies": false,
-      "channelSkipReasons": [
-        "base_qualification_failed"
-      ],
-      "channelSkipWarnings": [
-        "fan_vote_missing"
-      ],
-      "h2h": {
-        "home": 0,
-        "draw": 0,
-        "away": 0,
-        "total": 0,
-        "winRate": 0
-      },
-      "homeForm": [],
-      "awayForm": [],
-      "homeFormHome": [],
-      "awayFormAway": [],
-      "formAdvantage": false,
-      "earlySeason": false,
-      "seasonFormConflict": false,
-      "form": {
-        "home": [],
-        "away": [],
-        "homeAtHome": [],
-        "awayAtAway": [],
-        "homeClean": null,
-        "awayClean": null,
-        "homeAtHomeClean": null,
-        "awayAtAwayClean": null,
-        "homeCup": null,
-        "awayCup": null,
-        "homeCupCompetitions": null,
-        "awayCupCompetitions": null,
-        "homeCompetitions": null,
-        "awayCompetitions": null,
-        "homeSeason": null,
-        "awaySeason": null,
-        "homeAtHomeSeason": null,
-        "awayAtAwaySeason": null,
-        "homeSeasonMatches": null,
-        "awaySeasonMatches": null,
-        "friendliesExcluded": null
-      },
-      "category": null,
-      "nationalFriendly": false,
-      "odds": null,
-      "forebet": null,
-      "sofascore": null,
-      "sofascoreFound": null,
-      "sofascoreSkipReason": null,
-      "focusTeam": "away",
-      "scoring": {
-        "pick": "1",
-        "prob": 65.7,
-        "ev": 0.0,
-        "edge": 0.0,
-        "kelly": 0.0,
-        "confidence": 31.0,
-        "dataQuality": 0.14
-      },
-      "tennis": {
-        "surface": "clay",
-        "rankingA": 316,
-        "rankingB": null,
-        "probA": 65.7,
-        "probB": 34.3,
-        "lastH2H": null,
-        "lastMatchA": null,
-        "lastMatchB": null,
-        "surfaceFormA": [
-          "W",
-          "W",
-          "W",
-          "W",
-          "W"
-        ],
-        "surfaceFormB": [
-          "W",
-          "L",
-          "W"
-        ],
-        "skipReason": "odds_missing"
-      },
-      "baseball": null,
-      "confidence": 31.0,
       "value_bet": false,
       "dataQuality": null,
       "availability": null,
@@ -7691,7 +7831,7 @@
       "category": null,
       "nationalFriendly": false,
       "odds": {
-        "home": 1.0,
+        "home": 1.01,
         "draw": null,
         "away": 10.0,
         "bookmaker": "Pinnacle"
