@@ -11,7 +11,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { Separator } from '@/components/ui/separator'
 import Link from 'next/link'
 import {
-  Target, BarChart3, TrendingUp, History, Brain, Zap, CloudSun,
+  Activity, Target, BarChart3, TrendingUp, History, Brain, Zap, CloudSun,
   Thermometer, Wind, Droplets, Lock, Crown, Radio, Users, Bookmark, Trophy,
 } from 'lucide-react'
 import { toast } from 'sonner'
@@ -31,6 +31,7 @@ import { AIPredictionPanel } from './AIPredictionPanel'
 import { SofascoreWidgets } from './SofascoreWidgets'
 import { TeamHistoryPanel } from './TeamHistoryPanel'
 import { MatchStandingsPanel } from './MatchStandingsPanel'
+import { LiveMatchPanel } from './LiveMatchPanel'
 import { RadialProgress } from '@/components/charts/RadialProgress'
 import { H2HBar } from '@/components/charts/H2HBar'
 import { useWeather } from '@/hooks/useMatches'
@@ -154,6 +155,8 @@ export function MatchDetails({ match, open, onOpenChange, liveScore }: Props) {
   const hasRealEv = match.scoring?.ev != null && Number.isFinite(match.scoring.ev) && match.scoring.ev > -99
   const showNewsTab = Boolean(match.teamNews)
   const showTableTab = !match.locked && !INDIVIDUAL_STANDINGS_SPORTS.has(match.sport)
+  const isLiveNow = liveScore?.status === 'live' || liveScore?.status === 'halftime'
+  const showLiveTab = !match.locked && Boolean(match.eventId || liveScore?.eventId) && (isLiveNow || liveScore?.status === 'finished')
   const showCentreTab = Boolean(match.sofascoreEventId || liveScore)
 
   return (
@@ -239,6 +242,11 @@ export function MatchDetails({ match, open, onOpenChange, liveScore }: Props) {
             {/* Single-row scrollable tab strip; context-irrelevant tabs stay hidden */}
             <TabsList className="flex h-auto w-full flex-nowrap justify-start gap-1 overflow-x-auto p-1 scrollbar-none">
               <TabsTrigger value="predictions" className="h-7 shrink-0 flex-none text-xs gap-1 px-2.5"><Target className="h-3 w-3" /> Predict</TabsTrigger>
+              {showLiveTab && (
+                <TabsTrigger value="live" className="h-7 shrink-0 flex-none text-xs gap-1 px-2.5">
+                  <Activity className={cn('h-3 w-3', isLiveNow && 'text-red-500 animate-pulse')} /> Live
+                </TabsTrigger>
+              )}
               <TabsTrigger value="odds" className="h-7 shrink-0 flex-none text-xs gap-1 px-2.5"><TrendingUp className="h-3 w-3" /> Odds</TabsTrigger>
               <TabsTrigger value="h2h" className="h-7 shrink-0 flex-none text-xs gap-1 px-2.5"><History className="h-3 w-3" /> H2H</TabsTrigger>
               <TabsTrigger value="teams" className="h-7 shrink-0 flex-none text-xs gap-1 px-2.5"><Users className="h-3 w-3" /> Teams</TabsTrigger>
@@ -259,6 +267,9 @@ export function MatchDetails({ match, open, onOpenChange, liveScore }: Props) {
 
             {/* ── Predictions tab ── */}
             <TabsContent value="predictions" className="space-y-4 mt-4">
+              {isLiveNow && showLiveTab && open && (
+                <LiveMatchPanel match={match} liveScore={liveScore} enabled={open && !match.locked} compact />
+              )}
               {(match.oddsMove || match.teamNews) && (
                 <div className="space-y-1 rounded-lg border p-2.5">
                   <OddsMoveLine move={match.oddsMove} />
@@ -652,6 +663,12 @@ export function MatchDetails({ match, open, onOpenChange, liveScore }: Props) {
                 <EmptyState text="Weather data not available for this location." />
               )}
             </TabsContent>
+            {/* ── Live tab: dynamic win probability, stats & key match events ── */}
+            {showLiveTab && (
+              <TabsContent value="live" className="mt-4">
+                {open && <LiveMatchPanel match={match} liveScore={liveScore} enabled={open && !match.locked} />}
+              </TabsContent>
+            )}
             {/* ── Table tab: strictly separated league vs cup standings ── */}
             {showTableTab && (
               <TabsContent value="table" className="mt-4">

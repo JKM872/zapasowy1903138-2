@@ -1586,6 +1586,32 @@ def run_sport(
         cup_n = sum(1 for t in standings_tables.values() if t.get('category') == 'cup')
         print(f"   💾 {standings_path} (ligi={league_n}, puchary={cup_n})")
 
+    odds_snapshots_recorded = 0
+    try:
+        import odds_movement as _om
+        today_utc = datetime.now(timezone.utc).strftime('%Y-%m-%d')
+        snap_src = 'lookahead' if date_str > today_utc else 'engine'
+        snap_rows = [
+            {
+                'sport': sport,
+                'home': r.get('home_team'),
+                'away': r.get('away_team'),
+                'odds': {
+                    'home': r.get('home_odds'),
+                    'draw': r.get('draw_odds'),
+                    'away': r.get('away_odds'),
+                },
+                'source': r.get('odds_source') or snap_src,
+            }
+            for r in rows
+            if r.get('home_odds') is not None or r.get('away_odds') is not None
+        ]
+        if snap_rows:
+            odds_snapshots_recorded = _om.record_snapshots(date_str, snap_src, snap_rows, root=os.path.dirname(os.path.abspath(__file__)))
+            print(f"   📈 Zapisano {odds_snapshots_recorded} snapshotów kursów ({snap_src} @ {date_str})")
+    except Exception as e:
+        print(f"   ⚠️ Odds snapshot błąd (pomijam): {e}")
+
     try:
         import sofascore_fanvote as fanvote
         fanvote.print_summary()
@@ -1666,6 +1692,7 @@ def run_sport(
         'with_h2h': sum(1 for r in rows if (r.get('h2h_count') or 0) > 0),
         'with_standings': sum(1 for r in rows if (r.get('pickly_engine') or {}).get('standings')),
         'standings_tables': len(standings_tables),
+        'odds_snapshots_recorded': odds_snapshots_recorded,
         'with_fanvote': with_fv,
         'with_ss_deep': with_ss_deep,
         'with_ai': sum(1 for r in rows if r.get('gemini_recommendation')),

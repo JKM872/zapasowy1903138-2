@@ -169,11 +169,14 @@ export function MatchList({ matches, liveScores, isLoading, onSelect }: Props) {
     else selectedByMatch.set(item.matchId, [item.outcome])
   }
 
-  // Build live score lookup by team names
+  // Build live score lookup by eventId (primary) and team names (fallback)
+  const liveByEvent = new Map<string, LiveScore>()
   const liveMap = new Map<string, LiveScore>()
   const liveMatchIds = new Set<string | number>()
   if (liveScores) {
     for (const ls of liveScores) {
+      if (ls.eventId) liveByEvent.set(ls.eventId, ls)
+      if (ls.id) liveByEvent.set(String(ls.id), ls)
       const key = `${ls.homeTeam.toLowerCase()}|${ls.awayTeam.toLowerCase()}`
       liveMap.set(key, ls)
       if (ls.status === 'live' || ls.status === 'halftime') {
@@ -183,7 +186,9 @@ export function MatchList({ matches, liveScores, isLoading, onSelect }: Props) {
   }
 
   function findLiveScore(m: Match): LiveScore | undefined {
-    if (m.locked || !m.homeTeam || !m.awayTeam) return undefined
+    if (m.locked) return undefined
+    if (m.eventId && liveByEvent.has(m.eventId)) return liveByEvent.get(m.eventId)
+    if (!m.homeTeam || !m.awayTeam) return undefined
     const key = `${m.homeTeam.toLowerCase()}|${m.awayTeam.toLowerCase()}`
     return liveMap.get(key)
   }

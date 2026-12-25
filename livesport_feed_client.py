@@ -231,6 +231,53 @@ def _date_offset(date_str: str) -> int:
     return (target - today).days
 
 
+def _parse_stat_num(raw: Any) -> Optional[float]:
+    s = str(raw or '').strip().replace('%', '').replace(',', '.')
+    if not s:
+        return None
+    m = re.search(r'-?\d+(?:\.\d+)?', s)
+    if not m:
+        return None
+    try:
+        return float(m.group(0))
+    except ValueError:
+        return None
+
+
+def _compute_live_minute(
+    status_code: str,
+    period_code: str,
+    ao_ts: Optional[int],
+    sport_l: str,
+) -> str:
+    if status_code == '3':
+        return 'FT'
+    if status_code != '2':
+        return ''
+    if period_code in ('38', '46', '10', '11'):
+        return 'HT'
+    if sport_l == 'football':
+        if ao_ts is not None:
+            elapsed = max(1, int((time.time() - ao_ts) // 60) + 1)
+            if period_code == '12':
+                return str(min(45, elapsed))
+            if period_code == '13':
+                return str(45 + min(45, elapsed))
+            if period_code in ('43', '44'):
+                return str(90 + min(30, elapsed))
+        return 'LIVE'
+    period_map = {
+        'football': {'12': '1H', '13': '2H', '43': 'ET', '44': 'ET'},
+        'hockey': {'14': 'P1', '15': 'P2', '16': 'P3', '43': 'OT', '44': 'SO'},
+        'basketball': {'14': 'Q1', '15': 'Q2', '16': 'Q3', '17': 'Q4', '43': 'OT'},
+        'handball': {'12': '1H', '13': '2H', '43': 'ET'},
+        'volleyball': {'14': 'S1', '15': 'S2', '16': 'S3', '17': 'S4', '18': 'S5'},
+        'tennis': {'14': 'S1', '15': 'S2', '16': 'S3', '17': 'S4', '18': 'S5'},
+        'table_tennis': {'14': 'S1', '15': 'S2', '16': 'S3', '17': 'S4', '18': 'S5'},
+    }
+    return period_map.get(sport_l, {}).get(period_code, 'LIVE')
+
+
 # ---------------------------------------------------------------------------
 # Pure parsing functions (easily unit-tested without network)
 # ---------------------------------------------------------------------------
@@ -281,6 +328,24 @@ def parse_day_feed(text: str, sport: str) -> List[Dict[str, Any]]:
 
         status_code = str(d.get('AB') or '').strip()
         started = status_code != '1'
+        finished = status_code == '3'
+        period_code = str(d.get('AC') or '').strip()
+        home_score = _safe_int(d.get('AG'))
+        away_score = _safe_int(d.get('AH'))
+        if status_code == '3':
+            live_status = 'finished'
+        elif status_code == '2' and period_code in ('38', '46', '10', '11'):
+            live_status = 'halftime'
+        elif status_code == '2':
+            live_status = 'live'
+        else:
+            live_status = 'scheduled'
+        minute = _compute_live_minute(status_code, period_code, _safe_int(d.get('AO')), sport_l)
+        period_scores: List[List[int]] = []
+        for hk, ak in (('BA', 'BB'), ('BC', 'BD'), ('BE', 'BF'), ('BG', 'BH'), ('BI', 'BJ')):
+            hp, ap = _safe_int(d.get(hk)), _safe_int(d.get(ak))
+            if hp is not None and ap is not None:
+                period_scores.append([hp, ap])
 
         surface = _parse_surface(cur_raw_za) if sport_l == 'tennis' else None
         comp_type = classify_competition(
@@ -304,7 +369,14 @@ def parse_day_feed(text: str, sport: str) -> List[Dict[str, Any]]:
             'match_date': match_date,
             'match_time': match_time,
             'status_code': status_code,
+            'period_code': period_code,
             'started': started,
+            'finished': finished,
+            'live_status': live_status,
+            'home_score': home_score,
+            'away_score': away_score,
+            'minute': minute,
+            'period_scores': period_scores,
             'league': cur_league or cur_raw_za,
             'raw_league': cur_raw_za,
             'country': cur_country,
@@ -718,6 +790,126 @@ def find_latest_league_match(matches: List[Dict[str, Any]]) -> Optional[Dict[str
     return None
 
 
+def parse_live_stats_feed(text: str) -> List[Dict[str, Any]]:
+    """Parse df_st_1_{event_id} full-match cumulative stats (ignores 1st/2nd half sub-sections)."""
+    if not text:
+        return []
+    in_match = False
+    saw_match = False
+    seen: set = set()
+    out: List[Dict[str, Any]] = []
+    for tok in text.split('~'):
+        if not tok:
+            continue
+        if tok.startswith('SE÷') or '¬SE÷' in tok:
+            d = _kv_dict(tok)
+            sec = str(d.get('SE') or '').strip().lower()
+            if sec == 'match':
+                in_match = True
+                saw_match = True
+            elif saw_match:
+                break
+            else:
+                in_match = False
+            continue
+        if not in_match or 'SG÷' not in tok:
+            continue
+        d = _kv_dict(tok)
+        name = str(d.get('SG') or '').strip()
+        if not name:
+            continue
+        key = name.lower()
+        if key in seen:
+            continue
+        seen.add(key)
+        h_raw = str(d.get('SH') or '').strip()
+        a_raw = str(d.get('SI') or '').strip()
+        out.append({
+            'name': name,
+            'home': h_raw,
+            'away': a_raw,
+            'homeNum': _parse_stat_num(h_raw),
+            'awayNum': _parse_stat_num(a_raw),
+        })
+    return out
+
+
+def parse_live_events_feed(text: str) -> Dict[str, Any]:
+    """Parse df_sui_1_{event_id} for goals and cards (skips routine substitutions)."""
+    empty = {
+        'events': [],
+        'redCardsHome': 0,
+        'redCardsAway': 0,
+        'yellowCardsHome': 0,
+        'yellowCardsAway': 0,
+        'goalsHome': 0,
+        'goalsAway': 0,
+    }
+    if not text:
+        return empty
+    events: List[Dict[str, Any]] = []
+    rc_h = rc_a = yc_h = yc_a = g_h = g_a = 0
+    for tok in text.split('~'):
+        if 'III÷' not in tok or 'IK÷' not in tok:
+            continue
+        d = _kv_dict(tok)
+        kind_raw = str(d.get('IK') or '').strip()
+        kind_l = kind_raw.lower()
+        if 'substitution' in kind_l:
+            continue
+        side_raw = str(d.get('IA') or '').strip()
+        side = 'home' if side_raw == '1' else ('away' if side_raw == '2' else '')
+        if not side:
+            continue
+        ev_type = ''
+        if 'own goal' in kind_l:
+            ev_type = 'own_goal'
+        elif 'penalty' in kind_l and 'miss' not in kind_l:
+            ev_type = 'penalty'
+        elif 'goal' in kind_l:
+            ev_type = 'goal'
+        elif 'yellow/red' in kind_l or 'red card' in kind_l or '2nd yellow' in kind_l:
+            ev_type = 'red_card'
+        elif 'yellow card' in kind_l:
+            ev_type = 'yellow_card'
+        else:
+            continue
+        if ev_type in ('goal', 'penalty', 'own_goal'):
+            if side == 'home':
+                g_h += 1
+            else:
+                g_a += 1
+        elif ev_type == 'red_card':
+            if side == 'home':
+                rc_h += 1
+            else:
+                rc_a += 1
+        elif ev_type == 'yellow_card':
+            if side == 'home':
+                yc_h += 1
+            else:
+                yc_a += 1
+        inx = str(d.get('INX') or '').strip()
+        iox = str(d.get('IOX') or '').strip()
+        score_str = f'{inx}-{iox}' if (inx != '' and iox != '') else ''
+        events.append({
+            'minute': str(d.get('IB') or '').strip(),
+            'side': side,
+            'type': ev_type,
+            'player': str(d.get('IF') or '').strip(),
+            'score': score_str,
+        })
+    return {
+        'events': events,
+        'redCardsHome': rc_h,
+        'redCardsAway': rc_a,
+        'yellowCardsHome': yc_h,
+        'yellowCardsAway': yc_a,
+        'goalsHome': g_h,
+        'goalsAway': g_a,
+    }
+
+
 def standings_rows_sorted(table: Dict[str, Dict[str, Any]]) -> List[Dict[str, Any]]:
     """Return deduplicated, rank-sorted rows from a parsed standings table."""
     if not table:
@@ -932,6 +1124,50 @@ class LivesportFeedClient:
                 self._standings_cache[cache_key] = table
         return table
 
+    def fetch_live_scores(self, sport: str) -> List[Dict[str, Any]]:
+        """Fetch live and finished match scores for today from Livesport day feed."""
+        sport_l = (sport or 'football').lower()
+        cfg = LIVESPORT_SPORTS.get(sport_l)
+        if not cfg:
+            return []
+        raw = self._fetch_text(f"f_{cfg['sid']}_0_2_pl_1")
+        out: List[Dict[str, Any]] = []
+        for m in parse_day_feed(raw, sport_l):
+            ls = m.get('live_status')
+            if ls not in ('live', 'halftime', 'finished'):
+                continue
+            hs, aws = m.get('home_score'), m.get('away_score')
+            if hs is None or aws is None:
+                continue
+            out.append({
+                'id': m['event_id'],
+                'eventId': m['event_id'],
+                'homeTeam': m['home_team'],
+                'awayTeam': m['away_team'],
+                'homeScore': hs,
+                'awayScore': aws,
+                'status': ls,
+                'time': m.get('minute') or '',
+                'minute': m.get('minute') or '',
+                'league': m.get('league') or '',
+                'country': m.get('country') or '',
+                'sport': sport_l,
+                'periodScores': m.get('period_scores') or [],
+            })
+        return out
+
+    def fetch_live_match_detail(self, event_id: str) -> Dict[str, Any]:
+        """Fetch live cumulative stats and key match events (goals/cards) for one event."""
+        st_raw = self._fetch_text(f'df_st_1_{event_id}')
+        ev_raw = self._fetch_text(f'df_sui_1_{event_id}')
+        stats = parse_live_stats_feed(st_raw)
+        ev_info = parse_live_events_feed(ev_raw)
+        return {
+            'eventId': event_id,
+            'stats': stats,
+            **ev_info,
+        }
+
 
 __all__ = [
     'CORE_FOREBET_COMPAT_SPORTS',
@@ -947,6 +1183,8 @@ __all__ = [
     'parse_bulk_odds_feed',
     'parse_day_feed',
     'parse_h2h_feed',
+    'parse_live_events_feed',
+    'parse_live_stats_feed',
     'parse_standings_feed',
     'resolve_sport_list',
     'standings_rows_sorted',

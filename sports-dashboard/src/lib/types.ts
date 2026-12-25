@@ -73,14 +73,66 @@ export interface GeminiAnalysis {
 
 export interface LiveScore {
   id: string
+  eventId?: string
   homeTeam: string
   awayTeam: string
   homeScore: number
   awayScore: number
   status: 'scheduled' | 'live' | 'halftime' | 'finished'
   time: string
+  minute?: string
   league: string
+  country?: string
   sport: string
+  periodScores?: [number, number][]
+}
+
+export interface LiveStatRow {
+  name: string
+  home: string
+  away: string
+  homeNum: number | null
+  awayNum: number | null
+}
+
+export interface LiveMatchEvent {
+  minute: string
+  side: 'home' | 'away'
+  type: 'goal' | 'penalty' | 'own_goal' | 'red_card' | 'yellow_card'
+  player: string
+  score: string
+}
+
+export interface LiveProbTriple {
+  home: number
+  draw: number
+  away: number
+}
+
+export interface LiveMatchAnalysis {
+  preProbs: LiveProbTriple
+  liveProbs: LiveProbTriple
+  delta: LiveProbTriple
+  pressureIndex: number
+  signals: string[]
+}
+
+export interface LiveMatchDetail {
+  eventId: string
+  sport: string
+  status: 'scheduled' | 'live' | 'halftime' | 'finished'
+  minute: string
+  homeScore: number | null
+  awayScore: number | null
+  stats: LiveStatRow[]
+  events: LiveMatchEvent[]
+  redCardsHome: number
+  redCardsAway: number
+  yellowCardsHome: number
+  yellowCardsAway: number
+  analysis: LiveMatchAnalysis
+  source: string
+  updatedAt: string
 }
 
 /** Scoring engine output (football + tennis) */

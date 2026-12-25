@@ -2522,30 +2522,89 @@ def stripe_webhook():
 # LIVE SCORES ENDPOINT
 # =============================================================================
 
+_LIVE_ALL_SPORTS = ('football', 'basketball', 'hockey', 'volleyball', 'handball', 'tennis', 'baseball', 'table_tennis')
+_LIVE_SCORES_TTL = 30
+_LIVE_MATCH_DETAIL_TTL = 25
+_live_scores_cache_map: dict = {}
+_live_match_detail_cache: dict = {}
+
+
+def _fetch_livesport_live_scores_cached(sport: str) -> tuple[list, bool]:
+    """Fetch live & finished scores from Livesport feeds with 30s per-sport cache."""
+    import time as _time
+    from concurrent.futures import ThreadPoolExecutor
+
+    key = (sport or 'football').strip().lower()
+    now = _time.time()
+    cached = _live_scores_cache_map.get(key)
+    if cached and now - cached['ts'] < _LIVE_SCORES_TTL:
+        return cached['data'], True
+
+    scores: list = []
+    try:
+        from livesport_feed_client import LivesportFeedClient, LIVESPORT_SPORTS
+        client = LivesportFeedClient(request_delay=0.02, timeout=8, max_retries=2)
+        if key == 'all':
+            with ThreadPoolExecutor(max_workers=min(8, len(_LIVE_ALL_SPORTS))) as pool:
+                futs = [pool.submit(client.fetch_live_scores, sp) for sp in _LIVE_ALL_SPORTS]
+                for fut in futs:
+                    try:
+                        scores.extend(fut.result())
+                    except Exception:
+                        continue
+        elif key in LIVESPORT_SPORTS:
+            scores = client.fetch_live_scores(key)
+    except Exception as e:
+        logger.warning('Livesport live scores failed (%s): %s', key, e)
+        scores = []
+
+    _live_scores_cache_map[key] = {'data': scores, 'ts': now}
+    return scores, False
+
+
 @app.route('/api/live-scores', methods=['GET'])
 def get_live_scores():
-    """Get live scores from ESPN API with 30-second cache."""
+    """Get live & finished scores from Livesport feeds (all sports/leagues) with ESPN fallback."""
     import time as _time
 
-    sport = request.args.get('sport', 'football')
+    sport = (request.args.get('sport') or 'football').strip().lower()
     now = _time.time()
 
-    # Return cached data if fresh (< 30s)
-    cache_key = f"{sport}"
+    scores, was_cached = _fetch_livesport_live_scores_cached(sport)
+    if scores:
+        return jsonify({
+            'scores': scores,
+            'cached': was_cached,
+            'source': 'livesport',
+            'sport': sport,
+            'count': len(scores),
+            'timestamp': datetime.now().isoformat(),
+        })
+
+    # Fallback to ESPN when Livesport has no scores for this sport
+    cache_key = f"espn:{sport}"
     if (_live_scores_cache.get('key') == cache_key and
-            now - _live_scores_cache.get('timestamp', 0) < 30):
+            now - _live_scores_cache.get('timestamp', 0) < _LIVE_SCORES_TTL):
         return jsonify({
             'scores': _live_scores_cache['data'],
             'cached': True,
+            'source': 'espn',
             'sport': sport,
-            'timestamp': datetime.now().isoformat()
+            'count': len(_live_scores_cache['data']),
+            'timestamp': datetime.now().isoformat(),
         })
 
-    if not ESPN_AVAILABLE:
-        return jsonify({'scores': [], 'error': 'ESPN API not available', 'sport': sport})
+    if not ESPN_AVAILABLE or sport == 'all':
+        return jsonify({
+            'scores': [],
+            'cached': was_cached,
+            'source': 'livesport',
+            'sport': sport,
+            'count': 0,
+            'timestamp': datetime.now().isoformat(),
+        })
 
     try:
-        # Fetch from multiple soccer leagues for football
         all_matches = []
         if sport == 'football':
             for league in ['premier_league', 'la_liga', 'bundesliga', 'serie_a',
@@ -2558,22 +2617,126 @@ def get_live_scores():
         else:
             all_matches = espn_client.get_live_scores(sport)
 
-        scores = [m.to_dict() for m in all_matches]
-
-        # Update cache
-        _live_scores_cache['data'] = scores
+        espn_scores = [m.to_dict() for m in all_matches]
+        _live_scores_cache['data'] = espn_scores
         _live_scores_cache['timestamp'] = now
         _live_scores_cache['key'] = cache_key
 
         return jsonify({
-            'scores': scores,
+            'scores': espn_scores,
             'cached': False,
+            'source': 'espn',
             'sport': sport,
-            'count': len(scores),
-            'timestamp': datetime.now().isoformat()
+            'count': len(espn_scores),
+            'timestamp': datetime.now().isoformat(),
         })
     except Exception as e:
-        return jsonify({'scores': [], 'error': str(e), 'sport': sport})
+        return jsonify({'scores': [], 'error': str(e), 'source': 'espn', 'sport': sport})
+
+
+def _fetch_live_match_detail_cached(event_id: str) -> dict:
+    import time as _time
+    now = _time.time()
+    cached = _live_match_detail_cache.get(event_id)
+    if cached and now - cached['ts'] < _LIVE_MATCH_DETAIL_TTL:
+        return cached['data']
+    try:
+        from livesport_feed_client import LivesportFeedClient
+        client = LivesportFeedClient(request_delay=0.02, timeout=8, max_retries=2)
+        detail = client.fetch_live_match_detail(event_id)
+    except Exception as e:
+        logger.warning('live match detail failed (%s): %s', event_id, e)
+        detail = {
+            'eventId': event_id,
+            'stats': [],
+            'events': [],
+            'redCardsHome': 0,
+            'redCardsAway': 0,
+            'yellowCardsHome': 0,
+            'yellowCardsAway': 0,
+            'goalsHome': 0,
+            'goalsAway': 0,
+        }
+    _live_match_detail_cache[event_id] = {'data': detail, 'ts': now}
+    return detail
+
+
+@app.route('/api/live-match', methods=['GET'])
+def get_live_match():
+    """Live cumulative stats, key match events, and dynamic live win probability."""
+    event_id = (request.args.get('event_id') or '').strip()
+    if not event_id:
+        return jsonify({'error': 'event_id parameter required'}), 400
+    sport = (request.args.get('sport') or 'football').strip().lower()
+    status = (request.args.get('status') or '').strip().lower() or None
+    minute = (request.args.get('minute') or '').strip() or None
+
+    def _opt_int(val):
+        try:
+            return int(val) if val not in (None, '') else None
+        except (TypeError, ValueError):
+            return None
+
+    def _opt_float(val):
+        try:
+            return float(val) if val not in (None, '') else None
+        except (TypeError, ValueError):
+            return None
+
+    home_score = _opt_int(request.args.get('home_score'))
+    away_score = _opt_int(request.args.get('away_score'))
+
+    if home_score is None or away_score is None or not status:
+        live_rows, _ = _fetch_livesport_live_scores_cached(sport)
+        hit = next((r for r in live_rows if r.get('eventId') == event_id or r.get('id') == event_id), None)
+        if hit:
+            if home_score is None:
+                home_score = hit.get('homeScore')
+            if away_score is None:
+                away_score = hit.get('awayScore')
+            if not status:
+                status = hit.get('status')
+            if not minute:
+                minute = hit.get('minute') or hit.get('time') or ''
+
+    status = status or 'live'
+    minute = minute or ''
+    detail = _fetch_live_match_detail_cached(event_id)
+
+    pre_h = _opt_float(request.args.get('pre_home'))
+    pre_d = _opt_float(request.args.get('pre_draw'))
+    pre_a = _opt_float(request.args.get('pre_away'))
+    pre_probs = {'home': pre_h, 'draw': pre_d, 'away': pre_a} if (pre_h is not None and pre_a is not None) else None
+
+    from live_match_analyzer import analyze_live_match
+    analysis = analyze_live_match(
+        sport=sport,
+        status=status,
+        home_score=home_score,
+        away_score=away_score,
+        minute=minute,
+        stats=detail.get('stats') or [],
+        events_info=detail,
+        pre_probs=pre_probs,
+    )
+
+    return jsonify({
+        'eventId': event_id,
+        'sport': sport,
+        'status': status,
+        'minute': minute,
+        'homeScore': home_score,
+        'awayScore': away_score,
+        'stats': detail.get('stats') or [],
+        'events': detail.get('events') or [],
+        'redCardsHome': detail.get('redCardsHome', 0),
+        'redCardsAway': detail.get('redCardsAway', 0),
+        'yellowCardsHome': detail.get('yellowCardsHome', 0),
+        'yellowCardsAway': detail.get('yellowCardsAway', 0),
+        'analysis': analysis,
+        'source': 'livesport',
+        'updatedAt': datetime.now().isoformat(),
+    })
 
 
 # Serve sample data for development

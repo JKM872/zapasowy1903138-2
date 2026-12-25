@@ -22,11 +22,11 @@ import type { Match } from '@/lib/types'
 
 export default function HomePage() {
   const { data, total, isLoading, isError, error, fetchNextPage, hasNextPage, isFetchingNextPage } = useMatches()
-  const { data: liveScores } = useLiveScores()
+  const filters = useFilterStore()
+  const { data: liveScores } = useLiveScores(filters.sport)
   const [selectedMatch, setSelectedMatch] = useState<Match | null>(null)
 
   const basketCount = useBasketStore(s => s.items.length)
-  const filters = useFilterStore()
 
   const matches = (data?.data ?? []).filter(isBoardVisibleMatch)
   const filteredCount = applyLocalFilters(matches, filters).length
@@ -220,8 +220,9 @@ export default function HomePage() {
         open={!!selectedMatch}
         onOpenChange={(open) => !open && setSelectedMatch(null)}
         liveScore={selectedMatch && !selectedMatch.locked ? (liveScores ?? []).find(ls =>
-          ls.homeTeam.toLowerCase() === selectedMatch.homeTeam.toLowerCase() &&
-          ls.awayTeam.toLowerCase() === selectedMatch.awayTeam.toLowerCase()) ?? null : null}
+          (selectedMatch.eventId && (ls.eventId === selectedMatch.eventId || ls.id === selectedMatch.eventId)) ||
+          (ls.homeTeam.toLowerCase() === selectedMatch.homeTeam.toLowerCase() &&
+           ls.awayTeam.toLowerCase() === selectedMatch.awayTeam.toLowerCase())) ?? null : null}
       />
 
       {/* Asked once, right after a reader first signs in. */}

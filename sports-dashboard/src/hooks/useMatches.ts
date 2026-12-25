@@ -66,13 +66,58 @@ export function useAvailableDates() {
   })
 }
 
-export function useLiveScores(sport: string = 'football') {
+export function useLiveScores(sport: string = 'all') {
   return useQuery({
-    queryKey: ['live-scores', sport],
-    queryFn: () => api.getLiveScores(sport),
+    queryKey: ['live-scores', sport || 'all'],
+    queryFn: () => api.getLiveScores(sport || 'all'),
     staleTime: 15_000,            // 15s stale
     refetchInterval: 30_000,      // Poll every 30s
     refetchIntervalInBackground: false,  // Stop when tab is inactive
+  })
+}
+
+export function useLiveMatchDetail(
+  params: {
+    eventId?: string | null
+    sport: string
+    homeScore?: number | null
+    awayScore?: number | null
+    minute?: string | null
+    status?: string | null
+    preHome?: number | null
+    preDraw?: number | null
+    preAway?: number | null
+  },
+  enabled = true,
+) {
+  const isLive = params.status === 'live' || params.status === 'halftime'
+  return useQuery({
+    queryKey: [
+      'live-match',
+      params.eventId ?? '',
+      params.sport,
+      params.homeScore ?? '',
+      params.awayScore ?? '',
+      params.minute ?? '',
+      params.status ?? '',
+    ],
+    queryFn: () =>
+      api.getLiveMatchDetail({
+        eventId: params.eventId || '',
+        sport: params.sport,
+        homeScore: params.homeScore,
+        awayScore: params.awayScore,
+        minute: params.minute,
+        status: params.status,
+        preHome: params.preHome,
+        preDraw: params.preDraw,
+        preAway: params.preAway,
+      }),
+    enabled: enabled && Boolean(params.eventId),
+    staleTime: 15_000,
+    refetchInterval: enabled && isLive ? 30_000 : false,
+    refetchIntervalInBackground: false,
+    retry: 1,
   })
 }
 

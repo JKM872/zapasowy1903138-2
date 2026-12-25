@@ -14,6 +14,7 @@ import type {
   StandingsCatalogResponse,
   CompetitionTableData,
   MatchStandingsResponse,
+  LiveMatchDetail,
 } from './types'
 
 /** Get auth token from zustand store (lazy import to avoid circular deps) */
@@ -102,14 +103,39 @@ export async function getAvailableDates(): Promise<string[]> {
 // ---------------------------------------------------------------------------
 // Live Scores
 // ---------------------------------------------------------------------------
-export async function getLiveScores(sport: string = 'football'): Promise<LiveScore[]> {
+export async function getLiveScores(sport: string = 'all'): Promise<LiveScore[]> {
   try {
-    const res = await fetchApi<{ scores: LiveScore[] }>(`/api/live-scores?sport=${sport}`)
+    const sp = encodeURIComponent(sport || 'all')
+    const res = await fetchApi<{ scores: LiveScore[] }>(`/api/live-scores?sport=${sp}`)
     return res.scores ?? []
   } catch (err) {
     console.warn('[LiveScores] Fetch failed:', err instanceof Error ? err.message : err)
     return []
   }
+}
+
+export async function getLiveMatchDetail(params: {
+  eventId: string
+  sport: string
+  homeScore?: number | null
+  awayScore?: number | null
+  minute?: string | null
+  status?: string | null
+  preHome?: number | null
+  preDraw?: number | null
+  preAway?: number | null
+}): Promise<LiveMatchDetail> {
+  const sp = new URLSearchParams()
+  sp.set('event_id', params.eventId)
+  sp.set('sport', params.sport)
+  if (params.homeScore != null) sp.set('home_score', String(params.homeScore))
+  if (params.awayScore != null) sp.set('away_score', String(params.awayScore))
+  if (params.minute) sp.set('minute', params.minute)
+  if (params.status) sp.set('status', params.status)
+  if (params.preHome != null) sp.set('pre_home', String(params.preHome))
+  if (params.preDraw != null) sp.set('pre_draw', String(params.preDraw))
+  if (params.preAway != null) sp.set('pre_away', String(params.preAway))
+  return fetchApi(`/api/live-match?${sp.toString()}`)
 }
 
 // ---------------------------------------------------------------------------

@@ -37,7 +37,7 @@ REMOTE_HIT_TTL_S = 60.0
 REMOTE_TIMEOUT_S = 2.0
 SPORTS = ('football', 'basketball', 'tennis', 'hockey', 'handball', 'volleyball',
           'rugby', 'baseball', 'esports')
-SNAP_SOURCES = ('top', 'fan', 'live', 'weekend')
+SNAP_SOURCES = ('top', 'fan', 'live', 'weekend', 'lookahead', 'engine')
 SNAP_MAX = 60  # per match key
 _MISS = object()
 _remote_cache: Dict[str, Any] = {}
@@ -328,6 +328,34 @@ def record_snapshots(day: str, src: str, rows: List[Dict[str, Any]], root: str =
         with open(path, 'w', encoding='utf-8') as fh:
             json.dump(data, fh, ensure_ascii=False, separators=(',', ':'))
     return added
+
+
+def merge_snapshot_files(dst_path: str, src_path: str) -> None:
+    """Merge two odds_snapshots_*.json files, deduping identical points per match key."""
+    dst = _read(dst_path)
+    dst = dst if isinstance(dst, dict) else {}
+    src = _read(src_path)
+    if not isinstance(src, dict):
+        return
+    for key, src_rows in src.items():
+        if not isinstance(src_rows, list):
+            continue
+        cur_rows = dst.get(key) if isinstance(dst.get(key), list) else []
+        merged: List[Dict[str, Any]] = []
+        seen = set()
+        for row in cur_rows + src_rows:
+            if not isinstance(row, dict):
+                continue
+            sig = (str(row.get('ts') or ''), row.get('home'), row.get('draw'), row.get('away'))
+            if sig in seen:
+                continue
+            seen.add(sig)
+            merged.append(row)
+        merged.sort(key=lambda r: str(r.get('ts') or ''))
+        dst[key] = merged[-SNAP_MAX:]
+    os.makedirs(os.path.dirname(dst_path) or '.', exist_ok=True)
+    with open(dst_path, 'w', encoding='utf-8') as fh:
+        json.dump(dst, fh, ensure_ascii=False, separators=(',', ':'))
 
 
 def _snap_move(index: Dict[str, Any], sport: str, home: str, away: str, col: str):

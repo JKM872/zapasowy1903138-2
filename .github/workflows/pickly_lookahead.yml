@@ -1,0 +1,187 @@
+name: PicklyPro Lookahead (+1/+2 Days & Opening Odds)
+
+on:
+  schedule:
+    # Daily 19:17 UTC (20:17 CET) — never minute 0 or 30
+    - cron: '17 19 * * *'
+  workflow_dispatch:
+    inputs:
+      days_ahead:
+        description: 'Comma-separated day offsets (1..5), e.g. 1,2'
+        required: false
+        default: '1,2'
+      sports:
+        description: 'Comma-separated sports list'
+        required: false
+        default: 'football,basketball,hockey,volleyball,handball,tennis'
+      max_matches:
+        description: 'Optional cap per sport/day (0 = all)'
+        required: false
+        default: '0'
+
+concurrency:
+  group: pickly-lookahead
+  cancel-in-progress: false
+
+jobs:
+  run-lookahead:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        sport: [football, basketball, hockey, volleyball, handball, tennis]
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v6
+
+      - name: Check sport gate
+        id: gate
+        env:
+          REQ_SPORTS: ${{ github.event.inputs.sports || 'football,basketball,hockey,volleyball,handball,tennis' }}
+          CUR_SPORT: ${{ matrix.sport }}
+        run: |
+          python3 - <<'PY'
+          import os
+          req = [s.strip().lower() for s in os.environ['REQ_SPORTS'].split(',') if s.strip()]
+          cur = os.environ['CUR_SPORT'].strip().lower()
+          enabled = ('all' in req) or (cur in req)
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as fh:
+              fh.write(f"run={'true' if enabled else 'false'}\n")
+          print(f"Lookahead gate {cur}: {enabled}")
+          PY
+
+      - name: Set up Python
+        if: steps.gate.outputs.run == 'true'
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+          cache: pip
+
+      - name: Install dependencies
+        if: steps.gate.outputs.run == 'true'
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run lookahead for future days
+        if: steps.gate.outputs.run == 'true'
+        env:
+          DAYS_AHEAD: ${{ github.event.inputs.days_ahead || '1,2' }}
+          MAX_MATCHES: ${{ github.event.inputs.max_matches || '0' }}
+          SPORT: ${{ matrix.sport }}
+        run: |
+          mkdir -p results outputs
+          for off in $(echo "$DAYS_AHEAD" | tr ',' ' '); do
+            off=$(echo "$off" | tr -cd '0-9')
+            if [ -z "$off" ] || [ "$off" -lt 1 ] || [ "$off" -gt 5 ]; then
+              echo "Skipping invalid offset: $off"
+              continue
+            fi
+            TDATE=$(date -u -d "+${off} day" +%Y-%m-%d)
+            echo "=== Lookahead ${SPORT} +${off}d (${TDATE}) ==="
+            python pickly_engine_pipeline.py \
+              --sport "$SPORT" \
+              --date "$TDATE" \
+              --min-odds 1.35 \
+              --max-matches "$MAX_MATCHES" \
+              --no-email \
+              --no-ai \
+              --sofascore-max 15
+          done
+
+      - name: Upload lookahead artifacts - ${{ matrix.sport }}
+        if: always() && steps.gate.outputs.run == 'true'
+        uses: actions/upload-artifact@v7
+        with:
+          name: lookahead-${{ matrix.sport }}-${{ github.run_id }}
+          path: |
+            results/matches_*_forebet.json
+            results/matches_*_pickly.json
+            results/standings_*.json
+            results/odds_snapshots_*_lookahead.json
+          retention-days: 7
+          if-no-files-found: warn
+
+  commit-lookahead:
+    needs: run-lookahead
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - name: Download artifacts
+        uses: actions/download-artifact@v8
+        with:
+          path: artifacts
+          merge-multiple: false
+
+      - name: Collect and merge lookahead results
+        run: |
+          mkdir -p results
+          find artifacts \( -name '*_forebet.json' -o -name '*_pickly.json' \) -path '*/results/*' | sort | while read f; do
+            fname=$(basename "$f")
+            python3 tools/merge_daily_matches.py "results/$fname" "$f"
+          done
+          find artifacts -name 'standings_*.json' -path '*/results/*' | sort | while read f; do
+            fname=$(basename "$f")
+            python3 -c "import sys; import pickly_engine_pipeline as p; p.merge_standings_files(sys.argv[1], sys.argv[2])" "results/$fname" "$f"
+          done
+          find artifacts -name 'odds_snapshots_*_lookahead.json' -path '*/results/*' | sort | while read f; do
+            fname=$(basename "$f")
+            python3 -c "import sys; import odds_movement as om; om.merge_snapshot_files(sys.argv[1], sys.argv[2])" "results/$fname" "$f"
+          done
+
+      - name: Commit and push lookahead
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add results/*_forebet.json 2>/dev/null || true
+          git add results/*_pickly.json 2>/dev/null || true
+          git add results/standings_*.json 2>/dev/null || true
+          git add results/odds_snapshots_*_lookahead.json 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo "ℹ️ Brak nowych wyników lookahead do commita"
+          else
+            TODAY=$(date -u +%Y-%m-%d)
+            git commit -m "data: lookahead (+1/+2d) & opening odds for $TODAY [skip ci]"
+            pushed=false
+            for attempt in 1 2 3 4 5 6; do
+              if git push origin HEAD:main; then
+                echo "✅ Lookahead zacommitowany (próba $attempt)"
+                pushed=true
+                break
+              fi
+              echo "⚠️ Push odrzucony (próba $attempt) — rebase na origin/main..."
+              git pull --rebase -X theirs origin main || git rebase --abort 2>/dev/null || true
+              sleep $(( (RANDOM % 6) + 2 ))
+            done
+            if [ "$pushed" != "true" ]; then
+              echo "::warning::Nie udało się wypushować lookahead"
+              exit 1
+            fi
+          fi
+
+      - name: Deploy to Heroku (refresh lookahead data)
+        if: always()
+        env:
+          HEROKU_API_KEY: ${{ secrets.HEROKU_API_KEY }}
+        run: |
+          if [ -z "$HEROKU_API_KEY" ]; then
+            echo "⚠️ HEROKU_API_KEY not set — skipping Heroku deploy"
+            exit 0
+          fi
+          curl -s -X POST https://api.heroku.com/apps/pickly/builds \
+            -d '{"source_blob":{"url":"https://github.com/JKM872/zapasowy1903138-2/tarball/main"}}' \
+            -H "Content-Type: application/json" \
+            -H "Accept: application/vnd.heroku+json; version=3" \
+            -H "Authorization: Bearer $HEROKU_API_KEY" \
+            && echo "✅ Heroku build triggered after lookahead commit" \
+            || echo "⚠️ Heroku deploy failed (non-critical)"
