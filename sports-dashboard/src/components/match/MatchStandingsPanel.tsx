@@ -353,7 +353,7 @@ function FragmentRow({
         </td>
         <td className="py-1.5 px-2">
           <div className="flex items-center gap-1.5 min-w-0">
-            <span className="truncate max-w-[160px]">{row.team}</span>
+            <span className="truncate max-w-[120px] sm:max-w-[200px]">{row.team}</span>
             {isHome && (
               <span className="shrink-0 rounded bg-emerald-500/20 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wide text-emerald-700 dark:text-emerald-300">
                 <span className="hidden sm:inline">HOME</span>
@@ -535,7 +535,7 @@ export function MatchStandingsPanel({
       )}
 
       {tabs.length > 1 && (
-        <div className="flex flex-wrap items-center gap-1.5 rounded-lg border bg-muted/30 p-1">
+        <div className="flex flex-nowrap items-center gap-1.5 overflow-x-auto rounded-lg border bg-muted/30 p-1 scrollbar-none">
           {tabs.map((tab) => {
             const active = selectedTab?.key === tab.key
             const activeClass =
@@ -550,12 +550,12 @@ export function MatchStandingsPanel({
                 type="button"
                 onClick={() => setSelectedOverride(tab.key)}
                 className={cn(
-                  'flex min-w-[120px] flex-1 items-center justify-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs font-medium transition-colors',
+                  'inline-flex shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-md px-3 py-1.5 text-xs font-medium transition-colors',
                   active ? activeClass : 'text-muted-foreground hover:text-foreground',
                 )}
               >
                 {tab.tone === 'cup' ? <Trophy className="h-3.5 w-3.5 shrink-0" /> : <Shield className="h-3.5 w-3.5 shrink-0" />}
-                <span className="truncate">{tab.label}</span>
+                <span>{tab.label}</span>
               </button>
             )
           })}

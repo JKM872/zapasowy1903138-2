@@ -3,11 +3,12 @@
 // ============================================================================
 'use client'
 
-import { useState } from 'react'
 import Link from 'next/link'
+import { useRouter } from 'next/navigation'
 import { MatchList, applyLocalFilters, isBoardVisibleMatch } from '@/components/match/MatchList'
 import { useFilterStore } from '@/store/filterStore'
-import { MatchDetails } from '@/components/match/MatchDetails'
+import { useMatchViewStore } from '@/store/matchViewStore'
+import { matchHref } from '@/lib/api'
 import { EventsShell } from '@/components/layout/EventsShell'
 import { SportTabs } from '@/components/navigation/SportTabs'
 import { DateCarousel } from '@/components/navigation/DateCarousel'
@@ -21,10 +22,22 @@ import { useBasketStore } from '@/store/basketStore'
 import type { Match } from '@/lib/types'
 
 export default function HomePage() {
+  const router = useRouter()
   const { data, total, isLoading, isError, error, fetchNextPage, hasNextPage, isFetchingNextPage } = useMatches()
   const filters = useFilterStore()
   const { data: liveScores } = useLiveScores(filters.sport)
-  const [selectedMatch, setSelectedMatch] = useState<Match | null>(null)
+  const setMatchView = useMatchViewStore((s) => s.setMatchView)
+
+  const handleSelectMatch = (match: Match) => {
+    const ls = !match.locked
+      ? (liveScores ?? []).find(s =>
+          (match.eventId && (s.eventId === match.eventId || String(s.id) === match.eventId)) ||
+          (s.homeTeam.toLowerCase() === match.homeTeam.toLowerCase() &&
+           s.awayTeam.toLowerCase() === match.awayTeam.toLowerCase())) ?? null
+      : null
+    setMatchView(match, ls, { from: '/', fromSport: filters.sport })
+    router.push(matchHref(match, { from: '/' }))
+  }
 
   const basketCount = useBasketStore(s => s.items.length)
 
@@ -63,7 +76,7 @@ export default function HomePage() {
           matches={matches}
           liveScores={liveScores ?? []}
           isLoading={isLoading}
-          onSelect={setSelectedMatch}
+          onSelect={handleSelectMatch}
         />
         {!isLoading && matches.length > 0 && (
           <div className="mt-4 flex flex-col items-center gap-2 text-xs text-muted-foreground">
@@ -214,16 +227,6 @@ export default function HomePage() {
           }}
         />
       </section>
-
-      <MatchDetails
-        match={selectedMatch}
-        open={!!selectedMatch}
-        onOpenChange={(open) => !open && setSelectedMatch(null)}
-        liveScore={selectedMatch && !selectedMatch.locked ? (liveScores ?? []).find(ls =>
-          (selectedMatch.eventId && (ls.eventId === selectedMatch.eventId || ls.id === selectedMatch.eventId)) ||
-          (ls.homeTeam.toLowerCase() === selectedMatch.homeTeam.toLowerCase() &&
-           ls.awayTeam.toLowerCase() === selectedMatch.awayTeam.toLowerCase())) ?? null : null}
-      />
 
       {/* Asked once, right after a reader first signs in. */}
       <OnboardingDialog sportCounts={sportCounts} matches={matches} />

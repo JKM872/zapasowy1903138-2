@@ -80,6 +80,44 @@ export async function getMatch(id: string): Promise<Match> {
   return fetchApi<Match>(`/api/matches/${id}`)
 }
 
+export async function lookupMatch(params: {
+  id?: string
+  eventId?: string
+  sport?: string
+  date?: string
+  home?: string
+  away?: string
+}): Promise<Match> {
+  const sp = new URLSearchParams()
+  if (params.id) sp.set('id', params.id)
+  if (params.eventId) sp.set('event_id', params.eventId)
+  if (params.sport && params.sport !== 'all') sp.set('sport', params.sport)
+  if (params.date) sp.set('date', params.date)
+  if (params.home) sp.set('home', params.home)
+  if (params.away) sp.set('away', params.away)
+  return fetchApi<Match>(`/api/matches/lookup?${sp.toString()}`)
+}
+
+export function matchHref(
+  match: Pick<Match, 'id' | 'eventId' | 'sport' | 'date' | 'homeTeam' | 'awayTeam' | 'locked'>,
+  opts?: { from?: string; tab?: string },
+): string {
+  const sp = new URLSearchParams()
+  if (match.sport) sp.set('sport', String(match.sport))
+  if (match.date) sp.set('date', String(match.date).slice(0, 10))
+  if (match.eventId) sp.set('event', String(match.eventId))
+  if (match.id != null && String(match.id) !== '') sp.set('id', String(match.id))
+  if (match.locked) {
+    sp.set('locked', '1')
+  } else {
+    if (match.homeTeam) sp.set('home', match.homeTeam)
+    if (match.awayTeam) sp.set('away', match.awayTeam)
+  }
+  if (opts?.from) sp.set('from', opts.from)
+  if (opts?.tab) sp.set('tab', opts.tab)
+  return `/match?${sp.toString()}`
+}
+
 // ---------------------------------------------------------------------------
 // Stats
 // ---------------------------------------------------------------------------
@@ -118,6 +156,9 @@ export async function getLiveScores(sport: string = 'all'): Promise<LiveScore[]>
 export async function getLiveMatchDetail(params: {
   eventId: string
   sport: string
+  home?: string | null
+  away?: string | null
+  date?: string | null
   homeScore?: number | null
   awayScore?: number | null
   minute?: string | null
@@ -129,6 +170,9 @@ export async function getLiveMatchDetail(params: {
   const sp = new URLSearchParams()
   sp.set('event_id', params.eventId)
   sp.set('sport', params.sport)
+  if (params.home) sp.set('home', params.home)
+  if (params.away) sp.set('away', params.away)
+  if (params.date) sp.set('date', params.date)
   if (params.homeScore != null) sp.set('home_score', String(params.homeScore))
   if (params.awayScore != null) sp.set('away_score', String(params.awayScore))
   if (params.minute) sp.set('minute', params.minute)

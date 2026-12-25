@@ -17,6 +17,7 @@ import random
 import re
 import threading
 import time
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timedelta, timezone
 from typing import Any, Dict, List, Optional, Tuple
 
@@ -1026,15 +1027,278 @@ def parse_live_commentary_feed(text: str) -> List[Dict[str, Any]]:
         return []
     out: List[Dict[str, Any]] = []
     for tok in text.split('~'):
-        if 'MB÷' not in tok:
+        if 'MD÷' not in tok and 'MB÷' not in tok:
             continue
         d = _kv_dict(tok)
-        msg = str(d.get('MB') or '').strip()
-        if not msg:
-            continue
-        minute = str(d.get('MA') or d.get('IB') or '').strip()
-        out.append({'minute': minute, 'text': msg})
+        md = str(d.get('MD') or '').strip()
+        mb = str(d.get('MB') or '').strip()
+        if md:
+            msg = md
+            minute = mb or str(d.get('MA') or d.get('IB') or '').strip()
+        else:
+            # Backwards compatibility: synthetic payloads using MA=minute, MB=text
+            if not mb or re.match(r"^\d{1,3}(?:\+\d{1,2})?'?$", mb):
+                continue
+            msg = mb
+            minute = str(d.get('MA') or d.get('IB') or '').strip()
+        item: Dict[str, Any] = {'minute': minute, 'text': msg}
+        icon = str(d.get('MC') or '').strip()
+        if icon:
+            item['icon'] = icon
+        out.append(item)
     return out
+
+
+_ESPN_SB_CACHE: Dict[str, Tuple[float, List[Dict[str, Any]]]] = {}
+_ESPN_LINEUP_CACHE: Dict[str, Tuple[float, Dict[str, Any]]] = {}
+_ESPN_CACHE_LOCK = threading.Lock()
+_ESPN_SB_TTL = 120.0
+_ESPN_LINEUP_TTL = 180.0
+
+_ESPN_LEAGUES_BY_SPORT: Dict[str, List[str]] = {
+    'football': [
+        'soccer/eng.1', 'soccer/eng.2', 'soccer/esp.1', 'soccer/ita.1',
+        'soccer/ger.1', 'soccer/fra.1', 'soccer/uefa.champions',
+        'soccer/uefa.europa', 'soccer/uefa.europa.conf', 'soccer/ned.1',
+        'soccer/por.1', 'soccer/tur.1', 'soccer/usa.1', 'soccer/caf.nations',
+        'soccer/mex.1', 'soccer/bra.1',
+    ],
+    'basketball': [
+        'basketball/nba', 'basketball/mens-college-basketball', 'basketball/wnba',
+    ],
+    'hockey': ['hockey/nhl'],
+    'baseball': ['baseball/mlb'],
+}
+
+
+def _empty_lineups() -> Dict[str, Any]:
+    return {
+        'homeFormation': '',
+        'awayFormation': '',
+        'homeStarters': [],
+        'awayStarters': [],
+        'homeBench': [],
+        'awayBench': [],
+    }
+
+
+def _team_matches_espn(target: str, candidate: str) -> bool:
+    if not target or not candidate:
+        return False
+    tl = target.strip().lower()
+    cl = candidate.strip().lower()
+    if tl == cl or tl in cl or cl in tl:
+        return True
+    return _token_overlap(tl, cl) >= 0.5
+
+
+def parse_espn_summary_lineups(
+    summary_json: Dict[str, Any],
+    home_team: str,
+    away_team: str,
+) -> Dict[str, Any]:
+    """Extract formations, starters, and bench from ESPN public summary JSON."""
+    res: Dict[str, Any] = {
+        **_empty_lineups(),
+        'source': 'espn',
+        'confirmed': True,
+    }
+    if not isinstance(summary_json, dict):
+        return res
+
+    rosters = summary_json.get('rosters') or []
+    if isinstance(rosters, list) and rosters:
+        for ros in rosters:
+            if not isinstance(ros, dict):
+                continue
+            ha = str(ros.get('homeAway') or '').strip().lower()
+            tname = str((ros.get('team') or {}).get('displayName') or '').strip()
+            if ha not in ('home', 'away'):
+                if _team_matches_espn(home_team, tname):
+                    ha = 'home'
+                elif _team_matches_espn(away_team, tname):
+                    ha = 'away'
+                else:
+                    continue
+            formation = str(ros.get('formation') or '').strip()
+            if formation:
+                res[f'{ha}Formation'] = formation
+            for pl in (ros.get('roster') or []):
+                if not isinstance(pl, dict):
+                    continue
+                ath = pl.get('athlete') if isinstance(pl.get('athlete'), dict) else {}
+                name = str(ath.get('displayName') or ath.get('shortName') or '').strip()
+                if not name:
+                    continue
+                pos = ''
+                if isinstance(pl.get('position'), dict):
+                    pos = str(pl['position'].get('abbreviation') or '').strip()
+                elif isinstance(ath.get('position'), dict):
+                    pos = str(ath['position'].get('abbreviation') or '').strip()
+                entry = {
+                    'name': name,
+                    'number': str(pl.get('jersey') or ath.get('jersey') or '').strip(),
+                    'position': pos,
+                }
+                bucket = f'{ha}Starters' if pl.get('starter') else f'{ha}Bench'
+                res[bucket].append(entry)
+        return res
+
+    box_players = ((summary_json.get('boxscore') or {}).get('players') or [])
+    if isinstance(box_players, list) and box_players:
+        # Optional home/away hints from header.competitions[0].competitors
+        ha_by_team: Dict[str, str] = {}
+        try:
+            comps = ((summary_json.get('header') or {}).get('competitions') or [{}])[0].get('competitors') or []
+            for c in comps:
+                tname = str((c.get('team') or {}).get('displayName') or '').strip().lower()
+                ha_val = str(c.get('homeAway') or '').strip().lower()
+                if tname and ha_val in ('home', 'away'):
+                    ha_by_team[tname] = ha_val
+        except Exception:
+            pass
+
+        for bp in box_players:
+            if not isinstance(bp, dict):
+                continue
+            tname = str((bp.get('team') or {}).get('displayName') or '').strip()
+            ha = ha_by_team.get(tname.lower(), '')
+            if ha not in ('home', 'away'):
+                if _team_matches_espn(home_team, tname):
+                    ha = 'home'
+                elif _team_matches_espn(away_team, tname):
+                    ha = 'away'
+                else:
+                    continue
+            stats = bp.get('statistics') or []
+            athletes = (stats[0].get('athletes') if (stats and isinstance(stats[0], dict)) else []) or []
+            for row in athletes:
+                if not isinstance(row, dict):
+                    continue
+                ath = row.get('athlete') if isinstance(row.get('athlete'), dict) else {}
+                name = str(ath.get('displayName') or ath.get('shortName') or '').strip()
+                if not name:
+                    continue
+                pos = str((ath.get('position') or {}).get('abbreviation') or '').strip() if isinstance(ath.get('position'), dict) else ''
+                entry = {
+                    'name': name,
+                    'number': str(ath.get('jersey') or '').strip(),
+                    'position': pos,
+                }
+                bucket = f'{ha}Starters' if row.get('starter') else f'{ha}Bench'
+                res[bucket].append(entry)
+    return res
+
+
+def _fetch_espn_scoreboard_events(sport_path: str, date_compact: str, timeout: int = 4) -> List[Dict[str, Any]]:
+    cache_key = f'{sport_path}|{date_compact}'
+    now = time.monotonic()
+    with _ESPN_CACHE_LOCK:
+        hit = _ESPN_SB_CACHE.get(cache_key)
+        if hit and now - hit[0] < _ESPN_SB_TTL:
+            return hit[1]
+    url = f'https://site.api.espn.com/apis/site/v2/sports/{sport_path}/scoreboard'
+    if date_compact:
+        url = f'{url}?dates={date_compact}'
+    events: List[Dict[str, Any]] = []
+    try:
+        r = requests.get(url, timeout=timeout, headers={'User-Agent': FEED_HEADERS['User-Agent']})
+        if r.status_code == 200:
+            raw_evs = (r.json() or {}).get('events') or []
+            for ev in raw_evs:
+                eid = str(ev.get('id') or '').strip()
+                comps = ((ev.get('competitions') or [{}])[0].get('competitors') or [])
+                h_name = a_name = ''
+                for c in comps:
+                    nm = str((c.get('team') or {}).get('displayName') or '').strip()
+                    if str(c.get('homeAway') or '').lower() == 'home':
+                        h_name = nm
+                    elif str(c.get('homeAway') or '').lower() == 'away':
+                        a_name = nm
+                if eid and h_name and a_name:
+                    events.append({'id': eid, 'home': h_name, 'away': a_name})
+    except Exception:
+        events = []
+    with _ESPN_CACHE_LOCK:
+        _ESPN_SB_CACHE[cache_key] = (now, events)
+        if len(_ESPN_SB_CACHE) > 200:
+            oldest = next(iter(_ESPN_SB_CACHE))
+            _ESPN_SB_CACHE.pop(oldest, None)
+    return events
+
+
+def fetch_espn_live_lineups(
+    sport: str,
+    home_team: str,
+    away_team: str,
+    date_str: Optional[str] = None,
+    timeout: int = 6,
+) -> Dict[str, Any]:
+    """Free public ESPN summary fallback for live/recent formations, starters & bench."""
+    sp = (sport or '').strip().lower()
+    paths = _ESPN_LEAGUES_BY_SPORT.get(sp)
+    if not paths or not home_team or not away_team:
+        return _empty_lineups()
+
+    date_compact = ''
+    if date_str:
+        m = re.match(r'^(\d{4})-(\d{2})-(\d{2})', str(date_str).strip())
+        if m:
+            date_compact = f'{m.group(1)}{m.group(2)}{m.group(3)}'
+
+    cache_key = f'{sp}|{date_compact}|{home_team.strip().lower()}|{away_team.strip().lower()}'
+    now = time.monotonic()
+    with _ESPN_CACHE_LOCK:
+        hit = _ESPN_LINEUP_CACHE.get(cache_key)
+        if hit and now - hit[0] < _ESPN_LINEUP_TTL:
+            return dict(hit[1])
+
+    matched_path = ''
+    matched_eid = ''
+    try:
+        sb_timeout = min(4, max(2, timeout))
+        with ThreadPoolExecutor(max_workers=4) as pool:
+            futs = {
+                pool.submit(_fetch_espn_scoreboard_events, p, date_compact, sb_timeout): p
+                for p in paths
+            }
+            for fut in as_completed(futs):
+                p = futs[fut]
+                try:
+                    evs = fut.result()
+                except Exception:
+                    continue
+                for ev in evs:
+                    if (
+                        (_team_matches_espn(home_team, ev['home']) and _team_matches_espn(away_team, ev['away']))
+                        or (_team_matches_espn(home_team, ev['away']) and _team_matches_espn(away_team, ev['home']))
+                    ):
+                        matched_path = p
+                        matched_eid = ev['id']
+                        break
+                if matched_eid:
+                    break
+    except Exception:
+        return _empty_lineups()
+
+    result = _empty_lineups()
+    if matched_path and matched_eid:
+        try:
+            url = f'https://site.api.espn.com/apis/site/v2/sports/{matched_path}/summary?event={matched_eid}'
+            r = requests.get(url, timeout=timeout, headers={'User-Agent': FEED_HEADERS['User-Agent']})
+            if r.status_code == 200:
+                parsed = parse_espn_summary_lineups(r.json(), home_team, away_team)
+                if parsed.get('homeStarters') or parsed.get('awayStarters'):
+                    result = parsed
+        except Exception:
+            pass
+
+    with _ESPN_CACHE_LOCK:
+        _ESPN_LINEUP_CACHE[cache_key] = (now, result)
+        if len(_ESPN_LINEUP_CACHE) > 250:
+            oldest = next(iter(_ESPN_LINEUP_CACHE))
+            _ESPN_LINEUP_CACHE.pop(oldest, None)
+    return dict(result)
 
 
 def standings_rows_sorted(table: Dict[str, Dict[str, Any]]) -> List[Dict[str, Any]]:
@@ -1321,10 +1585,12 @@ __all__ = [
     'LIVESPORT_SPORTS',
     'SPORT_ALIASES',
     'LivesportFeedClient',
+    'fetch_espn_live_lineups',
     'find_latest_league_match',
     'lookup_standing',
     'parse_bulk_odds_feed',
     'parse_day_feed',
+    'parse_espn_summary_lineups',
     'parse_h2h_feed',
     'parse_live_commentary_feed',
     'parse_live_events_feed',

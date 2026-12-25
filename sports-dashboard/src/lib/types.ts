@@ -121,6 +121,7 @@ export interface LivePlayByPlayRow {
 export interface LiveLineupPlayer {
   name: string
   number?: string
+  position?: string
 }
 
 export interface LiveLineups {
@@ -130,11 +131,14 @@ export interface LiveLineups {
   awayStarters: LiveLineupPlayer[]
   homeBench: LiveLineupPlayer[]
   awayBench: LiveLineupPlayer[]
+  source?: string
+  confirmed?: boolean
 }
 
 export interface LiveCommentaryRow {
   minute: string
   text: string
+  icon?: string
 }
 
 export interface LiveProbPoint {

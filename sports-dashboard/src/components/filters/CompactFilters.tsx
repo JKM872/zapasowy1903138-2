@@ -4,6 +4,7 @@
 'use client'
 
 import { useState } from 'react'
+import Link from 'next/link'
 import {
   Search,
   SlidersHorizontal,
@@ -184,6 +185,13 @@ export function CompactFilters({ matchCount }: { matchCount?: number }) {
 
       {/* Row 2 on mobile (middle on desktop): Quick filter chips with zero visible scrollbar */}
       <div className="flex min-w-0 flex-1 items-center gap-1.5 overflow-x-auto scrollbar-none">
+        <Link
+          href="/live"
+          className="inline-flex h-7 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-red-500/40 bg-red-500/15 px-2.5 text-xs font-semibold text-red-600 transition-colors hover:bg-red-500/25 dark:text-red-400"
+        >
+          <span className="h-1.5 w-1.5 shrink-0 animate-pulse rounded-full bg-red-500" />
+          Live
+        </Link>
         {QUICK_CHIPS.map((chip) => {
           const isActive = chip.check(filters)
           const Icon = chip.icon
@@ -194,11 +202,11 @@ export function CompactFilters({ matchCount }: { matchCount?: number }) {
               size="sm"
               onClick={() => toggleChip(chip)}
               className={cn(
-                'h-7 shrink-0 gap-1 rounded-full px-2.5 text-xs',
+                'h-7 shrink-0 gap-1 whitespace-nowrap rounded-full px-2.5 text-xs',
                 isActive && chip.activeColor,
               )}
             >
-              <Icon className="h-3 w-3" />
+              <Icon className="h-3 w-3 shrink-0" />
               {chip.label}
             </Button>
           )

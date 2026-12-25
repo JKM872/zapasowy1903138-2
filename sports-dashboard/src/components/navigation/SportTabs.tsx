@@ -24,18 +24,19 @@ export function SportTabs({ sportCounts = {}, className }: Props) {
 
   return (
     <div className={cn('w-full border-b border-border bg-card', className)}>
-      <div className="flex items-center gap-1.5 overflow-x-auto px-2 py-1.5 scrollbar-none">
+      <div className="flex flex-nowrap items-center gap-1.5 overflow-x-auto px-2 py-2 scrollbar-none">
         <button
+          type="button"
           onClick={() => setSport('all')}
           className={cn(
-            'flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md px-3 py-1.5 text-xs font-medium transition-colors sm:text-sm',
+            'inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-3 py-1.5 text-xs font-medium transition-colors',
             activeSport === 'all'
-              ? 'bg-primary text-primary-foreground'
-              : 'text-muted-foreground hover:bg-accent hover:text-foreground',
+              ? 'border-primary bg-primary text-primary-foreground'
+              : 'border-border bg-background text-muted-foreground hover:bg-accent hover:text-foreground',
           )}
         >
-          All
-          <span className="text-[10px] tabular-nums opacity-70">{allCount}</span>
+          <span>All</span>
+          <span className="shrink-0 text-[10px] tabular-nums opacity-75">{allCount}</span>
         </button>
 
         {sports.map(({ config, count }) => {
@@ -43,20 +44,21 @@ export function SportTabs({ sportCounts = {}, className }: Props) {
           return (
             <button
               key={config.id}
+              type="button"
               onClick={() => setSport(config.id as Sport)}
               className={cn(
-                'flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md px-3 py-1.5 text-xs font-medium transition-colors sm:text-sm',
+                'inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-3 py-1.5 text-xs font-medium transition-colors',
                 isActive
-                  ? 'bg-primary text-primary-foreground'
-                  : 'text-muted-foreground hover:bg-accent hover:text-foreground',
+                  ? 'border-primary bg-primary text-primary-foreground'
+                  : 'border-border bg-background text-muted-foreground hover:bg-accent hover:text-foreground',
               )}
             >
               <SportIcon
                 sport={config.id}
-                className={cn('h-4 w-4', !isActive && config.color)}
+                className={cn('h-3.5 w-3.5 shrink-0', !isActive && config.color)}
               />
               <span>{config.name}</span>
-              <span className="text-[10px] tabular-nums opacity-70">{count}</span>
+              <span className="shrink-0 text-[10px] tabular-nums opacity-75">{count}</span>
             </button>
           )
         })}

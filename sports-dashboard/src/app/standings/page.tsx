@@ -14,6 +14,7 @@ import {
 } from '@/components/ui/select'
 import { cn } from '@/lib/utils'
 import { getSportConfig } from '@/lib/constants'
+import { SportIcon } from '@/components/shared/SportIcon'
 import { useCompetitionTable, useStandingsCatalog } from '@/hooks/useMatches'
 import type { CompetitionStandingRow, StandingsCatalogItem } from '@/lib/types'
 
@@ -157,7 +158,7 @@ function StandingsPageContent() {
         </div>
 
         {/* Strict top-level category switch */}
-        <div className="inline-flex rounded-xl border bg-muted/30 p-1">
+        <div className="inline-flex max-w-full flex-nowrap overflow-x-auto rounded-xl border bg-muted/30 p-1 scrollbar-none">
           <button
             type="button"
             onClick={() => {
@@ -166,15 +167,15 @@ function StandingsPageContent() {
               setTableOverride('')
             }}
             className={cn(
-              'flex items-center gap-2 rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors',
+              'flex shrink-0 whitespace-nowrap items-center gap-2 rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors',
               !isCupTab
                 ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/35 shadow-sm'
                 : 'text-muted-foreground hover:text-foreground',
             )}
           >
-            <Shield className="h-3.5 w-3.5" />
+            <Shield className="h-3.5 w-3.5 shrink-0" />
             League Tables
-            <Badge variant="secondary" className="h-4 px-1.5 text-[10px] tabular-nums">
+            <Badge variant="secondary" className="h-4 shrink-0 px-1.5 text-[10px] tabular-nums">
               {leagueCount}
             </Badge>
           </button>
@@ -186,15 +187,15 @@ function StandingsPageContent() {
               setTableOverride('')
             }}
             className={cn(
-              'flex items-center gap-2 rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors',
+              'flex shrink-0 whitespace-nowrap items-center gap-2 rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors',
               isCupTab
                 ? 'bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/35 shadow-sm'
                 : 'text-muted-foreground hover:text-foreground',
             )}
           >
-            <Trophy className="h-3.5 w-3.5" />
+            <Trophy className="h-3.5 w-3.5 shrink-0" />
             Cup Tables
-            <Badge variant="secondary" className="h-4 px-1.5 text-[10px] tabular-nums">
+            <Badge variant="secondary" className="h-4 shrink-0 px-1.5 text-[10px] tabular-nums">
               {cupCount}
             </Badge>
           </button>
@@ -203,13 +204,13 @@ function StandingsPageContent() {
 
       {/* Filters scoped strictly to active category */}
       <Card className={cn(isCupTab ? 'border-amber-500/25' : 'border-emerald-500/25')}>
-        <CardContent className="p-4 space-y-3">
-          <div className="flex flex-wrap items-center gap-1.5">
+        <CardContent className="p-3 sm:p-4 space-y-3">
+          <div className="flex flex-nowrap items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none">
             <button
               type="button"
               onClick={() => setSportOverride('all')}
               className={cn(
-                'rounded-full border px-2.5 py-1 text-xs font-medium transition-colors',
+                'inline-flex shrink-0 items-center whitespace-nowrap rounded-full border px-3 py-1.5 text-xs font-medium transition-colors',
                 sport === 'all'
                   ? 'border-primary bg-primary text-primary-foreground'
                   : 'border-border bg-background text-muted-foreground hover:text-foreground',
@@ -223,7 +224,7 @@ function StandingsPageContent() {
                 type="button"
                 onClick={() => setSportOverride(sp)}
                 className={cn(
-                  'rounded-full border px-2.5 py-1 text-xs font-medium transition-colors',
+                  'inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-3 py-1.5 text-xs font-medium transition-colors',
                   sport === sp
                     ? (isCupTab
                         ? 'border-amber-500 bg-amber-500/15 text-amber-700 dark:text-amber-300'
@@ -231,7 +232,8 @@ function StandingsPageContent() {
                     : 'border-border bg-background text-muted-foreground hover:text-foreground',
                 )}
               >
-                {getSportConfig(sp).name}
+                <SportIcon sport={sp} className={cn('h-3.5 w-3.5 shrink-0', sport !== sp && getSportConfig(sp).color)} />
+                <span>{getSportConfig(sp).name}</span>
               </button>
             ))}
           </div>

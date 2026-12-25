@@ -263,3 +263,157 @@ def test_api_live_match_prob_history_and_hot_scanner(monkeypatch, tmp_path):
     assert hot['matches'][0]['eventId'] == 'evHot1'
     assert hot['matches'][0]['hotScore'] >= 50
     assert 'pick' not in hot['matches'][0]  # paywall-safe
+
+
+def test_parse_live_commentary_real_flashscore_and_espn_lineups():
+    real_lc = (
+        "MA÷¬~MB÷90+5'¬MK÷90:00 +4:08¬MC÷whistle¬MD÷That's all for today as the game is over.¬MF÷1¬"
+        "~MB÷90+1'¬MK÷90:00 +0:44¬MC÷¬MD÷Georginio Rutter (Brighton) is flagged for offside.¬"
+    )
+    rows = lfc.parse_live_commentary_feed(real_lc)
+    assert len(rows) == 2
+    assert rows[0] == {
+        'minute': "90+5'",
+        'text': "That's all for today as the game is over.",
+        'icon': 'whistle',
+    }
+    assert rows[1]['minute'] == "90+1'"
+    assert 'Rutter' in rows[1]['text']
+
+    soccer_summary = {
+        'rosters': [
+            {
+                'homeAway': 'home',
+                'formation': '4-2-3-1',
+                'team': {'displayName': 'Brighton & Hove Albion'},
+                'roster': [
+                    {'starter': True, 'jersey': '1', 'athlete': {'displayName': 'Bart Verbruggen'}, 'position': {'abbreviation': 'G'}},
+                    {'starter': False, 'jersey': '23', 'athlete': {'displayName': 'Jason Steele'}, 'position': {'abbreviation': 'G'}},
+                ],
+            },
+            {
+                'homeAway': 'away',
+                'formation': '3-4-2-1',
+                'team': {'displayName': 'Ipswich Town'},
+                'roster': [
+                    {'starter': True, 'jersey': '28', 'athlete': {'displayName': 'Christian Walton'}, 'position': {'abbreviation': 'G'}},
+                ],
+            },
+        ],
+    }
+    s_li = lfc.parse_espn_summary_lineups(soccer_summary, 'Brighton', 'Ipswich')
+    assert s_li['homeFormation'] == '4-2-3-1'
+    assert s_li['awayFormation'] == '3-4-2-1'
+    assert s_li['homeStarters'] == [{'name': 'Bart Verbruggen', 'number': '1', 'position': 'G'}]
+    assert s_li['homeBench'] == [{'name': 'Jason Steele', 'number': '23', 'position': 'G'}]
+    assert s_li['awayStarters'] == [{'name': 'Christian Walton', 'number': '28', 'position': 'G'}]
+
+    nba_summary = {
+        'header': {'competitions': [{'competitors': [
+            {'homeAway': 'home', 'team': {'displayName': 'Atlanta Hawks'}},
+            {'homeAway': 'away', 'team': {'displayName': 'Detroit Pistons'}},
+        ]}]},
+        'boxscore': {'players': [
+            {
+                'team': {'displayName': 'Detroit Pistons'},
+                'statistics': [{'athletes': [
+                    {'starter': True, 'athlete': {'displayName': 'John Collins', 'jersey': '20', 'position': {'abbreviation': 'PF'}}},
+                ]}],
+            },
+            {
+                'team': {'displayName': 'Atlanta Hawks'},
+                'statistics': [{'athletes': [
+                    {'starter': True, 'athlete': {'displayName': 'Onyeka Okongwu', 'jersey': '17', 'position': {'abbreviation': 'C'}}},
+                    {'starter': False, 'athlete': {'displayName': 'Kobe Bufkin', 'jersey': '4', 'position': {'abbreviation': 'PG'}}},
+                ]}],
+            },
+        ]},
+    }
+    b_li = lfc.parse_espn_summary_lineups(nba_summary, 'Atlanta Hawks', 'Detroit Pistons')
+    assert b_li['homeStarters'][0]['name'] == 'Onyeka Okongwu'
+    assert b_li['homeBench'][0]['name'] == 'Kobe Bufkin'
+    assert b_li['awayStarters'][0]['name'] == 'John Collins'
+
+
+def test_api_matches_lookup_and_live_match_espn_fallback(monkeypatch, tmp_path):
+    monkeypatch.setattr(api_server, 'RESULTS_DIR', str(tmp_path))
+    match_file = tmp_path / 'matches_2026-12-26_football_forebet.json'
+    match_file.write_text(json.dumps({
+        'matches': [
+            {
+                'id': 'm-free-1',
+                'eventId': 'evFree1',
+                'sport': 'football',
+                'homeTeam': 'Arsenal',
+                'awayTeam': 'Chelsea',
+                'time': '15:00',
+                'date': '2026-12-26',
+                'league': 'Premier League',
+                'odds': {'home': 1.85, 'draw': 3.50, 'away': 4.10},
+                'predictionGrade': 'B',
+                'scoring': {'pick': '1', 'prob': 58.0, 'ev': 0.07},
+            },
+            {
+                'id': 'm-lock-1',
+                'eventId': 'evLock1',
+                'sport': 'football',
+                'homeTeam': 'Liverpool',
+                'awayTeam': 'Everton',
+                'time': '17:30',
+                'date': '2026-12-26',
+                'league': 'Premier League',
+                'odds': {'home': 1.55, 'draw': 4.10, 'away': 6.00},
+                'predictionGrade': 'A',
+                'scoring': {'pick': '1', 'prob': 72.0, 'ev': 0.12},
+            },
+        ],
+    }), encoding='utf-8')
+    monkeypatch.setattr(api_server, 'find_result_files', lambda d=None, s=None: [str(match_file)] if d in (None, '2026-12-26') else [])
+    monkeypatch.setattr(api_server, 'resolve_logos_for_page', lambda rows: None)
+    monkeypatch.setattr(api_server, '_apply_availability', lambda rows, d: None)
+    monkeypatch.setattr(api_server, '_apply_odds_and_news', lambda rows, d: None)
+    monkeypatch.setattr(api_server, '_current_user_is_subscriber', lambda: False)
+
+    client = api_server.app.test_client()
+    r_bad = client.get('/api/matches/lookup')
+    assert r_bad.status_code == 400
+
+    r_eid = client.get('/api/matches/lookup?event_id=evFree1&date=2026-12-26&sport=football')
+    assert r_eid.status_code == 200
+    assert r_eid.get_json()['homeTeam'] == 'Arsenal'
+
+    r_pair = client.get('/api/matches/lookup?home=Arsenal&away=Chelsea&date=2026-12-26&sport=football')
+    assert r_pair.status_code == 200
+    assert r_pair.get_json()['eventId'] == 'evFree1'
+
+    # Paywall hides Grade A for anonymous users
+    r_lock = client.get('/api/matches/lookup?event_id=evLock1&date=2026-12-26&sport=football').get_json()
+    assert r_lock['locked'] is True
+    assert not r_lock.get('homeTeam')
+
+    # Unlocks for subscribers
+    monkeypatch.setattr(api_server, '_current_user_is_subscriber', lambda: True)
+    r_unlock = client.get('/api/matches/lookup?event_id=evLock1&date=2026-12-26&sport=football').get_json()
+    assert not r_unlock.get('locked')
+    assert r_unlock['homeTeam'] == 'Liverpool'
+
+    r_404 = client.get('/api/matches/lookup?event_id=nonexistent&date=2026-12-26&sport=football')
+    assert r_404.status_code == 404
+
+    # /api/live-match ESPN lineups fallback
+    monkeypatch.setattr(api_server, '_fetch_live_match_detail_cached', lambda eid, sport='football': {
+        'eventId': eid, 'stats': [], 'events': [], 'substitutions': [], 'timeline': [],
+        'periodScores': [], 'playByPlay': [], 'lineups': {}, 'commentary': [],
+        'redCardsHome': 0, 'redCardsAway': 0, 'yellowCardsHome': 0, 'yellowCardsAway': 0,
+        'goalsHome': 0, 'goalsAway': 0,
+    })
+    monkeypatch.setattr(lfc, 'fetch_espn_live_lineups', lambda sport, h, a, date_str=None: {
+        'homeFormation': '4-3-3', 'awayFormation': '4-4-2',
+        'homeStarters': [{'name': 'Raya D.', 'number': '22', 'position': 'GK'}],
+        'awayStarters': [{'name': 'Sanchez R.', 'number': '1', 'position': 'GK'}],
+        'homeBench': [], 'awayBench': [], 'source': 'espn', 'confirmed': True,
+    })
+    r_live = client.get('/api/live-match?event_id=evFree1&sport=football&home=Arsenal&away=Chelsea&date=2026-12-26&status=live&home_score=1&away_score=0&minute=30').get_json()
+    assert r_live['lineups']['source'] == 'espn'
+    assert r_live['lineups']['homeFormation'] == '4-3-3'
+    assert r_live['lineups']['homeStarters'][0]['name'] == 'Raya D.'

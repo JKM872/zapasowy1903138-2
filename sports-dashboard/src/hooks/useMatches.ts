@@ -50,6 +50,37 @@ export function useMatchDetail(id: string) {
   })
 }
 
+export function useMatchLookup(
+  params: {
+    id?: string
+    eventId?: string
+    sport?: string
+    date?: string
+    home?: string
+    away?: string
+  },
+  enabled = true,
+) {
+  const userId = useAuthStore((s) => s.user?.id ?? 'anon')
+  const hasKey = Boolean(params.id || params.eventId || (params.home && params.away))
+  return useQuery({
+    queryKey: [
+      'match-lookup',
+      params.eventId ?? '',
+      params.id ?? '',
+      params.sport ?? '',
+      params.date ?? '',
+      params.home ?? '',
+      params.away ?? '',
+      userId,
+    ],
+    queryFn: () => api.lookupMatch(params),
+    enabled: enabled && hasKey,
+    staleTime: 60_000,
+    retry: 1,
+  })
+}
+
 export function useStats(days = 30) {
   return useQuery({
     queryKey: ['stats', days],
@@ -92,6 +123,9 @@ export function useLiveMatchDetail(
   params: {
     eventId?: string | null
     sport: string
+    home?: string | null
+    away?: string | null
+    date?: string | null
     homeScore?: number | null
     awayScore?: number | null
     minute?: string | null
@@ -108,6 +142,8 @@ export function useLiveMatchDetail(
       'live-match',
       params.eventId ?? '',
       params.sport,
+      params.home ?? '',
+      params.away ?? '',
       params.homeScore ?? '',
       params.awayScore ?? '',
       params.minute ?? '',
@@ -117,6 +153,9 @@ export function useLiveMatchDetail(
       api.getLiveMatchDetail({
         eventId: params.eventId || '',
         sport: params.sport,
+        home: params.home,
+        away: params.away,
+        date: params.date,
         homeScore: params.homeScore,
         awayScore: params.awayScore,
         minute: params.minute,

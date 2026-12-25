@@ -4,8 +4,9 @@
 'use client'
 
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { useRouter } from 'next/navigation'
 import {
-  Bell, BellOff, BellRing, ChevronDown, Flame, Loader2, Radio, Search,
+  Bell, BellOff, BellRing, ChevronDown, ExternalLink, Flame, Loader2, Radio, Search,
   Volume2, VolumeX, X,
 } from 'lucide-react'
 import { toast } from 'sonner'
@@ -24,6 +25,8 @@ import {
 } from '@/lib/liveAlerts'
 import { useLiveHotMatches, useLiveScores } from '@/hooks/useMatches'
 import { useLiveWatchStore } from '@/store/liveWatchStore'
+import { useMatchViewStore } from '@/store/matchViewStore'
+import { matchHref } from '@/lib/api'
 import type { LiveHotMatch, LiveScore, Match, Sport } from '@/lib/types'
 
 const LIVE_SPORTS = [
@@ -73,10 +76,18 @@ function hotToLiveScore(h: LiveHotMatch): LiveScore {
 }
 
 export default function LivePage() {
+  const router = useRouter()
+  const setMatchView = useMatchViewStore((s) => s.setMatchView)
   const [sport, setSport] = useState('all')
   const [query, setQuery] = useState('')
   const [tab, setTab] = useState<'live' | 'finished'>('live')
   const [expandedId, setExpandedId] = useState<string | null>(null)
+
+  const openFullMatch = (ls: LiveScore) => {
+    const m = liveToMatch(ls)
+    setMatchView(m, ls, { from: 'live', fromSport: sport })
+    router.push(matchHref(m, { from: 'live', tab: 'live' }))
+  }
 
   const { data: scores = [], isLoading } = useLiveScores(sport)
   const { data: hotData, isLoading: hotLoading } = useLiveHotMatches(sport, true)
@@ -213,26 +224,27 @@ export default function LivePage() {
         </div>
       </div>
 
-      {/* Sport pills & search */}
-      <div className="flex flex-wrap items-center gap-2">
-        <div className="flex flex-wrap gap-1.5">
+      {/* Sport pills (single-row scroll, never splits) & search */}
+      <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
+        <div className="flex min-w-0 flex-1 flex-nowrap items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none sm:pb-0">
           {LIVE_SPORTS.map((sp) => (
             <button
               key={sp}
               type="button"
               onClick={() => setSport(sp)}
               className={cn(
-                'rounded-full border px-3 py-1 text-xs font-medium transition-colors',
+                'inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-3 py-1.5 text-xs font-medium transition-colors',
                 sport === sp
                   ? 'border-red-500 bg-red-500/15 text-red-700 dark:text-red-300'
                   : 'border-border bg-card text-muted-foreground hover:text-foreground',
               )}
             >
-              {sp === 'all' ? 'All sports' : getSportConfig(sp).name}
+              {sp !== 'all' && <SportIcon sport={sp} className={cn('h-3.5 w-3.5 shrink-0', sport !== sp && getSportConfig(sp).color)} />}
+              <span>{sp === 'all' ? 'All sports' : getSportConfig(sp).name}</span>
             </button>
           ))}
         </div>
-        <div className="relative ml-auto w-full sm:w-64">
+        <div className="relative w-full shrink-0 sm:w-64">
           <Search className="pointer-events-none absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
           <Input
             value={query}
@@ -273,6 +285,15 @@ export default function LivePage() {
                         <Badge className={cn('ml-auto shrink-0 font-mono text-xs', ls.status === 'finished' ? 'bg-zinc-600 text-white' : 'bg-red-600 text-white')}>
                           {ls.homeScore}-{ls.awayScore} · {ls.minute || ls.time || 'LIVE'}
                         </Badge>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => openFullMatch(ls)}
+                        aria-label="Open full match page"
+                        title="Open full match page"
+                        className="shrink-0 rounded border border-border p-1 text-muted-foreground hover:bg-muted hover:text-foreground"
+                      >
+                        <ExternalLink className="h-3.5 w-3.5" />
                       </button>
                       <button
                         type="button"
@@ -370,13 +391,22 @@ export default function LivePage() {
                         <span className="text-sky-700 dark:text-sky-300 font-semibold">
                           A {h.analysis.liveProbs.away.toFixed(0)}%
                         </span>
-                        <button
-                          type="button"
-                          onClick={() => setExpandedId((cur) => (cur === `hot:${h.eventId}` ? null : `hot:${h.eventId}`))}
-                          className="ml-auto text-[11px] font-medium text-primary hover:underline"
-                        >
-                          {isOpen ? 'Hide live panel' : 'Open live panel'}
-                        </button>
+                        <div className="ml-auto flex items-center gap-2">
+                          <button
+                            type="button"
+                            onClick={() => openFullMatch(ls)}
+                            className="inline-flex items-center gap-1 whitespace-nowrap text-[11px] font-medium text-muted-foreground hover:text-foreground hover:underline"
+                          >
+                            Match page <ExternalLink className="h-3 w-3" />
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setExpandedId((cur) => (cur === `hot:${h.eventId}` ? null : `hot:${h.eventId}`))}
+                            className="whitespace-nowrap text-[11px] font-medium text-primary hover:underline"
+                          >
+                            {isOpen ? 'Hide live panel' : 'Open live panel'}
+                          </button>
+                        </div>
                       </div>
 
                       {h.analysis.signals.length > 0 && (
@@ -476,6 +506,15 @@ export default function LivePage() {
                               <p>{ls.awayScore}</p>
                             </div>
                             <ChevronDown className={cn('ml-1 h-4 w-4 shrink-0 text-muted-foreground transition-transform', isOpen && 'rotate-180')} />
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => openFullMatch(ls)}
+                            aria-label="Open full match page"
+                            title="Open full match page"
+                            className="shrink-0 rounded border border-border p-1.5 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+                          >
+                            <ExternalLink className="h-3.5 w-3.5" />
                           </button>
                           <button
                             type="button"

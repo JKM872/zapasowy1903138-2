@@ -1,9 +1,9 @@
 // ============================================================================
-// MatchHeaderHero – dialog header: big logos/photos, kick-off, league, our pick, odds
+// MatchHeaderHero – responsive header: logos/photos, kick-off or live score, pick
 // ============================================================================
 'use client'
 import Link from 'next/link'
-import { Lock } from 'lucide-react'
+import { Lock, Radio } from 'lucide-react'
 import { PREDICTION_LABELS } from '@/lib/constants'
 import { formatMatchDate } from '@/lib/format'
 import { LocalTime } from '@/components/shared/LocalTime'
@@ -14,9 +14,9 @@ import { RecommendationBadge } from './RecommendationBadge'
 import { RadialProgress } from '@/components/charts/RadialProgress'
 import { FormTimeline } from '@/components/charts/FormTimeline'
 import { teamHref } from '@/lib/api'
-import type { Match } from '@/lib/types'
+import type { LiveScore, Match } from '@/lib/types'
 
-/** Same pick source as the board row, so the dialog never disagrees with it. */
+/** Same pick source as the board row, so the match view never disagrees with it. */
 function ourPick(match: Match): string | null {
   const sH = match.sofascore?.home ?? 0
   const sD = match.sofascore?.draw ?? 0
@@ -34,22 +34,38 @@ function pickOdds(match: Match, pick: string | null): number | null {
   return null
 }
 
-export function MatchHeaderHero({ match, conf }: { match: Match; conf: number }) {
+export function MatchHeaderHero({
+  match,
+  conf,
+  liveScore,
+}: {
+  match: Match
+  conf: number
+  liveScore?: LiveScore | null
+}) {
   const { fmtOdds } = useOddsFormat()
   const pick = match.locked ? null : ourPick(match)
   const odds = pickOdds(match, pick)
   const pickName =
     pick === '1' ? match.homeTeam : pick === '2' ? match.awayTeam : null
+  const isLive = liveScore?.status === 'live' || liveScore?.status === 'halftime'
+  const isFinished = liveScore?.status === 'finished'
+  const showScore = Boolean(liveScore && (isLive || isFinished))
 
   const side = (s: 'home' | 'away') => {
     const name = s === 'home' ? match.homeTeam : match.awayTeam
     const form = s === 'home' ? match.homeForm : match.awayForm
     return (
-      <div className="flex min-w-0 flex-1 flex-col items-center gap-2">
-        <SideAvatar match={match} side={s} size="xl" />
+      <div className="flex min-w-0 flex-col items-center gap-1.5 sm:gap-2">
+        <div className="sm:hidden">
+          <SideAvatar match={match} side={s} size="lg" />
+        </div>
+        <div className="hidden sm:block">
+          <SideAvatar match={match} side={s} size="xl" />
+        </div>
         <Link
           href={teamHref(name, match.sport)}
-          className="text-center text-sm font-bold leading-tight hover:text-primary hover:underline"
+          className="max-w-full break-words text-center text-xs font-bold leading-tight hover:text-primary hover:underline sm:text-sm"
           title={`Team history: ${name}`}
         >
           {name}
@@ -60,17 +76,31 @@ export function MatchHeaderHero({ match, conf }: { match: Match; conf: number })
   }
 
   return (
-    <div className="py-3">
-      <div className="flex items-start justify-between gap-2">
+    <div className="py-2 sm:py-3">
+      <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-start gap-2 sm:gap-4">
         {side('home')}
-        <div className="flex shrink-0 flex-col items-center gap-1 px-2">
-          <span className="text-2xl font-bold tabular-nums leading-none">
-            <LocalTime date={match.date} time={match.time} />
-          </span>
-          {match.date && (
-            <span className="text-[11px] text-muted-foreground">{formatMatchDate(match.date)}</span>
+        <div className="flex shrink-0 flex-col items-center gap-1 px-1 sm:px-3">
+          {showScore && liveScore ? (
+            <>
+              <span className="inline-flex items-center gap-1 rounded-full bg-red-600/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-red-600 dark:text-red-400">
+                {isLive && <Radio className="h-3 w-3 animate-pulse" />}
+                {isLive
+                  ? `${liveScore.minute || liveScore.time || 'LIVE'}${liveScore.minute && /^\d+$/.test(liveScore.minute) ? "'" : ''}`
+                  : 'FT'}
+              </span>
+              <span className="font-mono text-2xl font-extrabold tabular-nums leading-none sm:text-3xl">
+                {liveScore.homeScore} : {liveScore.awayScore}
+              </span>
+            </>
+          ) : (
+            <span className="text-xl font-bold tabular-nums leading-none sm:text-2xl">
+              <LocalTime date={match.date} time={match.time} />
+            </span>
           )}
-          <RadialProgress value={conf} size={56} strokeWidth={4} label="conf" />
+          {match.date && (
+            <span className="text-[10px] text-muted-foreground sm:text-[11px]">{formatMatchDate(match.date)}</span>
+          )}
+          {conf > 0 && <RadialProgress value={conf} size={50} strokeWidth={4} label="conf" />}
           <RecommendationBadge recommendation={match.gemini?.recommendation} size="sm" />
         </div>
         {side('away')}
@@ -85,9 +115,9 @@ export function MatchHeaderHero({ match, conf }: { match: Match; conf: number })
             <Lock className="h-3 w-3" /> Pick locked (Premium)
           </Link>
         ) : pick ? (
-          <span className="inline-flex items-center gap-1.5 rounded border border-primary/40 bg-primary/10 px-2.5 py-0.5">
+          <span className="inline-flex max-w-full flex-wrap items-center justify-center gap-1.5 rounded border border-primary/40 bg-primary/10 px-2.5 py-0.5">
             <span className="text-muted-foreground">Our pick:</span>
-            <span className="font-semibold text-foreground">
+            <span className="font-semibold text-foreground break-words">
               {pickName ?? (PREDICTION_LABELS[pick] ?? pick)}
             </span>
             {odds != null && (

@@ -63,7 +63,7 @@ export function SidebarNavContent({
                         <span
                           className={cn(
                             'h-1.5 w-1.5 shrink-0 animate-pulse rounded-full',
-                            active ? 'bg-primary-foreground' : 'bg-emerald-500',
+                            active ? 'bg-primary-foreground' : (href === '/live' ? 'bg-red-500' : 'bg-emerald-500'),
                           )}
                           aria-label="Live updates"
                         />
@@ -87,7 +87,7 @@ export function SidebarNavContent({
                     </>
                   )}
                   {collapsed && liveDot && (
-                    <span className="absolute right-2 top-2 h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                    <span className={cn('absolute right-2 top-2 h-1.5 w-1.5 rounded-full', href === '/live' ? 'bg-red-500' : 'bg-emerald-500')} />
                   )}
                 </Link>
               )

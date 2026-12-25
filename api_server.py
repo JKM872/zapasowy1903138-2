@@ -1332,6 +1332,118 @@ def get_matches():
     })
 
 
+@app.route('/api/matches/lookup', methods=['GET'])
+@optional_auth
+def lookup_match():
+    """Find a single match by event_id, id, or sport+home+away across result files."""
+    match_id = (request.args.get('id') or '').strip()
+    event_id = (request.args.get('event_id') or '').strip()
+    date_arg = (request.args.get('date') or '').strip()
+    sport_arg = (request.args.get('sport') or '').strip().lower()
+    home_arg = (request.args.get('home') or '').strip()
+    away_arg = (request.args.get('away') or '').strip()
+
+    if not (match_id or event_id or (home_arg and away_arg)):
+        return jsonify({'error': 'Provide id, event_id, or home and away'}), 400
+
+    sport_filter = sport_arg if (sport_arg and sport_arg != 'all') else None
+    home_norm = _normalize_team_name(home_arg) if home_arg else ''
+    away_norm = _normalize_team_name(away_arg) if away_arg else ''
+
+    # Candidate dates: requested date ±1 day, or latest local + today + yesterday
+    candidate_dates = []
+    if date_arg:
+        try:
+            dt = datetime.strptime(date_arg[:10], '%Y-%m-%d')
+            for d_off in (0, -1, 1):
+                candidate_dates.append((dt + timedelta(days=d_off)).strftime('%Y-%m-%d'))
+        except ValueError:
+            candidate_dates.append(date_arg[:10])
+    else:
+        latest = _latest_local_date()
+        if latest:
+            candidate_dates.append(latest)
+        now_dt = datetime.now()
+        for d_off in (0, -1):
+            d_str = (now_dt + timedelta(days=d_off)).strftime('%Y-%m-%d')
+            if d_str not in candidate_dates:
+                candidate_dates.append(d_str)
+
+    def _match_rank(raw_m: dict, norm_m: dict) -> int:
+        if event_id:
+            if str(norm_m.get('eventId') or '').strip() == event_id or str(_event_id_from_match(raw_m) or '').strip() == event_id:
+                return 3
+        if match_id and str(norm_m.get('id')) == match_id:
+            return 2
+        if home_norm and away_norm:
+            nh = _normalize_team_name(norm_m.get('homeTeam') or '')
+            na = _normalize_team_name(norm_m.get('awayTeam') or '')
+            if nh == home_norm and na == away_norm:
+                if not sport_filter or norm_m.get('sport') == sport_filter:
+                    return 1
+        return 0
+
+    best_match = None
+    best_rank = 0
+    best_rich = -1
+    best_date = None
+
+    for d_str in candidate_dates:
+        files = find_result_files(d_str, sport_filter)
+        for f in files:
+            file_sport = _sport_from_filename(f)
+            if file_sport is None:
+                continue
+            for m in load_matches_from_file(f):
+                if not isinstance(m, dict):
+                    continue
+                row = m if m.get('sport') else {**m, 'sport': file_sport}
+                normalized = normalize_match(row)
+                if not (normalized.get('homeTeam') and normalized.get('awayTeam')):
+                    continue
+                rank = _match_rank(row, normalized)
+                if rank == 0:
+                    continue
+                rich = _richness(normalized)
+                if rank > best_rank or (rank == best_rank and rich > best_rich):
+                    best_match = normalized
+                    best_rank = rank
+                    best_rich = rich
+                    best_date = d_str
+        if best_rank >= 3:
+            break
+
+    if best_match is None and SUPABASE_AVAILABLE:
+        for d_str in candidate_dates[:2]:
+            try:
+                rows = supabase.get_predictions(date=d_str, sport=sport_filter)
+                for row in (rows or []):
+                    normalized = normalize_supabase_match(row)
+                    rank = _match_rank(row, normalized)
+                    if rank == 0:
+                        continue
+                    rich = _richness(normalized)
+                    if rank > best_rank or (rank == best_rank and rich > best_rich):
+                        best_match = normalized
+                        best_rank = rank
+                        best_rich = rich
+                        best_date = d_str
+            except Exception as e:
+                logger.warning('Supabase lookup failed: %s', e)
+            if best_match is not None:
+                break
+
+    if best_match is None:
+        return jsonify({'error': 'Match not found'}), 404
+
+    if best_date:
+        _apply_availability([best_match], best_date)
+        _apply_odds_and_news([best_match], best_date)
+    best_match = apply_paywall(dict(best_match), _current_user_is_subscriber())
+    resolve_logos_for_page([best_match])
+    return jsonify(best_match)
+
+
 @app.route('/api/matches/<match_id>', methods=['GET'])
 @optional_auth
 def get_match(match_id):
@@ -2782,6 +2894,60 @@ def get_live_match():
     minute = minute or ''
     detail = _fetch_live_match_detail_cached(event_id, sport=sport)
 
+    home_arg = (request.args.get('home') or '').strip()
+    away_arg = (request.args.get('away') or '').strip()
+    date_arg = (request.args.get('date') or '').strip() or None
+
+    raw_lineups = detail.get('lineups') if isinstance(detail.get('lineups'), dict) else {}
+    lineups = dict(raw_lineups)
+    has_starters = bool(lineups.get('homeStarters') or lineups.get('awayStarters'))
+    if not has_starters and home_arg and away_arg:
+        try:
+            from livesport_feed_client import fetch_espn_live_lineups
+            espn_li = fetch_espn_live_lineups(sport, home_arg, away_arg, date_str=date_arg)
+            if espn_li.get('homeStarters') or espn_li.get('awayStarters'):
+                lineups = espn_li
+                has_starters = True
+        except Exception as e:
+            logger.debug('ESPN lineup fallback skipped (%s): %s', event_id, e)
+    if not has_starters and home_arg and away_arg:
+        snap_path = os.path.join(os.path.dirname(__file__), 'outputs', 'lineups_latest.json')
+        if os.path.exists(snap_path):
+            try:
+                with open(snap_path, 'r', encoding='utf-8') as fh:
+                    snap = json.load(fh)
+                teams_map = snap.get('teams') or {}
+                h_norm = _normalize_team_name(home_arg)
+                a_norm = _normalize_team_name(away_arg)
+                def _snap_xi(target_norm: str):
+                    for tname, rows in teams_map.items():
+                        if _normalize_team_name(tname) == target_norm and isinstance(rows, list):
+                            return [
+                                {
+                                    'name': str(p.get('name') or '').strip(),
+                                    'number': str(p.get('jersey') or p.get('number') or '').strip(),
+                                    'position': str(p.get('position') or '').strip(),
+                                }
+                                for p in rows
+                                if isinstance(p, dict) and p.get('name') and str(p.get('status') or '').lower() in ('starter', 'confirmed', 'expected', 'active', 'xi')
+                            ]
+                    return []
+                hs = _snap_xi(h_norm)
+                aws = _snap_xi(a_norm)
+                if hs or aws:
+                    lineups = {
+                        'homeFormation': '',
+                        'awayFormation': '',
+                        'homeStarters': hs,
+                        'awayStarters': aws,
+                        'homeBench': [],
+                        'awayBench': [],
+                        'source': 'snapshot',
+                        'confirmed': False,
+                    }
+            except Exception:
+                pass
+
     pre_h = _opt_float(request.args.get('pre_home'))
     pre_d = _opt_float(request.args.get('pre_draw'))
     pre_a = _opt_float(request.args.get('pre_away'))
@@ -2813,7 +2979,7 @@ def get_live_match():
         'timeline': detail.get('timeline') or detail.get('events') or [],
         'periodScores': detail.get('periodScores') or [],
         'playByPlay': detail.get('playByPlay') or [],
-        'lineups': detail.get('lineups') or {},
+        'lineups': lineups,
         'commentary': detail.get('commentary') or [],
         'probHistory': prob_history,
         'redCardsHome': detail.get('redCardsHome', 0),

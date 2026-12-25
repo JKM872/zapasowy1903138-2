@@ -74,6 +74,7 @@ const EXTRA_TITLES: Record<string, string> = {
   '/about': 'About PicklyPro',
   '/contact': 'Contact PicklyPro',
   '/team': 'Team History & Form',
+  '/match': 'Match Details & Live Stats',
   '/standings': 'League & Cup Tables',
   '/live': 'Live Match Centre & Momentum',
   '/leaderboard': 'Leaderboard',

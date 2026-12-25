@@ -121,12 +121,12 @@ export default function DroppingOddsPage() {
       ) : null}
 
       {/* Filters */}
-      <div className="flex flex-wrap items-center gap-2">
+      <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
         <Select
           value={date ?? data?.date ?? ''}
           onValueChange={value => setDate(value)}
         >
-          <SelectTrigger className="w-[170px]">
+          <SelectTrigger className="w-full shrink-0 sm:w-[170px]">
             <SelectValue placeholder="Select day" />
           </SelectTrigger>
           <SelectContent>
@@ -136,37 +136,41 @@ export default function DroppingOddsPage() {
           </SelectContent>
         </Select>
 
-        <button
-          onClick={() => setSport('all')}
-          className={cn(
-            'rounded-md px-2.5 py-1.5 text-sm transition-colors',
-            sport === 'all'
-              ? 'bg-primary text-primary-foreground font-semibold'
-              : 'text-muted-foreground hover:bg-accent',
-          )}
-        >
-          All
-        </button>
-        {sportEntries.map(([key, count]) => {
-          const cfg = getSportConfig(key)
-          const active = sport === key
-          return (
-            <button
-              key={key}
-              onClick={() => setSport(key)}
-              className={cn(
-                'flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-sm transition-colors',
-                active
-                  ? 'bg-primary text-primary-foreground font-semibold'
-                  : 'text-muted-foreground hover:bg-accent',
-              )}
-            >
-              <SportIcon sport={key} className={cn('h-4 w-4', !active && cfg.color)} />
-              {cfg.name}
-              <span className="text-[10px] tabular-nums opacity-70">{count}</span>
-            </button>
-          )
-        })}
+        <div className="flex min-w-0 flex-1 flex-nowrap items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none sm:pb-0">
+          <button
+            type="button"
+            onClick={() => setSport('all')}
+            className={cn(
+              'inline-flex shrink-0 items-center whitespace-nowrap rounded-full border px-3 py-1.5 text-xs font-medium transition-colors',
+              sport === 'all'
+                ? 'border-primary bg-primary text-primary-foreground font-semibold'
+                : 'border-border bg-card text-muted-foreground hover:bg-accent hover:text-foreground',
+            )}
+          >
+            All
+          </button>
+          {sportEntries.map(([key, count]) => {
+            const cfg = getSportConfig(key)
+            const active = sport === key
+            return (
+              <button
+                key={key}
+                type="button"
+                onClick={() => setSport(key)}
+                className={cn(
+                  'inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-3 py-1.5 text-xs font-medium transition-colors',
+                  active
+                    ? 'border-primary bg-primary text-primary-foreground font-semibold'
+                    : 'border-border bg-card text-muted-foreground hover:bg-accent hover:text-foreground',
+                )}
+              >
+                <SportIcon sport={key} className={cn('h-3.5 w-3.5 shrink-0', !active && cfg.color)} />
+                <span>{cfg.name}</span>
+                <span className="shrink-0 text-[10px] tabular-nums opacity-70">{count}</span>
+              </button>
+            )
+          })}
+        </div>
       </div>
 
       {/* Headline numbers */}

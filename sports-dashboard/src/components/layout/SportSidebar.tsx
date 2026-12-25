@@ -60,17 +60,18 @@ export function SportSidebar({
       </p>
 
       <button
+        type="button"
         onClick={() => selectSport('all')}
         className={cn(
-          'flex items-center gap-2 rounded-md px-2 py-2 text-left transition-colors',
+          'flex w-full items-center gap-2 whitespace-nowrap rounded-md px-2 py-2 text-left transition-colors',
           activeSport === 'all'
             ? 'bg-primary text-primary-foreground font-semibold'
             : 'text-foreground/80 hover:bg-panel-hover',
         )}
       >
-        <SportIcon sport="unknown" className="h-[18px] w-[18px]" />
-        <span className="flex-1">All</span>
-        <span className="text-xs tabular-nums opacity-70">{total}</span>
+        <SportIcon sport="unknown" className="h-[18px] w-[18px] shrink-0" />
+        <span className="min-w-0 flex-1 whitespace-nowrap">All</span>
+        <span className="shrink-0 text-xs tabular-nums opacity-70">{total}</span>
       </button>
 
       {sports.map(({ config, count }) => {
@@ -78,10 +79,11 @@ export function SportSidebar({
         return (
           <div key={config.id}>
             <button
+              type="button"
               onClick={() => selectSport(config.id as Sport)}
               aria-expanded={isActive}
               className={cn(
-                'flex w-full items-center gap-2 rounded-md px-2 py-2 text-left transition-colors',
+                'flex w-full items-center gap-2 whitespace-nowrap rounded-md px-2 py-2 text-left transition-colors',
                 isActive
                   ? 'bg-primary text-primary-foreground font-semibold'
                   : 'text-foreground/80 hover:bg-panel-hover',
@@ -89,11 +91,11 @@ export function SportSidebar({
             >
               <SportIcon
                 sport={config.id}
-                className={cn('h-[18px] w-[18px]', !isActive && config.color)}
+                className={cn('h-[18px] w-[18px] shrink-0', !isActive && config.color)}
               />
-              <span className="flex-1 truncate">{config.name}</span>
-              <span className="text-xs tabular-nums opacity-70">{count}</span>
-              {isActive && leagues.length > 0 && <ChevronDown className="h-3.5 w-3.5" />}
+              <span className="min-w-0 flex-1 truncate whitespace-nowrap">{config.name}</span>
+              <span className="shrink-0 text-xs tabular-nums opacity-70">{count}</span>
+              {isActive && leagues.length > 0 && <ChevronDown className="h-3.5 w-3.5 shrink-0" />}
             </button>
 
             {/* Leagues of the selected sport */}

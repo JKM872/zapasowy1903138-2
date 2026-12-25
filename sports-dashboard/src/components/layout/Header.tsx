@@ -25,6 +25,7 @@ import { SupportButton } from '@/components/shared/SupportFeedbackDialog'
 import { useAuthStore } from '@/store/authStore'
 import { ODDS_FORMAT_OPTIONS, useOddsFormat, type OddsFormat } from '@/store/oddsFormatStore'
 import { useSubscription } from '@/hooks/useSubscription'
+import { useLiveScores } from '@/hooks/useMatches'
 import { SidebarNavContent } from './Sidebar'
 import { getPageTitle } from './navConfig'
 
@@ -42,6 +43,9 @@ export function Header({
   const { format: oddsFormat, setFormat: setOddsFormat } = useOddsFormat()
   const [authOpen, setAuthOpen] = useState(false)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const { data: liveScores = [] } = useLiveScores('all')
+  const liveCount = liveScores.filter((s) => s.status === 'live' || s.status === 'halftime').length
+  const isOnLive = pathname === '/live'
 
   useEffect(() => { init() }, [init])
 
@@ -144,14 +148,29 @@ export function Header({
         {/* Spacer */}
         <div className="min-w-0 flex-1" />
 
-        {/* Live status pulse */}
-        <div
-          className="hidden lg:flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 text-[11px] font-medium text-emerald-500"
-          title="Automated pipelines refresh matches, odds & line-ups every 3-6 hours"
+        {/* Prominent LIVE button on mobile, tablet, and desktop */}
+        <Link
+          href="/live"
+          aria-label={liveCount > 0 ? `Live matches (${liveCount} ongoing)` : 'Live matches'}
+          title="Open Live Match Centre (live scores, shots, stats & lineups)"
+          className={cn(
+            'inline-flex h-8 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-2.5 text-xs font-bold transition-colors',
+            isOnLive
+              ? 'border-red-600 bg-red-600 text-white shadow-xs'
+              : 'border-red-500/40 bg-red-500/15 text-red-600 hover:bg-red-500/25 dark:text-red-400',
+          )}
         >
-          <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-500" />
-          Live Feed
-        </div>
+          <span className={cn('h-1.5 w-1.5 shrink-0 animate-pulse rounded-full', isOnLive ? 'bg-white' : 'bg-red-500')} />
+          <span>LIVE</span>
+          {liveCount > 0 && (
+            <span className={cn(
+              'rounded-full px-1.5 py-0 text-[10px] font-bold tabular-nums',
+              isOnLive ? 'bg-white/20 text-white' : 'bg-red-500/20 text-red-700 dark:text-red-300',
+            )}>
+              {liveCount}
+            </span>
+          )}
+        </Link>
 
         {/* Global odds format selector: DEC (EU) · HK (Asia) · MY (SE Asia) · UK · US (desktop/tablet) */}
         <div className="hidden sm:inline-flex">

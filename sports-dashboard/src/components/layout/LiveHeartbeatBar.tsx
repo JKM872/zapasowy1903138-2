@@ -51,11 +51,14 @@ export function LiveHeartbeatBar() {
       aria-label="Live feed heartbeat"
     >
       <div className="mx-auto flex flex-wrap items-center gap-x-2 gap-y-1 font-medium tabular-nums text-muted-foreground sm:gap-x-2.5">
-        <span className="inline-flex items-center gap-1.5 font-bold tracking-wide text-emerald-500">
-          <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-500" />
+        <Link
+          href="/live"
+          className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap font-bold tracking-wide text-red-600 hover:underline underline-offset-2 dark:text-red-400"
+        >
+          <span className="h-2 w-2 animate-pulse rounded-full bg-red-500" />
           <span className="sm:hidden">LIVE</span>
-          <span className="hidden sm:inline">LIVE FEED</span>
-        </span>
+          <span className="hidden sm:inline">LIVE MATCHES</span>
+        </Link>
         <span aria-hidden="true" className="opacity-40">•</span>
         <span className="inline-flex items-center gap-1">
           <Activity className="h-3 w-3 text-emerald-500/80" />

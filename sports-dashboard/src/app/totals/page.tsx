@@ -683,20 +683,21 @@ export default function TotalsPage() {
           ))}
         </div>
 
-        <div className="flex flex-wrap gap-1 rounded-lg border bg-card p-1">
+        <div className="flex max-w-full flex-nowrap items-center gap-1 overflow-x-auto rounded-lg border bg-card p-1 scrollbar-none">
           {SPORTS.map((sp) => (
             <button
               key={sp}
+              type="button"
               onClick={() => setSport(sp)}
               className={cn(
-                'inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs font-medium transition-colors',
+                'inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-md px-2.5 py-1.5 text-xs font-medium transition-colors',
                 sport === sp
                   ? 'bg-primary text-primary-foreground'
                   : 'text-muted-foreground hover:bg-accent hover:text-foreground',
               )}
             >
-              {sp !== 'all' && <SportIcon sport={sp} className="h-3.5 w-3.5" />}
-              {sp === 'all' ? 'All sports' : getSportConfig(sp).name}
+              {sp !== 'all' && <SportIcon sport={sp} className="h-3.5 w-3.5 shrink-0" />}
+              <span>{sp === 'all' ? 'All sports' : getSportConfig(sp).name}</span>
             </button>
           ))}
         </div>

@@ -1,23 +1,18 @@
 'use client'
 
-import { useEffect, useState, type FormEvent } from 'react'
+import { useState, type FormEvent } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
-import { History, Search } from 'lucide-react'
+import { ArrowLeft, History, Search } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { SPORTS, getSportConfig } from '@/lib/constants'
 import { teamHref } from '@/lib/api'
 import { TeamHistoryCard } from '@/components/match/TeamHistoryPanel'
 
-export function TeamView() {
-  const params = useSearchParams()
+function TeamSearchForm({ initialName, initialSport }: { initialName: string; initialSport: string }) {
   const router = useRouter()
-  const name = (params.get('name') ?? '').trim()
-  const sport = (params.get('sport') ?? 'football').trim() || 'football'
-  const [draftName, setDraftName] = useState(name)
-  const [draftSport, setDraftSport] = useState(sport)
-
-  useEffect(() => { setDraftName(name); setDraftSport(sport) }, [name, sport])
+  const [draftName, setDraftName] = useState(initialName)
+  const [draftSport, setDraftSport] = useState(initialSport)
 
   function submit(e: FormEvent) {
     e.preventDefault()
@@ -26,10 +21,62 @@ export function TeamView() {
   }
 
   return (
-    <div className="mx-auto max-w-3xl space-y-5 px-3 py-6 sm:px-4">
+    <form onSubmit={submit} className="flex flex-col gap-2 sm:flex-row sm:items-end" role="search" aria-label="Find a team">
+      <div className="min-w-0 flex-1">
+        <label htmlFor="team-name" className="mb-1 block text-xs text-muted-foreground">Team or player</label>
+        <Input
+          id="team-name"
+          value={draftName}
+          maxLength={80}
+          onChange={e => setDraftName(e.target.value)}
+          placeholder="e.g. Legia Warszawa or Djokovic N."
+          className="w-full"
+        />
+      </div>
+      <div className="w-full sm:w-44">
+        <label htmlFor="team-sport" className="mb-1 block text-xs text-muted-foreground">Sport</label>
+        <select
+          id="team-sport"
+          value={draftSport}
+          onChange={e => setDraftSport(e.target.value)}
+          className="h-9 w-full rounded-md border bg-background px-2 text-sm"
+        >
+          {SPORTS.map(s => <option key={s.id} value={s.id}>{s.name}</option>)}
+        </select>
+      </div>
+      <Button type="submit" size="sm" className="h-9 w-full shrink-0 sm:w-auto">
+        <Search className="mr-1.5 h-4 w-4" /> Show history
+      </Button>
+    </form>
+  )
+}
+
+export function TeamView() {
+  const params = useSearchParams()
+  const router = useRouter()
+  const name = (params.get('name') ?? '').trim()
+  const sport = (params.get('sport') ?? 'football').trim() || 'football'
+
+  function handleBack() {
+    if (typeof window !== 'undefined' && window.history.length > 1) router.back()
+    else router.push('/')
+  }
+
+  return (
+    <div className="mx-auto min-w-0 max-w-3xl space-y-5 px-3 py-5 sm:px-4 sm:py-6">
       <div>
+        <Button
+          type="button"
+          variant="outline"
+          size="sm"
+          onClick={handleBack}
+          className="mb-3 h-8 gap-1.5 whitespace-nowrap px-2.5 text-xs font-semibold"
+        >
+          <ArrowLeft className="h-3.5 w-3.5" />
+          Back
+        </Button>
         <h1 className="flex items-center gap-2 text-2xl font-bold tracking-tight sm:text-3xl">
-          <History className="h-6 w-6 text-primary" />
+          <History className="h-6 w-6 shrink-0 text-primary" />
           Team history
         </h1>
         <p className="mt-1 text-sm text-muted-foreground">
@@ -38,32 +85,7 @@ export function TeamView() {
         </p>
       </div>
 
-      <form onSubmit={submit} className="flex flex-wrap items-end gap-2" role="search" aria-label="Find a team">
-        <div className="min-w-[12rem] flex-1">
-          <label htmlFor="team-name" className="mb-1 block text-xs text-muted-foreground">Team or player</label>
-          <Input
-            id="team-name"
-            value={draftName}
-            maxLength={80}
-            onChange={e => setDraftName(e.target.value)}
-            placeholder="e.g. Legia Warszawa or Djokovic N."
-          />
-        </div>
-        <div>
-          <label htmlFor="team-sport" className="mb-1 block text-xs text-muted-foreground">Sport</label>
-          <select
-            id="team-sport"
-            value={draftSport}
-            onChange={e => setDraftSport(e.target.value)}
-            className="h-9 rounded-md border bg-background px-2 text-sm"
-          >
-            {SPORTS.map(s => <option key={s.id} value={s.id}>{s.name}</option>)}
-          </select>
-        </div>
-        <Button type="submit" size="sm" className="h-9">
-          <Search className="mr-1.5 h-4 w-4" /> Show history
-        </Button>
-      </form>
+      <TeamSearchForm key={`${sport}|${name}`} initialName={name} initialSport={sport} />
 
       {name ? (
         <>

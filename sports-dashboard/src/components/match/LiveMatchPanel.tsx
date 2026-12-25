@@ -1,22 +1,52 @@
 // ============================================================================
-// LiveMatchPanel – Live win prob + SVG chart, stats, timeline, PBP & lineups
+// LiveMatchPanel – Live win prob + SVG chart, key stats, timeline, PBP & lineups
 // ============================================================================
 'use client'
 
 import { useState } from 'react'
-import { Activity, Bell, BellRing, Flame, Loader2, Radio } from 'lucide-react'
+import { Activity, Bell, BellRing, Flame, Loader2, Radio, Users } from 'lucide-react'
 import { toast } from 'sonner'
 import { Badge } from '@/components/ui/badge'
 import { cn } from '@/lib/utils'
 import { useLiveMatchDetail } from '@/hooks/useMatches'
 import { useLiveWatchStore } from '@/store/liveWatchStore'
 import type {
+  LiveLineupPlayer,
+  LiveLineups,
   LiveMatchEvent,
   LiveProbPoint,
   LiveScore,
   LiveStatRow,
   Match,
 } from '@/lib/types'
+
+const TEAM_LINEUP_SPORTS = new Set([
+  'football', 'basketball', 'hockey', 'baseball', 'handball', 'volleyball', 'rugby',
+])
+
+const KEY_STAT_PRIORITY: Record<string, string[]> = {
+  football: ['total shots', 'shots on target', 'ball possession', 'corner kicks', 'expected goals (xg)'],
+  basketball: ['field goals %', '3-point field goals made', 'rebounds', 'assists', 'turnovers'],
+  hockey: ['shots on goal', 'goalkeeper saves', 'power-play goals', 'blocked shots', 'penalties'],
+  handball: ['shots on target', 'goalkeeper saves', '7m goals', 'penalties'],
+}
+
+function pickKeyStats(sport: string, stats: LiveStatRow[]): LiveStatRow[] {
+  if (stats.length === 0) return []
+  const prefs = KEY_STAT_PRIORITY[sport] ?? ['total shots', 'shots on target', 'ball possession', 'corner kicks']
+  const picked: LiveStatRow[] = []
+  const used = new Set<string>()
+  for (const needle of prefs) {
+    const found = stats.find((s) => s.name.toLowerCase().includes(needle) && !used.has(s.name.toLowerCase()))
+    if (found) {
+      picked.push(found)
+      used.add(found.name.toLowerCase())
+    }
+    if (picked.length >= 4) break
+  }
+  if (picked.length === 0) return stats.slice(0, 4)
+  return picked
+}
 
 function fmtDelta(v: number): string {
   if (!Number.isFinite(v) || Math.abs(v) < 0.05) return '0.0%'
@@ -50,10 +80,10 @@ function StatComparisonBar({ stat }: { stat: LiveStatRow }) {
 
   return (
     <div className="space-y-1">
-      <div className="flex items-center justify-between text-[11px] tabular-nums">
-        <span className="font-semibold text-emerald-700 dark:text-emerald-300">{stat.home || '0'}</span>
-        <span className="text-[10px] text-muted-foreground">{stat.name}</span>
-        <span className="font-semibold text-sky-700 dark:text-sky-300">{stat.away || '0'}</span>
+      <div className="flex items-center justify-between gap-2 text-[11px] tabular-nums">
+        <span className="shrink-0 font-semibold text-emerald-700 dark:text-emerald-300">{stat.home || '0'}</span>
+        <span className="min-w-0 truncate text-center text-[10px] text-muted-foreground">{stat.name}</span>
+        <span className="shrink-0 font-semibold text-sky-700 dark:text-sky-300">{stat.away || '0'}</span>
       </div>
       <div className="flex h-1.5 w-full overflow-hidden rounded-full bg-muted">
         <div
@@ -82,11 +112,17 @@ function LiveProbChart({ points, homeTeam, awayTeam }: { points: LiveProbPoint[]
 
   return (
     <div className="space-y-1 rounded-lg border bg-background/60 p-2.5">
-      <div className="flex items-center justify-between text-[10px] text-muted-foreground">
+      <div className="flex flex-wrap items-center justify-between gap-2 text-[10px] text-muted-foreground">
         <span className="font-medium text-foreground">Win Probability Curve</span>
-        <span className="flex items-center gap-2">
-          <span className="inline-flex items-center gap-1"><span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />{homeTeam}</span>
-          <span className="inline-flex items-center gap-1"><span className="h-1.5 w-1.5 rounded-full bg-sky-500" />{awayTeam}</span>
+        <span className="flex min-w-0 items-center gap-2">
+          <span className="inline-flex min-w-0 items-center gap-1">
+            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-500" />
+            <span className="max-w-[110px] truncate">{homeTeam}</span>
+          </span>
+          <span className="inline-flex min-w-0 items-center gap-1">
+            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-sky-500" />
+            <span className="max-w-[110px] truncate">{awayTeam}</span>
+          </span>
         </span>
       </div>
       <svg viewBox={`0 0 ${w} ${h}`} className="h-16 w-full overflow-visible" role="img" aria-label="Live win probability chart">
@@ -105,7 +141,7 @@ function LiveProbChart({ points, homeTeam, awayTeam }: { points: LiveProbPoint[]
 function EventRow({ ev, homeTeam, awayTeam }: { ev: LiveMatchEvent; homeTeam: string; awayTeam: string }) {
   const isSub = ev.type === 'substitution'
   return (
-    <div className="flex items-center gap-2 text-[11px]">
+    <div className="flex min-w-0 items-center gap-2 text-[11px]">
       <span className="w-10 shrink-0 font-mono text-[10px] font-semibold text-muted-foreground tabular-nums">
         {ev.minute}
       </span>
@@ -122,7 +158,7 @@ function EventRow({ ev, homeTeam, awayTeam }: { ev: LiveMatchEvent; homeTeam: st
         {eventLabel(ev.type)}
       </span>
       <span className={cn(
-        'truncate font-medium',
+        'min-w-0 flex-1 truncate font-medium',
         ev.side === 'home' ? 'text-emerald-700 dark:text-emerald-300' : 'text-sky-700 dark:text-sky-300',
       )}>
         {isSub && (ev.playerOut || ev.playerIn)
@@ -133,6 +169,75 @@ function EventRow({ ev, homeTeam, awayTeam }: { ev: LiveMatchEvent; homeTeam: st
         <span className="ml-auto shrink-0 font-mono text-[10px] font-bold tabular-nums text-foreground">
           {ev.score}
         </span>
+      )}
+    </div>
+  )
+}
+
+function LineupSideCard({
+  teamName,
+  formation,
+  starters,
+  bench,
+  tone,
+}: {
+  teamName: string
+  formation: string
+  starters: LiveLineupPlayer[]
+  bench: LiveLineupPlayer[]
+  tone: 'home' | 'away'
+}) {
+  const borderCls = tone === 'home' ? 'border-emerald-500/30 bg-emerald-500/5' : 'border-sky-500/30 bg-sky-500/5'
+  const headingCls = tone === 'home' ? 'text-emerald-700 dark:text-emerald-300' : 'text-sky-700 dark:text-sky-300'
+  return (
+    <div className={cn('min-w-0 rounded-lg border p-3 space-y-2 text-[11px]', borderCls)}>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <p className={cn('truncate font-semibold text-xs', headingCls)}>{teamName}</p>
+        {formation && (
+          <Badge variant="outline" className="h-5 shrink-0 font-mono text-[10px]">
+            {formation}
+          </Badge>
+        )}
+      </div>
+      {starters.length > 0 ? (
+        <div className="space-y-1">
+          <p className="text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">Starting XI / Lineup</p>
+          <ul className="space-y-0.5">
+            {starters.map((p, i) => (
+              <li key={`${tone}-s-${i}`} className="flex min-w-0 items-center gap-2 tabular-nums">
+                <span className="w-6 shrink-0 font-mono text-[10px] text-muted-foreground">
+                  {p.number ? `#${p.number}` : '·'}
+                </span>
+                <span className="min-w-0 flex-1 truncate font-medium">{p.name}</span>
+                {p.position && (
+                  <span className="shrink-0 rounded bg-background/70 px-1 py-0.5 font-mono text-[9px] text-muted-foreground">
+                    {p.position}
+                  </span>
+                )}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : (
+        <p className="text-muted-foreground">Starters not listed yet.</p>
+      )}
+      {bench.length > 0 && (
+        <div className="border-t border-border/50 pt-2 space-y-1">
+          <p className="text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">Substitutes ({bench.length})</p>
+          <ul className="space-y-0.5">
+            {bench.map((p, i) => (
+              <li key={`${tone}-b-${i}`} className="flex min-w-0 items-center gap-2 text-muted-foreground tabular-nums">
+                <span className="w-6 shrink-0 font-mono text-[10px]">
+                  {p.number ? `#${p.number}` : '·'}
+                </span>
+                <span className="min-w-0 flex-1 truncate">{p.name}</span>
+                {p.position && (
+                  <span className="shrink-0 font-mono text-[9px]">{p.position}</span>
+                )}
+              </li>
+            ))}
+          </ul>
+        </div>
       )}
     </div>
   )
@@ -158,6 +263,9 @@ export function LiveMatchPanel({
     {
       eventId,
       sport: match.sport,
+      home: match.homeTeam,
+      away: match.awayTeam,
+      date: match.date,
       homeScore: liveScore?.homeScore,
       awayScore: liveScore?.awayScore,
       minute: liveScore?.minute || liveScore?.time,
@@ -210,30 +318,51 @@ export function LiveMatchPanel({
   const timelineItems = (data.timeline && data.timeline.length > 0) ? data.timeline : data.events
   const playByPlay = data.playByPlay ?? []
   const commentary = data.commentary ?? []
-  const lineups = data.lineups
-  const hasLineups = Boolean(
+
+  // Merge live lineups (Livesport / ESPN fallback) with pre-match teamNews.lineup fallback
+  let lineups: LiveLineups | null = data.lineups ?? null
+  let hasLineups = Boolean(
     lineups && ((lineups.homeStarters?.length ?? 0) > 0 || (lineups.awayStarters?.length ?? 0) > 0),
   )
+  if (!hasLineups && match.teamNews?.lineup) {
+    const h = (match.teamNews.lineup.home ?? []).map((p) => ({ name: p.name }))
+    const a = (match.teamNews.lineup.away ?? []).map((p) => ({ name: p.name }))
+    if (h.length > 0 || a.length > 0) {
+      lineups = {
+        homeFormation: '',
+        awayFormation: '',
+        homeStarters: h,
+        awayStarters: a,
+        homeBench: [],
+        awayBench: [],
+        source: match.teamNews.source || 'team_news',
+        confirmed: Boolean(match.teamNews.confirmedLineup),
+      }
+      hasLineups = true
+    }
+  }
 
+  const isTeamSport = TEAM_LINEUP_SPORTS.has(String(match.sport || '').toLowerCase())
   const subTabs: Array<{ key: string; label: string }> = [
     { key: 'stats', label: 'Stats' },
     { key: 'timeline', label: `Timeline (${timelineItems.length})` },
   ]
   if (playByPlay.length > 0) subTabs.push({ key: 'pbp', label: `Play-by-Play (${playByPlay.length})` })
-  if (hasLineups) subTabs.push({ key: 'lineups', label: 'Lineups' })
+  if (hasLineups || isTeamSport) subTabs.push({ key: 'lineups', label: 'Lineups' })
   const activeTab = !compact && subTabs.some((t) => t.key === tabOverride) ? (tabOverride as string) : 'stats'
 
-  const shownStats = compact ? data.stats.slice(0, 6) : data.stats.slice(0, 14)
+  const keyStats = pickKeyStats(String(match.sport || ''), data.stats)
+  const shownStats = compact ? data.stats.slice(0, 8) : data.stats.slice(0, 16)
   const shownCompactEvents = data.events.slice(-6)
 
   return (
     <div className={cn(
-      'rounded-xl border p-4 space-y-3',
+      'min-w-0 rounded-xl border p-3 sm:p-4 space-y-3',
       isLive ? 'border-red-500/40 bg-red-500/[0.03]' : 'bg-card',
     )}>
       {/* Header status + score + watch bell */}
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <Badge className={cn('gap-1 text-[10px] font-bold', isLive ? 'bg-red-600 text-white' : 'bg-zinc-600 text-white')}>
             {isLive ? <Radio className="h-3 w-3 animate-pulse" /> : <Activity className="h-3 w-3" />}
             {isLive ? `LIVE · ${data.minute || '—'}${data.minute && /^\d+$/.test(data.minute) ? "'" : ''}` : 'FT'}
@@ -259,7 +388,7 @@ export function LiveMatchPanel({
               toast(added ? `Watching ${match.homeTeam} vs ${match.awayTeam} LIVE` : 'Removed from Live Watch')
             }}
             className={cn(
-              'inline-flex items-center gap-1 rounded-md border px-2 py-1 text-[10px] font-semibold transition-colors',
+              'inline-flex shrink-0 whitespace-nowrap items-center gap-1 rounded-md border px-2 py-1 text-[10px] font-semibold transition-colors',
               isWatched
                 ? 'border-amber-500/50 bg-amber-500/15 text-amber-700 dark:text-amber-300'
                 : 'border-border bg-background text-muted-foreground hover:text-foreground',
@@ -282,16 +411,16 @@ export function LiveMatchPanel({
         </div>
       )}
 
-      {/* Sub-tabs in expanded view */}
+      {/* Sub-tabs in expanded view (single-row scrollable on phones) */}
       {!compact && (
-        <div className="flex flex-wrap gap-1 rounded-lg border bg-muted/30 p-1">
+        <div className="flex flex-nowrap gap-1 overflow-x-auto rounded-lg border bg-muted/30 p-1 scrollbar-none">
           {subTabs.map((t) => (
             <button
               key={t.key}
               type="button"
               onClick={() => setTabOverride(t.key)}
               className={cn(
-                'rounded-md px-2.5 py-1 text-xs font-medium transition-colors',
+                'shrink-0 whitespace-nowrap rounded-md px-3 py-1.5 text-xs font-medium transition-colors',
                 activeTab === t.key
                   ? 'bg-background text-foreground shadow-sm'
                   : 'text-muted-foreground hover:text-foreground',
@@ -306,12 +435,28 @@ export function LiveMatchPanel({
       {/* ── Stats view (also default in compact) ── */}
       {activeTab === 'stats' && (
         <div className="space-y-3">
+          {/* Key stats quick-cards: shots, shots on target, possession, corners */}
+          {keyStats.length > 0 && (
+            <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+              {keyStats.map((st) => (
+                <div key={st.name} className="rounded-lg border bg-background/70 px-2.5 py-2 text-center">
+                  <p className="truncate text-[10px] text-muted-foreground">{st.name}</p>
+                  <p className="mt-0.5 font-mono text-sm font-bold tabular-nums">
+                    <span className="text-emerald-700 dark:text-emerald-300">{st.home || '0'}</span>
+                    <span className="mx-1 text-muted-foreground font-normal">–</span>
+                    <span className="text-sky-700 dark:text-sky-300">{st.away || '0'}</span>
+                  </p>
+                </div>
+              ))}
+            </div>
+          )}
+
           {/* Dynamic Live Win Probability bar */}
           <div className="space-y-2 rounded-lg border bg-background/70 p-3">
             <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
               <span className="font-semibold">Live Win Probability</span>
               <span className={cn('inline-flex items-center gap-1 font-medium', pressureTone)}>
-                <Flame className="h-3 w-3" />
+                <Flame className="h-3 w-3 shrink-0" />
                 {pressureLabel}
               </span>
             </div>
@@ -340,24 +485,25 @@ export function LiveMatchPanel({
             </div>
 
             <div className={cn('grid gap-2 text-[10px] tabular-nums', showDraw ? 'grid-cols-3' : 'grid-cols-2')}>
-              <div>
-                <p className="font-semibold text-emerald-700 dark:text-emerald-300">
-                  {match.homeTeam}: {analysis.liveProbs.home.toFixed(1)}%
+              <div className="min-w-0">
+                <p className="truncate font-semibold text-emerald-700 dark:text-emerald-300">
+                  {match.homeTeam}
                 </p>
+                <p className="font-bold text-emerald-700 dark:text-emerald-300">{analysis.liveProbs.home.toFixed(1)}%</p>
                 <p className="text-muted-foreground">vs pre: {fmtDelta(analysis.delta.home)}</p>
               </div>
               {showDraw && (
-                <div className="text-center">
-                  <p className="font-semibold text-amber-700 dark:text-amber-300">
-                    Draw: {analysis.liveProbs.draw.toFixed(1)}%
-                  </p>
+                <div className="min-w-0 text-center">
+                  <p className="truncate font-semibold text-amber-700 dark:text-amber-300">Draw</p>
+                  <p className="font-bold text-amber-700 dark:text-amber-300">{analysis.liveProbs.draw.toFixed(1)}%</p>
                   <p className="text-muted-foreground">vs pre: {fmtDelta(analysis.delta.draw)}</p>
                 </div>
               )}
-              <div className="text-right">
-                <p className="font-semibold text-sky-700 dark:text-sky-300">
-                  {match.awayTeam}: {analysis.liveProbs.away.toFixed(1)}%
+              <div className="min-w-0 text-right">
+                <p className="truncate font-semibold text-sky-700 dark:text-sky-300">
+                  {match.awayTeam}
                 </p>
+                <p className="font-bold text-sky-700 dark:text-sky-300">{analysis.liveProbs.away.toFixed(1)}%</p>
                 <p className="text-muted-foreground">vs pre: {fmtDelta(analysis.delta.away)}</p>
               </div>
             </div>
@@ -380,12 +526,16 @@ export function LiveMatchPanel({
           )}
 
           {/* Live stats bars */}
-          {shownStats.length > 0 && (
+          {shownStats.length > 0 ? (
             <div className="space-y-2 rounded-lg border bg-background/50 p-3">
               <p className="text-[11px] font-semibold">Match Stats</p>
               {shownStats.map((st) => (
                 <StatComparisonBar key={st.name} stat={st} />
               ))}
+            </div>
+          ) : (
+            <div className="rounded-lg border border-dashed bg-background/40 p-3 text-center text-[11px] text-muted-foreground">
+              Detailed live stats (shots, possession, corners) appear here as soon as the live feed publishes them for this competition.
             </div>
           )}
 
@@ -423,11 +573,11 @@ export function LiveMatchPanel({
           {commentary.length > 0 && (
             <div className="space-y-1.5 rounded-lg border bg-background/50 p-3">
               <p className="text-[11px] font-semibold">Live Commentary</p>
-              <div className="max-h-56 space-y-1.5 overflow-y-auto text-[11px]">
+              <div className="max-h-64 space-y-1.5 overflow-y-auto text-[11px]">
                 {commentary.map((c, i) => (
                   <div key={`${c.minute}-${i}`} className="flex gap-2">
-                    <span className="w-10 shrink-0 font-mono text-[10px] font-semibold text-muted-foreground tabular-nums">{c.minute}</span>
-                    <span className="text-foreground/90">{c.text}</span>
+                    <span className="w-11 shrink-0 font-mono text-[10px] font-semibold text-muted-foreground tabular-nums">{c.minute}</span>
+                    <span className="min-w-0 flex-1 break-words text-foreground/90">{c.text}</span>
                   </div>
                 ))}
               </div>
@@ -438,17 +588,17 @@ export function LiveMatchPanel({
 
       {/* ── Play-by-Play (basketball / volleyball / tennis / handball) ── */}
       {!compact && activeTab === 'pbp' && (
-        <div className="max-h-64 overflow-y-auto rounded-lg border bg-background/50 p-3 space-y-1">
+        <div className="max-h-72 overflow-y-auto rounded-lg border bg-background/50 p-3 space-y-1">
           {playByPlay.slice(-30).reverse().map((p, i) => (
-            <div key={`${p.period}-${p.homeScore}-${p.awayScore}-${i}`} className="flex items-center justify-between text-[11px] tabular-nums">
-              <span className="text-[10px] text-muted-foreground">{p.period}</span>
+            <div key={`${p.period}-${p.homeScore}-${p.awayScore}-${i}`} className="flex items-center justify-between gap-2 text-[11px] tabular-nums">
+              <span className="shrink-0 text-[10px] text-muted-foreground">{p.period}</span>
               <span className={cn(
-                'font-mono font-bold',
+                'shrink-0 font-mono font-bold',
                 p.scoredBy === 'home' ? 'text-emerald-600 dark:text-emerald-400' : 'text-sky-600 dark:text-sky-400',
               )}>
                 {p.homeScore} – {p.awayScore}
               </span>
-              <span className="text-[10px] text-muted-foreground truncate max-w-[140px]">
+              <span className="min-w-0 truncate text-right text-[10px] text-muted-foreground max-w-[140px]">
                 {p.scoredBy === 'home' ? match.homeTeam : match.awayTeam}
               </span>
             </div>
@@ -456,36 +606,40 @@ export function LiveMatchPanel({
         </div>
       )}
 
-      {/* ── Lineups (when published by the league) ── */}
-      {!compact && activeTab === 'lineups' && lineups && (
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-          <div className="rounded-lg border border-emerald-500/30 bg-emerald-500/5 p-3 space-y-1.5 text-[11px]">
-            <p className="font-semibold text-emerald-700 dark:text-emerald-300">
-              {match.homeTeam}{lineups.homeFormation ? ` (${lineups.homeFormation})` : ''}
-            </p>
-            <div className="space-y-0.5">
-              {lineups.homeStarters.map((p, i) => (
-                <p key={`hs-${i}`} className="tabular-nums">
-                  {p.number ? <span className="mr-1.5 font-mono text-muted-foreground">{p.number}</span> : null}
-                  {p.name}
-                </p>
-              ))}
+      {/* ── Lineups (Livesport / ESPN fallback / team news, or clear unpublished note) ── */}
+      {!compact && activeTab === 'lineups' && (
+        hasLineups && lineups ? (
+          <div className="space-y-2.5">
+            <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+              <LineupSideCard
+                teamName={match.homeTeam}
+                formation={lineups.homeFormation}
+                starters={lineups.homeStarters}
+                bench={lineups.homeBench}
+                tone="home"
+              />
+              <LineupSideCard
+                teamName={match.awayTeam}
+                formation={lineups.awayFormation}
+                starters={lineups.awayStarters}
+                bench={lineups.awayBench}
+                tone="away"
+              />
             </div>
-          </div>
-          <div className="rounded-lg border border-sky-500/30 bg-sky-500/5 p-3 space-y-1.5 text-[11px]">
-            <p className="font-semibold text-sky-700 dark:text-sky-300">
-              {match.awayTeam}{lineups.awayFormation ? ` (${lineups.awayFormation})` : ''}
+            <p className="text-[10px] text-muted-foreground">
+              Source: {lineups.source === 'espn' ? 'ESPN Live Rosters' : lineups.source === 'snapshot' ? 'Pre-match Snapshot' : 'Livesport'}
+              {lineups.confirmed ? ' · confirmed lineups' : ''}
             </p>
-            <div className="space-y-0.5">
-              {lineups.awayStarters.map((p, i) => (
-                <p key={`as-${i}`} className="tabular-nums">
-                  {p.number ? <span className="mr-1.5 font-mono text-muted-foreground">{p.number}</span> : null}
-                  {p.name}
-                </p>
-              ))}
-            </div>
           </div>
-        </div>
+        ) : (
+          <div className="flex flex-col items-center justify-center gap-2 rounded-lg border border-dashed bg-background/40 px-4 py-6 text-center">
+            <Users className="h-5 w-5 text-muted-foreground" />
+            <p className="text-xs font-medium">Lineups not published yet for this fixture</p>
+            <p className="max-w-md text-[11px] text-muted-foreground">
+              Confirmed starting XI and benches are typically published 30–60 minutes before kick-off for major leagues. Some lower divisions do not publish live lineups.
+            </p>
+          </div>
+        )
       )}
     </div>
   )

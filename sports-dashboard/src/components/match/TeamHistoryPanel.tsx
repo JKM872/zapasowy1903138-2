@@ -69,17 +69,20 @@ function HistoryBody({ data, compact }: { data: TeamHistory; compact?: boolean }
       </div>
 
       {data.last.length > 0 && (
-        <ul className="divide-y rounded-lg border text-xs" aria-label={`Last results of ${data.team}`}>
+        <ul className="divide-y rounded-lg border text-[11px] sm:text-xs" aria-label={`Last results of ${data.team}`}>
           {data.last.map((g, i) => (
-            <li key={`${g.date}-${i}`} className="flex items-center gap-2 px-2.5 py-1.5">
-              <span className="w-[4.5rem] shrink-0 tabular-nums text-muted-foreground">{g.date}</span>
-              <span className="w-9 shrink-0 text-[10px] uppercase text-muted-foreground">{g.venue === 'home' ? 'Home' : 'Away'}</span>
+            <li key={`${g.date}-${i}`} className="flex min-w-0 items-center gap-1.5 px-2 py-1.5 sm:gap-2 sm:px-2.5">
+              <span className="w-[3.9rem] shrink-0 tabular-nums text-muted-foreground sm:w-[4.5rem]">{g.date}</span>
+              <span className="shrink-0 text-[10px] uppercase text-muted-foreground sm:w-9">
+                <span className="sm:hidden">{g.venue === 'home' ? 'H' : 'A'}</span>
+                <span className="hidden sm:inline">{g.venue === 'home' ? 'Home' : 'Away'}</span>
+              </span>
               <span className="min-w-0 flex-1 truncate">
                 <span className="text-muted-foreground">{g.venue === 'home' ? 'vs' : '@'}</span> {g.opponent}
               </span>
-              <span className="tabular-nums font-medium">{g.score}</span>
+              <span className="shrink-0 tabular-nums font-medium">{g.score}</span>
               <span
-                className={cn('w-5 rounded text-center text-[10px] font-bold', RESULT_CLS[g.result])}
+                className={cn('w-5 shrink-0 rounded text-center text-[10px] font-bold', RESULT_CLS[g.result])}
                 title={g.result === 'W' ? 'Win' : g.result === 'D' ? 'Draw' : 'Loss'}
               >
                 {g.result}
@@ -139,13 +142,14 @@ export function TeamHistoryCard({ name, sport, limit = 10, compact = false }: {
   })
 
   return (
-    <section className="rounded-xl border bg-card p-4" aria-label={`Team history: ${name}`}>
-      <div className="mb-3 flex items-center justify-between gap-2">
-        <span className="flex items-center gap-2 text-sm font-medium">
-          <History className="h-4 w-4 text-sky-500" /> {name}
+    <section className="min-w-0 rounded-xl border bg-card p-3 sm:p-4" aria-label={`Team history: ${name}`}>
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+        <span className="flex min-w-0 items-center gap-2 text-sm font-medium">
+          <History className="h-4 w-4 shrink-0 text-sky-500" />
+          <span className="truncate">{name}</span>
         </span>
         {compact && (
-          <Link href={teamHref(name, sport)} className="text-xs text-primary hover:underline">
+          <Link href={teamHref(name, sport)} className="shrink-0 whitespace-nowrap text-xs text-primary hover:underline">
             Full history
           </Link>
         )}
@@ -189,8 +193,8 @@ export function TeamHistoryPanel({ sport, homeTeam, awayTeam }: {
   awayTeam: string
 }) {
   return (
-    <div className="space-y-3">
-      <div className="grid gap-3 md:grid-cols-2">
+    <div className="min-w-0 space-y-3">
+      <div className="grid min-w-0 gap-3 lg:grid-cols-2">
         <TeamHistoryCard name={homeTeam} sport={sport} limit={6} compact />
         <TeamHistoryCard name={awayTeam} sport={sport} limit={6} compact />
       </div>
