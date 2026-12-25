@@ -3,8 +3,9 @@
 // ============================================================================
 'use client'
 
+import { useState } from 'react'
 import Link from 'next/link'
-import { Bookmark, ChevronRight, Gem, Lock, UserX } from 'lucide-react'
+import { Bookmark, ChevronDown, ChevronRight, Gem, Lock, Shield, Trophy, UserX } from 'lucide-react'
 import { toast } from 'sonner'
 import { Badge } from '@/components/ui/badge'
 import { cn } from '@/lib/utils'
@@ -21,7 +22,12 @@ import { RadialProgress } from '@/components/charts/RadialProgress'
 import { FormTimeline } from '@/components/charts/FormTimeline'
 import type { Match, LiveScore } from '@/lib/types'
 import { OddsMoveBadge, TeamNewsBadge } from './PickSignals'
+import { MatchStandingsPanel } from './MatchStandingsPanel'
 import { useWatchlistStore, watchlistKey } from '@/store/watchlistStore'
+
+const INDIVIDUAL_STANDINGS_SPORTS = new Set([
+  'tennis', 'table_tennis', 'badminton', 'darts', 'snooker', 'mma', 'boxing',
+])
 
 interface Props {
   match: Match
@@ -49,6 +55,14 @@ export function MatchRow({
   onPick,
   selectedOutcomes = [],
 }: Props) {
+  const [tableOpen, setTableOpen] = useState(false)
+  const showTableToggle = !match.locked && !INDIVIDUAL_STANDINGS_SPORTS.has(match.sport)
+  const rawHomeRank = match.picklyEngine?.standings?.home?.rank
+  const rawAwayRank = match.picklyEngine?.standings?.away?.rank
+  const homeRank = typeof rawHomeRank === 'number' && Number.isFinite(rawHomeRank) ? rawHomeRank : null
+  const awayRank = typeof rawAwayRank === 'number' && Number.isFinite(rawAwayRank) ? rawAwayRank : null
+  const isCupMatch = match.competitionCategory === 'cup'
+
   const conf = match.locked
     ? 0
     : (
@@ -176,10 +190,11 @@ export function MatchRow({
        link, and nesting interactive elements is invalid. Clicking anywhere opens
        the details for convenience, while the chevron is a real button so the row
        stays reachable by keyboard. */
+    <div className="border-b border-border/40 last:border-b-0">
     <div
       onClick={() => onSelect?.(match)}
       className={cn(
-        'group cursor-pointer items-stretch border-b border-border/40 transition-colors last:border-b-0',
+        'group cursor-pointer items-stretch transition-colors',
         gridClass,
         'hover:bg-panel-hover',
         isLive && 'bg-red-500/5',
@@ -213,6 +228,7 @@ export function MatchRow({
         {(['home', 'away'] as const).map(side => {
           const name = side === 'home' ? match.homeTeam : match.awayTeam
           const form = side === 'home' ? match.homeForm : match.awayForm
+          const rank = side === 'home' ? homeRank : awayRank
           const score = side === 'home' ? liveScore?.homeScore : liveScore?.awayScore
           const won =
             isFinished &&
@@ -226,17 +242,32 @@ export function MatchRow({
               className="grid grid-cols-[28px_minmax(0,1fr)_auto_auto] items-center gap-2"
             >
               <SideAvatar match={match} side={side} size="sm" />
-              <span
-                className={cn(
-                  'truncate text-[13px] leading-tight',
-                  pick === (side === 'home' ? '1' : '2')
-                    ? 'font-semibold text-foreground'
-                    : 'text-foreground/85',
-                  won && 'font-bold',
+              <div className="flex min-w-0 items-center gap-1.5">
+                <span
+                  className={cn(
+                    'truncate text-[13px] leading-tight',
+                    pick === (side === 'home' ? '1' : '2')
+                      ? 'font-semibold text-foreground'
+                      : 'text-foreground/85',
+                    won && 'font-bold',
+                  )}
+                >
+                  {name}
+                </span>
+                {!match.locked && rank != null && (
+                  <span
+                    className={cn(
+                      'shrink-0 rounded px-1 py-0 font-mono text-[10px] font-semibold tabular-nums',
+                      side === 'home'
+                        ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
+                        : 'bg-sky-500/15 text-sky-700 dark:text-sky-300',
+                    )}
+                    title={`Table position #${rank}`}
+                  >
+                    #{rank}
+                  </span>
                 )}
-              >
-                {name}
-              </span>
+              </div>
               {form && form.length > 0 ? (
                 <FormTimeline
                   form={form}
@@ -323,6 +354,32 @@ export function MatchRow({
             </Badge>
           )}
 
+          {showTableToggle && (
+            <button
+              type="button"
+              onClick={e => { e.stopPropagation(); setTableOpen(v => !v) }}
+              aria-expanded={tableOpen}
+              className={cn(
+                'inline-flex shrink-0 items-center gap-1 rounded border px-1.5 py-0 text-[10px] font-semibold transition-colors',
+                isCupMatch
+                  ? (tableOpen
+                      ? 'border-amber-500 bg-amber-500/20 text-amber-700 dark:text-amber-200'
+                      : 'border-amber-500/35 bg-amber-500/10 text-amber-700 hover:bg-amber-500/20 dark:text-amber-300')
+                  : (tableOpen
+                      ? 'border-emerald-500 bg-emerald-500/20 text-emerald-700 dark:text-emerald-200'
+                      : 'border-emerald-500/35 bg-emerald-500/10 text-emerald-700 hover:bg-emerald-500/20 dark:text-emerald-300'),
+              )}
+            >
+              {isCupMatch ? <Trophy className="h-2.5 w-2.5" /> : <Shield className="h-2.5 w-2.5" />}
+              <span>
+                {homeRank != null && awayRank != null
+                  ? `Table #${homeRank} vs #${awayRank}`
+                  : (isCupMatch ? 'Cup Table' : 'Table')}
+              </span>
+              <ChevronDown className={cn('h-2.5 w-2.5 transition-transform', tableOpen && 'rotate-180')} />
+            </button>
+          )}
+
           {match.locked && (
             <Link
               href="/pricing"
@@ -379,6 +436,15 @@ export function MatchRow({
           <ChevronRight className="h-4 w-4 shrink-0" />
         </button>
       </div>
+    </div>
+    {showTableToggle && tableOpen && (
+      <div
+        onClick={e => e.stopPropagation()}
+        className="border-t border-border/40 bg-muted/15 px-3 py-3 sm:px-4"
+      >
+        <MatchStandingsPanel match={match} enabled={tableOpen} compact />
+      </div>
+    )}
     </div>
   )
 }

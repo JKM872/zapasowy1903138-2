@@ -258,3 +258,77 @@ def test_match_endpoint_knockout_cup_never_mixes_into_league_slot(standings_clie
     assert data['activeCategory'] == 'cup'
     assert data['leagueTable'] is None
     assert data['cupTable'] is None
+
+
+def test_diacritic_team_matching_polish_and_turkish():
+    rows = [
+        {'position': 1, 'team': 'ŁKS Łódź', 'points': 30, 'ppg': 2.0, 'goalDifference': 12},
+        {'position': 2, 'team': 'Beşiktaş', 'points': 28, 'ppg': 1.87, 'goalDifference': 9},
+    ]
+    assert api_server._find_team_standing_row(rows, 'LKS Lodz')['position'] == 1
+    assert api_server._find_team_standing_row(rows, 'Besiktas')['position'] == 2
+
+
+def test_multiday_recent_league_lookup_for_cup_tie(tmp_path, monkeypatch):
+    monkeypatch.setattr(api_server, 'RESULTS_DIR', str(tmp_path))
+    api_server._standings_snapshot_cache.clear()
+    api_server._live_standings_cache.clear()
+    monkeypatch.setattr(api_server, '_fetch_live_standings_cached', lambda eid, stage_id=None: [])
+
+    # League snapshot from 3 days earlier
+    prev_snap = {
+        'date': '2026-12-22',
+        'sport': 'football',
+        'generatedAt': '2026-12-22T10:00:00+00:00',
+        'tables': {
+            'football:ek1': {
+                'tableId': 'football:ek1',
+                'sport': 'football',
+                'category': 'league',
+                'competitionType': 'league',
+                'league': 'Ekstraklasa',
+                'country': 'Poland',
+                'stageId': 'ek1',
+                'sampleEventId': 'e_ek',
+                'rowCount': 2,
+                'rows': [
+                    {'position': 2, 'team': 'ŁKS Łódź', 'played': 18, 'won': 11, 'draw': 4, 'lost': 3, 'goalsFor': 30, 'goalsAgainst': 18, 'goalDifference': 12, 'points': 37, 'ppg': 2.06},
+                    {'position': 5, 'team': 'Legia Warszawa', 'played': 18, 'won': 9, 'draw': 5, 'lost': 4, 'goalsFor': 28, 'goalsAgainst': 20, 'goalDifference': 8, 'points': 32, 'ppg': 1.78},
+                ],
+            },
+        },
+    }
+    (tmp_path / 'standings_2026-12-22_football.json').write_text(json.dumps(prev_snap), encoding='utf-8')
+
+    # Dec 25 match file only has a domestic cup knockout tie (no Dec 25 league snapshot)
+    matches = {
+        'date': '2026-12-25',
+        'sport': 'football',
+        'matches': [
+            {
+                'homeTeam': 'LKS Lodz', 'awayTeam': 'Legia Warszawa',
+                'league': 'Polish Cup', 'country': 'Poland',
+                'matchUrl': 'https://www.livesport.com/pl/mecz/evPC123/',
+                'competitionType': 'domestic_cup',
+            },
+        ],
+    }
+    (tmp_path / 'matches_2026-12-25_football_forebet.json').write_text(json.dumps(matches), encoding='utf-8')
+
+    client = api_server.app.test_client()
+    # Catalog for 2026-12-25 must NOT leak 2026-12-22 league count into catalog
+    cat = client.get('/api/standings/catalog?date=2026-12-25').get_json()
+    assert cat['counts'] == {'leagues': 0, 'cups': 1}
+
+    # Match endpoint finds the domestic league table from 2026-12-22 strictly in leagueTable
+    res = client.get(
+        '/api/standings/match?sport=football&date=2026-12-25&home=LKS%20Lodz&away=Legia%20Warszawa&league=Polish%20Cup&country=Poland&competition_type=domestic_cup&event_id=evPC123'
+    ).get_json()
+    assert res['activeCategory'] == 'cup'
+    assert res['cupTable'] is None
+    assert res['leagueTable'] is not None
+    assert res['leagueTable']['category'] == 'league'
+    assert res['leagueTable']['league'] == 'Ekstraklasa'
+    assert res['leagueTable']['homeRow']['position'] == 2
+    assert res['leagueTable']['awayRow']['position'] == 5
+    assert res['leagueTable']['comparison']['pointsDiff'] == 5

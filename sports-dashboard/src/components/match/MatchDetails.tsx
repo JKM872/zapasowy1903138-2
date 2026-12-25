@@ -325,6 +325,16 @@ export function MatchDetails({ match, open, onOpenChange, liveScore }: Props) {
                 </div>
               )}
 
+              {/* Standings table immediately visible at event (strictly separated League vs Cup) */}
+              {showTableTab && open && (
+                <div className="rounded-xl border bg-card p-4 space-y-3">
+                  <div className="flex items-center gap-2 text-sm font-medium">
+                    <Trophy className="h-4 w-4 text-emerald-500" /> Standings Table
+                  </div>
+                  <MatchStandingsPanel match={match} enabled={open && !match.locked} compact />
+                </div>
+              )}
+
               {/* Fan vote — hidden by default, see SHOW_FAN_VOTE */}
               {SHOW_FAN_VOTE && match.sofascore?.home != null && (
                 <div className="rounded-xl border bg-card p-4 space-y-3">

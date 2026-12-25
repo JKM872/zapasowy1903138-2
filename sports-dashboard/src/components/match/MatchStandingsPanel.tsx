@@ -3,7 +3,7 @@
 // ============================================================================
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
 import { ExternalLink, Loader2, Shield, Trophy } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
@@ -108,12 +108,20 @@ function TableView({
   table,
   homeTeam,
   awayTeam,
+  compact = false,
 }: {
   table: CompetitionTableData
   homeTeam: string
   awayTeam: string
+  compact?: boolean
 }) {
   const isCup = table.category === 'cup'
+  const scrollRef = useRef<HTMLDivElement | null>(null)
+  const highlightRef = useRef<HTMLTableRowElement | null>(null)
+  const canFocus = compact && table.rows.length > 10 && Boolean(table.homeRow || table.awayRow)
+  const [focusOverride, setFocusOverride] = useState<boolean | null>(null)
+  const focusOnly = canFocus ? (focusOverride ?? true) : false
+
   const qs = new URLSearchParams({
     table: table.tableId,
     category: table.category,
@@ -121,6 +129,48 @@ function TableView({
     away: awayTeam,
   })
   if (table.sport) qs.set('sport', table.sport)
+
+  const homeIdx = useMemo(
+    () => table.rows.findIndex((r) => rowsMatch(r, table.homeRow)),
+    [table.rows, table.homeRow],
+  )
+  const awayIdx = useMemo(
+    () => table.rows.findIndex((r) => rowsMatch(r, table.awayRow)),
+    [table.rows, table.awayRow],
+  )
+  const firstMatchIdx = useMemo(() => {
+    const idxs = [homeIdx, awayIdx].filter((i) => i >= 0)
+    return idxs.length > 0 ? Math.min(...idxs) : -1
+  }, [homeIdx, awayIdx])
+
+  const displayRows = useMemo(() => {
+    if (!focusOnly) {
+      return table.rows.map((row, idx) => ({ row, idx, gapBefore: false }))
+    }
+    const keep = new Set<number>([0])
+    for (let i = 0; i < table.rows.length; i++) {
+      if ((homeIdx >= 0 && Math.abs(i - homeIdx) <= 2) || (awayIdx >= 0 && Math.abs(i - awayIdx) <= 2)) {
+        keep.add(i)
+      }
+    }
+    const sorted = Array.from(keep).sort((a, b) => a - b)
+    return sorted.map((idx, pos) => ({
+      row: table.rows[idx],
+      idx,
+      gapBefore: pos > 0 && idx - sorted[pos - 1] > 1,
+    }))
+  }, [focusOnly, table.rows, homeIdx, awayIdx])
+
+  useEffect(() => {
+    if (!compact || focusOnly) return
+    const box = scrollRef.current
+    const target = highlightRef.current
+    if (box && target) {
+      box.scrollTop = Math.max(0, target.offsetTop - 72)
+    }
+  }, [compact, focusOnly, table.tableId, table.homeRow?.team, table.awayRow?.team])
+
+  const colSpan = table.hasDraws ? 10 : 9
 
   return (
     <div className="space-y-3">
@@ -142,11 +192,24 @@ function TableView({
             {[table.country, table.league].filter(Boolean).join(' · ')}
           </span>
         </div>
-        <Button asChild variant="outline" size="sm" className="h-7 gap-1 px-2 text-xs shrink-0">
-          <Link href={`/standings?${qs.toString()}`}>
-            Full tables <ExternalLink className="h-3 w-3" />
-          </Link>
-        </Button>
+        <div className="flex items-center gap-1.5 shrink-0">
+          {canFocus && (
+            <Button
+              type="button"
+              variant="ghost"
+              size="sm"
+              onClick={() => setFocusOverride((prev) => !(prev ?? true))}
+              className="h-7 px-2 text-xs text-muted-foreground hover:text-foreground"
+            >
+              {focusOnly ? `Show all (${table.rows.length})` : 'Focus teams'}
+            </Button>
+          )}
+          <Button asChild variant="outline" size="sm" className="h-7 gap-1 px-2 text-xs shrink-0">
+            <Link href={`/standings?${qs.toString()}`}>
+              Full tables <ExternalLink className="h-3 w-3" />
+            </Link>
+          </Button>
+        </div>
       </div>
 
       {/* Side-by-side comparison */}
@@ -182,12 +245,18 @@ function TableView({
       )}
 
       {/* Full standings table (strictly scoped to this category) */}
-      <div className="overflow-x-auto rounded-lg border">
+      <div
+        ref={scrollRef}
+        className={cn(
+          'overflow-x-auto rounded-lg border',
+          compact && 'max-h-[340px] overflow-y-auto',
+        )}
+      >
         <table className="w-full text-xs">
-          <thead>
+          <thead className={cn(compact && 'sticky top-0 z-10 backdrop-blur-sm')}>
             <tr className={cn(
               'border-b text-muted-foreground',
-              isCup ? 'bg-amber-500/5' : 'bg-emerald-500/5',
+              isCup ? 'bg-amber-500/10' : 'bg-emerald-500/10',
             )}>
               <th className="py-2 pl-2.5 pr-1 text-left w-8">#</th>
               <th className="py-2 px-2 text-left">Team</th>
@@ -202,58 +271,20 @@ function TableView({
             </tr>
           </thead>
           <tbody>
-            {table.rows.map((row, idx) => {
+            {displayRows.map(({ row, idx, gapBefore }) => {
               const isHome = rowsMatch(row, table.homeRow)
               const isAway = rowsMatch(row, table.awayRow)
               return (
-                <tr
+                <FragmentRow
                   key={`${row.teamId ?? row.team}-${row.position ?? idx}`}
-                  className={cn(
-                    'border-b border-border/40 last:border-b-0 transition-colors',
-                    isHome && 'bg-emerald-500/12 border-l-2 border-l-emerald-500 font-semibold',
-                    isAway && !isHome && 'bg-sky-500/12 border-l-2 border-l-sky-500 font-semibold',
-                    !isHome && !isAway && 'hover:bg-muted/30',
-                  )}
-                >
-                  <td className="py-1.5 pl-2.5 pr-1 font-mono text-[11px] text-muted-foreground tabular-nums">
-                    {row.position ?? '—'}
-                  </td>
-                  <td className="py-1.5 px-2">
-                    <div className="flex items-center gap-1.5 min-w-0">
-                      <span className="truncate max-w-[160px]">{row.team}</span>
-                      {isHome && (
-                        <span className="shrink-0 rounded bg-emerald-500/20 px-1 py-0.5 text-[9px] font-bold text-emerald-700 dark:text-emerald-300">
-                          H
-                        </span>
-                      )}
-                      {isAway && (
-                        <span className="shrink-0 rounded bg-sky-500/20 px-1 py-0.5 text-[9px] font-bold text-sky-700 dark:text-sky-300">
-                          A
-                        </span>
-                      )}
-                    </div>
-                  </td>
-                  <td className="py-1.5 px-1.5 text-center tabular-nums">{row.played}</td>
-                  <td className="py-1.5 px-1.5 text-center tabular-nums text-emerald-600 dark:text-emerald-400">{row.won}</td>
-                  {table.hasDraws && (
-                    <td className="py-1.5 px-1.5 text-center tabular-nums text-muted-foreground">{row.draw}</td>
-                  )}
-                  <td className="py-1.5 px-1.5 text-center tabular-nums text-rose-600 dark:text-rose-400">{row.lost}</td>
-                  <td className="py-1.5 px-1.5 text-center tabular-nums hidden sm:table-cell text-muted-foreground">
-                    {row.goalsFor != null && row.goalsAgainst != null ? `${row.goalsFor}:${row.goalsAgainst}` : '—'}
-                  </td>
-                  <td className={cn(
-                    'py-1.5 px-1.5 text-center tabular-nums font-medium',
-                    (row.goalDifference ?? 0) > 0 && 'text-emerald-600 dark:text-emerald-400',
-                    (row.goalDifference ?? 0) < 0 && 'text-rose-600 dark:text-rose-400',
-                  )}>
-                    {fmtSigned(row.goalDifference)}
-                  </td>
-                  <td className="py-1.5 px-1.5 text-center tabular-nums font-bold">{row.points ?? '—'}</td>
-                  <td className="py-1.5 pl-1.5 pr-2.5 text-center tabular-nums hidden sm:table-cell text-muted-foreground">
-                    {row.ppg != null ? row.ppg.toFixed(2) : '—'}
-                  </td>
-                </tr>
+                  gapBefore={gapBefore}
+                  colSpan={colSpan}
+                  rowRef={idx === firstMatchIdx ? highlightRef : undefined}
+                  row={row}
+                  hasDraws={table.hasDraws}
+                  isHome={isHome}
+                  isAway={isAway}
+                />
               )
             })}
           </tbody>
@@ -263,7 +294,95 @@ function TableView({
   )
 }
 
-export function MatchStandingsPanel({ match, enabled }: { match: Match; enabled: boolean }) {
+function FragmentRow({
+  gapBefore,
+  colSpan,
+  rowRef,
+  row,
+  hasDraws,
+  isHome,
+  isAway,
+}: {
+  gapBefore: boolean
+  colSpan: number
+  rowRef?: React.Ref<HTMLTableRowElement>
+  row: CompetitionStandingRow
+  hasDraws: boolean
+  isHome: boolean
+  isAway: boolean
+}) {
+  return (
+    <>
+      {gapBefore && (
+        <tr className="border-b border-border/30 bg-muted/20">
+          <td colSpan={colSpan} className="py-0.5 text-center text-[10px] tracking-[0.25em] text-muted-foreground">
+            ···
+          </td>
+        </tr>
+      )}
+      <tr
+        ref={rowRef}
+        className={cn(
+          'border-b border-border/40 last:border-b-0 transition-colors',
+          isHome && 'bg-emerald-500/15 border-l-[3px] border-l-emerald-500 font-semibold',
+          isAway && !isHome && 'bg-sky-500/15 border-l-[3px] border-l-sky-500 font-semibold',
+          !isHome && !isAway && 'hover:bg-muted/30',
+        )}
+      >
+        <td className="py-1.5 pl-2.5 pr-1 font-mono text-[11px] text-muted-foreground tabular-nums">
+          {row.position ?? '—'}
+        </td>
+        <td className="py-1.5 px-2">
+          <div className="flex items-center gap-1.5 min-w-0">
+            <span className="truncate max-w-[160px]">{row.team}</span>
+            {isHome && (
+              <span className="shrink-0 rounded bg-emerald-500/20 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wide text-emerald-700 dark:text-emerald-300">
+                <span className="hidden sm:inline">HOME</span>
+                <span className="sm:hidden">H</span>
+              </span>
+            )}
+            {isAway && (
+              <span className="shrink-0 rounded bg-sky-500/20 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wide text-sky-700 dark:text-sky-300">
+                <span className="hidden sm:inline">AWAY</span>
+                <span className="sm:hidden">A</span>
+              </span>
+            )}
+          </div>
+        </td>
+        <td className="py-1.5 px-1.5 text-center tabular-nums">{row.played}</td>
+        <td className="py-1.5 px-1.5 text-center tabular-nums text-emerald-600 dark:text-emerald-400">{row.won}</td>
+        {hasDraws && (
+          <td className="py-1.5 px-1.5 text-center tabular-nums text-muted-foreground">{row.draw}</td>
+        )}
+        <td className="py-1.5 px-1.5 text-center tabular-nums text-rose-600 dark:text-rose-400">{row.lost}</td>
+        <td className="py-1.5 px-1.5 text-center tabular-nums hidden sm:table-cell text-muted-foreground">
+          {row.goalsFor != null && row.goalsAgainst != null ? `${row.goalsFor}:${row.goalsAgainst}` : '—'}
+        </td>
+        <td className={cn(
+          'py-1.5 px-1.5 text-center tabular-nums font-medium',
+          (row.goalDifference ?? 0) > 0 && 'text-emerald-600 dark:text-emerald-400',
+          (row.goalDifference ?? 0) < 0 && 'text-rose-600 dark:text-rose-400',
+        )}>
+          {fmtSigned(row.goalDifference)}
+        </td>
+        <td className="py-1.5 px-1.5 text-center tabular-nums font-bold">{row.points ?? '—'}</td>
+        <td className="py-1.5 pl-1.5 pr-2.5 text-center tabular-nums hidden sm:table-cell text-muted-foreground">
+          {row.ppg != null ? row.ppg.toFixed(2) : '—'}
+        </td>
+      </tr>
+    </>
+  )
+}
+
+export function MatchStandingsPanel({
+  match,
+  enabled,
+  compact = false,
+}: {
+  match: Match
+  enabled: boolean
+  compact?: boolean
+}) {
   const { data, isLoading, isError } = useMatchStandings(
     {
       sport: match.sport,
@@ -364,7 +483,7 @@ export function MatchStandingsPanel({ match, enabled }: { match: Match; enabled:
       )}
 
       {activeTable && (
-        <TableView table={activeTable} homeTeam={match.homeTeam} awayTeam={match.awayTeam} />
+        <TableView table={activeTable} homeTeam={match.homeTeam} awayTeam={match.awayTeam} compact={compact} />
       )}
     </div>
   )

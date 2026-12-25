@@ -2930,7 +2930,10 @@ def _resolve_competition_meta(sport: str, league: str, country: str, comp_type: 
 
 
 def _normalize_team_name(name: str) -> str:
-    return _re.sub(r'[^a-z0-9]+', ' ', str(name or '').strip().lower()).strip()
+    import unicodedata
+    s = str(name or '').replace('ł', 'l').replace('Ł', 'L')
+    s = ''.join(ch for ch in unicodedata.normalize('NFKD', s) if not unicodedata.combining(ch))
+    return _re.sub(r'[^a-z0-9]+', ' ', s.strip().lower()).strip()
 
 
 def _team_overlap(a: str, b: str) -> float:
@@ -3029,19 +3032,17 @@ def _load_standings_snapshots(date_str: str | None = None) -> dict:
     else:
         target_date = date_str or ''
 
-    tables_by_id: dict[str, dict] = {}
-    seen_comp_keys: set[tuple[str, str, str, str]] = set()
-
-    for path in sorted(snap_by_date.get(target_date, [])):
+    def _parse_snapshot_entries(path: str, snap_date: str) -> list[dict]:
+        out: list[dict] = []
         try:
             with open(path, encoding='utf-8') as fh:
                 payload = json.load(fh)
         except Exception as e:
             logger.warning('standings snapshot read failed (%s): %s', path, e)
-            continue
+            return out
         raw_tables = payload.get('tables') if isinstance(payload, dict) else None
         if not isinstance(raw_tables, dict):
-            continue
+            return out
         for tid, raw in raw_tables.items():
             if not isinstance(raw, dict):
                 continue
@@ -3056,7 +3057,7 @@ def _load_standings_snapshots(date_str: str | None = None) -> dict:
             if cat not in ('league', 'cup'):
                 continue
             rows = raw.get('rows') if isinstance(raw.get('rows'), list) else []
-            entry = {
+            out.append({
                 'tableId': str(raw.get('tableId') or tid),
                 'sport': sport,
                 'category': cat,
@@ -3068,10 +3069,28 @@ def _load_standings_snapshots(date_str: str | None = None) -> dict:
                 'rowCount': int(raw.get('rowCount') or len(rows)),
                 'hasSnapshot': len(rows) > 0,
                 'rows': rows,
+                'snapshotDate': snap_date,
                 'updatedAt': raw.get('updatedAt') or payload.get('generatedAt') or '',
-            }
+            })
+        return out
+
+    tables_by_id: dict[str, dict] = {}
+    seen_comp_keys: set[tuple[str, str, str, str]] = set()
+
+    for path in sorted(snap_by_date.get(target_date, [])):
+        for entry in _parse_snapshot_entries(path, target_date):
             tables_by_id[entry['tableId']] = entry
-            seen_comp_keys.add((sport, cat, country.lower(), league.lower()))
+            seen_comp_keys.add((entry['sport'], entry['category'], entry['country'].lower(), entry['league'].lower()))
+
+    recent_dates = sorted(
+        d for d in snap_by_date.keys() if (not target_date or d <= target_date)
+    )[-14:]
+    recent_by_id: dict[str, dict] = {}
+    for d in recent_dates:
+        for path in sorted(snap_by_date.get(d, [])):
+            for entry in _parse_snapshot_entries(path, d):
+                if entry['hasSnapshot']:
+                    recent_by_id[entry['tableId']] = entry
 
     for sport_hint, path in sorted(match_by_date.get(target_date, [])):
         if sport_hint in _STANDINGS_INDIVIDUAL_SPORTS:
@@ -3130,11 +3149,23 @@ def _load_standings_snapshots(date_str: str | None = None) -> dict:
         (t for t in tables_by_id.values() if t['category'] == 'cup'),
         key=lambda t: (t['sport'], 0 if t['hasSnapshot'] else 1, t['country'].lower(), t['league'].lower()),
     )
+    recent_leagues = sorted(
+        (t for t in recent_by_id.values() if t['category'] == 'league'),
+        key=lambda t: (t.get('snapshotDate') or '', t.get('updatedAt') or ''),
+        reverse=True,
+    )
+    recent_cups = sorted(
+        (t for t in recent_by_id.values() if t['category'] == 'cup'),
+        key=lambda t: (t.get('snapshotDate') or '', t.get('updatedAt') or ''),
+        reverse=True,
+    )
     data = {
         'date': target_date,
         'tables': tables_by_id,
         'leagues': leagues,
         'cups': cups,
+        'recentLeagues': recent_leagues,
+        'recentCups': recent_cups,
     }
     _standings_snapshot_cache[cache_key] = {'data': data, 'ts': now}
     return data
@@ -3293,18 +3324,24 @@ def get_match_standings():
     # Cross-reference domestic league table (and cup table) by both team names without mixing categories
     if home and away:
         if league_entry is None:
-            for ent in data['leagues']:
-                if ent['sport'] != sport or not ent.get('rows'):
-                    continue
-                if _find_team_standing_row(ent['rows'], home) and _find_team_standing_row(ent['rows'], away):
-                    league_entry = ent
+            for pool in (data['leagues'], data.get('recentLeagues', [])):
+                for ent in pool:
+                    if ent['sport'] != sport or ent.get('category') != 'league' or not ent.get('rows'):
+                        continue
+                    if _find_team_standing_row(ent['rows'], home) and _find_team_standing_row(ent['rows'], away):
+                        league_entry = ent
+                        break
+                if league_entry is not None:
                     break
         if cup_entry is None:
-            for ent in data['cups']:
-                if ent['sport'] != sport or not ent.get('rows'):
-                    continue
-                if _find_team_standing_row(ent['rows'], home) and _find_team_standing_row(ent['rows'], away):
-                    cup_entry = ent
+            for pool in (data['cups'], data.get('recentCups', [])):
+                for ent in pool:
+                    if ent['sport'] != sport or ent.get('category') != 'cup' or not ent.get('rows'):
+                        continue
+                    if _find_team_standing_row(ent['rows'], home) and _find_team_standing_row(ent['rows'], away):
+                        cup_entry = ent
+                        break
+                if cup_entry is not None:
                     break
 
     def _materialize(ent: dict | None, expected_cat: str) -> dict | None:

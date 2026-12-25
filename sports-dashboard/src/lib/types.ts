@@ -186,7 +186,13 @@ export interface Match {
   competitionType?: string | null
   competitionCategory?: 'league' | 'cup' | 'friendly' | 'unknown' | string | null
   standingsTableId?: string | null
-  picklyEngine?: Record<string, unknown> | null
+  picklyEngine?: {
+    standings?: {
+      home?: PicklyStandingSummary | null
+      away?: PicklyStandingSummary | null
+    } | null
+    [key: string]: unknown
+  } | null
   qualifies: boolean
   forebet: ForebetData | null
   sofascore: SofascoreData | null
@@ -384,6 +390,17 @@ export interface TeamNews {
 // ---------------------------------------------------------------------------
 // Separate League & Cup Standings Tables (Livesport snapshots + live fallback)
 // ---------------------------------------------------------------------------
+
+export interface PicklyStandingSummary {
+  rank?: number | null
+  played?: number
+  wins?: number
+  draws?: number
+  losses?: number
+  points?: number | null
+  ppg?: number | null
+  total_teams?: number | null
+}
 
 export interface CompetitionStandingRow {
   position: number | null
