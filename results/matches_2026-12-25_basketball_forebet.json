@@ -48746,7 +48746,9 @@
         "skip_reason": null
       },
       "sidesReversed": false,
-      "oddsOrientationUnknown": false
+      "oddsOrientationUnknown": false,
+      "homeLeagueTableId": "basketball:turkey:kbsl-women",
+      "awayLeagueTableId": "basketball:turkey:kbsl-women"
     },
     {
       "homeTeam": "Boston Celtics",
@@ -50097,9 +50099,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 13051,
-        "homeProb": 70,
-        "awayProb": 30,
+        "votes": 20909,
+        "homeProb": 71,
+        "awayProb": 29,
         "url": "https://www.sofascore.com/basketball/match/16814879",
         "orientation": "direct",
         "unavailable": false,
@@ -51564,9 +51566,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 13569,
-        "homeProb": 70,
-        "awayProb": 30,
+        "votes": 20695,
+        "homeProb": 67,
+        "awayProb": 33,
         "url": "https://www.sofascore.com/basketball/match/16814880",
         "orientation": "direct",
         "unavailable": false,
@@ -51586,13 +51588,20 @@
         }
       },
       "ai": {
-        "prediction": null,
-        "confidence": null,
-        "recommendation": null,
-        "reasoning": null,
-        "provider": null
+        "prediction": "The Los Angeles Lakers will defeat the Philadelphia 76ers, driven by a superior home record and strong recent momentum. The analytical models and bookmakers both favor the Lakers to protect their home court.",
+        "confidence": 64,
+        "recommendation": "MEDIUM",
+        "reasoning": "The Los Angeles Lakers hold a strong home record of 25-10 this season, compared to the Philadelphia 76ers' 20-14 away mark, highlighting a distinct venue advantage. Although the 76ers hold a 6-4 edge in the last 10 head-to-head meetings, the Lakers enter with better recent form overall (7-3 in their last 10) while Philadelphia has struggled (3-7 in their last 10). Bookmakers price the Lakers at 1.893 (implied probability ~52.8%), while the PicklyPro gaussian_margin model projects a 57.0% home win probability with fair odds at 1.75, revealing clear value on the home side. The risk assessment points to a modest overall risk profile due to Philadelphia's historical success in this matchup, but current trajectories strongly favor Los Angeles.",
+        "provider": "gemini:gemini-3.5-flash-lite"
       },
-      "aiDecision": null,
+      "aiDecision": {
+        "source": "gemini-decision-1",
+        "approveProb": 0.831,
+        "action": "PUBLISH_STRONG",
+        "trapRisk": "medium",
+        "editorialScore": 0.78,
+        "confidence": 0.631
+      },
       "injuries": {
         "home": [
           {
