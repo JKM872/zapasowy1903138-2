@@ -1580,6 +1580,7 @@ def run_sport(
                     exclude_keys=None if resend else already,
                     sent_keys_out=sent_keys,
                     forebet_layout=True,
+                    standings_tables=standings_tables,
                 )
                 if ok:
                     ledger[code] = sorted(already | set(sent_keys))

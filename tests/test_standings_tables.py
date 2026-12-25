@@ -332,3 +332,147 @@ def test_multiday_recent_league_lookup_for_cup_tie(tmp_path, monkeypatch):
     assert res['leagueTable']['homeRow']['position'] == 2
     assert res['leagueTable']['awayRow']['position'] == 5
     assert res['leagueTable']['comparison']['pointsDiff'] == 5
+
+
+# ---------------------------------------------------------------------------
+# Email HTML standings tables tests
+# ---------------------------------------------------------------------------
+
+def _make_big_league_rows(n: int = 12):
+    rows = []
+    for i in range(1, n + 1):
+        name = 'ŁKS Łódź' if i == 6 else ('Beşiktaş' if i == 10 else f'Club {i}')
+        rows.append({
+            'position': i, 'team': name, 'played': 15,
+            'won': max(0, 15 - i), 'draw': 1, 'lost': min(14, i - 1),
+            'goalsFor': 30 - i, 'goalsAgainst': 10 + i,
+            'goalDifference': 20 - 2 * i, 'points': 45 - 3 * i, 'ppg': round((45 - 3 * i) / 15, 2),
+        })
+    return rows
+
+
+def test_email_focused_league_table_highlighting_and_no_form_emojis():
+    import email_notifier as en
+
+    extra = {
+        'football:big1': {
+            'tableId': 'football:big1', 'sport': 'football', 'category': 'league',
+            'competitionType': 'league', 'league': 'Super League', 'country': 'Europe',
+            'rows': _make_big_league_rows(12),
+        },
+    }
+    idx = en._load_email_standings_index('2026-12-25', extra_tables=extra, results_dir='__nonexistent__')
+    match = {
+        'sport': 'football', 'home_team': 'LKS Lodz', 'away_team': 'Besiktas',
+        'league': 'Super League', 'country': 'Europe',
+        'competition_type': 'league', 'competition_category': 'league',
+        'standings_table_id': 'football:big1',
+    }
+    html = en._render_match_standings_html(match, idx)
+    assert 'Tabela ligowa' in html
+    assert 'Club 1' in html          # leader kept
+    assert 'Club 5' in html and 'Club 7' in html   # +/-1 around #6
+    assert 'Club 9' in html and 'Club 11' in html  # +/-1 around #10
+    assert 'Club 3' not in html       # skipped middle row
+    assert '···' in html              # divider shown
+    assert 'DOM' in html and 'GOŚĆ' in html
+    assert 'ŁKS Łódź' in html and 'Beşiktaş' in html
+    assert 'https://picklypro.com/standings?' in html
+    assert 'category=league' in html
+    assert '🟢' not in html and '🔴' not in html and '🟡' not in html
+
+
+def test_email_cup_and_league_stay_strictly_separate():
+    import email_notifier as en
+
+    extra = {
+        'football:pl1': {
+            'tableId': 'football:pl1', 'sport': 'football', 'category': 'league',
+            'competitionType': 'league', 'league': 'Premier League', 'country': 'England',
+            'rows': lfc.standings_rows_sorted(lfc.parse_standings_feed(SAMPLE_LEAGUE_FEED)),
+        },
+        'football:cl1': {
+            'tableId': 'football:cl1', 'sport': 'football', 'category': 'cup',
+            'competitionType': 'international_cup', 'league': 'Champions League', 'country': 'Europe',
+            'rows': lfc.standings_rows_sorted(lfc.parse_standings_feed(SAMPLE_CUP_FEED)),
+        },
+    }
+    match = {
+        'sport': 'football', 'home_team': 'Arsenal', 'away_team': 'Chelsea',
+        'league': 'Champions League', 'country': 'Europe',
+        'competition_type': 'international_cup', 'competition_category': 'cup',
+        'standings_table_id': 'football:cl1',
+        'match_date': '2026-12-25', 'match_time': '21:00',
+        'home_odds': 2.0, 'away_odds': 3.5, 'qualifies': True,
+    }
+    html = en.create_html_email([match], '2026-12-25', cards_only=True, standings_tables=extra)
+    assert 'Tabela pucharowa (puchar międzynarodowy)' in html
+    assert 'Tabela ligowa' in html
+    assert html.index('Tabela pucharowa') < html.index('Tabela ligowa')
+    assert 'category=cup' in html and 'category=league' in html
+
+
+def test_email_knockout_cup_notice_and_recent_league_fallback(tmp_path):
+    import email_notifier as en
+
+    (tmp_path / 'standings_2026-12-22_football.json').write_text(json.dumps({
+        'date': '2026-12-22', 'sport': 'football',
+        'tables': {
+            'football:pl1': {
+                'tableId': 'football:pl1', 'sport': 'football', 'category': 'league',
+                'competitionType': 'league', 'league': 'Premier League', 'country': 'England',
+                'rows': lfc.standings_rows_sorted(lfc.parse_standings_feed(SAMPLE_LEAGUE_FEED)),
+            },
+        },
+    }), encoding='utf-8')
+    idx = en._load_email_standings_index('2026-12-25', results_dir=str(tmp_path))
+    match = {
+        'sport': 'football', 'home_team': 'Arsenal', 'away_team': 'Chelsea',
+        'league': 'FA Cup', 'country': 'England',
+        'competition_type': 'domestic_cup', 'competition_category': 'cup',
+    }
+    html = en._render_match_standings_html(match, idx)
+    assert 'faza pucharowa bez tabeli grupowej' in html
+    assert 'Tabela ligowa' in html
+    assert 'DOM' in html and 'GOŚĆ' in html
+
+
+def test_email_partial_fallback_from_pickly_engine_json_string():
+    import email_notifier as en
+
+    idx = en._load_email_standings_index('2026-12-25', results_dir='__nonexistent__')
+    match = {
+        'sport': 'basketball', 'home_team': 'KCC Egis', 'away_team': 'Wonju DB',
+        'league': 'KBL', 'country': 'South Korea',
+        'competition_type': 'league', 'competition_category': 'league',
+        'pickly_engine': json.dumps({
+            'standings': {
+                'home': {'rank': 8, 'name': 'KCC Egis', 'played': 24, 'wins': 10, 'losses': 14, 'gf': 2073, 'ga': 2136, 'points': None, 'ppg': 1.42},
+                'away': {'rank': 6, 'name': 'Wonju DB', 'played': 22, 'wins': 11, 'losses': 11, 'gf': 1895, 'ga': 1882, 'points': None, 'ppg': 1.50},
+            },
+        }),
+    }
+    html = en._render_match_standings_html(match, idx)
+    assert 'Tabela ligowa' in html
+    assert '(wyciąg)' in html
+    assert 'KCC Egis' in html and 'Wonju DB' in html
+    assert 'DOM' in html and 'GOŚĆ' in html
+    assert '>R<' not in html   # basketball has no draws column
+
+
+def test_email_skips_individual_sports_and_friendlies():
+    import email_notifier as en
+
+    extra = {
+        'football:pl1': {
+            'tableId': 'football:pl1', 'sport': 'football', 'category': 'league',
+            'competitionType': 'league', 'league': 'Premier League', 'country': 'England',
+            'rows': lfc.standings_rows_sorted(lfc.parse_standings_feed(SAMPLE_LEAGUE_FEED)),
+        },
+    }
+    idx = en._load_email_standings_index('2026-12-25', extra_tables=extra, results_dir='__nonexistent__')
+    assert en._render_match_standings_html({'sport': 'tennis', 'home_team': 'Sinner', 'away_team': 'Alcaraz'}, idx) == ''
+    assert en._render_match_standings_html({
+        'sport': 'football', 'home_team': 'Arsenal', 'away_team': 'Chelsea',
+        'league': 'Club Friendly', 'competition_type': 'friendly', 'competition_category': 'friendly',
+    }, idx) == ''

@@ -1003,10 +1003,478 @@ def _availability_html(match, day, home, away, focus_team=None) -> str:
     return out
 
 
+# ============================================================================
+# TABELE LIGOWE I PUCHAROWE W KARCIE MECZU (tylko z dysku / pamięci — 0 sieci)
+# ============================================================================
+
+_EMAIL_INDIVIDUAL_SPORTS = frozenset((
+    'tennis', 'table_tennis', 'badminton', 'darts', 'snooker', 'mma', 'boxing',
+))
+_EMAIL_CUP_TYPES = frozenset((
+    'international_cup', 'domestic_cup', 'local_cup', 'national_official',
+))
+_EMAIL_DRAW_SPORTS = frozenset((
+    'football', 'hockey', 'handball', 'rugby', 'water_polo', 'futsal', 'floorball',
+))
+_EMAIL_CUP_SUBLABELS = {
+    'international_cup': 'puchar międzynarodowy',
+    'domestic_cup': 'puchar krajowy',
+    'local_cup': 'puchar lokalny',
+    'national_official': 'turniej reprezentacji',
+}
+EMAIL_STANDINGS_FULL_MAX_ROWS = 8
+
+
+def _norm_email_team(name: Any) -> str:
+    import unicodedata
+    s = str(name or '').replace('ł', 'l').replace('Ł', 'L')
+    s = ''.join(ch for ch in unicodedata.normalize('NFKD', s) if not unicodedata.combining(ch))
+    return re.sub(r'[^a-z0-9]+', ' ', s.strip().lower()).strip()
+
+
+def _find_email_standing_idx(rows: List[Dict[str, Any]], team_name: Any) -> int:
+    target = _norm_email_team(team_name)
+    if not rows or not target:
+        return -1
+    for i, row in enumerate(rows):
+        if isinstance(row, dict) and _norm_email_team(row.get('team')) == target:
+            return i
+    target_toks = set(target.split())
+    best_idx, best_score = -1, 0.0
+    for i, row in enumerate(rows):
+        if not isinstance(row, dict):
+            continue
+        rtoks = set(_norm_email_team(row.get('team')).split())
+        if not target_toks or not rtoks:
+            continue
+        inter = len(target_toks & rtoks)
+        if inter == 0:
+            continue
+        sc = inter / min(len(target_toks), len(rtoks))
+        if sc > best_score:
+            best_idx, best_score = i, sc
+    return best_idx if best_score >= 0.6 else -1
+
+
+def _parse_pickly_engine_dict(val: Any) -> Dict[str, Any]:
+    if isinstance(val, dict):
+        return val
+    if is_nan_or_none(val) or not isinstance(val, str):
+        return {}
+    s = val.strip()
+    if not s or s.lower() in ('nan', 'none', '{}'):
+        return {}
+    try:
+        parsed = json.loads(s)
+        if isinstance(parsed, dict):
+            return parsed
+    except (ValueError, TypeError):
+        pass
+    try:
+        import ast
+        parsed = ast.literal_eval(s)
+        if isinstance(parsed, dict):
+            return parsed
+    except (ValueError, SyntaxError):
+        pass
+    return {}
+
+
+def _resolve_email_comp_meta(match: Dict[str, Any]) -> Tuple[str, str]:
+    sport = str(safe_value(match.get('sport'), 'football')).strip().lower()
+    league = str(safe_value(match.get('league'), '')).strip()
+    country = str(safe_value(match.get('country'), '')).strip()
+    ct = str(safe_value(match.get('competition_type') or match.get('competitionType'), '')).strip().lower()
+    cat = str(safe_value(match.get('competition_category') or match.get('competitionCategory'), '')).strip().lower()
+    if not ct:
+        try:
+            from competition_classifier import classify_competition
+            ct = str(classify_competition(league, country, sport=sport) or '').strip().lower()
+        except Exception:
+            ct = ''
+    if cat in ('league', 'cup', 'friendly'):
+        return ct, cat
+    if ct == 'league':
+        return ct, 'league'
+    if ct in _EMAIL_CUP_TYPES:
+        return ct, 'cup'
+    if ct == 'friendly':
+        return ct, 'friendly'
+    return ct, 'unknown'
+
+
+def _load_email_standings_index(
+    date_str: str,
+    extra_tables: Optional[Dict[str, Any]] = None,
+    results_dir: Optional[str] = None,
+) -> Dict[str, Any]:
+    rdir = results_dir or os.path.join(os.path.dirname(os.path.abspath(__file__)), 'results')
+    snap_pat = re.compile(r'^standings_(\d{4}-\d{2}-\d{2})_([a-z_]+)\.json$')
+    by_date: Dict[str, List[str]] = {}
+    if os.path.isdir(rdir):
+        for fname in os.listdir(rdir):
+            m = snap_pat.match(fname)
+            if m:
+                d = m.group(1)
+                if not date_str or d <= date_str:
+                    by_date.setdefault(d, []).append(os.path.join(rdir, fname))
+
+    by_id: Dict[str, Dict[str, Any]] = {}
+
+    def _ingest_tables(raw_tables: Any, snap_date: str) -> None:
+        if not isinstance(raw_tables, dict):
+            return
+        for tid, raw in raw_tables.items():
+            if not isinstance(raw, dict):
+                continue
+            sport = str(raw.get('sport') or 'football').strip().lower()
+            if sport in _EMAIL_INDIVIDUAL_SPORTS:
+                continue
+            cat = str(raw.get('category') or '').strip().lower()
+            ct = str(raw.get('competitionType') or '').strip().lower()
+            if cat not in ('league', 'cup'):
+                if ct == 'league':
+                    cat = 'league'
+                elif ct in _EMAIL_CUP_TYPES:
+                    cat = 'cup'
+                else:
+                    continue
+            rows = raw.get('rows')
+            if not isinstance(rows, list) or not rows:
+                continue
+            entry_id = str(raw.get('tableId') or tid)
+            by_id[entry_id] = {
+                'tableId': entry_id,
+                'sport': sport,
+                'category': cat,
+                'competitionType': ct or ('league' if cat == 'league' else 'domestic_cup'),
+                'league': str(raw.get('league') or '').strip(),
+                'country': str(raw.get('country') or '').strip(),
+                'rows': rows,
+                'snapshotDate': snap_date,
+                'updatedAt': str(raw.get('updatedAt') or ''),
+            }
+
+    for d in sorted(by_date.keys())[-14:]:
+        for path in sorted(by_date[d]):
+            try:
+                with open(path, encoding='utf-8') as fh:
+                    payload = json.load(fh)
+            except (OSError, ValueError):
+                continue
+            if isinstance(payload, dict):
+                _ingest_tables(payload.get('tables'), d)
+
+    if isinstance(extra_tables, dict) and extra_tables:
+        _ingest_tables(extra_tables, date_str or '')
+
+    leagues = sorted(
+        (t for t in by_id.values() if t['category'] == 'league'),
+        key=lambda t: (t.get('snapshotDate') or '', t.get('updatedAt') or ''),
+        reverse=True,
+    )
+    cups = sorted(
+        (t for t in by_id.values() if t['category'] == 'cup'),
+        key=lambda t: (t.get('snapshotDate') or '', t.get('updatedAt') or ''),
+        reverse=True,
+    )
+    return {'by_id': by_id, 'leagues': leagues, 'cups': cups}
+
+
+def _partial_standing_row(raw: Any, team_name: str, team_id_fallback: Optional[str] = None) -> Optional[Dict[str, Any]]:
+    if not isinstance(raw, dict):
+        return None
+    rank = raw.get('rank')
+    if rank is None:
+        return None
+    try:
+        pos = int(rank)
+    except (TypeError, ValueError):
+        return None
+    gf, ga = raw.get('gf'), raw.get('ga')
+    gd = (gf - ga) if (isinstance(gf, (int, float)) and isinstance(ga, (int, float))) else None
+    return {
+        'position': pos,
+        'team': str(raw.get('name') or team_name or '').strip(),
+        'teamId': raw.get('team_id') or team_id_fallback,
+        'played': int(raw.get('played') or 0),
+        'won': int(raw.get('wins') or 0),
+        'draw': int(raw.get('draws') or 0),
+        'lost': int(raw.get('losses') or 0),
+        'goalsFor': gf,
+        'goalsAgainst': ga,
+        'goalDifference': gd,
+        'points': raw.get('points'),
+        'ppg': raw.get('ppg'),
+    }
+
+
+def _resolve_match_email_tables(
+    match: Dict[str, Any],
+    index: Dict[str, Any],
+) -> Tuple[Optional[Dict[str, Any]], Optional[Dict[str, Any]], str, str]:
+    sport = str(safe_value(match.get('sport'), 'football')).strip().lower()
+    league = str(safe_value(match.get('league'), '')).strip()
+    country = str(safe_value(match.get('country'), '')).strip()
+    home = str(safe_value(match.get('home_team'), '')).strip()
+    away = str(safe_value(match.get('away_team'), '')).strip()
+    comp_type, req_cat = _resolve_email_comp_meta(match)
+
+    league_tbl: Optional[Dict[str, Any]] = None
+    cup_tbl: Optional[Dict[str, Any]] = None
+
+    def _assign(ent: Optional[Dict[str, Any]]) -> None:
+        nonlocal league_tbl, cup_tbl
+        if not ent or ent.get('sport') != sport:
+            return
+        if ent.get('category') == 'league' and league_tbl is None:
+            league_tbl = ent
+        elif ent.get('category') == 'cup' and cup_tbl is None:
+            cup_tbl = ent
+
+    tid = str(safe_value(match.get('standings_table_id') or match.get('standingsTableId'), '')).strip()
+    if tid and tid in index.get('by_id', {}):
+        _assign(index['by_id'][tid])
+
+    league_low, country_low = league.lower(), country.lower()
+    if league_low:
+        for ent in index.get('leagues', []):
+            if ent['sport'] == sport and ent['league'].lower() == league_low and (not country_low or ent['country'].lower() == country_low):
+                _assign(ent)
+                break
+        for ent in index.get('cups', []):
+            if ent['sport'] == sport and ent['league'].lower() == league_low and (not country_low or ent['country'].lower() == country_low):
+                _assign(ent)
+                break
+
+    if home and away:
+        if league_tbl is None:
+            for ent in index.get('leagues', []):
+                if ent['sport'] != sport or ent.get('category') != 'league':
+                    continue
+                if _find_email_standing_idx(ent['rows'], home) >= 0 and _find_email_standing_idx(ent['rows'], away) >= 0:
+                    league_tbl = ent
+                    break
+        if cup_tbl is None:
+            for ent in index.get('cups', []):
+                if ent['sport'] != sport or ent.get('category') != 'cup':
+                    continue
+                if _find_email_standing_idx(ent['rows'], home) >= 0 and _find_email_standing_idx(ent['rows'], away) >= 0:
+                    cup_tbl = ent
+                    break
+
+    if req_cat in ('league', 'cup'):
+        pe = _parse_pickly_engine_dict(match.get('pickly_engine'))
+        st = pe.get('standings') if isinstance(pe.get('standings'), dict) else {}
+        h_row = _partial_standing_row(st.get('home'), home)
+        a_row = _partial_standing_row(st.get('away'), away)
+        partial_rows = sorted(
+            [r for r in (h_row, a_row) if r is not None],
+            key=lambda r: r['position'],
+        )
+        if partial_rows:
+            partial_tbl = {
+                'tableId': tid or '',
+                'sport': sport,
+                'category': req_cat,
+                'competitionType': comp_type or ('league' if req_cat == 'league' else 'domestic_cup'),
+                'league': league,
+                'country': country,
+                'rows': partial_rows,
+                'is_partial': True,
+            }
+            if req_cat == 'league' and league_tbl is None:
+                league_tbl = partial_tbl
+            elif req_cat == 'cup' and cup_tbl is None:
+                cup_tbl = partial_tbl
+
+    return league_tbl, cup_tbl, comp_type, req_cat
+
+
+def _render_single_standings_table_html(
+    tbl: Dict[str, Any],
+    home: str,
+    away: str,
+    sport: str,
+) -> str:
+    import html as _html
+    from urllib.parse import urlencode
+
+    rows = tbl.get('rows') or []
+    if not rows:
+        return ''
+
+    is_cup = tbl.get('category') == 'cup'
+    has_draws = sport in _EMAIL_DRAW_SPORTS
+    home_idx = _find_email_standing_idx(rows, home)
+    away_idx = _find_email_standing_idx(rows, away)
+
+    if len(rows) <= EMAIL_STANDINGS_FULL_MAX_ROWS:
+        keep_indices = list(range(len(rows)))
+    else:
+        keep = {0}
+        if home_idx >= 0:
+            for j in range(max(0, home_idx - 1), min(len(rows), home_idx + 2)):
+                keep.add(j)
+        if away_idx >= 0:
+            for j in range(max(0, away_idx - 1), min(len(rows), away_idx + 2)):
+                keep.add(j)
+        if home_idx < 0 and away_idx < 0:
+            keep.update(range(min(5, len(rows))))
+        keep_indices = sorted(keep)
+
+    if is_cup:
+        sub = _EMAIL_CUP_SUBLABELS.get(str(tbl.get('competitionType') or '').lower(), 'puchar')
+        hdr_bg, hdr_fg, hdr_bd = '#fff8e1', '#92400e', '#fde68a'
+        title_prefix = f'🏆 Tabela pucharowa ({sub})'
+    else:
+        hdr_bg, hdr_fg, hdr_bd = '#e8f5e9', '#1b5e20', '#c8e6c9'
+        title_prefix = '🛡️ Tabela ligowa'
+
+    loc = ' — '.join(p for p in (tbl.get('country') or '', tbl.get('league') or '') if p)
+    header_label = _html.escape(f'{title_prefix} · {loc}' if loc else title_prefix)
+    if tbl.get('is_partial'):
+        header_label += ' <span style="font-weight:normal;opacity:0.8;">(wyciąg)</span>'
+
+    col_span = 9 if has_draws else 8
+    th_style = 'padding:4px 5px;font-size:10px;color:#555;border-bottom:1px solid #e0e0e0;text-align:center;'
+    body_rows: List[str] = []
+    prev_idx: Optional[int] = None
+    for idx in keep_indices:
+        if prev_idx is not None and idx - prev_idx > 1:
+            body_rows.append(
+                f'<tr><td colspan="{col_span}" style="text-align:center;font-size:10px;'
+                f'color:#999;padding:2px 0;background:#fafafa;border-bottom:1px solid #f0f0f0;">···</td></tr>'
+            )
+        prev_idx = idx
+        row = rows[idx]
+        is_home = idx == home_idx
+        is_away = idx == away_idx and not is_home
+
+        if is_home:
+            tr_style = 'background:#e8f5e9;border-left:3px solid #2e7d32;font-weight:bold;'
+            tag_html = '<span style="background:#2e7d32;color:#fff;font-size:9px;padding:1px 4px;border-radius:3px;margin-left:4px;font-weight:bold;">DOM</span>'
+        elif is_away:
+            tr_style = 'background:#e3f2fd;border-left:3px solid #1565c0;font-weight:bold;'
+            tag_html = '<span style="background:#1565c0;color:#fff;font-size:9px;padding:1px 4px;border-radius:3px;margin-left:4px;font-weight:bold;">GOŚĆ</span>'
+        else:
+            tr_style = 'background:#ffffff;'
+            tag_html = ''
+
+        gf, ga = row.get('goalsFor'), row.get('goalsAgainst')
+        bilans = f'{gf}:{ga}' if (gf is not None and ga is not None) else '—'
+        ppg_val = row.get('ppg')
+        ppg_str = f'{float(ppg_val):.2f}' if isinstance(ppg_val, (int, float)) else '—'
+        pts_val = row.get('points')
+        pts_str = str(pts_val) if pts_val is not None else '—'
+        pos_val = row.get('position')
+        pos_str = str(pos_val) if pos_val is not None else '—'
+        team_esc = _html.escape(str(row.get('team') or ''))
+
+        draw_td = (
+            f'<td style="padding:4px 4px;text-align:center;color:#666;border-bottom:1px solid #f0f0f0;">{int(row.get("draw") or 0)}</td>'
+            if has_draws else ''
+        )
+        body_rows.append(
+            f'<tr style="{tr_style}">'
+            f'<td style="padding:4px 5px;text-align:center;color:#555;border-bottom:1px solid #f0f0f0;">{pos_str}</td>'
+            f'<td style="padding:4px 6px;text-align:left;color:#222;border-bottom:1px solid #f0f0f0;">{team_esc}{tag_html}</td>'
+            f'<td style="padding:4px 4px;text-align:center;border-bottom:1px solid #f0f0f0;">{int(row.get("played") or 0)}</td>'
+            f'<td style="padding:4px 4px;text-align:center;color:#2e7d32;border-bottom:1px solid #f0f0f0;">{int(row.get("won") or 0)}</td>'
+            f'{draw_td}'
+            f'<td style="padding:4px 4px;text-align:center;color:#c62828;border-bottom:1px solid #f0f0f0;">{int(row.get("lost") or 0)}</td>'
+            f'<td style="padding:4px 4px;text-align:center;color:#555;border-bottom:1px solid #f0f0f0;white-space:nowrap;">{bilans}</td>'
+            f'<td style="padding:4px 5px;text-align:center;font-weight:bold;color:#111;border-bottom:1px solid #f0f0f0;">{pts_str}</td>'
+            f'<td style="padding:4px 5px;text-align:center;color:#555;border-bottom:1px solid #f0f0f0;">{ppg_str}</td>'
+            f'</tr>'
+        )
+
+    draw_th = f'<th style="{th_style}">R</th>' if has_draws else ''
+    footer_html = ''
+    if tbl.get('tableId'):
+        qs = urlencode({
+            'table': tbl['tableId'],
+            'category': tbl['category'],
+            'sport': sport,
+            'home': home,
+            'away': away,
+        })
+        link = f'https://picklypro.com/standings?{qs}'
+        footer_html = (
+            f'<div style="padding:5px 8px;background:#fafafa;border-top:1px solid #eee;'
+            f'text-align:right;font-size:10px;">'
+            f'<a href="{_html.escape(link)}" style="color:#1565c0;text-decoration:none;font-weight:bold;">'
+            f'📊 Pełna tabela w PicklyPro →</a></div>'
+        )
+
+    return (
+        f'<div style="margin-bottom:10px;border:1px solid {hdr_bd};border-radius:8px;overflow:hidden;background:#fff;">'
+        f'<div style="padding:6px 10px;background:{hdr_bg};color:{hdr_fg};font-size:11px;'
+        f'font-weight:bold;border-bottom:1px solid {hdr_bd};">{header_label}</div>'
+        f'<table style="width:100%;border-collapse:collapse;font-size:11px;font-family:Arial,sans-serif;">'
+        f'<thead><tr style="background:#f7f7f7;">'
+        f'<th style="{th_style}">#</th>'
+        f'<th style="{th_style}text-align:left;">Drużyna</th>'
+        f'<th style="{th_style}">M</th>'
+        f'<th style="{th_style}">W</th>'
+        f'{draw_th}'
+        f'<th style="{th_style}">P</th>'
+        f'<th style="{th_style}">Bilans</th>'
+        f'<th style="{th_style}">Pkt</th>'
+        f'<th style="{th_style}">PPG</th>'
+        f'</tr></thead>'
+        f'<tbody>{"".join(body_rows)}</tbody>'
+        f'</table>{footer_html}</div>'
+    )
+
+
+def _render_match_standings_html(match: Dict[str, Any], index: Dict[str, Any]) -> str:
+    import html as _html
+
+    sport = str(safe_value(match.get('sport'), 'football')).strip().lower()
+    if sport in _EMAIL_INDIVIDUAL_SPORTS:
+        return ''
+    home = str(safe_value(match.get('home_team'), '')).strip()
+    away = str(safe_value(match.get('away_team'), '')).strip()
+    league_name = str(safe_value(match.get('league'), '')).strip()
+
+    league_tbl, cup_tbl, _, req_cat = _resolve_match_email_tables(match, index)
+    if req_cat == 'friendly':
+        return ''
+
+    parts: List[str] = []
+    if req_cat == 'cup':
+        if cup_tbl:
+            parts.append(_render_single_standings_table_html(cup_tbl, home, away, sport))
+        else:
+            lbl = _html.escape(league_name or 'puchar')
+            parts.append(
+                f'<div style="margin-bottom:8px;padding:6px 10px;background:#fff8e1;'
+                f'border:1px solid #fde68a;border-radius:8px;font-size:11px;color:#92400e;">'
+                f'🏆 Rozgrywki pucharowe ({lbl}) — faza pucharowa bez tabeli grupowej'
+                f'</div>'
+            )
+        if league_tbl:
+            parts.append(_render_single_standings_table_html(league_tbl, home, away, sport))
+    elif req_cat == 'league':
+        if league_tbl:
+            parts.append(_render_single_standings_table_html(league_tbl, home, away, sport))
+        if cup_tbl:
+            parts.append(_render_single_standings_table_html(cup_tbl, home, away, sport))
+    else:
+        if league_tbl:
+            parts.append(_render_single_standings_table_html(league_tbl, home, away, sport))
+        if cup_tbl:
+            parts.append(_render_single_standings_table_html(cup_tbl, home, away, sport))
+
+    return ''.join(parts)
+
+
 def create_html_email(matches: List[Dict[str, Any]], date: str, sort_by: str = 'time', 
                       include_sorted_odds: bool = False, odds_limit: int = 15,
                       cards_only: bool = False, forebet_layout: bool = False,
-                      availability: Optional[bool] = None) -> str:
+                      availability: Optional[bool] = None,
+                      standings_tables: Optional[Dict[str, Any]] = None) -> str:
     """
     Tworzy ładny HTML email z listą meczów
 
@@ -1024,6 +1492,7 @@ def create_html_email(matches: List[Dict[str, Any]], date: str, sort_by: str = '
             domyślnie tylko w mailu Forebet. Wyłącznie informacja.
     """
     show_availability = forebet_layout if availability is None else bool(availability)
+    standings_index = _load_email_standings_index(date, extra_tables=standings_tables)
     
     # SORTOWANIE MECZÓW
     sorted_matches = matches.copy()
@@ -1415,6 +1884,8 @@ def create_html_email(matches: List[Dict[str, Any]], date: str, sort_by: str = '
             html += ('<h2 style="margin: 25px 0 5px; color: #333;">🏳️ Reprezentacje</h2>')
         form_block_html = '' if is_tennis else form_schema.form_html(
             form_schema.block_from_row(match), str(home), str(away))
+        standings_block_html = '' if is_tennis else _render_match_standings_html(
+            match, standings_index)
         
         html += f"""
             <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 12px; margin: 15px 0; box-shadow: 0 4px 15px rgba(0,0,0,0.2); overflow: hidden;">
@@ -1464,6 +1935,7 @@ def create_html_email(matches: List[Dict[str, Any]], date: str, sort_by: str = '
                         </div>
                     </div>
                     {form_block_html}
+                    {standings_block_html}
                     
                     <!-- TENNIS: RANKING SECTION -->
                     {f'''
@@ -1713,6 +2185,7 @@ def send_email_notification(
     exclude_keys: Optional[set] = None,
     sent_keys_out: Optional[list] = None,
     forebet_layout: bool = False,
+    standings_tables: Optional[Dict[str, Any]] = None,
 ) -> bool:
     """
     Wysyła email z powiadomieniem o kwalifikujących się meczach
@@ -1940,6 +2413,7 @@ def send_email_notification(
         include_sorted_odds=include_sorted_odds,
         odds_limit=odds_limit,
         forebet_layout=forebet_layout,
+        standings_tables=standings_tables,
     )
     html_part = MIMEText(html_content, 'html')
     msg.attach(html_part)
