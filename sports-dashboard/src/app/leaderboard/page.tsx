@@ -236,19 +236,21 @@ export default function LeaderboardPage() {
                   </div>
                   <div className="text-center">
                     <p className="text-2xl font-bold text-emerald-500">
-                      {betStats.win_rate != null ? `${betStats.win_rate.toFixed(1)}%` : '-'}
+                      {typeof betStats.win_rate === 'number' && Number.isFinite(betStats.win_rate) ? `${betStats.win_rate.toFixed(1)}%` : '-'}
                     </p>
                     <p className="text-xs text-muted-foreground">Hit rate</p>
                   </div>
                   <div className="text-center">
-                    <p className={cn('text-2xl font-bold tabular-nums', betStats.total_profit >= 0 ? 'text-emerald-500' : 'text-red-500')}>
-                      {betStats.total_profit >= 0 ? '+' : ''}{betStats.total_profit.toFixed(2)}
+                    <p className={cn('text-2xl font-bold tabular-nums', Number(betStats.total_profit ?? 0) >= 0 ? 'text-emerald-500' : 'text-red-500')}>
+                      {typeof betStats.total_profit === 'number' && Number.isFinite(betStats.total_profit)
+                        ? `${betStats.total_profit >= 0 ? '+' : ''}${betStats.total_profit.toFixed(2)}`
+                        : '-'}
                     </p>
                     <p className="text-xs text-muted-foreground">Profit / loss</p>
                   </div>
                   <div className="text-center">
-                    <p className={cn('text-2xl font-bold tabular-nums', (betStats.roi ?? 0) >= 0 ? 'text-emerald-500' : 'text-red-500')}>
-                      {betStats.roi != null ? `${betStats.roi.toFixed(1)}%` : '-'}
+                    <p className={cn('text-2xl font-bold tabular-nums', Number(betStats.roi ?? 0) >= 0 ? 'text-emerald-500' : 'text-red-500')}>
+                      {typeof betStats.roi === 'number' && Number.isFinite(betStats.roi) ? `${betStats.roi.toFixed(1)}%` : '-'}
                     </p>
                     <p className="text-xs text-muted-foreground">ROI</p>
                   </div>

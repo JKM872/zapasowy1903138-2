@@ -152,6 +152,7 @@ function applySecurityHeaders(headers, { isHtml = false } = {}) {
   headers.set('Referrer-Policy', 'strict-origin-when-cross-origin')
   headers.set('Permissions-Policy', 'camera=(), microphone=(), geolocation=()')
   if (isHtml) {
+    headers.set('Cache-Control', 'public, max-age=0, must-revalidate')
     const existingVary = headers.get('Vary') || ''
     if (!existingVary.toLowerCase().includes('accept')) {
       headers.set('Vary', existingVary ? `${existingVary}, Accept` : 'Accept')
@@ -681,6 +682,9 @@ export default {
     const headers = new Headers(assetResp.headers)
     if (url.pathname === '/.well-known/api-catalog') {
       headers.set('Content-Type', 'application/linkset+json; charset=utf-8')
+    }
+    if (url.pathname.startsWith('/_next/static/')) {
+      headers.set('Cache-Control', 'public, max-age=31536000, immutable')
     }
     applySecurityHeaders(headers, { isHtml: contentType.includes('text/html') })
     return new Response(assetResp.body, {

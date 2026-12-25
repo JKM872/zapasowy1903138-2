@@ -17,6 +17,7 @@ import { TopHero } from '@/components/home/TopHero'
 import { AnalysisBasket } from '@/components/basket/AnalysisBasket'
 import { OnboardingDialog } from '@/components/shared/OnboardingDialog'
 import { FreePickNewsletterBox } from '@/components/shared/FreePickNewsletterBox'
+import { SafeBoundary } from '@/components/shared/SafeBoundary'
 import { useMatches, useLiveScores } from '@/hooks/useMatches'
 import { useBasketStore } from '@/store/basketStore'
 import type { Match } from '@/lib/types'
@@ -32,8 +33,8 @@ export default function HomePage() {
     const ls = !match.locked
       ? (liveScores ?? []).find(s =>
           (match.eventId && (s.eventId === match.eventId || String(s.id) === match.eventId)) ||
-          (s.homeTeam.toLowerCase() === match.homeTeam.toLowerCase() &&
-           s.awayTeam.toLowerCase() === match.awayTeam.toLowerCase())) ?? null
+          ((s.homeTeam || '').toLowerCase() === (match.homeTeam || '').toLowerCase() &&
+           (s.awayTeam || '').toLowerCase() === (match.awayTeam || '').toLowerCase())) ?? null
       : null
     setMatchView(match, ls, { from: '/', fromSport: filters.sport })
     router.push(matchHref(match, { from: '/' }))
@@ -47,7 +48,9 @@ export default function HomePage() {
 
   return (
     <>
-      <TopHero />
+      <SafeBoundary compact fallbackTitle="Top Picks summary unavailable">
+        <TopHero />
+      </SafeBoundary>
       <DateCarousel />
 
       {/* Sports live in the sidebar on desktop; these tabs cover narrow screens. */}
@@ -63,7 +66,11 @@ export default function HomePage() {
       <EventsShell
         sportCounts={sportCounts}
         matches={matches}
-        aside={<AnalysisBasket />}
+        aside={
+          <SafeBoundary compact fallbackTitle="Analysis slip unavailable">
+            <AnalysisBasket />
+          </SafeBoundary>
+        }
         asideCount={basketCount}
       >
         {isError && (

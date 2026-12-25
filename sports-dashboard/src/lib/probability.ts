@@ -10,9 +10,10 @@ import type { Match } from './types'
  * while football/team sports emit '1'/'X'/'2'. Normalising in one place keeps
  * row highlights, odds buttons, modal headers and the analysis slip consistent.
  */
-export function normalizeOutcome(pick: string | null | undefined): string | null {
-  if (!pick) return null
-  const p = pick.trim().toUpperCase()
+export function normalizeOutcome(pick: unknown): string | null {
+  if (pick == null) return null
+  const p = String(pick).trim().toUpperCase()
+  if (!p) return null
   if (p === 'A' || p === 'HOME' || p === 'H') return '1'
   if (p === 'B' || p === 'AWAY') return '2'
   if (p === 'DRAW' || p === 'D') return 'X'
@@ -33,7 +34,7 @@ export function outcomeProbability(match: Match, outcome: string): number | null
   // Only trust aiPrediction when it actually has source data (0% data quality
   // falls back to a dummy 33/33/33 split, even on two-way sports like table tennis).
   const ai = match.aiPrediction
-  if (ai && ai.dataQuality > 0 && ai.consensus.total > 0) {
+  if (ai && ai.dataQuality > 0 && (ai.consensus?.total ?? 0) > 0) {
     const v = normOutcome === '1' ? ai.probHome : normOutcome === 'X' ? ai.probDraw : ai.probAway
     if (v != null && v > 0) return v / 100
   }

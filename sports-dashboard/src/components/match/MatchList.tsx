@@ -97,13 +97,13 @@ export function applyLocalFilters(
     if (q) {
       result = result.filter((m) => {
         if (m.locked) {
-          return (m.league?.toLowerCase().includes(q) ?? false) || m.sport.toLowerCase().includes(q)
+          return (m.league?.toLowerCase().includes(q) ?? false) || (m.sport || '').toLowerCase().includes(q)
         }
         return (
           (m.homeTeam ?? '').toLowerCase().includes(q) ||
           (m.awayTeam ?? '').toLowerCase().includes(q) ||
           (m.league?.toLowerCase().includes(q) ?? false) ||
-          m.sport.toLowerCase().includes(q)
+          (m.sport || '').toLowerCase().includes(q)
         )
       })
     }
@@ -177,7 +177,7 @@ export function MatchList({ matches, liveScores, isLoading, onSelect }: Props) {
     for (const ls of liveScores) {
       if (ls.eventId) liveByEvent.set(ls.eventId, ls)
       if (ls.id) liveByEvent.set(String(ls.id), ls)
-      const key = `${ls.homeTeam.toLowerCase()}|${ls.awayTeam.toLowerCase()}`
+      const key = `${(ls.homeTeam || '').toLowerCase()}|${(ls.awayTeam || '').toLowerCase()}`
       liveMap.set(key, ls)
       if (ls.status === 'live' || ls.status === 'halftime') {
         liveMatchIds.add(ls.id)
@@ -189,7 +189,7 @@ export function MatchList({ matches, liveScores, isLoading, onSelect }: Props) {
     if (m.locked) return undefined
     if (m.eventId && liveByEvent.has(m.eventId)) return liveByEvent.get(m.eventId)
     if (!m.homeTeam || !m.awayTeam) return undefined
-    const key = `${m.homeTeam.toLowerCase()}|${m.awayTeam.toLowerCase()}`
+    const key = `${(m.homeTeam || '').toLowerCase()}|${(m.awayTeam || '').toLowerCase()}`
     return liveMap.get(key)
   }
 

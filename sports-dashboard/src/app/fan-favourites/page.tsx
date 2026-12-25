@@ -179,7 +179,9 @@ function PickCard({ p }: { p: FanPick }) {
         <ResultBadge p={p} />
       </div>
       <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-        <span className="text-lg font-bold tabular-nums">{p.fanPct?.toFixed(0)}%</span>
+        <span className="text-lg font-bold tabular-nums">
+          {typeof p.fanPct === 'number' && Number.isFinite(p.fanPct) ? `${p.fanPct.toFixed(0)}%` : '-'}
+        </span>
         <span>fans back <b>{p.team}</b></span>
         <Badge variant="secondary">{p.band}%</Badge>
         <span className="text-xs text-muted-foreground">{p.votes?.toLocaleString()} votes</span>

@@ -261,7 +261,7 @@ export function useWeather(city: string, date?: string) {
     queryFn: () => api.getWeather(city, date),
     enabled: !!city,
     staleTime: 3600_000,       // 1 hour
-    retry: 1,                  // Don't hammer on failure
+    retry: false,              // Don't retry unknown club/city names
   })
 }
 

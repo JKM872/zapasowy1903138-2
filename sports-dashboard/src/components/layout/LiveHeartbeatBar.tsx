@@ -46,7 +46,8 @@ export function LiveHeartbeatBar() {
 
   return (
     <div
-      className="border-b border-emerald-500/20 bg-emerald-950/15 dark:bg-emerald-950/30 px-2.5 py-1.5 text-[11px] sm:px-5"
+      translate="no"
+      className="notranslate border-b border-emerald-500/20 bg-emerald-950/15 dark:bg-emerald-950/30 px-2.5 py-1.5 text-[11px] sm:px-5"
       role="status"
       aria-label="Live feed heartbeat"
     >

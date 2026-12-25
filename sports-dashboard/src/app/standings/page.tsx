@@ -95,9 +95,9 @@ function StandingsPageContent() {
       if (sport !== 'all' && item.sport !== sport) return false
       if (!q) return true
       return (
-        item.league.toLowerCase().includes(q) ||
-        item.country.toLowerCase().includes(q) ||
-        item.sport.toLowerCase().includes(q) ||
+        (item.league || '').toLowerCase().includes(q) ||
+        (item.country || '').toLowerCase().includes(q) ||
+        (item.sport || '').toLowerCase().includes(q) ||
         formatCompSubType(item.competitionType).toLowerCase().includes(q)
       )
     })

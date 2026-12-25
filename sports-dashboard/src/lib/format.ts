@@ -107,8 +107,10 @@ export function getLocalTimezoneLabel(): string {
  * Friendly date string: "Today", "Tomorrow", or "Mon, 12 Feb 2026"
  */
 export function formatMatchDate(dateStr: string): string {
+  if (!dateStr || typeof dateStr !== 'string') return ''
   try {
     const d = parseISO(dateStr)
+    if (Number.isNaN(d.getTime())) return dateStr
     if (isToday(d)) return 'Today'
     if (isTomorrow(d)) return 'Tomorrow'
     return format(d, 'EEE, d MMM yyyy')
@@ -143,22 +145,27 @@ export function formatMatchTime(timeStr: string): string {
  * the scale part of the call instead of something to remember.
  */
 export function formatPct(v: number | null | undefined, digits = 0): string {
-  if (v == null || Number.isNaN(v)) return '-'
-  return `${v.toFixed(digits)}%`
+  if (v == null || (typeof v === 'string' && v === '')) return '-'
+  const n = typeof v === 'number' ? v : Number(v)
+  if (!Number.isFinite(n)) return '-'
+  return `${n.toFixed(digits)}%`
 }
 
 /**
  * Render a 0-1 fraction as a percentage: 0.71 → "71%".
  */
 export function formatFractionPct(v: number | null | undefined, digits = 0): string {
-  if (v == null || Number.isNaN(v)) return '-'
-  return `${(v * 100).toFixed(digits)}%`
+  if (v == null || (typeof v === 'string' && v === '')) return '-'
+  const n = typeof v === 'number' ? v : Number(v)
+  if (!Number.isFinite(n)) return '-'
+  return `${(n * 100).toFixed(digits)}%`
 }
 
 /**
  * Format large vote counts: 1234567 → "1.2M", 12345 → "12.3k"
  */
 export function formatVotes(n: number): string {
+  if (typeof n !== 'number' || !Number.isFinite(n)) return '0'
   if (n >= 1_000_000) return `${(n / 1_000_000).toFixed(1)}M`
   if (n >= 1_000) return `${(n / 1_000).toFixed(1)}k`
   return String(n)

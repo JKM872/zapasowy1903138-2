@@ -44,7 +44,9 @@ export function Header({
   const [authOpen, setAuthOpen] = useState(false)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const { data: liveScores = [] } = useLiveScores('all')
-  const liveCount = liveScores.filter((s) => s.status === 'live' || s.status === 'halftime').length
+  const liveCount = Array.isArray(liveScores)
+    ? liveScores.filter((s) => s?.status === 'live' || s?.status === 'halftime').length
+    : 0
   const isOnLive = pathname === '/live'
 
   useEffect(() => { init() }, [init])
@@ -151,10 +153,11 @@ export function Header({
         {/* Prominent LIVE button on mobile, tablet, and desktop */}
         <Link
           href="/live"
+          translate="no"
           aria-label={liveCount > 0 ? `Live matches (${liveCount} ongoing)` : 'Live matches'}
           title="Open Live Match Centre (live scores, shots, stats & lineups)"
           className={cn(
-            'inline-flex h-8 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-2.5 text-xs font-bold transition-colors',
+            'notranslate inline-flex h-8 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-2.5 text-xs font-bold transition-colors',
             isOnLive
               ? 'border-red-600 bg-red-600 text-white shadow-xs'
               : 'border-red-500/40 bg-red-500/15 text-red-600 hover:bg-red-500/25 dark:text-red-400',
@@ -173,7 +176,7 @@ export function Header({
         </Link>
 
         {/* Global odds format selector: DEC (EU) · HK (Asia) · MY (SE Asia) · UK · US (desktop/tablet) */}
-        <div className="hidden sm:inline-flex">
+        <div className="hidden sm:inline-flex notranslate" translate="no">
           <Select value={oddsFormat} onValueChange={(v) => setOddsFormat(v as OddsFormat)}>
             <SelectTrigger
               size="sm"

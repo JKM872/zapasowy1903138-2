@@ -329,7 +329,7 @@ function MatchTeams({
 }
 
 function TopWatchButton({ pick, date }: { pick: TopPick; date: string }) {
-  const parts = pick.match.split(/\s+vs\.?\s+/)
+  const parts = String(pick.match || '').split(/\s+vs\.?\s+/)
   const home = parts[0]?.trim() || ''
   const away = parts[1]?.trim() || ''
   const key = watchlistKey(pick.sport, date, home, away)
@@ -586,7 +586,7 @@ export default function TopPage() {
                             )}
                             <div className="ml-auto flex items-center gap-1.5">
                               {!p.selectionLocked && p.pick && (() => {
-                                const [h, a] = p.match.split(/\s+vs\.?\s+|\s+[–-]\s+/i)
+                                const [h, a] = String(p.match || '').split(/\s+vs\.?\s+|\s+[–-]\s+/i)
                                 const home = (h || '').trim()
                                 const away = (a || '').trim()
                                 if (!home || !away) return null

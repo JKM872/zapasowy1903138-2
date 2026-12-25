@@ -50,6 +50,18 @@ export const useLiveWatchStore = create<LiveWatchState>()(
     }),
     {
       name: 'pickly-live-watch-v1',
+      merge: (persisted, current) => {
+        const p = persisted as Partial<LiveWatchState> | null
+        const watchedIds = Array.isArray(p?.watchedIds)
+          ? p.watchedIds.filter((x): x is string => typeof x === 'string' && x.trim().length > 0).slice(0, MAX_WATCHED_LIVE)
+          : []
+        return {
+          ...current,
+          watchedIds,
+          soundEnabled: typeof p?.soundEnabled === 'boolean' ? p.soundEnabled : current.soundEnabled,
+          notificationsEnabled: typeof p?.notificationsEnabled === 'boolean' ? p.notificationsEnabled : current.notificationsEnabled,
+        }
+      },
     },
   ),
 )

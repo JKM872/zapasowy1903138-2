@@ -23,6 +23,7 @@ import { normalizeOutcome } from '@/lib/probability'
 import { useWatchlistStore, watchlistKey } from '@/store/watchlistStore'
 import { useLiveWatchStore } from '@/store/liveWatchStore'
 import { AddToPicksButton } from '@/components/shared/AddToPicksButton'
+import { SafeBoundary } from '@/components/shared/SafeBoundary'
 import { useWeather } from '@/hooks/useMatches'
 import { RadialProgress } from '@/components/charts/RadialProgress'
 import { H2HBar } from '@/components/charts/H2HBar'
@@ -41,12 +42,60 @@ import type { LiveScore, Match } from '@/lib/types'
 const OUTDOOR_SPORTS = new Set(['football', 'baseball', 'rugby'])
 const INDIVIDUAL_STANDINGS_SPORTS = new Set(['tennis', 'table_tennis', 'badminton', 'darts', 'snooker', 'mma', 'boxing'])
 
+const NON_CITY_CLUB_WORDS = new Set([
+  'al', 'el', 'nasr', 'fc', 'sc', 'cf', 'ac', 'as', 'fk', 'sk', 'nk', 'ks', 'ok',
+  'club', 'united', 'city', 'town', 'sporting', 'real', 'inter', 'athletic',
+  'atletico', 'dynamo', 'dinamo', 'lokomotiv', 'spartak', 'youth', 'reserves',
+  'u19', 'u20', 'u21', 'u23', 'ii', 'iii', 'women', 'ladies',
+])
+
 function guessOutdoorCity(match: Match | null): string {
   if (!match || !OUTDOOR_SPORTS.has(match.sport)) return ''
   const raw = match.homeTeam?.trim() ?? ''
   const candidate = raw.split(/\s+/).pop() ?? ''
-  if (candidate.length < 3 || candidate.endsWith('.')) return ''
+  const low = candidate.toLowerCase().replace(/[^a-z]/g, '')
+  if (candidate.length < 3 || candidate.endsWith('.') || !low || NON_CITY_CLUB_WORDS.has(low)) return ''
   return candidate
+}
+
+function MatchWeatherTab({ match }: { match: Match }) {
+  const weatherCity = guessOutdoorCity(match)
+  const { data: weather } = useWeather(weatherCity, match.date)
+  if (!weather) {
+    return <EmptyState text="Weather data not available for this location." />
+  }
+  return (
+    <div className="rounded-xl border bg-card p-3 sm:p-4 space-y-4">
+      <div className="flex items-center gap-2 text-sm font-medium">
+        <CloudSun className="h-4 w-4 text-sky-500" /> Match Day Weather
+      </div>
+      <p className="text-xs text-muted-foreground">
+        {weather.city} &middot; {weather.date} &middot; {weather.description}
+      </p>
+      <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+        <div className="rounded-lg bg-muted/40 p-3 text-center">
+          <Thermometer className="h-4 w-4 mx-auto mb-1 text-orange-500" />
+          <p className="text-lg font-bold tabular-nums">{weather.tempMax != null ? `${weather.tempMax}°` : '-'}</p>
+          <p className="text-[10px] text-muted-foreground">Max temp</p>
+        </div>
+        <div className="rounded-lg bg-muted/40 p-3 text-center">
+          <Thermometer className="h-4 w-4 mx-auto mb-1 text-blue-500" />
+          <p className="text-lg font-bold tabular-nums">{weather.tempMin != null ? `${weather.tempMin}°` : '-'}</p>
+          <p className="text-[10px] text-muted-foreground">Min temp</p>
+        </div>
+        <div className="rounded-lg bg-muted/40 p-3 text-center">
+          <Wind className="h-4 w-4 mx-auto mb-1 text-teal-500" />
+          <p className="text-lg font-bold tabular-nums">{weather.windSpeed != null ? `${weather.windSpeed}` : '-'}</p>
+          <p className="text-[10px] text-muted-foreground">Wind km/h</p>
+        </div>
+        <div className="rounded-lg bg-muted/40 p-3 text-center">
+          <Droplets className="h-4 w-4 mx-auto mb-1 text-blue-400" />
+          <p className="text-lg font-bold tabular-nums">{weather.precipitation != null ? `${weather.precipitation}mm` : '-'}</p>
+          <p className="text-[10px] text-muted-foreground">Rain</p>
+        </div>
+      </div>
+    </div>
+  )
 }
 
 interface Props {
@@ -67,8 +116,6 @@ export function MatchDetailView({
   inDialog = false,
 }: Props) {
   const isOutdoor = OUTDOOR_SPORTS.has(match.sport)
-  const weatherCity = isOutdoor && !match.locked ? guessOutdoorCity(match) : ''
-  const { data: weather } = useWeather(weatherCity, match.date)
 
   const wKey = !match.locked ? watchlistKey(match.sport, match.date, match.homeTeam, match.awayTeam) : ''
   const isSaved = useWatchlistStore((s) => Boolean(wKey) && s.items.some((i) => i.key === wKey))
@@ -305,14 +352,18 @@ export function MatchDetailView({
           {/* ── Live tab: full live stats, shots, win prob curve, timeline & lineups ── */}
           {showLiveTab && (
             <TabsContent value="live" className="mt-4 min-w-0">
-              <LiveMatchPanel match={match} liveScore={liveScore} enabled compact={false} />
+              <SafeBoundary compact fallbackTitle="Live panel unavailable">
+                <LiveMatchPanel match={match} liveScore={liveScore} enabled compact={false} />
+              </SafeBoundary>
             </TabsContent>
           )}
 
           {/* ── Predictions tab ── */}
           <TabsContent value="predictions" className="mt-4 min-w-0 space-y-4">
             {isLiveNow && showLiveTab && (
-              <LiveMatchPanel match={match} liveScore={liveScore} enabled compact />
+              <SafeBoundary compact fallbackTitle="Live panel unavailable">
+                <LiveMatchPanel match={match} liveScore={liveScore} enabled compact />
+              </SafeBoundary>
             )}
             {(match.oddsMove || match.teamNews) && (
               <div className="space-y-1 rounded-lg border p-2.5">
@@ -440,7 +491,9 @@ export function MatchDetailView({
                 <div className="flex items-center gap-2 text-sm font-medium">
                   <Trophy className="h-4 w-4 text-emerald-500" /> Standings Table
                 </div>
-                <MatchStandingsPanel match={match} enabled compact />
+                <SafeBoundary compact fallbackTitle="Standings unavailable">
+                  <MatchStandingsPanel match={match} enabled compact />
+                </SafeBoundary>
               </div>
             )}
 
@@ -533,18 +586,22 @@ export function MatchDetailView({
 
           {/* ── Team history tab ── */}
           <TabsContent value="teams" className="mt-4 min-w-0">
-            <TeamHistoryPanel sport={match.sport} homeTeam={match.homeTeam} awayTeam={match.awayTeam} />
+            <SafeBoundary compact fallbackTitle="Team history unavailable">
+              <TeamHistoryPanel sport={match.sport} homeTeam={match.homeTeam} awayTeam={match.awayTeam} />
+            </SafeBoundary>
           </TabsContent>
 
           {/* ── AI Analysis tab ── */}
           <TabsContent value="ai" className="mt-4 min-w-0">
             {match.aiPrediction ? (
-              <AIPredictionPanel
-                prediction={match.aiPrediction}
-                homeTeam={match.homeTeam}
-                awayTeam={match.awayTeam}
-                sport={match.sport}
-              />
+              <SafeBoundary compact fallbackTitle="AI breakdown unavailable">
+                <AIPredictionPanel
+                  prediction={match.aiPrediction}
+                  homeTeam={match.homeTeam}
+                  awayTeam={match.awayTeam}
+                  sport={match.sport}
+                />
+              </SafeBoundary>
             ) : match.gemini ? (
               <div className="rounded-xl border bg-card p-3 sm:p-4 space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
@@ -618,48 +675,17 @@ export function MatchDetailView({
             )}
           </TabsContent>
 
-          {/* ── Weather tab ── */}
+          {/* ── Weather tab (fetched lazily only when tab is opened) ── */}
           <TabsContent value="weather" className="mt-4 min-w-0">
-            {weather ? (
-              <div className="rounded-xl border bg-card p-3 sm:p-4 space-y-4">
-                <div className="flex items-center gap-2 text-sm font-medium">
-                  <CloudSun className="h-4 w-4 text-sky-500" /> Match Day Weather
-                </div>
-                <p className="text-xs text-muted-foreground">
-                  {weather.city} &middot; {weather.date} &middot; {weather.description}
-                </p>
-                <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-                  <div className="rounded-lg bg-muted/40 p-3 text-center">
-                    <Thermometer className="h-4 w-4 mx-auto mb-1 text-orange-500" />
-                    <p className="text-lg font-bold tabular-nums">{weather.tempMax != null ? `${weather.tempMax}°` : '-'}</p>
-                    <p className="text-[10px] text-muted-foreground">Max temp</p>
-                  </div>
-                  <div className="rounded-lg bg-muted/40 p-3 text-center">
-                    <Thermometer className="h-4 w-4 mx-auto mb-1 text-blue-500" />
-                    <p className="text-lg font-bold tabular-nums">{weather.tempMin != null ? `${weather.tempMin}°` : '-'}</p>
-                    <p className="text-[10px] text-muted-foreground">Min temp</p>
-                  </div>
-                  <div className="rounded-lg bg-muted/40 p-3 text-center">
-                    <Wind className="h-4 w-4 mx-auto mb-1 text-teal-500" />
-                    <p className="text-lg font-bold tabular-nums">{weather.windSpeed != null ? `${weather.windSpeed}` : '-'}</p>
-                    <p className="text-[10px] text-muted-foreground">Wind km/h</p>
-                  </div>
-                  <div className="rounded-lg bg-muted/40 p-3 text-center">
-                    <Droplets className="h-4 w-4 mx-auto mb-1 text-blue-400" />
-                    <p className="text-lg font-bold tabular-nums">{weather.precipitation != null ? `${weather.precipitation}mm` : '-'}</p>
-                    <p className="text-[10px] text-muted-foreground">Rain</p>
-                  </div>
-                </div>
-              </div>
-            ) : (
-              <EmptyState text="Weather data not available for this location." />
-            )}
+            <MatchWeatherTab match={match} />
           </TabsContent>
 
           {/* ── Table tab ── */}
           {showTableTab && (
             <TabsContent value="table" className="mt-4 min-w-0">
-              <MatchStandingsPanel match={match} enabled />
+              <SafeBoundary compact fallbackTitle="Standings unavailable">
+                <MatchStandingsPanel match={match} enabled />
+              </SafeBoundary>
             </TabsContent>
           )}
 

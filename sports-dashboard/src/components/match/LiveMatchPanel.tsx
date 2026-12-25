@@ -412,9 +412,28 @@ export function LiveMatchPanel({
   if (!data) return null
 
   const isLive = data.status === 'live' || data.status === 'halftime'
-  const { analysis } = data
+  const rawAnalysis = data.analysis
+  const liveProbs = {
+    home: Number.isFinite(rawAnalysis?.liveProbs?.home) ? rawAnalysis.liveProbs.home : 50,
+    draw: Number.isFinite(rawAnalysis?.liveProbs?.draw) ? rawAnalysis.liveProbs.draw : 0,
+    away: Number.isFinite(rawAnalysis?.liveProbs?.away) ? rawAnalysis.liveProbs.away : 50,
+  }
+  const preProbs = {
+    home: Number.isFinite(rawAnalysis?.preProbs?.home) ? rawAnalysis.preProbs.home : 50,
+    draw: Number.isFinite(rawAnalysis?.preProbs?.draw) ? rawAnalysis.preProbs.draw : 0,
+    away: Number.isFinite(rawAnalysis?.preProbs?.away) ? rawAnalysis.preProbs.away : 50,
+  }
+  const delta = {
+    home: Number.isFinite(rawAnalysis?.delta?.home) ? rawAnalysis.delta.home : 0,
+    draw: Number.isFinite(rawAnalysis?.delta?.draw) ? rawAnalysis.delta.draw : 0,
+    away: Number.isFinite(rawAnalysis?.delta?.away) ? rawAnalysis.delta.away : 0,
+  }
+  const pressure = Number.isFinite(rawAnalysis?.pressureIndex) ? rawAnalysis.pressureIndex : 0
+  const signals = Array.isArray(rawAnalysis?.signals) ? rawAnalysis.signals : []
+  const analysis = { liveProbs, preProbs, delta, pressureIndex: pressure, signals }
+  const statsList = Array.isArray(data.stats) ? data.stats : []
+  const eventsList = Array.isArray(data.events) ? data.events : []
   const showDraw = analysis.liveProbs.draw > 0 || analysis.preProbs.draw > 0
-  const pressure = analysis.pressureIndex
   const pressureTone =
     pressure >= 20
       ? 'text-emerald-600 dark:text-emerald-400'
@@ -428,7 +447,7 @@ export function LiveMatchPanel({
         ? `Away momentum (${pressure})`
         : 'Balanced play'
 
-  const timelineItems = (data.timeline && data.timeline.length > 0) ? data.timeline : data.events
+  const timelineItems = (Array.isArray(data.timeline) && data.timeline.length > 0) ? data.timeline : eventsList
   const playByPlay = data.playByPlay ?? []
   const commentary = data.commentary ?? []
 
@@ -495,9 +514,9 @@ export function LiveMatchPanel({
   if (hasLineups || isTeamSport) subTabs.push({ key: 'lineups', label: 'Lineups', Icon: Users })
   const activeTab = !compact && subTabs.some((t) => t.key === tabOverride) ? (tabOverride as string) : 'stats'
 
-  const keyStats = pickKeyStats(String(match.sport || ''), data.stats)
-  const shownStats = compact ? data.stats.slice(0, 8) : data.stats.slice(0, 16)
-  const shownCompactEvents = data.events.slice(-6)
+  const keyStats = pickKeyStats(String(match.sport || ''), statsList)
+  const shownStats = compact ? statsList.slice(0, 8) : statsList.slice(0, 16)
+  const shownCompactEvents = eventsList.slice(-6)
 
   return (
     <div className={cn(
@@ -509,7 +528,7 @@ export function LiveMatchPanel({
       {/* ── Broadcast Scoreboard Header with real team logos ── */}
       <div className="rounded-xl border border-border/70 bg-background/80 p-3 sm:p-4 space-y-2.5">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <Badge className={cn('gap-1.5 px-2.5 py-0.5 text-[11px] font-bold', isLive ? 'bg-red-600 text-white shadow-xs' : 'bg-zinc-600 text-white')}>
+          <Badge translate="no" className={cn('notranslate gap-1.5 px-2.5 py-0.5 text-[11px] font-bold', isLive ? 'bg-red-600 text-white shadow-xs' : 'bg-zinc-600 text-white')}>
             {isLive ? <Radio className="h-3 w-3 animate-pulse" /> : <Activity className="h-3 w-3" />}
             {isLive ? `LIVE · ${data.minute || '—'}${data.minute && /^\d+$/.test(data.minute) ? "'" : ''}` : 'FULL TIME'}
           </Badge>
@@ -550,7 +569,7 @@ export function LiveMatchPanel({
             <EntityAvatar name={match.homeTeam} sport={match.sport} media={homeMedia} url={homeLogo} size="md" />
           </div>
 
-          <div className="rounded-xl border border-border/80 bg-muted/60 px-3 py-1.5 text-center sm:px-4 sm:py-2">
+          <div translate="no" className="notranslate rounded-xl border border-border/80 bg-muted/60 px-3 py-1.5 text-center sm:px-4 sm:py-2">
             <p className="font-mono text-2xl font-black leading-none tracking-tight text-foreground tabular-nums sm:text-3xl">
               {data.homeScore ?? '—'}<span className="mx-1 text-muted-foreground">:</span>{data.awayScore ?? '—'}
             </p>

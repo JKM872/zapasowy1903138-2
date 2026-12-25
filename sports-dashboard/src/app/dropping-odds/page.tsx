@@ -535,7 +535,7 @@ function DropRow({ event: e }: { event: DroppingOddsEvent }) {
                 {e.h2hHomeWins ?? 0}-{e.h2hAwayWins ?? 0}
               </span>
               {e.h2hCount > 0 && <span className="opacity-70"> of {e.h2hCount}</span>}
-              {e.h2hWinRate != null && (
+              {typeof e.h2hWinRate === 'number' && Number.isFinite(e.h2hWinRate) && (
                 <span className="opacity-70">
                   {' '}· favourite {(e.h2hWinRate * 100).toFixed(0)}%
                 </span>
@@ -550,7 +550,7 @@ function DropRow({ event: e }: { event: DroppingOddsEvent }) {
             </span>
           )}
 
-          {e.advancedScore != null && (
+          {typeof e.advancedScore === 'number' && Number.isFinite(e.advancedScore) && (
             <span className="text-muted-foreground">
               Model score{' '}
               <span className="font-semibold text-foreground tabular-nums">
@@ -564,7 +564,7 @@ function DropRow({ event: e }: { event: DroppingOddsEvent }) {
               Statistical prediction <span className="font-semibold text-foreground">
                 {e.forebetPrediction}
               </span>
-              {e.forebetProbability != null && (
+              {typeof e.forebetProbability === 'number' && Number.isFinite(e.forebetProbability) && (
                 <span className="opacity-70"> {e.forebetProbability.toFixed(0)}%</span>
               )}
             </span>

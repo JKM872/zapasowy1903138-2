@@ -8,6 +8,7 @@ import { useRouter, useSearchParams } from 'next/navigation'
 import { ArrowLeft, Loader2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { MatchDetailView } from '@/components/match/MatchDetailView'
+import { SafeBoundary } from '@/components/shared/SafeBoundary'
 import { getSportConfig } from '@/lib/constants'
 import { useIsClient } from '@/components/shared/LocalTime'
 import { useLiveScores, useMatchLookup } from '@/hooks/useMatches'
@@ -118,7 +119,7 @@ function MatchPageContent() {
     const found = liveScores.find(
       (ls) =>
         (eid && (ls.eventId === eid || String(ls.id) === eid)) ||
-        (h && a && ls.homeTeam.toLowerCase() === h && ls.awayTeam.toLowerCase() === a),
+        (h && a && (ls.homeTeam || '').toLowerCase() === h && (ls.awayTeam || '').toLowerCase() === a),
     )
     if (found) return found
     if (matchesUrl(storeMatch, urlKey) && storeLive) return storeLive
@@ -179,13 +180,15 @@ function MatchPageContent() {
   }
 
   return (
-    <MatchDetailView
-      match={activeMatch}
-      liveScore={activeMatch.locked ? null : matchedLive}
-      initialTab={tab}
-      backLabel={backLabel}
-      onBack={handleBack}
-    />
+    <SafeBoundary fallbackTitle="Match view encountered an error">
+      <MatchDetailView
+        match={activeMatch}
+        liveScore={activeMatch.locked ? null : matchedLive}
+        initialTab={tab}
+        backLabel={backLabel}
+        onBack={handleBack}
+      />
+    </SafeBoundary>
   )
 }
 

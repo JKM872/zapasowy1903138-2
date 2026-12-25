@@ -25,7 +25,7 @@ export interface WatchlistItem {
 }
 
 export function watchlistKey(sport: string, date: string, homeTeam: string, awayTeam: string): string {
-  return `${(sport || 'football').toLowerCase()}|${(date || '').slice(0, 10)}|${homeTeam.trim().toLowerCase()}|${awayTeam.trim().toLowerCase()}`
+  return `${(sport || 'football').toLowerCase()}|${(date || '').slice(0, 10)}|${(homeTeam || '').trim().toLowerCase()}|${(awayTeam || '').trim().toLowerCase()}`
 }
 
 interface WatchlistState {
@@ -68,6 +68,21 @@ export const useWatchlistStore = create<WatchlistState>()(
     }),
     {
       name: 'pickly-watchlist-v1',
+      merge: (persisted, current) => {
+        const raw = (persisted as { items?: unknown } | null)?.items
+        const items = Array.isArray(raw)
+          ? raw.filter(
+              (x): x is WatchlistItem =>
+                Boolean(x) &&
+                typeof x === 'object' &&
+                typeof (x as WatchlistItem).key === 'string' &&
+                typeof (x as WatchlistItem).homeTeam === 'string' &&
+                typeof (x as WatchlistItem).awayTeam === 'string' &&
+                typeof (x as WatchlistItem).sport === 'string',
+            )
+          : []
+        return { ...current, items }
+      },
     },
   ),
 )

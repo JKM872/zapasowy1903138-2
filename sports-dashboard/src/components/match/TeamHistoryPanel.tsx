@@ -58,7 +58,7 @@ function HistoryBody({ data, compact }: { data: TeamHistory; compact?: boolean }
           <div className="flex items-center gap-1.5">
             <span className="text-[10px] text-muted-foreground">Form</span>
             {/* API form is newest first; the timeline reads left to right, newest last. */}
-            <FormTimeline form={data.form.split('').reverse()} teamName={data.team} maxItems={5} />
+            <FormTimeline form={String(data.form || '').split('').reverse()} teamName={data.team} maxItems={5} />
           </div>
         )}
       </div>

@@ -17,6 +17,7 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import { SportIcon } from '@/components/shared/SportIcon'
+import { SafeBoundary } from '@/components/shared/SafeBoundary'
 import { EntityAvatar } from '@/components/match/SideAvatar'
 import { GradeBadge } from '@/components/match/GradeBadge'
 import { LiveMatchPanel } from '@/components/match/LiveMatchPanel'
@@ -366,8 +367,8 @@ export default function LivePage() {
     if (!q) return base
     return base.filter(
       (m) =>
-        m.homeTeam.toLowerCase().includes(q) ||
-        m.awayTeam.toLowerCase().includes(q) ||
+        (m.homeTeam || '').toLowerCase().includes(q) ||
+        (m.awayTeam || '').toLowerCase().includes(q) ||
         (m.league || '').toLowerCase().includes(q) ||
         (m.country || '').toLowerCase().includes(q),
     )
@@ -574,7 +575,9 @@ export default function LivePage() {
                     </div>
                     <PicklyPredictionStrip ls={ls} />
                     {openPanel && (
-                      <LiveMatchPanel match={liveToMatch(ls)} liveScore={ls} enabled compact={false} />
+                      <SafeBoundary compact fallbackTitle="Live panel unavailable">
+                        <LiveMatchPanel match={liveToMatch(ls)} liveScore={ls} enabled compact={false} />
+                      </SafeBoundary>
                     )}
                   </CardContent>
                 </Card>
@@ -668,11 +671,11 @@ export default function LivePage() {
                         <div className="h-full bg-sky-500" style={{ width: `${h.analysis.liveProbs.away}%` }} />
                       </div>
                       <div className="flex items-center justify-between text-[11px] font-bold tabular-nums">
-                        <span className="text-emerald-700 dark:text-emerald-300">H {h.analysis.liveProbs.home.toFixed(0)}%</span>
-                        {h.analysis.liveProbs.draw > 0 && (
-                          <span className="text-amber-700 dark:text-amber-300">D {h.analysis.liveProbs.draw.toFixed(0)}%</span>
+                        <span className="text-emerald-700 dark:text-emerald-300">H {Number(h.analysis?.liveProbs?.home ?? 0).toFixed(0)}%</span>
+                        {(h.analysis?.liveProbs?.draw ?? 0) > 0 && (
+                          <span className="text-amber-700 dark:text-amber-300">D {Number(h.analysis?.liveProbs?.draw ?? 0).toFixed(0)}%</span>
                         )}
-                        <span className="text-sky-700 dark:text-sky-300">A {h.analysis.liveProbs.away.toFixed(0)}%</span>
+                        <span className="text-sky-700 dark:text-sky-300">A {Number(h.analysis?.liveProbs?.away ?? 0).toFixed(0)}%</span>
                       </div>
 
                       {h.analysis.signals.length > 0 && (
@@ -708,7 +711,9 @@ export default function LivePage() {
                       </div>
 
                       {isOpen && (
-                        <LiveMatchPanel match={liveToMatch(ls)} liveScore={ls} enabled compact={false} />
+                        <SafeBoundary compact fallbackTitle="Live panel unavailable">
+                          <LiveMatchPanel match={liveToMatch(ls)} liveScore={ls} enabled compact={false} />
+                        </SafeBoundary>
                       )}
                     </CardContent>
                   </Card>
@@ -813,12 +818,15 @@ export default function LivePage() {
                         <div className="p-3 space-y-2 hover:bg-muted/25">
                           {/* Main scoreboard row with real crests */}
                           <div className="flex items-center gap-2.5 sm:gap-3">
-                            <span className={cn(
-                              'w-12 shrink-0 rounded-md px-1.5 py-1 text-center font-mono text-[11px] font-extrabold tabular-nums',
-                              ls.status === 'finished'
-                                ? 'bg-muted text-muted-foreground'
-                                : 'bg-red-600/15 text-red-600 dark:text-red-400',
-                            )}>
+                            <span
+                              translate="no"
+                              className={cn(
+                                'notranslate w-12 shrink-0 rounded-md px-1.5 py-1 text-center font-mono text-[11px] font-extrabold tabular-nums',
+                                ls.status === 'finished'
+                                  ? 'bg-muted text-muted-foreground'
+                                  : 'bg-red-600/15 text-red-600 dark:text-red-400',
+                              )}
+                            >
                               {ls.minute || ls.time || (ls.status === 'finished' ? 'FT' : 'LIVE')}
                               {ls.status !== 'finished' && ls.minute && /^\d+$/.test(ls.minute) ? "'" : ''}
                             </span>
@@ -843,7 +851,7 @@ export default function LivePage() {
                                 </div>
                               </div>
 
-                              <div className="shrink-0 space-y-1 rounded-lg border border-border/70 bg-muted/60 px-2.5 py-1 text-right font-mono text-sm font-black tabular-nums sm:text-base">
+                              <div translate="no" className="notranslate shrink-0 space-y-1 rounded-lg border border-border/70 bg-muted/60 px-2.5 py-1 text-right font-mono text-sm font-black tabular-nums sm:text-base">
                                 <p className={cn('leading-tight', ls.status !== 'finished' && 'text-red-600 dark:text-red-400')}>{ls.homeScore}</p>
                                 <p className={cn('leading-tight', ls.status !== 'finished' && 'text-red-600 dark:text-red-400')}>{ls.awayScore}</p>
                               </div>
@@ -896,7 +904,9 @@ export default function LivePage() {
 
                         {isOpen && (
                           <div className="border-t border-border/50 bg-background/50 p-3">
-                            <LiveMatchPanel match={liveToMatch(ls)} liveScore={ls} enabled compact={false} />
+                            <SafeBoundary compact fallbackTitle="Live panel unavailable">
+                              <LiveMatchPanel match={liveToMatch(ls)} liveScore={ls} enabled compact={false} />
+                            </SafeBoundary>
                           </div>
                         )}
                       </div>

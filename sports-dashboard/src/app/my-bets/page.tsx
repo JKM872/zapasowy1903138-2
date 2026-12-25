@@ -420,19 +420,19 @@ export default function MyBetsPage() {
         <Card>
           <CardHeader className="pb-2"><CardTitle className="text-sm text-muted-foreground">Hit rate</CardTitle></CardHeader>
           <CardContent className="space-y-1">
-            <span className={cn('text-2xl font-bold tabular-nums', winRate >= 50 ? 'text-emerald-500' : 'text-red-500')}>
-              {winRate > 0 ? `${winRate.toFixed(0)}%` : '-'}
+            <span className={cn('text-2xl font-bold tabular-nums', Number(winRate ?? 0) >= 50 ? 'text-emerald-500' : 'text-red-500')}>
+              {typeof winRate === 'number' && Number.isFinite(winRate) && winRate > 0 ? `${winRate.toFixed(0)}%` : '-'}
             </span>
-            <Progress value={winRate} className="h-1.5" />
+            <Progress value={typeof winRate === 'number' && Number.isFinite(winRate) ? winRate : 0} className="h-1.5" />
           </CardContent>
         </Card>
         <Card>
           <CardHeader className="pb-2"><CardTitle className="text-sm text-muted-foreground">Profit / loss</CardTitle></CardHeader>
           <CardContent>
-            <span className={cn('text-2xl font-bold tabular-nums', profit >= 0 ? 'text-emerald-500' : 'text-red-500')}>
-              {profit >= 0 ? '+' : ''}{profit.toFixed(2)}
+            <span className={cn('text-2xl font-bold tabular-nums', Number(profit ?? 0) >= 0 ? 'text-emerald-500' : 'text-red-500')}>
+              {typeof profit === 'number' && Number.isFinite(profit) ? `${profit >= 0 ? '+' : ''}${profit.toFixed(2)}` : '-'}
             </span>
-            {roi !== 0 && (
+            {typeof roi === 'number' && Number.isFinite(roi) && roi !== 0 && (
               <p className="text-[10px] text-muted-foreground mt-0.5">ROI: {roi > 0 ? '+' : ''}{roi.toFixed(1)}%</p>
             )}
           </CardContent>
@@ -626,7 +626,7 @@ export default function MyBetsPage() {
                       </>
                     ) : (
                       <>
-                        {realizedProfit !== null && (
+                        {realizedProfit !== null && typeof realizedProfit === 'number' && Number.isFinite(realizedProfit) && (
                           <span className={cn(
                             'text-xs font-mono font-semibold tabular-nums mr-1',
                             realizedProfit > 0 && 'text-emerald-600',
