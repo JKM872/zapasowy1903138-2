@@ -669,7 +669,7 @@
       "country": "",
       "sport": "volleyball",
       "matchUrl": "https://www.livesport.com/pl/mecz/siatkowka/jedinstvo-s-p-Eaf7VZIR/nis-fmrgvrV4/?mid=tjDnqnUQ",
-      "qualifies": false,
+      "qualifies": true,
       "channelQualifies": false,
       "channelSkipReasons": [
         "base_qualification_failed"
@@ -712,7 +712,7 @@
         "L",
         "L"
       ],
-      "formAdvantage": false,
+      "formAdvantage": true,
       "earlySeason": false,
       "seasonFormConflict": false,
       "form": {
@@ -821,21 +821,85 @@
       },
       "category": null,
       "nationalFriendly": false,
-      "odds": null,
-      "forebet": null,
-      "sofascore": null,
-      "sofascoreFound": null,
+      "odds": {
+        "home": 1.95,
+        "draw": null,
+        "away": 1.68,
+        "bookmaker": "Pinnacle"
+      },
+      "forebet": {
+        "prediction": "2",
+        "probability": 52.0,
+        "exactScore": "3-1",
+        "overUnder": "Over 3.5",
+        "btts": null,
+        "homeProb": 48,
+        "drawProb": null,
+        "awayProb": 52
+      },
+      "sofascore": {
+        "home": 55,
+        "draw": null,
+        "away": 45,
+        "votes": 320
+      },
+      "sofascoreFound": true,
       "sofascoreSkipReason": null,
       "focusTeam": "away",
-      "scoring": null,
+      "scoring": {
+        "pick": "2",
+        "prob": 54.5,
+        "ev": -0.084,
+        "edge": -5.0,
+        "kelly": 0.0,
+        "confidence": 20.0,
+        "dataQuality": 0.82
+      },
       "tennis": null,
       "baseball": null,
       "confidence": 0,
       "value_bet": false,
-      "dataQuality": null,
-      "availability": null,
-      "explanation": null,
-      "predictionGrade": null
+      "dataQuality": {
+        "sources_available": 4,
+        "quality_score": 1.0,
+        "h2h_available": true,
+        "h2h_neutral": false,
+        "forebet_available": true,
+        "sofascore_available": true,
+        "gemini_available": true,
+        "odds_available": true,
+        "form_available": true,
+        "h2h_count": 5,
+        "consensus_strength": "weak",
+        "market_model_gap": 3.218,
+        "skip_reason": null
+      },
+      "availability": {
+        "home_days_since_last": null,
+        "away_days_since_last": null,
+        "home_matches_last_7d": 5,
+        "away_matches_last_7d": 5,
+        "home_retirement_flag": false,
+        "away_retirement_flag": false,
+        "schedule_density_home": "normal",
+        "schedule_density_away": "normal",
+        "fatigue_risk": "high",
+        "availability_impact": 0.0
+      },
+      "explanation": {
+        "primary_factors": [
+          "Form advantage confirmed"
+        ],
+        "risk_factors": [
+          "Fatigue risk: high",
+          "Sources disagree on prediction"
+        ],
+        "data_quality_note": "4/4 sources available (quality: 100%)",
+        "availability_note": "",
+        "expected_edge": -5.0,
+        "consensus_note": "weak (1 sources agree)"
+      },
+      "predictionGrade": "C"
     },
     {
       "id": 3084876247497509840,
@@ -1212,7 +1276,7 @@
         "home": 80,
         "draw": null,
         "away": 20,
-        "votes": 406
+        "votes": 506
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
