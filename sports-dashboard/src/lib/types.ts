@@ -98,9 +98,53 @@ export interface LiveStatRow {
 export interface LiveMatchEvent {
   minute: string
   side: 'home' | 'away'
-  type: 'goal' | 'penalty' | 'own_goal' | 'red_card' | 'yellow_card'
+  type: 'goal' | 'penalty' | 'own_goal' | 'red_card' | 'yellow_card' | 'substitution'
   player: string
   score: string
+  playerOut?: string
+  playerIn?: string
+}
+
+export interface LivePeriodScore {
+  period: string
+  home: number
+  away: number
+}
+
+export interface LivePlayByPlayRow {
+  period: string
+  homeScore: number
+  awayScore: number
+  scoredBy: 'home' | 'away'
+}
+
+export interface LiveLineupPlayer {
+  name: string
+  number?: string
+}
+
+export interface LiveLineups {
+  homeFormation: string
+  awayFormation: string
+  homeStarters: LiveLineupPlayer[]
+  awayStarters: LiveLineupPlayer[]
+  homeBench: LiveLineupPlayer[]
+  awayBench: LiveLineupPlayer[]
+}
+
+export interface LiveCommentaryRow {
+  minute: string
+  text: string
+}
+
+export interface LiveProbPoint {
+  ts: string
+  minute: string
+  homeScore: number | null
+  awayScore: number | null
+  home: number
+  draw: number
+  away: number
 }
 
 export interface LiveProbTriple {
@@ -126,12 +170,44 @@ export interface LiveMatchDetail {
   awayScore: number | null
   stats: LiveStatRow[]
   events: LiveMatchEvent[]
+  substitutions?: LiveMatchEvent[]
+  timeline?: LiveMatchEvent[]
+  periodScores?: LivePeriodScore[]
+  playByPlay?: LivePlayByPlayRow[]
+  lineups?: LiveLineups
+  commentary?: LiveCommentaryRow[]
+  probHistory?: LiveProbPoint[]
   redCardsHome: number
   redCardsAway: number
   yellowCardsHome: number
   yellowCardsAway: number
   analysis: LiveMatchAnalysis
   source: string
+  updatedAt: string
+}
+
+export interface LiveHotMatch {
+  eventId: string
+  sport: string
+  homeTeam: string
+  awayTeam: string
+  homeScore: number
+  awayScore: number
+  status: 'live' | 'halftime'
+  minute: string
+  league: string
+  country: string
+  hotScore: number
+  redCardsHome: number
+  redCardsAway: number
+  analysis: LiveMatchAnalysis
+}
+
+export interface LiveHotResponse {
+  sport: string
+  count: number
+  liveTotal: number
+  matches: LiveHotMatch[]
   updatedAt: string
 }
 

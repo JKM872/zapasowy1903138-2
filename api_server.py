@@ -2523,10 +2523,13 @@ def stripe_webhook():
 # =============================================================================
 
 _LIVE_ALL_SPORTS = ('football', 'basketball', 'hockey', 'volleyball', 'handball', 'tennis', 'baseball', 'table_tennis')
-_LIVE_SCORES_TTL = 30
-_LIVE_MATCH_DETAIL_TTL = 25
+_LIVE_SCORES_TTL = 20
+_LIVE_MATCH_DETAIL_TTL = 18
+_LIVE_HOT_TTL = 35
 _live_scores_cache_map: dict = {}
 _live_match_detail_cache: dict = {}
+_live_prob_history: dict = {}
+_live_hot_cache: dict = {}
 
 
 def _fetch_livesport_live_scores_cached(sport: str) -> tuple[list, bool]:
@@ -2634,22 +2637,34 @@ def get_live_scores():
         return jsonify({'scores': [], 'error': str(e), 'source': 'espn', 'sport': sport})
 
 
-def _fetch_live_match_detail_cached(event_id: str) -> dict:
+def _fetch_live_match_detail_cached(event_id: str, sport: str = 'football') -> dict:
     import time as _time
+    sp = (sport or 'football').strip().lower()
+    cache_key = f'{sp}|{event_id}'
     now = _time.time()
-    cached = _live_match_detail_cache.get(event_id)
+    cached = _live_match_detail_cache.get(cache_key)
     if cached and now - cached['ts'] < _LIVE_MATCH_DETAIL_TTL:
         return cached['data']
     try:
         from livesport_feed_client import LivesportFeedClient
         client = LivesportFeedClient(request_delay=0.02, timeout=8, max_retries=2)
-        detail = client.fetch_live_match_detail(event_id)
+        detail = client.fetch_live_match_detail(event_id, sport=sp)
     except Exception as e:
-        logger.warning('live match detail failed (%s): %s', event_id, e)
+        logger.warning('live match detail failed (%s/%s): %s', sp, event_id, e)
         detail = {
             'eventId': event_id,
             'stats': [],
             'events': [],
+            'substitutions': [],
+            'timeline': [],
+            'periodScores': [],
+            'playByPlay': [],
+            'lineups': {
+                'homeFormation': '', 'awayFormation': '',
+                'homeStarters': [], 'awayStarters': [],
+                'homeBench': [], 'awayBench': [],
+            },
+            'commentary': [],
             'redCardsHome': 0,
             'redCardsAway': 0,
             'yellowCardsHome': 0,
@@ -2657,13 +2672,77 @@ def _fetch_live_match_detail_cached(event_id: str) -> dict:
             'goalsHome': 0,
             'goalsAway': 0,
         }
-    _live_match_detail_cache[event_id] = {'data': detail, 'ts': now}
+    _live_match_detail_cache[cache_key] = {'data': detail, 'ts': now}
     return detail
+
+
+def _record_live_prob_point(event_id: str, minute: str, home_score, away_score, live_probs: dict) -> list:
+    from datetime import timezone as _tz
+    pts = _live_prob_history.setdefault(event_id, [])
+    point = {
+        'ts': datetime.now(_tz.utc).strftime('%H:%M:%S'),
+        'minute': str(minute or ''),
+        'homeScore': home_score,
+        'awayScore': away_score,
+        'home': live_probs.get('home', 0.0),
+        'draw': live_probs.get('draw', 0.0),
+        'away': live_probs.get('away', 0.0),
+    }
+    if not pts or (
+        pts[-1]['minute'] != point['minute']
+        or pts[-1]['homeScore'] != point['homeScore']
+        or pts[-1]['awayScore'] != point['awayScore']
+        or pts[-1]['home'] != point['home']
+    ):
+        pts.append(point)
+        del pts[:-40]
+    while len(_live_prob_history) > 200:
+        oldest_key = next(iter(_live_prob_history))
+        if oldest_key == event_id:
+            break
+        _live_prob_history.pop(oldest_key, None)
+    return list(pts)
+
+
+def _load_today_pre_probs_lookup() -> tuple[dict, dict]:
+    """Load numerical pre-match probabilities only (paywall-safe, zero pick labels)."""
+    by_eid: dict = {}
+    by_pair: dict = {}
+    today = datetime.now().strftime('%Y-%m-%d')
+    pat = _re.compile(rf'^matches_{_re.escape(today)}_([a-z_]+?)(?:_forebet|_pickly)\.json$')
+    if not os.path.isdir(RESULTS_DIR):
+        return by_eid, by_pair
+    for fname in os.listdir(RESULTS_DIR):
+        if not pat.match(fname):
+            continue
+        try:
+            with open(os.path.join(RESULTS_DIR, fname), encoding='utf-8') as fh:
+                payload = json.load(fh)
+        except Exception:
+            continue
+        for m in (payload.get('matches') or []):
+            if not isinstance(m, dict):
+                continue
+            fb = m.get('forebet') if isinstance(m.get('forebet'), dict) else {}
+            ph = fb.get('homeProb')
+            pd = fb.get('drawProb')
+            pa = fb.get('awayProb')
+            if ph is None or pa is None:
+                continue
+            probs = {'home': ph, 'draw': pd, 'away': pa}
+            eid = _event_id_from_match(m)
+            if eid:
+                by_eid[eid] = probs
+            ht = _normalize_team_name(m.get('homeTeam') or '')
+            at = _normalize_team_name(m.get('awayTeam') or '')
+            if ht and at:
+                by_pair[(ht, at)] = probs
+    return by_eid, by_pair
 
 
 @app.route('/api/live-match', methods=['GET'])
 def get_live_match():
-    """Live cumulative stats, key match events, and dynamic live win probability."""
+    """Live cumulative stats, timeline, play-by-play, lineups, commentary, and dynamic win prob."""
     event_id = (request.args.get('event_id') or '').strip()
     if not event_id:
         return jsonify({'error': 'event_id parameter required'}), 400
@@ -2701,7 +2780,7 @@ def get_live_match():
 
     status = status or 'live'
     minute = minute or ''
-    detail = _fetch_live_match_detail_cached(event_id)
+    detail = _fetch_live_match_detail_cached(event_id, sport=sport)
 
     pre_h = _opt_float(request.args.get('pre_home'))
     pre_d = _opt_float(request.args.get('pre_draw'))
@@ -2719,6 +2798,7 @@ def get_live_match():
         events_info=detail,
         pre_probs=pre_probs,
     )
+    prob_history = _record_live_prob_point(event_id, minute, home_score, away_score, analysis.get('liveProbs') or {})
 
     return jsonify({
         'eventId': event_id,
@@ -2729,6 +2809,13 @@ def get_live_match():
         'awayScore': away_score,
         'stats': detail.get('stats') or [],
         'events': detail.get('events') or [],
+        'substitutions': detail.get('substitutions') or [],
+        'timeline': detail.get('timeline') or detail.get('events') or [],
+        'periodScores': detail.get('periodScores') or [],
+        'playByPlay': detail.get('playByPlay') or [],
+        'lineups': detail.get('lineups') or {},
+        'commentary': detail.get('commentary') or [],
+        'probHistory': prob_history,
         'redCardsHome': detail.get('redCardsHome', 0),
         'redCardsAway': detail.get('redCardsAway', 0),
         'yellowCardsHome': detail.get('yellowCardsHome', 0),
@@ -2737,6 +2824,134 @@ def get_live_match():
         'source': 'livesport',
         'updatedAt': datetime.now().isoformat(),
     })
+
+
+@app.route('/api/live-hot', methods=['GET'])
+def get_live_hot():
+    """Live Momentum Scanner: surface the most compelling ongoing matches (paywall-safe)."""
+    import time as _time
+    from concurrent.futures import ThreadPoolExecutor
+
+    sport = (request.args.get('sport') or 'all').strip().lower()
+    now = _time.time()
+    cached = _live_hot_cache.get(sport)
+    if cached and now - cached['ts'] < _LIVE_HOT_TTL:
+        return jsonify(cached['data'])
+
+    live_all, _ = _fetch_livesport_live_scores_cached(sport)
+    ongoing = [r for r in live_all if r.get('status') in ('live', 'halftime')]
+    if not ongoing:
+        empty = {'sport': sport, 'count': 0, 'liveTotal': 0, 'matches': [], 'updatedAt': datetime.now().isoformat()}
+        _live_hot_cache[sport] = {'data': empty, 'ts': now}
+        return jsonify(empty)
+
+    pre_by_eid, pre_by_pair = _load_today_pre_probs_lookup()
+
+    def _pre_for(row: dict):
+        eid = row.get('eventId') or row.get('id')
+        if eid and eid in pre_by_eid:
+            return pre_by_eid[eid]
+        pair = (_normalize_team_name(row.get('homeTeam') or ''), _normalize_team_name(row.get('awayTeam') or ''))
+        return pre_by_pair.get(pair)
+
+    def _cand_rank(row: dict) -> tuple:
+        has_pre = 0 if _pre_for(row) else 1
+        diff = abs(int(row.get('homeScore') or 0) - int(row.get('awayScore') or 0))
+        return (has_pre, diff)
+
+    candidates = sorted(ongoing, key=_cand_rank)[:12]
+    details_by_id: dict = {}
+    with ThreadPoolExecutor(max_workers=min(6, len(candidates))) as pool:
+        futs = {
+            pool.submit(_fetch_live_match_detail_cached, c.get('eventId') or c.get('id'), c.get('sport') or 'football'): c
+            for c in candidates
+            if (c.get('eventId') or c.get('id'))
+        }
+        for fut, c in futs.items():
+            eid = c.get('eventId') or c.get('id')
+            try:
+                details_by_id[eid] = fut.result()
+            except Exception:
+                details_by_id[eid] = {}
+
+    from live_match_analyzer import analyze_live_match
+    scored: list = []
+    for c in candidates:
+        eid = c.get('eventId') or c.get('id')
+        sp = (c.get('sport') or 'football').lower()
+        hs = int(c.get('homeScore') or 0)
+        aws = int(c.get('awayScore') or 0)
+        diff = hs - aws
+        det = details_by_id.get(eid) or {}
+        pre = _pre_for(c)
+        analysis = analyze_live_match(
+            sport=sp,
+            status=c.get('status') or 'live',
+            home_score=hs,
+            away_score=aws,
+            minute=c.get('minute') or c.get('time') or '',
+            stats=det.get('stats') or [],
+            events_info=det,
+            pre_probs=pre,
+        )
+        pressure = int(analysis.get('pressureIndex') or 0)
+        signals = analysis.get('signals') or []
+        rc_h = int(det.get('redCardsHome') or 0)
+        rc_a = int(det.get('redCardsAway') or 0)
+        hot = 0
+        if rc_h != rc_a:
+            hot += 35
+        if pre:
+            try:
+                ph = float(pre.get('home') or 0)
+                pa = float(pre.get('away') or 0)
+                if (ph >= 52 and diff <= 0 and pressure >= 20) or (pa >= 52 and diff >= 0 and pressure <= -20):
+                    hot += 30
+            except (TypeError, ValueError):
+                pass
+        if signals:
+            hot += 12 * min(3, len(signals))
+        if abs(pressure) >= 25:
+            hot += 15
+        close_cap = 8 if sp == 'basketball' else 1
+        if abs(diff) <= close_cap:
+            hot += 10
+        hot = min(100, hot)
+
+        scored.append({
+            'eventId': eid,
+            'sport': sp,
+            'homeTeam': c.get('homeTeam') or '',
+            'awayTeam': c.get('awayTeam') or '',
+            'homeScore': hs,
+            'awayScore': aws,
+            'status': c.get('status') or 'live',
+            'minute': c.get('minute') or c.get('time') or '',
+            'league': c.get('league') or '',
+            'country': c.get('country') or '',
+            'hotScore': hot,
+            'redCardsHome': rc_h,
+            'redCardsAway': rc_a,
+            'hasStats': bool(det.get('stats')),
+            'analysis': analysis,
+        })
+
+    scored.sort(key=lambda x: (-x['hotScore'], -abs(x['analysis'].get('pressureIndex') or 0)))
+    hot_matches = [x for x in scored if x['hotScore'] >= 20]
+    if not hot_matches:
+        hot_matches = [x for x in scored if x['hasStats'] or x['analysis'].get('signals')][:6]
+    for item in hot_matches:
+        item.pop('hasStats', None)
+
+    payload = {
+        'sport': sport,
+        'count': len(hot_matches),
+        'liveTotal': len(ongoing),
+        'matches': hot_matches[:8],
+        'updatedAt': datetime.now().isoformat(),
+    }
+    _live_hot_cache[sport] = {'data': payload, 'ts': now}
+    return jsonify(payload)
 
 
 # Serve sample data for development

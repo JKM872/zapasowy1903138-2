@@ -838,6 +838,9 @@ def parse_live_events_feed(text: str) -> Dict[str, Any]:
     """Parse df_sui_1_{event_id} for goals and cards (skips routine substitutions)."""
     empty = {
         'events': [],
+        'substitutions': [],
+        'timeline': [],
+        'periodScores': [],
         'redCardsHome': 0,
         'redCardsAway': 0,
         'yellowCardsHome': 0,
@@ -848,18 +851,43 @@ def parse_live_events_feed(text: str) -> Dict[str, Any]:
     if not text:
         return empty
     events: List[Dict[str, Any]] = []
+    substitutions: List[Dict[str, Any]] = []
+    timeline: List[Dict[str, Any]] = []
+    period_scores: List[Dict[str, Any]] = []
     rc_h = rc_a = yc_h = yc_a = g_h = g_a = 0
     for tok in text.split('~'):
+        if 'AC÷' in tok and 'IG÷' in tok and 'IH÷' in tok:
+            pd = _kv_dict(tok)
+            p_lbl = str(pd.get('AC') or '').strip()
+            ig, ih = _safe_int(pd.get('IG')), _safe_int(pd.get('IH'))
+            if p_lbl and ig is not None and ih is not None:
+                period_scores.append({'period': p_lbl, 'home': ig, 'away': ih})
+            continue
         if 'III÷' not in tok or 'IK÷' not in tok:
             continue
         d = _kv_dict(tok)
         kind_raw = str(d.get('IK') or '').strip()
         kind_l = kind_raw.lower()
-        if 'substitution' in kind_l:
-            continue
         side_raw = str(d.get('IA') or '').strip()
         side = 'home' if side_raw == '1' else ('away' if side_raw == '2' else '')
         if not side:
+            continue
+        if 'substitution' in kind_l:
+            m_out = re.search(r'IE÷6¬IF÷([^¬]+)', tok)
+            m_in = re.search(r'IE÷7¬IF÷([^¬]+)', tok)
+            p_out = m_out.group(1).strip() if m_out else str(d.get('IF') or '').strip()
+            p_in = m_in.group(1).strip() if m_in else ''
+            sub = {
+                'minute': str(d.get('IB') or '').strip(),
+                'side': side,
+                'type': 'substitution',
+                'player': p_out or p_in,
+                'playerOut': p_out,
+                'playerIn': p_in,
+                'score': '',
+            }
+            substitutions.append(sub)
+            timeline.append(sub)
             continue
         ev_type = ''
         if 'own goal' in kind_l:
@@ -892,15 +920,20 @@ def parse_live_events_feed(text: str) -> Dict[str, Any]:
         inx = str(d.get('INX') or '').strip()
         iox = str(d.get('IOX') or '').strip()
         score_str = f'{inx}-{iox}' if (inx != '' and iox != '') else ''
-        events.append({
+        item = {
             'minute': str(d.get('IB') or '').strip(),
             'side': side,
             'type': ev_type,
             'player': str(d.get('IF') or '').strip(),
             'score': score_str,
-        })
+        }
+        events.append(item)
+        timeline.append(item)
     return {
         'events': events,
+        'substitutions': substitutions,
+        'timeline': timeline,
+        'periodScores': period_scores,
         'redCardsHome': rc_h,
         'redCardsAway': rc_a,
         'yellowCardsHome': yc_h,
@@ -908,6 +941,100 @@ def parse_live_events_feed(text: str) -> Dict[str, Any]:
         'goalsHome': g_h,
         'goalsAway': g_a,
     }
+
+
+def parse_play_by_play_feed(text: str) -> List[Dict[str, Any]]:
+    """Parse df_mh_1_{event_id} scoring sequence (basketball, volleyball, tennis, handball)."""
+    if not text:
+        return []
+    cur_period = ''
+    out: List[Dict[str, Any]] = []
+    for tok in text.split('~'):
+        if not tok:
+            continue
+        if 'HA÷' in tok:
+            d = _kv_dict(tok)
+            if d.get('HA'):
+                cur_period = str(d['HA']).strip()
+            continue
+        if 'HC÷' not in tok or 'HE÷' not in tok:
+            continue
+        d = _kv_dict(tok)
+        hs, aws = _safe_int(d.get('HC')), _safe_int(d.get('HE'))
+        if hs is None or aws is None:
+            continue
+        hk = str(d.get('HK') or '').strip()
+        scored_by = 'home' if hk == '1' else ('away' if hk == '2' else '')
+        if not scored_by:
+            if out:
+                scored_by = 'home' if hs > out[-1]['homeScore'] else 'away'
+            else:
+                scored_by = 'home' if hs >= aws else 'away'
+        out.append({
+            'period': cur_period or 'LIVE',
+            'homeScore': hs,
+            'awayScore': aws,
+            'scoredBy': scored_by,
+        })
+    return out
+
+
+def parse_live_lineups_feed(text: str) -> Dict[str, Any]:
+    """Gracefully parse df_li_1_{event_id} formations, starters, and bench."""
+    res: Dict[str, Any] = {
+        'homeFormation': '',
+        'awayFormation': '',
+        'homeStarters': [],
+        'awayStarters': [],
+        'homeBench': [],
+        'awayBench': [],
+    }
+    if not text or len(text.strip()) < 10:
+        return res
+    section = 'starters'
+    for tok in text.split('~'):
+        if not tok:
+            continue
+        d = _kv_dict(tok)
+        if d.get('LC'):
+            sec = str(d['LC']).strip().lower()
+            if 'sub' in sec or 'bench' in sec:
+                section = 'bench'
+            elif 'start' in sec or 'lineup' in sec:
+                section = 'starters'
+        if d.get('LT'):
+            side_hint = str(d.get('LF') or '').strip()
+            if side_hint == '1' and not res['homeFormation']:
+                res['homeFormation'] = str(d['LT']).strip()
+            elif side_hint == '2' and not res['awayFormation']:
+                res['awayFormation'] = str(d['LT']).strip()
+        name = str(d.get('LI') or '').strip()
+        side = str(d.get('LF') or '').strip()
+        if not name or side not in ('1', '2'):
+            continue
+        player = {'name': name, 'number': str(d.get('LJ') or '').strip()}
+        if side == '1':
+            res['homeStarters' if section == 'starters' else 'homeBench'].append(player)
+        else:
+            res['awayStarters' if section == 'starters' else 'awayBench'].append(player)
+    return res
+
+
+def parse_live_commentary_feed(text: str) -> List[Dict[str, Any]]:
+    """Gracefully parse df_lc_1_{event_id} live text commentary rows."""
+    if not text or len(text.strip()) < 10:
+        return []
+    out: List[Dict[str, Any]] = []
+    for tok in text.split('~'):
+        if 'MB÷' not in tok:
+            continue
+        d = _kv_dict(tok)
+        msg = str(d.get('MB') or '').strip()
+        if not msg:
+            continue
+        minute = str(d.get('MA') or d.get('IB') or '').strip()
+        out.append({'minute': minute, 'text': msg})
+    return out
 
 
 def standings_rows_sorted(table: Dict[str, Dict[str, Any]]) -> List[Dict[str, Any]]:
@@ -1156,15 +1283,31 @@ class LivesportFeedClient:
             })
         return out
 
-    def fetch_live_match_detail(self, event_id: str) -> Dict[str, Any]:
-        """Fetch live cumulative stats and key match events (goals/cards) for one event."""
+    def fetch_live_match_detail(self, event_id: str, sport: str = 'football') -> Dict[str, Any]:
+        """Fetch live cumulative stats, timeline, play-by-play, lineups, and commentary."""
+        sp = (sport or 'football').strip().lower()
         st_raw = self._fetch_text(f'df_st_1_{event_id}')
         ev_raw = self._fetch_text(f'df_sui_1_{event_id}')
         stats = parse_live_stats_feed(st_raw)
         ev_info = parse_live_events_feed(ev_raw)
+        play_by_play: List[Dict[str, Any]] = []
+        if sp in ('basketball', 'volleyball', 'tennis', 'table_tennis', 'handball'):
+            play_by_play = parse_play_by_play_feed(self._fetch_text(f'df_mh_1_{event_id}'))
+        lineups: Dict[str, Any] = {
+            'homeFormation': '', 'awayFormation': '',
+            'homeStarters': [], 'awayStarters': [],
+            'homeBench': [], 'awayBench': [],
+        }
+        commentary: List[Dict[str, Any]] = []
+        if sp == 'football':
+            lineups = parse_live_lineups_feed(self._fetch_text(f'df_li_1_{event_id}'))
+            commentary = parse_live_commentary_feed(self._fetch_text(f'df_lc_1_{event_id}'))
         return {
             'eventId': event_id,
             'stats': stats,
+            'playByPlay': play_by_play,
+            'lineups': lineups,
+            'commentary': commentary,
             **ev_info,
         }
 
@@ -1183,8 +1326,11 @@ __all__ = [
     'parse_bulk_odds_feed',
     'parse_day_feed',
     'parse_h2h_feed',
+    'parse_live_commentary_feed',
     'parse_live_events_feed',
+    'parse_live_lineups_feed',
     'parse_live_stats_feed',
+    'parse_play_by_play_feed',
     'parse_standings_feed',
     'resolve_sport_list',
     'standings_rows_sorted',

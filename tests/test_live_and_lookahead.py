@@ -33,8 +33,9 @@ SAMPLE_STATS_FEED = (
 )
 
 SAMPLE_EVENTS_FEED = (
+    '~AC÷1st Half¬IG÷1¬IH÷0¬'
     '~III÷g1¬IA÷1¬IB÷14\'¬IK÷Goal¬IF÷Saka B.¬INX÷1¬IOX÷0¬'
-    '~III÷s1¬IA÷1¬IB÷60\'¬IK÷Substitution - Out¬IF÷Odegaard M.¬'
+    '~III÷s1¬IA÷1¬IB÷60\'¬IE÷6¬IF÷Odegaard M.¬IE÷7¬IF÷Nwaneri E.¬IK÷Substitution - Out¬'
     '~III÷y1¬IA÷2¬IB÷62\'¬IK÷Yellow Card¬IF÷Caicedo M.¬'
     '~III÷r1¬IA÷2¬IB÷71\'¬IK÷Red Card¬IF÷Jackson N.¬'
     '~III÷g2¬IA÷2¬IB÷79\'¬IK÷Penalty¬IF÷Palmer C.¬INX÷1¬IOX÷1¬'
@@ -149,7 +150,7 @@ def test_api_live_scores_and_live_match_endpoints(monkeypatch):
         return ([], False)
 
     monkeypatch.setattr(api_server, '_fetch_livesport_live_scores_cached', fake_scores)
-    monkeypatch.setattr(api_server, '_fetch_live_match_detail_cached', lambda eid: {
+    monkeypatch.setattr(api_server, '_fetch_live_match_detail_cached', lambda eid, sport='football': {
         'eventId': eid,
         'stats': lfc.parse_live_stats_feed(SAMPLE_STATS_FEED),
         **lfc.parse_live_events_feed(SAMPLE_EVENTS_FEED),
@@ -170,3 +171,95 @@ def test_api_live_scores_and_live_match_endpoints(monkeypatch):
     assert len(r2['stats']) == 4
     assert r2['analysis']['liveProbs']['home'] > 50.0
     assert r2['analysis']['pressureIndex'] > 30
+
+
+def test_parse_timeline_subs_period_scores_pbp_lineups_commentary():
+    ev = lfc.parse_live_events_feed(SAMPLE_EVENTS_FEED)
+    assert ev['periodScores'] == [{'period': '1st Half', 'home': 1, 'away': 0}]
+    assert len(ev['substitutions']) == 1
+    assert ev['substitutions'][0]['playerOut'] == 'Odegaard M.'
+    assert ev['substitutions'][0]['playerIn'] == 'Nwaneri E.'
+    assert len(ev['timeline']) == 5
+
+    pbp_raw = (
+        '~HA÷1st Quarter¬HB÷Point by point¬'
+        '~HC÷0¬HE÷2¬HJ÷2¬HK÷2¬'
+        '~HC÷3¬HE÷2¬HJ÷1¬HK÷1¬'
+    )
+    pbp = lfc.parse_play_by_play_feed(pbp_raw)
+    assert len(pbp) == 2
+    assert pbp[0] == {'period': '1st Quarter', 'homeScore': 0, 'awayScore': 2, 'scoredBy': 'away'}
+    assert pbp[1] == {'period': '1st Quarter', 'homeScore': 3, 'awayScore': 2, 'scoredBy': 'home'}
+
+    li_raw = '~LC÷Starting Lineups¬~LF÷1¬LT÷4-3-3¬~LF÷1¬LI÷Raya D.¬LJ÷22¬~LF÷2¬LI÷Sanchez R.¬LJ÷1¬'
+    li = lfc.parse_live_lineups_feed(li_raw)
+    assert li['homeFormation'] == '4-3-3'
+    assert li['homeStarters'][0]['name'] == 'Raya D.'
+    assert li['awayStarters'][0]['name'] == 'Sanchez R.'
+    assert lfc.parse_live_lineups_feed('')['homeStarters'] == []
+
+    lc_raw = "~MA÷74'¬MB÷Big save by the keeper!¬"
+    lc = lfc.parse_live_commentary_feed(lc_raw)
+    assert lc == [{'minute': "74'", 'text': 'Big save by the keeper!'}]
+    assert lfc.parse_live_commentary_feed('0') == []
+
+
+def test_api_live_match_prob_history_and_hot_scanner(monkeypatch, tmp_path):
+    monkeypatch.setattr(api_server, 'RESULTS_DIR', str(tmp_path))
+    api_server._live_scores_cache_map.clear()
+    api_server._live_match_detail_cache.clear()
+    api_server._live_prob_history.clear()
+    api_server._live_hot_cache.clear()
+
+    def fake_scores(sport):
+        return ([
+            {
+                'id': 'evHot1', 'eventId': 'evHot1',
+                'homeTeam': 'Alpha', 'awayTeam': 'Beta',
+                'homeScore': 0, 'awayScore': 0, 'status': 'live',
+                'time': '65', 'minute': '65', 'league': 'Premier League',
+                'country': 'England', 'sport': 'football', 'periodScores': [],
+            },
+            {
+                'id': 'evQuiet2', 'eventId': 'evQuiet2',
+                'homeTeam': 'Gamma', 'awayTeam': 'Delta',
+                'homeScore': 3, 'awayScore': 0, 'status': 'live',
+                'time': '85', 'minute': '85', 'league': 'Friendly',
+                'country': 'World', 'sport': 'football', 'periodScores': [],
+            },
+        ], False)
+
+    def fake_detail(eid, sport='football'):
+        if eid == 'evHot1':
+            return {
+                'eventId': eid,
+                'stats': lfc.parse_live_stats_feed(SAMPLE_STATS_FEED),
+                'playByPlay': [],
+                'lineups': {},
+                'commentary': [],
+                **lfc.parse_live_events_feed(SAMPLE_EVENTS_FEED),
+            }
+        return {
+            'eventId': eid, 'stats': [], 'events': [], 'substitutions': [], 'timeline': [],
+            'periodScores': [], 'playByPlay': [], 'lineups': {}, 'commentary': [],
+            'redCardsHome': 0, 'redCardsAway': 0, 'yellowCardsHome': 0, 'yellowCardsAway': 0,
+            'goalsHome': 0, 'goalsAway': 0,
+        }
+
+    monkeypatch.setattr(api_server, '_fetch_livesport_live_scores_cached', fake_scores)
+    monkeypatch.setattr(api_server, '_fetch_live_match_detail_cached', fake_detail)
+
+    client = api_server.app.test_client()
+    r1 = client.get('/api/live-match?event_id=evHot1&sport=football&home_score=0&away_score=0&minute=65&status=live').get_json()
+    r2 = client.get('/api/live-match?event_id=evHot1&sport=football&home_score=1&away_score=0&minute=72&status=live').get_json()
+    assert len(r1['probHistory']) == 1
+    assert len(r2['probHistory']) == 2
+    assert r2['probHistory'][1]['home'] > r2['probHistory'][0]['home']
+    assert len(r2['timeline']) == 5
+
+    hot = client.get('/api/live-hot?sport=football').get_json()
+    assert hot['liveTotal'] == 2
+    assert hot['count'] >= 1
+    assert hot['matches'][0]['eventId'] == 'evHot1'
+    assert hot['matches'][0]['hotScore'] >= 50
+    assert 'pick' not in hot['matches'][0]  # paywall-safe

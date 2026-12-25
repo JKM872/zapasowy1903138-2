@@ -15,6 +15,7 @@ import type {
   CompetitionTableData,
   MatchStandingsResponse,
   LiveMatchDetail,
+  LiveHotResponse,
 } from './types'
 
 /** Get auth token from zustand store (lazy import to avoid circular deps) */
@@ -136,6 +137,11 @@ export async function getLiveMatchDetail(params: {
   if (params.preDraw != null) sp.set('pre_draw', String(params.preDraw))
   if (params.preAway != null) sp.set('pre_away', String(params.preAway))
   return fetchApi(`/api/live-match?${sp.toString()}`)
+}
+
+export async function getLiveHotMatches(sport: string = 'all'): Promise<LiveHotResponse> {
+  const sp = encodeURIComponent(sport || 'all')
+  return fetchApi(`/api/live-hot?sport=${sp}`)
 }
 
 // ---------------------------------------------------------------------------

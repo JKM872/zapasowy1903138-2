@@ -5,7 +5,7 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
-import { Bookmark, ChevronDown, ChevronRight, Gem, Lock, Shield, Trophy, UserX } from 'lucide-react'
+import { Bell, BellRing, Bookmark, ChevronDown, ChevronRight, Gem, Lock, Shield, Trophy, UserX } from 'lucide-react'
 import { toast } from 'sonner'
 import { Badge } from '@/components/ui/badge'
 import { cn } from '@/lib/utils'
@@ -24,6 +24,7 @@ import type { Match, LiveScore } from '@/lib/types'
 import { OddsMoveBadge, TeamNewsBadge } from './PickSignals'
 import { MatchStandingsPanel } from './MatchStandingsPanel'
 import { useWatchlistStore, watchlistKey } from '@/store/watchlistStore'
+import { useLiveWatchStore } from '@/store/liveWatchStore'
 
 const INDIVIDUAL_STANDINGS_SPORTS = new Set([
   'tennis', 'table_tennis', 'badminton', 'darts', 'snooker', 'mma', 'boxing',
@@ -94,6 +95,9 @@ export function MatchRow({
   const wKey = watchlistKey(match.sport, match.date, match.homeTeam, match.awayTeam)
   const isSaved = useWatchlistStore((s) => s.items.some((i) => i.key === wKey))
   const toggleWatchlist = useWatchlistStore((s) => s.toggle)
+  const liveEventId = match.eventId || liveScore?.eventId || ''
+  const isLiveWatched = useLiveWatchStore((s) => Boolean(liveEventId) && s.watchedIds.includes(liveEventId))
+  const toggleLiveWatch = useLiveWatchStore((s) => s.toggleWatch)
 
   const handleToggleWatch = (e: React.MouseEvent) => {
     e.stopPropagation()
@@ -352,6 +356,28 @@ export function MatchRow({
               <Gem className="h-2.5 w-2.5" />
               <span className="hidden sm:inline">Value</span>
             </Badge>
+          )}
+
+          {isLive && liveEventId && (
+            <button
+              type="button"
+              onClick={e => {
+                e.stopPropagation()
+                const added = toggleLiveWatch(liveEventId)
+                toast(added ? `Watching ${match.homeTeam} vs ${match.awayTeam} LIVE` : 'Removed from Live Watch')
+              }}
+              aria-label={isLiveWatched ? 'Stop watching live' : 'Watch match live'}
+              title={isLiveWatched ? 'Watching live (click to remove)' : 'Pin match in /live tracker'}
+              className={cn(
+                'inline-flex shrink-0 items-center gap-1 rounded border px-1.5 py-0 text-[10px] font-semibold transition-colors',
+                isLiveWatched
+                  ? 'border-amber-500/50 bg-amber-500/15 text-amber-700 dark:text-amber-300'
+                  : 'border-red-500/35 bg-red-500/10 text-red-600 hover:bg-red-500/20 dark:text-red-400',
+              )}
+            >
+              {isLiveWatched ? <BellRing className="h-2.5 w-2.5" /> : <Bell className="h-2.5 w-2.5" />}
+              <span>{isLiveWatched ? 'Watching' : 'Live'}</span>
+            </button>
           )}
 
           {showTableToggle && (

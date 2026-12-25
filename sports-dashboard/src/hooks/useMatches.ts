@@ -70,9 +70,21 @@ export function useLiveScores(sport: string = 'all') {
   return useQuery({
     queryKey: ['live-scores', sport || 'all'],
     queryFn: () => api.getLiveScores(sport || 'all'),
-    staleTime: 15_000,            // 15s stale
-    refetchInterval: 30_000,      // Poll every 30s
+    staleTime: 10_000,            // 10s stale
+    refetchInterval: 20_000,      // Poll every 20s
     refetchIntervalInBackground: false,  // Stop when tab is inactive
+  })
+}
+
+export function useLiveHotMatches(sport: string = 'all', enabled = true) {
+  return useQuery({
+    queryKey: ['live-hot', sport || 'all'],
+    queryFn: () => api.getLiveHotMatches(sport || 'all'),
+    enabled,
+    staleTime: 20_000,
+    refetchInterval: enabled ? 45_000 : false,
+    refetchIntervalInBackground: false,
+    retry: 1,
   })
 }
 
@@ -114,8 +126,8 @@ export function useLiveMatchDetail(
         preAway: params.preAway,
       }),
     enabled: enabled && Boolean(params.eventId),
-    staleTime: 15_000,
-    refetchInterval: enabled && isLive ? 30_000 : false,
+    staleTime: 10_000,
+    refetchInterval: enabled && isLive ? 20_000 : false,
     refetchIntervalInBackground: false,
     retry: 1,
   })

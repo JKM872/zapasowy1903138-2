@@ -9,6 +9,7 @@ import {
   Layers,
   LayoutGrid,
   Newspaper,
+  Radio,
   Star,
   Ticket,
   TrendingDown,
@@ -35,7 +36,8 @@ export const NAV_GROUPS: NavGroup[] = [
   {
     title: 'Core',
     items: [
-      { href: '/',         label: 'Matches',        pageTitle: 'Daily Matches & Odds',     icon: LayoutGrid },
+      { href: '/',         label: 'Matches',        pageTitle: 'Daily Matches & Odds',         icon: LayoutGrid },
+      { href: '/live',     label: 'Live',           pageTitle: 'Live Match Centre & Momentum', icon: Radio, liveDot: true },
       { href: '/top',      label: 'Top Picks',      pageTitle: 'Top Picks',                icon: Star,      badge: 'PRO' },
       { href: '/standings',label: 'Tables',         pageTitle: 'League & Cup Tables',      icon: Trophy },
       { href: '/totals',   label: 'Lines & Totals', pageTitle: 'Lines & Totals',           icon: Layers },
@@ -73,6 +75,7 @@ const EXTRA_TITLES: Record<string, string> = {
   '/contact': 'Contact PicklyPro',
   '/team': 'Team History & Form',
   '/standings': 'League & Cup Tables',
+  '/live': 'Live Match Centre & Momentum',
   '/leaderboard': 'Leaderboard',
   '/responsible-gambling': 'Responsible Gambling',
   '/privacy': 'Privacy Policy',
