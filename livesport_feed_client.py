@@ -356,6 +356,11 @@ def parse_day_feed(text: str, sport: str) -> List[Dict[str, Any]]:
             sport=sport_l,
         )
 
+        home_img = (d.get('OA') or '').strip()
+        away_img = (d.get('OB') or '').strip()
+        home_logo = f'https://static.flashscore.com/res/image/data/{home_img}' if home_img and '.' in home_img else None
+        away_logo = f'https://static.flashscore.com/res/image/data/{away_img}' if away_img and '.' in away_img else None
+
         out.append({
             'event_id': event_id,
             'sport': sport_l,
@@ -365,6 +370,8 @@ def parse_day_feed(text: str, sport: str) -> List[Dict[str, Any]]:
             'away_id': (d.get('PY') or '').strip() or None,
             'home_slug': (d.get('WU') or '').strip() or None,
             'away_slug': (d.get('WV') or '').strip() or None,
+            'home_logo': home_logo,
+            'away_logo': away_logo,
             'kickoff_ts': ts,
             'kickoff_utc': kickoff_utc,
             'match_date': match_date,
@@ -1544,6 +1551,8 @@ class LivesportFeedClient:
                 'country': m.get('country') or '',
                 'sport': sport_l,
                 'periodScores': m.get('period_scores') or [],
+                'homeLogo': m.get('home_logo'),
+                'awayLogo': m.get('away_logo'),
             })
         return out
 

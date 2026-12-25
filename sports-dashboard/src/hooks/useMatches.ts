@@ -98,8 +98,9 @@ export function useAvailableDates() {
 }
 
 export function useLiveScores(sport: string = 'all') {
+  const userId = useAuthStore((s) => s.user?.id ?? 'anon')
   return useQuery({
-    queryKey: ['live-scores', sport || 'all'],
+    queryKey: ['live-scores', sport || 'all', userId],
     queryFn: () => api.getLiveScores(sport || 'all'),
     staleTime: 10_000,            // 10s stale
     refetchInterval: 20_000,      // Poll every 20s
@@ -108,8 +109,9 @@ export function useLiveScores(sport: string = 'all') {
 }
 
 export function useLiveHotMatches(sport: string = 'all', enabled = true) {
+  const userId = useAuthStore((s) => s.user?.id ?? 'anon')
   return useQuery({
-    queryKey: ['live-hot', sport || 'all'],
+    queryKey: ['live-hot', sport || 'all', userId],
     queryFn: () => api.getLiveHotMatches(sport || 'all'),
     enabled,
     staleTime: 20_000,

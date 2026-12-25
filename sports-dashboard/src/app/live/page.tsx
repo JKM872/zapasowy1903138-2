@@ -1,13 +1,15 @@
 // ============================================================================
-// /live – Zero-cost Live Match Centre, Multi-Live Tracker & Momentum Scanner
+// /live – High-contrast Live Match Centre with Team Logos & PicklyPro Picks
 // ============================================================================
 'use client'
 
 import { useEffect, useMemo, useRef, useState } from 'react'
+import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import {
-  Bell, BellOff, BellRing, ChevronDown, ExternalLink, Flame, Loader2, Radio, Search,
-  Volume2, VolumeX, X,
+  BarChart3, Bell, BellOff, BellRing, CheckCircle2, ChevronUp, Crown,
+  ExternalLink, Flame, Loader2, Lock, MinusCircle, Radio, Search, Target,
+  Volume2, VolumeX, X, XCircle,
 } from 'lucide-react'
 import { toast } from 'sonner'
 import { Badge } from '@/components/ui/badge'
@@ -15,31 +17,49 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import { SportIcon } from '@/components/shared/SportIcon'
+import { EntityAvatar } from '@/components/match/SideAvatar'
+import { GradeBadge } from '@/components/match/GradeBadge'
 import { LiveMatchPanel } from '@/components/match/LiveMatchPanel'
 import { cn } from '@/lib/utils'
 import { getSportConfig } from '@/lib/constants'
+import { formatPct } from '@/lib/format'
 import {
   playGoalChime,
   requestBrowserNotificationPermission,
   sendBrowserNotification,
 } from '@/lib/liveAlerts'
+import { matchHref } from '@/lib/api'
 import { useLiveHotMatches, useLiveScores } from '@/hooks/useMatches'
 import { useLiveWatchStore } from '@/store/liveWatchStore'
 import { useMatchViewStore } from '@/store/matchViewStore'
-import { matchHref } from '@/lib/api'
-import type { LiveHotMatch, LiveScore, Match, Sport } from '@/lib/types'
+import { useOddsFormat } from '@/store/oddsFormatStore'
+import type { LiveHotMatch, LiveScore, Match, Prediction, Sport } from '@/lib/types'
 
 const LIVE_SPORTS = [
   'all', 'football', 'basketball', 'hockey', 'volleyball',
   'handball', 'tennis', 'table_tennis', 'baseball',
 ]
 
+type PickFilter = 'all' | 'picks' | 'ab' | 'leading'
+
 function liveToMatch(ls: LiveScore): Match {
+  const locked = Boolean(ls.predictionLocked)
+  const hasForebet =
+    !locked && (
+      ls.preProbs?.home != null
+      || ls.preProbs?.away != null
+      || Boolean(ls.exactScore || ls.overUnder || ls.btts)
+    )
+  const hasScoring = !locked && Boolean(ls.pick)
   return {
     id: ls.id,
     eventId: ls.eventId || String(ls.id),
     homeTeam: ls.homeTeam,
     awayTeam: ls.awayTeam,
+    homeLogo: ls.homeLogo ?? undefined,
+    awayLogo: ls.awayLogo ?? undefined,
+    homeMedia: ls.homeMedia ?? undefined,
+    awayMedia: ls.awayMedia ?? undefined,
     time: ls.minute || ls.time || '',
     date: new Date().toISOString().slice(0, 10),
     sport: ls.sport as Sport,
@@ -47,12 +67,37 @@ function liveToMatch(ls: LiveScore): Match {
     country: ls.country || null,
     matchUrl: null,
     qualifies: false,
-    forebet: null,
+    locked,
+    predictionGrade: (ls.predictionGrade as Match['predictionGrade']) ?? undefined,
+    confidence: locked ? undefined : (ls.confidence ?? undefined),
+    forebet: hasForebet
+      ? {
+          prediction: (['1', 'X', '2', '1X', 'X2', '12'].includes(ls.pick ?? '') ? ls.pick : null) as Prediction,
+          probability: ls.confidence ?? null,
+          exactScore: ls.exactScore ?? null,
+          overUnder: ls.overUnder ?? null,
+          btts: ls.btts ?? null,
+          homeProb: ls.preProbs?.home ?? null,
+          drawProb: ls.preProbs?.draw ?? null,
+          awayProb: ls.preProbs?.away ?? null,
+        }
+      : null,
+    scoring: hasScoring
+      ? {
+          pick: ls.pick ?? '',
+          prob: ls.confidence ?? 0,
+          ev: ls.ev ?? 0,
+          edge: ls.edge ?? 0,
+          kelly: 0,
+          confidence: ls.confidence ?? 0,
+          dataQuality: 1,
+        }
+      : null,
     sofascore: null,
-    odds: null,
+    odds: locked ? null : (ls.odds ?? null),
     h2h: null,
-    homeForm: [],
-    awayForm: [],
+    homeForm: ls.homeForm ?? [],
+    awayForm: ls.awayForm ?? [],
     formAdvantage: false,
     focusTeam: 'home',
   }
@@ -72,7 +117,150 @@ function hotToLiveScore(h: LiveHotMatch): LiveScore {
     league: h.league,
     country: h.country,
     sport: h.sport,
+    homeLogo: h.homeLogo,
+    awayLogo: h.awayLogo,
+    homeMedia: h.homeMedia,
+    awayMedia: h.awayMedia,
+    predictionGrade: h.predictionGrade,
+    predictionLocked: h.predictionLocked,
+    hasPrediction: h.hasPrediction,
+    pick: h.pick,
+    pickLabel: h.pickLabel,
+    pickOdds: h.pickOdds,
+    pickStatus: h.pickStatus,
+    odds: h.odds,
+    confidence: h.confidence,
+    preProbs: h.preProbs,
+    ev: h.ev,
+    edge: h.edge,
+    exactScore: h.exactScore,
+    overUnder: h.overUnder,
+    btts: h.btts,
+    recommendation: h.recommendation,
+    homeForm: h.homeForm,
+    awayForm: h.awayForm,
   }
+}
+
+function statusPill(status?: LiveScore['pickStatus']) {
+  switch (status) {
+    case 'winning':
+      return {
+        label: 'LEADING',
+        cls: 'border-emerald-500/45 bg-emerald-500/15 text-emerald-700 dark:text-emerald-300',
+        Icon: CheckCircle2,
+      }
+    case 'won':
+      return {
+        label: 'WON',
+        cls: 'border-emerald-600 bg-emerald-600 text-white',
+        Icon: CheckCircle2,
+      }
+    case 'drawing':
+      return {
+        label: 'LEVEL',
+        cls: 'border-amber-500/45 bg-amber-500/15 text-amber-800 dark:text-amber-300',
+        Icon: MinusCircle,
+      }
+    case 'losing':
+      return {
+        label: 'TRAILING',
+        cls: 'border-rose-500/45 bg-rose-500/15 text-rose-700 dark:text-rose-300',
+        Icon: XCircle,
+      }
+    case 'lost':
+      return {
+        label: 'LOST',
+        cls: 'border-rose-600 bg-rose-600 text-white',
+        Icon: XCircle,
+      }
+    default:
+      return null
+  }
+}
+
+function PicklyPredictionStrip({ ls }: { ls: LiveScore }) {
+  const { fmtOdds } = useOddsFormat()
+  if (ls.predictionLocked) {
+    return (
+      <div className="flex flex-wrap items-center gap-2 rounded-lg border border-amber-500/40 bg-amber-500/10 px-2.5 py-1.5 text-xs">
+        <GradeBadge grade={ls.predictionGrade || 'A'} />
+        <span className="inline-flex items-center gap-1 font-semibold text-amber-800 dark:text-amber-300">
+          <Lock className="h-3 w-3 shrink-0" />
+          Grade A pick hidden
+        </span>
+        <Link
+          href="/pricing"
+          onClick={(e) => e.stopPropagation()}
+          className="ml-auto inline-flex items-center gap-1 rounded-md bg-amber-500 px-2 py-0.5 text-[11px] font-bold text-black hover:bg-amber-400"
+        >
+          <Crown className="h-3 w-3" /> Unlock Pro
+        </Link>
+      </div>
+    )
+  }
+
+  if (!ls.hasPrediction && !ls.pick && !ls.predictionGrade) return null
+  const st = statusPill(ls.pickStatus)
+  const ph = ls.preProbs?.home
+  const pd = ls.preProbs?.draw
+  const pa = ls.preProbs?.away
+  const hasProbs = typeof ph === 'number' && typeof pa === 'number' && (ph + (pd ?? 0) + pa) > 0
+
+  return (
+    <div className="rounded-lg border border-primary/35 bg-primary/[0.06] px-2.5 py-2 space-y-1.5">
+      <div className="flex flex-wrap items-center gap-1.5 text-xs">
+        {ls.predictionGrade && <GradeBadge grade={ls.predictionGrade} />}
+        {ls.pickLabel ? (
+          <span className="inline-flex items-center gap-1 rounded bg-background/90 px-2 py-0.5 font-bold text-foreground border border-border/60">
+            <Target className="h-3 w-3 shrink-0 text-primary" />
+            <span className="truncate max-w-[160px]">{ls.pickLabel}</span>
+            {typeof ls.pickOdds === 'number' && ls.pickOdds > 1 && (
+              <span className="font-mono text-primary">@ {fmtOdds(ls.pickOdds)}</span>
+            )}
+          </span>
+        ) : (
+          <span className="text-[11px] font-semibold text-muted-foreground">Model tracked</span>
+        )}
+        {st && (
+          <span className={cn('inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wide', st.cls)}>
+            <st.Icon className="h-3 w-3" />
+            {st.label}
+          </span>
+        )}
+        {typeof ls.confidence === 'number' && ls.confidence > 0 && (
+          <span className="text-[11px] font-semibold tabular-nums text-muted-foreground">
+            {formatPct(ls.confidence)}
+          </span>
+        )}
+        {ls.exactScore && (
+          <span className="hidden rounded bg-background/70 px-1.5 py-0.5 text-[10px] font-semibold tabular-nums sm:inline">
+            Score {ls.exactScore}
+          </span>
+        )}
+        {ls.overUnder && (
+          <span className="hidden rounded bg-background/70 px-1.5 py-0.5 text-[10px] font-semibold md:inline">
+            {ls.overUnder}
+          </span>
+        )}
+        {ls.odds && (ls.odds.home || ls.odds.away) && (
+          <span className="ml-auto hidden font-mono text-[10px] tabular-nums text-muted-foreground lg:inline">
+            1: <b className="text-foreground">{fmtOdds(ls.odds.home)}</b>
+            {ls.odds.draw != null && <> · X: <b className="text-foreground">{fmtOdds(ls.odds.draw)}</b></>}
+            {' '}· 2: <b className="text-foreground">{fmtOdds(ls.odds.away)}</b>
+          </span>
+        )}
+      </div>
+
+      {hasProbs && (
+        <div className="flex h-1.5 w-full overflow-hidden rounded-full bg-muted/80" aria-label="Pre-match win probabilities">
+          <div className="h-full bg-emerald-500" style={{ width: `${ph}%` }} />
+          {pd != null && pd > 0 && <div className="h-full bg-amber-500" style={{ width: `${pd}%` }} />}
+          <div className="h-full bg-sky-500" style={{ width: `${pa}%` }} />
+        </div>
+      )}
+    </div>
+  )
 }
 
 export default function LivePage() {
@@ -81,6 +269,7 @@ export default function LivePage() {
   const [sport, setSport] = useState('all')
   const [query, setQuery] = useState('')
   const [tab, setTab] = useState<'live' | 'finished'>('live')
+  const [pickFilter, setPickFilter] = useState<PickFilter>('all')
   const [expandedId, setExpandedId] = useState<string | null>(null)
 
   const openFullMatch = (ls: LiveScore) => {
@@ -146,8 +335,33 @@ export default function LivePage() {
     [scores],
   )
 
+  const baseForCounts = tab === 'live' ? liveNow : finishedToday
+  const withPicksCount = useMemo(
+    () => baseForCounts.filter((s) => Boolean(s.hasPrediction || s.pick || s.predictionGrade || s.predictionLocked)).length,
+    [baseForCounts],
+  )
+  const abCount = useMemo(
+    () => baseForCounts.filter((s) => ['A', 'B'].includes(String(s.predictionGrade || '').toUpperCase())).length,
+    [baseForCounts],
+  )
+  const leadingCount = useMemo(
+    () => liveNow.filter((s) => s.pickStatus === 'winning').length,
+    [liveNow],
+  )
+  const liveWithPicksCount = useMemo(
+    () => liveNow.filter((s) => Boolean(s.hasPrediction || s.pick || s.predictionGrade || s.predictionLocked)).length,
+    [liveNow],
+  )
+
   const filteredList = useMemo(() => {
-    const base = tab === 'live' ? liveNow : finishedToday
+    let base = tab === 'live' ? liveNow : finishedToday
+    if (pickFilter === 'picks') {
+      base = base.filter((m) => Boolean(m.hasPrediction || m.pick || m.predictionGrade || m.predictionLocked))
+    } else if (pickFilter === 'ab') {
+      base = base.filter((m) => ['A', 'B'].includes(String(m.predictionGrade || '').toUpperCase()))
+    } else if (pickFilter === 'leading') {
+      base = base.filter((m) => m.pickStatus === 'winning' || m.pickStatus === 'won')
+    }
     const q = query.trim().toLowerCase()
     if (!q) return base
     return base.filter(
@@ -157,7 +371,7 @@ export default function LivePage() {
         (m.league || '').toLowerCase().includes(q) ||
         (m.country || '').toLowerCase().includes(q),
     )
-  }, [tab, liveNow, finishedToday, query])
+  }, [tab, liveNow, finishedToday, pickFilter, query])
 
   const grouped = useMemo(() => {
     const map = new Map<string, LiveScore[]>()
@@ -167,7 +381,22 @@ export default function LivePage() {
       list.push(m)
       map.set(label, list)
     }
-    return Array.from(map.entries()).sort(([a], [b]) => a.localeCompare(b))
+    // Promote leagues containing PicklyPro predictions & Grade A/B first
+    return Array.from(map.entries())
+      .map(([label, items]) => {
+        const sortedItems = [...items].sort((a, b) => {
+          const score = (x: LiveScore) => {
+            if (x.predictionLocked || x.predictionGrade === 'A') return 0
+            if (x.predictionGrade === 'B') return 1
+            if (x.hasPrediction || x.pick) return 2
+            return 3
+          }
+          return score(a) - score(b)
+        })
+        const groupHasPick = sortedItems.some((x) => Boolean(x.hasPrediction || x.pick || x.predictionGrade || x.predictionLocked))
+        return { label, items: sortedItems, groupHasPick }
+      })
+      .sort((a, b) => (a.groupHasPick === b.groupHasPick ? a.label.localeCompare(b.label) : (a.groupHasPick ? -1 : 1)))
   }, [filteredList])
 
   const handleToggleBrowserAlerts = async () => {
@@ -181,19 +410,19 @@ export default function LivePage() {
   }
 
   return (
-    <div className="mx-auto max-w-6xl space-y-5 px-3 py-6 sm:px-4">
+    <div className="mx-auto max-w-6xl space-y-5 px-3 py-5 sm:px-4 sm:py-6">
       {/* Header & alert toggles */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <div className="flex items-center gap-2">
-            <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">Live Match Centre</h1>
-            <Badge className="gap-1 bg-red-600 text-white">
+          <div className="flex flex-wrap items-center gap-2">
+            <h1 className="text-2xl font-extrabold tracking-tight sm:text-3xl">Live Match Centre</h1>
+            <Badge className="gap-1.5 bg-red-600 px-2.5 py-0.5 text-white shadow-xs">
               <Radio className="h-3 w-3 animate-pulse" />
               {liveNow.length} LIVE
             </Badge>
           </div>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Real-time scores, momentum scanner, dynamic win probability, and goal alerts every 20s.
+          <p className="mt-1 text-xs text-muted-foreground sm:text-sm">
+            Live scores, official club crests, PicklyPro picks, momentum alerts, shots &amp; lineups updated every 20s.
           </p>
         </div>
 
@@ -224,6 +453,43 @@ export default function LivePage() {
         </div>
       </div>
 
+      {/* Executive Live KPI Strip */}
+      <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+        <div className="rounded-xl border border-red-500/35 bg-red-500/[0.06] p-3">
+          <p className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide text-red-600 dark:text-red-400">
+            <Radio className="h-3.5 w-3.5 animate-pulse" /> Live Now
+          </p>
+          <p className="mt-1 font-mono text-2xl font-black tabular-nums">{liveNow.length}</p>
+        </div>
+        <button
+          type="button"
+          onClick={() => { setTab('live'); setPickFilter('picks') }}
+          className="rounded-xl border border-emerald-500/35 bg-emerald-500/[0.06] p-3 text-left transition-colors hover:bg-emerald-500/[0.12]"
+        >
+          <p className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide text-emerald-700 dark:text-emerald-400">
+            <Target className="h-3.5 w-3.5" /> Our Picks Live
+          </p>
+          <div className="mt-1 flex items-baseline gap-2">
+            <span className="font-mono text-2xl font-black tabular-nums">{liveWithPicksCount}</span>
+            {leadingCount > 0 && (
+              <span className="text-[11px] font-bold text-emerald-600 dark:text-emerald-400">{leadingCount} leading</span>
+            )}
+          </div>
+        </button>
+        <div className="rounded-xl border border-orange-500/35 bg-orange-500/[0.06] p-3">
+          <p className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide text-orange-700 dark:text-orange-400">
+            <Flame className="h-3.5 w-3.5" /> Hot Momentum
+          </p>
+          <p className="mt-1 font-mono text-2xl font-black tabular-nums">{hotData?.matches?.length ?? 0}</p>
+        </div>
+        <div className="rounded-xl border border-amber-500/35 bg-amber-500/[0.06] p-3">
+          <p className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide text-amber-700 dark:text-amber-400">
+            <BellRing className="h-3.5 w-3.5" /> Watched
+          </p>
+          <p className="mt-1 font-mono text-2xl font-black tabular-nums">{watchedMatches.length}</p>
+        </div>
+      </div>
+
       {/* Sport pills (single-row scroll, never splits) & search */}
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
         <div className="flex min-w-0 flex-1 flex-nowrap items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none sm:pb-0">
@@ -233,9 +499,9 @@ export default function LivePage() {
               type="button"
               onClick={() => setSport(sp)}
               className={cn(
-                'inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-3 py-1.5 text-xs font-medium transition-colors',
+                'inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors',
                 sport === sp
-                  ? 'border-red-500 bg-red-500/15 text-red-700 dark:text-red-300'
+                  ? 'border-red-500 bg-red-600 text-white shadow-xs'
                   : 'border-border bg-card text-muted-foreground hover:text-foreground',
               )}
             >
@@ -272,26 +538,28 @@ export default function LivePage() {
               const eid = ls.eventId || String(ls.id)
               const openPanel = watchedMatches.length <= 2 || expandedId === `w:${eid}`
               return (
-                <Card key={eid} className="border-amber-500/40 bg-amber-500/[0.03]">
-                  <CardContent className="p-3 space-y-2.5">
+                <Card key={eid} className="border-amber-500/45 bg-amber-500/[0.04]">
+                  <CardContent className="p-3.5 space-y-2.5">
                     <div className="flex items-center justify-between gap-2">
                       <button
                         type="button"
                         onClick={() => setExpandedId((cur) => (cur === `w:${eid}` ? null : `w:${eid}`))}
                         className="flex min-w-0 flex-1 items-center gap-2 text-left"
                       >
-                        <SportIcon sport={ls.sport} colored className="h-4 w-4 shrink-0" />
-                        <span className="truncate text-sm font-semibold">{ls.homeTeam} vs {ls.awayTeam}</span>
-                        <Badge className={cn('ml-auto shrink-0 font-mono text-xs', ls.status === 'finished' ? 'bg-zinc-600 text-white' : 'bg-red-600 text-white')}>
-                          {ls.homeScore}-{ls.awayScore} · {ls.minute || ls.time || 'LIVE'}
+                        <EntityAvatar name={ls.homeTeam} sport={ls.sport} media={ls.homeMedia} url={ls.homeLogo} size="xs" />
+                        <span className="truncate text-sm font-bold">{ls.homeTeam}</span>
+                        <Badge className={cn('shrink-0 font-mono text-xs font-extrabold', ls.status === 'finished' ? 'bg-zinc-600 text-white' : 'bg-red-600 text-white')}>
+                          {ls.homeScore}-{ls.awayScore}
                         </Badge>
+                        <EntityAvatar name={ls.awayTeam} sport={ls.sport} media={ls.awayMedia} url={ls.awayLogo} size="xs" />
+                        <span className="truncate text-sm font-bold">{ls.awayTeam}</span>
                       </button>
                       <button
                         type="button"
                         onClick={() => openFullMatch(ls)}
                         aria-label="Open full match page"
                         title="Open full match page"
-                        className="shrink-0 rounded border border-border p-1 text-muted-foreground hover:bg-muted hover:text-foreground"
+                        className="shrink-0 rounded-md border border-border bg-background p-1.5 text-muted-foreground hover:text-foreground"
                       >
                         <ExternalLink className="h-3.5 w-3.5" />
                       </button>
@@ -299,11 +567,12 @@ export default function LivePage() {
                         type="button"
                         onClick={() => toggleWatch(eid)}
                         aria-label="Remove from watched"
-                        className="rounded p-1 text-muted-foreground hover:bg-muted hover:text-foreground"
+                        className="rounded-md p-1.5 text-muted-foreground hover:bg-muted hover:text-foreground"
                       >
                         <X className="h-4 w-4" />
                       </button>
                     </div>
+                    <PicklyPredictionStrip ls={ls} />
                     {openPanel && (
                       <LiveMatchPanel match={liveToMatch(ls)} liveScore={ls} enabled compact={false} />
                     )}
@@ -318,13 +587,13 @@ export default function LivePage() {
       {/* ── Section 2: Hot Live Momentum Scanner ── */}
       {(hotLoading || (hotData?.matches?.length ?? 0) > 0) && (
         <section className="space-y-2.5">
-          <div className="flex items-center justify-between">
-            <h2 className="flex items-center gap-2 text-sm font-bold">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="flex items-center gap-2 text-sm font-bold sm:text-base">
               <Flame className="h-4 w-4 text-orange-500" />
               Hot Live Momentum Scanner
             </h2>
             {hotData && (
-              <span className="text-[11px] text-muted-foreground">
+              <span className="text-xs text-muted-foreground">
                 Scanned from {hotData.liveTotal} live events
               </span>
             )}
@@ -341,20 +610,18 @@ export default function LivePage() {
                 const isOpen = expandedId === `hot:${h.eventId}`
                 const ls = hotToLiveScore(h)
                 return (
-                  <Card key={h.eventId} className="border-orange-500/35 bg-orange-500/[0.03]">
-                    <CardContent className="p-3 space-y-2">
-                      <div className="flex items-start justify-between gap-2">
-                        <div className="min-w-0">
-                          <div className="flex items-center gap-1.5 text-[10px] text-muted-foreground">
-                            <SportIcon sport={h.sport} colored className="h-3.5 w-3.5 shrink-0" />
-                            <span className="truncate">{[h.country, h.league].filter(Boolean).join(' · ')}</span>
-                          </div>
-                          <p className="truncate text-sm font-bold">
-                            {h.homeTeam} <span className="font-mono text-red-600 dark:text-red-400">{h.homeScore}-{h.awayScore}</span> {h.awayTeam}
-                          </p>
+                  <Card key={h.eventId} className="border-orange-500/40 bg-gradient-to-br from-orange-500/[0.06] via-card to-card">
+                    <CardContent className="p-3.5 space-y-2.5">
+                      <div className="flex items-center justify-between gap-2">
+                        <div className="flex min-w-0 items-center gap-1.5 text-[11px] font-medium text-muted-foreground">
+                          <SportIcon sport={h.sport} colored className="h-3.5 w-3.5 shrink-0" />
+                          <span className="truncate">{[h.country, h.league].filter(Boolean).join(' · ')}</span>
                         </div>
-                        <div className="flex shrink-0 items-center gap-1">
-                          <Badge variant="outline" className="border-orange-500/40 bg-orange-500/10 text-[10px] font-bold text-orange-700 dark:text-orange-300">
+                        <div className="flex shrink-0 items-center gap-1.5">
+                          <Badge className="bg-red-600 font-mono text-[10px] font-bold text-white">
+                            {h.minute || 'LIVE'}{h.minute && /^\d+$/.test(h.minute) ? "'" : ''}
+                          </Badge>
+                          <Badge variant="outline" className="border-orange-500/45 bg-orange-500/15 text-[10px] font-extrabold text-orange-700 dark:text-orange-300">
                             🔥 {h.hotScore}
                           </Badge>
                           <button
@@ -364,10 +631,10 @@ export default function LivePage() {
                               toast(added ? `Watching ${h.homeTeam} vs ${h.awayTeam} LIVE` : 'Removed from Live Watch')
                             }}
                             className={cn(
-                              'rounded border p-1 transition-colors',
+                              'rounded-md border p-1 transition-colors',
                               isPinned
                                 ? 'border-amber-500 bg-amber-500/20 text-amber-600 dark:text-amber-300'
-                                : 'border-border text-muted-foreground hover:text-foreground',
+                                : 'border-border bg-background text-muted-foreground hover:text-foreground',
                             )}
                             aria-label="Watch live"
                           >
@@ -376,48 +643,69 @@ export default function LivePage() {
                         </div>
                       </div>
 
-                      <div className="flex flex-wrap items-center gap-2 text-[11px] tabular-nums">
-                        <span className="font-mono font-semibold text-red-600 dark:text-red-400">
-                          {h.minute || 'LIVE'}{h.minute && /^\d+$/.test(h.minute) ? "'" : ''}
-                        </span>
-                        <span className="text-emerald-700 dark:text-emerald-300 font-semibold">
-                          H {h.analysis.liveProbs.home.toFixed(0)}%
-                        </span>
-                        {h.analysis.liveProbs.draw > 0 && (
-                          <span className="text-amber-700 dark:text-amber-300 font-semibold">
-                            D {h.analysis.liveProbs.draw.toFixed(0)}%
-                          </span>
-                        )}
-                        <span className="text-sky-700 dark:text-sky-300 font-semibold">
-                          A {h.analysis.liveProbs.away.toFixed(0)}%
-                        </span>
-                        <div className="ml-auto flex items-center gap-2">
-                          <button
-                            type="button"
-                            onClick={() => openFullMatch(ls)}
-                            className="inline-flex items-center gap-1 whitespace-nowrap text-[11px] font-medium text-muted-foreground hover:text-foreground hover:underline"
-                          >
-                            Match page <ExternalLink className="h-3 w-3" />
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => setExpandedId((cur) => (cur === `hot:${h.eventId}` ? null : `hot:${h.eventId}`))}
-                            className="whitespace-nowrap text-[11px] font-medium text-primary hover:underline"
-                          >
-                            {isOpen ? 'Hide live panel' : 'Open live panel'}
-                          </button>
+                      <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2">
+                        <div className="flex min-w-0 items-center gap-2">
+                          <EntityAvatar name={h.homeTeam} sport={h.sport} media={h.homeMedia} url={h.homeLogo} size="sm" />
+                          <span className="truncate text-sm font-bold">{h.homeTeam}</span>
                         </div>
+                        <span className="rounded-lg bg-muted px-2.5 py-1 font-mono text-base font-black tabular-nums text-red-600 dark:text-red-400">
+                          {h.homeScore}–{h.awayScore}
+                        </span>
+                        <div className="flex min-w-0 items-center justify-end gap-2">
+                          <span className="truncate text-right text-sm font-bold">{h.awayTeam}</span>
+                          <EntityAvatar name={h.awayTeam} sport={h.sport} media={h.awayMedia} url={h.awayLogo} size="sm" />
+                        </div>
+                      </div>
+
+                      <PicklyPredictionStrip ls={ls} />
+
+                      {/* Live prob quick bar */}
+                      <div className="flex h-2 w-full overflow-hidden rounded-full bg-muted">
+                        <div className="h-full bg-emerald-500" style={{ width: `${h.analysis.liveProbs.home}%` }} />
+                        {h.analysis.liveProbs.draw > 0 && (
+                          <div className="h-full bg-amber-500" style={{ width: `${h.analysis.liveProbs.draw}%` }} />
+                        )}
+                        <div className="h-full bg-sky-500" style={{ width: `${h.analysis.liveProbs.away}%` }} />
+                      </div>
+                      <div className="flex items-center justify-between text-[11px] font-bold tabular-nums">
+                        <span className="text-emerald-700 dark:text-emerald-300">H {h.analysis.liveProbs.home.toFixed(0)}%</span>
+                        {h.analysis.liveProbs.draw > 0 && (
+                          <span className="text-amber-700 dark:text-amber-300">D {h.analysis.liveProbs.draw.toFixed(0)}%</span>
+                        )}
+                        <span className="text-sky-700 dark:text-sky-300">A {h.analysis.liveProbs.away.toFixed(0)}%</span>
                       </div>
 
                       {h.analysis.signals.length > 0 && (
                         <div className="flex flex-wrap gap-1">
                           {h.analysis.signals.slice(0, 2).map((s, i) => (
-                            <span key={i} className="rounded-full border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 text-[10px] text-amber-800 dark:text-amber-200">
-                              {s}
+                            <span key={i} className="rounded-full border border-amber-500/40 bg-amber-500/15 px-2.5 py-0.5 text-[10px] font-bold text-amber-900 dark:text-amber-200">
+                              ⚡ {s}
                             </span>
                           ))}
                         </div>
                       )}
+
+                      <div className="flex items-center gap-2 pt-0.5">
+                        <Button
+                          type="button"
+                          size="sm"
+                          variant={isOpen ? 'default' : 'outline'}
+                          onClick={() => setExpandedId((cur) => (cur === `hot:${h.eventId}` ? null : `hot:${h.eventId}`))}
+                          className="h-8 flex-1 gap-1.5 text-xs font-semibold"
+                        >
+                          {isOpen ? <ChevronUp className="h-3.5 w-3.5" /> : <BarChart3 className="h-3.5 w-3.5" />}
+                          {isOpen ? 'Hide Stats' : 'Stats & Lineups'}
+                        </Button>
+                        <Button
+                          type="button"
+                          size="sm"
+                          variant="outline"
+                          onClick={() => openFullMatch(ls)}
+                          className="h-8 shrink-0 gap-1.5 text-xs font-semibold"
+                        >
+                          Full Match <ExternalLink className="h-3.5 w-3.5" />
+                        </Button>
+                      </div>
 
                       {isOpen && (
                         <LiveMatchPanel match={liveToMatch(ls)} liveScore={ls} enabled compact={false} />
@@ -433,27 +721,53 @@ export default function LivePage() {
 
       {/* ── Section 3: All Live & Finished Matches ── */}
       <section className="space-y-3">
-        <div className="inline-flex rounded-xl border bg-muted/30 p-1">
-          <button
-            type="button"
-            onClick={() => setTab('live')}
-            className={cn(
-              'rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-colors',
-              tab === 'live' ? 'bg-red-600 text-white shadow-sm' : 'text-muted-foreground hover:text-foreground',
-            )}
-          >
-            Live Now ({liveNow.length})
-          </button>
-          <button
-            type="button"
-            onClick={() => setTab('finished')}
-            className={cn(
-              'rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-colors',
-              tab === 'finished' ? 'bg-background text-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground',
-            )}
-          >
-            Finished Today ({finishedToday.length})
-          </button>
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+          <div className="inline-flex w-fit rounded-xl border bg-muted/40 p-1">
+            <button
+              type="button"
+              onClick={() => setTab('live')}
+              className={cn(
+                'whitespace-nowrap rounded-lg px-3.5 py-1.5 text-xs font-bold transition-colors',
+                tab === 'live' ? 'bg-red-600 text-white shadow-sm' : 'text-muted-foreground hover:text-foreground',
+              )}
+            >
+              Live Now ({liveNow.length})
+            </button>
+            <button
+              type="button"
+              onClick={() => setTab('finished')}
+              className={cn(
+                'whitespace-nowrap rounded-lg px-3.5 py-1.5 text-xs font-bold transition-colors',
+                tab === 'finished' ? 'bg-background text-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground',
+              )}
+            >
+              Finished Today ({finishedToday.length})
+            </button>
+          </div>
+
+          {/* Prediction quick filters */}
+          <div className="flex flex-nowrap items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none sm:pb-0">
+            {([
+              { id: 'all', label: 'All Events' },
+              { id: 'picks', label: `Our Picks (${withPicksCount})` },
+              { id: 'ab', label: `Grade A & B (${abCount})` },
+              { id: 'leading', label: `Leading (${leadingCount})` },
+            ] as Array<{ id: PickFilter; label: string }>).map((f) => (
+              <button
+                key={f.id}
+                type="button"
+                onClick={() => setPickFilter(f.id)}
+                className={cn(
+                  'inline-flex shrink-0 items-center whitespace-nowrap rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors',
+                  pickFilter === f.id
+                    ? 'border-primary bg-primary text-primary-foreground shadow-xs'
+                    : 'border-border bg-card text-muted-foreground hover:text-foreground',
+                )}
+              >
+                {f.label}
+              </button>
+            ))}
+          </div>
         </div>
 
         {isLoading ? (
@@ -467,74 +781,121 @@ export default function LivePage() {
             </CardContent>
           </Card>
         ) : (
-          <div className="space-y-3">
-            {grouped.map(([groupLabel, items]) => (
-              <Card key={groupLabel} className="overflow-hidden">
-                <div className="flex items-center justify-between border-b bg-muted/40 px-3 py-2 text-xs font-semibold">
-                  <div className="flex items-center gap-2 min-w-0">
+          <div className="space-y-3.5">
+            {grouped.map(({ label: groupLabel, items, groupHasPick }) => (
+              <Card key={groupLabel} className={cn('overflow-hidden', groupHasPick && 'border-primary/35')}>
+                <div className={cn(
+                  'flex items-center justify-between border-b px-3 py-2 text-xs font-bold',
+                  groupHasPick ? 'bg-primary/[0.08]' : 'bg-muted/45',
+                )}>
+                  <div className="flex min-w-0 items-center gap-2">
                     <SportIcon sport={items[0].sport} colored className="h-4 w-4 shrink-0" />
-                    <span className="truncate">{groupLabel}</span>
+                    <span className="truncate uppercase tracking-wide">{groupLabel}</span>
+                    {groupHasPick && (
+                      <Badge variant="outline" className="hidden h-4 shrink-0 border-primary/40 bg-primary/10 px-1.5 text-[9px] font-bold text-primary sm:inline-flex">
+                        PicklyPro Tracked
+                      </Badge>
+                    )}
                   </div>
                   <span className="text-[11px] tabular-nums text-muted-foreground">{items.length}</span>
                 </div>
-                <div className="divide-y divide-border/40">
+
+                <div className="divide-y divide-border/50">
                   {items.map((ls) => {
                     const eid = ls.eventId || String(ls.id)
                     const isPinned = watchedIds.includes(eid)
                     const isOpen = expandedId === eid
+                    const isPickedHome = !ls.predictionLocked && ls.pick === '1'
+                    const isPickedAway = !ls.predictionLocked && ls.pick === '2'
+
                     return (
-                      <div key={eid}>
-                        <div className="flex items-center gap-2 px-3 py-2.5 hover:bg-muted/25">
-                          <span className={cn(
-                            'w-12 shrink-0 font-mono text-[11px] font-bold tabular-nums',
-                            ls.status === 'finished' ? 'text-muted-foreground' : 'text-red-600 dark:text-red-400',
-                          )}>
-                            {ls.minute || ls.time || (ls.status === 'finished' ? 'FT' : 'LIVE')}
-                            {ls.status !== 'finished' && ls.minute && /^\d+$/.test(ls.minute) ? "'" : ''}
-                          </span>
-                          <button
-                            type="button"
-                            onClick={() => setExpandedId((cur) => (cur === eid ? null : eid))}
-                            className="flex min-w-0 flex-1 items-center gap-2 text-left"
-                          >
-                            <div className="min-w-0 flex-1 space-y-0.5">
-                              <p className="truncate text-xs font-medium">{ls.homeTeam}</p>
-                              <p className="truncate text-xs font-medium">{ls.awayTeam}</p>
-                            </div>
-                            <div className="shrink-0 space-y-0.5 text-right font-mono text-xs font-bold tabular-nums">
-                              <p>{ls.homeScore}</p>
-                              <p>{ls.awayScore}</p>
-                            </div>
-                            <ChevronDown className={cn('ml-1 h-4 w-4 shrink-0 text-muted-foreground transition-transform', isOpen && 'rotate-180')} />
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => openFullMatch(ls)}
-                            aria-label="Open full match page"
-                            title="Open full match page"
-                            className="shrink-0 rounded border border-border p-1.5 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
-                          >
-                            <ExternalLink className="h-3.5 w-3.5" />
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => {
-                              const added = toggleWatch(eid)
-                              toast(added ? `Watching ${ls.homeTeam} vs ${ls.awayTeam} LIVE` : 'Removed from Live Watch')
-                            }}
-                            className={cn(
-                              'shrink-0 rounded border p-1.5 transition-colors',
-                              isPinned
-                                ? 'border-amber-500 bg-amber-500/20 text-amber-600 dark:text-amber-300'
-                                : 'border-border text-muted-foreground hover:text-foreground',
-                            )}
-                            aria-label="Watch live"
-                          >
-                            {isPinned ? <BellRing className="h-3.5 w-3.5" /> : <Bell className="h-3.5 w-3.5" />}
-                          </button>
+                      <div key={eid} className={cn('transition-colors', isOpen && 'bg-muted/15')}>
+                        <div className="p-3 space-y-2 hover:bg-muted/25">
+                          {/* Main scoreboard row with real crests */}
+                          <div className="flex items-center gap-2.5 sm:gap-3">
+                            <span className={cn(
+                              'w-12 shrink-0 rounded-md px-1.5 py-1 text-center font-mono text-[11px] font-extrabold tabular-nums',
+                              ls.status === 'finished'
+                                ? 'bg-muted text-muted-foreground'
+                                : 'bg-red-600/15 text-red-600 dark:text-red-400',
+                            )}>
+                              {ls.minute || ls.time || (ls.status === 'finished' ? 'FT' : 'LIVE')}
+                              {ls.status !== 'finished' && ls.minute && /^\d+$/.test(ls.minute) ? "'" : ''}
+                            </span>
+
+                            <button
+                              type="button"
+                              onClick={() => setExpandedId((cur) => (cur === eid ? null : eid))}
+                              className="flex min-w-0 flex-1 items-center gap-2.5 text-left"
+                            >
+                              <div className="min-w-0 flex-1 space-y-1.5">
+                                <div className="flex min-w-0 items-center gap-2">
+                                  <EntityAvatar name={ls.homeTeam} sport={ls.sport} media={ls.homeMedia} url={ls.homeLogo} size="xs" />
+                                  <span className={cn('truncate text-xs sm:text-sm', isPickedHome ? 'font-extrabold text-primary' : 'font-semibold text-foreground')}>
+                                    {ls.homeTeam}
+                                  </span>
+                                </div>
+                                <div className="flex min-w-0 items-center gap-2">
+                                  <EntityAvatar name={ls.awayTeam} sport={ls.sport} media={ls.awayMedia} url={ls.awayLogo} size="xs" />
+                                  <span className={cn('truncate text-xs sm:text-sm', isPickedAway ? 'font-extrabold text-primary' : 'font-semibold text-foreground')}>
+                                    {ls.awayTeam}
+                                  </span>
+                                </div>
+                              </div>
+
+                              <div className="shrink-0 space-y-1 rounded-lg border border-border/70 bg-muted/60 px-2.5 py-1 text-right font-mono text-sm font-black tabular-nums sm:text-base">
+                                <p className={cn('leading-tight', ls.status !== 'finished' && 'text-red-600 dark:text-red-400')}>{ls.homeScore}</p>
+                                <p className={cn('leading-tight', ls.status !== 'finished' && 'text-red-600 dark:text-red-400')}>{ls.awayScore}</p>
+                              </div>
+                            </button>
+                          </div>
+
+                          {/* Directly visible PicklyPro pick, odds & status strip */}
+                          <PicklyPredictionStrip ls={ls} />
+
+                          {/* Clear, inviting action bar */}
+                          <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
+                            <Button
+                              type="button"
+                              size="sm"
+                              variant={isOpen ? 'default' : 'outline'}
+                              onClick={() => setExpandedId((cur) => (cur === eid ? null : eid))}
+                              className="h-7 gap-1.5 px-2.5 text-[11px] font-semibold"
+                            >
+                              {isOpen ? <ChevronUp className="h-3.5 w-3.5" /> : <BarChart3 className="h-3.5 w-3.5" />}
+                              {isOpen ? 'Hide Stats' : 'Stats & Lineups'}
+                            </Button>
+                            <Button
+                              type="button"
+                              size="sm"
+                              variant="outline"
+                              onClick={() => openFullMatch(ls)}
+                              className="h-7 gap-1 px-2.5 text-[11px] font-semibold"
+                            >
+                              Full Match <ExternalLink className="h-3 w-3" />
+                            </Button>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                const added = toggleWatch(eid)
+                                toast(added ? `Watching ${ls.homeTeam} vs ${ls.awayTeam} LIVE` : 'Removed from Live Watch')
+                              }}
+                              className={cn(
+                                'ml-auto inline-flex h-7 items-center gap-1 rounded-md border px-2.5 text-[11px] font-semibold transition-colors',
+                                isPinned
+                                  ? 'border-amber-500/60 bg-amber-500/15 text-amber-700 dark:text-amber-300'
+                                  : 'border-border bg-background text-muted-foreground hover:text-foreground',
+                              )}
+                              aria-label="Watch live"
+                            >
+                              {isPinned ? <BellRing className="h-3 w-3" /> : <Bell className="h-3 w-3" />}
+                              <span className="hidden sm:inline">{isPinned ? 'Watching' : 'Alert'}</span>
+                            </button>
+                          </div>
                         </div>
+
                         {isOpen && (
-                          <div className="border-t border-border/40 bg-muted/15 px-3 py-3">
+                          <div className="border-t border-border/50 bg-background/50 p-3">
                             <LiveMatchPanel match={liveToMatch(ls)} liveScore={ls} enabled compact={false} />
                           </div>
                         )}

@@ -2677,22 +2677,255 @@ def _fetch_livesport_live_scores_cached(sport: str) -> tuple[list, bool]:
     return scores, False
 
 
+_live_preds_cache: dict = {'sig': None, 'by_eid': {}, 'by_pair': {}, 'by_pair_any': {}}
+
+
+def _norm_live_pick(raw) -> str:
+    p = str(raw or '').strip().upper()
+    if not p:
+        return ''
+    if p in ('A', 'HOME', 'H', 'WIN_HOME'):
+        return '1'
+    if p in ('B', 'AWAY', 'V', 'WIN_AWAY'):
+        return '2'
+    if p in ('DRAW', 'D', 'TIE'):
+        return 'X'
+    return p
+
+
+def _compute_live_pick_status(pick_norm: str, home_score, away_score, status: str):
+    if not pick_norm or home_score is None or away_score is None:
+        return None
+    try:
+        hs = int(home_score)
+        aws = int(away_score)
+    except (TypeError, ValueError):
+        return None
+    if pick_norm == '1':
+        hit = hs > aws
+        draw_case = hs == aws
+    elif pick_norm == '2':
+        hit = aws > hs
+        draw_case = hs == aws
+    elif pick_norm == 'X':
+        hit = hs == aws
+        draw_case = False
+    elif pick_norm == '1X':
+        hit = hs >= aws
+        draw_case = False
+    elif pick_norm == 'X2':
+        hit = aws >= hs
+        draw_case = False
+    elif pick_norm == '12':
+        hit = hs != aws
+        draw_case = False
+    else:
+        return None
+    if str(status or '').lower() == 'finished':
+        return 'won' if hit else 'lost'
+    if hit:
+        return 'winning'
+    if draw_case:
+        return 'drawing'
+    return 'losing'
+
+
+def _load_live_predictions_lookup() -> tuple[dict, dict, dict]:
+    """Load normalized PicklyPro predictions for today/yesterday/latest (60s mtime cache)."""
+    dates = []
+    now_dt = datetime.now()
+    for d_off in (0, -1):
+        dates.append((now_dt + timedelta(days=d_off)).strftime('%Y-%m-%d'))
+    latest = _latest_local_date()
+    if latest and latest not in dates:
+        dates.append(latest)
+
+    files_with_meta = []
+    for d_str in dates:
+        for f in find_result_files(d_str):
+            sp = _sport_from_filename(f)
+            if sp is None:
+                continue
+            try:
+                mt = os.path.getmtime(f)
+            except OSError:
+                continue
+            files_with_meta.append((f, mt, sp))
+
+    sig = (RESULTS_DIR, tuple(sorted((f, mt) for f, mt, _ in files_with_meta)))
+    if _live_preds_cache.get('sig') == sig:
+        return (
+            _live_preds_cache['by_eid'],
+            _live_preds_cache['by_pair'],
+            _live_preds_cache['by_pair_any'],
+        )
+
+    by_eid: dict = {}
+    by_pair: dict = {}
+    by_pair_any: dict = {}
+
+    for f, _mt, file_sport in files_with_meta:
+        for raw_m in load_matches_from_file(f):
+            if not isinstance(raw_m, dict):
+                continue
+            row = raw_m if raw_m.get('sport') else {**raw_m, 'sport': file_sport}
+            norm = normalize_match(row)
+            if not (norm.get('homeTeam') and norm.get('awayTeam')):
+                continue
+            # Keep only rows carrying an actual grade, pick, probability, or odds
+            has_signal = bool(
+                norm.get('predictionGrade')
+                or (norm.get('scoring') or {}).get('pick')
+                or (norm.get('forebet') or {}).get('prediction')
+                or (norm.get('forebet') or {}).get('homeProb') is not None
+            )
+            if not has_signal:
+                continue
+            rich = _richness(norm)
+            eid = str(norm.get('eventId') or _event_id_from_match(row) or '').strip()
+            if eid:
+                prev = by_eid.get(eid)
+                if prev is None or rich > _richness(prev):
+                    by_eid[eid] = norm
+            nh = _normalize_team_name(norm.get('homeTeam') or '')
+            na = _normalize_team_name(norm.get('awayTeam') or '')
+            sp = str(norm.get('sport') or file_sport or '').lower()
+            if nh and na:
+                pkey = (sp, nh, na)
+                prev_p = by_pair.get(pkey)
+                if prev_p is None or rich > _richness(prev_p):
+                    by_pair[pkey] = norm
+                akey = (nh, na)
+                prev_a = by_pair_any.get(akey)
+                if prev_a is None or rich > _richness(prev_a):
+                    by_pair_any[akey] = norm
+
+    _live_preds_cache.update(
+        sig=sig,
+        by_eid=by_eid,
+        by_pair=by_pair,
+        by_pair_any=by_pair_any,
+    )
+    return by_eid, by_pair, by_pair_any
+
+
+def _enrich_live_rows(rows: list, is_subscriber: bool) -> list:
+    """Attach official logos + paywall-safe PicklyPro predictions onto shallow copies."""
+    if not rows:
+        return []
+    out = [dict(r) for r in rows]
+    resolve_logos_for_page(out)
+    by_eid, by_pair, by_pair_any = _load_live_predictions_lookup()
+
+    for r in out:
+        eid = str(r.get('eventId') or r.get('id') or '').strip()
+        sp = str(r.get('sport') or '').lower()
+        nh = _normalize_team_name(r.get('homeTeam') or '')
+        na = _normalize_team_name(r.get('awayTeam') or '')
+        m = (
+            by_eid.get(eid)
+            or by_pair.get((sp, nh, na))
+            or by_pair_any.get((nh, na))
+        )
+        if not m:
+            continue
+
+        grade = str(m.get('predictionGrade') or '').strip().upper() or None
+        status = str(r.get('status') or '').lower()
+        if grade == 'A' and not is_subscriber and status != 'finished':
+            r['predictionGrade'] = 'A'
+            r['predictionLocked'] = True
+            continue
+
+        sc = m.get('scoring') if isinstance(m.get('scoring'), dict) else {}
+        fb = m.get('forebet') if isinstance(m.get('forebet'), dict) else {}
+        gm = m.get('gemini') if isinstance(m.get('gemini'), dict) else {}
+        od = m.get('odds') if isinstance(m.get('odds'), dict) else None
+
+        pick_norm = _norm_live_pick(sc.get('pick') or fb.get('prediction'))
+        if pick_norm == '1':
+            pick_label = m.get('homeTeam') or r.get('homeTeam') or '1'
+            pick_odds = od.get('home') if od else None
+        elif pick_norm == '2':
+            pick_label = m.get('awayTeam') or r.get('awayTeam') or '2'
+            pick_odds = od.get('away') if od else None
+        elif pick_norm == 'X':
+            pick_label = 'Draw'
+            pick_odds = od.get('draw') if od else None
+        else:
+            pick_label = pick_norm or None
+            pick_odds = None
+
+        conf_val = None
+        for cand in (gm.get('confidence'), sc.get('confidence'), m.get('confidence'), fb.get('probability')):
+            if isinstance(cand, (int, float)) and not isinstance(cand, bool) and math.isfinite(cand) and cand > 0:
+                conf_val = round(float(cand), 1)
+                break
+
+        pre_probs = None
+        if fb.get('homeProb') is not None or fb.get('awayProb') is not None:
+            pre_probs = {
+                'home': fb.get('homeProb'),
+                'draw': fb.get('drawProb'),
+                'away': fb.get('awayProb'),
+            }
+
+        if grade:
+            r['predictionGrade'] = grade
+        r['predictionLocked'] = False
+        r['hasPrediction'] = True
+        if pick_norm:
+            r['pick'] = pick_norm
+            r['pickLabel'] = pick_label
+            r['pickOdds'] = pick_odds
+            r['pickStatus'] = _compute_live_pick_status(
+                pick_norm, r.get('homeScore'), r.get('awayScore'), status
+            )
+        if od:
+            r['odds'] = od
+        if conf_val is not None:
+            r['confidence'] = conf_val
+        if pre_probs is not None:
+            r['preProbs'] = pre_probs
+        if sc.get('ev') is not None:
+            r['ev'] = sc.get('ev')
+        if sc.get('edge') is not None:
+            r['edge'] = sc.get('edge')
+        if fb.get('exactScore'):
+            r['exactScore'] = fb.get('exactScore')
+        if fb.get('overUnder'):
+            r['overUnder'] = fb.get('overUnder')
+        if fb.get('btts'):
+            r['btts'] = fb.get('btts')
+        if gm.get('recommendation'):
+            r['recommendation'] = gm.get('recommendation')
+        if m.get('homeForm'):
+            r['homeForm'] = list(m.get('homeForm') or [])[:5]
+        if m.get('awayForm'):
+            r['awayForm'] = list(m.get('awayForm') or [])[:5]
+    return out
+
+
 @app.route('/api/live-scores', methods=['GET'])
+@optional_auth
 def get_live_scores():
     """Get live & finished scores from Livesport feeds (all sports/leagues) with ESPN fallback."""
     import time as _time
 
     sport = (request.args.get('sport') or 'football').strip().lower()
     now = _time.time()
+    is_subscriber = _current_user_is_subscriber()
 
     scores, was_cached = _fetch_livesport_live_scores_cached(sport)
     if scores:
+        enriched = _enrich_live_rows(scores, is_subscriber)
         return jsonify({
-            'scores': scores,
+            'scores': enriched,
             'cached': was_cached,
             'source': 'livesport',
             'sport': sport,
-            'count': len(scores),
+            'isSubscriber': is_subscriber,
+            'count': len(enriched),
             'timestamp': datetime.now().isoformat(),
         })
 
@@ -2700,12 +2933,14 @@ def get_live_scores():
     cache_key = f"espn:{sport}"
     if (_live_scores_cache.get('key') == cache_key and
             now - _live_scores_cache.get('timestamp', 0) < _LIVE_SCORES_TTL):
+        enriched = _enrich_live_rows(_live_scores_cache['data'], is_subscriber)
         return jsonify({
-            'scores': _live_scores_cache['data'],
+            'scores': enriched,
             'cached': True,
             'source': 'espn',
             'sport': sport,
-            'count': len(_live_scores_cache['data']),
+            'isSubscriber': is_subscriber,
+            'count': len(enriched),
             'timestamp': datetime.now().isoformat(),
         })
 
@@ -2736,13 +2971,15 @@ def get_live_scores():
         _live_scores_cache['data'] = espn_scores
         _live_scores_cache['timestamp'] = now
         _live_scores_cache['key'] = cache_key
+        enriched = _enrich_live_rows(espn_scores, is_subscriber)
 
         return jsonify({
-            'scores': espn_scores,
+            'scores': enriched,
             'cached': False,
             'source': 'espn',
             'sport': sport,
-            'count': len(espn_scores),
+            'isSubscriber': is_subscriber,
+            'count': len(enriched),
             'timestamp': datetime.now().isoformat(),
         })
     except Exception as e:
@@ -2993,6 +3230,7 @@ def get_live_match():
 
 
 @app.route('/api/live-hot', methods=['GET'])
+@optional_auth
 def get_live_hot():
     """Live Momentum Scanner: surface the most compelling ongoing matches (paywall-safe)."""
     import time as _time
@@ -3000,9 +3238,13 @@ def get_live_hot():
 
     sport = (request.args.get('sport') or 'all').strip().lower()
     now = _time.time()
+    is_subscriber = _current_user_is_subscriber()
     cached = _live_hot_cache.get(sport)
     if cached and now - cached['ts'] < _LIVE_HOT_TTL:
-        return jsonify(cached['data'])
+        base = dict(cached['data'])
+        base['matches'] = _enrich_live_rows(base.get('matches') or [], is_subscriber)
+        base['isSubscriber'] = is_subscriber
+        return jsonify(base)
 
     live_all, _ = _fetch_livesport_live_scores_cached(sport)
     ongoing = [r for r in live_all if r.get('status') in ('live', 'halftime')]
@@ -3089,6 +3331,8 @@ def get_live_hot():
             'sport': sp,
             'homeTeam': c.get('homeTeam') or '',
             'awayTeam': c.get('awayTeam') or '',
+            'homeLogo': c.get('homeLogo'),
+            'awayLogo': c.get('awayLogo'),
             'homeScore': hs,
             'awayScore': aws,
             'status': c.get('status') or 'live',
@@ -3117,7 +3361,10 @@ def get_live_hot():
         'updatedAt': datetime.now().isoformat(),
     }
     _live_hot_cache[sport] = {'data': payload, 'ts': now}
-    return jsonify(payload)
+    out_payload = dict(payload)
+    out_payload['matches'] = _enrich_live_rows(payload['matches'], is_subscriber)
+    out_payload['isSubscriber'] = is_subscriber
+    return jsonify(out_payload)
 
 
 # Serve sample data for development

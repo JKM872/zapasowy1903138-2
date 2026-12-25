@@ -56,6 +56,8 @@ _NO_STORE_PREFIXES = (
     '/api/fan-favourites',
     '/api/weekend-slip',
     '/api/matches',
+    '/api/live-scores',
+    '/api/live-hot',
     '/api/bets',
     '/api/subscription',
     '/api/checkout',

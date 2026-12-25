@@ -85,6 +85,28 @@ export interface LiveScore {
   country?: string
   sport: string
   periodScores?: [number, number][]
+  homeLogo?: string | null
+  awayLogo?: string | null
+  homeMedia?: MediaInfo | null
+  awayMedia?: MediaInfo | null
+  predictionGrade?: 'A' | 'B' | 'C' | 'D' | string | null
+  predictionLocked?: boolean
+  hasPrediction?: boolean
+  pick?: string | null
+  pickLabel?: string | null
+  pickOdds?: number | null
+  pickStatus?: 'winning' | 'drawing' | 'losing' | 'won' | 'lost' | null
+  odds?: OddsData | null
+  confidence?: number | null
+  preProbs?: { home: number | null; draw: number | null; away: number | null } | null
+  ev?: number | null
+  edge?: number | null
+  exactScore?: string | null
+  overUnder?: string | null
+  btts?: string | null
+  recommendation?: GeminiRecommendation | null
+  homeForm?: string[]
+  awayForm?: string[]
 }
 
 export interface LiveStatRow {
@@ -205,6 +227,28 @@ export interface LiveHotMatch {
   redCardsHome: number
   redCardsAway: number
   analysis: LiveMatchAnalysis
+  homeLogo?: string | null
+  awayLogo?: string | null
+  homeMedia?: MediaInfo | null
+  awayMedia?: MediaInfo | null
+  predictionGrade?: 'A' | 'B' | 'C' | 'D' | string | null
+  predictionLocked?: boolean
+  hasPrediction?: boolean
+  pick?: string | null
+  pickLabel?: string | null
+  pickOdds?: number | null
+  pickStatus?: 'winning' | 'drawing' | 'losing' | 'won' | 'lost' | null
+  odds?: OddsData | null
+  confidence?: number | null
+  preProbs?: { home: number | null; draw: number | null; away: number | null } | null
+  ev?: number | null
+  edge?: number | null
+  exactScore?: string | null
+  overUnder?: string | null
+  btts?: string | null
+  recommendation?: GeminiRecommendation | null
+  homeForm?: string[]
+  awayForm?: string[]
 }
 
 export interface LiveHotResponse {

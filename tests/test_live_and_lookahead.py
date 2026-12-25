@@ -417,3 +417,127 @@ def test_api_matches_lookup_and_live_match_espn_fallback(monkeypatch, tmp_path):
     assert r_live['lineups']['source'] == 'espn'
     assert r_live['lineups']['homeFormation'] == '4-3-3'
     assert r_live['lineups']['homeStarters'][0]['name'] == 'Raya D.'
+
+
+def test_live_logos_and_paywall_safe_predictions_enrichment(monkeypatch, tmp_path):
+    feed = (
+        '~ZA÷ENGLAND: Premier League¬ZY÷England¬ZE÷pl1¬'
+        '~AA÷evLogo1¬AD÷1798201800¬AE÷Arsenal¬AF÷Chelsea¬AB÷2¬AC÷13¬AG÷2¬AH÷1¬AO÷1798202500'
+        '¬OA÷arsenal123.png¬OB÷chelsea456.png¬'
+    )
+    parsed = lfc.parse_day_feed(feed, 'football')
+    assert parsed[0]['home_logo'] == 'https://static.flashscore.com/res/image/data/arsenal123.png'
+    assert parsed[0]['away_logo'] == 'https://static.flashscore.com/res/image/data/chelsea456.png'
+
+    monkeypatch.setattr(api_server, 'RESULTS_DIR', str(tmp_path))
+    api_server._live_preds_cache.update(sig=None, by_eid={}, by_pair={}, by_pair_any={})
+    api_server._live_scores_cache_map.clear()
+    api_server._live_hot_cache.clear()
+
+    today_str = api_server.datetime.now().strftime('%Y-%m-%d')
+    pred_file = tmp_path / f'matches_{today_str}_football_forebet.json'
+    pred_file.write_text(json.dumps({
+        'matches': [
+            {
+                'id': 'p-b',
+                'eventId': 'evB1',
+                'sport': 'football',
+                'homeTeam': 'Arsenal',
+                'awayTeam': 'Chelsea',
+                'time': '15:00',
+                'date': today_str,
+                'league': 'Premier League',
+                'odds': {'home': 1.85, 'draw': 3.50, 'away': 4.10},
+                'predictionGrade': 'B',
+                'scoring': {'pick': '1', 'prob': 60.0, 'ev': 0.11, 'edge': 6.0},
+                'forebet': {'prediction': '1', 'probability': 60, 'homeProb': 60, 'drawProb': 22, 'awayProb': 18, 'exactScore': '2-1', 'overUnder': 'Over 2.5', 'btts': 'Yes'},
+            },
+            {
+                'id': 'p-a',
+                'eventId': 'evA1',
+                'sport': 'football',
+                'homeTeam': 'Liverpool',
+                'awayTeam': 'Everton',
+                'time': '17:30',
+                'date': today_str,
+                'league': 'Premier League',
+                'odds': {'home': 1.55, 'draw': 4.10, 'away': 6.00},
+                'predictionGrade': 'A',
+                'scoring': {'pick': '1', 'prob': 74.0, 'ev': 0.15, 'edge': 9.5},
+                'forebet': {'prediction': '1', 'probability': 74, 'homeProb': 74, 'drawProb': 16, 'awayProb': 10},
+            },
+        ],
+    }), encoding='utf-8')
+
+    monkeypatch.setattr(api_server, 'find_result_files', lambda d=None, s=None: [str(pred_file)] if d == today_str else [])
+    monkeypatch.setattr(api_server, '_fetch_livesport_live_scores_cached', lambda sport: ([
+        {
+            'id': 'evB1', 'eventId': 'evB1',
+            'homeTeam': 'Arsenal', 'awayTeam': 'Chelsea',
+            'homeScore': 2, 'awayScore': 1, 'status': 'live',
+            'time': '67', 'minute': '67', 'league': 'Premier League',
+            'country': 'England', 'sport': 'football', 'periodScores': [[1, 1], [1, 0]],
+            'homeLogo': 'https://static.flashscore.com/res/image/data/arsenal123.png',
+            'awayLogo': 'https://static.flashscore.com/res/image/data/chelsea456.png',
+        },
+        {
+            'id': 'evA1', 'eventId': 'evA1',
+            'homeTeam': 'Liverpool', 'awayTeam': 'Everton',
+            'homeScore': 1, 'awayScore': 1, 'status': 'live',
+            'time': '54', 'minute': '54', 'league': 'Premier League',
+            'country': 'England', 'sport': 'football', 'periodScores': [[1, 1]],
+            'homeLogo': 'https://static.flashscore.com/res/image/data/liv.png',
+            'awayLogo': 'https://static.flashscore.com/res/image/data/eve.png',
+        },
+        {
+            'id': 'evNone1', 'eventId': 'evNone1',
+            'homeTeam': 'Team X', 'awayTeam': 'Team Y',
+            'homeScore': 0, 'awayScore': 0, 'status': 'live',
+            'time': '22', 'minute': '22', 'league': 'Cup',
+            'country': 'World', 'sport': 'football', 'periodScores': [],
+        },
+    ], False))
+    monkeypatch.setattr(api_server, '_fetch_live_match_detail_cached', lambda eid, sport='football': {
+        'eventId': eid, 'stats': lfc.parse_live_stats_feed(SAMPLE_STATS_FEED),
+        **lfc.parse_live_events_feed(SAMPLE_EVENTS_FEED),
+    })
+
+    # Anonymous user: Grade B visible + winning + logos, Grade A LOCKED, unpredicted untouched
+    monkeypatch.setattr(api_server, '_current_user_is_subscriber', lambda: False)
+    client = api_server.app.test_client()
+    resp = client.get('/api/live-scores?sport=football')
+    assert 'no-store' in (resp.headers.get('Cache-Control') or '').lower()
+    rows = {r['eventId']: r for r in resp.get_json()['scores']}
+
+    b_row = rows['evB1']
+    assert b_row['homeLogo'] == 'https://static.flashscore.com/res/image/data/arsenal123.png'
+    assert b_row['predictionGrade'] == 'B'
+    assert b_row['predictionLocked'] is False
+    assert b_row['pick'] == '1' and b_row['pickLabel'] == 'Arsenal'
+    assert b_row['pickOdds'] == 1.85 and b_row['pickStatus'] == 'winning'
+    assert b_row['exactScore'] == '2-1' and b_row['overUnder'] == 'Over 2.5'
+
+    a_row = rows['evA1']
+    assert a_row['predictionGrade'] == 'A'
+    assert a_row['predictionLocked'] is True
+    assert 'pick' not in a_row and 'pickOdds' not in a_row and 'preProbs' not in a_row
+
+    n_row = rows['evNone1']
+    assert 'pick' not in n_row and 'predictionGrade' not in n_row
+
+    # Hot scanner also masks Grade A for anon
+    hot_anon = client.get('/api/live-hot?sport=football').get_json()
+    hot_by_id = {m['eventId']: m for m in hot_anon['matches']}
+    if 'evA1' in hot_by_id:
+        assert hot_by_id['evA1']['predictionLocked'] is True
+        assert 'pick' not in hot_by_id['evA1']
+    if 'evB1' in hot_by_id:
+        assert hot_by_id['evB1']['pick'] == '1'
+
+    # Subscriber: Grade A unlocked!
+    monkeypatch.setattr(api_server, '_current_user_is_subscriber', lambda: True)
+    sub_rows = {r['eventId']: r for r in client.get('/api/live-scores?sport=football').get_json()['scores']}
+    assert sub_rows['evA1']['predictionLocked'] is False
+    assert sub_rows['evA1']['pick'] == '1'
+    assert sub_rows['evA1']['pickStatus'] == 'drawing'
+    assert sub_rows['evA1']['pickOdds'] == 1.55
