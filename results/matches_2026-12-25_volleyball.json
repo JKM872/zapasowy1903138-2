@@ -1,7 +1,7 @@
 {
   "date": "2026-12-25",
   "sport": "volleyball",
-  "generatedAt": "2026-12-25T09:55:04.117454",
+  "generatedAt": "2026-12-25T18:00:54.707003",
   "stats": {
     "total": 8,
     "qualifying": 3,
@@ -9,7 +9,7 @@
   },
   "matches": [
     {
-      "id": 8941320556493165836,
+      "id": -4757140224180980231,
       "homeTeam": "Aktobe K",
       "awayTeam": "Burevestnik K",
       "time": "25.12.2026 13:00",
@@ -21,105 +21,106 @@
       "qualifies": true,
       "channelQualifies": false,
       "channelSkipReasons": [
-        "odds_below_threshold"
+        "odds_below_threshold",
+        "match_already_started"
       ],
       "channelSkipWarnings": [
         "fan_vote_missing"
       ],
       "h2h": {
-        "home": 0,
+        "home": 1,
         "draw": 0,
         "away": 3,
-        "total": 3,
-        "winRate": 100
+        "total": 4,
+        "winRate": 75
       },
       "homeForm": [
-        "L",
+        "W",
         "L",
         "L",
         "L",
         "L"
       ],
       "awayForm": [
-        "W",
         "L",
         "W",
         "L",
+        "W",
         "L"
       ],
       "homeFormHome": [
-        "L",
+        "W",
         "L",
         "L",
         "L",
         "L"
       ],
       "awayFormAway": [
+        "L",
         "W",
         "L",
         "L",
-        "W",
-        "L"
+        "W"
       ],
       "formAdvantage": true,
       "earlySeason": false,
       "seasonFormConflict": false,
       "form": {
         "home": [
-          "L",
+          "W",
           "L",
           "L",
           "L",
           "L"
         ],
         "away": [
-          "W",
           "L",
           "W",
           "L",
+          "W",
           "L"
         ],
         "homeAtHome": [
-          "L",
+          "W",
           "L",
           "L",
           "L",
           "L"
         ],
         "awayAtAway": [
+          "L",
           "W",
           "L",
           "L",
-          "W",
-          "L"
+          "W"
         ],
         "homeClean": [
-          "L",
+          "W",
           "L",
           "L",
           "L",
           "L"
         ],
         "awayClean": [
-          "W",
           "L",
           "W",
           "L",
+          "W",
           "L"
         ],
         "homeAtHomeClean": [
-          "L",
+          "W",
           "L",
           "L",
           "L",
           "L"
         ],
         "awayAtAwayClean": [
+          "L",
           "W",
           "L",
           "L",
-          "W",
-          "L"
+          "W"
         ],
         "homeCup": null,
         "awayCup": null,
@@ -132,32 +133,32 @@
           "National League Kobiety (Kazachstan)"
         ],
         "homeSeason": [
-          "L",
+          "W",
           "L",
           "L",
           "L",
           "L"
         ],
         "awaySeason": [
-          "W",
           "L",
           "W",
           "L",
+          "W",
           "L"
         ],
         "homeAtHomeSeason": [
-          "L",
+          "W",
           "L",
           "L",
           "L",
           "L"
         ],
         "awayAtAwaySeason": [
+          "L",
           "W",
           "L",
           "L",
-          "W",
-          "L"
+          "W"
         ],
         "homeSeasonMatches": 5,
         "awaySeasonMatches": 5,
@@ -166,9 +167,9 @@
       "category": null,
       "nationalFriendly": false,
       "odds": {
-        "home": 3.55,
+        "home": 4.9,
         "draw": null,
-        "away": 1.23,
+        "away": 1.13,
         "bookmaker": "Pinnacle"
       },
       "forebet": {
@@ -187,35 +188,35 @@
         "away": 90,
         "votes": 110
       },
-      "sofascoreFound": false,
+      "sofascoreFound": true,
       "sofascoreSkipReason": "not_found",
       "focusTeam": "away",
       "scoring": {
         "pick": "2",
-        "prob": 81.2,
-        "ev": -0.001,
-        "edge": -0.1,
+        "prob": 83.0,
+        "ev": -0.062,
+        "edge": -5.5,
         "kelly": 0.0,
-        "confidence": 52.0,
-        "dataQuality": 0.73
+        "confidence": 47.0,
+        "dataQuality": 0.82
       },
       "tennis": null,
       "baseball": null,
-      "confidence": 82,
+      "confidence": 88,
       "value_bet": false,
       "dataQuality": {
-        "sources_available": 3,
-        "quality_score": 0.9,
+        "sources_available": 4,
+        "quality_score": 1.0,
         "h2h_available": true,
         "h2h_neutral": false,
         "forebet_available": true,
-        "sofascore_available": false,
+        "sofascore_available": true,
         "gemini_available": true,
         "odds_available": true,
         "form_available": true,
-        "h2h_count": 3,
-        "consensus_strength": "moderate",
-        "market_model_gap": -0.101,
+        "h2h_count": 4,
+        "consensus_strength": "strong",
+        "market_model_gap": -5.496,
         "skip_reason": null
       },
       "availability": {
@@ -232,22 +233,22 @@
       },
       "explanation": {
         "primary_factors": [
-          "Model probability: 81%",
-          "Source consensus: moderate (2/3)",
+          "Model probability: 83%",
+          "Source consensus: strong (3/4)",
           "Form advantage confirmed"
         ],
         "risk_factors": [
           "Fatigue risk: high"
         ],
-        "data_quality_note": "3/4 sources available (quality: 90%)",
+        "data_quality_note": "4/4 sources available (quality: 100%)",
         "availability_note": "",
-        "expected_edge": -0.1,
-        "consensus_note": "moderate (2 sources agree)"
+        "expected_edge": -5.5,
+        "consensus_note": "strong (3 sources agree)"
       },
       "predictionGrade": "B"
     },
     {
-      "id": -6253819739646259438,
+      "id": 2130387021298430139,
       "homeTeam": "Busan OK",
       "awayTeam": "KAL Jumbos",
       "time": "25.12.2026 05:00",
@@ -440,7 +441,7 @@
       },
       "tennis": null,
       "baseball": null,
-      "confidence": 86,
+      "confidence": 85,
       "value_bet": true,
       "dataQuality": {
         "sources_available": 4,
@@ -486,7 +487,7 @@
       "predictionGrade": "B"
     },
     {
-      "id": 7705011204136077835,
+      "id": 1924286637488683067,
       "homeTeam": "Daejeon JKJ K",
       "awayTeam": "GS Caltex K",
       "time": "25.12.2026 07:00",
@@ -660,7 +661,7 @@
       "predictionGrade": null
     },
     {
-      "id": 6710076356023660202,
+      "id": -5390429962230096639,
       "homeTeam": "Nis",
       "awayTeam": "Jedinstvo S.P.",
       "time": "25.12.2026 16:00",
@@ -672,17 +673,18 @@
       "qualifies": true,
       "channelQualifies": false,
       "channelSkipReasons": [
-        "base_qualification_failed"
+        "base_qualification_failed",
+        "match_already_started"
       ],
       "channelSkipWarnings": [
         "fan_vote_missing"
       ],
       "h2h": {
-        "home": 2,
+        "home": 3,
         "draw": 0,
-        "away": 3,
+        "away": 2,
         "total": 5,
-        "winRate": 60
+        "winRate": 40
       },
       "homeForm": [
         "L",
@@ -902,7 +904,7 @@
       "predictionGrade": "C"
     },
     {
-      "id": 3084876247497509840,
+      "id": -8463326160665181809,
       "homeTeam": "Radnicki",
       "awayTeam": "Partizan",
       "time": "25.12.2026 16:00",
@@ -914,7 +916,8 @@
       "qualifies": false,
       "channelQualifies": false,
       "channelSkipReasons": [
-        "base_qualification_failed"
+        "base_qualification_failed",
+        "match_already_started"
       ],
       "channelSkipWarnings": [
         "fan_vote_missing"
@@ -1086,7 +1089,7 @@
       "predictionGrade": null
     },
     {
-      "id": -3891290562340661308,
+      "id": 6927092410758732656,
       "homeTeam": "Crvena zvezda",
       "awayTeam": "Vojvodina",
       "time": "25.12.2026 17:00",
@@ -1098,7 +1101,8 @@
       "qualifies": true,
       "channelQualifies": false,
       "channelSkipReasons": [
-        "base_qualification_failed"
+        "base_qualification_failed",
+        "match_already_started"
       ],
       "channelSkipWarnings": [
         "fan_vote_missing"
@@ -1337,7 +1341,7 @@
       "predictionGrade": "B"
     },
     {
-      "id": 4654265705444389815,
+      "id": 8878692196955011165,
       "homeTeam": "Crvena zvezda K",
       "awayTeam": "Jedinstvo K",
       "time": "25.12.2026 13:30",
@@ -1349,7 +1353,8 @@
       "qualifies": true,
       "channelQualifies": false,
       "channelSkipReasons": [
-        "base_qualification_failed"
+        "base_qualification_failed",
+        "match_already_started"
       ],
       "channelSkipWarnings": [
         "fan_vote_missing"
@@ -1581,7 +1586,7 @@
       "predictionGrade": "B"
     },
     {
-      "id": 8213475714841631673,
+      "id": 5926765058840840843,
       "homeTeam": "Sremska M. K",
       "awayTeam": "Zeleznicar K",
       "time": "25.12.2026 19:00",
@@ -1593,7 +1598,8 @@
       "qualifies": true,
       "channelQualifies": false,
       "channelSkipReasons": [
-        "odds_below_threshold"
+        "odds_below_threshold",
+        "match_already_started"
       ],
       "channelSkipWarnings": [
         "fan_vote_missing"
@@ -1762,10 +1768,10 @@
         "awayProb": 94
       },
       "sofascore": {
-        "home": 7,
+        "home": 10,
         "draw": null,
-        "away": 93,
-        "votes": 164
+        "away": 90,
+        "votes": 210
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
@@ -1781,7 +1787,7 @@
       },
       "tennis": null,
       "baseball": null,
-      "confidence": 92,
+      "confidence": 95,
       "value_bet": false,
       "dataQuality": {
         "sources_available": 4,
