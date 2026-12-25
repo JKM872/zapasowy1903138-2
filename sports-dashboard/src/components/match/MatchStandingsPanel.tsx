@@ -109,16 +109,21 @@ function TableView({
   homeTeam,
   awayTeam,
   compact = false,
+  focusSide = 'both',
 }: {
   table: CompetitionTableData
   homeTeam: string
   awayTeam: string
   compact?: boolean
+  focusSide?: 'both' | 'home' | 'away'
 }) {
   const isCup = table.category === 'cup'
+  const showHomeHighlight = focusSide === 'both' || focusSide === 'home'
+  const showAwayHighlight = focusSide === 'both' || focusSide === 'away'
   const scrollRef = useRef<HTMLDivElement | null>(null)
   const highlightRef = useRef<HTMLTableRowElement | null>(null)
-  const canFocus = compact && table.rows.length > 10 && Boolean(table.homeRow || table.awayRow)
+  const hasVisibleHighlight = (showHomeHighlight && Boolean(table.homeRow)) || (showAwayHighlight && Boolean(table.awayRow))
+  const canFocus = compact && table.rows.length > 10 && hasVisibleHighlight
   const [focusOverride, setFocusOverride] = useState<boolean | null>(null)
   const focusOnly = canFocus ? (focusOverride ?? true) : false
 
@@ -131,12 +136,12 @@ function TableView({
   if (table.sport) qs.set('sport', table.sport)
 
   const homeIdx = useMemo(
-    () => table.rows.findIndex((r) => rowsMatch(r, table.homeRow)),
-    [table.rows, table.homeRow],
+    () => (showHomeHighlight ? table.rows.findIndex((r) => rowsMatch(r, table.homeRow)) : -1),
+    [showHomeHighlight, table.rows, table.homeRow],
   )
   const awayIdx = useMemo(
-    () => table.rows.findIndex((r) => rowsMatch(r, table.awayRow)),
-    [table.rows, table.awayRow],
+    () => (showAwayHighlight ? table.rows.findIndex((r) => rowsMatch(r, table.awayRow)) : -1),
+    [showAwayHighlight, table.rows, table.awayRow],
   )
   const firstMatchIdx = useMemo(() => {
     const idxs = [homeIdx, awayIdx].filter((i) => i >= 0)
@@ -180,13 +185,21 @@ function TableView({
             variant="outline"
             className={cn(
               'gap-1 shrink-0',
-              isCup
-                ? 'border-amber-500/40 bg-amber-500/10 text-amber-700 dark:text-amber-300'
-                : 'border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300',
+              focusSide === 'away'
+                ? 'border-sky-500/40 bg-sky-500/10 text-sky-700 dark:text-sky-300'
+                : isCup
+                  ? 'border-amber-500/40 bg-amber-500/10 text-amber-700 dark:text-amber-300'
+                  : 'border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300',
             )}
           >
             {isCup ? <Trophy className="h-3 w-3" /> : <Shield className="h-3 w-3" />}
-            {isCup ? `Cup Table · ${formatCompSubType(table.competitionType)}` : 'League Table'}
+            {focusSide === 'home'
+              ? `Home Club Domestic League${table.country ? ` · ${table.country}` : ''}`
+              : focusSide === 'away'
+                ? `Away Club Domestic League${table.country ? ` · ${table.country}` : ''}`
+                : isCup
+                  ? `Cup Table · ${formatCompSubType(table.competitionType)}`
+                  : 'League Table'}
           </Badge>
           <span className="truncate text-xs text-muted-foreground">
             {[table.country, table.league].filter(Boolean).join(' · ')}
@@ -212,13 +225,19 @@ function TableView({
         </div>
       </div>
 
-      {/* Side-by-side comparison */}
-      <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-        <TeamSummaryCard label="Home" teamName={homeTeam} row={table.homeRow} tone="home" />
-        <TeamSummaryCard label="Away" teamName={awayTeam} row={table.awayRow} tone="away" />
-      </div>
+      {/* Side-by-side comparison (or single-club domestic league card) */}
+      {focusSide === 'both' ? (
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+          <TeamSummaryCard label="Home" teamName={homeTeam} row={table.homeRow} tone="home" />
+          <TeamSummaryCard label="Away" teamName={awayTeam} row={table.awayRow} tone="away" />
+        </div>
+      ) : focusSide === 'home' ? (
+        <TeamSummaryCard label={`Home · ${table.league}`} teamName={homeTeam} row={table.homeRow} tone="home" />
+      ) : (
+        <TeamSummaryCard label={`Away · ${table.league}`} teamName={awayTeam} row={table.awayRow} tone="away" />
+      )}
 
-      {table.comparison && (
+      {focusSide === 'both' && table.comparison && (
         <div className="flex flex-wrap items-center gap-3 rounded-lg border bg-muted/25 px-3 py-2 text-[11px] text-muted-foreground">
           <span>
             Home edge:
@@ -256,7 +275,7 @@ function TableView({
           <thead className={cn(compact && 'sticky top-0 z-10 backdrop-blur-sm')}>
             <tr className={cn(
               'border-b text-muted-foreground',
-              isCup ? 'bg-amber-500/10' : 'bg-emerald-500/10',
+              focusSide === 'away' ? 'bg-sky-500/10' : isCup ? 'bg-amber-500/10' : 'bg-emerald-500/10',
             )}>
               <th className="py-2 pl-2.5 pr-1 text-left w-8">#</th>
               <th className="py-2 px-2 text-left">Team</th>
@@ -272,8 +291,8 @@ function TableView({
           </thead>
           <tbody>
             {displayRows.map(({ row, idx, gapBefore }) => {
-              const isHome = rowsMatch(row, table.homeRow)
-              const isAway = rowsMatch(row, table.awayRow)
+              const isHome = showHomeHighlight && rowsMatch(row, table.homeRow)
+              const isAway = showAwayHighlight && rowsMatch(row, table.awayRow)
               return (
                 <FragmentRow
                   key={`${row.teamId ?? row.team}-${row.position ?? idx}`}
@@ -394,18 +413,52 @@ export function MatchStandingsPanel({
       country: match.country,
       tableId: match.standingsTableId,
       competitionType: match.competitionType,
+      homeLeagueTableId: match.homeLeagueTableId,
+      awayLeagueTableId: match.awayLeagueTableId,
     },
     enabled,
   )
 
   const leagueTable = data?.leagueTable ?? null
   const cupTable = data?.cupTable ?? null
-  const hasBoth = Boolean(leagueTable && cupTable)
+  const homeLeagueTable = data?.homeLeagueTable ?? null
+  const awayLeagueTable = data?.awayLeagueTable ?? null
 
-  const [selectedOverride, setSelectedOverride] = useState<'league' | 'cup' | null>(null)
-  const defaultSelected: 'league' | 'cup' =
-    data?.activeCategory === 'cup' && cupTable ? 'cup' : (leagueTable ? 'league' : 'cup')
-  const selected: 'league' | 'cup' = hasBoth ? (selectedOverride ?? defaultSelected) : defaultSelected
+  const tabs: Array<{
+    key: 'cup' | 'league' | 'home_league' | 'away_league'
+    label: string
+    tone: 'cup' | 'league' | 'home' | 'away'
+    table: CompetitionTableData
+    focusSide: 'both' | 'home' | 'away'
+  }> = []
+  if (cupTable) {
+    tabs.push({ key: 'cup', label: `Cup · ${cupTable.league}`, tone: 'cup', table: cupTable, focusSide: 'both' })
+  }
+  if (leagueTable) {
+    tabs.push({ key: 'league', label: `League · ${leagueTable.league}`, tone: 'league', table: leagueTable, focusSide: 'both' })
+  }
+  if (homeLeagueTable) {
+    tabs.push({
+      key: 'home_league',
+      label: `${match.homeTeam} (${homeLeagueTable.league})`,
+      tone: 'home',
+      table: homeLeagueTable,
+      focusSide: 'home',
+    })
+  }
+  if (awayLeagueTable) {
+    tabs.push({
+      key: 'away_league',
+      label: `${match.awayTeam} (${awayLeagueTable.league})`,
+      tone: 'away',
+      table: awayLeagueTable,
+      focusSide: 'away',
+    })
+  }
+
+  const [selectedOverride, setSelectedOverride] = useState<string | null>(null)
+  const defaultKey = data?.activeCategory === 'cup' && cupTable ? 'cup' : (tabs[0]?.key ?? null)
+  const selectedTab = tabs.find((t) => t.key === selectedOverride) ?? tabs.find((t) => t.key === defaultKey) ?? tabs[0] ?? null
 
   if (isLoading) {
     return (
@@ -424,7 +477,7 @@ export function MatchStandingsPanel({
     )
   }
 
-  if (!leagueTable && !cupTable) {
+  if (tabs.length === 0) {
     const isCupMatch = data?.activeCategory === 'cup' || match.competitionCategory === 'cup'
     return (
       <div className="rounded-xl border border-dashed bg-muted/20 p-6 text-center space-y-2">
@@ -445,45 +498,78 @@ export function MatchStandingsPanel({
     )
   }
 
-  const activeTable = hasBoth
-    ? (selected === 'cup' ? cupTable : leagueTable)
-    : (leagueTable ?? cupTable)
+  const isKnockoutWithDomestic = data?.activeCategory === 'cup' && !cupTable && tabs.length > 0
 
   return (
     <div className="space-y-3">
-      {hasBoth && (
-        <div className="flex items-center gap-1.5 rounded-lg border bg-muted/30 p-1">
-          <button
-            type="button"
-            onClick={() => setSelectedOverride('league')}
-            className={cn(
-              'flex flex-1 items-center justify-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs font-medium transition-colors',
-              selected === 'league'
-                ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 shadow-sm border border-emerald-500/30'
-                : 'text-muted-foreground hover:text-foreground',
-            )}
-          >
-            <Shield className="h-3.5 w-3.5" />
-            League Table
-          </button>
-          <button
-            type="button"
-            onClick={() => setSelectedOverride('cup')}
-            className={cn(
-              'flex flex-1 items-center justify-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs font-medium transition-colors',
-              selected === 'cup'
-                ? 'bg-amber-500/15 text-amber-700 dark:text-amber-300 shadow-sm border border-amber-500/30'
-                : 'text-muted-foreground hover:text-foreground',
-            )}
-          >
-            <Trophy className="h-3.5 w-3.5" />
-            Cup Table
-          </button>
+      {isKnockoutWithDomestic && (
+        <div className="flex items-center gap-2 rounded-lg border border-amber-500/35 bg-amber-500/10 px-3 py-2 text-xs text-amber-800 dark:text-amber-200">
+          <Trophy className="h-3.5 w-3.5 shrink-0" />
+          <span>Knockout cup tie — no cup group table. Domestic league tables below stay strictly separate.</span>
         </div>
       )}
 
-      {activeTable && (
-        <TableView table={activeTable} homeTeam={match.homeTeam} awayTeam={match.awayTeam} compact={compact} />
+      {homeLeagueTable && awayLeagueTable && (
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+          <div className="rounded-lg border border-emerald-500/35 bg-emerald-500/5 px-3 py-2 text-xs">
+            <p className="truncate font-semibold text-emerald-700 dark:text-emerald-300">
+              {match.homeTeam} · {homeLeagueTable.country ? `${homeLeagueTable.country} ` : ''}{homeLeagueTable.league}
+            </p>
+            <p className="mt-0.5 text-[11px] text-muted-foreground tabular-nums">
+              {homeLeagueTable.homeRow
+                ? `#${homeLeagueTable.homeRow.position ?? '—'} · ${homeLeagueTable.homeRow.points ?? '—'} pts · ${homeLeagueTable.homeRow.ppg != null ? homeLeagueTable.homeRow.ppg.toFixed(2) : '—'} PPG`
+                : 'Domestic league table loaded'}
+            </p>
+          </div>
+          <div className="rounded-lg border border-sky-500/35 bg-sky-500/5 px-3 py-2 text-xs">
+            <p className="truncate font-semibold text-sky-700 dark:text-sky-300">
+              {match.awayTeam} · {awayLeagueTable.country ? `${awayLeagueTable.country} ` : ''}{awayLeagueTable.league}
+            </p>
+            <p className="mt-0.5 text-[11px] text-muted-foreground tabular-nums">
+              {awayLeagueTable.awayRow
+                ? `#${awayLeagueTable.awayRow.position ?? '—'} · ${awayLeagueTable.awayRow.points ?? '—'} pts · ${awayLeagueTable.awayRow.ppg != null ? awayLeagueTable.awayRow.ppg.toFixed(2) : '—'} PPG`
+                : 'Domestic league table loaded'}
+            </p>
+          </div>
+        </div>
+      )}
+
+      {tabs.length > 1 && (
+        <div className="flex flex-wrap items-center gap-1.5 rounded-lg border bg-muted/30 p-1">
+          {tabs.map((tab) => {
+            const active = selectedTab?.key === tab.key
+            const activeClass =
+              tab.tone === 'cup'
+                ? 'bg-amber-500/15 text-amber-700 dark:text-amber-300 shadow-sm border border-amber-500/35'
+                : tab.tone === 'away'
+                  ? 'bg-sky-500/15 text-sky-700 dark:text-sky-300 shadow-sm border border-sky-500/35'
+                  : 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 shadow-sm border border-emerald-500/35'
+            return (
+              <button
+                key={tab.key}
+                type="button"
+                onClick={() => setSelectedOverride(tab.key)}
+                className={cn(
+                  'flex min-w-[120px] flex-1 items-center justify-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs font-medium transition-colors',
+                  active ? activeClass : 'text-muted-foreground hover:text-foreground',
+                )}
+              >
+                {tab.tone === 'cup' ? <Trophy className="h-3.5 w-3.5 shrink-0" /> : <Shield className="h-3.5 w-3.5 shrink-0" />}
+                <span className="truncate">{tab.label}</span>
+              </button>
+            )
+          })}
+        </div>
+      )}
+
+      {selectedTab && (
+        <TableView
+          table={selectedTab.table}
+          homeTeam={match.homeTeam}
+          awayTeam={match.awayTeam}
+          compact={compact}
+          focusSide={selectedTab.focusSide}
+        />
       )}
     </div>
   )

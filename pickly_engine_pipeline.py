@@ -935,6 +935,8 @@ def write_outputs(rows: List[Dict[str, Any]], sport: str, date_str: str) -> Dict
                 'competitionType': r.get('competition_type'),
                 'competitionCategory': r.get('competition_category'),
                 'standingsTableId': r.get('standings_table_id'),
+                'homeLeagueTableId': r.get('home_league_table_id'),
+                'awayLeagueTableId': r.get('away_league_table_id'),
                 'source': SOURCE,
                 'matchUrl': r.get('match_url'),
                 'forebetUrl': None,
@@ -1216,6 +1218,51 @@ def _fetch_match_bundle(
                             cur = tables_out.get(tid)
                             if not cur or len(rows_sorted) >= int(cur.get('rowCount') or 0):
                                 tables_out[tid] = entry
+        if tables_out is not None and competition_category(match.get('competition_type')) == 'cup':
+            def _capture_domestic_league(
+                lg_row: Optional[Dict[str, Any]],
+                team_name: str,
+                team_id: Optional[str],
+            ) -> Optional[str]:
+                if not lg_row or not lg_row.get('event_id'):
+                    return None
+                lg_comp = lg_row.get('competition') or ''
+                lg_country = lg_row.get('country') or ''
+                lg_tid = make_standings_table_id(sport, None, lg_country, lg_comp)
+                lg_tbl = client.fetch_standings(lg_row['event_id'], stage_id=f'lg:{lg_tid}')
+                if not lg_tbl or not lfc.lookup_standing(lg_tbl, team_name, team_id):
+                    return None
+                lg_rows = lfc.standings_rows_sorted(lg_tbl)
+                if not lg_rows:
+                    return None
+                lg_entry = {
+                    'tableId': lg_tid,
+                    'sport': sport,
+                    'category': 'league',
+                    'competitionType': 'league',
+                    'league': lg_comp,
+                    'country': lg_country,
+                    'stageId': None,
+                    'sampleEventId': lg_row['event_id'],
+                    'rowCount': len(lg_rows),
+                    'rows': lg_rows,
+                    'updatedAt': datetime.now(timezone.utc).isoformat(),
+                }
+                if tables_lock is not None:
+                    with tables_lock:
+                        cur = tables_out.get(lg_tid)
+                        if not cur or len(lg_rows) >= int(cur.get('rowCount') or 0):
+                            tables_out[lg_tid] = lg_entry
+                else:
+                    cur = tables_out.get(lg_tid)
+                    if not cur or len(lg_rows) >= int(cur.get('rowCount') or 0):
+                        tables_out[lg_tid] = lg_entry
+                return lg_tid
+
+            home_lg = lfc.find_latest_league_match(h2h.get('home_overall') or [])
+            away_lg = lfc.find_latest_league_match(h2h.get('away_overall') or [])
+            match['home_league_table_id'] = _capture_domestic_league(home_lg, home, match.get('home_id'))
+            match['away_league_table_id'] = _capture_domestic_league(away_lg, away, match.get('away_id'))
     return match, h2h, h_st, a_st
 
 
@@ -1415,6 +1462,8 @@ def run_sport(
                 if sport not in INDIVIDUAL_SPORTS and competition_category(m.get('competition_type')) in ('league', 'cup')
                 else None
             ),
+            'home_league_table_id': m.get('home_league_table_id'),
+            'away_league_table_id': m.get('away_league_table_id'),
             'match_url': m.get('match_url'),
             'forebet_url': None,
             'forebet_id': m.get('event_id'),

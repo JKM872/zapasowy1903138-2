@@ -294,6 +294,8 @@ export async function getMatchStandings(params: {
   country?: string | null
   tableId?: string | null
   competitionType?: string | null
+  homeLeagueTableId?: string | null
+  awayLeagueTableId?: string | null
 }): Promise<MatchStandingsResponse> {
   const sp = new URLSearchParams()
   sp.set('sport', params.sport)
@@ -305,6 +307,8 @@ export async function getMatchStandings(params: {
   if (params.country) sp.set('country', params.country)
   if (params.tableId) sp.set('table_id', params.tableId)
   if (params.competitionType) sp.set('competition_type', params.competitionType)
+  if (params.homeLeagueTableId) sp.set('home_league_table_id', params.homeLeagueTableId)
+  if (params.awayLeagueTableId) sp.set('away_league_table_id', params.awayLeagueTableId)
   return fetchApi(`/api/standings/match?${sp.toString()}`)
 }
 

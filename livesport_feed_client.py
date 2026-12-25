@@ -431,6 +431,7 @@ def _parse_team_row(
     opponent = row_away if at_home else row_home
 
     return {
+        'event_id': (d.get('KP') or '').strip() or None,
         'date': date_ddmmyyyy,
         'date_iso': date_iso,
         'timestamp': ts,
@@ -492,6 +493,7 @@ def _parse_h2h_row(d: Dict[str, str], sport_l: str) -> Optional[Dict[str, Any]]:
     score_str = f'{ku}-{kt}' if (ku is not None and kt is not None) else ''
 
     return {
+        'event_id': (d.get('KP') or '').strip() or None,
         'date': date_ddmmyyyy,
         'date_iso': date_iso,
         'timestamp': ts,
@@ -704,6 +706,16 @@ def lookup_standing(
         if sc > best_score:
             best, best_score = row, sc
     return best if best_score >= 0.6 else None
+
+
+def find_latest_league_match(matches: List[Dict[str, Any]]) -> Optional[Dict[str, Any]]:
+    """Return the most recent domestic/national league match dict with an event_id."""
+    for row in matches or []:
+        if not isinstance(row, dict):
+            continue
+        if row.get('comp_type') == 'league' and row.get('event_id'):
+            return row
+    return None
 
 
 def standings_rows_sorted(table: Dict[str, Dict[str, Any]]) -> List[Dict[str, Any]]:
@@ -930,6 +942,7 @@ __all__ = [
     'LIVESPORT_SPORTS',
     'SPORT_ALIASES',
     'LivesportFeedClient',
+    'find_latest_league_match',
     'lookup_standing',
     'parse_bulk_odds_feed',
     'parse_day_feed',

@@ -1212,7 +1212,7 @@ def _partial_standing_row(raw: Any, team_name: str, team_id_fallback: Optional[s
 def _resolve_match_email_tables(
     match: Dict[str, Any],
     index: Dict[str, Any],
-) -> Tuple[Optional[Dict[str, Any]], Optional[Dict[str, Any]], str, str]:
+) -> Tuple[Optional[Dict[str, Any]], Optional[Dict[str, Any]], Optional[Dict[str, Any]], Optional[Dict[str, Any]], str, str]:
     sport = str(safe_value(match.get('sport'), 'football')).strip().lower()
     league = str(safe_value(match.get('league'), '')).strip()
     country = str(safe_value(match.get('country'), '')).strip()
@@ -1222,6 +1222,8 @@ def _resolve_match_email_tables(
 
     league_tbl: Optional[Dict[str, Any]] = None
     cup_tbl: Optional[Dict[str, Any]] = None
+    home_league_tbl: Optional[Dict[str, Any]] = None
+    away_league_tbl: Optional[Dict[str, Any]] = None
 
     def _assign(ent: Optional[Dict[str, Any]]) -> None:
         nonlocal league_tbl, cup_tbl
@@ -1263,6 +1265,39 @@ def _resolve_match_email_tables(
                     cup_tbl = ent
                     break
 
+    if req_cat == 'cup' and league_tbl is None:
+        h_tid = str(safe_value(match.get('home_league_table_id') or match.get('homeLeagueTableId'), '')).strip()
+        a_tid = str(safe_value(match.get('away_league_table_id') or match.get('awayLeagueTableId'), '')).strip()
+        if h_tid and h_tid in index.get('by_id', {}):
+            cand = index['by_id'][h_tid]
+            if cand.get('sport') == sport and cand.get('category') == 'league':
+                home_league_tbl = cand
+        if a_tid and a_tid in index.get('by_id', {}):
+            cand = index['by_id'][a_tid]
+            if cand.get('sport') == sport and cand.get('category') == 'league':
+                away_league_tbl = cand
+        if home and home_league_tbl is None:
+            for ent in index.get('leagues', []):
+                if ent['sport'] == sport and ent.get('category') == 'league' and _find_email_standing_idx(ent['rows'], home) >= 0:
+                    home_league_tbl = ent
+                    break
+        if away and away_league_tbl is None:
+            for ent in index.get('leagues', []):
+                if ent['sport'] == sport and ent.get('category') == 'league' and _find_email_standing_idx(ent['rows'], away) >= 0:
+                    away_league_tbl = ent
+                    break
+        if home_league_tbl and away_league_tbl:
+            same_id = home_league_tbl.get('tableId') and home_league_tbl.get('tableId') == away_league_tbl.get('tableId')
+            same_name = (
+                (home_league_tbl.get('league') or '').lower() != ''
+                and (home_league_tbl.get('country') or '').lower() == (away_league_tbl.get('country') or '').lower()
+                and (home_league_tbl.get('league') or '').lower() == (away_league_tbl.get('league') or '').lower()
+            )
+            if same_id or same_name:
+                league_tbl = home_league_tbl
+                home_league_tbl = None
+                away_league_tbl = None
+
     if req_cat in ('league', 'cup'):
         pe = _parse_pickly_engine_dict(match.get('pickly_engine'))
         st = pe.get('standings') if isinstance(pe.get('standings'), dict) else {}
@@ -1288,7 +1323,7 @@ def _resolve_match_email_tables(
             elif req_cat == 'cup' and cup_tbl is None:
                 cup_tbl = partial_tbl
 
-    return league_tbl, cup_tbl, comp_type, req_cat
+    return league_tbl, cup_tbl, home_league_tbl, away_league_tbl, comp_type, req_cat
 
 
 def _render_single_standings_table_html(
@@ -1296,6 +1331,8 @@ def _render_single_standings_table_html(
     home: str,
     away: str,
     sport: str,
+    *,
+    focus_side: str = 'both',
 ) -> str:
     import html as _html
     from urllib.parse import urlencode
@@ -1306,8 +1343,8 @@ def _render_single_standings_table_html(
 
     is_cup = tbl.get('category') == 'cup'
     has_draws = sport in _EMAIL_DRAW_SPORTS
-    home_idx = _find_email_standing_idx(rows, home)
-    away_idx = _find_email_standing_idx(rows, away)
+    home_idx = _find_email_standing_idx(rows, home) if focus_side in ('both', 'home') else -1
+    away_idx = _find_email_standing_idx(rows, away) if focus_side in ('both', 'away') else -1
 
     if len(rows) <= EMAIL_STANDINGS_FULL_MAX_ROWS:
         keep_indices = list(range(len(rows)))
@@ -1323,7 +1360,13 @@ def _render_single_standings_table_html(
             keep.update(range(min(5, len(rows))))
         keep_indices = sorted(keep)
 
-    if is_cup:
+    if focus_side == 'home':
+        hdr_bg, hdr_fg, hdr_bd = '#e8f5e9', '#1b5e20', '#c8e6c9'
+        title_prefix = f'🛡️ Liga gospodarza ({home})'
+    elif focus_side == 'away':
+        hdr_bg, hdr_fg, hdr_bd = '#e3f2fd', '#0d47a1', '#bbdefb'
+        title_prefix = f'🛡️ Liga gościa ({away})'
+    elif is_cup:
         sub = _EMAIL_CUP_SUBLABELS.get(str(tbl.get('competitionType') or '').lower(), 'puchar')
         hdr_bg, hdr_fg, hdr_bd = '#fff8e1', '#92400e', '#fde68a'
         title_prefix = f'🏆 Tabela pucharowa ({sub})'
@@ -1438,7 +1481,7 @@ def _render_match_standings_html(match: Dict[str, Any], index: Dict[str, Any]) -
     away = str(safe_value(match.get('away_team'), '')).strip()
     league_name = str(safe_value(match.get('league'), '')).strip()
 
-    league_tbl, cup_tbl, _, req_cat = _resolve_match_email_tables(match, index)
+    league_tbl, cup_tbl, home_league_tbl, away_league_tbl, _, req_cat = _resolve_match_email_tables(match, index)
     if req_cat == 'friendly':
         return ''
 
@@ -1456,6 +1499,11 @@ def _render_match_standings_html(match: Dict[str, Any], index: Dict[str, Any]) -
             )
         if league_tbl:
             parts.append(_render_single_standings_table_html(league_tbl, home, away, sport))
+        else:
+            if home_league_tbl:
+                parts.append(_render_single_standings_table_html(home_league_tbl, home, away, sport, focus_side='home'))
+            if away_league_tbl:
+                parts.append(_render_single_standings_table_html(away_league_tbl, home, away, sport, focus_side='away'))
     elif req_cat == 'league':
         if league_tbl:
             parts.append(_render_single_standings_table_html(league_tbl, home, away, sport))

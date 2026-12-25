@@ -225,6 +225,8 @@ export function useMatchStandings(
     country?: string | null
     tableId?: string | null
     competitionType?: string | null
+    homeLeagueTableId?: string | null
+    awayLeagueTableId?: string | null
   },
   enabled = true,
 ) {
@@ -235,6 +237,8 @@ export function useMatchStandings(
       params.date ?? '',
       params.eventId ?? '',
       params.tableId ?? '',
+      params.homeLeagueTableId ?? '',
+      params.awayLeagueTableId ?? '',
       params.league ?? '',
       params.home ?? '',
       params.away ?? '',

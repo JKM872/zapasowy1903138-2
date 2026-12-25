@@ -186,6 +186,8 @@ export interface Match {
   competitionType?: string | null
   competitionCategory?: 'league' | 'cup' | 'friendly' | 'unknown' | string | null
   standingsTableId?: string | null
+  homeLeagueTableId?: string | null
+  awayLeagueTableId?: string | null
   picklyEngine?: {
     standings?: {
       home?: PicklyStandingSummary | null
@@ -479,4 +481,6 @@ export interface MatchStandingsResponse {
   competitionType: string | null
   leagueTable: CompetitionTableData | null
   cupTable: CompetitionTableData | null
+  homeLeagueTable?: CompetitionTableData | null
+  awayLeagueTable?: CompetitionTableData | null
 }

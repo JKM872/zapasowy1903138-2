@@ -250,6 +250,7 @@ def test_match_endpoint_separate_league_and_cup_tables(standings_client):
 
 def test_match_endpoint_knockout_cup_never_mixes_into_league_slot(standings_client, monkeypatch):
     monkeypatch.setattr(api_server, '_fetch_live_standings_cached', lambda eid, stage_id=None: [])
+    monkeypatch.setattr(api_server, '_fetch_live_h2h_cached', lambda eid, sport, home, away: {})
     resp = standings_client.get(
         '/api/standings/match?sport=football&date=2026-12-25&home=Team%20One&away=Team%20Two&league=FA%20Cup&country=England&competition_type=domestic_cup&event_id=evKO'
     )
@@ -258,6 +259,8 @@ def test_match_endpoint_knockout_cup_never_mixes_into_league_slot(standings_clie
     assert data['activeCategory'] == 'cup'
     assert data['leagueTable'] is None
     assert data['cupTable'] is None
+    assert data['homeLeagueTable'] is None
+    assert data['awayLeagueTable'] is None
 
 
 def test_diacritic_team_matching_polish_and_turkish():
@@ -476,3 +479,214 @@ def test_email_skips_individual_sports_and_friendlies():
         'sport': 'football', 'home_team': 'Arsenal', 'away_team': 'Chelsea',
         'league': 'Club Friendly', 'competition_type': 'friendly', 'competition_category': 'friendly',
     }, idx) == ''
+
+
+# ---------------------------------------------------------------------------
+# 3-table separation tests (cross-country / cross-division cup matches)
+# ---------------------------------------------------------------------------
+
+LA_LIGA_FEED = (
+    '~TR÷1¬TI÷rm1¬TN÷Real Madrid¬TM÷16¬TW÷12¬TDR÷2¬TL÷2¬TG÷36:14¬TP÷38¬TPK÷2.38'
+    '~TR÷2¬TI÷bar1¬TN÷Barcelona¬TM÷16¬TW÷11¬TDR÷2¬TL÷3¬TG÷40:18¬TP÷35¬TPK÷2.19'
+)
+
+PL_FEED_CL = (
+    '~TR÷1¬TI÷liv1¬TN÷Liverpool¬TM÷16¬TW÷12¬TDR÷3¬TL÷1¬TG÷35:15¬TP÷39¬TPK÷2.44'
+    '~TR÷3¬TI÷ars1¬TN÷Arsenal¬TM÷16¬TW÷9¬TDR÷5¬TL÷2¬TG÷29:15¬TP÷32¬TPK÷2.00'
+)
+
+UCL_GROUP_FEED = (
+    '~TR÷1¬TI÷ars1¬TN÷Arsenal¬TM÷6¬TW÷4¬TDR÷1¬TL÷1¬TG÷11:3¬TP÷13¬TPK÷2.17'
+    '~TR÷2¬TI÷rm1¬TN÷Real Madrid¬TM÷6¬TW÷3¬TDR÷0¬TL÷3¬TG÷12:11¬TP÷9¬TPK÷1.50'
+)
+
+
+def test_find_latest_league_match_skips_cups_and_friendlies():
+    rows = [
+        {'event_id': 'e_cup', 'comp_type': 'international_cup', 'competition': 'Champions League'},
+        {'event_id': 'e_fr', 'comp_type': 'friendly', 'competition': 'Club Friendly'},
+        {'event_id': '', 'comp_type': 'league', 'competition': 'La Liga'},
+        {'event_id': 'e_ll', 'comp_type': 'league', 'competition': 'La Liga', 'country': 'Spain'},
+    ]
+    picked = lfc.find_latest_league_match(rows)
+    assert picked is not None and picked['event_id'] == 'e_ll'
+
+
+def test_fetch_match_bundle_captures_three_separate_tables_for_ucl_cup():
+    class FakeUCLClient:
+        def fetch_h2h(self, eid, home, away, sport, current_surface=None, limit=50):
+            return {
+                'h2h_overall': [],
+                'home_overall': [
+                    {'event_id': 'e_fr', 'comp_type': 'friendly', 'competition': 'Club Friendly', 'country': 'World'},
+                    {'event_id': 'e_rm_ll', 'comp_type': 'league', 'competition': 'La Liga', 'country': 'Spain'},
+                ],
+                'away_overall': [
+                    {'event_id': 'e_ars_pl', 'comp_type': 'league', 'competition': 'Premier League', 'country': 'England'},
+                ],
+            }
+
+        def fetch_standings(self, eid, stage_id=None):
+            if eid == 'e_ucl':
+                return lfc.parse_standings_feed(UCL_GROUP_FEED)
+            if eid == 'e_rm_ll':
+                return lfc.parse_standings_feed(LA_LIGA_FEED)
+            if eid == 'e_ars_pl':
+                return lfc.parse_standings_feed(PL_FEED_CL)
+            return {}
+
+    tables = {}
+    m_ucl = {
+        'event_id': 'e_ucl', 'home_team': 'Real Madrid', 'away_team': 'Arsenal',
+        'league': 'Champions League', 'country': 'Europe', 'stage_id': 'cl1',
+        'competition_type': 'international_cup',
+    }
+    res = pep._fetch_match_bundle(FakeUCLClient(), m_ucl, 'football', tables_out=tables)
+    assert len(res) == 4
+    assert set(tables.keys()) == {'football:cl1', 'football:spain:la-liga', 'football:england:premier-league'}
+    assert tables['football:cl1']['category'] == 'cup'
+    assert tables['football:spain:la-liga']['category'] == 'league'
+    assert tables['football:england:premier-league']['category'] == 'league'
+    assert m_ucl['home_league_table_id'] == 'football:spain:la-liga'
+    assert m_ucl['away_league_table_id'] == 'football:england:premier-league'
+
+
+def test_api_match_returns_three_separate_tables_from_snapshots(tmp_path, monkeypatch):
+    monkeypatch.setattr(api_server, 'RESULTS_DIR', str(tmp_path))
+    api_server._standings_snapshot_cache.clear()
+    api_server._live_standings_cache.clear()
+    api_server._live_h2h_cache.clear()
+
+    snap = {
+        'date': '2026-12-25', 'sport': 'football',
+        'tables': {
+            'football:cl1': {
+                'tableId': 'football:cl1', 'sport': 'football', 'category': 'cup',
+                'competitionType': 'international_cup', 'league': 'Champions League', 'country': 'Europe',
+                'stageId': 'cl1', 'sampleEventId': 'e_ucl', 'rowCount': 2,
+                'rows': lfc.standings_rows_sorted(lfc.parse_standings_feed(UCL_GROUP_FEED)),
+            },
+            'football:spain:la-liga': {
+                'tableId': 'football:spain:la-liga', 'sport': 'football', 'category': 'league',
+                'competitionType': 'league', 'league': 'La Liga', 'country': 'Spain',
+                'stageId': None, 'sampleEventId': 'e_rm_ll', 'rowCount': 2,
+                'rows': lfc.standings_rows_sorted(lfc.parse_standings_feed(LA_LIGA_FEED)),
+            },
+            'football:england:premier-league': {
+                'tableId': 'football:england:premier-league', 'sport': 'football', 'category': 'league',
+                'competitionType': 'league', 'league': 'Premier League', 'country': 'England',
+                'stageId': None, 'sampleEventId': 'e_ars_pl', 'rowCount': 2,
+                'rows': lfc.standings_rows_sorted(lfc.parse_standings_feed(PL_FEED_CL)),
+            },
+        },
+    }
+    (tmp_path / 'standings_2026-12-25_football.json').write_text(json.dumps(snap), encoding='utf-8')
+    client = api_server.app.test_client()
+    data = client.get(
+        '/api/standings/match?sport=football&date=2026-12-25&home=Real%20Madrid&away=Arsenal'
+        '&league=Champions%20League&country=Europe&table_id=football:cl1&competition_type=international_cup'
+        '&home_league_table_id=football:spain:la-liga&away_league_table_id=football:england:premier-league'
+    ).get_json()
+    assert data['activeCategory'] == 'cup'
+    assert data['cupTable']['category'] == 'cup' and data['cupTable']['league'] == 'Champions League'
+    assert data['leagueTable'] is None
+    assert data['homeLeagueTable']['category'] == 'league' and data['homeLeagueTable']['league'] == 'La Liga'
+    assert data['homeLeagueTable']['homeRow']['team'] == 'Real Madrid'
+    assert data['homeLeagueTable']['awayRow'] is None
+    assert data['awayLeagueTable']['category'] == 'league' and data['awayLeagueTable']['league'] == 'Premier League'
+    assert data['awayLeagueTable']['awayRow']['team'] == 'Arsenal'
+    assert data['awayLeagueTable']['homeRow'] is None
+
+
+def test_api_match_three_tables_live_h2h_fallback_and_same_league_collapse(tmp_path, monkeypatch):
+    monkeypatch.setattr(api_server, 'RESULTS_DIR', str(tmp_path))
+    api_server._standings_snapshot_cache.clear()
+    api_server._live_standings_cache.clear()
+    api_server._live_h2h_cache.clear()
+
+    def fake_h2h(eid, sport, home, away):
+        if eid == 'e_ucl_live':
+            return {
+                'home_overall': [{'event_id': 'e_rm_ll', 'comp_type': 'league', 'competition': 'La Liga', 'country': 'Spain'}],
+                'away_overall': [{'event_id': 'e_ars_pl', 'comp_type': 'league', 'competition': 'Premier League', 'country': 'England'}],
+            }
+        if eid == 'e_fa_same':
+            return {
+                'home_overall': [{'event_id': 'e_pl', 'comp_type': 'league', 'competition': 'Premier League', 'country': 'England'}],
+                'away_overall': [{'event_id': 'e_pl', 'comp_type': 'league', 'competition': 'Premier League', 'country': 'England'}],
+            }
+        return {}
+
+    def fake_standings(eid, stage_id=None):
+        mapping = {
+            'e_ucl_live': UCL_GROUP_FEED,
+            'e_rm_ll': LA_LIGA_FEED,
+            'e_ars_pl': PL_FEED_CL,
+            'e_fa_same': SAMPLE_CUP_FEED,
+            'e_pl': SAMPLE_LEAGUE_FEED,
+        }
+        raw = mapping.get(eid, '')
+        return lfc.standings_rows_sorted(lfc.parse_standings_feed(raw)) if raw else []
+
+    monkeypatch.setattr(api_server, '_fetch_live_h2h_cached', fake_h2h)
+    monkeypatch.setattr(api_server, '_fetch_live_standings_cached', fake_standings)
+    client = api_server.app.test_client()
+
+    # Cross-country cup via live H2H discovery -> 3 separate tables
+    d_ucl = client.get(
+        '/api/standings/match?sport=football&date=2026-12-25&home=Real%20Madrid&away=Arsenal'
+        '&league=Champions%20League&country=Europe&competition_type=international_cup&event_id=e_ucl_live'
+    ).get_json()
+    assert d_ucl['cupTable']['league'] == 'Champions League'
+    assert d_ucl['leagueTable'] is None
+    assert d_ucl['homeLeagueTable']['league'] == 'La Liga'
+    assert d_ucl['awayLeagueTable']['league'] == 'Premier League'
+
+    # Same domestic league cup -> collapses cleanly into shared leagueTable + cupTable
+    d_same = client.get(
+        '/api/standings/match?sport=football&date=2026-12-25&home=Arsenal&away=Chelsea'
+        '&league=FA%20Cup&country=England&competition_type=domestic_cup&event_id=e_fa_same'
+    ).get_json()
+    assert d_same['cupTable']['category'] == 'cup'
+    assert d_same['leagueTable']['league'] == 'Premier League'
+    assert d_same['homeLeagueTable'] is None
+    assert d_same['awayLeagueTable'] is None
+
+
+def test_email_renders_all_three_separate_tables_for_ucl_cup():
+    import email_notifier as en
+
+    extra = {
+        'football:cl1': {
+            'tableId': 'football:cl1', 'sport': 'football', 'category': 'cup',
+            'competitionType': 'international_cup', 'league': 'Champions League', 'country': 'Europe',
+            'rows': lfc.standings_rows_sorted(lfc.parse_standings_feed(UCL_GROUP_FEED)),
+        },
+        'football:spain:la-liga': {
+            'tableId': 'football:spain:la-liga', 'sport': 'football', 'category': 'league',
+            'competitionType': 'league', 'league': 'La Liga', 'country': 'Spain',
+            'rows': lfc.standings_rows_sorted(lfc.parse_standings_feed(LA_LIGA_FEED)),
+        },
+        'football:england:premier-league': {
+            'tableId': 'football:england:premier-league', 'sport': 'football', 'category': 'league',
+            'competitionType': 'league', 'league': 'Premier League', 'country': 'England',
+            'rows': lfc.standings_rows_sorted(lfc.parse_standings_feed(PL_FEED_CL)),
+        },
+    }
+    idx = en._load_email_standings_index('2026-12-25', extra_tables=extra, results_dir='__nonexistent__')
+    match = {
+        'sport': 'football', 'home_team': 'Real Madrid', 'away_team': 'Arsenal',
+        'league': 'Champions League', 'country': 'Europe',
+        'competition_type': 'international_cup', 'competition_category': 'cup',
+        'standings_table_id': 'football:cl1',
+        'home_league_table_id': 'football:spain:la-liga',
+        'away_league_table_id': 'football:england:premier-league',
+    }
+    html = en._render_match_standings_html(match, idx)
+    i_cup = html.index('Tabela pucharowa')
+    i_home = html.index('Liga gospodarza (Real Madrid)')
+    i_away = html.index('Liga gościa (Arsenal)')
+    assert i_cup < i_home < i_away
+    assert 'La Liga' in html and 'Premier League' in html and 'Champions League' in html
+    assert 'DOM' in html and 'GOŚĆ' in html
+    assert '🟢' not in html and '🔴' not in html and '🟡' not in html
