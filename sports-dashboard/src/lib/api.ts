@@ -2,7 +2,19 @@
 // SPORTS DASHBOARD - API Client
 // ============================================================================
 import { API_BASE_URL } from './constants'
-import type { Match, MediaInfo, StatsData, ApiResponse, LiveScore, WeatherData, OddsMove, TeamNews } from './types'
+import type {
+  Match,
+  MediaInfo,
+  StatsData,
+  ApiResponse,
+  LiveScore,
+  WeatherData,
+  OddsMove,
+  TeamNews,
+  StandingsCatalogResponse,
+  CompetitionTableData,
+  MatchStandingsResponse,
+} from './types'
 
 /** Get auth token from zustand store (lazy import to avoid circular deps) */
 function getAuthToken(): string {
@@ -239,6 +251,61 @@ export async function getStandings(league: string = 'PL'): Promise<StandingsData
 
 export async function getAvailableLeagues(): Promise<{ leagues: { code: string; name: string }[] }> {
   return fetchApi('/api/standings/leagues')
+}
+
+// ---------------------------------------------------------------------------
+// Separate League & Cup Standings (Livesport snapshots + cached live fallback)
+// ---------------------------------------------------------------------------
+
+export async function getStandingsCatalog(params?: {
+  date?: string
+  sport?: string
+  category?: 'league' | 'cup'
+}): Promise<StandingsCatalogResponse> {
+  const sp = new URLSearchParams()
+  if (params?.date) sp.set('date', params.date)
+  if (params?.sport && params.sport !== 'all') sp.set('sport', params.sport)
+  if (params?.category) sp.set('category', params.category)
+  const qs = sp.toString()
+  return fetchApi(`/api/standings/catalog${qs ? `?${qs}` : ''}`)
+}
+
+export async function getCompetitionTable(params: {
+  tableId: string
+  date?: string
+  home?: string
+  away?: string
+}): Promise<CompetitionTableData> {
+  const sp = new URLSearchParams()
+  sp.set('table_id', params.tableId)
+  if (params.date) sp.set('date', params.date)
+  if (params.home) sp.set('home', params.home)
+  if (params.away) sp.set('away', params.away)
+  return fetchApi(`/api/standings/table?${sp.toString()}`)
+}
+
+export async function getMatchStandings(params: {
+  sport: string
+  home?: string
+  away?: string
+  date?: string
+  eventId?: string | null
+  league?: string | null
+  country?: string | null
+  tableId?: string | null
+  competitionType?: string | null
+}): Promise<MatchStandingsResponse> {
+  const sp = new URLSearchParams()
+  sp.set('sport', params.sport)
+  if (params.home) sp.set('home', params.home)
+  if (params.away) sp.set('away', params.away)
+  if (params.date) sp.set('date', params.date)
+  if (params.eventId) sp.set('event_id', params.eventId)
+  if (params.league) sp.set('league', params.league)
+  if (params.country) sp.set('country', params.country)
+  if (params.tableId) sp.set('table_id', params.tableId)
+  if (params.competitionType) sp.set('competition_type', params.competitionType)
+  return fetchApi(`/api/standings/match?${sp.toString()}`)
 }
 
 // ---------------------------------------------------------------------------

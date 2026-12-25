@@ -706,6 +706,44 @@ def lookup_standing(
     return best if best_score >= 0.6 else None
 
 
+def standings_rows_sorted(table: Dict[str, Dict[str, Any]]) -> List[Dict[str, Any]]:
+    """Return deduplicated, rank-sorted rows from a parsed standings table."""
+    if not table:
+        return []
+    seen: set = set()
+    rows: List[Dict[str, Any]] = []
+    for row in table.values():
+        if not isinstance(row, dict):
+            continue
+        key = (str(row.get('team_id') or ''), str(row.get('name') or '').strip().lower(), row.get('rank'))
+        if key in seen:
+            continue
+        seen.add(key)
+        gf = row.get('gf')
+        ga = row.get('ga')
+        gd = (gf - ga) if (gf is not None and ga is not None) else None
+        rows.append({
+            'position': row.get('rank'),
+            'team': row.get('name') or '',
+            'teamId': row.get('team_id'),
+            'played': row.get('played') or 0,
+            'won': row.get('wins') or 0,
+            'wonReg': row.get('wins_reg'),
+            'wonOt': row.get('wins_ot') or 0,
+            'draw': row.get('draws') or 0,
+            'lost': row.get('losses') or 0,
+            'lostReg': row.get('losses_reg'),
+            'lostOt': row.get('losses_ot') or 0,
+            'goalsFor': gf,
+            'goalsAgainst': ga,
+            'goalDifference': gd,
+            'points': row.get('points'),
+            'ppg': row.get('ppg'),
+        })
+    rows.sort(key=lambda r: (r.get('position') if r.get('position') is not None else 9999, r.get('team', '').lower()))
+    return rows
+
+
 # ---------------------------------------------------------------------------
 # HTTP Client
 # ---------------------------------------------------------------------------
@@ -898,4 +936,5 @@ __all__ = [
     'parse_h2h_feed',
     'parse_standings_feed',
     'resolve_sport_list',
+    'standings_rows_sorted',
 ]

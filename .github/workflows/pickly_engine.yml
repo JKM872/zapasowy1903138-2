@@ -250,6 +250,7 @@ jobs:
           path: |
             results/matches_${{ env.TARGET_DATE }}_*_forebet.json
             results/matches_${{ env.TARGET_DATE }}_*_pickly.json
+            results/standings_${{ env.TARGET_DATE }}_*.json
             outputs/pickly_*
             outputs/forebet_*
             outputs/mailed_manifest_${{ env.TARGET_DATE }}_pickly_*
@@ -283,6 +284,11 @@ jobs:
             fname=$(basename "$f")
             python3 tools/merge_daily_matches.py "results/$fname" "$f"
           done
+          echo "📦 Scalam tabele ligowe i pucharowe (standings_*.json)..."
+          find artifacts -name 'standings_*.json' -path '*/results/*' | sort | while read f; do
+            fname=$(basename "$f")
+            python3 -c "import sys; import pickly_engine_pipeline as p; p.merge_standings_files(sys.argv[1], sys.argv[2])" "results/$fname" "$f"
+          done
           echo "📦 Zbieram manifesty maili..."
           find artifacts \( -name 'mailed_manifest_*.json' -o -name 'pickly_mailed_*.json' \) | while read f; do
             fname=$(basename "$f")
@@ -296,6 +302,7 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add results/*_forebet.json 2>/dev/null || true
           git add results/*_pickly.json 2>/dev/null || true
+          git add results/standings_*.json 2>/dev/null || true
           git add outputs/mailed_manifest_*.json 2>/dev/null || true
           git add outputs/pickly_mailed_*.json 2>/dev/null || true
           if git diff --cached --quiet; then

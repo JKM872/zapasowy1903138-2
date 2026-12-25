@@ -12,7 +12,7 @@ import { Separator } from '@/components/ui/separator'
 import Link from 'next/link'
 import {
   Target, BarChart3, TrendingUp, History, Brain, Zap, CloudSun,
-  Thermometer, Wind, Droplets, Lock, Crown, Radio, Users, Bookmark,
+  Thermometer, Wind, Droplets, Lock, Crown, Radio, Users, Bookmark, Trophy,
 } from 'lucide-react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
@@ -30,6 +30,7 @@ import { GradeBadge } from './GradeBadge'
 import { AIPredictionPanel } from './AIPredictionPanel'
 import { SofascoreWidgets } from './SofascoreWidgets'
 import { TeamHistoryPanel } from './TeamHistoryPanel'
+import { MatchStandingsPanel } from './MatchStandingsPanel'
 import { RadialProgress } from '@/components/charts/RadialProgress'
 import { H2HBar } from '@/components/charts/H2HBar'
 import { useWeather } from '@/hooks/useMatches'
@@ -39,6 +40,7 @@ import { useWatchlistStore, watchlistKey } from '@/store/watchlistStore'
 import { AddToPicksButton } from '@/components/shared/AddToPicksButton'
 
 const OUTDOOR_SPORTS = new Set(['football', 'baseball', 'rugby'])
+const INDIVIDUAL_STANDINGS_SPORTS = new Set(['tennis', 'table_tennis', 'badminton', 'darts', 'snooker', 'mma', 'boxing'])
 
 function guessOutdoorCity(match: Match | null): string {
   if (!match || !OUTDOOR_SPORTS.has(match.sport)) return ''
@@ -151,6 +153,7 @@ export function MatchDetails({ match, open, onOpenChange, liveScore }: Props) {
           : '-'
   const hasRealEv = match.scoring?.ev != null && Number.isFinite(match.scoring.ev) && match.scoring.ev > -99
   const showNewsTab = Boolean(match.teamNews)
+  const showTableTab = !match.locked && !INDIVIDUAL_STANDINGS_SPORTS.has(match.sport)
   const showCentreTab = Boolean(match.sofascoreEventId || liveScore)
 
   return (
@@ -239,6 +242,9 @@ export function MatchDetails({ match, open, onOpenChange, liveScore }: Props) {
               <TabsTrigger value="odds" className="h-7 shrink-0 flex-none text-xs gap-1 px-2.5"><TrendingUp className="h-3 w-3" /> Odds</TabsTrigger>
               <TabsTrigger value="h2h" className="h-7 shrink-0 flex-none text-xs gap-1 px-2.5"><History className="h-3 w-3" /> H2H</TabsTrigger>
               <TabsTrigger value="teams" className="h-7 shrink-0 flex-none text-xs gap-1 px-2.5"><Users className="h-3 w-3" /> Teams</TabsTrigger>
+              {showTableTab && (
+                <TabsTrigger value="table" className="h-7 shrink-0 flex-none text-xs gap-1 px-2.5"><Trophy className="h-3 w-3" /> Table</TabsTrigger>
+              )}
               {showNewsTab && (
                 <TabsTrigger value="news" className="h-7 shrink-0 flex-none text-xs gap-1 px-2.5"><Users className="h-3 w-3" /> Team news</TabsTrigger>
               )}
@@ -636,6 +642,12 @@ export function MatchDetails({ match, open, onOpenChange, liveScore }: Props) {
                 <EmptyState text="Weather data not available for this location." />
               )}
             </TabsContent>
+            {/* ── Table tab: strictly separated league vs cup standings ── */}
+            {showTableTab && (
+              <TabsContent value="table" className="mt-4">
+                {open && <MatchStandingsPanel match={match} enabled={open && !match.locked} />}
+              </TabsContent>
+            )}
             {/* ── Match Centre tab: official SofaScore embeds, mounted only while open + selected ── */}
             <TabsContent value="centre" className="mt-4">
               {open && (

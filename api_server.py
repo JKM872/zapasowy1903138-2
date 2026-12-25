@@ -747,6 +747,18 @@ def normalize_match(match):
     away_team_val = match.get('away_team') or match.get('awayTeam', '')
     home_logo = match.get('home_logo_url') or match.get('homeLogo') or ''
     away_logo = match.get('away_logo_url') or match.get('awayLogo') or ''
+    sport_val = match.get('sport', 'football')
+    league_val = match.get('league') or match.get('tournament', '')
+    country_val = match.get('country', '')
+    match_url_val = match.get('match_url') or match.get('url', '') or match.get('matchUrl', '')
+    event_id_val = _event_id_from_match({
+        **match,
+        'matchUrl': match_url_val,
+    })
+    comp_type_val = match.get('competitionType') or match.get('competition_type')
+    comp_cat_val = match.get('competitionCategory') or match.get('competition_category')
+    if not comp_type_val or not comp_cat_val or comp_cat_val == 'unknown':
+        comp_type_val, comp_cat_val = _resolve_competition_meta(sport_val, league_val, country_val, comp_type_val)
 
     return {
         'id': match.get('id') or hash(f"{home_team_val}_{away_team_val}"),
@@ -759,10 +771,14 @@ def normalize_match(match):
         'awayMedia': None,
         'time': raw_time,
         'date': match.get('date') or match.get('match_date', ''),
-        'league': match.get('league') or match.get('tournament', ''),
-        'country': match.get('country', ''),
-        'sport': match.get('sport', 'football'),
-        'matchUrl': match.get('match_url') or match.get('url', ''),
+        'league': league_val,
+        'country': country_val,
+        'sport': sport_val,
+        'matchUrl': match_url_val,
+        'eventId': event_id_val,
+        'competitionType': comp_type_val,
+        'competitionCategory': comp_cat_val,
+        'standingsTableId': match.get('standingsTableId') or match.get('standings_table_id'),
         'qualifies': match.get('qualifies', False),
         # H2H Data
         'h2h': {
@@ -2852,6 +2868,497 @@ def get_available_leagues():
     """Return available league codes for standings."""
     return jsonify({
         'leagues': [{'code': k, 'name': v} for k, v in _FD_COMPETITIONS.items()]
+    })
+
+
+# ---------------------------------------------------------------------------
+# Separate League vs Cup Standings Tables (Livesport snapshots + live fallback)
+# ---------------------------------------------------------------------------
+_STANDINGS_INDIVIDUAL_SPORTS = frozenset((
+    'tennis', 'table_tennis', 'badminton', 'darts', 'snooker', 'mma', 'boxing',
+))
+_STANDINGS_CUP_TYPES = frozenset((
+    'international_cup', 'domestic_cup', 'local_cup', 'national_official',
+))
+_STANDINGS_DRAW_SPORTS = frozenset((
+    'football', 'hockey', 'handball', 'rugby', 'water_polo', 'futsal', 'floorball',
+))
+_STANDINGS_SNAPSHOT_TTL = 120
+_LIVE_STANDINGS_TTL = 1800
+_standings_snapshot_cache: dict = {}
+_live_standings_cache: dict = {}
+
+
+def _slug_standing_part(val) -> str:
+    return _re.sub(r'[^a-z0-9]+', '-', str(val or '').strip().lower()).strip('-')
+
+
+def _make_standing_table_id(sport: str, stage_id: str | None, country: str | None, league: str | None) -> str:
+    sp = _slug_standing_part(sport) or 'sport'
+    st = _re.sub(r'[^A-Za-z0-9_-]+', '', str(stage_id or '').strip())
+    if st:
+        return f'{sp}:{st}'
+    ctry = _slug_standing_part(country) or 'intl'
+    lg = _slug_standing_part(league) or 'general'
+    return f'{sp}:{ctry}:{lg}'
+
+
+def _event_id_from_match(match: dict) -> str | None:
+    eid = str(match.get('eventId') or match.get('event_id') or match.get('forebet_id') or '').strip()
+    if eid:
+        return eid
+    url = str(match.get('matchUrl') or match.get('match_url') or match.get('url') or '')
+    m = _re.search(r'/mecz/([A-Za-z0-9]+)', url)
+    return m.group(1) if m else None
+
+
+def _resolve_competition_meta(sport: str, league: str, country: str, comp_type: str | None = None) -> tuple[str | None, str]:
+    ct = str(comp_type or '').strip().lower()
+    if not ct:
+        try:
+            from competition_classifier import classify_competition
+            ct = str(classify_competition(league or '', country or '', sport=(sport or 'football')) or '').strip().lower()
+        except Exception:
+            ct = ''
+    if ct == 'league':
+        return ct, 'league'
+    if ct in _STANDINGS_CUP_TYPES:
+        return ct, 'cup'
+    if ct == 'friendly':
+        return ct, 'friendly'
+    return (ct or None), 'unknown'
+
+
+def _normalize_team_name(name: str) -> str:
+    return _re.sub(r'[^a-z0-9]+', ' ', str(name or '').strip().lower()).strip()
+
+
+def _team_overlap(a: str, b: str) -> float:
+    ta = set(_normalize_team_name(a).split())
+    tb = set(_normalize_team_name(b).split())
+    if not ta or not tb:
+        return 0.0
+    inter = len(ta & tb)
+    if inter == 0:
+        return 0.0
+    return inter / min(len(ta), len(tb))
+
+
+def _find_team_standing_row(rows: list, team_name: str | None) -> dict | None:
+    if not rows or not team_name:
+        return None
+    target = _normalize_team_name(team_name)
+    if not target:
+        return None
+    for row in rows:
+        if _normalize_team_name(row.get('team') or '') == target:
+            return row
+    best, best_score = None, 0.0
+    for row in rows:
+        sc = _team_overlap(target, row.get('team') or '')
+        if sc > best_score:
+            best, best_score = row, sc
+    return best if best_score >= 0.6 else None
+
+
+def _build_standing_comparison(home_row: dict | None, away_row: dict | None) -> dict | None:
+    if not home_row or not away_row:
+        return None
+    hp, ap = home_row.get('position'), away_row.get('position')
+    hpts, apts = home_row.get('points'), away_row.get('points')
+    hppg, appg = home_row.get('ppg'), away_row.get('ppg')
+    hgd, agd = home_row.get('goalDifference'), away_row.get('goalDifference')
+    return {
+        'rankDiff': (ap - hp) if (isinstance(hp, (int, float)) and isinstance(ap, (int, float))) else None,
+        'pointsDiff': (hpts - apts) if (isinstance(hpts, (int, float)) and isinstance(apts, (int, float))) else None,
+        'ppgDiff': round(hppg - appg, 3) if (isinstance(hppg, (int, float)) and isinstance(appg, (int, float))) else None,
+        'gdDiff': (hgd - agd) if (isinstance(hgd, (int, float)) and isinstance(agd, (int, float))) else None,
+    }
+
+
+def _fetch_live_standings_cached(event_id: str, stage_id: str | None = None) -> list:
+    import time as _time
+    if not event_id:
+        return []
+    key = f"{stage_id or ''}|{event_id}"
+    now = _time.time()
+    cached = _live_standings_cache.get(key)
+    if cached and now - cached['ts'] < _LIVE_STANDINGS_TTL:
+        return cached['rows']
+    try:
+        from livesport_feed_client import LivesportFeedClient, standings_rows_sorted
+        client = LivesportFeedClient(request_delay=0.05, timeout=10, max_retries=2)
+        table = client.fetch_standings(event_id, stage_id=stage_id)
+        rows = standings_rows_sorted(table) if table else []
+    except Exception as e:
+        logger.warning('live standings lookup failed (%s): %s', event_id, e)
+        rows = []
+    _live_standings_cache[key] = {'rows': rows, 'ts': now}
+    return rows
+
+
+def _load_standings_snapshots(date_str: str | None = None) -> dict:
+    import time as _time
+    now = _time.time()
+    cache_key = (RESULTS_DIR, date_str or '__latest__')
+    cached = _standings_snapshot_cache.get(cache_key)
+    if cached and now - cached['ts'] < _STANDINGS_SNAPSHOT_TTL:
+        return cached['data']
+
+    snap_pat = _re.compile(r'^standings_(\d{4}-\d{2}-\d{2})_([a-z_]+)\.json$')
+    match_pat = _re.compile(r'^matches_(\d{4}-\d{2}-\d{2})_([a-z_]+?)(?:_forebet|_pickly)\.json$')
+    snap_by_date: dict[str, list[str]] = {}
+    match_by_date: dict[str, list[tuple[str, str]]] = {}
+
+    if os.path.isdir(RESULTS_DIR):
+        for fname in os.listdir(RESULTS_DIR):
+            sm = snap_pat.match(fname)
+            if sm:
+                snap_by_date.setdefault(sm.group(1), []).append(os.path.join(RESULTS_DIR, fname))
+                continue
+            mm = match_pat.match(fname)
+            if mm:
+                match_by_date.setdefault(mm.group(1), []).append((mm.group(2), os.path.join(RESULTS_DIR, fname)))
+
+    if date_str and (date_str in snap_by_date or date_str in match_by_date):
+        target_date = date_str
+    elif snap_by_date:
+        target_date = max(snap_by_date.keys())
+    elif match_by_date:
+        target_date = max(match_by_date.keys())
+    else:
+        target_date = date_str or ''
+
+    tables_by_id: dict[str, dict] = {}
+    seen_comp_keys: set[tuple[str, str, str, str]] = set()
+
+    for path in sorted(snap_by_date.get(target_date, [])):
+        try:
+            with open(path, encoding='utf-8') as fh:
+                payload = json.load(fh)
+        except Exception as e:
+            logger.warning('standings snapshot read failed (%s): %s', path, e)
+            continue
+        raw_tables = payload.get('tables') if isinstance(payload, dict) else None
+        if not isinstance(raw_tables, dict):
+            continue
+        for tid, raw in raw_tables.items():
+            if not isinstance(raw, dict):
+                continue
+            sport = str(raw.get('sport') or payload.get('sport') or 'football').lower()
+            if sport in _STANDINGS_INDIVIDUAL_SPORTS:
+                continue
+            league = str(raw.get('league') or '').strip()
+            country = str(raw.get('country') or '').strip()
+            comp_type, cat = _resolve_competition_meta(sport, league, country, raw.get('competitionType'))
+            if raw.get('category') in ('league', 'cup'):
+                cat = raw['category']
+            if cat not in ('league', 'cup'):
+                continue
+            rows = raw.get('rows') if isinstance(raw.get('rows'), list) else []
+            entry = {
+                'tableId': str(raw.get('tableId') or tid),
+                'sport': sport,
+                'category': cat,
+                'competitionType': comp_type or ('league' if cat == 'league' else 'domestic_cup'),
+                'league': league,
+                'country': country,
+                'stageId': raw.get('stageId') or None,
+                'sampleEventId': raw.get('sampleEventId') or None,
+                'rowCount': int(raw.get('rowCount') or len(rows)),
+                'hasSnapshot': len(rows) > 0,
+                'rows': rows,
+                'updatedAt': raw.get('updatedAt') or payload.get('generatedAt') or '',
+            }
+            tables_by_id[entry['tableId']] = entry
+            seen_comp_keys.add((sport, cat, country.lower(), league.lower()))
+
+    for sport_hint, path in sorted(match_by_date.get(target_date, [])):
+        if sport_hint in _STANDINGS_INDIVIDUAL_SPORTS:
+            continue
+        try:
+            with open(path, encoding='utf-8') as fh:
+                payload = json.load(fh)
+        except Exception:
+            continue
+        matches = payload.get('matches') if isinstance(payload, dict) else (payload if isinstance(payload, list) else [])
+        for m in matches:
+            if not isinstance(m, dict):
+                continue
+            sport = str(m.get('sport') or sport_hint or 'football').lower()
+            if sport in _STANDINGS_INDIVIDUAL_SPORTS:
+                continue
+            league = str(m.get('league') or '').strip()
+            country = str(m.get('country') or '').strip()
+            if not league:
+                continue
+            comp_type, cat = _resolve_competition_meta(
+                sport, league, country,
+                m.get('competitionType') or m.get('competition_type'),
+            )
+            if cat not in ('league', 'cup'):
+                continue
+            comp_key = (sport, cat, country.lower(), league.lower())
+            if comp_key in seen_comp_keys:
+                continue
+            tid = str(m.get('standingsTableId') or m.get('standings_table_id') or '').strip()
+            if not tid:
+                tid = _make_standing_table_id(sport, None, country, league)
+            if tid in tables_by_id:
+                continue
+            seen_comp_keys.add(comp_key)
+            tables_by_id[tid] = {
+                'tableId': tid,
+                'sport': sport,
+                'category': cat,
+                'competitionType': comp_type or ('league' if cat == 'league' else 'domestic_cup'),
+                'league': league,
+                'country': country,
+                'stageId': None,
+                'sampleEventId': _event_id_from_match(m),
+                'rowCount': 0,
+                'hasSnapshot': False,
+                'rows': [],
+                'updatedAt': '',
+            }
+
+    leagues = sorted(
+        (t for t in tables_by_id.values() if t['category'] == 'league'),
+        key=lambda t: (t['sport'], 0 if t['hasSnapshot'] else 1, t['country'].lower(), t['league'].lower()),
+    )
+    cups = sorted(
+        (t for t in tables_by_id.values() if t['category'] == 'cup'),
+        key=lambda t: (t['sport'], 0 if t['hasSnapshot'] else 1, t['country'].lower(), t['league'].lower()),
+    )
+    data = {
+        'date': target_date,
+        'tables': tables_by_id,
+        'leagues': leagues,
+        'cups': cups,
+    }
+    _standings_snapshot_cache[cache_key] = {'data': data, 'ts': now}
+    return data
+
+
+def _catalog_item(entry: dict) -> dict:
+    return {
+        'tableId': entry['tableId'],
+        'sport': entry['sport'],
+        'category': entry['category'],
+        'competitionType': entry['competitionType'],
+        'league': entry['league'],
+        'country': entry['country'],
+        'stageId': entry['stageId'],
+        'sampleEventId': entry['sampleEventId'],
+        'rowCount': entry['rowCount'],
+        'hasSnapshot': entry['hasSnapshot'],
+        'updatedAt': entry['updatedAt'],
+    }
+
+
+def _format_table_payload(
+    entry: dict,
+    rows: list,
+    source: str,
+    *,
+    home: str | None = None,
+    away: str | None = None,
+) -> dict:
+    home_row = _find_team_standing_row(rows, home)
+    away_row = _find_team_standing_row(rows, away)
+    return {
+        'tableId': entry['tableId'],
+        'sport': entry['sport'],
+        'category': entry['category'],
+        'competitionType': entry['competitionType'],
+        'league': entry['league'],
+        'country': entry['country'],
+        'stageId': entry['stageId'],
+        'source': source,
+        'rowCount': len(rows),
+        'hasDraws': entry['sport'] in _STANDINGS_DRAW_SPORTS,
+        'rows': rows,
+        'homeRow': home_row,
+        'awayRow': away_row,
+        'comparison': _build_standing_comparison(home_row, away_row),
+        'updatedAt': entry.get('updatedAt') or '',
+    }
+
+
+@app.route('/api/standings/catalog', methods=['GET'])
+def get_standings_catalog():
+    """Return strictly separated catalogs of league tables and cup tables."""
+    date_str = request.args.get('date', '').strip() or None
+    sport = request.args.get('sport', '').strip().lower() or None
+    category = request.args.get('category', '').strip().lower() or None
+
+    data = _load_standings_snapshots(date_str)
+    all_sports = sorted({t['sport'] for t in data['leagues']} | {t['sport'] for t in data['cups']})
+
+    leagues = data['leagues']
+    cups = data['cups']
+    if sport and sport != 'all':
+        leagues = [t for t in leagues if t['sport'] == sport]
+        cups = [t for t in cups if t['sport'] == sport]
+    if category == 'league':
+        cups = []
+    elif category == 'cup':
+        leagues = []
+
+    return jsonify({
+        'date': data['date'],
+        'leagues': [_catalog_item(t) for t in leagues],
+        'cups': [_catalog_item(t) for t in cups],
+        'counts': {'leagues': len(leagues), 'cups': len(cups)},
+        'sports': all_sports,
+    })
+
+
+@app.route('/api/standings/table', methods=['GET'])
+def get_competition_table():
+    """Return a single league or cup table by table_id (snapshot first, cached live fallback)."""
+    table_id = request.args.get('table_id', '').strip()
+    if not table_id:
+        return jsonify({'error': 'table_id parameter required'}), 400
+    date_str = request.args.get('date', '').strip() or None
+    home = request.args.get('home', '').strip() or None
+    away = request.args.get('away', '').strip() or None
+
+    data = _load_standings_snapshots(date_str)
+    entry = data['tables'].get(table_id)
+    if not entry:
+        return jsonify({'error': f'Table not found: {table_id}'}), 404
+
+    if entry.get('rows'):
+        return jsonify(_format_table_payload(entry, entry['rows'], 'snapshot', home=home, away=away))
+
+    live_rows = _fetch_live_standings_cached(entry.get('sampleEventId') or '', entry.get('stageId'))
+    source = 'livesport_live' if live_rows else 'unavailable'
+    return jsonify(_format_table_payload(entry, live_rows, source, home=home, away=away))
+
+
+@app.route('/api/standings/match', methods=['GET'])
+def get_match_standings():
+    """Return strictly separated leagueTable and cupTable views for a specific match."""
+    sport = (request.args.get('sport') or 'football').strip().lower()
+    if sport in _STANDINGS_INDIVIDUAL_SPORTS:
+        return jsonify({
+            'sport': sport,
+            'isIndividual': True,
+            'activeCategory': None,
+            'competitionType': None,
+            'leagueTable': None,
+            'cupTable': None,
+        })
+
+    home = request.args.get('home', '').strip() or None
+    away = request.args.get('away', '').strip() or None
+    date_str = request.args.get('date', '').strip() or None
+    event_id = request.args.get('event_id', '').strip() or None
+    league = request.args.get('league', '').strip()
+    country = request.args.get('country', '').strip()
+    table_id = request.args.get('table_id', '').strip() or None
+    comp_type_arg = request.args.get('competition_type', '').strip() or None
+
+    comp_type, req_cat = _resolve_competition_meta(sport, league, country, comp_type_arg)
+    data = _load_standings_snapshots(date_str)
+
+    league_entry = None
+    cup_entry = None
+
+    def _assign(ent: dict | None) -> None:
+        nonlocal league_entry, cup_entry
+        if not ent or ent.get('sport') != sport:
+            return
+        if ent.get('category') == 'league' and league_entry is None:
+            league_entry = ent
+        elif ent.get('category') == 'cup' and cup_entry is None:
+            cup_entry = ent
+
+    if table_id and table_id in data['tables']:
+        _assign(data['tables'][table_id])
+
+    league_low = league.lower()
+    country_low = country.lower()
+    if league_low:
+        for ent in data['leagues']:
+            if ent['sport'] == sport and ent['league'].lower() == league_low and (not country_low or ent['country'].lower() == country_low):
+                _assign(ent)
+                break
+        for ent in data['cups']:
+            if ent['sport'] == sport and ent['league'].lower() == league_low and (not country_low or ent['country'].lower() == country_low):
+                _assign(ent)
+                break
+
+    # Cross-reference domestic league table (and cup table) by both team names without mixing categories
+    if home and away:
+        if league_entry is None:
+            for ent in data['leagues']:
+                if ent['sport'] != sport or not ent.get('rows'):
+                    continue
+                if _find_team_standing_row(ent['rows'], home) and _find_team_standing_row(ent['rows'], away):
+                    league_entry = ent
+                    break
+        if cup_entry is None:
+            for ent in data['cups']:
+                if ent['sport'] != sport or not ent.get('rows'):
+                    continue
+                if _find_team_standing_row(ent['rows'], home) and _find_team_standing_row(ent['rows'], away):
+                    cup_entry = ent
+                    break
+
+    def _materialize(ent: dict | None, expected_cat: str) -> dict | None:
+        if not ent or ent.get('category') != expected_cat:
+            return None
+        if ent.get('rows'):
+            return _format_table_payload(ent, ent['rows'], 'snapshot', home=home, away=away)
+        ev = event_id if (req_cat == expected_cat and event_id) else ent.get('sampleEventId')
+        if ev:
+            live_rows = _fetch_live_standings_cached(ev, ent.get('stageId'))
+            if live_rows:
+                return _format_table_payload(ent, live_rows, 'livesport_live', home=home, away=away)
+        return None
+
+    league_table = _materialize(league_entry, 'league')
+    cup_table = _materialize(cup_entry, 'cup')
+
+    if req_cat == 'league' and league_table is None and event_id:
+        live_rows = _fetch_live_standings_cached(event_id)
+        if live_rows:
+            fallback_ent = {
+                'tableId': table_id or _make_standing_table_id(sport, None, country, league),
+                'sport': sport,
+                'category': 'league',
+                'competitionType': comp_type or 'league',
+                'league': league,
+                'country': country,
+                'stageId': None,
+                'updatedAt': '',
+            }
+            league_table = _format_table_payload(fallback_ent, live_rows, 'livesport_live', home=home, away=away)
+    elif req_cat == 'cup' and cup_table is None and event_id:
+        live_rows = _fetch_live_standings_cached(event_id)
+        if live_rows:
+            fallback_ent = {
+                'tableId': table_id or _make_standing_table_id(sport, None, country, league),
+                'sport': sport,
+                'category': 'cup',
+                'competitionType': comp_type or 'domestic_cup',
+                'league': league,
+                'country': country,
+                'stageId': None,
+                'updatedAt': '',
+            }
+            cup_table = _format_table_payload(fallback_ent, live_rows, 'livesport_live', home=home, away=away)
+
+    return jsonify({
+        'date': data['date'],
+        'sport': sport,
+        'isIndividual': False,
+        'activeCategory': req_cat if req_cat in ('league', 'cup') else None,
+        'competitionType': comp_type,
+        'leagueTable': league_table,
+        'cupTable': cup_table,
     })
 
 

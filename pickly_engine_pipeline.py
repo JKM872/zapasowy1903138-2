@@ -26,6 +26,7 @@ import json
 import os
 import re
 import sys
+import threading
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import date, datetime, timezone
@@ -930,6 +931,10 @@ def write_outputs(rows: List[Dict[str, Any]], sport: str, date_str: str) -> Dict
                 'kickoffSource': 'pinnacle' if r.get('odds_source') == PRIMARY_BOOKMAKER and r.get('kickoff_utc') else ('livesport' if r.get('kickoff_utc') else None),
                 'league': r.get('league'),
                 'country': r.get('country'),
+                'eventId': r.get('event_id') or r.get('forebet_id'),
+                'competitionType': r.get('competition_type'),
+                'competitionCategory': r.get('competition_category'),
+                'standingsTableId': r.get('standings_table_id'),
                 'source': SOURCE,
                 'matchUrl': r.get('match_url'),
                 'forebetUrl': None,
@@ -1074,20 +1079,143 @@ def _save_ledger(path: str, ledger: Dict[str, List[str]]) -> None:
         json.dump(ledger, fh, ensure_ascii=False, indent=2)
 
 
+INDIVIDUAL_SPORTS = ('tennis', 'table_tennis', 'badminton', 'darts', 'snooker', 'mma', 'boxing')
+_CUP_COMP_TYPES = frozenset(('international_cup', 'domestic_cup', 'local_cup', 'national_official'))
+
+
+def competition_category(comp_type: Optional[str]) -> str:
+    """Map fine-grained competition_type into strict UI buckets: league, cup, friendly."""
+    ct = str(comp_type or '').strip().lower()
+    if ct == 'league':
+        return 'league'
+    if ct in _CUP_COMP_TYPES:
+        return 'cup'
+    if ct == 'friendly':
+        return 'friendly'
+    return 'unknown'
+
+
+def _slug_part(val: Optional[str]) -> str:
+    return re.sub(r'[^a-z0-9]+', '-', str(val or '').strip().lower()).strip('-')
+
+
+def make_standings_table_id(
+    sport: str,
+    stage_id: Optional[str],
+    country: Optional[str],
+    league: Optional[str],
+) -> str:
+    """Build a stable standings table identifier for snapshot and API lookups."""
+    sp = _slug_part(sport) or 'sport'
+    st = re.sub(r'[^A-Za-z0-9_-]+', '', str(stage_id or '').strip())
+    if st:
+        return f'{sp}:{st}'
+    ctry = _slug_part(country) or 'intl'
+    lg = _slug_part(league) or 'general'
+    return f'{sp}:{ctry}:{lg}'
+
+
+def write_standings_snapshot(tables: Dict[str, Dict[str, Any]], sport: str, date_str: str) -> str:
+    """Persist collected league/cup standings tables separately from match rows."""
+    os.makedirs('results', exist_ok=True)
+    path = os.path.join('results', f'standings_{date_str}_{sport.lower()}.json')
+    payload = {
+        'date': date_str,
+        'sport': sport.lower(),
+        'engine': ENGINE_VERSION,
+        'generatedAt': datetime.now(timezone.utc).isoformat(),
+        'tables': tables,
+    }
+    with open(path, 'w', encoding='utf-8') as fh:
+        json.dump(payload, fh, ensure_ascii=False, indent=2, default=str)
+    return path
+
+
+def merge_standings_files(dst_path: str, src_path: str) -> None:
+    """Merge a standings snapshot artifact into dst_path, keeping the richest table per tableId."""
+    dst: Dict[str, Any] = {'tables': {}}
+    if os.path.exists(dst_path):
+        try:
+            loaded = json.load(open(dst_path, encoding='utf-8'))
+            if isinstance(loaded, dict):
+                dst = loaded
+        except (OSError, ValueError):
+            pass
+    try:
+        src = json.load(open(src_path, encoding='utf-8'))
+    except (OSError, ValueError):
+        return
+    if not isinstance(src, dict):
+        return
+
+    dst_tables = dst.get('tables') if isinstance(dst.get('tables'), dict) else {}
+    src_tables = src.get('tables') if isinstance(src.get('tables'), dict) else {}
+    for tid, tbl in src_tables.items():
+        if not isinstance(tbl, dict):
+            continue
+        cur = dst_tables.get(tid)
+        if not isinstance(cur, dict):
+            dst_tables[tid] = tbl
+            continue
+        cur_n = int(cur.get('rowCount') or len(cur.get('rows') or []))
+        new_n = int(tbl.get('rowCount') or len(tbl.get('rows') or []))
+        if new_n > cur_n or (new_n == cur_n and str(tbl.get('updatedAt') or '') >= str(cur.get('updatedAt') or '')):
+            dst_tables[tid] = tbl
+
+    dst['date'] = src.get('date') or dst.get('date')
+    dst['sport'] = src.get('sport') or dst.get('sport')
+    dst['engine'] = src.get('engine') or dst.get('engine') or ENGINE_VERSION
+    dst['generatedAt'] = datetime.now(timezone.utc).isoformat()
+    dst['tables'] = dst_tables
+    os.makedirs(os.path.dirname(dst_path) or '.', exist_ok=True)
+    with open(dst_path, 'w', encoding='utf-8') as fh:
+        json.dump(dst, fh, ensure_ascii=False, indent=2, default=str)
+
+
 def _fetch_match_bundle(
     client: lfc.LivesportFeedClient,
     match: Dict[str, Any],
     sport: str,
+    tables_out: Optional[Dict[str, Dict[str, Any]]] = None,
+    tables_lock: Optional[threading.Lock] = None,
 ) -> Tuple[Dict[str, Any], Dict[str, Any], Optional[Dict[str, Any]], Optional[Dict[str, Any]]]:
     eid = match['event_id']
     home, away = match['home_team'], match['away_team']
     h2h = client.fetch_h2h(eid, home, away, sport, current_surface=match.get('surface'), limit=50)
     h_st = a_st = None
-    if sport not in ('tennis', 'table_tennis', 'badminton', 'darts', 'snooker', 'mma', 'boxing'):
+    if sport not in INDIVIDUAL_SPORTS:
         table = client.fetch_standings(eid, stage_id=match.get('stage_id'))
         if table:
             h_st = lfc.lookup_standing(table, home, match.get('home_id'))
             a_st = lfc.lookup_standing(table, away, match.get('away_id'))
+            if tables_out is not None:
+                cat = competition_category(match.get('competition_type'))
+                if cat in ('league', 'cup'):
+                    rows_sorted = lfc.standings_rows_sorted(table)
+                    if rows_sorted:
+                        tid = make_standings_table_id(sport, match.get('stage_id'), match.get('country'), match.get('league'))
+                        entry = {
+                            'tableId': tid,
+                            'sport': sport,
+                            'category': cat,
+                            'competitionType': match.get('competition_type'),
+                            'league': match.get('league') or '',
+                            'country': match.get('country') or '',
+                            'stageId': match.get('stage_id') or None,
+                            'sampleEventId': eid,
+                            'rowCount': len(rows_sorted),
+                            'rows': rows_sorted,
+                            'updatedAt': datetime.now(timezone.utc).isoformat(),
+                        }
+                        if tables_lock is not None:
+                            with tables_lock:
+                                cur = tables_out.get(tid)
+                                if not cur or len(rows_sorted) >= int(cur.get('rowCount') or 0):
+                                    tables_out[tid] = entry
+                        else:
+                            cur = tables_out.get(tid)
+                            if not cur or len(rows_sorted) >= int(cur.get('rowCount') or 0):
+                                tables_out[tid] = entry
     return match, h2h, h_st, a_st
 
 
@@ -1170,6 +1298,8 @@ def run_sport(
     # ── STAGE 2: Deep per-match HTTP scraping (batches of 25) ──
     print('\n[2/5] Pobieranie ostatnich 10+ meczów, formy dom/wyjazd, nawierzchni, H2H i tabel')
     fetched: List[Tuple[Dict[str, Any], Dict[str, Any], Optional[Dict[str, Any]], Optional[Dict[str, Any]]]] = []
+    standings_tables: Dict[str, Dict[str, Any]] = {}
+    tables_lock = threading.Lock()
     budget_hit = False
     batch_size = 25
     with ThreadPoolExecutor(max_workers=max(1, workers)) as ex:
@@ -1179,7 +1309,7 @@ def run_sport(
                 print(f"   ⏳ Limit czasu przed batchem {start}/{len(queue)} — zapisuję to, co już mam")
                 break
             batch = queue[start:start + batch_size]
-            futs = [ex.submit(_fetch_match_bundle, client, m, sport) for m in batch]
+            futs = [ex.submit(_fetch_match_bundle, client, m, sport, standings_tables, tables_lock) for m in batch]
             for fut in as_completed(futs):
                 try:
                     fetched.append(fut.result())
@@ -1277,7 +1407,14 @@ def run_sport(
             'kickoff_utc': odds.get('kickoff_utc') or m.get('kickoff_utc'),
             'league': m.get('league'),
             'country': m.get('country'),
+            'event_id': m.get('event_id'),
             'competition_type': m.get('competition_type'),
+            'competition_category': competition_category(m.get('competition_type')),
+            'standings_table_id': (
+                make_standings_table_id(sport, m.get('stage_id'), m.get('country'), m.get('league'))
+                if sport not in INDIVIDUAL_SPORTS and competition_category(m.get('competition_type')) in ('league', 'cup')
+                else None
+            ),
             'match_url': m.get('match_url'),
             'forebet_url': None,
             'forebet_id': m.get('event_id'),
@@ -1393,6 +1530,12 @@ def run_sport(
     paths = write_outputs(rows, sport, date_str)
     print(f"   💾 {paths['csv']}")
     print(f"   💾 {paths['json']}")
+    standings_path = None
+    if standings_tables:
+        standings_path = write_standings_snapshot(standings_tables, sport, date_str)
+        league_n = sum(1 for t in standings_tables.values() if t.get('category') == 'league')
+        cup_n = sum(1 for t in standings_tables.values() if t.get('category') == 'cup')
+        print(f"   💾 {standings_path} (ligi={league_n}, puchary={cup_n})")
 
     try:
         import sofascore_fanvote as fanvote
@@ -1472,6 +1615,7 @@ def run_sport(
         'odds_sofascore': sum(1 for r in rows if r.get('odds_source') == 'sofascore'),
         'with_h2h': sum(1 for r in rows if (r.get('h2h_count') or 0) > 0),
         'with_standings': sum(1 for r in rows if (r.get('pickly_engine') or {}).get('standings')),
+        'standings_tables': len(standings_tables),
         'with_fanvote': with_fv,
         'with_ss_deep': with_ss_deep,
         'with_ai': sum(1 for r in rows if r.get('gemini_recommendation')),

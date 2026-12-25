@@ -182,6 +182,11 @@ export interface Match {
   league: string | null
   country: string | null
   matchUrl: string | null
+  eventId?: string | null
+  competitionType?: string | null
+  competitionCategory?: 'league' | 'cup' | 'friendly' | 'unknown' | string | null
+  standingsTableId?: string | null
+  picklyEngine?: Record<string, unknown> | null
   qualifies: boolean
   forebet: ForebetData | null
   sofascore: SofascoreData | null
@@ -374,4 +379,87 @@ export interface TeamNews {
   badgeOpponent: string
   verdict?: string | null
   summary?: string | null
+}
+
+// ---------------------------------------------------------------------------
+// Separate League & Cup Standings Tables (Livesport snapshots + live fallback)
+// ---------------------------------------------------------------------------
+
+export interface CompetitionStandingRow {
+  position: number | null
+  team: string
+  teamId?: string | null
+  played: number
+  won: number
+  wonReg?: number | null
+  wonOt?: number
+  draw: number
+  lost: number
+  lostReg?: number | null
+  lostOt?: number
+  goalsFor: number | null
+  goalsAgainst: number | null
+  goalDifference: number | null
+  points: number | null
+  ppg: number | null
+}
+
+export interface StandingsCatalogItem {
+  tableId: string
+  sport: string
+  category: 'league' | 'cup'
+  competitionType: string
+  league: string
+  country: string
+  stageId?: string | null
+  sampleEventId?: string | null
+  rowCount: number
+  hasSnapshot: boolean
+  updatedAt?: string
+}
+
+export interface StandingsCatalogResponse {
+  date: string
+  leagues: StandingsCatalogItem[]
+  cups: StandingsCatalogItem[]
+  counts: {
+    leagues: number
+    cups: number
+  }
+  sports: string[]
+}
+
+export interface MatchStandingsComparison {
+  rankDiff: number | null
+  pointsDiff: number | null
+  ppgDiff: number | null
+  gdDiff: number | null
+}
+
+export interface CompetitionTableData {
+  tableId: string
+  sport: string
+  category: 'league' | 'cup'
+  competitionType: string
+  league: string
+  country: string
+  stageId?: string | null
+  source: 'snapshot' | 'livesport_live' | 'unavailable'
+  rowCount: number
+  hasDraws: boolean
+  rows: CompetitionStandingRow[]
+  homeRow: CompetitionStandingRow | null
+  awayRow: CompetitionStandingRow | null
+  comparison: MatchStandingsComparison | null
+  updatedAt?: string
+}
+
+export interface MatchStandingsResponse {
+  date?: string
+  sport: string
+  isIndividual: boolean
+  activeCategory: 'league' | 'cup' | null
+  competitionType: string | null
+  leagueTable: CompetitionTableData | null
+  cupTable: CompetitionTableData | null
 }

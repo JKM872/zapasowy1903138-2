@@ -12,6 +12,7 @@ import {
   Star,
   Ticket,
   TrendingDown,
+  Trophy,
   Users,
   type LucideIcon,
 } from 'lucide-react'
@@ -36,6 +37,7 @@ export const NAV_GROUPS: NavGroup[] = [
     items: [
       { href: '/',         label: 'Matches',        pageTitle: 'Daily Matches & Odds',     icon: LayoutGrid },
       { href: '/top',      label: 'Top Picks',      pageTitle: 'Top Picks',                icon: Star,      badge: 'PRO' },
+      { href: '/standings',label: 'Tables',         pageTitle: 'League & Cup Tables',      icon: Trophy },
       { href: '/totals',   label: 'Lines & Totals', pageTitle: 'Lines & Totals',           icon: Layers },
       { href: '/analysis', label: 'Analysis',       pageTitle: 'Match Analysis & Previews',icon: Newspaper, badge: 'AI' },
       { href: '/vip-mcp',  label: 'AI MCP',         pageTitle: 'VIP AI MCP Connector',     icon: Bot,       badge: 'VIP' },
@@ -70,6 +72,7 @@ const EXTRA_TITLES: Record<string, string> = {
   '/about': 'About PicklyPro',
   '/contact': 'Contact PicklyPro',
   '/team': 'Team History & Form',
+  '/standings': 'League & Cup Tables',
   '/leaderboard': 'Leaderboard',
   '/responsible-gambling': 'Responsible Gambling',
   '/privacy': 'Privacy Policy',

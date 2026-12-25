@@ -1,0 +1,260 @@
+"""Tests for separate League vs Cup standings snapshots, API routes, and comparison deltas."""
+from __future__ import annotations
+
+import json
+import os
+import sys
+
+import pytest
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if ROOT not in sys.path:
+    sys.path.insert(0, ROOT)
+
+import api_server
+import livesport_feed_client as lfc
+import pickly_engine_pipeline as pep
+
+
+SAMPLE_LEAGUE_FEED = (
+    '~TR÷1¬TI÷t1¬TN÷Arsenal¬TM÷10¬TW÷8¬TDR÷1¬TL÷1¬TG÷22:7¬TP÷25¬TPK÷2.50'
+    '~TR÷2¬TI÷t2¬TN÷Chelsea¬TM÷10¬TW÷6¬TDR÷2¬TL÷2¬TG÷18:10¬TP÷20¬TPK÷2.00'
+)
+
+SAMPLE_CUP_FEED = (
+    '~TR÷1¬TI÷t2¬TN÷Chelsea¬TM÷4¬TW÷3¬TDR÷1¬TL÷0¬TG÷9:3¬TP÷10¬TPK÷2.50'
+    '~TR÷2¬TI÷t1¬TN÷Arsenal¬TM÷4¬TW÷2¬TDR÷1¬TL÷1¬TG÷6:4¬TP÷7¬TPK÷1.75'
+)
+
+
+def test_standings_rows_sorted_deduplicates_and_computes_gd():
+    parsed = lfc.parse_standings_feed(SAMPLE_LEAGUE_FEED)
+    assert 'id:t1' in parsed and 'name:arsenal' in parsed
+    rows = lfc.standings_rows_sorted(parsed)
+    assert len(rows) == 2
+    assert [r['team'] for r in rows] == ['Arsenal', 'Chelsea']
+    assert rows[0]['position'] == 1
+    assert rows[0]['goalDifference'] == 15
+    assert rows[0]['points'] == 25
+    assert rows[0]['ppg'] == 2.5
+    assert rows[1]['goalDifference'] == 8
+
+
+def test_fetch_match_bundle_separates_league_cup_and_skips_friendly_and_individual():
+    class FakeClient:
+        def __init__(self):
+            self.standings_calls = 0
+
+        def fetch_h2h(self, eid, home, away, sport, current_surface=None, limit=50):
+            return {'h2h_overall': [], 'home_overall': [], 'away_overall': []}
+
+        def fetch_standings(self, eid, stage_id=None):
+            self.standings_calls += 1
+            if eid == 'e_league':
+                return lfc.parse_standings_feed(SAMPLE_LEAGUE_FEED)
+            if eid == 'e_cup':
+                return lfc.parse_standings_feed(SAMPLE_CUP_FEED)
+            return lfc.parse_standings_feed(SAMPLE_LEAGUE_FEED)
+
+    client = FakeClient()
+    tables = {}
+
+    m_league = {
+        'event_id': 'e_league', 'home_team': 'Arsenal', 'away_team': 'Chelsea',
+        'league': 'Premier League', 'country': 'England', 'stage_id': 'pl1',
+        'competition_type': 'league',
+    }
+    res = pep._fetch_match_bundle(client, m_league, 'football', tables_out=tables)
+    assert isinstance(res, tuple) and len(res) == 4
+    assert res[2]['rank'] == 1 and res[3]['rank'] == 2
+
+    m_cup = {
+        'event_id': 'e_cup', 'home_team': 'Arsenal', 'away_team': 'Chelsea',
+        'league': 'Champions League', 'country': 'Europe', 'stage_id': 'cl1',
+        'competition_type': 'international_cup',
+    }
+    pep._fetch_match_bundle(client, m_cup, 'football', tables_out=tables)
+
+    m_friendly = {
+        'event_id': 'e_fr', 'home_team': 'Arsenal', 'away_team': 'Chelsea',
+        'league': 'Club Friendly', 'country': 'World', 'stage_id': 'fr1',
+        'competition_type': 'friendly',
+    }
+    pep._fetch_match_bundle(client, m_friendly, 'football', tables_out=tables)
+
+    assert len(tables) == 2
+    assert tables['football:pl1']['category'] == 'league'
+    assert tables['football:cl1']['category'] == 'cup'
+    assert 'football:fr1' not in tables
+
+    calls_before = client.standings_calls
+    m_tennis = {
+        'event_id': 'e_ten', 'home_team': 'Player A', 'away_team': 'Player B',
+        'league': 'ATP Finals', 'country': 'World', 'stage_id': 'atp1',
+        'competition_type': 'international_cup',
+    }
+    res_t = pep._fetch_match_bundle(client, m_tennis, 'tennis', tables_out=tables)
+    assert res_t[2] is None and res_t[3] is None
+    assert client.standings_calls == calls_before
+
+
+def test_merge_standings_files_keeps_richest_table(tmp_path):
+    dst = tmp_path / 'standings_2026-12-25_football.json'
+    src = tmp_path / 'src.json'
+    dst.write_text(json.dumps({
+        'date': '2026-12-25', 'sport': 'football',
+        'tables': {
+            'football:pl1': {'tableId': 'football:pl1', 'category': 'league', 'rowCount': 1, 'rows': [{'team': 'Arsenal', 'position': 1}], 'updatedAt': '2026-12-25T08:00:00+00:00'},
+        },
+    }), encoding='utf-8')
+    src.write_text(json.dumps({
+        'date': '2026-12-25', 'sport': 'football',
+        'tables': {
+            'football:pl1': {'tableId': 'football:pl1', 'category': 'league', 'rowCount': 2, 'rows': [{'team': 'Arsenal', 'position': 1}, {'team': 'Chelsea', 'position': 2}], 'updatedAt': '2026-12-25T09:00:00+00:00'},
+            'football:cl1': {'tableId': 'football:cl1', 'category': 'cup', 'rowCount': 2, 'rows': [{'team': 'Chelsea', 'position': 1}, {'team': 'Arsenal', 'position': 2}], 'updatedAt': '2026-12-25T09:00:00+00:00'},
+        },
+    }), encoding='utf-8')
+    pep.merge_standings_files(str(dst), str(src))
+    merged = json.loads(dst.read_text(encoding='utf-8'))
+    assert merged['tables']['football:pl1']['rowCount'] == 2
+    assert merged['tables']['football:cl1']['category'] == 'cup'
+
+
+@pytest.fixture()
+def standings_client(tmp_path, monkeypatch):
+    monkeypatch.setattr(api_server, 'RESULTS_DIR', str(tmp_path))
+    api_server._standings_snapshot_cache.clear()
+    api_server._live_standings_cache.clear()
+
+    snap = {
+        'date': '2026-12-25',
+        'sport': 'football',
+        'generatedAt': '2026-12-25T10:00:00+00:00',
+        'tables': {
+            'football:pl1': {
+                'tableId': 'football:pl1',
+                'sport': 'football',
+                'category': 'league',
+                'competitionType': 'league',
+                'league': 'Premier League',
+                'country': 'England',
+                'stageId': 'pl1',
+                'sampleEventId': 'e_league',
+                'rowCount': 2,
+                'rows': lfc.standings_rows_sorted(lfc.parse_standings_feed(SAMPLE_LEAGUE_FEED)),
+            },
+            'football:cl1': {
+                'tableId': 'football:cl1',
+                'sport': 'football',
+                'category': 'cup',
+                'competitionType': 'international_cup',
+                'league': 'Champions League',
+                'country': 'Europe',
+                'stageId': 'cl1',
+                'sampleEventId': 'e_cup',
+                'rowCount': 2,
+                'rows': lfc.standings_rows_sorted(lfc.parse_standings_feed(SAMPLE_CUP_FEED)),
+            },
+        },
+    }
+    (tmp_path / 'standings_2026-12-25_football.json').write_text(json.dumps(snap), encoding='utf-8')
+
+    # Supplement match file with one cup lacking snapshot + one friendly (must be excluded)
+    matches = {
+        'date': '2026-12-25',
+        'sport': 'football',
+        'matches': [
+            {
+                'homeTeam': 'Liverpool', 'awayTeam': 'Everton',
+                'league': 'FA Cup', 'country': 'England',
+                'matchUrl': 'https://www.livesport.com/pl/mecz/evFA123/',
+                'competitionType': 'domestic_cup',
+            },
+            {
+                'homeTeam': 'Team X', 'awayTeam': 'Team Y',
+                'league': 'Club Friendly', 'country': 'World',
+                'matchUrl': 'https://www.livesport.com/pl/mecz/evFR999/',
+                'competitionType': 'friendly',
+            },
+        ],
+    }
+    (tmp_path / 'matches_2026-12-25_football_forebet.json').write_text(json.dumps(matches), encoding='utf-8')
+
+    return api_server.app.test_client()
+
+
+def test_catalog_strict_separation(standings_client):
+    resp = standings_client.get('/api/standings/catalog?date=2026-12-25')
+    assert resp.status_code == 200
+    data = resp.get_json()
+    assert data['counts'] == {'leagues': 1, 'cups': 2}
+    assert all(x['category'] == 'league' for x in data['leagues'])
+    assert all(x['category'] == 'cup' for x in data['cups'])
+    names_all = {x['league'] for x in data['leagues'] + data['cups']}
+    assert 'Club Friendly' not in names_all
+    assert 'FA Cup' in {x['league'] for x in data['cups']}
+
+    only_cups = standings_client.get('/api/standings/catalog?date=2026-12-25&category=cup').get_json()
+    assert only_cups['leagues'] == []
+    assert len(only_cups['cups']) == 2
+
+
+def test_table_endpoint_snapshot_live_fallback_and_404(standings_client, monkeypatch):
+    r_snap = standings_client.get('/api/standings/table?table_id=football:pl1&home=Arsenal&away=Chelsea')
+    assert r_snap.status_code == 200
+    d_snap = r_snap.get_json()
+    assert d_snap['source'] == 'snapshot'
+    assert d_snap['category'] == 'league'
+    assert d_snap['comparison'] == {'rankDiff': 1, 'pointsDiff': 5, 'ppgDiff': 0.5, 'gdDiff': 7}
+
+    # FA Cup has no snapshot rows -> triggers cached live fallback
+    monkeypatch.setattr(
+        api_server,
+        '_fetch_live_standings_cached',
+        lambda eid, stage_id=None: lfc.standings_rows_sorted(lfc.parse_standings_feed(SAMPLE_CUP_FEED)) if eid == 'evFA123' else [],
+    )
+    r_live = standings_client.get('/api/standings/table?table_id=football:england:fa-cup')
+    assert r_live.status_code == 200
+    d_live = r_live.get_json()
+    assert d_live['source'] == 'livesport_live'
+    assert d_live['category'] == 'cup'
+    assert len(d_live['rows']) == 2
+
+    r_404 = standings_client.get('/api/standings/table?table_id=football:does-not-exist')
+    assert r_404.status_code == 404
+
+
+def test_match_endpoint_separate_league_and_cup_tables(standings_client):
+    resp = standings_client.get(
+        '/api/standings/match?sport=football&date=2026-12-25&home=Arsenal&away=Chelsea&table_id=football:cl1&competition_type=international_cup'
+    )
+    assert resp.status_code == 200
+    data = resp.get_json()
+    assert data['activeCategory'] == 'cup'
+    assert data['leagueTable']['category'] == 'league'
+    assert data['cupTable']['category'] == 'cup'
+    # In league table Arsenal (rank 1, 25 pts) leads Chelsea (rank 2, 20 pts)
+    assert data['leagueTable']['comparison']['rankDiff'] == 1
+    assert data['leagueTable']['comparison']['pointsDiff'] == 5
+    # In cup table Chelsea (rank 1, 10 pts) leads Arsenal (rank 2, 7 pts)
+    assert data['cupTable']['comparison']['rankDiff'] == -1
+    assert data['cupTable']['comparison']['pointsDiff'] == -3
+
+    # Individual sport returns no tables
+    r_ten = standings_client.get('/api/standings/match?sport=tennis&home=Sinner&away=Alcaraz')
+    assert r_ten.status_code == 200
+    assert r_ten.get_json()['isIndividual'] is True
+    assert r_ten.get_json()['leagueTable'] is None
+    assert r_ten.get_json()['cupTable'] is None
+
+
+def test_match_endpoint_knockout_cup_never_mixes_into_league_slot(standings_client, monkeypatch):
+    monkeypatch.setattr(api_server, '_fetch_live_standings_cached', lambda eid, stage_id=None: [])
+    resp = standings_client.get(
+        '/api/standings/match?sport=football&date=2026-12-25&home=Team%20One&away=Team%20Two&league=FA%20Cup&country=England&competition_type=domestic_cup&event_id=evKO'
+    )
+    assert resp.status_code == 200
+    data = resp.get_json()
+    assert data['activeCategory'] == 'cup'
+    assert data['leagueTable'] is None
+    assert data['cupTable'] is None

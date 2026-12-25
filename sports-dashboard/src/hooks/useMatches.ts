@@ -189,6 +189,64 @@ export function useAvailableLeagues() {
 }
 
 // ---------------------------------------------------------------------------
+// Separate League & Cup Standings Tables
+// ---------------------------------------------------------------------------
+
+export function useStandingsCatalog(params?: { date?: string; sport?: string; category?: 'league' | 'cup' }) {
+  return useQuery({
+    queryKey: ['standings-catalog', params?.date ?? 'latest', params?.sport ?? 'all', params?.category ?? 'all'],
+    queryFn: () => api.getStandingsCatalog(params),
+    staleTime: 300_000,
+    retry: 1,
+  })
+}
+
+export function useCompetitionTable(
+  params: { tableId: string; date?: string; home?: string; away?: string },
+  enabled = true,
+) {
+  return useQuery({
+    queryKey: ['competition-table', params.tableId, params.date ?? 'latest', params.home ?? '', params.away ?? ''],
+    queryFn: () => api.getCompetitionTable(params),
+    enabled: enabled && Boolean(params.tableId),
+    staleTime: 300_000,
+    retry: 1,
+  })
+}
+
+export function useMatchStandings(
+  params: {
+    sport: string
+    home?: string
+    away?: string
+    date?: string
+    eventId?: string | null
+    league?: string | null
+    country?: string | null
+    tableId?: string | null
+    competitionType?: string | null
+  },
+  enabled = true,
+) {
+  return useQuery({
+    queryKey: [
+      'match-standings',
+      params.sport,
+      params.date ?? '',
+      params.eventId ?? '',
+      params.tableId ?? '',
+      params.league ?? '',
+      params.home ?? '',
+      params.away ?? '',
+    ],
+    queryFn: () => api.getMatchStandings(params),
+    enabled: enabled && Boolean(params.sport),
+    staleTime: 300_000,
+    retry: 1,
+  })
+}
+
+// ---------------------------------------------------------------------------
 // Team info (TheSportsDB)
 // ---------------------------------------------------------------------------
 
