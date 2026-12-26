@@ -1,9 +1,9 @@
 {
   "engine": "pickly_v2",
-  "updated_at": "2026-12-25T14:48:17.148697+00:00",
+  "updated_at": "2026-12-26T14:12:52.419482+00:00",
   "dataset_stats": {
-    "result_store_games": 264764,
-    "ensemble_rows": 41048
+    "result_store_games": 264856,
+    "ensemble_rows": 41121
   },
   "sports": {
     "football": {
@@ -384,83 +384,83 @@
         "test_n": 2937
       },
       "weights": {
-        "market": 0.6702,
-        "stat_model": 0.0967,
-        "season_form": 0.0469,
-        "form10": 0.0147,
+        "market": 0.667,
+        "stat_model": 0.109,
+        "season_form": 0.0494,
+        "form10": 0.0364,
         "h2h": 0.0,
         "elo": 0.0,
-        "sofascore": 0.1714
+        "sofascore": 0.1382
       },
       "sofascore_temp": 4.5,
       "temperature": 0.8,
       "metrics": {
         "challenger": {
-          "n": 1188,
-          "log_loss": 0.54267,
-          "brier": 0.36665,
-          "accuracy": 0.7197,
-          "ece": 0.033,
+          "n": 1169,
+          "log_loss": 0.54906,
+          "brier": 0.37205,
+          "accuracy": 0.7143,
+          "ece": 0.0309,
+          "bets": 9,
+          "roi": 0.2899
+        },
+        "default": {
+          "n": 1169,
+          "log_loss": 0.56486,
+          "brier": 0.38023,
+          "accuracy": 0.71,
+          "ece": 0.0866,
+          "bets": 48,
+          "roi": 0.2031
+        },
+        "champion": {
+          "n": 1169,
+          "log_loss": 0.54979,
+          "brier": 0.3729,
+          "accuracy": 0.7126,
+          "ece": 0.0273,
           "bets": 7,
           "roi": 0.3564
         },
-        "default": {
-          "n": 1188,
-          "log_loss": 0.56014,
-          "brier": 0.37581,
-          "accuracy": 0.718,
-          "ece": 0.0908,
-          "bets": 47,
-          "roi": 0.2287
-        },
-        "champion": {
-          "n": 1188,
-          "log_loss": 0.5458,
-          "brier": 0.36884,
-          "accuracy": 0.7189,
-          "ece": 0.0345,
-          "bets": 6,
-          "roi": 0.3242
-        },
         "market": {
-          "n": 873,
-          "log_loss": 0.55087,
-          "brier": 0.37351,
-          "accuracy": 0.7205,
-          "ece": 0.04,
+          "n": 866,
+          "log_loss": 0.56311,
+          "brier": 0.38427,
+          "accuracy": 0.709,
+          "ece": 0.0379,
           "bets": 0,
           "roi": 0.0
         },
         "challenger_mkt": {
-          "n": 873,
-          "log_loss": 0.54454,
-          "brier": 0.36933,
-          "accuracy": 0.7216,
-          "ece": 0.0451,
-          "bets": 7,
-          "roi": 0.3564
+          "n": 866,
+          "log_loss": 0.55607,
+          "brier": 0.37919,
+          "accuracy": 0.709,
+          "ece": 0.0393,
+          "bets": 9,
+          "roi": 0.2899
         },
         "forebet_mkt": {
-          "n": 851,
-          "log_loss": 0.58747,
-          "brier": 0.40214,
-          "accuracy": 0.6957,
-          "ece": 0.0566,
-          "bets": 168,
-          "roi": 0.0776
+          "n": 820,
+          "log_loss": 0.59252,
+          "brier": 0.4069,
+          "accuracy": 0.6878,
+          "ece": 0.0492,
+          "bets": 165,
+          "roi": 0.0872
         },
         "forebet": {
-          "n": 1166,
-          "log_loss": 0.57737,
-          "brier": 0.39326,
-          "accuracy": 0.6998,
-          "ece": 0.0514,
-          "bets": 168,
-          "roi": 0.0776
+          "n": 1123,
+          "log_loss": 0.57852,
+          "brier": 0.39437,
+          "accuracy": 0.699,
+          "ece": 0.0501,
+          "bets": 165,
+          "roi": 0.0872
         }
       },
-      "promoted_at": "2026-12-23T14:56:02.658336+00:00",
-      "version": "v2-2026-12-23"
+      "promoted_at": "2026-12-26T14:12:52.419482+00:00",
+      "version": "v2-2026-12-26"
     },
     "handball": {
       "elo": {
