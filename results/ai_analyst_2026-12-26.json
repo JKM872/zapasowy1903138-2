@@ -1,62 +1,464 @@
 [
  {
-  "key": "hockey|Gornyak Rudny vs Kulager|Kulager",
-  "verdict": "GRAJ",
-  "confidence": 4,
-  "reason": "Kulager jest w znacznie lepszej formie sezonowej i wygrał bezpośrednie starcie dzień wcześniej. Gornyak Rudny ma duże problemy z regularnością, co potwierdzają ostatnie wyniki.",
-  "risks": [
-   "H2H jest wyrównane",
-   "mecz dzień po dniu może wpłynąć na zmęczenie"
-  ],
-  "decisionManager": {
-   "source": "gemini-decision-1",
-   "approveProb": 0.313,
-   "action": "PUBLISH_STANDARD",
-   "trapRisk": "medium",
-   "editorialScore": 0.163,
-   "confidence": 0.333
-  },
-  "match": "Gornyak Rudny vs Kulager",
-  "pick": "Kulager",
-  "odds": 1.7,
-  "sport": "hockey",
-  "source": "TOP",
-  "injuryLine": ""
- },
- {
-  "key": "hockey|Vaasan Sport vs Lukko|Lukko",
+  "key": "volleyball|Suntory Sunbirds vs Fragolad Kagoshima|Suntory Sunbirds",
   "verdict": "OBSERWUJ",
-  "confidence": 4,
-  "reason": "Lukko prezentuje stabilniejszą formę wyjazdową i ma przewagę w jakości gry. Wysokie poparcie fanów i sygnały statystyczne wskazują na ich dominację.",
+  "confidence": 5,
+  "reason": "Suntory Sunbirds dominują w lidze i mają miażdżącą przewagę w statystykach oraz fanvote.",
   "risks": [
-   "Vaasan Sport potrafi wygrywać u siebie",
-   "ostatni mecz H2H wygrał Vaasan Sport",
+   "Niski kurs",
    "Decision Manager: high trap risk"
   ],
   "decisionManager": {
    "source": "gemini-decision-1",
-   "approveProb": 0.223,
+   "approveProb": 0.199,
    "action": "SKIP_TRAP",
    "trapRisk": "medium",
-   "editorialScore": 0.283,
-   "confidence": 0.381
+   "editorialScore": 0.111,
+   "confidence": 0.558
   },
-  "match": "Vaasan Sport vs Lukko",
-  "pick": "Lukko",
-  "odds": 1.524,
+  "match": "Suntory Sunbirds vs Fragolad Kagoshima",
+  "pick": "Suntory Sunbirds",
+  "odds": 1.07,
+  "sport": "volleyball",
+  "source": "Sports",
+  "injuryLine": ""
+ },
+ {
+  "key": "volleyball|Osaka Marvelous K vs Aleeza Aichi K|Osaka Marvelous K",
+  "verdict": "GRAJ",
+  "confidence": 4,
+  "reason": "Osaka jest w świetnej formie (5 zwycięstw z rzędu) i ma lepsze H2H.",
+  "risks": [
+   "Aleeza Aichi poprawiła ostatnio grę"
+  ],
+  "decisionManager": {
+   "source": "gemini-decision-1",
+   "approveProb": 0.745,
+   "action": "PUBLISH_STANDARD",
+   "trapRisk": "medium",
+   "editorialScore": 0.212,
+   "confidence": 0.479
+  },
+  "match": "Osaka Marvelous K vs Aleeza Aichi K",
+  "pick": "Osaka Marvelous K",
+  "odds": 1.58,
+  "sport": "volleyball",
+  "source": "Sports",
+  "injuryLine": ""
+ },
+ {
+  "key": "basketball|KB Stars K vs Hana Bank K|KB Stars K",
+  "verdict": "ODPUŚĆ",
+  "confidence": 2,
+  "reason": "Niska pewność modelu i sprzeczne sygnały w formie.",
+  "risks": [
+   "Niestabilna forma gospodarzy"
+  ],
+  "match": "KB Stars K vs Hana Bank K",
+  "pick": "KB Stars K",
+  "odds": 1.35,
+  "sport": "basketball",
+  "source": "Sports",
+  "injuryLine": ""
+ },
+ {
+  "key": "hockey|Kobe Stars vs Nikko Icebucks|Nikko Icebucks",
+  "verdict": "GRAJ",
+  "confidence": 4,
+  "reason": "Nikko Icebucks są w doskonałej formie wyjazdowej, podczas gdy Kobe przegrywa wszystko u siebie.",
+  "risks": [
+   "Hokej bywa nieprzewidywalny"
+  ],
+  "decisionManager": {
+   "source": "gemini-decision-1",
+   "approveProb": 0.863,
+   "action": "PUBLISH_STRONG",
+   "trapRisk": "medium",
+   "editorialScore": 0.212,
+   "confidence": 0.528
+  },
+  "match": "Kobe Stars vs Nikko Icebucks",
+  "pick": "Nikko Icebucks",
+  "odds": 1.48,
   "sport": "hockey",
-  "source": "TOP",
+  "source": "Sports",
+  "injuryLine": ""
+ },
+ {
+  "key": "basketball|Altiri Chiba vs Alvark|Alvark",
+  "verdict": "OBSERWUJ",
+  "confidence": 5,
+  "reason": "Ogromna różnica klas; Altiri Chiba przegrywa wszystko, Alvark to czołówka.",
+  "risks": [
+   "Bardzo niski kurs",
+   "Decision Manager: high trap risk"
+  ],
+  "decisionManager": {
+   "source": "gemini-decision-1",
+   "approveProb": 0.125,
+   "action": "SKIP_TRAP",
+   "trapRisk": "medium",
+   "editorialScore": 0.111,
+   "confidence": 0.628
+  },
+  "match": "Altiri Chiba vs Alvark",
+  "pick": "Alvark",
+  "odds": 1.03,
+  "sport": "basketball",
+  "source": "Sports",
+  "injuryLine": ""
+ },
+ {
+  "key": "basketball|Diamond Dolphins vs Osaka|Diamond Dolphins",
+  "verdict": "OBSERWUJ",
+  "confidence": 5,
+  "reason": "Dolphins są niepokonani u siebie, Osaka ma fatalną formę wyjazdową.",
+  "risks": [
+   "Bardzo niski kurs",
+   "Decision Manager: high trap risk"
+  ],
+  "decisionManager": {
+   "source": "gemini-decision-1",
+   "approveProb": 0.145,
+   "action": "SKIP_TRAP",
+   "trapRisk": "medium",
+   "editorialScore": 0.086,
+   "confidence": 0.81
+  },
+  "match": "Diamond Dolphins vs Osaka",
+  "pick": "Diamond Dolphins",
+  "odds": 1.01,
+  "sport": "basketball",
+  "source": "Sports",
+  "injuryLine": ""
+ },
+ {
+  "key": "volleyball|Toray Arrows vs Hokkaido Yellow Stars|Toray Arrows",
+  "verdict": "GRAJ",
+  "confidence": 4,
+  "reason": "Toray Arrows u siebie są bardzo silni, rywal przegrywa wszystkie mecze wyjazdowe.",
+  "risks": [
+   "Toray miewa wahania formy"
+  ],
+  "decisionManager": {
+   "source": "gemini-decision-1",
+   "approveProb": 0.76,
+   "action": "PUBLISH_STRONG",
+   "trapRisk": "medium",
+   "editorialScore": 0.171,
+   "confidence": 0.452
+  },
+  "match": "Toray Arrows vs Hokkaido Yellow Stars",
+  "pick": "Toray Arrows",
+  "odds": 1.35,
+  "sport": "volleyball",
+  "source": "Sports",
+  "injuryLine": ""
+ },
+ {
+  "key": "volleyball|Himeji Victorina K vs Kurobe Aqua Fairies K|Himeji Victorina K",
+  "verdict": "GRAJ",
+  "confidence": 4,
+  "reason": "Himeji Victorina jest niepokonana u siebie, a rywal ma fatalną formę wyjazdową.",
+  "risks": [
+   "Rywal wygrał dwa ostatnie mecze"
+  ],
+  "decisionManager": {
+   "source": "gemini-decision-1",
+   "approveProb": 0.872,
+   "action": "PUBLISH_STRONG",
+   "trapRisk": "medium",
+   "editorialScore": 0.218,
+   "confidence": 0.549
+  },
+  "match": "Himeji Victorina K vs Kurobe Aqua Fairies K",
+  "pick": "Himeji Victorina K",
+  "odds": 1.7,
+  "sport": "volleyball",
+  "source": "Sports",
+  "injuryLine": ""
+ },
+ {
+  "key": "volleyball|Nagoya vs Hiroshima Thunders|Nagoya",
+  "verdict": "OBSERWUJ",
+  "confidence": 4,
+  "reason": "Nagoya u siebie jest znacznie silniejsza od słabo grającego na wyjazdach rywala.",
+  "risks": [
+   "Niski kurs",
+   "Decision Manager: high trap risk"
+  ],
+  "decisionManager": {
+   "source": "gemini-decision-1",
+   "approveProb": 0.243,
+   "action": "SKIP_TRAP",
+   "trapRisk": "medium",
+   "editorialScore": 0.124,
+   "confidence": 0.408
+  },
+  "match": "Nagoya vs Hiroshima Thunders",
+  "pick": "Nagoya",
+  "odds": 1.1,
+  "sport": "volleyball",
+  "source": "Sports",
+  "injuryLine": ""
+ },
+ {
+  "key": "basketball|Fukushima vs Koshigaya Alphas|Koshigaya Alphas",
+  "verdict": "OBSERWUJ",
+  "confidence": 3,
+  "reason": "Koshigaya Alphas jest w świetnej formie, Fukushima ma problemy z wygrywaniem.",
+  "risks": [
+   "Fukushima poprawiła ostatnio wyniki",
+   "Decision Manager: high trap risk"
+  ],
+  "decisionManager": {
+   "source": "gemini-decision-1",
+   "approveProb": 0.272,
+   "action": "SKIP_TRAP",
+   "trapRisk": "medium",
+   "editorialScore": 0.142,
+   "confidence": 0.475
+  },
+  "match": "Fukushima vs Koshigaya Alphas",
+  "pick": "Koshigaya Alphas",
+  "odds": 1.4,
+  "sport": "basketball",
+  "source": "Sports",
+  "injuryLine": ""
+ },
+ {
+  "key": "basketball|Kanazawa vs Yokohama Excellence|Yokohama Excellence",
+  "verdict": "OBSERWUJ",
+  "confidence": 4,
+  "reason": "Yokohama Excellence dominuje na wyjazdach, Kanazawa przegrywa większość spotkań.",
+  "risks": [
+   "Brak",
+   "Decision Manager: high trap risk"
+  ],
+  "decisionManager": {
+   "source": "gemini-decision-1",
+   "approveProb": 0.338,
+   "action": "SKIP_TRAP",
+   "trapRisk": "medium",
+   "editorialScore": 0.124,
+   "confidence": 0.505
+  },
+  "match": "Kanazawa vs Yokohama Excellence",
+  "pick": "Yokohama Excellence",
+  "odds": 1.35,
+  "sport": "basketball",
+  "source": "Sports",
+  "injuryLine": ""
+ },
+ {
+  "key": "football|Lee Man Warriors vs Kowloon City|Lee Man Warriors",
+  "verdict": "OBSERWUJ",
+  "confidence": 3,
+  "reason": "Lee Man Warriors u siebie grają solidnie, rywal ma słabą formę wyjazdową.",
+  "risks": [
+   "Niska skuteczność w pucharach",
+   "Decision Manager: high trap risk"
+  ],
+  "decisionManager": {
+   "source": "gemini-decision-1",
+   "approveProb": 0.178,
+   "action": "SKIP_TRAP",
+   "trapRisk": "medium",
+   "editorialScore": 0.098,
+   "confidence": 0.412
+  },
+  "match": "Lee Man Warriors vs Kowloon City",
+  "pick": "Lee Man Warriors",
+  "odds": 1.18,
+  "sport": "football",
+  "source": "Sports",
+  "injuryLine": ""
+ },
+ {
+  "key": "volleyball|Expressway Co K vs IBK K|Expressway Co K",
+  "verdict": "GRAJ",
+  "confidence": 4,
+  "reason": "Expressway Co K ma lepszą formę i przewagę w H2H.",
+  "risks": [
+   "IBK K wygrało ostatnie 3 mecze"
+  ],
+  "decisionManager": {
+   "source": "gemini-decision-1",
+   "approveProb": 0.697,
+   "action": "PUBLISH_STANDARD",
+   "trapRisk": "medium",
+   "editorialScore": 0.205,
+   "confidence": 0.465
+  },
+  "match": "Expressway Co K vs IBK K",
+  "pick": "Expressway Co K",
+  "odds": 1.35,
+  "sport": "volleyball",
+  "source": "Sports",
+  "injuryLine": ""
+ },
+ {
+  "key": "basketball|Tokyo Sunrockers vs Ibaraki Robots|Tokyo Sunrockers",
+  "verdict": "GRAJ",
+  "confidence": 4,
+  "reason": "Sunrockers są niepokonani u siebie, Ibaraki Robots przegrywa większość meczów wyjazdowych.",
+  "risks": [
+   "Brak"
+  ],
+  "decisionManager": {
+   "source": "gemini-decision-1",
+   "approveProb": 0.663,
+   "action": "PUBLISH_STANDARD",
+   "trapRisk": "low",
+   "editorialScore": 0.201,
+   "confidence": 0.447
+  },
+  "match": "Tokyo Sunrockers vs Ibaraki Robots",
+  "pick": "Tokyo Sunrockers",
+  "odds": 1.4,
+  "sport": "basketball",
+  "source": "Sports",
+  "injuryLine": ""
+ },
+ {
+  "key": "football|WS Wanderers vs Newcastle Jets|WS Wanderers",
+  "verdict": "GRAJ",
+  "confidence": 3,
+  "reason": "Wanderers u siebie są mocni, Newcastle Jets w kryzysie formy.",
+  "risks": [
+   "Newcastle Jets może zagrać defensywnie"
+  ],
+  "decisionManager": {
+   "source": "gemini-decision-1",
+   "approveProb": 0.848,
+   "action": "PUBLISH_STANDARD",
+   "trapRisk": "medium",
+   "editorialScore": 0.243,
+   "confidence": 0.482
+  },
+  "match": "WS Wanderers vs Newcastle Jets",
+  "pick": "WS Wanderers",
+  "odds": 1.75,
+  "sport": "football",
+  "source": "Sports",
+  "injuryLine": ""
+ },
+ {
+  "key": "volleyball|Gebze vs Halkbank|Halkbank",
+  "verdict": "GRAJ",
+  "confidence": 4,
+  "reason": "Halkbank jest klasę lepszy i ma świetną formę wyjazdową.",
+  "risks": [
+   "Gebze potrafi sprawić niespodziankę"
+  ],
+  "decisionManager": {
+   "source": "gemini-decision-1",
+   "approveProb": 0.499,
+   "action": "PUBLISH_STANDARD",
+   "trapRisk": "medium",
+   "editorialScore": 0.201,
+   "confidence": 0.427
+  },
+  "match": "Gebze vs Halkbank",
+  "pick": "Halkbank",
+  "odds": 1.16,
+  "sport": "volleyball",
+  "source": "Sports",
+  "injuryLine": ""
+ },
+ {
+  "key": "volleyball|Ziraat Bankasi vs Istanbul GSK|Ziraat Bankasi",
+  "verdict": "OBSERWUJ",
+  "confidence": 5,
+  "reason": "Ziraat Bankasi dominuje w H2H i u siebie.",
+  "risks": [
+   "Niski kurs",
+   "Decision Manager: high trap risk"
+  ],
+  "decisionManager": {
+   "source": "gemini-decision-1",
+   "approveProb": 0.164,
+   "action": "SKIP_TRAP",
+   "trapRisk": "medium",
+   "editorialScore": 0.105,
+   "confidence": 0.589
+  },
+  "match": "Ziraat Bankasi vs Istanbul GSK",
+  "pick": "Ziraat Bankasi",
+  "odds": 1.07,
+  "sport": "volleyball",
+  "source": "Sports",
+  "injuryLine": ""
+ },
+ {
+  "key": "basketball|Beijing vs Guangdong|Beijing",
+  "verdict": "OBSERWUJ",
+  "confidence": 2,
+  "reason": "Mimo przewagi Beijing, statystyki scoringu wskazują na ryzyko.",
+  "risks": [
+   "Guangdong potrafi nawiązać walkę"
+  ],
+  "match": "Beijing vs Guangdong",
+  "pick": "Beijing",
+  "odds": 1.11,
+  "sport": "basketball",
+  "source": "Sports",
+  "injuryLine": ""
+ },
+ {
+  "key": "hockey|Torpedo vs Karaganda|Torpedo",
+  "verdict": "OBSERWUJ",
+  "confidence": 2,
+  "reason": "H2H jest wyrównane, mimo lepszej formy Torpedo.",
+  "risks": [
+   "Karaganda jest nieprzewidywalna"
+  ],
+  "match": "Torpedo vs Karaganda",
+  "pick": "Torpedo",
+  "odds": 1.4,
+  "sport": "hockey",
+  "source": "Sports",
+  "injuryLine": ""
+ },
+ {
+  "key": "handball|Savehof vs Alingsås|Savehof",
+  "verdict": "GRAJ",
+  "confidence": 4,
+  "reason": "Savehof jest niepokonany u siebie, Alingsås ma problemy z formą.",
+  "risks": [
+   "Derby bywają nieprzewidywalne"
+  ],
+  "decisionManager": {
+   "source": "gemini-decision-1",
+   "approveProb": 0.671,
+   "action": "PUBLISH_STANDARD",
+   "trapRisk": "medium",
+   "editorialScore": 0.301,
+   "confidence": 0.448
+  },
+  "match": "Savehof vs Alingsås",
+  "pick": "Savehof",
+  "odds": 1.38,
+  "sport": "handball",
+  "source": "Sports",
   "injuryLine": ""
  },
  {
   "key": "football|Kanchanaburi vs Nong Bua Pitchaya|Kanchanaburi",
-  "verdict": "OBSERWUJ",
-  "confidence": 2,
-  "reason": "Mimo świetnej formy u siebie, H2H jest niekorzystne, a różnica klas może być mniejsza niż sugerują kursy.",
+  "verdict": "GRAJ",
+  "confidence": 3,
+  "reason": "Kanchanaburi u siebie jest bardzo mocne, mimo słabszej formy ogólnej.",
   "risks": [
-   "negatywne H2H",
-   "niepewna przewaga w jakości"
+   "Nong Bua Pitchaya jest groźna"
   ],
+  "decisionManager": {
+   "source": "gemini-decision-1",
+   "approveProb": 0.377,
+   "action": "PUBLISH_STANDARD",
+   "trapRisk": "medium",
+   "editorialScore": 0.097,
+   "confidence": 0.381
+  },
   "match": "Kanchanaburi vs Nong Bua Pitchaya",
   "pick": "Kanchanaburi",
   "odds": 1.962,
@@ -65,13 +467,149 @@
   "injuryLine": ""
  },
  {
+  "key": "basketball|Gaziantep vs Balikesir|Gaziantep",
+  "verdict": "OBSERWUJ",
+  "confidence": 4,
+  "reason": "Gaziantep dominuje u siebie i w H2H.",
+  "risks": [
+   "Niski kurs",
+   "Decision Manager: high trap risk"
+  ],
+  "decisionManager": {
+   "source": "gemini-decision-1",
+   "approveProb": 0.235,
+   "action": "SKIP_TRAP",
+   "trapRisk": "medium",
+   "editorialScore": 0.143,
+   "confidence": 0.341
+  },
+  "match": "Gaziantep vs Balikesir",
+  "pick": "Gaziantep",
+  "odds": 1.07,
+  "sport": "basketball",
+  "source": "Sports",
+  "injuryLine": ""
+ },
+ {
+  "key": "football|Mukura Victory Sports vs APR|APR",
+  "verdict": "GRAJ",
+  "confidence": 4,
+  "reason": "APR jest w świetnej formie wyjazdowej i ma przewagę w H2H.",
+  "risks": [
+   "Mukura gra u siebie"
+  ],
+  "decisionManager": {
+   "source": "gemini-decision-1",
+   "approveProb": 0.439,
+   "action": "PUBLISH_STANDARD",
+   "trapRisk": "medium",
+   "editorialScore": 0.084,
+   "confidence": 0.397
+  },
+  "match": "Mukura Victory Sports vs APR",
+  "pick": "APR",
+  "odds": 1.45,
+  "sport": "football",
+  "source": "Sports",
+  "injuryLine": ""
+ },
+ {
+  "key": "basketball|Goztepe vs Buyukcekmece|Goztepe",
+  "verdict": "GRAJ",
+  "confidence": 3,
+  "reason": "Goztepe u siebie jest niepokonane.",
+  "risks": [
+   "Buyukcekmece wygrało ostatni mecz wyjazdowy"
+  ],
+  "decisionManager": {
+   "source": "gemini-decision-1",
+   "approveProb": 0.382,
+   "action": "SKIP_TRAP",
+   "trapRisk": "medium",
+   "editorialScore": 0.247,
+   "confidence": 0.483
+  },
+  "match": "Goztepe vs Buyukcekmece",
+  "pick": "Goztepe",
+  "odds": 1.45,
+  "sport": "basketball",
+  "source": "Sports",
+  "injuryLine": ""
+ },
+ {
+  "key": "hockey|None|None",
+  "verdict": "ODPUŚĆ",
+  "confidence": 1,
+  "reason": "Brak danych wejściowych dotyczących drużyn, ligi oraz statystyk uniemożliwia rzetelną analizę.",
+  "risks": [
+   "brak danych o drużynach",
+   "brak statystyk H2H i formy",
+   "nieznany kontekst meczu"
+  ],
+  "match": null,
+  "pick": null,
+  "odds": null,
+  "sport": "hockey",
+  "source": "TOP",
+  "injuryLine": ""
+ },
+ {
+  "key": "basketball|Phoenix Hagen vs Bayern|Bayern",
+  "verdict": "OBSERWUJ",
+  "confidence": 5,
+  "reason": "Bayern to absolutna czołówka ligi z ogromną przewagą jakościową nad Phoenix Hagen. H2H i statystyki Forebet potwierdzają dominację gości.",
+  "risks": [
+   "Niski kurs",
+   "Mecz wyjazdowy",
+   "Decision Manager: high trap risk"
+  ],
+  "decisionManager": {
+   "source": "gemini-decision-1",
+   "approveProb": 0.202,
+   "action": "SKIP_TRAP",
+   "trapRisk": "medium",
+   "editorialScore": 0.139,
+   "confidence": 0.687
+  },
+  "match": "Phoenix Hagen vs Bayern",
+  "pick": "Bayern",
+  "odds": 1.03,
+  "sport": "basketball",
+  "source": "Sports",
+  "injuryLine": ""
+ },
+ {
+  "key": "basketball|Manisa vs Antalya|Manisa",
+  "verdict": "OBSERWUJ",
+  "confidence": 4,
+  "reason": "Manisa prezentuje znacznie lepszą formę w bieżącym sezonie, a Antalya ma ogromne problemy na wyjazdach.",
+  "risks": [
+   "Niski kurs",
+   "Decision Manager: high trap risk"
+  ],
+  "decisionManager": {
+   "source": "gemini-decision-1",
+   "approveProb": 0.168,
+   "action": "SKIP_TRAP",
+   "trapRisk": "medium",
+   "editorialScore": 0.084,
+   "confidence": 0.786
+  },
+  "match": "Manisa vs Antalya",
+  "pick": "Manisa",
+  "odds": 1.08,
+  "sport": "basketball",
+  "source": "Sports",
+  "injuryLine": ""
+ },
+ {
   "key": "football|Ebbsfleet vs Dag & Red|Ebbsfleet",
   "verdict": "GRAJ",
   "confidence": 3,
-  "reason": "Ebbsfleet jest w doskonałej formie (5 zwycięstw z rzędu), co przeważa nad historycznie niekorzystnym H2H.",
+  "reason": "Ebbsfleet jest w świetnej formie (5 zwycięstw z rzędu), podczas gdy rywal gra w kratkę.",
   "risks": [
-   "słabe H2H",
-   "rywal potrafi sprawić niespodziankę"
+   "H2H historycznie korzystne dla gości",
+   "Ryzyko remisu"
   ],
   "decisionManager": {
    "source": "gemini-decision-1",
@@ -89,37 +627,361 @@
   "injuryLine": ""
  },
  {
-  "key": "football|Mukura Victory Sports vs APR|APR",
-  "verdict": "GRAJ",
+  "key": "handball|Savehof K vs Önnereds K|Savehof K",
+  "verdict": "OBSERWUJ",
   "confidence": 4,
-  "reason": "APR dominuje w lidze i ma zdecydowanie lepszą formę niż gospodarze, którzy notują serię bez zwycięstwa.",
+  "reason": "Savehof K jest niepokonane u siebie i prezentuje wyższy poziom sportowy niż Önnereds K.",
   "risks": [
-   "mecze wyjazdowe bywają nieprzewidywalne",
-   "niski kurs"
+   "Niski kurs",
+   "Decision Manager: high trap risk"
   ],
   "decisionManager": {
    "source": "gemini-decision-1",
-   "approveProb": 0.459,
+   "approveProb": 0.179,
+   "action": "SKIP_TRAP",
+   "trapRisk": "medium",
+   "editorialScore": 0.143,
+   "confidence": 0.646
+  },
+  "match": "Savehof K vs Önnereds K",
+  "pick": "Savehof K",
+  "odds": 1.06,
+  "sport": "handball",
+  "source": "Sports",
+  "injuryLine": ""
+ },
+ {
+  "key": "hockey|Brynas vs Timra|Brynas",
+  "verdict": "OBSERWUJ",
+  "confidence": 2,
+  "reason": "Mimo przewagi własnego lodowiska, H2H jest wyrównane, a forma obu drużyn bywa niestabilna.",
+  "risks": [
+   "H2H 5-5",
+   "Nierówna forma gości"
+  ],
+  "match": "Brynas vs Timra",
+  "pick": "Brynas",
+  "odds": 1.8,
+  "sport": "hockey",
+  "source": "Sports",
+  "injuryLine": ""
+ },
+ {
+  "key": "football|Newtown vs Caersws|Newtown",
+  "verdict": "OBSERWUJ",
+  "confidence": 3,
+  "reason": "Newtown jest bardzo mocne u siebie, a Caersws ma problemy z regularnością.",
+  "risks": [
+   "Ryzyko remisu",
+   "Decision Manager: high trap risk"
+  ],
+  "decisionManager": {
+   "source": "gemini-decision-1",
+   "approveProb": 0.26,
+   "action": "SKIP_TRAP",
+   "trapRisk": "medium",
+   "editorialScore": 0.109,
+   "confidence": 0.501
+  },
+  "match": "Newtown vs Caersws",
+  "pick": "Newtown",
+  "odds": 1.55,
+  "sport": "football",
+  "source": "Sports",
+  "injuryLine": ""
+ },
+ {
+  "key": "basketball|Jonava vs Żalgiris Kowno|Żalgiris Kowno",
+  "verdict": "OBSERWUJ",
+  "confidence": 5,
+  "reason": "Żalgiris to klasa sama dla siebie w lidze litewskiej, Jonava przegrywa wszystko.",
+  "risks": [
+   "Bardzo niski kurs",
+   "Decision Manager: high trap risk"
+  ],
+  "decisionManager": {
+   "source": "gemini-decision-1",
+   "approveProb": 0.112,
+   "action": "SKIP_TRAP",
+   "trapRisk": "medium",
+   "editorialScore": 0.113,
+   "confidence": 0.727
+  },
+  "match": "Jonava vs Żalgiris Kowno",
+  "pick": "Żalgiris Kowno",
+  "odds": 1.02,
+  "sport": "basketball",
+  "source": "Sports",
+  "injuryLine": ""
+ },
+ {
+  "key": "football|Leicester vs Wimbledon|Leicester",
+  "verdict": "GRAJ",
+  "confidence": 4,
+  "reason": "Leicester dominuje u siebie, a Wimbledon ma fatalną formę wyjazdową.",
+  "risks": [
+   "Ryzyko lekceważenia rywala"
+  ],
+  "decisionManager": {
+   "source": "gemini-decision-1",
+   "approveProb": 0.673,
    "action": "PUBLISH_STANDARD",
    "trapRisk": "medium",
-   "editorialScore": 0.076,
-   "confidence": 0.408
+   "editorialScore": 0.218,
+   "confidence": 0.443
   },
-  "match": "Mukura Victory Sports vs APR",
-  "pick": "APR",
-  "odds": 1.58,
+  "match": "Leicester vs Wimbledon",
+  "pick": "Leicester",
+  "odds": 1.25,
+  "sport": "football",
+  "source": "Sports",
+  "injuryLine": ""
+ },
+ {
+  "key": "football|Chesterfield vs Northampton|Chesterfield",
+  "verdict": "GRAJ",
+  "confidence": 4,
+  "reason": "Chesterfield jest bardzo silne u siebie, a Northampton notuje serię słabych wyników.",
+  "risks": [
+   "Northampton może szukać przełamania"
+  ],
+  "decisionManager": {
+   "source": "gemini-decision-1",
+   "approveProb": 0.544,
+   "action": "PUBLISH_STANDARD",
+   "trapRisk": "medium",
+   "editorialScore": 0.109,
+   "confidence": 0.41
+  },
+  "match": "Chesterfield vs Northampton",
+  "pick": "Chesterfield",
+  "odds": 1.45,
+  "sport": "football",
+  "source": "Sports",
+  "injuryLine": ""
+ },
+ {
+  "key": "football|Chelmsford vs Braintree|Chelmsford",
+  "verdict": "OBSERWUJ",
+  "confidence": 2,
+  "reason": "Chelmsford jest faworytem, ale Braintree potrafi sprawić niespodziankę.",
+  "risks": [
+   "Niestabilna forma obu stron"
+  ],
+  "match": "Chelmsford vs Braintree",
+  "pick": "Chelmsford",
+  "odds": 1.43,
+  "sport": "football",
+  "source": "Sports",
+  "injuryLine": ""
+ },
+ {
+  "key": "football|Tonbridge vs AFC Totton|Tonbridge",
+  "verdict": "GRAJ",
+  "confidence": 3,
+  "reason": "Tonbridge jest bardzo solidne u siebie, podczas gdy AFC Totton ma problemy na wyjazdach.",
+  "risks": [
+   "Ryzyko remisu"
+  ],
+  "decisionManager": {
+   "source": "gemini-decision-1",
+   "approveProb": 0.638,
+   "action": "PUBLISH_STANDARD",
+   "trapRisk": "medium",
+   "editorialScore": 0.092,
+   "confidence": 0.466
+  },
+  "match": "Tonbridge vs AFC Totton",
+  "pick": "Tonbridge",
+  "odds": 1.75,
+  "sport": "football",
+  "source": "Sports",
+  "injuryLine": ""
+ },
+ {
+  "key": "football|Larne vs C. Rangers|Larne",
+  "verdict": "GRAJ",
+  "confidence": 4,
+  "reason": "Larne jest znacznie lepszą drużyną, szczególnie w meczach u siebie.",
+  "risks": [
+   "Ryzyko remisu"
+  ],
+  "decisionManager": {
+   "source": "gemini-decision-1",
+   "approveProb": 0.788,
+   "action": "PUBLISH_STANDARD",
+   "trapRisk": "medium",
+   "editorialScore": 0.157,
+   "confidence": 0.457
+  },
+  "match": "Larne vs C. Rangers",
+  "pick": "Larne",
+  "odds": 1.4,
+  "sport": "football",
+  "source": "Sports",
+  "injuryLine": ""
+ },
+ {
+  "key": "football|Glenavon vs Annagh|Glenavon",
+  "verdict": "OBSERWUJ",
+  "confidence": 2,
+  "reason": "Glenavon jest faworytem, ale Annagh potrafi remisować z silniejszymi.",
+  "risks": [
+   "Częste remisy gości"
+  ],
+  "match": "Glenavon vs Annagh",
+  "pick": "Glenavon",
+  "odds": 1.5,
+  "sport": "football",
+  "source": "Sports",
+  "injuryLine": ""
+ },
+ {
+  "key": "football|Celtic vs Motherwell|Celtic",
+  "verdict": "OBSERWUJ",
+  "confidence": 5,
+  "reason": "Celtic jest zdecydowanie lepszy, a absencje w zespole nie powinny wpłynąć na wynik z tak słabym rywalem.",
+  "risks": [
+   "Niski kurs",
+   "Decision Manager: high trap risk"
+  ],
+  "decisionManager": {
+   "source": "gemini-decision-1",
+   "approveProb": 0.204,
+   "action": "SKIP_TRAP",
+   "trapRisk": "medium",
+   "editorialScore": 0.188,
+   "confidence": 0.568
+  },
+  "match": "Celtic vs Motherwell",
+  "pick": "Celtic",
+  "odds": 1.16,
+  "sport": "football",
+  "source": "Sports",
+  "injuryLine": "🩺 Absencje: Celtic: A. Johnston* (kontuzja), C. McGregor (kontuzja), C. Osmand (kontuzja), M. Baur* (kontuzja); Motherwell: D. Williams (kontuzja), I. Said* (kontuzja), J. Hodge* (wątpliwy)"
+ },
+ {
+  "key": "football|Dunfermline vs Raith|Dunfermline",
+  "verdict": "GRAJ",
+  "confidence": 3,
+  "reason": "Dunfermline jest niepokonane u siebie, co daje im dużą przewagę.",
+  "risks": [
+   "H2H bywa wyrównane"
+  ],
+  "decisionManager": {
+   "source": "gemini-decision-1",
+   "approveProb": 0.724,
+   "action": "PUBLISH_STRONG",
+   "trapRisk": "medium",
+   "editorialScore": 0.133,
+   "confidence": 0.427
+  },
+  "match": "Dunfermline vs Raith",
+  "pick": "Dunfermline",
+  "odds": 1.5,
+  "sport": "football",
+  "source": "Sports",
+  "injuryLine": ""
+ },
+ {
+  "key": "football|East Kilbride vs Queen of South|East Kilbride",
+  "verdict": "GRAJ",
+  "confidence": 4,
+  "reason": "East Kilbride jest w świetnej formie, a Queen of South przegrywa niemal wszystko.",
+  "risks": [
+   "Niski kurs"
+  ],
+  "decisionManager": {
+   "source": "gemini-decision-1",
+   "approveProb": 0.512,
+   "action": "PUBLISH_STANDARD",
+   "trapRisk": "medium",
+   "editorialScore": 0.13,
+   "confidence": 0.373
+  },
+  "match": "East Kilbride vs Queen of South",
+  "pick": "East Kilbride",
+  "odds": 1.25,
+  "sport": "football",
+  "source": "Sports",
+  "injuryLine": ""
+ },
+ {
+  "key": "football|Linlithgow Rose vs Broxburn Athletic|Linlithgow Rose",
+  "verdict": "GRAJ",
+  "confidence": 3,
+  "reason": "Linlithgow Rose dominuje w bezpośrednich starciach i u siebie.",
+  "risks": [
+   "Niski kurs"
+  ],
+  "decisionManager": {
+   "source": "gemini-decision-1",
+   "approveProb": 0.415,
+   "action": "PUBLISH_STANDARD",
+   "trapRisk": "medium",
+   "editorialScore": 0.101,
+   "confidence": 0.399
+  },
+  "match": "Linlithgow Rose vs Broxburn Athletic",
+  "pick": "Linlithgow Rose",
+  "odds": 1.33,
+  "sport": "football",
+  "source": "Sports",
+  "injuryLine": ""
+ },
+ {
+  "key": "hockey|Gyergyoi vs Fenestela|Gyergyoi",
+  "verdict": "GRAJ",
+  "confidence": 4,
+  "reason": "Gyergyoi jest bardzo silne u siebie, a Fenestela ma fatalną serię wyjazdową.",
+  "risks": [
+   "Niski kurs"
+  ],
+  "decisionManager": {
+   "source": "gemini-decision-1",
+   "approveProb": 0.556,
+   "action": "PUBLISH_STANDARD",
+   "trapRisk": "medium",
+   "editorialScore": 0.215,
+   "confidence": 0.369
+  },
+  "match": "Gyergyoi vs Fenestela",
+  "pick": "Gyergyoi",
+  "odds": 1.35,
+  "sport": "hockey",
+  "source": "Sports",
+  "injuryLine": ""
+ },
+ {
+  "key": "football|Llandudno vs Colwyn Bay|Colwyn Bay",
+  "verdict": "GRAJ",
+  "confidence": 3,
+  "reason": "Colwyn Bay jest w lepszej formie i ma korzystniejszy bilans H2H.",
+  "risks": [
+   "Mecz wyjazdowy"
+  ],
+  "decisionManager": {
+   "source": "gemini-decision-1",
+   "approveProb": 0.351,
+   "action": "PUBLISH_STANDARD",
+   "trapRisk": "medium",
+   "editorialScore": 0.148,
+   "confidence": 0.344
+  },
+  "match": "Llandudno vs Colwyn Bay",
+  "pick": "Colwyn Bay",
+  "odds": 1.719,
   "sport": "football",
   "source": "Forebet",
   "injuryLine": ""
  },
  {
   "key": "football|Newtown vs Caersws FC|Newtown",
-  "verdict": "ODPUŚĆ",
+  "verdict": "OBSERWUJ",
   "confidence": 2,
-  "reason": "Mimo dobrej formy, Newtown ma problem z wygrywaniem z tym rywalem (częste remisy w H2H).",
+  "reason": "Newtown jest faworytem, ale Caersws FC często remisuje.",
   "risks": [
-   "duża liczba remisów w H2H",
-   "rywal jest niewygodny"
+   "Duża liczba remisów gości"
   ],
   "match": "Newtown vs Caersws FC",
   "pick": "Newtown",
@@ -129,69 +991,21 @@
   "injuryLine": ""
  },
  {
-  "key": "football|Chesterfield vs Northampton|Chesterfield",
-  "verdict": "GRAJ",
-  "confidence": 5,
-  "reason": "Chesterfield jest w świetnej formie, a Northampton notuje fatalną serię bez zwycięstw.",
-  "risks": [
-   "brak"
-  ],
-  "decisionManager": {
-   "source": "gemini-decision-1",
-   "approveProb": 0.649,
-   "action": "PUBLISH_STRONG",
-   "trapRisk": "medium",
-   "editorialScore": 0.242,
-   "confidence": 0.422
-  },
-  "match": "Chesterfield vs Northampton",
-  "pick": "Chesterfield",
-  "odds": 1.521,
-  "sport": "football",
-  "source": "Forebet",
-  "injuryLine": ""
- },
- {
-  "key": "football|Dunfermline vs Raith|Dunfermline",
-  "verdict": "GRAJ",
-  "confidence": 4,
-  "reason": "Dunfermline jest niepokonane u siebie, podczas gdy Raith ma duże problemy na wyjazdach.",
-  "risks": [
-   "Raith potrafi zremisować",
-   "derbowy charakter meczu"
-  ],
-  "decisionManager": {
-   "source": "gemini-decision-1",
-   "approveProb": 0.64,
-   "action": "PUBLISH_STANDARD",
-   "trapRisk": "medium",
-   "editorialScore": 0.142,
-   "confidence": 0.466
-  },
-  "match": "Dunfermline vs Raith",
-  "pick": "Dunfermline",
-  "odds": 1.621,
-  "sport": "football",
-  "source": "Forebet",
-  "injuryLine": ""
- },
- {
   "key": "football|Emley vs Cleethorpes|Cleethorpes",
   "verdict": "OBSERWUJ",
   "confidence": 3,
-  "reason": "Cleethorpes prezentuje wyższą jakość i lepszą formę w bieżącym sezonie.",
+  "reason": "Cleethorpes prezentuje wyższą jakość i lepszą formę wyjazdową.",
   "risks": [
-   "brak danych H2H",
-   "mecz wyjazdowy",
+   "Emley potrafi wygrywać u siebie",
    "Decision Manager: high trap risk"
   ],
   "decisionManager": {
    "source": "gemini-decision-1",
-   "approveProb": 0.23,
+   "approveProb": 0.28,
    "action": "SKIP_TRAP",
    "trapRisk": "medium",
-   "editorialScore": 0.12,
-   "confidence": 0.496
+   "editorialScore": 0.134,
+   "confidence": 0.505
   },
   "match": "Emley vs Cleethorpes",
   "pick": "Cleethorpes",
@@ -203,11 +1017,10 @@
  {
   "key": "football|Oxford Utd vs Plymouth|Oxford Utd",
   "verdict": "GRAJ",
-  "confidence": 4,
-  "reason": "Oxford Utd jest niezwykle silny u siebie, a Plymouth ma problemy z regularnością w meczach wyjazdowych.",
+  "confidence": 3,
+  "reason": "Oxford Utd jest bardzo mocne u siebie, a Plymouth ma problemy z wygrywaniem.",
   "risks": [
-   "Plymouth potrafi sprawić niespodziankę",
-   "H2H jest wyrównane"
+   "Ryzyko remisu"
   ],
   "decisionManager": {
    "source": "gemini-decision-1",
@@ -225,37 +1038,12 @@
   "injuryLine": ""
  },
  {
-  "key": "football|Tonbridge vs AFC Totton|Tonbridge",
-  "verdict": "GRAJ",
-  "confidence": 3,
-  "reason": "Tonbridge wygrywa większość meczów u siebie, co powinno wystarczyć na nierówno grający AFC Totton.",
-  "risks": [
-   "niestabilna forma gości",
-   "krótkie H2H"
-  ],
-  "decisionManager": {
-   "source": "gemini-decision-1",
-   "approveProb": 0.394,
-   "action": "PUBLISH_STANDARD",
-   "trapRisk": "medium",
-   "editorialScore": 0.138,
-   "confidence": 0.403
-  },
-  "match": "Tonbridge vs AFC Totton",
-  "pick": "Tonbridge",
-  "odds": 1.8,
-  "sport": "football",
-  "source": "Forebet",
-  "injuryLine": ""
- },
- {
   "key": "football|Tranmere vs Accrington|Tranmere",
   "verdict": "OBSERWUJ",
   "confidence": 2,
-  "reason": "Tranmere jest mocne u siebie, ale ostatnie wyniki są w kratkę, a H2H jest bardzo zmienne.",
+  "reason": "Tranmere jest faworytem, ale Accrington potrafi być nieprzewidywalne.",
   "risks": [
-   "nieprzewidywalność obu drużyn",
-   "słaba forma w ostatnich meczach"
+   "Niestabilna forma gości"
   ],
   "match": "Tranmere vs Accrington",
   "pick": "Tranmere",
@@ -266,104 +1054,417 @@
  },
  {
   "key": "handball|Amo HK vs Karlskrona|Amo HK",
-  "verdict": "OBSERWUJ",
-  "confidence": 2,
-  "reason": "Mimo przewagi w H2H, forma obu drużyn jest niestabilna, co czyni ten mecz ryzykownym.",
+  "verdict": "GRAJ",
+  "confidence": 3,
+  "reason": "Amo HK jest silniejsze u siebie i ma lepszy bilans H2H.",
   "risks": [
-   "niestabilna forma gospodarzy",
-   "wysoki kurs na gości"
+   "Karlskrona potrafi sprawić niespodziankę"
   ],
+  "decisionManager": {
+   "source": "gemini-decision-1",
+   "approveProb": 0.373,
+   "action": "PUBLISH_STANDARD",
+   "trapRisk": "medium",
+   "editorialScore": 0.177,
+   "confidence": 0.384
+  },
   "match": "Amo HK vs Karlskrona",
   "pick": "Amo HK",
-  "odds": 1.538,
+  "odds": 1.65,
   "sport": "handball",
+  "source": "Sports",
+  "injuryLine": ""
+ },
+ {
+  "key": "hockey|HC 19 Humenne vs HK Detva|HC 19 Humenne",
+  "verdict": "OBSERWUJ",
+  "confidence": 5,
+  "reason": "Humenne jest niepokonane u siebie, a Detva przegrywa wszystko.",
+  "risks": [
+   "Bardzo niski kurs",
+   "Decision Manager: high trap risk"
+  ],
+  "decisionManager": {
+   "source": "gemini-decision-1",
+   "approveProb": 0.213,
+   "action": "SKIP_TRAP",
+   "trapRisk": "medium",
+   "editorialScore": 0.136,
+   "confidence": 0.487
+  },
+  "match": "HC 19 Humenne vs HK Detva",
+  "pick": "HC 19 Humenne",
+  "odds": 1.2,
+  "sport": "hockey",
+  "source": "Sports",
+  "injuryLine": ""
+ },
+ {
+  "key": "hockey|Vaasan Sport vs Lukko|Lukko",
+  "verdict": "GRAJ",
+  "confidence": 4,
+  "reason": "Lukko prezentuje znacznie lepszą formę wyjazdową i ma przewagę w bezpośrednich starciach. Gospodarze są w kratkę, co przy solidnej dyspozycji gości czyni typ na Lukko bardzo atrakcyjnym.",
+  "risks": [
+   "Vaasan Sport potrafi sprawić niespodziankę u siebie",
+   "Niska liczba remisów w H2H"
+  ],
+  "decisionManager": {
+   "source": "gemini-decision-1",
+   "approveProb": 0.392,
+   "action": "PUBLISH_STANDARD",
+   "trapRisk": "medium",
+   "editorialScore": 0.269,
+   "confidence": 0.376
+  },
+  "match": "Vaasan Sport vs Lukko",
+  "pick": "Lukko",
+  "odds": 1.524,
+  "sport": "hockey",
   "source": "Forebet",
+  "injuryLine": ""
+ },
+ {
+  "key": "volleyball|Galatasaray vs Spor Toto|Galatasaray",
+  "verdict": "OBSERWUJ",
+  "confidence": 2,
+  "reason": "Mimo przewagi w H2H i formie, Galatasaray gra na wielu frontach, co może wpływać na rotację składu. Kursy są niskie, a ryzyko wpadki w siatkówce przy tak napiętym terminarzu jest spore.",
+  "risks": [
+   "Zmęczenie po pucharach",
+   "Spor Toto potrafi urwać seta"
+  ],
+  "match": "Galatasaray vs Spor Toto",
+  "pick": "Galatasaray",
+  "odds": 1.25,
+  "sport": "volleyball",
+  "source": "Sports",
+  "injuryLine": ""
+ },
+ {
+  "key": "volleyball|Conegliano K vs Talmassons K|Conegliano K",
+  "verdict": "ODPUŚĆ",
+  "confidence": 1,
+  "reason": "Kurs 1.01 jest nieopłacalny w zakładach sportowych. Brak wartości w typie.",
+  "risks": [
+   "Brak zysku przy ewentualnej niespodziance"
+  ],
+  "match": "Conegliano K vs Talmassons K",
+  "pick": "Conegliano K",
+  "odds": 1.01,
+  "sport": "volleyball",
+  "source": "Sports",
   "injuryLine": ""
  },
  {
   "key": "basketball|Wels vs Swans Gmunden|Wels",
   "verdict": "GRAJ",
   "confidence": 4,
-  "reason": "Wels dominuje w H2H i jest bardzo silne na własnym parkiecie.",
+  "reason": "Wels dominuje u siebie, a H2H wyraźnie wskazuje na ich przewagę. Forma gości na wyjazdach jest niestabilna.",
   "risks": [
-   "ostatni mecz wygrał rywal",
-   "duża presja"
+   "Derbowy charakter meczu",
+   "Ostatnie bezpośrednie spotkanie wygrało Gmunden"
   ],
   "decisionManager": {
    "source": "gemini-decision-1",
-   "approveProb": 0.367,
-   "action": "PUBLISH_STANDARD",
+   "approveProb": 0.662,
+   "action": "PUBLISH_STRONG",
    "trapRisk": "medium",
    "editorialScore": 0.193,
-   "confidence": 0.415
+   "confidence": 0.43
   },
   "match": "Wels vs Swans Gmunden",
   "pick": "Wels",
-  "odds": 1.444,
+  "odds": 1.5,
   "sport": "basketball",
-  "source": "Forebet",
+  "source": "Sports",
+  "injuryLine": ""
+ },
+ {
+  "key": "hockey|Martin vs Dubnica|Martin",
+  "verdict": "OBSERWUJ",
+  "confidence": 3,
+  "reason": "Martin jest bardzo mocny u siebie, ale Dubnica potrafi grać w hokeja na wyjeździe. Mecz o wysokim ciężarze gatunkowym.",
+  "risks": [
+   "Dubnica wygrała ostatni mecz H2H",
+   "Wysoka intensywność ligi"
+  ],
+  "match": "Martin vs Dubnica",
+  "pick": "Martin",
+  "odds": 1.6,
+  "sport": "hockey",
+  "source": "Sports",
+  "injuryLine": ""
+ },
+ {
+  "key": "basketball|Traiskirchen vs UBSC Graz|Traiskirchen",
+  "verdict": "ODPUŚĆ",
+  "confidence": 1,
+  "reason": "Kurs 1.01 nie oferuje żadnej wartości inwestycyjnej.",
+  "risks": [
+   "Brak zysku"
+  ],
+  "match": "Traiskirchen vs UBSC Graz",
+  "pick": "Traiskirchen",
+  "odds": 1.01,
+  "sport": "basketball",
+  "source": "Sports",
   "injuryLine": ""
  },
  {
   "key": "basketball|Titan Akademi vs Corlu|Corlu",
   "verdict": "GRAJ",
-  "confidence": 4,
-  "reason": "Corlu jest w lepszej formie i wygrało ostatnie bezpośrednie spotkanie bardzo wysoko.",
+  "confidence": 3,
+  "reason": "Corlu jest w lepszej formie wyjazdowej i wygrało bezpośrednie starcie w tym sezonie. Statystyki wskazują na ich wyższość.",
   "risks": [
-   "mecz wyjazdowy",
-   "potencjał gospodarzy do poprawy"
+   "Titan Akademi gra u siebie",
+   "Niewielka próbka meczów H2H"
   ],
   "decisionManager": {
    "source": "gemini-decision-1",
-   "approveProb": 0.605,
+   "approveProb": 0.546,
    "action": "PUBLISH_STANDARD",
    "trapRisk": "medium",
-   "editorialScore": 0.14,
-   "confidence": 0.447
+   "editorialScore": 0.131,
+   "confidence": 0.458
   },
   "match": "Titan Akademi vs Corlu",
   "pick": "Corlu",
   "odds": 1.53,
   "sport": "basketball",
-  "source": "Forebet",
+  "source": "Sports",
   "injuryLine": ""
  },
  {
-  "key": "football|Hapoel Umm al-Fahm vs Hapoel Tirat Karmel|Hapoel Umm al-Fahm",
-  "verdict": "GRAJ",
-  "confidence": 4,
-  "reason": "Gospodarze są w świetnej formie u siebie, a rywal ma ogromne problemy z wygrywaniem na wyjazdach.",
+  "key": "volleyball|Cisterna vs Perugia|Perugia",
+  "verdict": "OBSERWUJ",
+  "confidence": 5,
+  "reason": "Perugia jest absolutnym hegemonem w H2H i prezentuje wybitną formę wyjazdową. Cisterna ma ogromne problemy z wygrywaniem meczów.",
   "risks": [
-   "niska liga, duża zmienność",
-   "brak"
+   "Niski kurs",
+   "Możliwa rotacja w składzie gości",
+   "Decision Manager: high trap risk"
   ],
   "decisionManager": {
    "source": "gemini-decision-1",
-   "approveProb": 0.555,
-   "action": "PUBLISH_STANDARD",
+   "approveProb": 0.151,
+   "action": "SKIP_TRAP",
    "trapRisk": "medium",
-   "editorialScore": 0.074,
-   "confidence": 0.426
+   "editorialScore": 0.109,
+   "confidence": 0.591
   },
-  "match": "Hapoel Umm al-Fahm vs Hapoel Tirat Karmel",
-  "pick": "Hapoel Umm al-Fahm",
-  "odds": 2.27,
-  "sport": "football",
-  "source": "Forebet",
+  "match": "Cisterna vs Perugia",
+  "pick": "Perugia",
+  "odds": 1.06,
+  "sport": "volleyball",
+  "source": "Sports",
   "injuryLine": ""
  },
  {
-  "key": "volleyball|Projekt Warszawa vs Rzeszow|Projekt Warszawa",
-  "verdict": "ODPUŚĆ",
-  "confidence": 2,
-  "reason": "H2H jest idealnie równe, a obie drużyny mają podobny potencjał, co czyni wynik nieprzewidywalnym.",
+  "key": "volleyball|Lube Civitanova vs Verona|Lube Civitanova",
+  "verdict": "GRAJ",
+  "confidence": 4,
+  "reason": "Lube jest niepokonane u siebie, a H2H pokazuje ich dominację nad Veroną. Goście słabo radzą sobie na wyjazdach.",
   "risks": [
-   "bardzo wyrównany poziom",
+   "Verona potrafi grać ambitnie",
+   "Zmęczenie po pucharach"
+  ],
+  "decisionManager": {
+   "source": "gemini-decision-1",
+   "approveProb": 0.432,
+   "action": "PUBLISH_STANDARD",
+   "trapRisk": "medium",
+   "editorialScore": 0.297,
+   "confidence": 0.373
+  },
+  "match": "Lube Civitanova vs Verona",
+  "pick": "Lube Civitanova",
+  "odds": 1.2,
+  "sport": "volleyball",
+  "source": "Sports",
+  "injuryLine": ""
+ },
+ {
+  "key": "football|Kilmarnock vs Rangers|Rangers",
+  "verdict": "GRAJ",
+  "confidence": 4,
+  "reason": "Rangers są w świetnej formie i mają miażdżącą przewagę w H2H. Kilmarnock ma problemy kadrowe i słabą formę.",
+  "risks": [
+   "Absencje w Rangers",
+   "Kilmarnock gra u siebie"
+  ],
+  "decisionManager": {
+   "source": "gemini-decision-1",
+   "approveProb": 0.289,
+   "action": "PUBLISH_STANDARD",
+   "trapRisk": "medium",
+   "editorialScore": 0.368,
+   "confidence": 0.355
+  },
+  "match": "Kilmarnock vs Rangers",
+  "pick": "Rangers",
+  "odds": 1.28,
+  "sport": "football",
+  "source": "Sports",
+  "injuryLine": "🩺 Absencje: Kilmarnock: M. Stryjek* (kontuzja), G. Stanger* (wątpliwy); Rangers: D. Yokota (kontuzja), D. Neil (kontuzja), Y. Chermiti* (kontuzja)"
+ },
+ {
+  "key": "football|Hapoel Umm al-Fahm vs Hapoel Tirat Karmel|Hapoel Umm al-Fahm",
+  "verdict": "OBSERWUJ",
+  "confidence": 3,
+  "reason": "Gospodarze są bardzo silni u siebie, podczas gdy goście mają ogromne problemy z wygrywaniem meczów wyjazdowych.",
+  "risks": [
+   "Niska liga, większa nieprzewidywalność",
+   "H2H oparte na jednym meczu",
+   "Decision Manager: high trap risk"
+  ],
+  "decisionManager": {
+   "source": "gemini-decision-1",
+   "approveProb": 0.325,
+   "action": "SKIP_TRAP",
+   "trapRisk": "medium",
+   "editorialScore": 0.051,
+   "confidence": 0.335
+  },
+  "match": "Hapoel Umm al-Fahm vs Hapoel Tirat Karmel",
+  "pick": "Hapoel Umm al-Fahm",
+  "odds": 1.38,
+  "sport": "football",
+  "source": "Sports",
+  "injuryLine": ""
+ },
+ {
+  "key": "hockey|Zeller Eisbaren vs Unterland|Zeller Eisbaren",
+  "verdict": "GRAJ",
+  "confidence": 4,
+  "reason": "Zeller Eisbaren jest bardzo mocne u siebie, a Unterland ma fatalną serię wyjazdową.",
+  "risks": [
+   "Unterland może zagrać defensywnie",
+   "Hokejowa nieprzewidywalność"
+  ],
+  "decisionManager": {
+   "source": "gemini-decision-1",
+   "approveProb": 0.791,
+   "action": "PUBLISH_STRONG",
+   "trapRisk": "medium",
+   "editorialScore": 0.172,
+   "confidence": 0.461
+  },
+  "match": "Zeller Eisbaren vs Unterland",
+  "pick": "Zeller Eisbaren",
+  "odds": 1.38,
+  "sport": "hockey",
+  "source": "Sports",
+  "injuryLine": ""
+ },
+ {
+  "key": "hockey|Bolzano vs Innsbruck|Bolzano",
+  "verdict": "GRAJ",
+  "confidence": 4,
+  "reason": "Bolzano jest niezwykle silne u siebie, a Innsbruck przegrywa większość meczów wyjazdowych. H2H jest jednostronne.",
+  "risks": [
+   "Innsbruck może zagrać bez presji",
+   "Możliwe zmęczenie"
+  ],
+  "decisionManager": {
+   "source": "gemini-decision-1",
+   "approveProb": 0.765,
+   "action": "PUBLISH_STRONG",
+   "trapRisk": "medium",
+   "editorialScore": 0.206,
+   "confidence": 0.448
+  },
+  "match": "Bolzano vs Innsbruck",
+  "pick": "Bolzano",
+  "odds": 1.33,
+  "sport": "hockey",
+  "source": "Sports",
+  "injuryLine": ""
+ },
+ {
+  "key": "basketball|Virtus Bologna vs Tortona|Virtus Bologna",
+  "verdict": "OBSERWUJ",
+  "confidence": 3,
+  "reason": "Virtus jest w znakomitej formie i dominuje w H2H. Tortona ma problemy z regularnością na wyjazdach.",
+  "risks": [
+   "Virtus gra na wielu frontach",
+   "Tortona potrafi sprawić niespodziankę",
+   "Decision Manager: high trap risk"
+  ],
+  "decisionManager": {
+   "source": "gemini-decision-1",
+   "approveProb": 0.257,
+   "action": "SKIP_TRAP",
+   "trapRisk": "medium",
+   "editorialScore": 0.254,
+   "confidence": 0.315
+  },
+  "match": "Virtus Bologna vs Tortona",
+  "pick": "Virtus Bologna",
+  "odds": 1.14,
+  "sport": "basketball",
+  "source": "Sports",
+  "injuryLine": ""
+ },
+ {
+  "key": "basketball|Oostende vs Den Bosch|Oostende",
+  "verdict": "OBSERWUJ",
+  "confidence": 3,
+  "reason": "Oostende jest bardzo silne u siebie i ma świetny bilans H2H. Den Bosch gra w kratkę na wyjazdach.",
+  "risks": [
+   "Den Bosch wygrało ostatni mecz H2H",
+   "Oostende gra w pucharach",
+   "Decision Manager: high trap risk"
+  ],
+  "decisionManager": {
+   "source": "gemini-decision-1",
+   "approveProb": 0.255,
+   "action": "SKIP_TRAP",
+   "trapRisk": "medium",
+   "editorialScore": 0.171,
+   "confidence": 0.371
+  },
+  "match": "Oostende vs Den Bosch",
+  "pick": "Oostende",
+  "odds": 1.18,
+  "sport": "basketball",
+  "source": "Sports",
+  "injuryLine": ""
+ },
+ {
+  "key": "football|Standard Liege vs Royale Union SG|Royale Union SG",
+  "verdict": "GRAJ",
+  "confidence": 3,
+  "reason": "Royale Union SG jest w świetnej formie wyjazdowej i ma bardzo korzystny bilans H2H ze Standardem.",
+  "risks": [
+   "Standard gra u siebie",
+   "Royale Union SG gra w pucharach"
+  ],
+  "decisionManager": {
+   "source": "gemini-decision-1",
+   "approveProb": 0.301,
+   "action": "PUBLISH_STANDARD",
+   "trapRisk": "medium",
+   "editorialScore": 0.379,
+   "confidence": 0.413
+  },
+  "match": "Standard Liege vs Royale Union SG",
+  "pick": "Royale Union SG",
+  "odds": 1.45,
+  "sport": "football",
+  "source": "Sports",
+  "injuryLine": "🩺 Absencje: Standard Liege: D. Eckert Ayensa (kontuzja), J. Homawoo (kontuzja), M. Fossey (kontuzja); Royale Union SG: K. Mac Allister* (kontuzja)"
+ },
+ {
+  "key": "volleyball|Projekt Warszawa vs Rzeszow|Projekt Warszawa",
+  "verdict": "OBSERWUJ",
+  "confidence": 2,
+  "reason": "Mecz bardzo wyrównany, H2H jest idealnie równe. Projekt Warszawa jest faworytem, ale Rzeszów potrafi grać z czołówką.",
+  "risks": [
+   "Bardzo wyrównany poziom",
    "H2H 5-5"
   ],
   "match": "Projekt Warszawa vs Rzeszow",
   "pick": "Projekt Warszawa",
-  "odds": 1.581,
+  "odds": 1.549,
   "sport": "volleyball",
   "source": "Forebet",
   "injuryLine": ""
@@ -372,10 +1473,10 @@
   "key": "football|St. Liege vs Royale Union SG|Royale Union SG",
   "verdict": "GRAJ",
   "confidence": 4,
-  "reason": "Royale Union SG jest w znacznie lepszej formie i ma miażdżącą przewagę w H2H.",
+  "reason": "Royale Union SG prezentuje znacznie wyższą formę w bieżącym sezonie i dominuje w bezpośrednich starciach (H2H). St. Liege jest w dołku, przegrywając trzy z ostatnich pięciu meczów ligowych.",
   "risks": [
-   "St. Liege gra u siebie",
-   "możliwy remis"
+   "Duża intensywność meczów Royale Union SG (Europa League)",
+   "Potencjalne zmęczenie po napiętym terminarzu grudniowym"
   ],
   "decisionManager": {
    "source": "gemini-decision-1",
