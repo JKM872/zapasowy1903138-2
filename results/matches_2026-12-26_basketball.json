@@ -1,15 +1,15 @@
 {
   "date": "2026-12-26",
   "sport": "basketball",
-  "generatedAt": "2026-12-26T17:07:43.953733",
+  "generatedAt": "2026-12-26T18:00:23.477932",
   "stats": {
     "total": 119,
-    "qualifying": 56,
-    "formAdvantage": 32
+    "qualifying": 22,
+    "formAdvantage": 22
   },
   "matches": [
     {
-      "id": 8158203304163895229,
+      "id": 763621487342336565,
       "homeTeam": "Zastal Zielona Góra",
       "awayTeam": "King Szczecin",
       "time": "26.12.2026 11:30",
@@ -21,6 +21,7 @@
       "qualifies": true,
       "channelQualifies": false,
       "channelSkipReasons": [
+        "base_qualification_failed",
         "match_already_started"
       ],
       "channelSkipWarnings": [
@@ -31,7 +32,7 @@
         "draw": 0,
         "away": 1,
         "total": 5,
-        "winRate": 80
+        "winRate": 20
       },
       "homeForm": [
         "W",
@@ -201,7 +202,7 @@
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
-      "focusTeam": "home",
+      "focusTeam": "away",
       "scoring": {
         "pick": "1",
         "prob": 67.8,
@@ -213,7 +214,7 @@
       },
       "tennis": null,
       "baseball": null,
-      "confidence": 82,
+      "confidence": 0,
       "value_bet": false,
       "dataQuality": {
         "sources_available": 4,
@@ -258,7 +259,7 @@
       "predictionGrade": "B"
     },
     {
-      "id": -7568066179738208129,
+      "id": 3628611733283286778,
       "homeTeam": "Czarni Słupsk",
       "awayTeam": "Trefl Sopot",
       "time": "26.12.2026 14:00",
@@ -267,10 +268,9 @@
       "country": "",
       "sport": "basketball",
       "matchUrl": "https://www.livesport.com/pl/mecz/koszykowka/energa-czarni-ziCPVUZB/trefl-sopot-rHiLc4WE/?mid=6kUt43el",
-      "qualifies": false,
+      "qualifies": true,
       "channelQualifies": false,
       "channelSkipReasons": [
-        "base_qualification_failed",
         "match_already_started"
       ],
       "channelSkipWarnings": [
@@ -281,37 +281,37 @@
         "draw": 0,
         "away": 5,
         "total": 5,
-        "winRate": 0
+        "winRate": 100
       },
       "homeForm": [
         "L",
         "L",
         "L",
-        "W",
-        "L"
+        "L",
+        "W"
       ],
       "awayForm": [
         "W",
-        "L",
         "W",
         "L",
+        "W",
         "L"
       ],
       "homeFormHome": [
         "L",
-        "W",
         "L",
+        "W",
         "L",
         "L"
       ],
       "awayFormAway": [
         "W",
-        "L",
+        "W",
         "L",
         "L",
         "L"
       ],
-      "formAdvantage": false,
+      "formAdvantage": true,
       "earlySeason": false,
       "seasonFormConflict": false,
       "form": {
@@ -319,26 +319,26 @@
           "L",
           "L",
           "L",
-          "W",
-          "L"
+          "L",
+          "W"
         ],
         "away": [
           "W",
-          "L",
           "W",
           "L",
+          "W",
           "L"
         ],
         "homeAtHome": [
           "L",
-          "W",
           "L",
+          "W",
           "L",
           "L"
         ],
         "awayAtAway": [
           "W",
-          "L",
+          "W",
           "L",
           "L",
           "L"
@@ -347,26 +347,26 @@
           "L",
           "L",
           "L",
-          "W",
-          "L"
+          "L",
+          "W"
         ],
         "awayClean": [
           "W",
-          "L",
           "W",
           "L",
+          "W",
           "L"
         ],
         "homeAtHomeClean": [
           "L",
-          "W",
           "L",
+          "W",
           "L",
           "L"
         ],
         "awayAtAwayClean": [
           "W",
-          "L",
+          "W",
           "L",
           "L",
           "L"
@@ -385,23 +385,25 @@
           "L",
           "L",
           "L",
-          "W",
-          "L"
+          "L",
+          "W"
         ],
         "awaySeason": [
           "W",
-          "L",
           "W",
           "L",
+          "W",
           "L"
         ],
         "homeAtHomeSeason": [
+          "L",
           "L",
           "W",
           "L",
           "L"
         ],
         "awayAtAwaySeason": [
+          "W",
           "W",
           "L",
           "L",
@@ -413,24 +415,88 @@
       },
       "category": null,
       "nationalFriendly": false,
-      "odds": null,
-      "forebet": null,
-      "sofascore": null,
-      "sofascoreFound": null,
+      "odds": {
+        "home": 2.85,
+        "draw": null,
+        "away": 1.5,
+        "bookmaker": "Pinnacle"
+      },
+      "forebet": {
+        "prediction": "2",
+        "probability": 60.0,
+        "exactScore": "85-84",
+        "overUnder": "Over 160.5",
+        "btts": null,
+        "homeProb": 40,
+        "drawProb": null,
+        "awayProb": 60
+      },
+      "sofascore": {
+        "home": 21,
+        "draw": null,
+        "away": 79,
+        "votes": 437
+      },
+      "sofascoreFound": true,
       "sofascoreSkipReason": null,
-      "focusTeam": "home",
-      "scoring": null,
+      "focusTeam": "away",
+      "scoring": {
+        "pick": "2",
+        "prob": 67.5,
+        "ev": 0.013,
+        "edge": 0.9,
+        "kelly": 0.7,
+        "confidence": 57.0,
+        "dataQuality": 0.82
+      },
       "tennis": null,
       "baseball": null,
-      "confidence": 0,
-      "value_bet": false,
-      "dataQuality": null,
-      "availability": null,
-      "explanation": null,
-      "predictionGrade": null
+      "confidence": 88,
+      "value_bet": true,
+      "dataQuality": {
+        "sources_available": 4,
+        "quality_score": 1.0,
+        "h2h_available": true,
+        "h2h_neutral": false,
+        "forebet_available": true,
+        "sofascore_available": true,
+        "gemini_available": true,
+        "odds_available": true,
+        "form_available": true,
+        "h2h_count": 5,
+        "consensus_strength": "strong",
+        "market_model_gap": 0.833,
+        "skip_reason": null
+      },
+      "availability": {
+        "home_days_since_last": null,
+        "away_days_since_last": null,
+        "home_matches_last_7d": 5,
+        "away_matches_last_7d": 5,
+        "home_retirement_flag": false,
+        "away_retirement_flag": false,
+        "schedule_density_home": "normal",
+        "schedule_density_away": "normal",
+        "fatigue_risk": "high",
+        "availability_impact": 0.0
+      },
+      "explanation": {
+        "primary_factors": [
+          "Source consensus: strong (3/4)",
+          "Form advantage confirmed"
+        ],
+        "risk_factors": [
+          "Fatigue risk: high"
+        ],
+        "data_quality_note": "4/4 sources available (quality: 100%)",
+        "availability_note": "",
+        "expected_edge": 0.9,
+        "consensus_note": "strong (3 sources agree)"
+      },
+      "predictionGrade": "A"
     },
     {
-      "id": 8556931012009855112,
+      "id": -14537205452830547,
       "homeTeam": "Twarde Pierniki Toruń",
       "awayTeam": "Anwil Włocławek",
       "time": "26.12.2026 16:30",
@@ -440,9 +506,8 @@
       "sport": "basketball",
       "matchUrl": "https://www.livesport.com/pl/mecz/koszykowka/anwil-wloclawek-2k0rXWkg/polski-cukier-torun-v3KjOOa7/?mid=xhV3Bo3E",
       "qualifies": true,
-      "channelQualifies": true,
+      "channelQualifies": false,
       "channelSkipReasons": [
-        "base_qualification_failed",
         "match_already_started"
       ],
       "channelSkipWarnings": [
@@ -453,7 +518,7 @@
         "draw": 0,
         "away": 3,
         "total": 5,
-        "winRate": 40
+        "winRate": 60
       },
       "homeForm": [
         "L",
@@ -607,14 +672,14 @@
         "awayProb": 47
       },
       "sofascore": {
-        "home": 33,
+        "home": 34,
         "draw": null,
-        "away": 67,
-        "votes": 511
+        "away": 66,
+        "votes": 582
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
-      "focusTeam": "home",
+      "focusTeam": "away",
       "scoring": {
         "pick": "2",
         "prob": 41.8,
@@ -626,7 +691,7 @@
       },
       "tennis": null,
       "baseball": null,
-      "confidence": 0,
+      "confidence": 65,
       "value_bet": true,
       "dataQuality": {
         "sources_available": 4,
@@ -671,7 +736,7 @@
       "predictionGrade": "C"
     },
     {
-      "id": 3583815236599797273,
+      "id": 7350926663963889109,
       "homeTeam": "Śląsk Wrocław",
       "awayTeam": "Legia Warszawa",
       "time": "26.12.2026 19:00",
@@ -683,7 +748,8 @@
       "qualifies": true,
       "channelQualifies": true,
       "channelSkipReasons": [
-        "base_qualification_failed"
+        "base_qualification_failed",
+        "match_already_started"
       ],
       "channelSkipWarnings": [
         "fan_vote_missing"
@@ -693,7 +759,7 @@
         "draw": 0,
         "away": 1,
         "total": 5,
-        "winRate": 80
+        "winRate": 20
       },
       "homeForm": [
         "L",
@@ -862,7 +928,7 @@
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
-      "focusTeam": "home",
+      "focusTeam": "away",
       "scoring": {
         "pick": "2",
         "prob": 38.2,
@@ -874,7 +940,7 @@
       },
       "tennis": null,
       "baseball": null,
-      "confidence": 62,
+      "confidence": 0,
       "value_bet": false,
       "dataQuality": {
         "sources_available": 4,
@@ -918,7 +984,7 @@
       "predictionGrade": "C"
     },
     {
-      "id": -3907240740844069777,
+      "id": -1750086391534486721,
       "homeTeam": "Minnesota Timberwolves",
       "awayTeam": "Oklahoma City Thunder",
       "time": "26.12.2026 01:00",
@@ -930,6 +996,7 @@
       "qualifies": true,
       "channelQualifies": false,
       "channelSkipReasons": [
+        "base_qualification_failed",
         "match_already_started"
       ],
       "channelSkipWarnings": [
@@ -940,7 +1007,7 @@
         "draw": 0,
         "away": 2,
         "total": 5,
-        "winRate": 60
+        "winRate": 40
       },
       "homeForm": [
         "L",
@@ -1098,7 +1165,7 @@
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
-      "focusTeam": "home",
+      "focusTeam": "away",
       "scoring": {
         "pick": "2",
         "prob": 38.6,
@@ -1110,7 +1177,7 @@
       },
       "tennis": null,
       "baseball": null,
-      "confidence": 65,
+      "confidence": 0,
       "value_bet": false,
       "dataQuality": {
         "sources_available": 4,
@@ -1154,7 +1221,7 @@
       "predictionGrade": "C"
     },
     {
-      "id": -5979826525155431177,
+      "id": -8742284919286108292,
       "homeTeam": "Golden State Warriors",
       "awayTeam": "Denver Nuggets",
       "time": "26.12.2026 03:30",
@@ -1166,6 +1233,7 @@
       "qualifies": true,
       "channelQualifies": false,
       "channelSkipReasons": [
+        "base_qualification_failed",
         "match_already_started"
       ],
       "channelSkipWarnings": [
@@ -1176,7 +1244,7 @@
         "draw": 0,
         "away": 2,
         "total": 5,
-        "winRate": 60
+        "winRate": 40
       },
       "homeForm": [
         "L",
@@ -1334,7 +1402,7 @@
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
-      "focusTeam": "home",
+      "focusTeam": "away",
       "scoring": {
         "pick": "2",
         "prob": 58.8,
@@ -1346,7 +1414,7 @@
       },
       "tennis": null,
       "baseball": null,
-      "confidence": 72,
+      "confidence": 0,
       "value_bet": false,
       "dataQuality": {
         "sources_available": 4,
@@ -1389,7 +1457,7 @@
       "predictionGrade": "B"
     },
     {
-      "id": 7229701036602865340,
+      "id": 3507987171695935905,
       "homeTeam": "Washington Wizards",
       "awayTeam": "Portland Trail Blazers",
       "time": "26.12.2026 18:00",
@@ -1412,7 +1480,7 @@
         "draw": 0,
         "away": 4,
         "total": 5,
-        "winRate": 20
+        "winRate": 80
       },
       "homeForm": [
         "L",
@@ -1551,7 +1619,7 @@
       "sofascore": null,
       "sofascoreFound": null,
       "sofascoreSkipReason": null,
-      "focusTeam": "home",
+      "focusTeam": "away",
       "scoring": null,
       "tennis": null,
       "baseball": null,
@@ -1563,7 +1631,7 @@
       "predictionGrade": null
     },
     {
-      "id": 867284150688404428,
+      "id": 3696627216460916304,
       "homeTeam": "Atlanta Hawks",
       "awayTeam": "Charlotte Hornets",
       "time": "26.12.2026 20:30",
@@ -1585,7 +1653,7 @@
         "draw": 0,
         "away": 3,
         "total": 5,
-        "winRate": 40
+        "winRate": 60
       },
       "homeForm": [
         "W",
@@ -1724,7 +1792,7 @@
       "sofascore": null,
       "sofascoreFound": null,
       "sofascoreSkipReason": null,
-      "focusTeam": "home",
+      "focusTeam": "away",
       "scoring": null,
       "tennis": null,
       "baseball": null,
@@ -1736,7 +1804,7 @@
       "predictionGrade": null
     },
     {
-      "id": 2071418004543544037,
+      "id": -6975855425943124293,
       "homeTeam": "Utah Jazz",
       "awayTeam": "Indiana Pacers",
       "time": "26.12.2026 22:00",
@@ -1758,7 +1826,7 @@
         "draw": 0,
         "away": 2,
         "total": 5,
-        "winRate": 60
+        "winRate": 40
       },
       "homeForm": [
         "W",
@@ -1916,7 +1984,7 @@
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
-      "focusTeam": "home",
+      "focusTeam": "away",
       "scoring": {
         "pick": "1",
         "prob": 44.2,
@@ -1928,7 +1996,7 @@
       },
       "tennis": null,
       "baseball": null,
-      "confidence": 65,
+      "confidence": 0,
       "value_bet": false,
       "dataQuality": {
         "sources_available": 4,
@@ -1971,7 +2039,7 @@
       "predictionGrade": "D"
     },
     {
-      "id": 7964533071784467205,
+      "id": -3263468816878976896,
       "homeTeam": "Brooklyn Nets",
       "awayTeam": "New Orleans Pelicans",
       "time": "26.12.2026 23:00",
@@ -1993,7 +2061,7 @@
         "draw": 0,
         "away": 1,
         "total": 5,
-        "winRate": 80
+        "winRate": 20
       },
       "homeForm": [
         "L",
@@ -2151,7 +2219,7 @@
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
-      "focusTeam": "home",
+      "focusTeam": "away",
       "scoring": {
         "pick": "1",
         "prob": 59.2,
@@ -2163,7 +2231,7 @@
       },
       "tennis": null,
       "baseball": null,
-      "confidence": 72,
+      "confidence": 0,
       "value_bet": true,
       "dataQuality": {
         "sources_available": 4,
@@ -2207,7 +2275,7 @@
       "predictionGrade": "B"
     },
     {
-      "id": -3342516720079414780,
+      "id": -6788649695848763819,
       "homeTeam": "Virtus Bologna",
       "awayTeam": "Tortona",
       "time": "26.12.2026 19:00",
@@ -2219,7 +2287,8 @@
       "qualifies": true,
       "channelQualifies": false,
       "channelSkipReasons": [
-        "odds_below_threshold"
+        "base_qualification_failed",
+        "match_already_started"
       ],
       "channelSkipWarnings": [
         "fan_vote_missing"
@@ -2229,7 +2298,7 @@
         "draw": 0,
         "away": 1,
         "total": 5,
-        "winRate": 80
+        "winRate": 20
       },
       "homeForm": [
         "W",
@@ -2401,7 +2470,7 @@
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
-      "focusTeam": "home",
+      "focusTeam": "away",
       "scoring": {
         "pick": "1",
         "prob": 85.9,
@@ -2413,7 +2482,7 @@
       },
       "tennis": null,
       "baseball": null,
-      "confidence": 90,
+      "confidence": 0,
       "value_bet": false,
       "dataQuality": {
         "sources_available": 4,
@@ -2459,7 +2528,7 @@
       "predictionGrade": "B"
     },
     {
-      "id": 7587322680992891147,
+      "id": -1508514898015568646,
       "homeTeam": "Verona",
       "awayTeam": "Venezia",
       "time": "26.12.2026 19:30",
@@ -2481,7 +2550,7 @@
         "draw": 0,
         "away": 3,
         "total": 4,
-        "winRate": 25
+        "winRate": 75
       },
       "homeForm": [
         "L",
@@ -2625,7 +2694,7 @@
       "sofascore": null,
       "sofascoreFound": null,
       "sofascoreSkipReason": null,
-      "focusTeam": "home",
+      "focusTeam": "away",
       "scoring": null,
       "tennis": null,
       "baseball": null,
@@ -2637,7 +2706,7 @@
       "predictionGrade": null
     },
     {
-      "id": 5924433493829573922,
+      "id": -2143966736871944326,
       "homeTeam": "Al Fateh",
       "awayTeam": "Al Ittihad",
       "time": "26.12.2026 13:00",
@@ -2646,10 +2715,9 @@
       "country": "",
       "sport": "basketball",
       "matchUrl": "https://www.livesport.com/pl/mecz/koszykowka/al-fateh-Ee5NNdPP/al-ittihad-xh4frU3m/?mid=GrWychyq",
-      "qualifies": false,
+      "qualifies": true,
       "channelQualifies": false,
       "channelSkipReasons": [
-        "base_qualification_failed",
         "match_already_started"
       ],
       "channelSkipWarnings": [
@@ -2660,7 +2728,7 @@
         "draw": 0,
         "away": 5,
         "total": 5,
-        "winRate": 0
+        "winRate": 100
       },
       "homeForm": [
         "L",
@@ -2690,8 +2758,8 @@
         "W",
         "D"
       ],
-      "formAdvantage": false,
-      "earlySeason": false,
+      "formAdvantage": true,
+      "earlySeason": true,
       "seasonFormConflict": false,
       "form": {
         "home": [
@@ -2804,7 +2872,7 @@
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
-      "focusTeam": "home",
+      "focusTeam": "away",
       "scoring": {
         "pick": "2",
         "prob": 84.4,
@@ -2816,7 +2884,7 @@
       },
       "tennis": null,
       "baseball": null,
-      "confidence": 0,
+      "confidence": 88,
       "value_bet": false,
       "dataQuality": {
         "sources_available": 4,
@@ -2862,7 +2930,7 @@
       "predictionGrade": "C"
     },
     {
-      "id": 2749466272771428535,
+      "id": 4905278777285517628,
       "homeTeam": "Ohod",
       "awayTeam": "Al Qadsiah",
       "time": "26.12.2026 13:00",
@@ -2885,7 +2953,7 @@
         "draw": 0,
         "away": 0,
         "total": 5,
-        "winRate": 20
+        "winRate": 0
       },
       "homeForm": [],
       "awayForm": [],
@@ -2924,7 +2992,7 @@
       "sofascore": null,
       "sofascoreFound": null,
       "sofascoreSkipReason": null,
-      "focusTeam": "home",
+      "focusTeam": "away",
       "scoring": null,
       "tennis": null,
       "baseball": null,
@@ -2936,7 +3004,7 @@
       "predictionGrade": null
     },
     {
-      "id": -5677480091459326102,
+      "id": -4662116514713012434,
       "homeTeam": "Al Ula",
       "awayTeam": "Al Salam",
       "time": "26.12.2026 15:00",
@@ -2948,6 +3016,7 @@
       "qualifies": true,
       "channelQualifies": false,
       "channelSkipReasons": [
+        "base_qualification_failed",
         "match_already_started"
       ],
       "channelSkipWarnings": [
@@ -2958,7 +3027,7 @@
         "draw": 0,
         "away": 0,
         "total": 4,
-        "winRate": 100
+        "winRate": 0
       },
       "homeForm": [
         "W",
@@ -3105,7 +3174,7 @@
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
-      "focusTeam": "home",
+      "focusTeam": "away",
       "scoring": {
         "pick": "1",
         "prob": 98.0,
@@ -3117,7 +3186,7 @@
       },
       "tennis": null,
       "baseball": null,
-      "confidence": 92,
+      "confidence": 0,
       "value_bet": false,
       "dataQuality": {
         "sources_available": 4,
@@ -3163,7 +3232,7 @@
       "predictionGrade": "B"
     },
     {
-      "id": 7371439664647972807,
+      "id": -8211025374091975127,
       "homeTeam": "Mudhar",
       "awayTeam": "Al Farooq",
       "time": "26.12.2026 15:00",
@@ -3186,7 +3255,7 @@
         "draw": 0,
         "away": 0,
         "total": 5,
-        "winRate": 20
+        "winRate": 0
       },
       "homeForm": [],
       "awayForm": [],
@@ -3225,7 +3294,7 @@
       "sofascore": null,
       "sofascoreFound": null,
       "sofascoreSkipReason": null,
-      "focusTeam": "home",
+      "focusTeam": "away",
       "scoring": null,
       "tennis": null,
       "baseball": null,
@@ -3237,7 +3306,7 @@
       "predictionGrade": null
     },
     {
-      "id": -2983285244966429158,
+      "id": 8127265437758215028,
       "homeTeam": "Al Taraji",
       "awayTeam": "Al Khowildiah",
       "time": "26.12.2026 17:00",
@@ -3299,7 +3368,7 @@
       "sofascore": null,
       "sofascoreFound": null,
       "sofascoreSkipReason": null,
-      "focusTeam": "home",
+      "focusTeam": "away",
       "scoring": null,
       "tennis": null,
       "baseball": null,
@@ -3311,7 +3380,7 @@
       "predictionGrade": null
     },
     {
-      "id": 8838330163441615223,
+      "id": 7870718097230928599,
       "homeTeam": "Tasmania JackJumpers",
       "awayTeam": "South East Melbourne",
       "time": "26.12.2026 08:30",
@@ -3323,6 +3392,7 @@
       "qualifies": true,
       "channelQualifies": false,
       "channelSkipReasons": [
+        "base_qualification_failed",
         "match_already_started"
       ],
       "channelSkipWarnings": [
@@ -3333,7 +3403,7 @@
         "draw": 0,
         "away": 2,
         "total": 5,
-        "winRate": 60
+        "winRate": 40
       },
       "homeForm": [
         "L",
@@ -3491,7 +3561,7 @@
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
-      "focusTeam": "home",
+      "focusTeam": "away",
       "scoring": {
         "pick": "1",
         "prob": 53.0,
@@ -3503,7 +3573,7 @@
       },
       "tennis": null,
       "baseball": null,
-      "confidence": 62,
+      "confidence": 0,
       "value_bet": false,
       "dataQuality": {
         "sources_available": 4,
@@ -3547,7 +3617,7 @@
       "predictionGrade": "C"
     },
     {
-      "id": 7687152528420009226,
+      "id": -3121623310476841942,
       "homeTeam": "Kapfenberg",
       "awayTeam": "BBC Nord",
       "time": "26.12.2026 16:30",
@@ -3559,7 +3629,7 @@
       "qualifies": true,
       "channelQualifies": false,
       "channelSkipReasons": [
-        "odds_below_threshold",
+        "base_qualification_failed",
         "match_already_started"
       ],
       "channelSkipWarnings": [
@@ -3570,7 +3640,7 @@
         "draw": 0,
         "away": 1,
         "total": 5,
-        "winRate": 80
+        "winRate": 20
       },
       "homeForm": [
         "W",
@@ -3744,7 +3814,7 @@
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
-      "focusTeam": "home",
+      "focusTeam": "away",
       "scoring": {
         "pick": "1",
         "prob": 74.2,
@@ -3756,7 +3826,7 @@
       },
       "tennis": null,
       "baseball": null,
-      "confidence": 78,
+      "confidence": 0,
       "value_bet": false,
       "dataQuality": {
         "sources_available": 4,
@@ -3801,7 +3871,7 @@
       "predictionGrade": "B"
     },
     {
-      "id": -2189263319072589436,
+      "id": 7962306135340939029,
       "homeTeam": "Wels",
       "awayTeam": "Swans Gmunden",
       "time": "26.12.2026 16:30",
@@ -3813,6 +3883,7 @@
       "qualifies": true,
       "channelQualifies": false,
       "channelSkipReasons": [
+        "base_qualification_failed",
         "match_already_started"
       ],
       "channelSkipWarnings": [
@@ -3823,7 +3894,7 @@
         "draw": 0,
         "away": 2,
         "total": 5,
-        "winRate": 60
+        "winRate": 40
       },
       "homeForm": [
         "L",
@@ -3991,7 +4062,7 @@
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
-      "focusTeam": "home",
+      "focusTeam": "away",
       "scoring": {
         "pick": "1",
         "prob": 66.9,
@@ -4003,7 +4074,7 @@
       },
       "tennis": null,
       "baseball": null,
-      "confidence": 82,
+      "confidence": 0,
       "value_bet": true,
       "dataQuality": {
         "sources_available": 4,
@@ -4048,7 +4119,7 @@
       "predictionGrade": "A"
     },
     {
-      "id": -3815344658140982835,
+      "id": -5838039321035141993,
       "homeTeam": "Traiskirchen",
       "awayTeam": "UBSC Graz",
       "time": "26.12.2026 17:00",
@@ -4060,7 +4131,7 @@
       "qualifies": true,
       "channelQualifies": false,
       "channelSkipReasons": [
-        "odds_below_threshold",
+        "base_qualification_failed",
         "match_already_started"
       ],
       "channelSkipWarnings": [
@@ -4071,7 +4142,7 @@
         "draw": 0,
         "away": 1,
         "total": 5,
-        "winRate": 80
+        "winRate": 20
       },
       "homeForm": [
         "W",
@@ -4238,7 +4309,7 @@
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
-      "focusTeam": "home",
+      "focusTeam": "away",
       "scoring": {
         "pick": "1",
         "prob": 95.0,
@@ -4250,7 +4321,7 @@
       },
       "tennis": null,
       "baseball": null,
-      "confidence": 95,
+      "confidence": 0,
       "value_bet": false,
       "dataQuality": {
         "sources_available": 4,
@@ -4296,7 +4367,7 @@
       "predictionGrade": "B"
     },
     {
-      "id": -7376106603658926856,
+      "id": 2329334226278447683,
       "homeTeam": "St. Polten",
       "awayTeam": "Klosterneuburg",
       "time": "26.12.2026 17:30",
@@ -4306,9 +4377,8 @@
       "sport": "basketball",
       "matchUrl": "https://www.livesport.com/pl/mecz/koszykowka/klosterneuburg-Q5WZCnqL/st-polten-nFXVDSTE/?mid=nFpL07eD",
       "qualifies": true,
-      "channelQualifies": true,
+      "channelQualifies": false,
       "channelSkipReasons": [
-        "base_qualification_failed",
         "match_already_started"
       ],
       "channelSkipWarnings": [
@@ -4319,7 +4389,7 @@
         "draw": 0,
         "away": 5,
         "total": 5,
-        "winRate": 0
+        "winRate": 100
       },
       "homeForm": [
         "L",
@@ -4463,9 +4533,9 @@
       "category": null,
       "nationalFriendly": false,
       "odds": {
-        "home": 1.8,
+        "home": 2.05,
         "draw": null,
-        "away": 2.1,
+        "away": 1.83,
         "bookmaker": "Pinnacle"
       },
       "forebet": {
@@ -4479,26 +4549,26 @@
         "awayProb": 48
       },
       "sofascore": {
-        "home": 32,
+        "home": 30,
         "draw": null,
-        "away": 68,
-        "votes": 267
+        "away": 70,
+        "votes": 351
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
-      "focusTeam": "home",
+      "focusTeam": "away",
       "scoring": {
         "pick": "2",
-        "prob": 48.0,
-        "ev": 0.008,
-        "edge": 0.4,
-        "kelly": 0.2,
+        "prob": 54.7,
+        "ev": 0.002,
+        "edge": 0.1,
+        "kelly": 0.1,
         "confidence": 43.0,
         "dataQuality": 0.82
       },
       "tennis": null,
       "baseball": null,
-      "confidence": 0,
+      "confidence": 70,
       "value_bet": true,
       "dataQuality": {
         "sources_available": 4,
@@ -4512,7 +4582,7 @@
         "form_available": true,
         "h2h_count": 5,
         "consensus_strength": "weak",
-        "market_model_gap": 0.381,
+        "market_model_gap": 0.055,
         "skip_reason": null
       },
       "availability": {
@@ -4537,13 +4607,13 @@
         ],
         "data_quality_note": "4/4 sources available (quality: 100%)",
         "availability_note": "",
-        "expected_edge": 0.4,
+        "expected_edge": 0.1,
         "consensus_note": "weak (1 sources agree)"
       },
       "predictionGrade": "C"
     },
     {
-      "id": 1765133950783013078,
+      "id": 6442938467566621776,
       "homeTeam": "Hong Kong Eastern",
       "awayTeam": "Taoyuan Pauian Pilots",
       "time": "26.12.2026 08:10",
@@ -4605,7 +4675,7 @@
       "sofascore": null,
       "sofascoreFound": null,
       "sofascoreSkipReason": null,
-      "focusTeam": "home",
+      "focusTeam": "away",
       "scoring": null,
       "tennis": null,
       "baseball": null,
@@ -4617,7 +4687,7 @@
       "predictionGrade": null
     },
     {
-      "id": 7731374577557854180,
+      "id": -3324151714240905752,
       "homeTeam": "Al Najma",
       "awayTeam": "ISSA Town",
       "time": "26.12.2026 15:00",
@@ -4626,9 +4696,10 @@
       "country": "",
       "sport": "basketball",
       "matchUrl": "https://www.livesport.com/pl/mecz/koszykowka/al-najma-A7hXoryd/issa-town-WO3c3ga0/?mid=AcNXskG5",
-      "qualifies": true,
+      "qualifies": false,
       "channelQualifies": false,
       "channelSkipReasons": [
+        "base_qualification_failed",
         "match_already_started"
       ],
       "channelSkipWarnings": [
@@ -4639,7 +4710,7 @@
         "draw": 0,
         "away": 0,
         "total": 5,
-        "winRate": 100
+        "winRate": 0
       },
       "homeForm": [
         "W",
@@ -4669,8 +4740,8 @@
         "L",
         "L"
       ],
-      "formAdvantage": true,
-      "earlySeason": true,
+      "formAdvantage": false,
+      "earlySeason": false,
       "seasonFormConflict": false,
       "form": {
         "home": [
@@ -4779,7 +4850,7 @@
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
-      "focusTeam": "home",
+      "focusTeam": "away",
       "scoring": {
         "pick": "1",
         "prob": 99.0,
@@ -4791,7 +4862,7 @@
       },
       "tennis": null,
       "baseball": null,
-      "confidence": 95,
+      "confidence": 0,
       "value_bet": false,
       "dataQuality": {
         "sources_available": 4,
@@ -4837,7 +4908,7 @@
       "predictionGrade": "B"
     },
     {
-      "id": -4285421820304074159,
+      "id": -2261542977482877913,
       "homeTeam": "Al Manama",
       "awayTeam": "Nuwaidrad",
       "time": "26.12.2026 17:00",
@@ -4849,6 +4920,7 @@
       "qualifies": true,
       "channelQualifies": false,
       "channelSkipReasons": [
+        "base_qualification_failed",
         "match_already_started"
       ],
       "channelSkipWarnings": [
@@ -4859,7 +4931,7 @@
         "draw": 0,
         "away": 0,
         "total": 5,
-        "winRate": 100
+        "winRate": 0
       },
       "homeForm": [
         "W",
@@ -5000,7 +5072,7 @@
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
-      "focusTeam": "home",
+      "focusTeam": "away",
       "scoring": {
         "pick": "1",
         "prob": 69.7,
@@ -5012,7 +5084,7 @@
       },
       "tennis": null,
       "baseball": null,
-      "confidence": 78,
+      "confidence": 0,
       "value_bet": false,
       "dataQuality": {
         "sources_available": 4,
@@ -5056,7 +5128,7 @@
       "predictionGrade": "B"
     },
     {
-      "id": -6604099502408746860,
+      "id": -6148447987371108530,
       "homeTeam": "Mrkonjic Grad",
       "awayTeam": "Borac Banja Luka",
       "time": "26.12.2026 17:00",
@@ -5079,7 +5151,7 @@
         "draw": 0,
         "away": 4,
         "total": 5,
-        "winRate": 20
+        "winRate": 80
       },
       "homeForm": [
         "L",
@@ -5221,7 +5293,7 @@
       "sofascore": null,
       "sofascoreFound": null,
       "sofascoreSkipReason": null,
-      "focusTeam": "home",
+      "focusTeam": "away",
       "scoring": null,
       "tennis": null,
       "baseball": null,
@@ -5233,7 +5305,7 @@
       "predictionGrade": null
     },
     {
-      "id": 4527161980009135091,
+      "id": 8636453148475253410,
       "homeTeam": "Slavija",
       "awayTeam": "Igman",
       "time": "26.12.2026 17:00",
@@ -5256,7 +5328,7 @@
         "draw": 0,
         "away": 0,
         "total": 5,
-        "winRate": 40
+        "winRate": 0
       },
       "homeForm": [],
       "awayForm": [],
@@ -5295,7 +5367,7 @@
       "sofascore": null,
       "sofascoreFound": null,
       "sofascoreSkipReason": null,
-      "focusTeam": "home",
+      "focusTeam": "away",
       "scoring": null,
       "tennis": null,
       "baseball": null,
@@ -5307,7 +5379,7 @@
       "predictionGrade": null
     },
     {
-      "id": 4784409465097286808,
+      "id": 6238923394083659975,
       "homeTeam": "Beijing",
       "awayTeam": "Guangdong",
       "time": "26.12.2026 11:35",
@@ -5319,7 +5391,7 @@
       "qualifies": true,
       "channelQualifies": false,
       "channelSkipReasons": [
-        "odds_below_threshold",
+        "base_qualification_failed",
         "match_already_started"
       ],
       "channelSkipWarnings": [
@@ -5330,7 +5402,7 @@
         "draw": 0,
         "away": 1,
         "total": 5,
-        "winRate": 80
+        "winRate": 20
       },
       "homeForm": [
         "W",
@@ -5488,7 +5560,7 @@
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
-      "focusTeam": "home",
+      "focusTeam": "away",
       "scoring": {
         "pick": "1",
         "prob": 88.4,
@@ -5500,7 +5572,7 @@
       },
       "tennis": null,
       "baseball": null,
-      "confidence": 92,
+      "confidence": 0,
       "value_bet": false,
       "dataQuality": {
         "sources_available": 4,
@@ -5546,7 +5618,7 @@
       "predictionGrade": "B"
     },
     {
-      "id": 211997213448280250,
+      "id": 4622222562488601597,
       "homeTeam": "Jilin",
       "awayTeam": "Beijing Royal Fighters",
       "time": "26.12.2026 11:35",
@@ -5569,32 +5641,32 @@
         "draw": 0,
         "away": 4,
         "total": 5,
-        "winRate": 20
+        "winRate": 80
       },
       "homeForm": [
-        "W",
-        "W",
         "L",
+        "W",
+        "W",
         "L",
         "L"
       ],
       "awayForm": [
+        "W",
         "L",
         "L",
+        "L",
+        "W"
+      ],
+      "homeFormHome": [
+        "L",
+        "W",
         "L",
         "W",
         "W"
       ],
-      "homeFormHome": [
-        "W",
-        "L",
-        "W",
-        "W",
-        "L"
-      ],
       "awayFormAway": [
-        "L",
         "W",
+        "L",
         "W",
         "W",
         "W"
@@ -5604,57 +5676,57 @@
       "seasonFormConflict": false,
       "form": {
         "home": [
-          "W",
-          "W",
           "L",
+          "W",
+          "W",
           "L",
           "L"
         ],
         "away": [
+          "W",
           "L",
           "L",
+          "L",
+          "W"
+        ],
+        "homeAtHome": [
+          "L",
+          "W",
           "L",
           "W",
           "W"
         ],
-        "homeAtHome": [
-          "W",
-          "L",
-          "W",
-          "W",
-          "L"
-        ],
         "awayAtAway": [
-          "L",
           "W",
+          "L",
           "W",
           "W",
           "W"
         ],
         "homeClean": [
-          "W",
-          "W",
           "L",
+          "W",
+          "W",
           "L",
           "L"
         ],
         "awayClean": [
+          "W",
           "L",
           "L",
+          "L",
+          "W"
+        ],
+        "homeAtHomeClean": [
+          "L",
+          "W",
           "L",
           "W",
           "W"
         ],
-        "homeAtHomeClean": [
-          "W",
-          "L",
-          "W",
-          "W",
-          "L"
-        ],
         "awayAtAwayClean": [
-          "L",
           "W",
+          "L",
           "W",
           "W",
           "W"
@@ -5670,29 +5742,29 @@
           "CBA (Chiny)"
         ],
         "homeSeason": [
-          "W",
-          "W",
           "L",
+          "W",
+          "W",
           "L",
           "L"
         ],
         "awaySeason": [
+          "W",
           "L",
           "L",
+          "L",
+          "W"
+        ],
+        "homeAtHomeSeason": [
+          "L",
+          "W",
           "L",
           "W",
           "W"
         ],
-        "homeAtHomeSeason": [
-          "W",
-          "L",
-          "W",
-          "W",
-          "L"
-        ],
         "awayAtAwaySeason": [
-          "L",
           "W",
+          "L",
           "W",
           "W",
           "W"
@@ -5708,7 +5780,7 @@
       "sofascore": null,
       "sofascoreFound": null,
       "sofascoreSkipReason": null,
-      "focusTeam": "home",
+      "focusTeam": "away",
       "scoring": null,
       "tennis": null,
       "baseball": null,
@@ -5720,7 +5792,7 @@
       "predictionGrade": null
     },
     {
-      "id": 3797640598225452044,
+      "id": 940108905081674131,
       "homeTeam": "Shanxi Zhongyu",
       "awayTeam": "Qingdao",
       "time": "26.12.2026 11:35",
@@ -5732,6 +5804,7 @@
       "qualifies": true,
       "channelQualifies": false,
       "channelSkipReasons": [
+        "base_qualification_failed",
         "match_already_started"
       ],
       "channelSkipWarnings": [
@@ -5742,7 +5815,7 @@
         "draw": 0,
         "away": 1,
         "total": 5,
-        "winRate": 80
+        "winRate": 20
       },
       "homeForm": [
         "W",
@@ -5900,7 +5973,7 @@
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
-      "focusTeam": "home",
+      "focusTeam": "away",
       "scoring": {
         "pick": "1",
         "prob": 69.2,
@@ -5912,7 +5985,7 @@
       },
       "tennis": null,
       "baseball": null,
-      "confidence": 72,
+      "confidence": 0,
       "value_bet": false,
       "dataQuality": {
         "sources_available": 4,
@@ -5956,7 +6029,7 @@
       "predictionGrade": "B"
     },
     {
-      "id": 7867082012875227070,
+      "id": 7094536317580868534,
       "homeTeam": "Zhejiang Golden Bulls K",
       "awayTeam": "Xiamen K",
       "time": "26.12.2026 11:30",
@@ -5968,7 +6041,7 @@
       "qualifies": true,
       "channelQualifies": false,
       "channelSkipReasons": [
-        "odds_below_threshold",
+        "base_qualification_failed",
         "match_already_started"
       ],
       "channelSkipWarnings": [
@@ -5979,7 +6052,7 @@
         "draw": 0,
         "away": 0,
         "total": 4,
-        "winRate": 100
+        "winRate": 0
       },
       "homeForm": [
         "W",
@@ -6135,7 +6208,7 @@
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
-      "focusTeam": "home",
+      "focusTeam": "away",
       "scoring": {
         "pick": "1",
         "prob": 81.4,
@@ -6147,7 +6220,7 @@
       },
       "tennis": null,
       "baseball": null,
-      "confidence": 92,
+      "confidence": 0,
       "value_bet": false,
       "dataQuality": {
         "sources_available": 4,
@@ -6193,7 +6266,7 @@
       "predictionGrade": "B"
     },
     {
-      "id": 2153739361945128261,
+      "id": -2807832092391100140,
       "homeTeam": "Lim Berane",
       "awayTeam": "Lovcen Cetinje",
       "time": "26.12.2026 16:00",
@@ -6255,7 +6328,7 @@
       "sofascore": null,
       "sofascoreFound": null,
       "sofascoreSkipReason": null,
-      "focusTeam": "home",
+      "focusTeam": "away",
       "scoring": null,
       "tennis": null,
       "baseball": null,
@@ -6267,7 +6340,7 @@
       "predictionGrade": null
     },
     {
-      "id": -2659819222928218004,
+      "id": 4114549063772976462,
       "homeTeam": "Cluj-Napoca",
       "awayTeam": "Partizan",
       "time": "26.12.2026 15:00",
@@ -6286,157 +6359,157 @@
         "fan_vote_missing"
       ],
       "h2h": {
-        "home": 0,
+        "home": 1,
         "draw": 0,
         "away": 3,
-        "total": 3,
-        "winRate": 0
+        "total": 4,
+        "winRate": 75
       },
       "homeForm": [
-        "L",
-        "W",
-        "W",
-        "L",
-        "D"
-      ],
-      "awayForm": [
-        "L",
-        "W",
-        "L",
-        "L",
-        "W"
-      ],
-      "homeFormHome": [
         "W",
         "L",
         "W",
         "W",
         "L"
       ],
-      "awayFormAway": [
+      "awayForm": [
+        "L",
         "L",
         "W",
         "L",
+        "L"
+      ],
+      "homeFormHome": [
+        "W",
+        "W",
         "L",
+        "W",
         "W"
+      ],
+      "awayFormAway": [
+        "L",
+        "L",
+        "W",
+        "L",
+        "L"
       ],
       "formAdvantage": false,
       "earlySeason": false,
       "seasonFormConflict": false,
       "form": {
         "home": [
+          "W",
           "L",
           "W",
           "W",
-          "L",
-          "D"
+          "L"
         ],
         "away": [
           "L",
+          "L",
           "W",
           "L",
-          "L",
-          "W"
+          "L"
         ],
         "homeAtHome": [
           "W",
+          "W",
           "L",
           "W",
-          "W",
-          "L"
+          "W"
         ],
         "awayAtAway": [
           "L",
+          "L",
           "W",
           "L",
-          "L",
-          "W"
+          "L"
         ],
         "homeClean": [
+          "W",
           "L",
           "W",
           "W",
-          "L",
-          "D"
+          "L"
         ],
         "awayClean": [
           "L",
+          "L",
           "W",
           "L",
-          "L",
-          "W"
+          "L"
         ],
         "homeAtHomeClean": [
           "W",
+          "W",
           "L",
           "W",
-          "W",
-          "L"
+          "W"
         ],
         "awayAtAwayClean": [
           "L",
+          "L",
           "W",
           "L",
-          "L",
-          "W"
+          "L"
         ],
         "homeCup": [
-          "L",
-          "W",
-          "W",
-          "L",
-          "D"
-        ],
-        "awayCup": [
-          "L",
-          "W",
-          "L",
-          "L",
-          "W"
-        ],
-        "homeCupCompetitions": [
-          "Eurocup (Europa)",
-          "Liga ABA (Europa)"
-        ],
-        "awayCupCompetitions": [
-          "Euroleague (Europa)",
-          "Liga ABA (Europa)"
-        ],
-        "homeCompetitions": [
-          "Eurocup (Europa)",
-          "Liga ABA (Europa)"
-        ],
-        "awayCompetitions": [
-          "Euroleague (Europa)",
-          "Liga ABA (Europa)"
-        ],
-        "homeSeason": [
-          "L",
-          "W",
-          "W",
-          "L",
-          "D"
-        ],
-        "awaySeason": [
-          "L",
-          "W",
-          "L",
-          "L",
-          "W"
-        ],
-        "homeAtHomeSeason": [
           "W",
           "L",
           "W",
           "W",
           "L"
         ],
-        "awayAtAwaySeason": [
+        "awayCup": [
+          "L",
           "L",
           "W",
           "L",
+          "L"
+        ],
+        "homeCupCompetitions": [
+          "Liga ABA (Europa)",
+          "Eurocup (Europa)"
+        ],
+        "awayCupCompetitions": [
+          "Liga ABA (Europa)",
+          "Euroleague (Europa)"
+        ],
+        "homeCompetitions": [
+          "Liga ABA (Europa)",
+          "Eurocup (Europa)"
+        ],
+        "awayCompetitions": [
+          "Liga ABA (Europa)",
+          "Euroleague (Europa)"
+        ],
+        "homeSeason": [
+          "W",
           "L",
+          "W",
+          "W",
+          "L"
+        ],
+        "awaySeason": [
+          "L",
+          "L",
+          "W",
+          "L",
+          "L"
+        ],
+        "homeAtHomeSeason": [
+          "W",
+          "W",
+          "L",
+          "W",
           "W"
+        ],
+        "awayAtAwaySeason": [
+          "L",
+          "L",
+          "W",
+          "L",
+          "L"
         ],
         "homeSeasonMatches": 5,
         "awaySeasonMatches": 5,
@@ -6449,7 +6522,7 @@
       "sofascore": null,
       "sofascoreFound": null,
       "sofascoreSkipReason": null,
-      "focusTeam": "home",
+      "focusTeam": "away",
       "scoring": null,
       "tennis": null,
       "baseball": null,
@@ -6461,7 +6534,7 @@
       "predictionGrade": null
     },
     {
-      "id": 8983248702512953765,
+      "id": -4260274894877150183,
       "homeTeam": "Buducnost",
       "awayTeam": "FMP",
       "time": "26.12.2026 17:30",
@@ -6473,7 +6546,7 @@
       "qualifies": true,
       "channelQualifies": false,
       "channelSkipReasons": [
-        "odds_below_threshold",
+        "base_qualification_failed",
         "match_already_started"
       ],
       "channelSkipWarnings": [
@@ -6484,7 +6557,7 @@
         "draw": 0,
         "away": 1,
         "total": 5,
-        "winRate": 80
+        "winRate": 20
       },
       "homeForm": [
         "W",
@@ -6653,7 +6726,7 @@
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
-      "focusTeam": "home",
+      "focusTeam": "away",
       "scoring": {
         "pick": "1",
         "prob": 89.4,
@@ -6665,7 +6738,7 @@
       },
       "tennis": null,
       "baseball": null,
-      "confidence": 92,
+      "confidence": 0,
       "value_bet": true,
       "dataQuality": {
         "sources_available": 3,
@@ -6711,7 +6784,7 @@
       "predictionGrade": "B"
     },
     {
-      "id": 3499824840292365148,
+      "id": -8651732710526234691,
       "homeTeam": "CB Liege",
       "awayTeam": "Belfius Mons",
       "time": "26.12.2026 19:30",
@@ -6723,7 +6796,7 @@
       "qualifies": true,
       "channelQualifies": false,
       "channelSkipReasons": [
-        "odds_below_threshold"
+        "base_qualification_failed"
       ],
       "channelSkipWarnings": [
         "fan_vote_missing"
@@ -6733,7 +6806,7 @@
         "draw": 0,
         "away": 0,
         "total": 5,
-        "winRate": 80
+        "winRate": 0
       },
       "homeForm": [
         "W",
@@ -6909,7 +6982,7 @@
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
-      "focusTeam": "home",
+      "focusTeam": "away",
       "scoring": {
         "pick": "1",
         "prob": 87.7,
@@ -6921,7 +6994,7 @@
       },
       "tennis": null,
       "baseball": null,
-      "confidence": 95,
+      "confidence": 0,
       "value_bet": false,
       "dataQuality": {
         "sources_available": 4,
@@ -6967,7 +7040,7 @@
       "predictionGrade": "B"
     },
     {
-      "id": 3208162640590950956,
+      "id": 4789897333997553363,
       "homeTeam": "Okapi Aalst",
       "awayTeam": "Antwerp Giants",
       "time": "26.12.2026 19:30",
@@ -6989,7 +7062,7 @@
         "draw": 0,
         "away": 4,
         "total": 5,
-        "winRate": 20
+        "winRate": 80
       },
       "homeForm": [
         "L",
@@ -7148,7 +7221,7 @@
       "sofascore": null,
       "sofascoreFound": null,
       "sofascoreSkipReason": null,
-      "focusTeam": "home",
+      "focusTeam": "away",
       "scoring": null,
       "tennis": null,
       "baseball": null,
@@ -7160,7 +7233,7 @@
       "predictionGrade": null
     },
     {
-      "id": -6491391418381743482,
+      "id": -2300152942588547957,
       "homeTeam": "Oostende",
       "awayTeam": "Den Bosch",
       "time": "26.12.2026 19:30",
@@ -7172,7 +7245,7 @@
       "qualifies": true,
       "channelQualifies": false,
       "channelSkipReasons": [
-        "odds_below_threshold"
+        "base_qualification_failed"
       ],
       "channelSkipWarnings": [
         "fan_vote_missing"
@@ -7182,7 +7255,7 @@
         "draw": 0,
         "away": 1,
         "total": 5,
-        "winRate": 80
+        "winRate": 20
       },
       "homeForm": [
         "W",
@@ -7358,7 +7431,7 @@
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
-      "focusTeam": "home",
+      "focusTeam": "away",
       "scoring": {
         "pick": "1",
         "prob": 81.3,
@@ -7370,7 +7443,7 @@
       },
       "tennis": null,
       "baseball": null,
-      "confidence": 88,
+      "confidence": 0,
       "value_bet": false,
       "dataQuality": {
         "sources_available": 4,
@@ -7415,7 +7488,7 @@
       "predictionGrade": "B"
     },
     {
-      "id": -6812894631779527142,
+      "id": -2379355340568664611,
       "homeTeam": "Rigas Zelli",
       "awayTeam": "Tartu Ulikool",
       "time": "26.12.2026 15:00",
@@ -7434,9 +7507,9 @@
         "fan_vote_missing"
       ],
       "h2h": {
-        "home": 2,
+        "home": 3,
         "draw": 0,
-        "away": 3,
+        "away": 2,
         "total": 5,
         "winRate": 40
       },
@@ -7599,7 +7672,7 @@
       "sofascore": null,
       "sofascoreFound": null,
       "sofascoreSkipReason": null,
-      "focusTeam": "home",
+      "focusTeam": "away",
       "scoring": null,
       "tennis": null,
       "baseball": null,
@@ -7611,7 +7684,7 @@
       "predictionGrade": null
     },
     {
-      "id": -185794691980618545,
+      "id": 6889633822336631672,
       "homeTeam": "Kouvot",
       "awayTeam": "Lahti Basketball",
       "time": "26.12.2026 15:00",
@@ -7630,9 +7703,9 @@
         "fan_vote_missing"
       ],
       "h2h": {
-        "home": 2,
+        "home": 3,
         "draw": 0,
-        "away": 3,
+        "away": 2,
         "total": 5,
         "winRate": 40
       },
@@ -7773,7 +7846,7 @@
       "sofascore": null,
       "sofascoreFound": null,
       "sofascoreSkipReason": null,
-      "focusTeam": "home",
+      "focusTeam": "away",
       "scoring": null,
       "tennis": null,
       "baseball": null,
@@ -7785,7 +7858,7 @@
       "predictionGrade": null
     },
     {
-      "id": 7713650947328404269,
+      "id": -887145917708620349,
       "homeTeam": "Strasbourg",
       "awayTeam": "Nancy",
       "time": "26.12.2026 16:30",
@@ -7797,6 +7870,7 @@
       "qualifies": true,
       "channelQualifies": false,
       "channelSkipReasons": [
+        "base_qualification_failed",
         "match_already_started"
       ],
       "channelSkipWarnings": [
@@ -7807,7 +7881,7 @@
         "draw": 0,
         "away": 0,
         "total": 5,
-        "winRate": 100
+        "winRate": 0
       },
       "homeForm": [
         "L",
@@ -7978,7 +8052,7 @@
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
-      "focusTeam": "home",
+      "focusTeam": "away",
       "scoring": {
         "pick": "1",
         "prob": 65.4,
@@ -7990,7 +8064,7 @@
       },
       "tennis": null,
       "baseball": null,
-      "confidence": 72,
+      "confidence": 0,
       "value_bet": false,
       "dataQuality": {
         "sources_available": 4,
@@ -8034,7 +8108,7 @@
       "predictionGrade": "B"
     },
     {
-      "id": 6305195651157058548,
+      "id": 1583687128549989462,
       "homeTeam": "Paris",
       "awayTeam": "Saint Quentin",
       "time": "26.12.2026 17:30",
@@ -8046,7 +8120,7 @@
       "qualifies": true,
       "channelQualifies": false,
       "channelSkipReasons": [
-        "odds_below_threshold",
+        "base_qualification_failed",
         "match_already_started"
       ],
       "channelSkipWarnings": [
@@ -8057,7 +8131,7 @@
         "draw": 0,
         "away": 2,
         "total": 5,
-        "winRate": 60
+        "winRate": 40
       },
       "homeForm": [
         "L",
@@ -8221,7 +8295,7 @@
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
-      "focusTeam": "home",
+      "focusTeam": "away",
       "scoring": {
         "pick": "1",
         "prob": 92.8,
@@ -8233,7 +8307,7 @@
       },
       "tennis": null,
       "baseball": null,
-      "confidence": 92,
+      "confidence": 0,
       "value_bet": false,
       "dataQuality": {
         "sources_available": 4,
@@ -8279,7 +8353,7 @@
       "predictionGrade": "B"
     },
     {
-      "id": -1909714134220271383,
+      "id": -6487096286812505665,
       "homeTeam": "Roanne",
       "awayTeam": "Chalon/Saone",
       "time": "26.12.2026 17:30",
@@ -8302,7 +8376,7 @@
         "draw": 0,
         "away": 4,
         "total": 5,
-        "winRate": 20
+        "winRate": 80
       },
       "homeForm": [
         "L",
@@ -8447,7 +8521,7 @@
       "sofascore": null,
       "sofascoreFound": null,
       "sofascoreSkipReason": null,
-      "focusTeam": "home",
+      "focusTeam": "away",
       "scoring": null,
       "tennis": null,
       "baseball": null,
@@ -8459,7 +8533,7 @@
       "predictionGrade": null
     },
     {
-      "id": -1850440334993079822,
+      "id": 8365058174861699071,
       "homeTeam": "Lyon-Villeurbanne",
       "awayTeam": "Dijon",
       "time": "26.12.2026 19:30",
@@ -8481,7 +8555,7 @@
         "draw": 0,
         "away": 2,
         "total": 5,
-        "winRate": 60
+        "winRate": 40
       },
       "homeForm": [
         "L",
@@ -8650,7 +8724,7 @@
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
-      "focusTeam": "home",
+      "focusTeam": "away",
       "scoring": {
         "pick": "2",
         "prob": 35.7,
@@ -8662,7 +8736,7 @@
       },
       "tennis": null,
       "baseball": null,
-      "confidence": 65,
+      "confidence": 0,
       "value_bet": false,
       "dataQuality": {
         "sources_available": 4,
@@ -8706,7 +8780,7 @@
       "predictionGrade": "C"
     },
     {
-      "id": 4424430711780120548,
+      "id": -2330160162360867202,
       "homeTeam": "Antibes",
       "awayTeam": "Levallois",
       "time": "26.12.2026 18:00",
@@ -8729,7 +8803,7 @@
         "draw": 0,
         "away": 0,
         "total": 5,
-        "winRate": 40
+        "winRate": 0
       },
       "homeForm": [],
       "awayForm": [],
@@ -8768,7 +8842,7 @@
       "sofascore": null,
       "sofascoreFound": null,
       "sofascoreSkipReason": null,
-      "focusTeam": "home",
+      "focusTeam": "away",
       "scoring": null,
       "tennis": null,
       "baseball": null,
@@ -8780,7 +8854,7 @@
       "predictionGrade": null
     },
     {
-      "id": 6713824812311464394,
+      "id": -8151435547455931559,
       "homeTeam": "Orbi",
       "awayTeam": "TSU",
       "time": "26.12.2026 12:00",
@@ -8803,34 +8877,34 @@
         "draw": 0,
         "away": 3,
         "total": 5,
-        "winRate": 40
+        "winRate": 60
       },
       "homeForm": [
         "W",
         "W",
-        "L",
         "W",
+        "L",
         "W"
       ],
       "awayForm": [
         "L",
         "L",
-        "D",
         "L",
+        "D",
         "L"
       ],
       "homeFormHome": [
         "W",
         "W",
         "W",
-        "L",
+        "W",
         "L"
       ],
       "awayFormAway": [
         "L",
         "L",
         "L",
-        "W",
+        "L",
         "W"
       ],
       "formAdvantage": false,
@@ -8840,57 +8914,57 @@
         "home": [
           "W",
           "W",
-          "L",
           "W",
+          "L",
           "W"
         ],
         "away": [
           "L",
           "L",
-          "D",
           "L",
+          "D",
           "L"
         ],
         "homeAtHome": [
           "W",
           "W",
           "W",
-          "L",
+          "W",
           "L"
         ],
         "awayAtAway": [
           "L",
           "L",
           "L",
-          "W",
+          "L",
           "W"
         ],
         "homeClean": [
           "W",
           "W",
-          "L",
           "W",
+          "L",
           "W"
         ],
         "awayClean": [
           "L",
           "L",
-          "D",
           "L",
+          "D",
           "L"
         ],
         "homeAtHomeClean": [
           "W",
           "W",
           "W",
-          "L",
+          "W",
           "L"
         ],
         "awayAtAwayClean": [
           "L",
           "L",
           "L",
-          "W",
+          "L",
           "W"
         ],
         "homeCup": null,
@@ -8906,23 +8980,25 @@
         "homeSeason": [
           "W",
           "W",
-          "L",
           "W",
+          "L",
           "W"
         ],
         "awaySeason": [
           "L",
           "L",
-          "D",
           "L",
+          "D",
           "L"
         ],
         "homeAtHomeSeason": [
           "W",
           "W",
+          "W",
           "W"
         ],
         "awayAtAwaySeason": [
+          "L",
           "L",
           "L"
         ],
@@ -8937,7 +9013,7 @@
       "sofascore": null,
       "sofascoreFound": null,
       "sofascoreSkipReason": null,
-      "focusTeam": "home",
+      "focusTeam": "away",
       "scoring": null,
       "tennis": null,
       "baseball": null,
@@ -8949,7 +9025,7 @@
       "predictionGrade": null
     },
     {
-      "id": -7373368843257835953,
+      "id": -7401617620876400410,
       "homeTeam": "Rustavi",
       "awayTeam": "Iverioni",
       "time": "26.12.2026 15:00",
@@ -8961,6 +9037,7 @@
       "qualifies": true,
       "channelQualifies": false,
       "channelSkipReasons": [
+        "base_qualification_failed",
         "match_already_started"
       ],
       "channelSkipWarnings": [
@@ -8971,7 +9048,7 @@
         "draw": 0,
         "away": 2,
         "total": 5,
-        "winRate": 60
+        "winRate": 40
       },
       "homeForm": [
         "W",
@@ -9126,7 +9203,7 @@
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
-      "focusTeam": "home",
+      "focusTeam": "away",
       "scoring": {
         "pick": "1",
         "prob": 67.1,
@@ -9138,7 +9215,7 @@
       },
       "tennis": null,
       "baseball": null,
-      "confidence": 72,
+      "confidence": 0,
       "value_bet": false,
       "dataQuality": {
         "sources_available": 4,
@@ -9182,7 +9259,7 @@
       "predictionGrade": "B"
     },
     {
-      "id": 2811613430916744179,
+      "id": -464045182974307629,
       "homeTeam": "Gipuzkoa",
       "awayTeam": "Fibwi Palma",
       "time": "26.12.2026 18:00",
@@ -9205,7 +9282,7 @@
         "draw": 0,
         "away": 3,
         "total": 5,
-        "winRate": 40
+        "winRate": 60
       },
       "homeForm": [
         "L",
@@ -9341,7 +9418,7 @@
       "sofascore": null,
       "sofascoreFound": null,
       "sofascoreSkipReason": null,
-      "focusTeam": "home",
+      "focusTeam": "away",
       "scoring": null,
       "tennis": null,
       "baseball": null,
@@ -9353,7 +9430,7 @@
       "predictionGrade": null
     },
     {
-      "id": -2268918252492510328,
+      "id": 5019332928029725536,
       "homeTeam": "Maccabi Tel Aviv",
       "awayTeam": "Nes Ziona",
       "time": "26.12.2026 16:15",
@@ -9365,7 +9442,7 @@
       "qualifies": true,
       "channelQualifies": false,
       "channelSkipReasons": [
-        "odds_below_threshold",
+        "base_qualification_failed",
         "match_already_started"
       ],
       "channelSkipWarnings": [
@@ -9376,7 +9453,7 @@
         "draw": 0,
         "away": 0,
         "total": 5,
-        "winRate": 100
+        "winRate": 0
       },
       "homeForm": [
         "W",
@@ -9539,7 +9616,7 @@
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
-      "focusTeam": "home",
+      "focusTeam": "away",
       "scoring": {
         "pick": "1",
         "prob": 75.9,
@@ -9551,7 +9628,7 @@
       },
       "tennis": null,
       "baseball": null,
-      "confidence": 90,
+      "confidence": 0,
       "value_bet": false,
       "dataQuality": {
         "sources_available": 4,
@@ -9597,7 +9674,7 @@
       "predictionGrade": "B"
     },
     {
-      "id": 7375085681136190977,
+      "id": 534949970474789977,
       "homeTeam": "Shinshu",
       "awayTeam": "Nagasaki",
       "time": "26.12.2026 04:05",
@@ -9609,7 +9686,6 @@
       "qualifies": true,
       "channelQualifies": false,
       "channelSkipReasons": [
-        "base_qualification_failed",
         "match_already_started"
       ],
       "channelSkipWarnings": [
@@ -9620,7 +9696,7 @@
         "draw": 0,
         "away": 3,
         "total": 4,
-        "winRate": 25
+        "winRate": 75
       },
       "homeForm": [
         "L",
@@ -9779,7 +9855,7 @@
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
-      "focusTeam": "home",
+      "focusTeam": "away",
       "scoring": {
         "pick": "2",
         "prob": 70.6,
@@ -9791,7 +9867,7 @@
       },
       "tennis": null,
       "baseball": null,
-      "confidence": 0,
+      "confidence": 88,
       "value_bet": false,
       "dataQuality": {
         "sources_available": 4,
@@ -9837,7 +9913,7 @@
       "predictionGrade": "B"
     },
     {
-      "id": 812681822373774739,
+      "id": -7225368406767964173,
       "homeTeam": "Shimane",
       "awayTeam": "Saga",
       "time": "26.12.2026 04:10",
@@ -9860,7 +9936,7 @@
         "draw": 0,
         "away": 3,
         "total": 5,
-        "winRate": 40
+        "winRate": 60
       },
       "homeForm": [
         "W",
@@ -9999,7 +10075,7 @@
       "sofascore": null,
       "sofascoreFound": null,
       "sofascoreSkipReason": null,
-      "focusTeam": "home",
+      "focusTeam": "away",
       "scoring": null,
       "tennis": null,
       "baseball": null,
@@ -10011,7 +10087,7 @@
       "predictionGrade": null
     },
     {
-      "id": -1761682885235260461,
+      "id": -5855098070849815043,
       "homeTeam": "Akita",
       "awayTeam": "Toyama",
       "time": "26.12.2026 05:05",
@@ -10023,6 +10099,7 @@
       "qualifies": true,
       "channelQualifies": false,
       "channelSkipReasons": [
+        "base_qualification_failed",
         "match_already_started"
       ],
       "channelSkipWarnings": [
@@ -10033,7 +10110,7 @@
         "draw": 0,
         "away": 2,
         "total": 5,
-        "winRate": 60
+        "winRate": 40
       },
       "homeForm": [
         "W",
@@ -10191,7 +10268,7 @@
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
-      "focusTeam": "home",
+      "focusTeam": "away",
       "scoring": {
         "pick": "1",
         "prob": 33.5,
@@ -10203,7 +10280,7 @@
       },
       "tennis": null,
       "baseball": null,
-      "confidence": 82,
+      "confidence": 0,
       "value_bet": true,
       "dataQuality": {
         "sources_available": 4,
@@ -10246,7 +10323,7 @@
       "predictionGrade": "C"
     },
     {
-      "id": 4337447089801713972,
+      "id": 6510084025141054125,
       "homeTeam": "Altiri Chiba",
       "awayTeam": "Alvark",
       "time": "26.12.2026 05:05",
@@ -10258,7 +10335,7 @@
       "qualifies": true,
       "channelQualifies": false,
       "channelSkipReasons": [
-        "base_qualification_failed",
+        "odds_below_threshold",
         "match_already_started"
       ],
       "channelSkipWarnings": [
@@ -10269,7 +10346,7 @@
         "draw": 0,
         "away": 4,
         "total": 4,
-        "winRate": 0
+        "winRate": 100
       },
       "homeForm": [
         "L",
@@ -10428,7 +10505,7 @@
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
-      "focusTeam": "home",
+      "focusTeam": "away",
       "scoring": {
         "pick": "2",
         "prob": 93.1,
@@ -10440,7 +10517,7 @@
       },
       "tennis": null,
       "baseball": null,
-      "confidence": 0,
+      "confidence": 98,
       "value_bet": false,
       "dataQuality": {
         "sources_available": 4,
@@ -10486,7 +10563,7 @@
       "predictionGrade": "B"
     },
     {
-      "id": -8045892583141408330,
+      "id": 5553420596881183232,
       "homeTeam": "Diamond Dolphins",
       "awayTeam": "Osaka",
       "time": "26.12.2026 05:05",
@@ -10498,7 +10575,7 @@
       "qualifies": true,
       "channelQualifies": false,
       "channelSkipReasons": [
-        "odds_below_threshold",
+        "base_qualification_failed",
         "match_already_started"
       ],
       "channelSkipWarnings": [
@@ -10509,7 +10586,7 @@
         "draw": 0,
         "away": 0,
         "total": 5,
-        "winRate": 100
+        "winRate": 0
       },
       "homeForm": [
         "W",
@@ -10667,7 +10744,7 @@
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
-      "focusTeam": "home",
+      "focusTeam": "away",
       "scoring": {
         "pick": "1",
         "prob": 95.3,
@@ -10679,7 +10756,7 @@
       },
       "tennis": null,
       "baseball": null,
-      "confidence": 98,
+      "confidence": 0,
       "value_bet": false,
       "dataQuality": {
         "sources_available": 4,
@@ -10725,7 +10802,7 @@
       "predictionGrade": "B"
     },
     {
-      "id": 2014464378237572066,
+      "id": -872023566995918018,
       "homeTeam": "Shiga",
       "awayTeam": "Hiroshima D.",
       "time": "26.12.2026 05:05",
@@ -10748,7 +10825,7 @@
         "draw": 0,
         "away": 4,
         "total": 5,
-        "winRate": 20
+        "winRate": 80
       },
       "homeForm": [
         "W",
@@ -10887,7 +10964,7 @@
       "sofascore": null,
       "sofascoreFound": null,
       "sofascoreSkipReason": null,
-      "focusTeam": "home",
+      "focusTeam": "away",
       "scoring": null,
       "tennis": null,
       "baseball": null,
@@ -10899,7 +10976,7 @@
       "predictionGrade": null
     },
     {
-      "id": 8596120825694156956,
+      "id": -4239943103520419098,
       "homeTeam": "Yokohama",
       "awayTeam": "Sendai",
       "time": "26.12.2026 06:05",
@@ -10911,7 +10988,7 @@
       "qualifies": true,
       "channelQualifies": false,
       "channelSkipReasons": [
-        "base_qualification_failed",
+        "odds_below_threshold",
         "match_already_started"
       ],
       "channelSkipWarnings": [
@@ -10922,7 +10999,7 @@
         "draw": 0,
         "away": 3,
         "total": 5,
-        "winRate": 40
+        "winRate": 60
       },
       "homeForm": [
         "L",
@@ -11080,7 +11157,7 @@
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
-      "focusTeam": "home",
+      "focusTeam": "away",
       "scoring": {
         "pick": "2",
         "prob": 88.9,
@@ -11092,7 +11169,7 @@
       },
       "tennis": null,
       "baseball": null,
-      "confidence": 0,
+      "confidence": 92,
       "value_bet": false,
       "dataQuality": {
         "sources_available": 4,
@@ -11138,7 +11215,7 @@
       "predictionGrade": "B"
     },
     {
-      "id": 1620594155735385294,
+      "id": -3308167093256322462,
       "homeTeam": "Kyoto",
       "awayTeam": "Ryukyu",
       "time": "26.12.2026 07:05",
@@ -11161,7 +11238,7 @@
         "draw": 0,
         "away": 4,
         "total": 5,
-        "winRate": 20
+        "winRate": 80
       },
       "homeForm": [
         "W",
@@ -11301,7 +11378,7 @@
       "sofascore": null,
       "sofascoreFound": null,
       "sofascoreSkipReason": null,
-      "focusTeam": "home",
+      "focusTeam": "away",
       "scoring": null,
       "tennis": null,
       "baseball": null,
@@ -11313,7 +11390,7 @@
       "predictionGrade": null
     },
     {
-      "id": -6659188198201380743,
+      "id": 3437953718795812667,
       "homeTeam": "Brave Thunders",
       "awayTeam": "Chiba",
       "time": "26.12.2026 08:05",
@@ -11336,7 +11413,7 @@
         "draw": 0,
         "away": 4,
         "total": 5,
-        "winRate": 20
+        "winRate": 80
       },
       "homeForm": [
         "W",
@@ -11475,7 +11552,7 @@
       "sofascore": null,
       "sofascoreFound": null,
       "sofascoreSkipReason": null,
-      "focusTeam": "home",
+      "focusTeam": "away",
       "scoring": null,
       "tennis": null,
       "baseball": null,
@@ -11487,7 +11564,7 @@
       "predictionGrade": null
     },
     {
-      "id": -1662855799425807779,
+      "id": 8389835199980311649,
       "homeTeam": "SeaHorses Mikawa",
       "awayTeam": "NeoPhoenix",
       "time": "26.12.2026 08:05",
@@ -11499,6 +11576,7 @@
       "qualifies": true,
       "channelQualifies": false,
       "channelSkipReasons": [
+        "base_qualification_failed",
         "match_already_started"
       ],
       "channelSkipWarnings": [
@@ -11509,7 +11587,7 @@
         "draw": 0,
         "away": 2,
         "total": 5,
-        "winRate": 60
+        "winRate": 40
       },
       "homeForm": [
         "L",
@@ -11667,7 +11745,7 @@
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
-      "focusTeam": "home",
+      "focusTeam": "away",
       "scoring": {
         "pick": "2",
         "prob": 38.2,
@@ -11679,7 +11757,7 @@
       },
       "tennis": null,
       "baseball": null,
-      "confidence": 62,
+      "confidence": 0,
       "value_bet": false,
       "dataQuality": {
         "sources_available": 4,
@@ -11722,7 +11800,7 @@
       "predictionGrade": "C"
     },
     {
-      "id": 5289689956654875188,
+      "id": -923759782500359634,
       "homeTeam": "Tokyo Sunrockers",
       "awayTeam": "Ibaraki Robots",
       "time": "26.12.2026 08:05",
@@ -11734,6 +11812,7 @@
       "qualifies": true,
       "channelQualifies": false,
       "channelSkipReasons": [
+        "base_qualification_failed",
         "match_already_started"
       ],
       "channelSkipWarnings": [
@@ -11744,7 +11823,7 @@
         "draw": 0,
         "away": 1,
         "total": 5,
-        "winRate": 80
+        "winRate": 20
       },
       "homeForm": [
         "W",
@@ -11902,7 +11981,7 @@
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
-      "focusTeam": "home",
+      "focusTeam": "away",
       "scoring": {
         "pick": "1",
         "prob": 72.9,
@@ -11914,7 +11993,7 @@
       },
       "tennis": null,
       "baseball": null,
-      "confidence": 88,
+      "confidence": 0,
       "value_bet": true,
       "dataQuality": {
         "sources_available": 4,
@@ -11960,7 +12039,7 @@
       "predictionGrade": "A"
     },
     {
-      "id": 6594015122792243153,
+      "id": 1375148092882688841,
       "homeTeam": "Earthfriends Tokyo Z",
       "awayTeam": "Tokyo United BC",
       "time": "26.12.2026 04:05",
@@ -11972,7 +12051,7 @@
       "qualifies": true,
       "channelQualifies": false,
       "channelSkipReasons": [
-        "base_qualification_failed",
+        "odds_below_threshold",
         "match_already_started"
       ],
       "channelSkipWarnings": [
@@ -11983,7 +12062,7 @@
         "draw": 0,
         "away": 4,
         "total": 5,
-        "winRate": 20
+        "winRate": 80
       },
       "homeForm": [
         "L",
@@ -12141,7 +12220,7 @@
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
-      "focusTeam": "home",
+      "focusTeam": "away",
       "scoring": {
         "pick": "2",
         "prob": 79.8,
@@ -12153,7 +12232,7 @@
       },
       "tennis": null,
       "baseball": null,
-      "confidence": 0,
+      "confidence": 92,
       "value_bet": false,
       "dataQuality": {
         "sources_available": 4,
@@ -12199,7 +12278,7 @@
       "predictionGrade": "B"
     },
     {
-      "id": 4041330836492836669,
+      "id": -440615554999192640,
       "homeTeam": "Niigata",
       "awayTeam": "Tokyo Hachioji Trains",
       "time": "26.12.2026 04:05",
@@ -12222,7 +12301,7 @@
         "draw": 0,
         "away": 1,
         "total": 1,
-        "winRate": 0
+        "winRate": 100
       },
       "homeForm": [
         "D",
@@ -12361,7 +12440,7 @@
       "sofascore": null,
       "sofascoreFound": null,
       "sofascoreSkipReason": null,
-      "focusTeam": "home",
+      "focusTeam": "away",
       "scoring": null,
       "tennis": null,
       "baseball": null,
@@ -12373,7 +12452,7 @@
       "predictionGrade": null
     },
     {
-      "id": -1958413667914364550,
+      "id": 159070015792498434,
       "homeTeam": "Fukuoka",
       "awayTeam": "Kagoshima Rebnise",
       "time": "26.12.2026 05:05",
@@ -12396,7 +12475,7 @@
         "draw": 0,
         "away": 3,
         "total": 5,
-        "winRate": 40
+        "winRate": 60
       },
       "homeForm": [
         "L",
@@ -12535,7 +12614,7 @@
       "sofascore": null,
       "sofascoreFound": null,
       "sofascoreSkipReason": null,
-      "focusTeam": "home",
+      "focusTeam": "away",
       "scoring": null,
       "tennis": null,
       "baseball": null,
@@ -12547,7 +12626,7 @@
       "predictionGrade": null
     },
     {
-      "id": -2461237546236876208,
+      "id": 7046070135830606354,
       "homeTeam": "Kagawa Five Arrows",
       "awayTeam": "Ehime Orange Vikings",
       "time": "26.12.2026 05:05",
@@ -12559,6 +12638,7 @@
       "qualifies": true,
       "channelQualifies": false,
       "channelSkipReasons": [
+        "base_qualification_failed",
         "match_already_started"
       ],
       "channelSkipWarnings": [
@@ -12569,7 +12649,7 @@
         "draw": 0,
         "away": 0,
         "total": 3,
-        "winRate": 100
+        "winRate": 0
       },
       "homeForm": [
         "W",
@@ -12727,7 +12807,7 @@
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
-      "focusTeam": "home",
+      "focusTeam": "away",
       "scoring": {
         "pick": "1",
         "prob": 54.3,
@@ -12739,7 +12819,7 @@
       },
       "tennis": null,
       "baseball": null,
-      "confidence": 68,
+      "confidence": 0,
       "value_bet": false,
       "dataQuality": {
         "sources_available": 4,
@@ -12784,7 +12864,7 @@
       "predictionGrade": "C"
     },
     {
-      "id": 1181241710393668204,
+      "id": -50984673274285309,
       "homeTeam": "Kumamoto",
       "awayTeam": "Saitama",
       "time": "26.12.2026 05:05",
@@ -12796,6 +12876,7 @@
       "qualifies": true,
       "channelQualifies": false,
       "channelSkipReasons": [
+        "base_qualification_failed",
         "match_already_started"
       ],
       "channelSkipWarnings": [
@@ -12806,7 +12887,7 @@
         "draw": 0,
         "away": 0,
         "total": 1,
-        "winRate": 100
+        "winRate": 0
       },
       "homeForm": [
         "W",
@@ -12964,7 +13045,7 @@
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
-      "focusTeam": "home",
+      "focusTeam": "away",
       "scoring": {
         "pick": "1",
         "prob": 65.0,
@@ -12976,7 +13057,7 @@
       },
       "tennis": null,
       "baseball": null,
-      "confidence": 75,
+      "confidence": 0,
       "value_bet": false,
       "dataQuality": {
         "sources_available": 4,
@@ -13021,7 +13102,7 @@
       "predictionGrade": "B"
     },
     {
-      "id": 2830157472633711804,
+      "id": 1101950371247623771,
       "homeTeam": "Aomori",
       "awayTeam": "Gifu Swoops",
       "time": "26.12.2026 06:05",
@@ -13033,7 +13114,7 @@
       "qualifies": true,
       "channelQualifies": false,
       "channelSkipReasons": [
-        "base_qualification_failed",
+        "fan_vote_below_threshold:51/55",
         "match_already_started"
       ],
       "channelSkipWarnings": [
@@ -13044,7 +13125,7 @@
         "draw": 0,
         "away": 1,
         "total": 1,
-        "winRate": 0
+        "winRate": 100
       },
       "homeForm": [
         "L",
@@ -13202,20 +13283,20 @@
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
-      "focusTeam": "home",
+      "focusTeam": "away",
       "scoring": {
-        "pick": "1",
-        "prob": 57.8,
-        "ev": 0.068,
-        "edge": 3.7,
-        "kelly": 2.0,
-        "confidence": 51.0,
+        "pick": "2",
+        "prob": 47.6,
+        "ev": -0.024,
+        "edge": -1.2,
+        "kelly": 0.0,
+        "confidence": 26.0,
         "dataQuality": 0.82
       },
       "tennis": null,
       "baseball": null,
-      "confidence": 0,
-      "value_bet": true,
+      "confidence": 65,
+      "value_bet": false,
       "dataQuality": {
         "sources_available": 4,
         "quality_score": 1.0,
@@ -13228,7 +13309,7 @@
         "form_available": true,
         "h2h_count": 1,
         "consensus_strength": "none",
-        "market_model_gap": 9.02,
+        "market_model_gap": -1.18,
         "skip_reason": null
       },
       "availability": {
@@ -13253,13 +13334,13 @@
         ],
         "data_quality_note": "4/4 sources available (quality: 100%)",
         "availability_note": "",
-        "expected_edge": 3.7,
+        "expected_edge": -1.2,
         "consensus_note": "none (0 sources agree)"
       },
-      "predictionGrade": "C"
+      "predictionGrade": "D"
     },
     {
-      "id": 1134375206892098050,
+      "id": -4915767217533678522,
       "homeTeam": "Fukushima",
       "awayTeam": "Koshigaya Alphas",
       "time": "26.12.2026 06:05",
@@ -13271,7 +13352,6 @@
       "qualifies": true,
       "channelQualifies": false,
       "channelSkipReasons": [
-        "base_qualification_failed",
         "match_already_started"
       ],
       "channelSkipWarnings": [
@@ -13282,7 +13362,7 @@
         "draw": 0,
         "away": 5,
         "total": 5,
-        "winRate": 0
+        "winRate": 100
       },
       "homeForm": [
         "L",
@@ -13440,7 +13520,7 @@
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
-      "focusTeam": "home",
+      "focusTeam": "away",
       "scoring": {
         "pick": "2",
         "prob": 69.5,
@@ -13452,7 +13532,7 @@
       },
       "tennis": null,
       "baseball": null,
-      "confidence": 0,
+      "confidence": 90,
       "value_bet": false,
       "dataQuality": {
         "sources_available": 4,
@@ -13497,7 +13577,7 @@
       "predictionGrade": "B"
     },
     {
-      "id": -6508258593591110028,
+      "id": -3790551494202808297,
       "homeTeam": "Iwate",
       "awayTeam": "Nara",
       "time": "26.12.2026 06:05",
@@ -13509,7 +13589,7 @@
       "qualifies": true,
       "channelQualifies": false,
       "channelSkipReasons": [
-        "fan_vote_below_threshold:53/55",
+        "base_qualification_failed",
         "match_already_started"
       ],
       "channelSkipWarnings": [
@@ -13520,7 +13600,7 @@
         "draw": 0,
         "away": 2,
         "total": 5,
-        "winRate": 60
+        "winRate": 40
       },
       "homeForm": [
         "W",
@@ -13678,7 +13758,7 @@
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
-      "focusTeam": "home",
+      "focusTeam": "away",
       "scoring": {
         "pick": "1",
         "prob": 70.8,
@@ -13690,7 +13770,7 @@
       },
       "tennis": null,
       "baseball": null,
-      "confidence": 74,
+      "confidence": 0,
       "value_bet": false,
       "dataQuality": {
         "sources_available": 4,
@@ -13736,7 +13816,7 @@
       "predictionGrade": "B"
     },
     {
-      "id": -8913857483631049708,
+      "id": -2323402168023951640,
       "homeTeam": "Kanazawa",
       "awayTeam": "Yokohama Excellence",
       "time": "26.12.2026 06:05",
@@ -13748,7 +13828,6 @@
       "qualifies": true,
       "channelQualifies": false,
       "channelSkipReasons": [
-        "base_qualification_failed",
         "match_already_started"
       ],
       "channelSkipWarnings": [
@@ -13759,7 +13838,7 @@
         "draw": 0,
         "away": 3,
         "total": 3,
-        "winRate": 0
+        "winRate": 100
       },
       "homeForm": [
         "L",
@@ -13917,7 +13996,7 @@
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
-      "focusTeam": "home",
+      "focusTeam": "away",
       "scoring": {
         "pick": "2",
         "prob": 73.9,
@@ -13929,7 +14008,7 @@
       },
       "tennis": null,
       "baseball": null,
-      "confidence": 0,
+      "confidence": 85,
       "value_bet": false,
       "dataQuality": {
         "sources_available": 4,
@@ -13975,7 +14054,7 @@
       "predictionGrade": "B"
     },
     {
-      "id": 4538869965115094254,
+      "id": -3301181019212555814,
       "homeTeam": "Tachikawa Dice",
       "awayTeam": "Shizuoka",
       "time": "26.12.2026 06:05",
@@ -13987,7 +14066,6 @@
       "qualifies": true,
       "channelQualifies": false,
       "channelSkipReasons": [
-        "base_qualification_failed",
         "match_already_started"
       ],
       "channelSkipWarnings": [
@@ -13998,7 +14076,7 @@
         "draw": 0,
         "away": 1,
         "total": 1,
-        "winRate": 0
+        "winRate": 100
       },
       "homeForm": [
         "L",
@@ -14156,7 +14234,7 @@
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
-      "focusTeam": "home",
+      "focusTeam": "away",
       "scoring": {
         "pick": "2",
         "prob": 55.5,
@@ -14168,7 +14246,7 @@
       },
       "tennis": null,
       "baseball": null,
-      "confidence": 0,
+      "confidence": 58,
       "value_bet": false,
       "dataQuality": {
         "sources_available": 4,
@@ -14213,7 +14291,7 @@
       "predictionGrade": "C"
     },
     {
-      "id": 8076388927230947261,
+      "id": 8882730650240055405,
       "homeTeam": "Tokushima Gambarous",
       "awayTeam": "Tryhoop Okayama",
       "time": "26.12.2026 06:05",
@@ -14236,7 +14314,7 @@
         "draw": 0,
         "away": 2,
         "total": 3,
-        "winRate": 33
+        "winRate": 66
       },
       "homeForm": [
         "W",
@@ -14375,7 +14453,7 @@
       "sofascore": null,
       "sofascoreFound": null,
       "sofascoreSkipReason": null,
-      "focusTeam": "home",
+      "focusTeam": "away",
       "scoring": null,
       "tennis": null,
       "baseball": null,
@@ -14387,7 +14465,7 @@
       "predictionGrade": null
     },
     {
-      "id": -4593862988092283904,
+      "id": -6482280176332961160,
       "homeTeam": "Denso Iris K",
       "awayTeam": "Sunshine Rabbits K",
       "time": "26.12.2026 04:00",
@@ -14399,6 +14477,7 @@
       "qualifies": true,
       "channelQualifies": false,
       "channelSkipReasons": [
+        "base_qualification_failed",
         "match_already_started"
       ],
       "channelSkipWarnings": [
@@ -14409,7 +14488,7 @@
         "draw": 0,
         "away": 1,
         "total": 5,
-        "winRate": 80
+        "winRate": 20
       },
       "homeForm": [
         "L",
@@ -14567,7 +14646,7 @@
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
-      "focusTeam": "home",
+      "focusTeam": "away",
       "scoring": {
         "pick": "1",
         "prob": 47.6,
@@ -14579,7 +14658,7 @@
       },
       "tennis": null,
       "baseball": null,
-      "confidence": 58,
+      "confidence": 0,
       "value_bet": false,
       "dataQuality": {
         "sources_available": 4,
@@ -14622,7 +14701,7 @@
       "predictionGrade": "C"
     },
     {
-      "id": -2240014602419814522,
+      "id": -3541968459548162645,
       "homeTeam": "Toyota Antelopes K",
       "awayTeam": "Aisin Wings K",
       "time": "26.12.2026 04:00",
@@ -14631,9 +14710,10 @@
       "country": "",
       "sport": "basketball",
       "matchUrl": "https://www.livesport.com/pl/mecz/koszykowka/aisin-wings-21Vk9aZ2/toyota-antelopes-Cb4yiCXa/?mid=O6rFMnjA",
-      "qualifies": true,
+      "qualifies": false,
       "channelQualifies": false,
       "channelSkipReasons": [
+        "base_qualification_failed",
         "match_already_started"
       ],
       "channelSkipWarnings": [
@@ -14644,7 +14724,7 @@
         "draw": 0,
         "away": 0,
         "total": 5,
-        "winRate": 100
+        "winRate": 0
       },
       "homeForm": [
         "W",
@@ -14674,7 +14754,7 @@
         "L",
         "L"
       ],
-      "formAdvantage": true,
+      "formAdvantage": false,
       "earlySeason": false,
       "seasonFormConflict": false,
       "form": {
@@ -14797,7 +14877,7 @@
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
-      "focusTeam": "home",
+      "focusTeam": "away",
       "scoring": {
         "pick": "1",
         "prob": 99.0,
@@ -14809,7 +14889,7 @@
       },
       "tennis": null,
       "baseball": null,
-      "confidence": 92,
+      "confidence": 0,
       "value_bet": false,
       "dataQuality": {
         "sources_available": 4,
@@ -14855,7 +14935,7 @@
       "predictionGrade": "B"
     },
     {
-      "id": -2506745304247940864,
+      "id": -7971376049073055396,
       "homeTeam": "Hitachi Cougars K",
       "awayTeam": "Chanson V-Magic K",
       "time": "26.12.2026 04:30",
@@ -14864,10 +14944,9 @@
       "country": "",
       "sport": "basketball",
       "matchUrl": "https://www.livesport.com/pl/mecz/koszykowka/chanson-v-magic-GMIekgZ2/hitachi-cougars-0GRPbrpo/?mid=Gtu7O8Lc",
-      "qualifies": false,
+      "qualifies": true,
       "channelQualifies": false,
       "channelSkipReasons": [
-        "base_qualification_failed",
         "match_already_started"
       ],
       "channelSkipWarnings": [
@@ -14878,7 +14957,7 @@
         "draw": 0,
         "away": 5,
         "total": 5,
-        "winRate": 0
+        "winRate": 100
       },
       "homeForm": [
         "L",
@@ -14908,7 +14987,7 @@
         "W",
         "L"
       ],
-      "formAdvantage": false,
+      "formAdvantage": true,
       "earlySeason": false,
       "seasonFormConflict": false,
       "form": {
@@ -15031,7 +15110,7 @@
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
-      "focusTeam": "home",
+      "focusTeam": "away",
       "scoring": {
         "pick": "2",
         "prob": 86.6,
@@ -15043,7 +15122,7 @@
       },
       "tennis": null,
       "baseball": null,
-      "confidence": 0,
+      "confidence": 78,
       "value_bet": false,
       "dataQuality": {
         "sources_available": 4,
@@ -15089,7 +15168,7 @@
       "predictionGrade": "B"
     },
     {
-      "id": 9048230628572080402,
+      "id": 3372003023290478081,
       "homeTeam": "Eneos Sunflowers K",
       "awayTeam": "Fujitsu K",
       "time": "26.12.2026 05:00",
@@ -15101,7 +15180,7 @@
       "qualifies": true,
       "channelQualifies": false,
       "channelSkipReasons": [
-        "base_qualification_failed",
+        "odds_below_threshold",
         "match_already_started"
       ],
       "channelSkipWarnings": [
@@ -15112,7 +15191,7 @@
         "draw": 0,
         "away": 3,
         "total": 5,
-        "winRate": 40
+        "winRate": 60
       },
       "homeForm": [
         "L",
@@ -15270,7 +15349,7 @@
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
-      "focusTeam": "home",
+      "focusTeam": "away",
       "scoring": {
         "pick": "2",
         "prob": 84.2,
@@ -15282,7 +15361,7 @@
       },
       "tennis": null,
       "baseball": null,
-      "confidence": 0,
+      "confidence": 86,
       "value_bet": false,
       "dataQuality": {
         "sources_available": 4,
@@ -15328,7 +15407,7 @@
       "predictionGrade": "B"
     },
     {
-      "id": -4450245239901723145,
+      "id": -2275801969729132954,
       "homeTeam": "Al Sadd",
       "awayTeam": "Al Gharafa",
       "time": "26.12.2026 15:00",
@@ -15340,7 +15419,7 @@
       "qualifies": true,
       "channelQualifies": false,
       "channelSkipReasons": [
-        "odds_below_threshold",
+        "base_qualification_failed",
         "match_already_started"
       ],
       "channelSkipWarnings": [
@@ -15351,7 +15430,7 @@
         "draw": 0,
         "away": 0,
         "total": 5,
-        "winRate": 100
+        "winRate": 0
       },
       "homeForm": [
         "W",
@@ -15504,7 +15583,7 @@
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
-      "focusTeam": "home",
+      "focusTeam": "away",
       "scoring": {
         "pick": "1",
         "prob": 94.7,
@@ -15516,7 +15595,7 @@
       },
       "tennis": null,
       "baseball": null,
-      "confidence": 98,
+      "confidence": 0,
       "value_bet": false,
       "dataQuality": {
         "sources_available": 4,
@@ -15562,7 +15641,7 @@
       "predictionGrade": "B"
     },
     {
-      "id": 492367463982980146,
+      "id": -2620743891515642813,
       "homeTeam": "Al Arabi",
       "awayTeam": "Al Ahli",
       "time": "26.12.2026 17:00",
@@ -15574,7 +15653,7 @@
       "qualifies": true,
       "channelQualifies": false,
       "channelSkipReasons": [
-        "odds_below_threshold",
+        "base_qualification_failed",
         "match_already_started"
       ],
       "channelSkipWarnings": [
@@ -15585,7 +15664,7 @@
         "draw": 0,
         "away": 1,
         "total": 5,
-        "winRate": 80
+        "winRate": 20
       },
       "homeForm": [
         "W",
@@ -15740,7 +15819,7 @@
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
-      "focusTeam": "home",
+      "focusTeam": "away",
       "scoring": {
         "pick": "1",
         "prob": 94.3,
@@ -15752,7 +15831,7 @@
       },
       "tennis": null,
       "baseball": null,
-      "confidence": 95,
+      "confidence": 0,
       "value_bet": false,
       "dataQuality": {
         "sources_available": 4,
@@ -15798,7 +15877,7 @@
       "predictionGrade": "B"
     },
     {
-      "id": 8015104248091496230,
+      "id": -1429503817763436681,
       "homeTeam": "Almaty",
       "awayTeam": "Atyrau 2",
       "time": "26.12.2026 10:00",
@@ -15807,9 +15886,10 @@
       "country": "",
       "sport": "basketball",
       "matchUrl": "https://www.livesport.com/pl/mecz/koszykowka/almat-legion-tE1SwJZp/atyrau-nkZggrl7/?mid=v9a3upS6",
-      "qualifies": true,
+      "qualifies": false,
       "channelQualifies": false,
       "channelSkipReasons": [
+        "base_qualification_failed",
         "match_already_started"
       ],
       "channelSkipWarnings": [
@@ -15820,7 +15900,7 @@
         "draw": 0,
         "away": 0,
         "total": 5,
-        "winRate": 100
+        "winRate": 0
       },
       "homeForm": [
         "W",
@@ -15850,7 +15930,7 @@
         "L",
         "L"
       ],
-      "formAdvantage": true,
+      "formAdvantage": false,
       "earlySeason": false,
       "seasonFormConflict": false,
       "form": {
@@ -15971,7 +16051,7 @@
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
-      "focusTeam": "home",
+      "focusTeam": "away",
       "scoring": {
         "pick": "1",
         "prob": 99.0,
@@ -15983,7 +16063,7 @@
       },
       "tennis": null,
       "baseball": null,
-      "confidence": 88,
+      "confidence": 0,
       "value_bet": false,
       "dataQuality": {
         "sources_available": 4,
@@ -16029,7 +16109,7 @@
       "predictionGrade": "B"
     },
     {
-      "id": 768140645890003626,
+      "id": -1269080950438906257,
       "homeTeam": "Astana",
       "awayTeam": "Aktobe",
       "time": "26.12.2026 12:00",
@@ -16041,7 +16121,7 @@
       "qualifies": true,
       "channelQualifies": false,
       "channelSkipReasons": [
-        "odds_below_threshold",
+        "base_qualification_failed",
         "match_already_started"
       ],
       "channelSkipWarnings": [
@@ -16052,7 +16132,7 @@
         "draw": 0,
         "away": 0,
         "total": 5,
-        "winRate": 100
+        "winRate": 0
       },
       "homeForm": [
         "W",
@@ -16208,7 +16288,7 @@
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
-      "focusTeam": "home",
+      "focusTeam": "away",
       "scoring": {
         "pick": "1",
         "prob": 93.2,
@@ -16220,7 +16300,7 @@
       },
       "tennis": null,
       "baseball": null,
-      "confidence": 92,
+      "confidence": 0,
       "value_bet": false,
       "dataQuality": {
         "sources_available": 4,
@@ -16266,7 +16346,7 @@
       "predictionGrade": "B"
     },
     {
-      "id": 8466830038595040059,
+      "id": 1613704651327742291,
       "homeTeam": "Wonju DB",
       "awayTeam": "Anyang JungKwanJang",
       "time": "26.12.2026 05:00",
@@ -16289,7 +16369,7 @@
         "draw": 0,
         "away": 4,
         "total": 5,
-        "winRate": 20
+        "winRate": 80
       },
       "homeForm": [
         "L",
@@ -16428,7 +16508,7 @@
       "sofascore": null,
       "sofascoreFound": null,
       "sofascoreSkipReason": null,
-      "focusTeam": "home",
+      "focusTeam": "away",
       "scoring": null,
       "tennis": null,
       "baseball": null,
@@ -16440,7 +16520,7 @@
       "predictionGrade": null
     },
     {
-      "id": -3909752486013480415,
+      "id": -760435004569198029,
       "homeTeam": "Suwon KT",
       "awayTeam": "KCC Egis",
       "time": "26.12.2026 07:30",
@@ -16452,6 +16532,7 @@
       "qualifies": true,
       "channelQualifies": false,
       "channelSkipReasons": [
+        "base_qualification_failed",
         "match_already_started"
       ],
       "channelSkipWarnings": [
@@ -16462,7 +16543,7 @@
         "draw": 0,
         "away": 2,
         "total": 5,
-        "winRate": 60
+        "winRate": 40
       },
       "homeForm": [
         "W",
@@ -16620,7 +16701,7 @@
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
-      "focusTeam": "home",
+      "focusTeam": "away",
       "scoring": {
         "pick": "1",
         "prob": 67.2,
@@ -16632,7 +16713,7 @@
       },
       "tennis": null,
       "baseball": null,
-      "confidence": 65,
+      "confidence": 0,
       "value_bet": false,
       "dataQuality": {
         "sources_available": 4,
@@ -16676,7 +16757,7 @@
       "predictionGrade": "B"
     },
     {
-      "id": -6068395395560918382,
+      "id": -1640193981131888620,
       "homeTeam": "KB Stars K",
       "awayTeam": "Hana Bank K",
       "time": "26.12.2026 05:00",
@@ -16688,6 +16769,7 @@
       "qualifies": true,
       "channelQualifies": false,
       "channelSkipReasons": [
+        "base_qualification_failed",
         "match_already_started"
       ],
       "channelSkipWarnings": [
@@ -16698,7 +16780,7 @@
         "draw": 0,
         "away": 2,
         "total": 5,
-        "winRate": 60
+        "winRate": 40
       },
       "homeForm": [
         "L",
@@ -16856,7 +16938,7 @@
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
-      "focusTeam": "home",
+      "focusTeam": "away",
       "scoring": {
         "pick": "2",
         "prob": 27.9,
@@ -16868,7 +16950,7 @@
       },
       "tennis": null,
       "baseball": null,
-      "confidence": 74,
+      "confidence": 0,
       "value_bet": false,
       "dataQuality": {
         "sources_available": 4,
@@ -16913,7 +16995,7 @@
       "predictionGrade": "C"
     },
     {
-      "id": -4980738008649092555,
+      "id": 5469321842264044435,
       "homeTeam": "Busan BNK Sum K",
       "awayTeam": "Woori WON K",
       "time": "26.12.2026 07:00",
@@ -16925,7 +17007,7 @@
       "qualifies": true,
       "channelQualifies": false,
       "channelSkipReasons": [
-        "base_qualification_failed",
+        "fan_vote_below_threshold:52/55",
         "match_already_started"
       ],
       "channelSkipWarnings": [
@@ -16936,7 +17018,7 @@
         "draw": 0,
         "away": 3,
         "total": 5,
-        "winRate": 40
+        "winRate": 60
       },
       "homeForm": [
         "L",
@@ -17094,7 +17176,7 @@
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
-      "focusTeam": "home",
+      "focusTeam": "away",
       "scoring": {
         "pick": "2",
         "prob": 57.3,
@@ -17106,7 +17188,7 @@
       },
       "tennis": null,
       "baseball": null,
-      "confidence": 0,
+      "confidence": 68,
       "value_bet": true,
       "dataQuality": {
         "sources_available": 4,
@@ -17151,7 +17233,7 @@
       "predictionGrade": "B"
     },
     {
-      "id": -7968132942718174274,
+      "id": -1326547186344216398,
       "homeTeam": "Bora",
       "awayTeam": "Peja",
       "time": "26.12.2026 16:00",
@@ -17163,6 +17245,7 @@
       "qualifies": true,
       "channelQualifies": true,
       "channelSkipReasons": [
+        "base_qualification_failed",
         "match_already_started"
       ],
       "channelSkipWarnings": [
@@ -17173,7 +17256,7 @@
         "draw": 0,
         "away": 1,
         "total": 5,
-        "winRate": 80
+        "winRate": 20
       },
       "homeForm": [
         "W",
@@ -17325,7 +17408,7 @@
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
-      "focusTeam": "home",
+      "focusTeam": "away",
       "scoring": {
         "pick": "1",
         "prob": 91.1,
@@ -17337,7 +17420,7 @@
       },
       "tennis": null,
       "baseball": null,
-      "confidence": 82,
+      "confidence": 0,
       "value_bet": true,
       "dataQuality": {
         "sources_available": 4,
@@ -17383,7 +17466,7 @@
       "predictionGrade": "B"
     },
     {
-      "id": 6839148984159113993,
+      "id": 2736526654244305346,
       "homeTeam": "Rahoveci",
       "awayTeam": "Golden Eagle Ylli",
       "time": "26.12.2026 18:30",
@@ -17392,10 +17475,11 @@
       "country": "",
       "sport": "basketball",
       "matchUrl": "https://www.livesport.com/pl/mecz/koszykowka/golden-eagle-ylli-O2YGjndj/kb-rahoveci-W0ynT9X3/?mid=tnuWKHdm",
-      "qualifies": true,
-      "channelQualifies": true,
+      "qualifies": false,
+      "channelQualifies": false,
       "channelSkipReasons": [
-        "base_qualification_failed"
+        "base_qualification_failed",
+        "match_already_started"
       ],
       "channelSkipWarnings": [
         "fan_vote_missing"
@@ -17405,7 +17489,7 @@
         "draw": 0,
         "away": 2,
         "total": 5,
-        "winRate": 60
+        "winRate": 40
       },
       "homeForm": [
         "L",
@@ -17552,7 +17636,7 @@
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
-      "focusTeam": "home",
+      "focusTeam": "away",
       "scoring": {
         "pick": "2",
         "prob": 73.6,
@@ -17564,7 +17648,7 @@
       },
       "tennis": null,
       "baseball": null,
-      "confidence": 82,
+      "confidence": 0,
       "value_bet": false,
       "dataQuality": {
         "sources_available": 4,
@@ -17609,7 +17693,7 @@
       "predictionGrade": "C"
     },
     {
-      "id": -6176254778419159217,
+      "id": -4241839900892711869,
       "homeTeam": "Beirut Club",
       "awayTeam": "Atlas",
       "time": "26.12.2026 16:00",
@@ -17632,7 +17716,7 @@
         "draw": 0,
         "away": 0,
         "total": 5,
-        "winRate": 40
+        "winRate": 0
       },
       "homeForm": [],
       "awayForm": [],
@@ -17671,7 +17755,7 @@
       "sofascore": null,
       "sofascoreFound": null,
       "sofascoreSkipReason": null,
-      "focusTeam": "home",
+      "focusTeam": "away",
       "scoring": null,
       "tennis": null,
       "baseball": null,
@@ -17683,7 +17767,7 @@
       "predictionGrade": null
     },
     {
-      "id": 1372183988997424864,
+      "id": 8863392790788751626,
       "homeTeam": "Antranik Beirut",
       "awayTeam": "Sagesse Beirut",
       "time": "26.12.2026 19:45",
@@ -17693,9 +17777,9 @@
       "sport": "basketball",
       "matchUrl": "https://www.livesport.com/pl/mecz/koszykowka/antranik-beirut-GhD4uYhl/sagesse-al-hekmeh-beirut-OxRjlt6O/?mid=n9TiN9Rr",
       "qualifies": true,
-      "channelQualifies": true,
+      "channelQualifies": false,
       "channelSkipReasons": [
-        "base_qualification_failed"
+        "odds_below_threshold"
       ],
       "channelSkipWarnings": [
         "fan_vote_missing"
@@ -17705,7 +17789,7 @@
         "draw": 0,
         "away": 5,
         "total": 5,
-        "winRate": 0
+        "winRate": 100
       },
       "homeForm": [
         "L",
@@ -17836,9 +17920,9 @@
       "category": null,
       "nationalFriendly": false,
       "odds": {
-        "home": 2.8,
+        "home": 3.9,
         "draw": null,
-        "away": 1.44,
+        "away": 1.3,
         "bookmaker": "oddssafari_coupon"
       },
       "forebet": {
@@ -17852,26 +17936,26 @@
         "awayProb": 70
       },
       "sofascore": {
-        "home": 13,
+        "home": 14,
         "draw": null,
-        "away": 87,
-        "votes": 284
+        "away": 86,
+        "votes": 333
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
-      "focusTeam": "home",
+      "focusTeam": "away",
       "scoring": {
         "pick": "2",
-        "prob": 67.9,
-        "ev": -0.022,
-        "edge": -1.5,
+        "prob": 76.5,
+        "ev": -0.005,
+        "edge": -0.4,
         "kelly": 0.0,
-        "confidence": 47.0,
+        "confidence": 52.0,
         "dataQuality": 0.82
       },
       "tennis": null,
       "baseball": null,
-      "confidence": 0,
+      "confidence": 82,
       "value_bet": false,
       "dataQuality": {
         "sources_available": 4,
@@ -17885,7 +17969,7 @@
         "form_available": true,
         "h2h_count": 5,
         "consensus_strength": "strong",
-        "market_model_gap": -1.544,
+        "market_model_gap": -0.423,
         "skip_reason": null
       },
       "availability": {
@@ -17902,6 +17986,7 @@
       },
       "explanation": {
         "primary_factors": [
+          "Model probability: 76%",
           "Source consensus: strong (3/4)",
           "Form advantage confirmed"
         ],
@@ -17910,13 +17995,13 @@
         ],
         "data_quality_note": "4/4 sources available (quality: 100%)",
         "availability_note": "",
-        "expected_edge": -1.5,
+        "expected_edge": -0.4,
         "consensus_note": "strong (3 sources agree)"
       },
       "predictionGrade": "B"
     },
     {
-      "id": 1599034340306188400,
+      "id": 5176549913233355892,
       "homeTeam": "Jonava",
       "awayTeam": "Żalgiris Kowno",
       "time": "26.12.2026 14:50",
@@ -17928,7 +18013,7 @@
       "qualifies": true,
       "channelQualifies": false,
       "channelSkipReasons": [
-        "base_qualification_failed",
+        "odds_below_threshold",
         "match_already_started"
       ],
       "channelSkipWarnings": [
@@ -17939,7 +18024,7 @@
         "draw": 0,
         "away": 5,
         "total": 5,
-        "winRate": 0
+        "winRate": 100
       },
       "homeForm": [
         "L",
@@ -17949,8 +18034,8 @@
         "L"
       ],
       "awayForm": [
-        "L",
         "W",
+        "L",
         "W",
         "W",
         "W"
@@ -17966,8 +18051,8 @@
         "W",
         "W",
         "W",
-        "L",
-        "W"
+        "W",
+        "L"
       ],
       "formAdvantage": true,
       "earlySeason": false,
@@ -17981,8 +18066,8 @@
           "L"
         ],
         "away": [
-          "L",
           "W",
+          "L",
           "W",
           "W",
           "W"
@@ -17998,8 +18083,8 @@
           "W",
           "W",
           "W",
-          "L",
-          "W"
+          "W",
+          "L"
         ],
         "homeClean": [
           "L",
@@ -18009,8 +18094,8 @@
           "L"
         ],
         "awayClean": [
-          "L",
           "W",
+          "L",
           "W",
           "W",
           "W"
@@ -18026,8 +18111,8 @@
           "W",
           "W",
           "W",
-          "L",
-          "W"
+          "W",
+          "L"
         ],
         "homeCup": [
           "L",
@@ -18049,8 +18134,8 @@
           "ENBL (Europa)"
         ],
         "awayCompetitions": [
-          "Euroleague (Europa)",
-          "LKL (Litwa)"
+          "LKL (Litwa)",
+          "Euroleague (Europa)"
         ],
         "homeSeason": [
           "L",
@@ -18060,8 +18145,8 @@
           "L"
         ],
         "awaySeason": [
-          "L",
           "W",
+          "L",
           "W",
           "W",
           "W"
@@ -18077,8 +18162,8 @@
           "W",
           "W",
           "W",
-          "L",
-          "W"
+          "W",
+          "L"
         ],
         "homeSeasonMatches": 5,
         "awaySeasonMatches": 5,
@@ -18110,19 +18195,19 @@
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
-      "focusTeam": "home",
+      "focusTeam": "away",
       "scoring": {
         "pick": "2",
-        "prob": 91.7,
-        "ev": -0.065,
-        "edge": -6.3,
+        "prob": 92.4,
+        "ev": -0.058,
+        "edge": -5.6,
         "kelly": 0.0,
-        "confidence": 55.0,
+        "confidence": 56.0,
         "dataQuality": 0.82
       },
       "tennis": null,
       "baseball": null,
-      "confidence": 0,
+      "confidence": 98,
       "value_bet": false,
       "dataQuality": {
         "sources_available": 4,
@@ -18136,7 +18221,7 @@
         "form_available": true,
         "h2h_count": 5,
         "consensus_strength": "strong",
-        "market_model_gap": -6.339,
+        "market_model_gap": -5.639,
         "skip_reason": null
       },
       "availability": {
@@ -18162,13 +18247,13 @@
         ],
         "data_quality_note": "4/4 sources available (quality: 100%)",
         "availability_note": "",
-        "expected_edge": -6.3,
+        "expected_edge": -5.6,
         "consensus_note": "strong (3 sources agree)"
       },
       "predictionGrade": "B"
     },
     {
-      "id": 3359150955792961122,
+      "id": -644066910339434369,
       "homeTeam": "Taurage",
       "awayTeam": "Siauliai",
       "time": "26.12.2026 17:10",
@@ -18180,6 +18265,7 @@
       "qualifies": true,
       "channelQualifies": false,
       "channelSkipReasons": [
+        "base_qualification_failed",
         "match_already_started"
       ],
       "channelSkipWarnings": [
@@ -18190,7 +18276,7 @@
         "draw": 0,
         "away": 0,
         "total": 1,
-        "winRate": 100
+        "winRate": 0
       },
       "homeForm": [
         "L",
@@ -18361,7 +18447,7 @@
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
-      "focusTeam": "home",
+      "focusTeam": "away",
       "scoring": {
         "pick": "1",
         "prob": 36.1,
@@ -18373,7 +18459,7 @@
       },
       "tennis": null,
       "baseball": null,
-      "confidence": 68,
+      "confidence": 0,
       "value_bet": false,
       "dataQuality": {
         "sources_available": 4,
@@ -18416,7 +18502,7 @@
       "predictionGrade": "D"
     },
     {
-      "id": -7102534822577604008,
+      "id": -885943051975287877,
       "homeTeam": "Phoenix Hagen",
       "awayTeam": "Bayern",
       "time": "26.12.2026 14:00",
@@ -18439,95 +18525,95 @@
         "draw": 0,
         "away": 4,
         "total": 5,
-        "winRate": 20
+        "winRate": 80
       },
       "homeForm": [
+        "W",
         "L",
+        "L",
+        "W",
+        "L"
+      ],
+      "awayForm": [
+        "L",
+        "L",
+        "W",
+        "L",
+        "W"
+      ],
+      "homeFormHome": [
+        "W",
         "L",
         "W",
         "L",
         "L"
       ],
-      "awayForm": [
-        "L",
-        "W",
-        "L",
-        "W",
-        "W"
-      ],
-      "homeFormHome": [
-        "L",
-        "W",
-        "L",
-        "L",
-        "W"
-      ],
       "awayFormAway": [
-        "W",
-        "W",
-        "W",
         "L",
-        "W"
+        "W",
+        "W",
+        "W",
+        "L"
       ],
       "formAdvantage": true,
       "earlySeason": false,
       "seasonFormConflict": false,
       "form": {
         "home": [
+          "W",
           "L",
           "L",
           "W",
-          "L",
           "L"
         ],
         "away": [
           "L",
-          "W",
           "L",
-          "W",
-          "W"
-        ],
-        "homeAtHome": [
-          "L",
-          "W",
-          "L",
-          "L",
-          "W"
-        ],
-        "awayAtAway": [
-          "W",
-          "W",
           "W",
           "L",
           "W"
         ],
-        "homeClean": [
-          "L",
+        "homeAtHome": [
+          "W",
           "L",
           "W",
           "L",
           "L"
         ],
+        "awayAtAway": [
+          "L",
+          "W",
+          "W",
+          "W",
+          "L"
+        ],
+        "homeClean": [
+          "W",
+          "L",
+          "L",
+          "W",
+          "L"
+        ],
         "awayClean": [
           "L",
-          "W",
           "L",
           "W",
+          "L",
           "W"
         ],
         "homeAtHomeClean": [
+          "W",
           "L",
           "W",
           "L",
-          "L",
-          "W"
+          "L"
         ],
         "awayAtAwayClean": [
-          "W",
-          "W",
-          "W",
           "L",
-          "W"
+          "W",
+          "W",
+          "W",
+          "L"
         ],
         "homeCup": [
           "L"
@@ -18535,51 +18621,49 @@
         "awayCup": [
           "L",
           "L",
-          "W",
           "W"
         ],
         "homeCupCompetitions": [
           "Puchar Niemiec (Niemcy)"
         ],
         "awayCupCompetitions": [
-          "Euroleague (Europa)",
-          "Puchar Niemiec (Niemcy)"
+          "Euroleague (Europa)"
         ],
         "homeCompetitions": [
           "BBL (Niemcy)",
           "Puchar Niemiec (Niemcy)"
         ],
         "awayCompetitions": [
-          "Euroleague (Europa)",
           "BBL (Niemcy)",
-          "Puchar Niemiec (Niemcy)"
+          "Euroleague (Europa)"
         ],
         "homeSeason": [
+          "W",
           "L",
           "L",
           "W",
-          "L",
           "L"
         ],
         "awaySeason": [
           "L",
-          "W",
           "L",
           "W",
+          "L",
           "W"
         ],
         "homeAtHomeSeason": [
+          "W",
           "L",
           "W",
           "L",
           "L"
         ],
         "awayAtAwaySeason": [
-          "W",
-          "W",
-          "W",
           "L",
-          "W"
+          "W",
+          "W",
+          "W",
+          "L"
         ],
         "homeSeasonMatches": 5,
         "awaySeasonMatches": 5,
@@ -18611,7 +18695,7 @@
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
-      "focusTeam": "home",
+      "focusTeam": "away",
       "scoring": {
         "pick": "2",
         "prob": 93.8,
@@ -18669,7 +18753,7 @@
       "predictionGrade": "B"
     },
     {
-      "id": -3663199295901709407,
+      "id": 4598384403127538591,
       "homeTeam": "Rostock",
       "awayTeam": "Braunschweig",
       "time": "26.12.2026 14:00",
@@ -18692,35 +18776,35 @@
         "draw": 0,
         "away": 4,
         "total": 5,
-        "winRate": 20
+        "winRate": 80
       },
       "homeForm": [
         "L",
-        "W",
+        "L",
         "W",
         "W",
         "W"
       ],
       "awayForm": [
-        "L",
+        "W",
         "L",
         "L",
         "L",
         "L"
       ],
       "homeFormHome": [
-        "W",
         "L",
         "W",
         "L",
-        "W"
+        "W",
+        "L"
       ],
       "awayFormAway": [
+        "W",
         "L",
         "L",
         "L",
-        "L",
-        "W"
+        "L"
       ],
       "formAdvantage": false,
       "earlySeason": false,
@@ -18728,59 +18812,59 @@
       "form": {
         "home": [
           "L",
-          "W",
+          "L",
           "W",
           "W",
           "W"
         ],
         "away": [
-          "L",
+          "W",
           "L",
           "L",
           "L",
           "L"
         ],
         "homeAtHome": [
-          "W",
           "L",
           "W",
           "L",
-          "W"
+          "W",
+          "L"
         ],
         "awayAtAway": [
+          "W",
           "L",
           "L",
           "L",
-          "L",
-          "W"
+          "L"
         ],
         "homeClean": [
           "L",
-          "W",
+          "L",
           "W",
           "W",
           "W"
         ],
         "awayClean": [
-          "L",
+          "W",
           "L",
           "L",
           "L",
           "L"
         ],
         "homeAtHomeClean": [
-          "W",
           "L",
           "W",
           "L",
-          "W"
+          "W",
+          "L"
         ],
         "awayAtAwayClean": [
+          "W",
           "L",
           "L",
           "L",
-          "L",
-          "W"
+          "L"
         ],
         "homeCup": [
           "L",
@@ -18793,34 +18877,35 @@
         ],
         "awayCupCompetitions": null,
         "homeCompetitions": [
-          "Eurocup (Europa)",
-          "BBL (Niemcy)"
+          "BBL (Niemcy)",
+          "Eurocup (Europa)"
         ],
         "awayCompetitions": [
           "BBL (Niemcy)"
         ],
         "homeSeason": [
           "L",
-          "W",
+          "L",
           "W",
           "W",
           "W"
         ],
         "awaySeason": [
-          "L",
+          "W",
           "L",
           "L",
           "L",
           "L"
         ],
         "homeAtHomeSeason": [
-          "W",
           "L",
           "W",
           "L",
-          "W"
+          "W",
+          "L"
         ],
         "awayAtAwaySeason": [
+          "W",
           "L",
           "L",
           "L"
@@ -18836,7 +18921,7 @@
       "sofascore": null,
       "sofascoreFound": null,
       "sofascoreSkipReason": null,
-      "focusTeam": "home",
+      "focusTeam": "away",
       "scoring": null,
       "tennis": null,
       "baseball": null,
@@ -18848,7 +18933,7 @@
       "predictionGrade": null
     },
     {
-      "id": -4248334310200490570,
+      "id": -6474080328755921271,
       "homeTeam": "Ulm",
       "awayTeam": "Trier",
       "time": "26.12.2026 15:30",
@@ -18860,6 +18945,7 @@
       "qualifies": true,
       "channelQualifies": false,
       "channelSkipReasons": [
+        "base_qualification_failed",
         "match_already_started"
       ],
       "channelSkipWarnings": [
@@ -18870,7 +18956,7 @@
         "draw": 0,
         "away": 1,
         "total": 5,
-        "winRate": 80
+        "winRate": 20
       },
       "homeForm": [
         "L",
@@ -19042,7 +19128,7 @@
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
-      "focusTeam": "home",
+      "focusTeam": "away",
       "scoring": {
         "pick": "1",
         "prob": 44.5,
@@ -19054,7 +19140,7 @@
       },
       "tennis": null,
       "baseball": null,
-      "confidence": 62,
+      "confidence": 0,
       "value_bet": true,
       "dataQuality": {
         "sources_available": 4,
@@ -19097,7 +19183,7 @@
       "predictionGrade": "C"
     },
     {
-      "id": -9160051970121149908,
+      "id": -3943243475879525455,
       "homeTeam": "Ludwigsburg",
       "awayTeam": "Frankfurt",
       "time": "26.12.2026 17:30",
@@ -19109,6 +19195,7 @@
       "qualifies": true,
       "channelQualifies": false,
       "channelSkipReasons": [
+        "base_qualification_failed",
         "match_already_started"
       ],
       "channelSkipWarnings": [
@@ -19119,7 +19206,7 @@
         "draw": 0,
         "away": 1,
         "total": 5,
-        "winRate": 80
+        "winRate": 20
       },
       "homeForm": [
         "W",
@@ -19285,7 +19372,7 @@
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
-      "focusTeam": "home",
+      "focusTeam": "away",
       "scoring": {
         "pick": "1",
         "prob": 67.5,
@@ -19297,7 +19384,7 @@
       },
       "tennis": null,
       "baseball": null,
-      "confidence": 50,
+      "confidence": 0,
       "value_bet": true,
       "dataQuality": {
         "sources_available": 4,
@@ -19341,7 +19428,7 @@
       "predictionGrade": "B"
     },
     {
-      "id": 1237073305178899643,
+      "id": -8135077443469076449,
       "homeTeam": "Syntainics MBC",
       "awayTeam": "Chemnitz",
       "time": "26.12.2026 19:00",
@@ -19353,7 +19440,8 @@
       "qualifies": false,
       "channelQualifies": false,
       "channelSkipReasons": [
-        "base_qualification_failed"
+        "base_qualification_failed",
+        "match_already_started"
       ],
       "channelSkipWarnings": [
         "fan_vote_missing"
@@ -19363,7 +19451,7 @@
         "draw": 0,
         "away": 4,
         "total": 5,
-        "winRate": 20
+        "winRate": 80
       },
       "homeForm": [
         "W",
@@ -19518,7 +19606,7 @@
       "sofascore": null,
       "sofascoreFound": null,
       "sofascoreSkipReason": null,
-      "focusTeam": "home",
+      "focusTeam": "away",
       "scoring": null,
       "tennis": null,
       "baseball": null,
@@ -19530,7 +19618,7 @@
       "predictionGrade": null
     },
     {
-      "id": 4131245935924060109,
+      "id": -6483612294770693749,
       "homeTeam": "Vechta",
       "awayTeam": "Bonn",
       "time": "26.12.2026 19:00",
@@ -19542,7 +19630,8 @@
       "qualifies": false,
       "channelQualifies": false,
       "channelSkipReasons": [
-        "base_qualification_failed"
+        "base_qualification_failed",
+        "match_already_started"
       ],
       "channelSkipWarnings": [
         "fan_vote_missing"
@@ -19552,7 +19641,7 @@
         "draw": 0,
         "away": 3,
         "total": 5,
-        "winRate": 40
+        "winRate": 60
       },
       "homeForm": [
         "W",
@@ -19708,7 +19797,7 @@
       "sofascore": null,
       "sofascoreFound": null,
       "sofascoreSkipReason": null,
-      "focusTeam": "home",
+      "focusTeam": "away",
       "scoring": null,
       "tennis": null,
       "baseball": null,
@@ -19720,7 +19809,7 @@
       "predictionGrade": null
     },
     {
-      "id": 6856255153310517103,
+      "id": -2865150387811934457,
       "homeTeam": "Paderborn",
       "awayTeam": "Gottingen",
       "time": "26.12.2026 18:30",
@@ -19732,7 +19821,8 @@
       "qualifies": false,
       "channelQualifies": false,
       "channelSkipReasons": [
-        "base_qualification_failed"
+        "base_qualification_failed",
+        "match_already_started"
       ],
       "channelSkipWarnings": [
         "fan_vote_missing"
@@ -19742,7 +19832,7 @@
         "draw": 0,
         "away": 4,
         "total": 5,
-        "winRate": 20
+        "winRate": 80
       },
       "homeForm": [
         "D",
@@ -19878,7 +19968,7 @@
       "sofascore": null,
       "sofascoreFound": null,
       "sofascoreSkipReason": null,
-      "focusTeam": "home",
+      "focusTeam": "away",
       "scoring": null,
       "tennis": null,
       "baseball": null,
@@ -19890,7 +19980,7 @@
       "predictionGrade": null
     },
     {
-      "id": 6055948648486324735,
+      "id": 4992174899512475785,
       "homeTeam": "OKK Beograd",
       "awayTeam": "Metalac",
       "time": "26.12.2026 14:00",
@@ -19902,6 +19992,7 @@
       "qualifies": true,
       "channelQualifies": false,
       "channelSkipReasons": [
+        "base_qualification_failed",
         "match_already_started"
       ],
       "channelSkipWarnings": [
@@ -19912,7 +20003,7 @@
         "draw": 0,
         "away": 1,
         "total": 5,
-        "winRate": 80
+        "winRate": 20
       },
       "homeForm": [
         "L",
@@ -20069,7 +20160,7 @@
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
-      "focusTeam": "home",
+      "focusTeam": "away",
       "scoring": {
         "pick": "1",
         "prob": 62.1,
@@ -20081,7 +20172,7 @@
       },
       "tennis": null,
       "baseball": null,
-      "confidence": 50,
+      "confidence": 0,
       "value_bet": true,
       "dataQuality": {
         "sources_available": 4,
@@ -20126,7 +20217,7 @@
       "predictionGrade": "B"
     },
     {
-      "id": -5996812127805874664,
+      "id": -5050220493783129175,
       "homeTeam": "Sloga",
       "awayTeam": "Dynamic",
       "time": "26.12.2026 18:30",
@@ -20138,7 +20229,8 @@
       "qualifies": false,
       "channelQualifies": false,
       "channelSkipReasons": [
-        "base_qualification_failed"
+        "base_qualification_failed",
+        "match_already_started"
       ],
       "channelSkipWarnings": [
         "fan_vote_missing"
@@ -20148,7 +20240,7 @@
         "draw": 0,
         "away": 4,
         "total": 5,
-        "winRate": 20
+        "winRate": 80
       },
       "homeForm": [
         "L",
@@ -20284,7 +20376,7 @@
       "sofascore": null,
       "sofascoreFound": null,
       "sofascoreSkipReason": null,
-      "focusTeam": "home",
+      "focusTeam": "away",
       "scoring": null,
       "tennis": null,
       "baseball": null,
@@ -20296,7 +20388,7 @@
       "predictionGrade": null
     },
     {
-      "id": 7281338999451053217,
+      "id": -6451786573614727078,
       "homeTeam": "Mega MIS K",
       "awayTeam": "Nibak K",
       "time": "26.12.2026 18:00",
@@ -20319,7 +20411,7 @@
         "draw": 0,
         "away": 1,
         "total": 1,
-        "winRate": 0
+        "winRate": 100
       },
       "homeForm": [
         "L",
@@ -20453,7 +20545,7 @@
       "sofascore": null,
       "sofascoreFound": null,
       "sofascoreSkipReason": null,
-      "focusTeam": "home",
+      "focusTeam": "away",
       "scoring": null,
       "tennis": null,
       "baseball": null,
@@ -20465,7 +20557,7 @@
       "predictionGrade": null
     },
     {
-      "id": 7650909058550457897,
+      "id": -9128214150956845259,
       "homeTeam": "KK Triglav Kranj",
       "awayTeam": "Sencur",
       "time": "26.12.2026 17:00",
@@ -20475,9 +20567,9 @@
       "sport": "basketball",
       "matchUrl": "https://www.livesport.com/pl/mecz/koszykowka/kk-triglav-kranj-EX8RRwmr/sencur-QaoB3gNj/?mid=zPUzDVEr",
       "qualifies": true,
-      "channelQualifies": true,
+      "channelQualifies": false,
       "channelSkipReasons": [
-        "base_qualification_failed",
+        "odds_below_threshold",
         "match_already_started"
       ],
       "channelSkipWarnings": [
@@ -20488,7 +20580,7 @@
         "draw": 0,
         "away": 3,
         "total": 5,
-        "winRate": 40
+        "winRate": 60
       },
       "homeForm": [
         "W",
@@ -20630,9 +20722,9 @@
       "category": null,
       "nationalFriendly": false,
       "odds": {
-        "home": 3.4,
+        "home": 3.5,
         "draw": null,
-        "away": 1.35,
+        "away": 1.33,
         "bookmaker": "Pinnacle"
       },
       "forebet": {
@@ -20646,26 +20738,26 @@
         "awayProb": 75
       },
       "sofascore": {
-        "home": 35,
+        "home": 38,
         "draw": null,
-        "away": 65,
-        "votes": 193
+        "away": 62,
+        "votes": 232
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
-      "focusTeam": "home",
+      "focusTeam": "away",
       "scoring": {
         "pick": "2",
-        "prob": 72.1,
-        "ev": -0.027,
-        "edge": -2.0,
+        "prob": 72.8,
+        "ev": -0.032,
+        "edge": -2.4,
         "kelly": 0.0,
         "confidence": 52.0,
         "dataQuality": 0.82
       },
       "tennis": null,
       "baseball": null,
-      "confidence": 0,
+      "confidence": 78,
       "value_bet": false,
       "dataQuality": {
         "sources_available": 4,
@@ -20679,7 +20771,7 @@
         "form_available": true,
         "h2h_count": 5,
         "consensus_strength": "strong",
-        "market_model_gap": -1.974,
+        "market_model_gap": -2.388,
         "skip_reason": null
       },
       "availability": {
@@ -20696,7 +20788,7 @@
       },
       "explanation": {
         "primary_factors": [
-          "Model probability: 72%",
+          "Model probability: 73%",
           "Source consensus: strong (3/4)",
           "Form advantage confirmed"
         ],
@@ -20705,13 +20797,13 @@
         ],
         "data_quality_note": "4/4 sources available (quality: 100%)",
         "availability_note": "",
-        "expected_edge": -2.0,
+        "expected_edge": -2.4,
         "consensus_note": "strong (3 sources agree)"
       },
       "predictionGrade": "B"
     },
     {
-      "id": 4983199860822524104,
+      "id": 6775759794289303672,
       "homeTeam": "Kaohsiung Aquas",
       "awayTeam": "Hsinchu Jko Lioneers",
       "time": "26.12.2026 06:30",
@@ -20723,6 +20815,7 @@
       "qualifies": true,
       "channelQualifies": false,
       "channelSkipReasons": [
+        "base_qualification_failed",
         "match_already_started"
       ],
       "channelSkipWarnings": [
@@ -20733,7 +20826,7 @@
         "draw": 0,
         "away": 2,
         "total": 5,
-        "winRate": 60
+        "winRate": 40
       },
       "homeForm": [
         "W",
@@ -20891,7 +20984,7 @@
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
-      "focusTeam": "home",
+      "focusTeam": "away",
       "scoring": {
         "pick": "1",
         "prob": 70.1,
@@ -20903,7 +20996,7 @@
       },
       "tennis": null,
       "baseball": null,
-      "confidence": 55.0,
+      "confidence": 0,
       "value_bet": false,
       "dataQuality": {
         "sources_available": 4,
@@ -20949,7 +21042,7 @@
       "predictionGrade": "B"
     },
     {
-      "id": -408347665320596645,
+      "id": 8919623334958136441,
       "homeTeam": "Taipei Taishin Mars",
       "awayTeam": "New Taipei Kings",
       "time": "26.12.2026 09:00",
@@ -20961,7 +21054,6 @@
       "qualifies": true,
       "channelQualifies": false,
       "channelSkipReasons": [
-        "base_qualification_failed",
         "match_already_started"
       ],
       "channelSkipWarnings": [
@@ -20972,7 +21064,7 @@
         "draw": 0,
         "away": 5,
         "total": 5,
-        "winRate": 0
+        "winRate": 100
       },
       "homeForm": [
         "L",
@@ -21127,7 +21219,7 @@
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
-      "focusTeam": "home",
+      "focusTeam": "away",
       "scoring": {
         "pick": "2",
         "prob": 41.7,
@@ -21139,7 +21231,7 @@
       },
       "tennis": null,
       "baseball": null,
-      "confidence": 0,
+      "confidence": 62,
       "value_bet": false,
       "dataQuality": {
         "sources_available": 4,
@@ -21184,7 +21276,7 @@
       "predictionGrade": "C"
     },
     {
-      "id": 152649008960712940,
+      "id": -5261792423631701791,
       "homeTeam": "Denizli Basket",
       "awayTeam": "Fenerbahce",
       "time": "26.12.2026 10:00",
@@ -21196,7 +21288,7 @@
       "qualifies": true,
       "channelQualifies": false,
       "channelSkipReasons": [
-        "base_qualification_failed",
+        "odds_below_threshold",
         "match_already_started"
       ],
       "channelSkipWarnings": [
@@ -21207,14 +21299,14 @@
         "draw": 0,
         "away": 4,
         "total": 5,
-        "winRate": 20
+        "winRate": 80
       },
       "homeForm": [
         "L",
+        "L",
         "D",
         "W",
-        "L",
-        "W"
+        "L"
       ],
       "awayForm": [
         "W",
@@ -21224,8 +21316,8 @@
         "W"
       ],
       "homeFormHome": [
+        "L",
         "D",
-        "W",
         "W",
         "W",
         "W"
@@ -21234,7 +21326,7 @@
         "W",
         "W",
         "W",
-        "L",
+        "W",
         "L"
       ],
       "formAdvantage": true,
@@ -21243,10 +21335,10 @@
       "form": {
         "home": [
           "L",
+          "L",
           "D",
           "W",
-          "L",
-          "W"
+          "L"
         ],
         "away": [
           "W",
@@ -21256,8 +21348,8 @@
           "W"
         ],
         "homeAtHome": [
+          "L",
           "D",
-          "W",
           "W",
           "W",
           "W"
@@ -21266,15 +21358,15 @@
           "W",
           "W",
           "W",
-          "L",
+          "W",
           "L"
         ],
         "homeClean": [
           "L",
+          "L",
           "D",
           "W",
-          "L",
-          "W"
+          "L"
         ],
         "awayClean": [
           "W",
@@ -21284,8 +21376,8 @@
           "W"
         ],
         "homeAtHomeClean": [
+          "L",
           "D",
-          "W",
           "W",
           "W",
           "W"
@@ -21294,12 +21386,11 @@
           "W",
           "W",
           "W",
-          "L",
+          "W",
           "L"
         ],
         "homeCup": [
           "L",
-          "W",
           "W"
         ],
         "awayCup": [
@@ -21314,19 +21405,19 @@
           "Euroleague (Europa)"
         ],
         "homeCompetitions": [
-          "FIBA Europe Cup (Europa)",
-          "Super Lig (Turcja)"
+          "Super Lig (Turcja)",
+          "FIBA Europe Cup (Europa)"
         ],
         "awayCompetitions": [
-          "Euroleague (Europa)",
-          "Super Lig (Turcja)"
+          "Super Lig (Turcja)",
+          "Euroleague (Europa)"
         ],
         "homeSeason": [
           "L",
+          "L",
           "D",
           "W",
-          "L",
-          "W"
+          "L"
         ],
         "awaySeason": [
           "W",
@@ -21336,8 +21427,8 @@
           "W"
         ],
         "homeAtHomeSeason": [
+          "L",
           "D",
-          "W",
           "W",
           "W",
           "W"
@@ -21346,7 +21437,7 @@
           "W",
           "W",
           "W",
-          "L",
+          "W",
           "L"
         ],
         "homeSeasonMatches": 5,
@@ -21379,7 +21470,7 @@
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
-      "focusTeam": "home",
+      "focusTeam": "away",
       "scoring": {
         "pick": "2",
         "prob": 87.8,
@@ -21391,7 +21482,7 @@
       },
       "tennis": null,
       "baseball": null,
-      "confidence": 0,
+      "confidence": 92,
       "value_bet": false,
       "dataQuality": {
         "sources_available": 4,
@@ -21437,7 +21528,7 @@
       "predictionGrade": "B"
     },
     {
-      "id": 8443742408747348119,
+      "id": 8469209833052293714,
       "homeTeam": "Galatasaray",
       "awayTeam": "Turk Telekom",
       "time": "26.12.2026 12:30",
@@ -21460,26 +21551,26 @@
         "draw": 0,
         "away": 4,
         "total": 5,
-        "winRate": 20
+        "winRate": 80
       },
       "homeForm": [
         "W",
-        "L",
         "W",
         "L",
-        "W"
+        "W",
+        "L"
       ],
       "awayForm": [
         "L",
         "L",
         "L",
-        "W",
-        "L"
+        "L",
+        "W"
       ],
       "homeFormHome": [
         "W",
-        "L",
         "W",
+        "L",
         "W",
         "W"
       ],
@@ -21496,22 +21587,22 @@
       "form": {
         "home": [
           "W",
-          "L",
           "W",
           "L",
-          "W"
+          "W",
+          "L"
         ],
         "away": [
           "L",
           "L",
           "L",
-          "W",
-          "L"
+          "L",
+          "W"
         ],
         "homeAtHome": [
           "W",
-          "L",
           "W",
+          "L",
           "W",
           "W"
         ],
@@ -21524,22 +21615,22 @@
         ],
         "homeClean": [
           "W",
-          "L",
           "W",
           "L",
-          "W"
+          "W",
+          "L"
         ],
         "awayClean": [
           "L",
           "L",
           "L",
-          "W",
-          "L"
+          "L",
+          "W"
         ],
         "homeAtHomeClean": [
           "W",
-          "L",
           "W",
+          "L",
           "W",
           "W"
         ],
@@ -21556,7 +21647,6 @@
         ],
         "awayCup": [
           "L",
-          "L",
           "L"
         ],
         "homeCupCompetitions": [
@@ -21566,31 +21656,31 @@
           "Eurocup (Europa)"
         ],
         "homeCompetitions": [
-          "Liga Mistrzów (Europa)",
-          "Super Lig (Turcja)"
+          "Super Lig (Turcja)",
+          "Liga Mistrzów (Europa)"
         ],
         "awayCompetitions": [
-          "Eurocup (Europa)",
-          "Super Lig (Turcja)"
+          "Super Lig (Turcja)",
+          "Eurocup (Europa)"
         ],
         "homeSeason": [
           "W",
-          "L",
           "W",
           "L",
-          "W"
+          "W",
+          "L"
         ],
         "awaySeason": [
           "L",
           "L",
           "L",
-          "W",
-          "L"
+          "L",
+          "W"
         ],
         "homeAtHomeSeason": [
           "W",
-          "L",
           "W",
+          "L",
           "W",
           "W"
         ],
@@ -21612,7 +21702,7 @@
       "sofascore": null,
       "sofascoreFound": null,
       "sofascoreSkipReason": null,
-      "focusTeam": "home",
+      "focusTeam": "away",
       "scoring": null,
       "tennis": null,
       "baseball": null,
@@ -21624,7 +21714,7 @@
       "predictionGrade": null
     },
     {
-      "id": 7200046750369434785,
+      "id": -325731884872565592,
       "homeTeam": "Besiktas",
       "awayTeam": "Korfez Basket",
       "time": "26.12.2026 15:00",
@@ -21636,7 +21726,7 @@
       "qualifies": true,
       "channelQualifies": false,
       "channelSkipReasons": [
-        "odds_below_threshold",
+        "base_qualification_failed",
         "match_already_started"
       ],
       "channelSkipWarnings": [
@@ -21647,7 +21737,7 @@
         "draw": 0,
         "away": 1,
         "total": 5,
-        "winRate": 80
+        "winRate": 20
       },
       "homeForm": [
         "L",
@@ -21819,7 +21909,7 @@
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
-      "focusTeam": "home",
+      "focusTeam": "away",
       "scoring": {
         "pick": "1",
         "prob": 80.0,
@@ -21831,7 +21921,7 @@
       },
       "tennis": null,
       "baseball": null,
-      "confidence": 72,
+      "confidence": 0,
       "value_bet": false,
       "dataQuality": {
         "sources_available": 4,
@@ -21876,7 +21966,7 @@
       "predictionGrade": "B"
     },
     {
-      "id": -6918624010210869751,
+      "id": 4056071386621381367,
       "homeTeam": "Cayirova",
       "awayTeam": "Anadolu Efes",
       "time": "26.12.2026 17:30",
@@ -21899,7 +21989,7 @@
         "draw": 0,
         "away": 0,
         "total": 5,
-        "winRate": 40
+        "winRate": 0
       },
       "homeForm": [],
       "awayForm": [],
@@ -21938,7 +22028,7 @@
       "sofascore": null,
       "sofascoreFound": null,
       "sofascoreSkipReason": null,
-      "focusTeam": "home",
+      "focusTeam": "away",
       "scoring": null,
       "tennis": null,
       "baseball": null,
@@ -21950,7 +22040,7 @@
       "predictionGrade": null
     },
     {
-      "id": 1164502540792799317,
+      "id": 6625279410793745247,
       "homeTeam": "Fenerbahce 2",
       "awayTeam": "Ankara Kolejliler",
       "time": "26.12.2026 11:00",
@@ -21973,13 +22063,13 @@
         "draw": 0,
         "away": 3,
         "total": 5,
-        "winRate": 40
+        "winRate": 60
       },
       "homeForm": [
+        "W",
         "L",
         "W",
         "W",
-        "L",
         "L"
       ],
       "awayForm": [
@@ -21992,26 +22082,26 @@
       "homeFormHome": [
         "W",
         "W",
-        "L",
         "W",
-        "L"
+        "L",
+        "W"
       ],
       "awayFormAway": [
         "L",
         "L",
         "L",
         "L",
-        "W"
+        "L"
       ],
       "formAdvantage": false,
       "earlySeason": false,
       "seasonFormConflict": false,
       "form": {
         "home": [
+          "W",
           "L",
           "W",
           "W",
-          "L",
           "L"
         ],
         "away": [
@@ -22024,22 +22114,22 @@
         "homeAtHome": [
           "W",
           "W",
-          "L",
           "W",
-          "L"
+          "L",
+          "W"
         ],
         "awayAtAway": [
           "L",
           "L",
           "L",
           "L",
-          "W"
+          "L"
         ],
         "homeClean": [
+          "W",
           "L",
           "W",
           "W",
-          "L",
           "L"
         ],
         "awayClean": [
@@ -22052,16 +22142,16 @@
         "homeAtHomeClean": [
           "W",
           "W",
-          "L",
           "W",
-          "L"
+          "L",
+          "W"
         ],
         "awayAtAwayClean": [
           "L",
           "L",
           "L",
           "L",
-          "W"
+          "L"
         ],
         "homeCup": null,
         "awayCup": null,
@@ -22074,10 +22164,10 @@
           "TBL (Turcja)"
         ],
         "homeSeason": [
+          "W",
           "L",
           "W",
           "W",
-          "L",
           "L"
         ],
         "awaySeason": [
@@ -22090,10 +22180,12 @@
         "homeAtHomeSeason": [
           "W",
           "W",
+          "W",
           "L",
           "W"
         ],
         "awayAtAwaySeason": [
+          "L",
           "L",
           "L",
           "L",
@@ -22110,7 +22202,7 @@
       "sofascore": null,
       "sofascoreFound": null,
       "sofascoreSkipReason": null,
-      "focusTeam": "home",
+      "focusTeam": "away",
       "scoring": null,
       "tennis": null,
       "baseball": null,
@@ -22122,7 +22214,7 @@
       "predictionGrade": null
     },
     {
-      "id": 8534985219960119318,
+      "id": -3648200614959180811,
       "homeTeam": "iLab Basketbol",
       "awayTeam": "Kecioren Baglum",
       "time": "26.12.2026 12:30",
@@ -22134,6 +22226,7 @@
       "qualifies": true,
       "channelQualifies": false,
       "channelSkipReasons": [
+        "base_qualification_failed",
         "match_already_started"
       ],
       "channelSkipWarnings": [
@@ -22144,7 +22237,7 @@
         "draw": 0,
         "away": 0,
         "total": 1,
-        "winRate": 100
+        "winRate": 0
       },
       "homeForm": [
         "W",
@@ -22302,7 +22395,7 @@
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
-      "focusTeam": "home",
+      "focusTeam": "away",
       "scoring": {
         "pick": "1",
         "prob": 66.6,
@@ -22314,7 +22407,7 @@
       },
       "tennis": null,
       "baseball": null,
-      "confidence": 72,
+      "confidence": 0,
       "value_bet": false,
       "dataQuality": {
         "sources_available": 4,
@@ -22359,7 +22452,7 @@
       "predictionGrade": "B"
     },
     {
-      "id": -250341717017334382,
+      "id": 531834812219867417,
       "homeTeam": "Gaziantep",
       "awayTeam": "Balikesir",
       "time": "26.12.2026 13:00",
@@ -22371,7 +22464,7 @@
       "qualifies": true,
       "channelQualifies": false,
       "channelSkipReasons": [
-        "odds_below_threshold",
+        "base_qualification_failed",
         "match_already_started"
       ],
       "channelSkipWarnings": [
@@ -22382,7 +22475,7 @@
         "draw": 0,
         "away": 0,
         "total": 5,
-        "winRate": 100
+        "winRate": 0
       },
       "homeForm": [
         "W",
@@ -22539,7 +22632,7 @@
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
-      "focusTeam": "home",
+      "focusTeam": "away",
       "scoring": {
         "pick": "1",
         "prob": 90.4,
@@ -22551,7 +22644,7 @@
       },
       "tennis": null,
       "baseball": null,
-      "confidence": 92,
+      "confidence": 0,
       "value_bet": false,
       "dataQuality": {
         "sources_available": 4,
@@ -22597,7 +22690,7 @@
       "predictionGrade": "B"
     },
     {
-      "id": -6280664948252219566,
+      "id": -1013786584996036765,
       "homeTeam": "OGM Ormanspor",
       "awayTeam": "Mersin SK",
       "time": "26.12.2026 13:00",
@@ -22620,13 +22713,13 @@
         "draw": 0,
         "away": 4,
         "total": 5,
-        "winRate": 20
+        "winRate": 80
       },
       "homeForm": [
         "W",
         "W",
-        "L",
         "W",
+        "L",
         "W"
       ],
       "awayForm": [
@@ -22640,15 +22733,15 @@
         "W",
         "W",
         "W",
-        "D",
-        "W"
+        "W",
+        "D"
       ],
       "awayFormAway": [
         "L",
         "L",
         "L",
         "L",
-        "W"
+        "L"
       ],
       "formAdvantage": false,
       "earlySeason": false,
@@ -22657,8 +22750,8 @@
         "home": [
           "W",
           "W",
-          "L",
           "W",
+          "L",
           "W"
         ],
         "away": [
@@ -22672,21 +22765,21 @@
           "W",
           "W",
           "W",
-          "D",
-          "W"
+          "W",
+          "D"
         ],
         "awayAtAway": [
           "L",
           "L",
           "L",
           "L",
-          "W"
+          "L"
         ],
         "homeClean": [
           "W",
           "W",
-          "L",
           "W",
+          "L",
           "W"
         ],
         "awayClean": [
@@ -22700,15 +22793,15 @@
           "W",
           "W",
           "W",
-          "D",
-          "W"
+          "W",
+          "D"
         ],
         "awayAtAwayClean": [
           "L",
           "L",
           "L",
           "L",
-          "W"
+          "L"
         ],
         "homeCup": null,
         "awayCup": null,
@@ -22723,8 +22816,8 @@
         "homeSeason": [
           "W",
           "W",
-          "L",
           "W",
+          "L",
           "W"
         ],
         "awaySeason": [
@@ -22738,9 +22831,11 @@
           "W",
           "W",
           "W",
+          "W",
           "D"
         ],
         "awayAtAwaySeason": [
+          "L",
           "L",
           "L",
           "L",
@@ -22757,7 +22852,7 @@
       "sofascore": null,
       "sofascoreFound": null,
       "sofascoreSkipReason": null,
-      "focusTeam": "home",
+      "focusTeam": "away",
       "scoring": null,
       "tennis": null,
       "baseball": null,
@@ -22769,7 +22864,7 @@
       "predictionGrade": null
     },
     {
-      "id": -6198992586338005511,
+      "id": 7855184080640957629,
       "homeTeam": "Goztepe",
       "awayTeam": "Buyukcekmece",
       "time": "26.12.2026 13:30",
@@ -22781,6 +22876,7 @@
       "qualifies": true,
       "channelQualifies": false,
       "channelSkipReasons": [
+        "base_qualification_failed",
         "match_already_started"
       ],
       "channelSkipWarnings": [
@@ -22791,7 +22887,7 @@
         "draw": 0,
         "away": 0,
         "total": 1,
-        "winRate": 100
+        "winRate": 0
       },
       "homeForm": [
         "W",
@@ -22949,7 +23045,7 @@
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
-      "focusTeam": "home",
+      "focusTeam": "away",
       "scoring": {
         "pick": "1",
         "prob": 67.8,
@@ -22961,7 +23057,7 @@
       },
       "tennis": null,
       "baseball": null,
-      "confidence": 72,
+      "confidence": 0,
       "value_bet": false,
       "dataQuality": {
         "sources_available": 4,
@@ -23006,7 +23102,7 @@
       "predictionGrade": "B"
     },
     {
-      "id": -7067677554956665438,
+      "id": -4612282533728223555,
       "homeTeam": "MKE Ankaragucu",
       "awayTeam": "CO Basket",
       "time": "26.12.2026 15:00",
@@ -23018,6 +23114,7 @@
       "qualifies": true,
       "channelQualifies": false,
       "channelSkipReasons": [
+        "base_qualification_failed",
         "match_already_started"
       ],
       "channelSkipWarnings": [
@@ -23028,7 +23125,7 @@
         "draw": 0,
         "away": 2,
         "total": 5,
-        "winRate": 60
+        "winRate": 40
       },
       "homeForm": [
         "W",
@@ -23186,7 +23283,7 @@
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
-      "focusTeam": "home",
+      "focusTeam": "away",
       "scoring": {
         "pick": "1",
         "prob": 67.8,
@@ -23198,7 +23295,7 @@
       },
       "tennis": null,
       "baseball": null,
-      "confidence": 78,
+      "confidence": 0,
       "value_bet": false,
       "dataQuality": {
         "sources_available": 4,
@@ -23243,7 +23340,7 @@
       "predictionGrade": "B"
     },
     {
-      "id": -6345655114057352146,
+      "id": -6299118489840296656,
       "homeTeam": "Tesvikiye",
       "awayTeam": "ITU",
       "time": "26.12.2026 13:30",
@@ -23253,9 +23350,8 @@
       "sport": "basketball",
       "matchUrl": "https://www.livesport.com/pl/mecz/koszykowka/itu-fRvOaypc/tesvikiye-rXBVsexL/?mid=GC7CWUt9",
       "qualifies": true,
-      "channelQualifies": true,
+      "channelQualifies": false,
       "channelSkipReasons": [
-        "base_qualification_failed",
         "match_already_started"
       ],
       "channelSkipWarnings": [
@@ -23266,35 +23362,35 @@
         "draw": 0,
         "away": 2,
         "total": 2,
-        "winRate": 0
+        "winRate": 100
       },
       "homeForm": [
         "L",
         "L",
-        "W",
         "L",
-        "W"
+        "W",
+        "L"
       ],
       "awayForm": [
         "W",
-        "L",
-        "L",
         "W",
+        "L",
+        "L",
         "W"
       ],
       "homeFormHome": [
         "L",
-        "W",
-        "W",
-        "W",
-        "L"
-      ],
-      "awayFormAway": [
-        "W",
         "L",
         "W",
         "W",
-        "L"
+        "W"
+      ],
+      "awayFormAway": [
+        "W",
+        "W",
+        "L",
+        "W",
+        "W"
       ],
       "formAdvantage": true,
       "earlySeason": false,
@@ -23303,58 +23399,58 @@
         "home": [
           "L",
           "L",
-          "W",
           "L",
-          "W"
+          "W",
+          "L"
         ],
         "away": [
           "W",
-          "L",
-          "L",
           "W",
+          "L",
+          "L",
           "W"
         ],
         "homeAtHome": [
           "L",
-          "W",
-          "W",
-          "W",
-          "L"
-        ],
-        "awayAtAway": [
-          "W",
           "L",
           "W",
           "W",
-          "L"
+          "W"
+        ],
+        "awayAtAway": [
+          "W",
+          "W",
+          "L",
+          "W",
+          "W"
         ],
         "homeClean": [
           "L",
           "L",
-          "W",
           "L",
-          "W"
+          "W",
+          "L"
         ],
         "awayClean": [
           "W",
-          "L",
-          "L",
           "W",
+          "L",
+          "L",
           "W"
         ],
         "homeAtHomeClean": [
           "L",
-          "W",
-          "W",
-          "W",
-          "L"
-        ],
-        "awayAtAwayClean": [
-          "W",
           "L",
           "W",
           "W",
-          "L"
+          "W"
+        ],
+        "awayAtAwayClean": [
+          "W",
+          "W",
+          "L",
+          "W",
+          "W"
         ],
         "homeCup": null,
         "awayCup": null,
@@ -23369,24 +23465,26 @@
         "homeSeason": [
           "L",
           "L",
-          "W",
           "L",
-          "W"
+          "W",
+          "L"
         ],
         "awaySeason": [
           "W",
-          "L",
-          "L",
           "W",
+          "L",
+          "L",
           "W"
         ],
         "homeAtHomeSeason": [
+          "L",
           "L",
           "W",
           "W",
           "W"
         ],
         "awayAtAwaySeason": [
+          "W",
           "W",
           "L",
           "W",
@@ -23422,19 +23520,19 @@
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
-      "focusTeam": "home",
+      "focusTeam": "away",
       "scoring": {
         "pick": "2",
-        "prob": 63.5,
-        "ev": -0.016,
-        "edge": -1.1,
+        "prob": 64.5,
+        "ev": -0.001,
+        "edge": -0.1,
         "kelly": 0.0,
-        "confidence": 54.0,
+        "confidence": 47.0,
         "dataQuality": 0.82
       },
       "tennis": null,
       "baseball": null,
-      "confidence": 0,
+      "confidence": 75,
       "value_bet": false,
       "dataQuality": {
         "sources_available": 4,
@@ -23446,9 +23544,9 @@
         "gemini_available": true,
         "odds_available": true,
         "form_available": true,
-        "h2h_count": 1,
-        "consensus_strength": "moderate",
-        "market_model_gap": -1.016,
+        "h2h_count": 2,
+        "consensus_strength": "strong",
+        "market_model_gap": -0.016,
         "skip_reason": null
       },
       "availability": {
@@ -23465,7 +23563,7 @@
       },
       "explanation": {
         "primary_factors": [
-          "Source consensus: moderate (2/4)",
+          "Source consensus: strong (3/4)",
           "Form advantage confirmed"
         ],
         "risk_factors": [
@@ -23473,13 +23571,13 @@
         ],
         "data_quality_note": "4/4 sources available (quality: 100%)",
         "availability_note": "",
-        "expected_edge": -1.1,
-        "consensus_note": "moderate (2 sources agree)"
+        "expected_edge": -0.1,
+        "consensus_note": "strong (3 sources agree)"
       },
-      "predictionGrade": "C"
+      "predictionGrade": "B"
     },
     {
-      "id": -5347707121320603969,
+      "id": -1448637662545852340,
       "homeTeam": "Bayrampasa",
       "awayTeam": "Kocaeli BŞB Kağıtspor",
       "time": "26.12.2026 14:00",
@@ -23491,7 +23589,7 @@
       "qualifies": true,
       "channelQualifies": false,
       "channelSkipReasons": [
-        "fan_vote_below_threshold:51/55",
+        "base_qualification_failed",
         "match_already_started"
       ],
       "channelSkipWarnings": [
@@ -23502,7 +23600,7 @@
         "draw": 0,
         "away": 0,
         "total": 2,
-        "winRate": 100
+        "winRate": 0
       },
       "homeForm": [
         "W",
@@ -23660,7 +23758,7 @@
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
-      "focusTeam": "home",
+      "focusTeam": "away",
       "scoring": {
         "pick": "1",
         "prob": 47.4,
@@ -23672,7 +23770,7 @@
       },
       "tennis": null,
       "baseball": null,
-      "confidence": 52,
+      "confidence": 0,
       "value_bet": false,
       "dataQuality": {
         "sources_available": 4,
@@ -23715,7 +23813,7 @@
       "predictionGrade": "D"
     },
     {
-      "id": 8162325033248018370,
+      "id": 4186114163509946897,
       "homeTeam": "Manisa",
       "awayTeam": "Antalya",
       "time": "26.12.2026 14:00",
@@ -23727,7 +23825,7 @@
       "qualifies": true,
       "channelQualifies": false,
       "channelSkipReasons": [
-        "odds_below_threshold",
+        "base_qualification_failed",
         "match_already_started"
       ],
       "channelSkipWarnings": [
@@ -23738,7 +23836,7 @@
         "draw": 0,
         "away": 0,
         "total": 2,
-        "winRate": 100
+        "winRate": 0
       },
       "homeForm": [
         "W",
@@ -23896,7 +23994,7 @@
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
-      "focusTeam": "home",
+      "focusTeam": "away",
       "scoring": {
         "pick": "1",
         "prob": 89.2,
@@ -23908,7 +24006,7 @@
       },
       "tennis": null,
       "baseball": null,
-      "confidence": 90,
+      "confidence": 0,
       "value_bet": false,
       "dataQuality": {
         "sources_available": 4,
@@ -23954,7 +24052,7 @@
       "predictionGrade": "B"
     },
     {
-      "id": 5054758817484434682,
+      "id": -6427865933987054603,
       "homeTeam": "Corum",
       "awayTeam": "Konya BBSK 2",
       "time": "26.12.2026 15:00",
@@ -23975,97 +24073,97 @@
       "h2h": {
         "home": 0,
         "draw": 0,
-        "away": 1,
-        "total": 1,
-        "winRate": 0
+        "away": 2,
+        "total": 2,
+        "winRate": 100
       },
       "homeForm": [
+        "L",
         "W",
         "W",
         "L",
-        "D",
-        "W"
+        "D"
       ],
       "awayForm": [
+        "W",
         "L",
         "D",
-        "L",
         "L",
         "L"
       ],
       "homeFormHome": [
-        "W",
         "L",
         "W",
         "L",
+        "W",
         "L"
       ],
       "awayFormAway": [
+        "W",
         "L",
         "L",
         "L",
-        "L",
-        "W"
+        "L"
       ],
       "formAdvantage": false,
       "earlySeason": false,
       "seasonFormConflict": false,
       "form": {
         "home": [
+          "L",
           "W",
           "W",
           "L",
-          "D",
-          "W"
+          "D"
         ],
         "away": [
+          "W",
           "L",
           "D",
-          "L",
           "L",
           "L"
         ],
         "homeAtHome": [
-          "W",
           "L",
           "W",
           "L",
+          "W",
           "L"
         ],
         "awayAtAway": [
+          "W",
           "L",
           "L",
           "L",
-          "L",
-          "W"
+          "L"
         ],
         "homeClean": [
+          "L",
           "W",
           "W",
           "L",
-          "D",
-          "W"
+          "D"
         ],
         "awayClean": [
+          "W",
           "L",
           "D",
-          "L",
           "L",
           "L"
         ],
         "homeAtHomeClean": [
-          "W",
           "L",
           "W",
           "L",
+          "W",
           "L"
         ],
         "awayAtAwayClean": [
+          "W",
           "L",
           "L",
           "L",
-          "L",
-          "W"
+          "L"
         ],
         "homeCup": null,
         "awayCup": null,
@@ -24078,26 +24176,28 @@
           "TB2L (Turcja)"
         ],
         "homeSeason": [
+          "L",
           "W",
           "W",
           "L",
-          "D",
-          "W"
+          "D"
         ],
         "awaySeason": [
+          "W",
           "L",
           "D",
-          "L",
           "L",
           "L"
         ],
         "homeAtHomeSeason": [
+          "L",
           "W",
           "L",
           "W",
           "L"
         ],
         "awayAtAwaySeason": [
+          "W",
           "L",
           "L",
           "L",
@@ -24114,7 +24214,7 @@
       "sofascore": null,
       "sofascoreFound": null,
       "sofascoreSkipReason": null,
-      "focusTeam": "home",
+      "focusTeam": "away",
       "scoring": null,
       "tennis": null,
       "baseball": null,
@@ -24126,7 +24226,7 @@
       "predictionGrade": null
     },
     {
-      "id": 9181458172996678560,
+      "id": -6016988946853443323,
       "homeTeam": "Gungoren Doruk",
       "awayTeam": "Beylikduzu",
       "time": "26.12.2026 16:00",
@@ -24145,11 +24245,11 @@
         "fan_vote_missing"
       ],
       "h2h": {
-        "home": 1,
+        "home": 2,
         "draw": 0,
         "away": 2,
-        "total": 3,
-        "winRate": 33
+        "total": 4,
+        "winRate": 50
       },
       "homeForm": [
         "L",
@@ -24286,7 +24386,7 @@
       "sofascore": null,
       "sofascoreFound": null,
       "sofascoreSkipReason": null,
-      "focusTeam": "home",
+      "focusTeam": "away",
       "scoring": null,
       "tennis": null,
       "baseball": null,
@@ -24298,7 +24398,7 @@
       "predictionGrade": null
     },
     {
-      "id": 6380669257227360665,
+      "id": 3532198742314644275,
       "homeTeam": "Titan Akademi",
       "awayTeam": "Corlu",
       "time": "26.12.2026 17:00",
@@ -24308,9 +24408,8 @@
       "sport": "basketball",
       "matchUrl": "https://www.livesport.com/pl/mecz/koszykowka/corlu-p0eG7Q3F/titan-akademi-UTVQ7f7j/?mid=YV26L4Y7",
       "qualifies": true,
-      "channelQualifies": true,
+      "channelQualifies": false,
       "channelSkipReasons": [
-        "base_qualification_failed",
         "match_already_started"
       ],
       "channelSkipWarnings": [
@@ -24321,7 +24420,7 @@
         "draw": 0,
         "away": 1,
         "total": 1,
-        "winRate": 0
+        "winRate": 100
       },
       "homeForm": [
         "L",
@@ -24470,14 +24569,14 @@
         "awayProb": 67
       },
       "sofascore": {
-        "home": 7,
+        "home": 9,
         "draw": null,
-        "away": 93,
-        "votes": 91
+        "away": 91,
+        "votes": 116
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
-      "focusTeam": "home",
+      "focusTeam": "away",
       "scoring": {
         "pick": "2",
         "prob": 65.0,
@@ -24489,7 +24588,7 @@
       },
       "tennis": null,
       "baseball": null,
-      "confidence": 0,
+      "confidence": 72,
       "value_bet": false,
       "dataQuality": {
         "sources_available": 4,
@@ -24534,7 +24633,7 @@
       "predictionGrade": "B"
     },
     {
-      "id": 4796945523197056383,
+      "id": 6754440069144368853,
       "homeTeam": "Mersin K",
       "awayTeam": "Emlak Konut Gelisim 2 K",
       "time": "26.12.2026 13:00",
@@ -24546,7 +24645,7 @@
       "qualifies": true,
       "channelQualifies": false,
       "channelSkipReasons": [
-        "odds_below_threshold",
+        "base_qualification_failed",
         "match_already_started"
       ],
       "channelSkipWarnings": [
@@ -24557,7 +24656,7 @@
         "draw": 0,
         "away": 2,
         "total": 5,
-        "winRate": 60
+        "winRate": 40
       },
       "homeForm": [
         "W",
@@ -24712,7 +24811,7 @@
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
-      "focusTeam": "home",
+      "focusTeam": "away",
       "scoring": {
         "pick": "1",
         "prob": 83.8,
@@ -24724,7 +24823,7 @@
       },
       "tennis": null,
       "baseball": null,
-      "confidence": 82,
+      "confidence": 0,
       "value_bet": false,
       "dataQuality": {
         "sources_available": 4,
@@ -24769,7 +24868,7 @@
       "predictionGrade": "B"
     },
     {
-      "id": -6130818006182632950,
+      "id": 1450020568776672900,
       "homeTeam": "Istanbul Utku K",
       "awayTeam": "Burhaniye K",
       "time": "26.12.2026 16:00",
@@ -24781,45 +24880,45 @@
       "qualifies": true,
       "channelQualifies": false,
       "channelSkipReasons": [
-        "odds_below_threshold",
+        "base_qualification_failed",
         "match_already_started"
       ],
       "channelSkipWarnings": [
         "fan_vote_missing"
       ],
       "h2h": {
-        "home": 4,
+        "home": 0,
         "draw": 0,
-        "away": 0,
-        "total": 5,
-        "winRate": 80
+        "away": 1,
+        "total": 1,
+        "winRate": 100
       },
       "homeForm": [
+        "L",
         "D",
         "W",
         "L",
-        "W",
         "W"
       ],
       "awayForm": [
         "W",
+        "W",
         "L",
         "L",
-        "L",
-        "W"
+        "L"
       ],
       "homeFormHome": [
+        "L",
         "D",
         "W",
         "W",
-        "L",
-        "W"
+        "L"
       ],
       "awayFormAway": [
+        "W",
         "L",
         "L",
         "W",
-        "L",
         "L"
       ],
       "formAdvantage": true,
@@ -24827,59 +24926,59 @@
       "seasonFormConflict": false,
       "form": {
         "home": [
+          "L",
           "D",
           "W",
           "L",
-          "W",
           "W"
         ],
         "away": [
           "W",
-          "L",
-          "L",
-          "L",
-          "W"
-        ],
-        "homeAtHome": [
-          "D",
-          "W",
           "W",
           "L",
-          "W"
-        ],
-        "awayAtAway": [
-          "L",
-          "L",
-          "W",
           "L",
           "L"
         ],
+        "homeAtHome": [
+          "L",
+          "D",
+          "W",
+          "W",
+          "L"
+        ],
+        "awayAtAway": [
+          "W",
+          "L",
+          "L",
+          "W",
+          "L"
+        ],
         "homeClean": [
+          "L",
           "D",
           "W",
           "L",
-          "W",
           "W"
         ],
         "awayClean": [
           "W",
+          "W",
           "L",
           "L",
-          "L",
-          "W"
+          "L"
         ],
         "homeAtHomeClean": [
+          "L",
           "D",
           "W",
           "W",
-          "L",
-          "W"
+          "L"
         ],
         "awayAtAwayClean": [
+          "W",
           "L",
           "L",
           "W",
-          "L",
           "L"
         ],
         "homeCup": [],
@@ -24893,26 +24992,28 @@
           "TKBL Kobiety (Turcja)"
         ],
         "homeSeason": [
+          "L",
           "D",
           "W",
           "L",
-          "W",
           "W"
         ],
         "awaySeason": [
           "W",
+          "W",
           "L",
           "L",
-          "L",
-          "W"
+          "L"
         ],
         "homeAtHomeSeason": [
+          "L",
           "D",
           "W",
           "W",
           "L"
         ],
         "awayAtAwaySeason": [
+          "W",
           "L",
           "L",
           "W"
@@ -24947,7 +25048,7 @@
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
-      "focusTeam": "home",
+      "focusTeam": "away",
       "scoring": {
         "pick": "1",
         "prob": 75.2,
@@ -24959,7 +25060,7 @@
       },
       "tennis": null,
       "baseball": null,
-      "confidence": 80,
+      "confidence": 0,
       "value_bet": false,
       "dataQuality": {
         "sources_available": 4,
