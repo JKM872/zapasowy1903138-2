@@ -1424,7 +1424,7 @@
   "aiSummarySig": "2026-12-26T19:22:36.455847+00:00|False"
  },
  "basketball|Utah Jazz|Indiana Pacers": {
-  "checkedAt": "2026-12-26T09:11:00.017331+00:00",
+  "checkedAt": "2026-12-26T20:51:49.464843+00:00",
   "source": "sofascore",
   "confirmed": false,
   "side": "away",
@@ -1498,6 +1498,24 @@
   "extra": {
    "home": [
     {
+     "name": "Josh Green",
+     "status": "out",
+     "reason": "Out (Green (ankle) was cleared to return to practice Saturday.)",
+     "position": "G",
+     "date": "2026-12-26T20:08Z",
+     "source": "espn",
+     "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries"
+    },
+    {
+     "name": "Darryn Peterson",
+     "status": "out",
+     "reason": "Out (Peterson (adductor) will be re-evaluated in one week.)",
+     "position": "G",
+     "date": "2026-12-26T20:06Z",
+     "source": "espn",
+     "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries"
+    },
+    {
      "name": "Lauri Markkanen",
      "status": "doubtful",
      "reason": "Day-To-Day (Markkanen (calf) is listed as questionable for Saturday's game versus Indiana.)",
@@ -1512,24 +1530,6 @@
      "reason": "Day-To-Day (Nurkic is questionable for Saturday's game against the Pacers due to a right foot injury.)",
      "position": "C",
      "date": "2026-12-26T00:15Z",
-     "source": "espn",
-     "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries"
-    },
-    {
-     "name": "Josh Green",
-     "status": "out",
-     "reason": "Out (Green (ankle) was spotted participating in shooting drills during Tuesday's practice, per Shreyas Laddha of The Salt Lak)",
-     "position": "G",
-     "date": "2026-12-22T18:34Z",
-     "source": "espn",
-     "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries"
-    },
-    {
-     "name": "Darryn Peterson",
-     "status": "out",
-     "reason": "Out (Peterson is expected to miss one to two weeks with a strained groin, Tim MacMahon of ESPN.com reports.)",
-     "position": "G",
-     "date": "2026-12-15T17:32Z",
      "source": "espn",
      "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries"
     },
@@ -1644,7 +1644,44 @@
    "tier": 1
   },
   "keyPlayers": {
-   "away": []
+   "away": [
+    {
+     "id": 846971,
+     "name": "P. Siakam",
+     "goalie": false,
+     "apps": 5,
+     "starts": 5,
+     "avg": 19.6,
+     "last": 20.0,
+     "share": 0.169,
+     "minutes": 31.2,
+     "unit": "pts"
+    },
+    {
+     "id": 1092913,
+     "name": "A. Nesmith",
+     "goalie": false,
+     "apps": 5,
+     "starts": 5,
+     "avg": 19.6,
+     "last": 24.0,
+     "share": 0.169,
+     "minutes": 29.2,
+     "unit": "pts"
+    },
+    {
+     "id": 1092877,
+     "name": "O. Toppin",
+     "goalie": false,
+     "apps": 5,
+     "starts": 0,
+     "avg": 15.4,
+     "last": 25.0,
+     "share": 0.133,
+     "minutes": 21.0,
+     "unit": "pts"
+    }
+   ]
   },
   "nextFixture": {
    "away": {
@@ -1656,9 +1693,7 @@
    }
   },
   "signals": [],
-  "status": "no_key_absence",
-  "aiSummary": "Utah Jazz's absences of Nurkić and Markkanen are significant, while Indiana's loss of Haliburton is a major blow. These injuries weaken our pick as the Pacers are missing their primary playmaker.",
-  "aiSummarySig": "2026-12-26T09:11:00.017331+00:00|False"
+  "status": "no_key_absence"
  },
  "hockey||": {
   "checkedAt": "2026-12-26T09:46:42.734417+00:00",
@@ -5385,14 +5420,25 @@
   "aiSummarySig": "2026-12-26T19:22:36.455847+00:00|False"
  },
  "basketball|Shinshu|Nagasaki": {
-  "checkedAt": "2026-12-26T16:41:43.630993+00:00",
-  "source": null,
+  "checkedAt": "2026-12-26T20:51:49.464843+00:00",
+  "source": "llm",
   "confirmed": false,
   "side": "away",
+  "home": [],
+  "away": [],
+  "sources": [
+   "https://www.dailyil.com/ja/team/bleague-ngs/",
+   "https://dailyil.com/en/league/bleague/",
+   "https://www.bleague.jp/news/injury.html",
+   "https://dailyil.com/en/",
+   "https://www.bleague.jp/en/"
+  ],
+  "lineup": null,
   "board": "ok",
   "top_block": false,
-  "unknown": true,
-  "llmAt": "2026-12-26T16:41:43.630993+00:00",
+  "netStars": 0,
+  "netKey": 0,
+  "llmAt": "2026-12-26T20:51:49.464843+00:00",
   "sport": "basketball",
   "eventId": 16480759,
   "teams": {
@@ -5454,9 +5500,9 @@
    }
   },
   "signals": [],
-  "status": "unknown",
+  "status": "no_key_absence",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-26T16:41:43.630993+00:00|False"
+  "aiSummarySig": "2026-12-26T20:51:49.464843+00:00|False"
  },
  "basketball|Atlanta Hawks|Charlotte Hornets": {
   "checkedAt": "2026-12-26T19:22:36.455847+00:00",
@@ -5920,14 +5966,32 @@
   "aiSummarySig": "2026-12-26T17:04:30.236257+00:00|False"
  },
  "basketball|Denso Iris K|Sunshine Rabbits K": {
-  "checkedAt": "2026-12-26T17:04:30.236257+00:00",
-  "source": null,
+  "checkedAt": "2026-12-26T20:51:49.464843+00:00",
+  "source": "llm",
   "confirmed": false,
   "side": "home",
+  "home": [
+   {
+    "name": "川井麻衣",
+    "importance": "key",
+    "status": "out",
+    "reason": "右肘関節脱臼、外側側副靭帯損傷、前腕伸筋手術のため復帰時期未定"
+   }
+  ],
+  "away": [],
+  "sources": [
+   "https://s-rights.co.jp/matchinfo/yotei/20261202/19398/",
+   "https://escore.com/en/en/game/denso-iris-toyota-boshoku-sunshine-rabbits/734612",
+   "https://sportmeridian.com/en/basketball/game/507273/",
+   "https://www.bball.is/basketball/game/match-denso-iris-women-vs-toyota-sunshine-rabbits-women/965mk8t2vzkzm1g",
+   "https://szinas.com/en/sports/steinberga-scores-11-sunshine-rabbits-win-70-66-in-japan/"
+  ],
+  "lineup": null,
   "board": "ok",
   "top_block": false,
-  "unknown": true,
-  "llmAt": "2026-12-26T17:04:30.236257+00:00",
+  "netStars": 0,
+  "netKey": 1,
+  "llmAt": "2026-12-26T20:51:49.464843+00:00",
   "sport": "basketball",
   "eventId": 17192027,
   "teams": {
@@ -5952,9 +6016,9 @@
    }
   },
   "signals": [],
-  "status": "unknown",
-  "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-26T17:04:30.236257+00:00|False"
+  "status": "no_key_absence",
+  "aiSummary": "Denso Iris K’s key player 川井麻衣 is out, weakening our pick.",
+  "aiSummarySig": "2026-12-26T20:51:49.464843+00:00|False"
  },
  "basketball|Śląsk Wrocław|Legia Warszawa": {
   "checkedAt": "2026-12-26T17:04:30.236257+00:00",
@@ -7122,209 +7186,246 @@
   "aiSummarySig": "2026-12-26T17:04:30.236257+00:00|False"
  },
  "table_tennis|Denysenko M.|Torianyk O.": {
-  "checkedAt": "2026-12-26T17:04:30.236257+00:00",
+  "checkedAt": "2026-12-26T20:51:49.464843+00:00",
   "source": null,
   "confirmed": false,
   "side": "home",
   "board": "ok",
   "top_block": false,
   "unknown": true,
+  "llmAt": "2026-12-26T20:51:49.464843+00:00",
   "sport": "table_tennis",
   "signals": [],
   "status": "unknown",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-26T17:04:30.236257+00:00|False"
+  "aiSummarySig": "2026-12-26T20:51:49.464843+00:00|False"
  },
  "table_tennis|Leonenko O.|Vasil Smyk": {
-  "checkedAt": "2026-12-26T17:04:30.236257+00:00",
+  "checkedAt": "2026-12-26T20:51:49.464843+00:00",
   "source": null,
   "confirmed": false,
   "side": "home",
   "board": "ok",
   "top_block": false,
   "unknown": true,
+  "llmAt": "2026-12-26T20:51:49.464843+00:00",
   "sport": "table_tennis",
   "signals": [],
   "status": "unknown",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-26T17:04:30.236257+00:00|False"
+  "aiSummarySig": "2026-12-26T20:51:49.464843+00:00|False"
  },
  "table_tennis|Droshchynskyi A.|Ishchuk V.": {
-  "checkedAt": "2026-12-26T17:04:30.236257+00:00",
+  "checkedAt": "2026-12-26T20:51:49.464843+00:00",
   "source": null,
   "confirmed": false,
   "side": "home",
   "board": "ok",
   "top_block": false,
   "unknown": true,
+  "llmAt": "2026-12-26T20:51:49.464843+00:00",
   "sport": "table_tennis",
   "signals": [],
   "status": "unknown",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-26T17:04:30.236257+00:00|False"
+  "aiSummarySig": "2026-12-26T20:51:49.464843+00:00|False"
  },
  "table_tennis|Zaika B.|Troian A.": {
-  "checkedAt": "2026-12-26T17:04:30.236257+00:00",
+  "checkedAt": "2026-12-26T20:51:49.464843+00:00",
   "source": null,
   "confirmed": false,
   "side": "home",
   "board": "ok",
   "top_block": false,
   "unknown": true,
+  "llmAt": "2026-12-26T20:51:49.464843+00:00",
   "sport": "table_tennis",
   "signals": [],
   "status": "unknown",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-26T17:04:30.236257+00:00|False"
+  "aiSummarySig": "2026-12-26T20:51:49.464843+00:00|False"
  },
  "table_tennis|Shyshman O.|Leonenko O.": {
-  "checkedAt": "2026-12-26T17:04:30.236257+00:00",
+  "checkedAt": "2026-12-26T20:51:49.464843+00:00",
   "source": null,
   "confirmed": false,
   "side": "home",
   "board": "ok",
   "top_block": false,
   "unknown": true,
+  "llmAt": "2026-12-26T20:51:49.464843+00:00",
   "sport": "table_tennis",
   "signals": [],
   "status": "unknown",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-26T17:04:30.236257+00:00|False"
+  "aiSummarySig": "2026-12-26T20:51:49.464843+00:00|False"
  },
  "table_tennis|Maslovskyi A.|Treshchetka M.": {
-  "checkedAt": "2026-12-26T17:04:30.236257+00:00",
+  "checkedAt": "2026-12-26T20:51:49.464843+00:00",
   "source": null,
   "confirmed": false,
   "side": "away",
   "board": "ok",
   "top_block": false,
   "unknown": true,
+  "llmAt": "2026-12-26T20:51:49.464843+00:00",
   "sport": "table_tennis",
   "signals": [],
   "status": "unknown",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-26T17:04:30.236257+00:00|False"
+  "aiSummarySig": "2026-12-26T20:51:49.464843+00:00|False"
  },
  "table_tennis|Sabuka D.|Jirousek K.": {
-  "checkedAt": "2026-12-26T17:04:30.236257+00:00",
+  "checkedAt": "2026-12-26T20:51:49.464843+00:00",
   "source": null,
   "confirmed": false,
   "side": "away",
   "board": "ok",
   "top_block": false,
   "unknown": true,
+  "llmAt": "2026-12-26T20:51:49.464843+00:00",
   "sport": "table_tennis",
   "signals": [],
   "status": "unknown",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-26T17:04:30.236257+00:00|False"
+  "aiSummarySig": "2026-12-26T20:51:49.464843+00:00|False"
  },
  "table_tennis|Vasylets A.|Syksa O.": {
-  "checkedAt": "2026-12-26T17:04:30.236257+00:00",
+  "checkedAt": "2026-12-26T20:51:49.464843+00:00",
   "source": null,
   "confirmed": false,
   "side": "home",
   "board": "ok",
   "top_block": false,
   "unknown": true,
+  "llmAt": "2026-12-26T20:51:49.464843+00:00",
   "sport": "table_tennis",
   "signals": [],
   "status": "unknown",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-26T17:04:30.236257+00:00|False"
+  "aiSummarySig": "2026-12-26T20:51:49.464843+00:00|False"
  },
  "table_tennis|Chyzh P.|Slobodian V.": {
-  "checkedAt": "2026-12-26T17:04:30.236257+00:00",
+  "checkedAt": "2026-12-26T20:51:49.464843+00:00",
   "source": null,
   "confirmed": false,
   "side": "away",
   "board": "ok",
   "top_block": false,
   "unknown": true,
+  "llmAt": "2026-12-26T20:51:49.464843+00:00",
   "sport": "table_tennis",
   "signals": [],
   "status": "unknown",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-26T17:04:30.236257+00:00|False"
+  "aiSummarySig": "2026-12-26T20:51:49.464843+00:00|False"
  },
  "table_tennis|Hajek Miroslav|Jachym Juppa": {
-  "checkedAt": "2026-12-26T17:04:30.236257+00:00",
+  "checkedAt": "2026-12-26T20:51:49.464843+00:00",
   "source": null,
   "confirmed": false,
   "side": "home",
   "board": "ok",
   "top_block": false,
   "unknown": true,
+  "llmAt": "2026-12-26T20:51:49.464843+00:00",
   "sport": "table_tennis",
   "signals": [],
   "status": "unknown",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-26T17:04:30.236257+00:00|False"
+  "aiSummarySig": "2026-12-26T20:51:49.464843+00:00|False"
  },
  "table_tennis|Cmil M.|Seeman J.": {
-  "checkedAt": "2026-12-26T17:04:30.236257+00:00",
+  "checkedAt": "2026-12-26T20:51:49.464843+00:00",
   "source": null,
   "confirmed": false,
   "side": "away",
   "board": "ok",
   "top_block": false,
   "unknown": true,
+  "llmAt": "2026-12-26T20:51:49.464843+00:00",
   "sport": "table_tennis",
   "signals": [],
   "status": "unknown",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-26T17:04:30.236257+00:00|False"
+  "aiSummarySig": "2026-12-26T20:51:49.464843+00:00|False"
  },
  "table_tennis|Kryvorotko Y.|Gavryshko O.": {
-  "checkedAt": "2026-12-26T17:04:30.236257+00:00",
+  "checkedAt": "2026-12-26T20:51:49.464843+00:00",
   "source": null,
   "confirmed": false,
   "side": "away",
   "board": "ok",
   "top_block": false,
   "unknown": true,
+  "llmAt": "2026-12-26T20:51:49.464843+00:00",
   "sport": "table_tennis",
   "signals": [],
   "status": "unknown",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-26T17:04:30.236257+00:00|False"
+  "aiSummarySig": "2026-12-26T20:51:49.464843+00:00|False"
  },
  "table_tennis|Riadynskyi Y.|Mrykh M.": {
-  "checkedAt": "2026-12-26T17:04:30.236257+00:00",
+  "checkedAt": "2026-12-26T20:51:49.464843+00:00",
   "source": null,
   "confirmed": false,
   "side": "away",
   "board": "ok",
   "top_block": false,
   "unknown": true,
+  "llmAt": "2026-12-26T20:51:49.464843+00:00",
   "sport": "table_tennis",
   "signals": [],
   "status": "unknown",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-26T17:04:30.236257+00:00|False"
+  "aiSummarySig": "2026-12-26T20:51:49.464843+00:00|False"
  },
  "tennis|Weber A.|Strombachs R.": {
-  "checkedAt": "2026-12-26T17:04:30.236257+00:00",
-  "source": null,
+  "checkedAt": "2026-12-26T20:51:49.464843+00:00",
+  "source": "llm",
   "confirmed": false,
   "side": "away",
+  "home": [],
+  "away": [],
+  "sources": [
+   "https://www.flashscore.com/tennis/itf-men-singles/m15-bali-5/",
+   "https://www.tennislive.net/atp/arthur-weber/",
+   "https://today.tennis/en/a/2026-12-26-shtrombahs-obygral-vebera-i-vyshel-v-final-na-bali.html",
+   "https://szinas.com/en/sports/strombachs-comes-back-to-beat-weber-reaches-bali-m15-final/",
+   "https://www.flashscore.co.ke/match/tennis/strombachs-robert-vkHiVp09/weber-arthur-6Bmf3gr6/"
+  ],
+  "lineup": null,
   "board": "ok",
   "top_block": false,
-  "unknown": true,
+  "netStars": 0,
+  "netKey": 0,
+  "llmAt": "2026-12-26T20:51:49.464843+00:00",
   "sport": "tennis",
   "signals": [],
-  "status": "unknown",
+  "status": "no_key_absence",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-26T17:04:30.236257+00:00|False"
+  "aiSummarySig": "2026-12-26T20:51:49.464843+00:00|False"
  },
  "volleyball|Osaka Marvelous K|Aleeza Aichi K": {
-  "checkedAt": "2026-12-26T17:04:30.236257+00:00",
-  "source": null,
+  "checkedAt": "2026-12-26T20:51:49.464843+00:00",
+  "source": "llm",
   "confirmed": false,
   "side": "home",
+  "home": [],
+  "away": [],
+  "sources": [
+   "https://www.svleague.jp/match/detail/37564/",
+   "https://www.terra.com.br/esportes/volei/denso-embala-e-vence-a-quarta-seguida-no-japao,92490c0f4fa22f10a7adfe8459b397b0ao5xfjxn.html",
+   "https://www.svleague.jp/match/form/?id=37564&sheet=b",
+   "https://www.osaka-marvelous.com/game/score/2026/index.html",
+   "http://www.svleague.jp/en/match/detail/37564/"
+  ],
+  "lineup": null,
   "board": "ok",
   "top_block": false,
-  "unknown": true,
+  "netStars": 0,
+  "netKey": 0,
+  "llmAt": "2026-12-26T20:51:49.464843+00:00",
   "sport": "volleyball",
   "eventId": 16461962,
   "teams": {
@@ -7349,9 +7450,9 @@
    }
   },
   "signals": [],
-  "status": "unknown",
+  "status": "no_key_absence",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-26T17:04:30.236257+00:00|False"
+  "aiSummarySig": "2026-12-26T20:51:49.464843+00:00|False"
  },
  "volleyball|Projekt Warszawa|Rzeszow": {
   "checkedAt": "2026-12-26T18:47:17.824202+00:00",
