@@ -1141,9 +1141,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 38,
-        "homeProb": 97,
-        "awayProb": 3,
+        "votes": 46,
+        "homeProb": 98,
+        "awayProb": 2,
         "url": "https://www.sofascore.com/football/match/17662344",
         "orientation": "direct",
         "unavailable": false,
@@ -1169,7 +1169,14 @@
         "reasoning": "With no historical head-to-head meetings recorded, the analysis relies heavily on recent form, venue trends, and statistical modeling. Northwestern boasts a solid home profile (7-0-5 home record context) and is backed by the PicklyPro Engine pickly_v2 model predicting a 60.0% home win with a 20 percentage point gap. Bookmaker odds price Northwestern at 1.685 (fair odds around 1.67), implying roughly a 59.3% implied probability which aligns closely with the model's outlook. Virginia's inconsistent away form (7-0-5 away record context) introduces volatility, but public sentiment strongly heavily backs the home side at 97%. Overall risk is moderate due to both teams sharing identical overall season splits, making execution on home turf the decisive differentiator.",
         "provider": "gemini:gemini-3.5-flash-lite"
       },
-      "aiDecision": null,
+      "aiDecision": {
+        "source": "gemini-decision-1",
+        "approveProb": 0.672,
+        "action": "PUBLISH_STRONG",
+        "trapRisk": "medium",
+        "editorialScore": 0.277,
+        "confidence": 0.592
+      },
       "injuries": null,
       "injuryCounts": null,
       "scoring": {
@@ -1224,7 +1231,9 @@
       "qualifies": true,
       "channelQualifies": true,
       "emailQualifies": true,
-      "skipReasons": [],
+      "skipReasons": [
+        "kurs_ponizej_progu"
+      ],
       "forebet": {
         "prediction": "2",
         "probability": 61.0,
@@ -2435,7 +2444,9 @@
       "qualifies": true,
       "channelQualifies": true,
       "emailQualifies": true,
-      "skipReasons": [],
+      "skipReasons": [
+        "kurs_ponizej_progu"
+      ],
       "forebet": {
         "prediction": "1",
         "probability": 61.0,
@@ -6047,8 +6058,8 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 74,
-        "homeProb": 9,
+        "votes": 83,
+        "homeProb": 10,
         "awayProb": 73,
         "url": "https://www.sofascore.com/football/match/16963009",
         "orientation": "direct",
