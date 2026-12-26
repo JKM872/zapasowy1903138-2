@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at": "2026-12-26T03:15:20.795064+01:00",
+    "generated_at": "2026-12-26T11:56:41.742195+01:00",
     "target_date": "2026-12-26",
     "filter": {
       "min_odds": 1.35,
@@ -8,25 +8,23 @@
       "per_sport_range": true
     },
     "totals": {
-      "events": 3,
-      "qualified": 2
+      "events": 1,
+      "qualified": 1
     },
     "enrichment_status_counts": {
       "enriched": 0,
       "resolve_failed": 0,
       "process_match_error": 0,
-      "enriched_sofascore_only": 2
+      "enriched_sofascore_only": 1
     },
-    "skip_reason_counts": {
-      "odds_out_of_range": 1
-    },
+    "skip_reason_counts": {},
     "odds_change_counts": {
-      "down": 1,
+      "down": 0,
       "up": 0,
-      "flat": 0,
-      "new": 2
+      "flat": 1,
+      "new": 0
     },
-    "elapsed_seconds": 85.1,
+    "elapsed_seconds": 33.8,
     "dry_run": false
   },
   "events": [
@@ -42,9 +40,9 @@
       "event_time": "16:30",
       "outcome": "2",
       "open_odds": 2.75,
-      "current_odds": 2.21,
-      "drop_pct": 20.0,
-      "max_odds": 2.45,
+      "current_odds": 2.22,
+      "drop_pct": 19.0,
+      "max_odds": 2.32,
       "sport_page_id": "30",
       "notes": [],
       "qualifies": true,
@@ -53,15 +51,15 @@
       "focus_team": "away",
       "away_team_focus": true,
       "odds_change": {
-        "prev_odds": 2.29,
-        "prev_seen_at": "2026-12-25T11:28:59+00:00",
-        "current_odds": 2.21,
-        "change_pct": -3.49,
-        "direction": "down",
-        "runs_seen": 2,
+        "prev_odds": 2.21,
+        "prev_seen_at": "2026-12-26T02:14:26+00:00",
+        "current_odds": 2.22,
+        "change_pct": 0.45,
+        "direction": "flat",
+        "runs_seen": 3,
         "first_odds": 2.29,
         "first_seen_at": "2026-12-25T11:28:59+00:00",
-        "change_from_first_pct": -3.49
+        "change_from_first_pct": -3.06
       },
       "enrichment_status": "enriched_sofascore_only",
       "livesport_url": null,
@@ -112,105 +110,7 @@
         "sofascore_home_win_prob": 65,
         "sofascore_draw_prob": null,
         "sofascore_away_win_prob": 35,
-        "sofascore_total_votes": 1565
-      },
-      "enrichment_error": null
-    },
-    {
-      "league": "Exhibition Games",
-      "match_url": "https://www.oddssafari.com/matches/tennis/exhibition-games/zhang-zhizhen-vs-rublev-a./50992029?MarketTypeID=301",
-      "match_id": "50992029",
-      "sport_slug": "tennis",
-      "sport": "tennis",
-      "home_team": "Zhang Zhizhen",
-      "away_team": "Rublev A.",
-      "event_date": "26/12",
-      "event_time": "02:10",
-      "outcome": "1",
-      "open_odds": 3.5,
-      "current_odds": 3.08,
-      "drop_pct": 12.0,
-      "max_odds": 3.1,
-      "sport_page_id": "30",
-      "notes": [],
-      "qualifies": false,
-      "skip_reason": "odds_out_of_range",
-      "dropped_outcome": "1",
-      "focus_team": "home",
-      "away_team_focus": false
-    },
-    {
-      "league": "Exhibition Games",
-      "match_url": "https://www.oddssafari.com/matches/tennis/exhibition-games/wang-xin.bu-y.-vs-chwalinska-m.rublev-a./54281506?MarketTypeID=301",
-      "match_id": "54281506",
-      "sport_slug": "tennis",
-      "sport": "tennis",
-      "home_team": "Wang Xin./Bu Y.",
-      "away_team": "Chwalinska M./Rublev A.",
-      "event_date": "26/12",
-      "event_time": "08:30",
-      "outcome": "1",
-      "open_odds": 2.33,
-      "current_odds": 2.05,
-      "drop_pct": 12.0,
-      "max_odds": 2.05,
-      "sport_page_id": "30",
-      "notes": [],
-      "qualifies": true,
-      "skip_reason": null,
-      "dropped_outcome": "1",
-      "focus_team": "home",
-      "away_team_focus": false,
-      "enrichment_status": "enriched_sofascore_only",
-      "livesport_url": null,
-      "livesport_confidence": 0.0,
-      "enrichment": {
-        "home_form": [
-          "L",
-          "W",
-          "L",
-          "L",
-          "L"
-        ],
-        "home_form_overall": [
-          "L",
-          "W",
-          "L",
-          "L",
-          "L"
-        ],
-        "form_source": "sofascore_api",
-        "away_form": [
-          "L",
-          "W",
-          "W",
-          "W",
-          "W"
-        ],
-        "away_form_overall": [
-          "L",
-          "W",
-          "W",
-          "W",
-          "W"
-        ],
-        "h2h_count": 4,
-        "home_wins_in_h2h_last5": 1,
-        "away_wins_in_h2h_last5": 3,
-        "h2h_source": "sofascore_api",
-        "win_rate": 0.25,
-        "sofascore_event_id": 16901591,
-        "sofascore_home_team_id": 227431,
-        "sofascore_away_team_id": 179146,
-        "home_team": "Wang Xin./Bu Y.",
-        "away_team": "Chwalinska M./Rublev A.",
-        "sport": "tennis",
-        "league": "Exhibition Games",
-        "match_time": "08:30",
-        "sofascore_home_win_prob": 16,
-        "sofascore_draw_prob": null,
-        "sofascore_away_win_prob": 84,
-        "sofascore_total_votes": 3601
+        "sofascore_total_votes": 1882
       },
       "enrichment_error": null
     }
@@ -228,9 +128,9 @@
       "event_time": "16:30",
       "outcome": "2",
       "open_odds": 2.75,
-      "current_odds": 2.21,
-      "drop_pct": 20.0,
-      "max_odds": 2.45,
+      "current_odds": 2.22,
+      "drop_pct": 19.0,
+      "max_odds": 2.32,
       "sport_page_id": "30",
       "notes": [],
       "qualifies": true,
@@ -239,15 +139,15 @@
       "focus_team": "away",
       "away_team_focus": true,
       "odds_change": {
-        "prev_odds": 2.29,
-        "prev_seen_at": "2026-12-25T11:28:59+00:00",
-        "current_odds": 2.21,
-        "change_pct": -3.49,
-        "direction": "down",
-        "runs_seen": 2,
+        "prev_odds": 2.21,
+        "prev_seen_at": "2026-12-26T02:14:26+00:00",
+        "current_odds": 2.22,
+        "change_pct": 0.45,
+        "direction": "flat",
+        "runs_seen": 3,
         "first_odds": 2.29,
         "first_seen_at": "2026-12-25T11:28:59+00:00",
-        "change_from_first_pct": -3.49
+        "change_from_first_pct": -3.06
       },
       "enrichment_status": "enriched_sofascore_only",
       "livesport_url": null,
@@ -298,82 +198,7 @@
         "sofascore_home_win_prob": 65,
         "sofascore_draw_prob": null,
         "sofascore_away_win_prob": 35,
-        "sofascore_total_votes": 1565
-      },
-      "enrichment_error": null
-    },
-    {
-      "league": "Exhibition Games",
-      "match_url": "https://www.oddssafari.com/matches/tennis/exhibition-games/wang-xin.bu-y.-vs-chwalinska-m.rublev-a./54281506?MarketTypeID=301",
-      "match_id": "54281506",
-      "sport_slug": "tennis",
-      "sport": "tennis",
-      "home_team": "Wang Xin./Bu Y.",
-      "away_team": "Chwalinska M./Rublev A.",
-      "event_date": "26/12",
-      "event_time": "08:30",
-      "outcome": "1",
-      "open_odds": 2.33,
-      "current_odds": 2.05,
-      "drop_pct": 12.0,
-      "max_odds": 2.05,
-      "sport_page_id": "30",
-      "notes": [],
-      "qualifies": true,
-      "skip_reason": null,
-      "dropped_outcome": "1",
-      "focus_team": "home",
-      "away_team_focus": false,
-      "enrichment_status": "enriched_sofascore_only",
-      "livesport_url": null,
-      "livesport_confidence": 0.0,
-      "enrichment": {
-        "home_form": [
-          "L",
-          "W",
-          "L",
-          "L",
-          "L"
-        ],
-        "home_form_overall": [
-          "L",
-          "W",
-          "L",
-          "L",
-          "L"
-        ],
-        "form_source": "sofascore_api",
-        "away_form": [
-          "L",
-          "W",
-          "W",
-          "W",
-          "W"
-        ],
-        "away_form_overall": [
-          "L",
-          "W",
-          "W",
-          "W",
-          "W"
-        ],
-        "h2h_count": 4,
-        "home_wins_in_h2h_last5": 1,
-        "away_wins_in_h2h_last5": 3,
-        "h2h_source": "sofascore_api",
-        "win_rate": 0.25,
-        "sofascore_event_id": 16901591,
-        "sofascore_home_team_id": 227431,
-        "sofascore_away_team_id": 179146,
-        "home_team": "Wang Xin./Bu Y.",
-        "away_team": "Chwalinska M./Rublev A.",
-        "sport": "tennis",
-        "league": "Exhibition Games",
-        "match_time": "08:30",
-        "sofascore_home_win_prob": 16,
-        "sofascore_draw_prob": null,
-        "sofascore_away_win_prob": 84,
-        "sofascore_total_votes": 3601
+        "sofascore_total_votes": 1882
       },
       "enrichment_error": null
     }
