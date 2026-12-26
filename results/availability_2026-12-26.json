@@ -742,13 +742,14 @@
   "status": "unknown"
  },
  "basketball|Cayirova|Anadolu Efes": {
-  "checkedAt": "2026-12-26T09:11:00.017331+00:00",
+  "checkedAt": "2026-12-26T16:41:43.630993+00:00",
   "source": null,
   "confirmed": false,
   "side": "away",
   "board": "ok",
   "top_block": false,
   "unknown": true,
+  "llmAt": "2026-12-26T16:41:43.630993+00:00",
   "sport": "basketball",
   "eventId": 16747361,
   "teams": {
@@ -820,16 +821,28 @@
   ],
   "status": "reserves",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-26T09:11:00.017331+00:00|False"
+  "aiSummarySig": "2026-12-26T16:41:43.630993+00:00|False"
  },
  "basketball|Ludwigsburg|Frankfurt": {
-  "checkedAt": "2026-12-26T09:11:00.017331+00:00",
-  "source": null,
+  "checkedAt": "2026-12-26T16:41:43.630993+00:00",
+  "source": "llm",
   "confirmed": false,
   "side": "home",
+  "home": [],
+  "away": [],
+  "sources": [
+   "https://www.sportytrader.pt/resultados-directo/mhp-riesen-ludwigsburg-fraport-skyliners-frankfurt-8709697/",
+   "https://www.flashscore.com.au/match/basketball/frankfurt-zy99LdBD/ludwigsburg-rZFPnFXL/summary/lineups/",
+   "https://www.liontips.com/tips/2026/12/26/mhp-riesen-ludwigsburg-fraport-skyliners-frankfurt-prediction-odds-1-60-and-bets-on-the-vtb-united-league-match-december-26-2026",
+   "https://www.thisisbasketball.eu/games/lud-frs-2026-12-26-2006811",
+   "https://www.flashscoreusa.com/team/ludwigsburg/rZFPnFXL/"
+  ],
+  "lineup": null,
   "board": "ok",
   "top_block": false,
-  "unknown": true,
+  "netStars": 0,
+  "netKey": 0,
+  "llmAt": "2026-12-26T16:41:43.630993+00:00",
   "sport": "basketball",
   "eventId": 16738393,
   "teams": {
@@ -891,12 +904,12 @@
    }
   },
   "signals": [],
-  "status": "unknown",
+  "status": "no_key_absence",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-26T09:11:00.017331+00:00|False"
+  "aiSummarySig": "2026-12-26T16:41:43.630993+00:00|False"
  },
  "basketball|Washington Wizards|Portland Trail Blazers": {
-  "checkedAt": "2026-12-26T09:11:00.017331+00:00",
+  "checkedAt": "2026-12-26T16:41:43.630993+00:00",
   "source": "sofascore",
   "confirmed": false,
   "side": "away",
@@ -1184,16 +1197,17 @@
   "signals": [],
   "status": "no_key_absence",
   "aiSummary": "Portland's absence of D. Lillard is significant, while Washington's missing players are less impactful.",
-  "aiSummarySig": "2026-12-26T09:11:00.017331+00:00|False"
+  "aiSummarySig": "2026-12-26T16:41:43.630993+00:00|False"
  },
  "basketball|Verona|Venezia": {
-  "checkedAt": "2026-12-26T09:11:00.017331+00:00",
+  "checkedAt": "2026-12-26T16:41:43.630993+00:00",
   "source": null,
   "confirmed": false,
   "side": "away",
   "board": "ok",
   "top_block": false,
   "unknown": true,
+  "llmAt": "2026-12-26T16:41:43.630993+00:00",
   "sport": "basketball",
   "eventId": 16722638,
   "teams": {
@@ -1265,7 +1279,7 @@
   ],
   "status": "reserves",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-26T09:11:00.017331+00:00|False"
+  "aiSummarySig": "2026-12-26T16:41:43.630993+00:00|False"
  },
  "basketball|Utah Jazz|Indiana Pacers": {
   "checkedAt": "2026-12-26T09:11:00.017331+00:00",
@@ -4774,5 +4788,1143 @@
   "status": "unknown",
   "aiSummary": "No confirmed team news yet",
   "aiSummarySig": "2026-12-26T11:40:38.254731+00:00|False"
+ },
+ "football|St. Liege|Royale Union SG": {
+  "checkedAt": "2026-12-26T16:41:43.630993+00:00",
+  "source": "sofascore",
+  "confirmed": false,
+  "side": "away",
+  "home": [
+   {
+    "name": "D. Eckert Ayensa",
+    "importance": "other",
+    "status": "out",
+    "reason": "Strain Injury",
+    "id": 812797,
+    "source": "sofascore"
+   },
+   {
+    "name": "J. Homawoo",
+    "importance": "other",
+    "status": "out",
+    "reason": "Achilles Tendon Injury",
+    "id": 976070,
+    "source": "sofascore"
+   },
+   {
+    "name": "M. Fossey",
+    "importance": "key",
+    "status": "out",
+    "reason": "Knee Injury",
+    "id": 880762,
+    "source": "sofascore"
+   }
+  ],
+  "away": [
+   {
+    "name": "K. Mac Allister",
+    "importance": "star",
+    "status": "out",
+    "reason": "Cruciate Ligament Injury",
+    "id": 895327,
+    "source": "sofascore"
+   }
+  ],
+  "sources": null,
+  "lineup": null,
+  "board": "downgrade",
+  "top_block": true,
+  "netStars": 1,
+  "netKey": 0,
+  "sport": "football",
+  "eventId": 16397808,
+  "teams": {
+   "home": 2901,
+   "away": 4860
+  },
+  "competition": {
+   "name": "Pro League",
+   "ts": 1798314300,
+   "tier": 1
+  },
+  "keyPlayers": {
+   "away": [
+    {
+     "id": 1820381,
+     "name": "G. Smith",
+     "goalie": false,
+     "apps": 5,
+     "starts": 5,
+     "avg": 1.0,
+     "last": 0.0,
+     "share": 0.2,
+     "minutes": 80.0,
+     "unit": "G+A"
+    },
+    {
+     "id": 1564998,
+     "name": "R. Mofokeng",
+     "goalie": false,
+     "apps": 5,
+     "starts": 5,
+     "avg": 0.8,
+     "last": 0.0,
+     "share": 0.16,
+     "minutes": 79.2,
+     "unit": "G+A"
+    },
+    {
+     "id": 1173223,
+     "name": "B. Zeneli",
+     "goalie": false,
+     "apps": 5,
+     "starts": 5,
+     "avg": 0.6,
+     "last": 0.0,
+     "share": 0.12,
+     "minutes": 87.4,
+     "unit": "G+A"
+    }
+   ]
+  },
+  "nextFixture": {
+   "away": {
+    "ts": 1800119700,
+    "tournament": "Pro League",
+    "round": "",
+    "tier": 1,
+    "eid": 16397819
+   }
+  },
+  "signals": [],
+  "status": "no_key_absence",
+  "aiSummary": "St. Liege is missing key player M.",
+  "aiSummarySig": "2026-12-26T16:41:43.630993+00:00|False"
+ },
+ "football|Newcastle|Manchester City": {
+  "checkedAt": "2026-12-26T16:41:43.630993+00:00",
+  "source": "sofascore",
+  "confirmed": false,
+  "side": "away",
+  "home": [
+   {
+    "name": "Y. Wissa",
+    "importance": "other",
+    "status": "out",
+    "reason": "yellow_card_accumulation_suspension",
+    "id": 805123,
+    "source": "sofascore"
+   },
+   {
+    "name": "E. Jaouen",
+    "importance": "other",
+    "status": "out",
+    "reason": "Hamstring Injury",
+    "id": 1154665,
+    "source": "sofascore"
+   },
+   {
+    "name": "T. Livramento",
+    "importance": "key",
+    "status": "out",
+    "reason": "Hamstring Injury",
+    "id": 980634,
+    "source": "sofascore"
+   },
+   {
+    "name": "A. Dedić",
+    "importance": "other",
+    "status": "doubtful",
+    "reason": "Hamstring Injury",
+    "id": 1102791,
+    "source": "sofascore"
+   },
+   {
+    "name": "D. Burn",
+    "importance": "other",
+    "status": "doubtful",
+    "reason": "Ankle Injury",
+    "id": 99090,
+    "source": "sofascore"
+   }
+  ],
+  "away": [
+   {
+    "name": "M. Kovačić",
+    "importance": "other",
+    "status": "out",
+    "reason": "Muscle Injury",
+    "id": 136710,
+    "source": "sofascore"
+   }
+  ],
+  "sources": null,
+  "lineup": null,
+  "board": "ok",
+  "top_block": false,
+  "netStars": 0,
+  "netKey": -1,
+  "sport": "football",
+  "extra": {
+   "home": [
+    {
+     "name": "Lukas Hornicek",
+     "status": "plays",
+     "reason": "expected line-up",
+     "source": "rotowire",
+     "url": "https://www.rotowire.com/soccer/lineups.php?league=EPL",
+     "position": "GK"
+    },
+    {
+     "name": "Lewis Hall",
+     "status": "plays",
+     "reason": "expected line-up",
+     "source": "rotowire",
+     "url": "https://www.rotowire.com/soccer/lineups.php?league=EPL",
+     "position": "DL"
+    },
+    {
+     "name": "Malick Thiaw",
+     "status": "plays",
+     "reason": "expected line-up",
+     "source": "rotowire",
+     "url": "https://www.rotowire.com/soccer/lineups.php?league=EPL",
+     "position": "DC"
+    },
+    {
+     "name": "Dan Burn",
+     "status": "doubtful",
+     "reason": "QUES",
+     "source": "rotowire",
+     "url": "https://www.rotowire.com/soccer/lineups.php?league=EPL",
+     "position": "DC"
+    },
+    {
+     "name": "Lewis Miley",
+     "status": "plays",
+     "reason": "expected line-up",
+     "source": "rotowire",
+     "url": "https://www.rotowire.com/soccer/lineups.php?league=EPL",
+     "position": "DR"
+    },
+    {
+     "name": "Jacob Ramsey",
+     "status": "plays",
+     "reason": "expected line-up",
+     "source": "rotowire",
+     "url": "https://www.rotowire.com/soccer/lineups.php?league=EPL",
+     "position": "DMC"
+    },
+    {
+     "name": "Nico Gonzalez",
+     "status": "plays",
+     "reason": "expected line-up",
+     "source": "rotowire",
+     "url": "https://www.rotowire.com/soccer/lineups.php?league=EPL",
+     "position": "DMC"
+    },
+    {
+     "name": "Harvey Barnes",
+     "status": "plays",
+     "reason": "expected line-up",
+     "source": "rotowire",
+     "url": "https://www.rotowire.com/soccer/lineups.php?league=EPL",
+     "position": "AML"
+    },
+    {
+     "name": "Joelinton",
+     "status": "plays",
+     "reason": "expected line-up",
+     "source": "rotowire",
+     "url": "https://www.rotowire.com/soccer/lineups.php?league=EPL",
+     "position": "AMC"
+    },
+    {
+     "name": "Jacob Murphy",
+     "status": "plays",
+     "reason": "expected line-up",
+     "source": "rotowire",
+     "url": "https://www.rotowire.com/soccer/lineups.php?league=EPL",
+     "position": "AMR"
+    },
+    {
+     "name": "Matias Fernandez-Pardo",
+     "status": "plays",
+     "reason": "expected line-up",
+     "source": "rotowire",
+     "url": "https://www.rotowire.com/soccer/lineups.php?league=EPL",
+     "position": "FW"
+    },
+    {
+     "name": "Sven Botman",
+     "status": "doubtful",
+     "reason": "QUES",
+     "source": "rotowire",
+     "url": "https://www.rotowire.com/soccer/lineups.php?league=EPL",
+     "position": "D"
+    },
+    {
+     "name": "Amar Dedic",
+     "status": "doubtful",
+     "reason": "QUES",
+     "source": "rotowire",
+     "url": "https://www.rotowire.com/soccer/lineups.php?league=EPL",
+     "position": "D"
+    },
+    {
+     "name": "Yoane Wissa",
+     "status": "doubtful",
+     "reason": "SUS",
+     "source": "rotowire",
+     "url": "https://www.rotowire.com/soccer/lineups.php?league=EPL",
+     "position": "F"
+    },
+    {
+     "name": "Ewen Jaouen",
+     "status": "out",
+     "reason": "OUT",
+     "source": "rotowire",
+     "url": "https://www.rotowire.com/soccer/lineups.php?league=EPL",
+     "position": "G"
+    },
+    {
+     "name": "Valentino Livramento",
+     "status": "out",
+     "reason": "OUT",
+     "source": "rotowire",
+     "url": "https://www.rotowire.com/soccer/lineups.php?league=EPL",
+     "position": "D"
+    },
+    {
+     "name": "Sven Botman",
+     "status": "doubtful",
+     "reason": "QUES",
+     "source": "rotowire",
+     "url": "https://www.rotowire.com/soccer/lineups.php?league=EPL",
+     "position": "D"
+    },
+    {
+     "name": "Dan Burn",
+     "status": "doubtful",
+     "reason": "QUES",
+     "source": "rotowire",
+     "url": "https://www.rotowire.com/soccer/lineups.php?league=EPL",
+     "position": "D"
+    },
+    {
+     "name": "Amar Dedic",
+     "status": "doubtful",
+     "reason": "QUES",
+     "source": "rotowire",
+     "url": "https://www.rotowire.com/soccer/lineups.php?league=EPL",
+     "position": "D"
+    },
+    {
+     "name": "Yoane Wissa",
+     "status": "doubtful",
+     "reason": "SUS",
+     "source": "rotowire",
+     "url": "https://www.rotowire.com/soccer/lineups.php?league=EPL",
+     "position": "F"
+    },
+    {
+     "name": "Ewen Jaouen",
+     "status": "out",
+     "reason": "OUT",
+     "source": "rotowire",
+     "url": "https://www.rotowire.com/soccer/lineups.php?league=EPL",
+     "position": "G"
+    },
+    {
+     "name": "Valentino Livramento",
+     "status": "out",
+     "reason": "OUT",
+     "source": "rotowire",
+     "url": "https://www.rotowire.com/soccer/lineups.php?league=EPL",
+     "position": "D"
+    }
+   ],
+   "away": [
+    {
+     "name": "Gianluigi Donnarumma",
+     "status": "plays",
+     "reason": "expected line-up",
+     "source": "rotowire",
+     "url": "https://www.rotowire.com/soccer/lineups.php?league=EPL",
+     "position": "GK"
+    },
+    {
+     "name": "Josko Gvardiol",
+     "status": "plays",
+     "reason": "expected line-up",
+     "source": "rotowire",
+     "url": "https://www.rotowire.com/soccer/lineups.php?league=EPL",
+     "position": "DL"
+    },
+    {
+     "name": "Marc Guehi",
+     "status": "plays",
+     "reason": "expected line-up",
+     "source": "rotowire",
+     "url": "https://www.rotowire.com/soccer/lineups.php?league=EPL",
+     "position": "DC"
+    },
+    {
+     "name": "Abdukodir Khusanov",
+     "status": "plays",
+     "reason": "expected line-up",
+     "source": "rotowire",
+     "url": "https://www.rotowire.com/soccer/lineups.php?league=EPL",
+     "position": "DC"
+    },
+    {
+     "name": "Matheus Nunes",
+     "status": "plays",
+     "reason": "expected line-up",
+     "source": "rotowire",
+     "url": "https://www.rotowire.com/soccer/lineups.php?league=EPL",
+     "position": "DR"
+    },
+    {
+     "name": "Elliot Anderson",
+     "status": "plays",
+     "reason": "expected line-up",
+     "source": "rotowire",
+     "url": "https://www.rotowire.com/soccer/lineups.php?league=EPL",
+     "position": "DMC"
+    },
+    {
+     "name": "Ayyoub Bouaddi",
+     "status": "plays",
+     "reason": "expected line-up",
+     "source": "rotowire",
+     "url": "https://www.rotowire.com/soccer/lineups.php?league=EPL",
+     "position": "DMC"
+    },
+    {
+     "name": "Jeremy Doku",
+     "status": "plays",
+     "reason": "expected line-up",
+     "source": "rotowire",
+     "url": "https://www.rotowire.com/soccer/lineups.php?league=EPL",
+     "position": "AML"
+    },
+    {
+     "name": "Enzo Fernandez",
+     "status": "plays",
+     "reason": "expected line-up",
+     "source": "rotowire",
+     "url": "https://www.rotowire.com/soccer/lineups.php?league=EPL",
+     "position": "AMC"
+    },
+    {
+     "name": "Antoine Semenyo",
+     "status": "plays",
+     "reason": "expected line-up",
+     "source": "rotowire",
+     "url": "https://www.rotowire.com/soccer/lineups.php?league=EPL",
+     "position": "AMR"
+    },
+    {
+     "name": "Erling Haaland",
+     "status": "plays",
+     "reason": "expected line-up",
+     "source": "rotowire",
+     "url": "https://www.rotowire.com/soccer/lineups.php?league=EPL",
+     "position": "FW"
+    },
+    {
+     "name": "Mateo Kovacic",
+     "status": "out",
+     "reason": "OUT",
+     "source": "rotowire",
+     "url": "https://www.rotowire.com/soccer/lineups.php?league=EPL",
+     "position": "M"
+    },
+    {
+     "name": "Mateo Kovacic",
+     "status": "out",
+     "reason": "OUT",
+     "source": "rotowire",
+     "url": "https://www.rotowire.com/soccer/lineups.php?league=EPL",
+     "position": "M"
+    }
+   ]
+  },
+  "extraSources": [
+   "rotowire_soccer_epl",
+   "sportsgambler_football"
+  ],
+  "eventId": 16363742,
+  "teams": {
+   "home": 39,
+   "away": 17
+  },
+  "competition": {
+   "name": "Premier League",
+   "ts": 1798315200,
+   "tier": 1
+  },
+  "keyPlayers": {
+   "away": [
+    {
+     "id": 839956,
+     "name": "E. Haaland",
+     "goalie": false,
+     "apps": 4,
+     "starts": 4,
+     "avg": 1.2,
+     "last": 2.0,
+     "share": 0.25,
+     "minutes": 90.0,
+     "unit": "G+A"
+    },
+    {
+     "id": 979128,
+     "name": "R. Cherki",
+     "goalie": false,
+     "apps": 5,
+     "starts": 2,
+     "avg": 0.8,
+     "last": 0.0,
+     "share": 0.2,
+     "minutes": 41.8,
+     "unit": "G+A"
+    },
+    {
+     "id": 1136731,
+     "name": "R. Lewis",
+     "goalie": false,
+     "apps": 2,
+     "starts": 1,
+     "avg": 1.0,
+     "last": 0.0,
+     "share": 0.1,
+     "minutes": 48.5,
+     "unit": "G+A"
+    }
+   ]
+  },
+  "nextFixture": {
+   "away": {
+    "ts": 1798575300,
+    "tournament": "Premier League",
+    "round": "",
+    "tier": 1,
+    "eid": 16363748
+   }
+  },
+  "signals": [],
+  "status": "no_key_absence",
+  "aiSummary": "Newcastle's absence of key player T. Livramento and others weakens the home side, while Manchester City is only missing M.",
+  "aiSummarySig": "2026-12-26T16:41:43.630993+00:00|False"
+ },
+ "rugby|Ospreys|Scarlets": {
+  "checkedAt": "2026-12-26T16:41:43.630993+00:00",
+  "source": "search",
+  "confirmed": false,
+  "side": "home",
+  "home": [
+   {
+    "name": "Ken Owens",
+    "importance": "key",
+    "status": "out",
+    "reason": "unavailable",
+    "url": "https://www.walesonline.co.uk/sport/rugby/rugby-news/ospreys-v-scarlets-team-news-19518261"
+   },
+   {
+    "name": "Liam Williams",
+    "importance": "key",
+    "status": "out",
+    "reason": "unavailable",
+    "url": "https://www.walesonline.co.uk/sport/rugby/rugby-news/ospreys-v-scarlets-team-news-19518261"
+   },
+   {
+    "name": "Johnny Williams",
+    "importance": "key",
+    "status": "out",
+    "reason": "unavailable",
+    "url": "https://www.walesonline.co.uk/sport/rugby/rugby-news/ospreys-v-scarlets-team-news-19518261"
+   },
+   {
+    "name": "Samson Lee",
+    "importance": "key",
+    "status": "out",
+    "reason": "unavailable",
+    "url": "https://www.walesonline.co.uk/sport/rugby/rugby-news/ospreys-v-scarlets-team-news-19518261"
+   },
+   {
+    "name": "Rob Evans",
+    "importance": "key",
+    "status": "out",
+    "reason": "unavailable",
+    "url": "https://www.walesonline.co.uk/sport/rugby/rugby-news/ospreys-v-scarlets-team-news-19518261"
+   },
+   {
+    "name": "Rhys Patchell",
+    "importance": "key",
+    "status": "out",
+    "reason": "unavailable",
+    "url": "https://www.walesonline.co.uk/sport/rugby/rugby-news/ospreys-v-scarlets-team-news-19518261"
+   },
+   {
+    "name": "James Davies",
+    "importance": "other",
+    "status": "out",
+    "reason": "unavailable",
+    "url": "https://www.walesonline.co.uk/sport/rugby/rugby-news/ospreys-v-scarlets-team-news-19518261"
+   },
+   {
+    "name": "Aaron Shingler",
+    "importance": "other",
+    "status": "out",
+    "reason": "unavailable",
+    "url": "https://www.walesonline.co.uk/sport/rugby/rugby-news/ospreys-v-scarlets-team-news-19518261"
+   }
+  ],
+  "away": [
+   {
+    "name": "Leigh Halfpenny",
+    "importance": "key",
+    "status": "out",
+    "reason": "misses out",
+    "url": "https://www.walesonline.co.uk/sport/rugby/rugby-news/ospreys-v-scarlets-team-news-19518261"
+   },
+   {
+    "name": "Sione Kalamafoni",
+    "importance": "other",
+    "status": "out",
+    "reason": "misses out again",
+    "url": "https://www.walesonline.co.uk/sport/rugby/rugby-news/ospreys-v-scarlets-team-news-19518261"
+   }
+  ],
+  "sources": [
+   "https://www.walesonline.co.uk/sport/rugby/rugby-news/ospreys-v-scarlets-team-news-19518261"
+  ],
+  "lineup": null,
+  "board": "downgrade",
+  "top_block": true,
+  "netStars": 0,
+  "netKey": 5,
+  "llmAt": "2026-12-26T16:41:43.630993+00:00",
+  "sport": "rugby",
+  "signals": [],
+  "status": "no_key_absence",
+  "aiSummary": "Ospreys are missing six key players including Ken Owens and Rhys Patchell, while Scarlets are only without Leigh Halfpenny. These significant home absences weaken our pick.",
+  "aiSummarySig": "2026-12-26T16:41:43.630993+00:00|False"
+ },
+ "volleyball|Piacenza|Trentino": {
+  "checkedAt": "2026-12-26T16:41:43.630993+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "away",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "llmAt": "2026-12-26T16:41:43.630993+00:00",
+  "sport": "volleyball",
+  "eventId": 16605698,
+  "teams": {
+   "home": 294018,
+   "away": 24221
+  },
+  "competition": {
+   "name": "SuperLega",
+   "ts": 1798308000,
+   "tier": 1
+  },
+  "keyPlayers": {
+   "away": []
+  },
+  "nextFixture": {
+   "away": {
+    "ts": 1798659000,
+    "tournament": "Coppa Italia Superlega",
+    "round": "Quarterfinals",
+    "tier": 2,
+    "eid": 17511124
+   }
+  },
+  "signals": [],
+  "status": "unknown",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-26T16:41:43.630993+00:00|False"
+ },
+ "basketball|Lyon-Villeurbanne|Dijon": {
+  "checkedAt": "2026-12-26T16:41:43.630993+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "home",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "llmAt": "2026-12-26T16:41:43.630993+00:00",
+  "sport": "basketball",
+  "eventId": 16989101,
+  "teams": {
+   "home": 3536,
+   "away": 5627
+  },
+  "competition": {
+   "name": "LNB Élite",
+   "ts": 1798313400,
+   "tier": 1
+  },
+  "keyPlayers": {
+   "home": [
+    {
+     "id": 1637564,
+     "name": "B. Gach",
+     "goalie": false,
+     "apps": 5,
+     "starts": 5,
+     "avg": 12.6,
+     "last": 12.0,
+     "share": 0.149,
+     "minutes": 27.8,
+     "unit": "pts"
+    },
+    {
+     "id": 1183869,
+     "name": "H. Besson",
+     "goalie": false,
+     "apps": 5,
+     "starts": 1,
+     "avg": 9.6,
+     "last": 5.0,
+     "share": 0.114,
+     "minutes": 18.8,
+     "unit": "pts"
+    },
+    {
+     "id": 989025,
+     "name": "T. Waters",
+     "goalie": false,
+     "apps": 4,
+     "starts": 3,
+     "avg": 11.8,
+     "last": 2.0,
+     "share": 0.111,
+     "minutes": 22.9,
+     "unit": "pts"
+    }
+   ]
+  },
+  "nextFixture": {
+   "home": {
+    "ts": 1798479000,
+    "tournament": "LNB Élite",
+    "round": "",
+    "tier": 1,
+    "eid": 16989086
+   }
+  },
+  "signals": [],
+  "status": "unknown",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-26T16:41:43.630993+00:00|False"
+ },
+ "basketball|Gipuzkoa|Fibwi Palma": {
+  "checkedAt": "2026-12-26T16:41:43.630993+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "home",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "llmAt": "2026-12-26T16:41:43.630993+00:00",
+  "sport": "basketball",
+  "eventId": 16773600,
+  "teams": {
+   "home": 6496,
+   "away": 177462
+  },
+  "competition": {
+   "name": "Primera FEB",
+   "ts": 1798308000,
+   "tier": 1
+  },
+  "keyPlayers": {
+   "home": [
+    {
+     "id": 1103714,
+     "name": "O. Hanzlik",
+     "goalie": false,
+     "apps": 5,
+     "starts": 5,
+     "avg": 12.0,
+     "last": 11.0,
+     "share": 0.178,
+     "minutes": 29.3,
+     "unit": "pts"
+    },
+    {
+     "id": 1960125,
+     "name": "Y. Moundi",
+     "goalie": false,
+     "apps": 5,
+     "starts": 5,
+     "avg": 11.8,
+     "last": 10.0,
+     "share": 0.175,
+     "minutes": 28.4,
+     "unit": "pts"
+    },
+    {
+     "id": 1465964,
+     "name": "L. Capalbo",
+     "goalie": false,
+     "apps": 5,
+     "starts": 4,
+     "avg": 8.2,
+     "last": 3.0,
+     "share": 0.121,
+     "minutes": 23.2,
+     "unit": "pts"
+    }
+   ]
+  },
+  "nextFixture": {
+   "home": {
+    "ts": 1798995600,
+    "tournament": "Primera FEB",
+    "round": "",
+    "tier": 1,
+    "eid": 16773605
+   }
+  },
+  "signals": [],
+  "status": "unknown",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-26T16:41:43.630993+00:00|False"
+ },
+ "basketball|Shinshu|Nagasaki": {
+  "checkedAt": "2026-12-26T16:41:43.630993+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "away",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "llmAt": "2026-12-26T16:41:43.630993+00:00",
+  "sport": "basketball",
+  "eventId": 16480759,
+  "teams": {
+   "home": 124580,
+   "away": 405014
+  },
+  "competition": {
+   "name": "B.League",
+   "ts": 1798257900,
+   "tier": 1
+  },
+  "keyPlayers": {
+   "away": [
+    {
+     "id": 987611,
+     "name": "J. Brantley",
+     "goalie": false,
+     "apps": 4,
+     "starts": 4,
+     "avg": 19.5,
+     "last": 22.0,
+     "share": 0.218,
+     "minutes": 30.0,
+     "unit": "pts"
+    },
+    {
+     "id": 993510,
+     "name": "Y. Baba",
+     "goalie": false,
+     "apps": 4,
+     "starts": 4,
+     "avg": 14.8,
+     "last": 13.0,
+     "share": 0.165,
+     "minutes": 29.4,
+     "unit": "pts"
+    },
+    {
+     "id": 823353,
+     "name": "L. Randolph",
+     "goalie": false,
+     "apps": 4,
+     "starts": 0,
+     "avg": 12.8,
+     "last": 12.0,
+     "share": 0.142,
+     "minutes": 23.8,
+     "unit": "pts"
+    }
+   ]
+  },
+  "nextFixture": {
+   "away": {
+    "ts": 1798351500,
+    "tournament": "B.League",
+    "round": "",
+    "tier": 1,
+    "eid": 16480771
+   }
+  },
+  "signals": [],
+  "status": "unknown",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-26T16:41:43.630993+00:00|False"
+ },
+ "basketball|Atlanta Hawks|Charlotte Hornets": {
+  "checkedAt": "2026-12-26T16:41:43.630993+00:00",
+  "source": "sofascore",
+  "confirmed": false,
+  "side": "home",
+  "home": [
+   {
+    "name": "A. Wiggins",
+    "importance": "other",
+    "status": "out",
+    "reason": "1",
+    "id": 1133815,
+    "source": "sofascore"
+   },
+   {
+    "name": "A. Newell",
+    "importance": "other",
+    "status": "out",
+    "reason": "1",
+    "id": 1503359,
+    "source": "sofascore"
+   },
+   {
+    "name": "C. McCollum",
+    "importance": "other",
+    "status": "out",
+    "reason": "1",
+    "id": 817253,
+    "source": "sofascore"
+   },
+   {
+    "name": "H. Veesaar",
+    "importance": "other",
+    "status": "out",
+    "reason": "1",
+    "id": 1432815,
+    "source": "sofascore"
+   },
+   {
+    "name": "J. Johnson",
+    "importance": "other",
+    "status": "out",
+    "reason": "1",
+    "id": 1133787,
+    "source": "sofascore"
+   },
+   {
+    "name": "M. Gueye",
+    "importance": "other",
+    "status": "out",
+    "reason": "1",
+    "id": 1181310,
+    "source": "sofascore"
+   }
+  ],
+  "away": [
+   {
+    "name": "C. White",
+    "importance": "other",
+    "status": "out",
+    "reason": "1",
+    "id": 989015,
+    "source": "sofascore"
+   },
+   {
+    "name": "K. Knueppel",
+    "importance": "other",
+    "status": "out",
+    "reason": "1",
+    "id": 1908729,
+    "source": "sofascore"
+   },
+   {
+    "name": "M. Diabate",
+    "importance": "other",
+    "status": "out",
+    "reason": "1",
+    "id": 1178443,
+    "source": "sofascore"
+   },
+   {
+    "name": "G. Allen",
+    "importance": "other",
+    "status": "doubtful",
+    "reason": "1",
+    "id": 940814,
+    "source": "sofascore"
+   }
+  ],
+  "sources": null,
+  "lineup": null,
+  "board": "ok",
+  "top_block": false,
+  "netStars": 0,
+  "netKey": 0,
+  "sport": "basketball",
+  "eventId": 16825035,
+  "teams": {
+   "home": 3423,
+   "away": 3430
+  },
+  "competition": {
+   "name": "NBA",
+   "ts": 1798317000,
+   "tier": 1
+  },
+  "keyPlayers": {
+   "home": [
+    {
+     "id": 988994,
+     "name": "N. Alexander-Walker",
+     "goalie": false,
+     "apps": 5,
+     "starts": 5,
+     "avg": 22.4,
+     "last": 19.0,
+     "share": 0.198,
+     "minutes": 33.0,
+     "unit": "pts"
+    },
+    {
+     "id": 1092036,
+     "name": "O. Okongwu",
+     "goalie": false,
+     "apps": 5,
+     "starts": 5,
+     "avg": 18.6,
+     "last": 21.0,
+     "share": 0.164,
+     "minutes": 28.9,
+     "unit": "pts"
+    },
+    {
+     "id": 2343250,
+     "name": "K. Flemings",
+     "goalie": false,
+     "apps": 5,
+     "starts": 5,
+     "avg": 14.8,
+     "last": 11.0,
+     "share": 0.131,
+     "minutes": 32.6,
+     "unit": "pts"
+    }
+   ]
+  },
+  "nextFixture": {
+   "home": {
+    "ts": 1798416000,
+    "tournament": "NBA",
+    "round": "",
+    "tier": 1,
+    "eid": 16822598
+   }
+  },
+  "signals": [],
+  "status": "no_key_absence",
+  "aiSummary": "Atlanta Hawks are missing several rotation players including A. Wiggins and C.",
+  "aiSummarySig": "2026-12-26T16:41:43.630993+00:00|False"
+ },
+ "basketball|Slask Wroclaw|Legia": {
+  "checkedAt": "2026-12-26T16:41:43.630993+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "home",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "sport": "basketball",
+  "eventId": 16474123,
+  "teams": {
+   "home": 6894,
+   "away": 267014
+  },
+  "competition": {
+   "name": "PGE Basket Liga",
+   "ts": 1798311600,
+   "tier": 1
+  },
+  "keyPlayers": {
+   "home": [
+    {
+     "id": 1409155,
+     "name": "D. Robinson",
+     "goalie": false,
+     "apps": 5,
+     "starts": 5,
+     "avg": 18.8,
+     "last": 21.0,
+     "share": 0.23,
+     "minutes": 28.5,
+     "unit": "pts"
+    },
+    {
+     "id": 1645215,
+     "name": "A. Hickey",
+     "goalie": false,
+     "apps": 5,
+     "starts": 5,
+     "avg": 12.8,
+     "last": 5.0,
+     "share": 0.157,
+     "minutes": 29.7,
+     "unit": "pts"
+    },
+    {
+     "id": 1603398,
+     "name": "J. Urbaniak",
+     "goalie": false,
+     "apps": 5,
+     "starts": 0,
+     "avg": 10.2,
+     "last": 6.0,
+     "share": 0.125,
+     "minutes": 22.7,
+     "unit": "pts"
+    }
+   ]
+  },
+  "nextFixture": {
+   "home": {
+    "ts": 1798650000,
+    "tournament": "Eurocup",
+    "round": "",
+    "tier": 3,
+    "eid": 16561770
+   }
+  },
+  "signals": [
+   {
+    "kind": "reserves",
+    "reason": "European match Wed",
+    "reasonPl": "puchary śr.",
+    "competition": "Eurocup",
+    "days": 3.9
+   }
+  ],
+  "status": "reserves",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-26T16:41:43.630993+00:00|False"
+ },
+ "basketball|Mrkonjic Grad|Borac Banja Luka": {
+  "checkedAt": "2026-12-26T16:41:43.630993+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "away",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "sport": "basketball",
+  "signals": [],
+  "status": "unknown",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-26T16:41:43.630993+00:00|False"
  }
 }
