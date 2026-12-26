@@ -1,38 +1,59 @@
 {
   "date": "2026-12-26",
-  "generated_at": "2026-12-26T15:51:56.790802+00:00",
+  "generated_at": "2026-12-26T19:39:38.212581+00:00",
   "issues": [
     {
       "level": "ALERT",
-      "workflow": "daily_digest.yml",
-      "sport": "",
-      "code": "no_run",
-      "problem": "Brak runu mimo harmonogramu",
-      "meaning": "Workflow zaplanowany na dziś, a nie ma żadnego runu.",
-      "action": "Sprawdź, czy workflow nie jest wyłączony; uruchom ręcznie.",
-      "url": ""
+      "workflow": "pickly_engine.yml",
+      "sport": "tennis",
+      "code": "forebet_low",
+      "problem": "PicklyPro Engine tennis: 1 meczów (min 10)",
+      "meaning": "Listing Forebet prawie pusty — zła data, Cloudflare lub zmiana HTML.",
+      "action": "Sprawdź log forebet_listing / zrzut HTML; uruchom ponownie sport.",
+      "url": "https://github.com/JKM872/zapasowy1903138-2/actions/runs/51975672135/job/160700357474"
     },
     {
       "level": "ALERT",
-      "workflow": "coupons.yml",
-      "sport": "",
-      "code": "no_run",
-      "problem": "Brak runu mimo harmonogramu",
-      "meaning": "Workflow zaplanowany na dziś, a nie ma żadnego runu.",
-      "action": "Sprawdź, czy workflow nie jest wyłączony; uruchom ręcznie.",
-      "url": ""
+      "workflow": "pickly_engine.yml",
+      "sport": "handball",
+      "code": "forebet_low",
+      "problem": "PicklyPro Engine handball: 2 meczów (min 5)",
+      "meaning": "Listing Forebet prawie pusty — zła data, Cloudflare lub zmiana HTML.",
+      "action": "Sprawdź log forebet_listing / zrzut HTML; uruchom ponownie sport.",
+      "url": "https://github.com/JKM872/zapasowy1903138-2/actions/runs/51975672135/job/160700357539"
     }
   ],
   "workflows": [
     {
       "workflow": "pickly_engine.yml",
-      "runs_today": 2,
-      "issues": [],
+      "runs_today": 3,
+      "issues": [
+        {
+          "level": "ALERT",
+          "workflow": "pickly_engine.yml",
+          "sport": "tennis",
+          "code": "forebet_low",
+          "problem": "PicklyPro Engine tennis: 1 meczów (min 10)",
+          "meaning": "Listing Forebet prawie pusty — zła data, Cloudflare lub zmiana HTML.",
+          "action": "Sprawdź log forebet_listing / zrzut HTML; uruchom ponownie sport.",
+          "url": "https://github.com/JKM872/zapasowy1903138-2/actions/runs/51975672135/job/160700357474"
+        },
+        {
+          "level": "ALERT",
+          "workflow": "pickly_engine.yml",
+          "sport": "handball",
+          "code": "forebet_low",
+          "problem": "PicklyPro Engine handball: 2 meczów (min 5)",
+          "meaning": "Listing Forebet prawie pusty — zła data, Cloudflare lub zmiana HTML.",
+          "action": "Sprawdź log forebet_listing / zrzut HTML; uruchom ponownie sport.",
+          "url": "https://github.com/JKM872/zapasowy1903138-2/actions/runs/51975672135/job/160700357539"
+        }
+      ],
       "run": {
-        "databaseId": 51927669455,
+        "databaseId": 51975672135,
         "status": "completed",
         "conclusion": "success",
-        "url": "https://github.com/JKM872/zapasowy1903138-2/actions/runs/51927669455"
+        "url": "https://github.com/JKM872/zapasowy1903138-2/actions/runs/51975672135"
       }
     },
     {
@@ -42,73 +63,68 @@
     },
     {
       "workflow": "scrape.yml",
-      "runs_today": 3,
+      "runs_today": 4,
       "issues": [],
       "run": {
-        "databaseId": 51961023844,
+        "databaseId": 51976777707,
         "status": "completed",
         "conclusion": "success",
-        "url": "https://github.com/JKM872/zapasowy1903138-2/actions/runs/51961023844"
+        "url": "https://github.com/JKM872/zapasowy1903138-2/actions/runs/51976777707"
       }
     },
     {
       "workflow": "scrape_away.yml",
-      "runs_today": 3,
+      "runs_today": 4,
       "issues": [],
       "run": {
-        "databaseId": 51967125359,
-        "status": "in_progress",
-        "conclusion": "",
-        "url": "https://github.com/JKM872/zapasowy1903138-2/actions/runs/51967125359"
+        "databaseId": 51983159507,
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/JKM872/zapasowy1903138-2/actions/runs/51983159507"
       }
     },
     {
       "workflow": "oddssafari_dropping.yml",
-      "runs_today": 2,
+      "runs_today": 3,
       "issues": [],
       "run": {
-        "databaseId": 51937446355,
+        "databaseId": 51986270169,
         "status": "completed",
         "conclusion": "success",
-        "url": "https://github.com/JKM872/zapasowy1903138-2/actions/runs/51937446355"
+        "url": "https://github.com/JKM872/zapasowy1903138-2/actions/runs/51986270169"
       }
     },
     {
       "workflow": "top_picks.yml",
-      "runs_today": 3,
+      "runs_today": 5,
       "issues": [],
       "run": {
-        "databaseId": 51942284087,
+        "databaseId": 51978958207,
         "status": "completed",
         "conclusion": "success",
-        "url": "https://github.com/JKM872/zapasowy1903138-2/actions/runs/51942284087"
+        "url": "https://github.com/JKM872/zapasowy1903138-2/actions/runs/51978958207"
       }
     },
     {
       "workflow": "daily_digest.yml",
-      "runs_today": 0,
-      "issues": [
-        {
-          "level": "ALERT",
-          "workflow": "daily_digest.yml",
-          "sport": "",
-          "code": "no_run",
-          "problem": "Brak runu mimo harmonogramu",
-          "meaning": "Workflow zaplanowany na dziś, a nie ma żadnego runu.",
-          "action": "Sprawdź, czy workflow nie jest wyłączony; uruchom ręcznie.",
-          "url": ""
-        }
-      ]
+      "runs_today": 1,
+      "issues": [],
+      "run": {
+        "databaseId": 51985142705,
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/JKM872/zapasowy1903138-2/actions/runs/51985142705"
+      }
     },
     {
       "workflow": "fan_favourites.yml",
-      "runs_today": 7,
+      "runs_today": 9,
       "issues": [],
       "run": {
-        "databaseId": 51967125357,
+        "databaseId": 51983159565,
         "status": "completed",
         "conclusion": "success",
-        "url": "https://github.com/JKM872/zapasowy1903138-2/actions/runs/51967125357"
+        "url": "https://github.com/JKM872/zapasowy1903138-2/actions/runs/51983159565"
       }
     },
     {
@@ -135,40 +151,35 @@
     },
     {
       "workflow": "coupons.yml",
-      "runs_today": 0,
-      "issues": [
-        {
-          "level": "ALERT",
-          "workflow": "coupons.yml",
-          "sport": "",
-          "code": "no_run",
-          "problem": "Brak runu mimo harmonogramu",
-          "meaning": "Workflow zaplanowany na dziś, a nie ma żadnego runu.",
-          "action": "Sprawdź, czy workflow nie jest wyłączony; uruchom ręcznie.",
-          "url": ""
-        }
-      ]
+      "runs_today": 1,
+      "issues": [],
+      "run": {
+        "databaseId": 51976583488,
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/JKM872/zapasowy1903138-2/actions/runs/51976583488"
+      }
     },
     {
       "workflow": "check_results.yml",
-      "runs_today": 2,
+      "runs_today": 3,
       "issues": [],
       "run": {
-        "databaseId": 51950133258,
+        "databaseId": 51991829437,
         "status": "completed",
         "conclusion": "success",
-        "url": "https://github.com/JKM872/zapasowy1903138-2/actions/runs/51950133258"
+        "url": "https://github.com/JKM872/zapasowy1903138-2/actions/runs/51991829437"
       }
     },
     {
       "workflow": "top_live.yml",
-      "runs_today": 6,
+      "runs_today": 9,
       "issues": [],
       "run": {
-        "databaseId": 51951093151,
+        "databaseId": 51986975871,
         "status": "completed",
         "conclusion": "success",
-        "url": "https://github.com/JKM872/zapasowy1903138-2/actions/runs/51951093151"
+        "url": "https://github.com/JKM872/zapasowy1903138-2/actions/runs/51986975871"
       }
     }
   ],
