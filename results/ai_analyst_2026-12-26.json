@@ -1,15 +1,21 @@
 [
  {
   "key": "hockey|Gornyak Rudny vs Kulager|Kulager",
-  "verdict": "OBSERWUJ",
-  "confidence": 3,
-  "reason": "Kulager jest w świetnej formie (9 zwycięstw w 10 meczach) i wygrał trzy ostatnie starcia z Gornyakiem, ale lekkie ujemne EV (-0.005) oraz wykluczenie przez model historyczny ograniczają opłacalność typu. Czwarty mecz z rzędu przeciwko temu samemu rywalowi dzień po zaciętym 2-3 zwiększa ryzyko remisu w regulaminowym czasie.",
+  "verdict": "GRAJ",
+  "confidence": 4,
+  "reason": "Kulager jest w znacznie lepszej formie sezonowej i wygrał bezpośrednie starcie dzień wcześniej. Gornyak Rudny ma duże problemy z regularnością, co potwierdzają ostatnie wyniki.",
   "risks": [
-   "Ujemne EV (-0.005)",
-   "4. mecz z rzędu z tym samym rywalem",
-   "Wyrównany bilans H2H (5-0-5)",
-   "Brak danych o absencjach"
+   "H2H jest wyrównane",
+   "mecz dzień po dniu może wpłynąć na zmęczenie"
   ],
+  "decisionManager": {
+   "source": "gemini-decision-1",
+   "approveProb": 0.313,
+   "action": "PUBLISH_STANDARD",
+   "trapRisk": "medium",
+   "editorialScore": 0.163,
+   "confidence": 0.333
+  },
   "match": "Gornyak Rudny vs Kulager",
   "pick": "Kulager",
   "odds": 1.7,
@@ -19,15 +25,22 @@
  },
  {
   "key": "hockey|Vaasan Sport vs Lukko|Lukko",
-  "verdict": "ODPUŚĆ",
-  "confidence": 2,
-  "reason": "Mimo wysokiego poparcia kibiców (81%) i dobrej formy wyjazdowej Lukko, ujemne EV (-0.043) oraz niski kurs 1.524 czynią zakład nieopłacalnym. Vaasan Sport potrafi wygrywać u siebie (m.in. z Tapparą), a dwa ostatnie bezpośrednie mecze padły jego łupem.",
+  "verdict": "OBSERWUJ",
+  "confidence": 4,
+  "reason": "Lukko prezentuje stabilniejszą formę wyjazdową i ma przewagę w jakości gry. Wysokie poparcie fanów i sygnały statystyczne wskazują na ich dominację.",
   "risks": [
-   "Ujemne EV (-0.043)",
-   "Przegrane 2 ostatnie H2H przez Lukko",
-   "Prognoza remisu 2-2 wg Forebet",
-   "Wykluczenie segmentu przez model"
+   "Vaasan Sport potrafi wygrywać u siebie",
+   "ostatni mecz H2H wygrał Vaasan Sport",
+   "Decision Manager: high trap risk"
   ],
+  "decisionManager": {
+   "source": "gemini-decision-1",
+   "approveProb": 0.223,
+   "action": "SKIP_TRAP",
+   "trapRisk": "medium",
+   "editorialScore": 0.283,
+   "confidence": 0.381
+  },
   "match": "Vaasan Sport vs Lukko",
   "pick": "Lukko",
   "odds": 1.524,
@@ -37,22 +50,13 @@
  },
  {
   "key": "football|Kanchanaburi vs Nong Bua Pitchaya|Kanchanaburi",
-  "verdict": "GRAJ",
-  "confidence": 4,
-  "reason": "Kanchanaburi wygrało 5 kolejnych meczów u siebie i ma wyraźnie dodatnie EV (+0.106) przy atrakcyjnym kursie 1.962. Nong Bua Pitchaya słabo radzi sobie na wyjazdach (3 porażki w 4 ostatnich delegacjach w sezonie).",
+  "verdict": "OBSERWUJ",
+  "confidence": 2,
+  "reason": "Mimo świetnej formy u siebie, H2H jest niekorzystne, a różnica klas może być mniejsza niż sugerują kursy.",
   "risks": [
-   "Umiarkowane prawdopodobieństwo Forebet (51%)",
-   "Przestarzałe H2H na korzyść gości",
-   "Wysoka średnia bramek (3.76)"
+   "negatywne H2H",
+   "niepewna przewaga w jakości"
   ],
-  "decisionManager": {
-   "source": "gemini-decision-1",
-   "approveProb": 0.377,
-   "action": "PUBLISH_STANDARD",
-   "trapRisk": "medium",
-   "editorialScore": 0.097,
-   "confidence": 0.381
-  },
   "match": "Kanchanaburi vs Nong Bua Pitchaya",
   "pick": "Kanchanaburi",
   "odds": 1.962,
@@ -64,11 +68,10 @@
   "key": "football|Ebbsfleet vs Dag & Red|Ebbsfleet",
   "verdict": "GRAJ",
   "confidence": 3,
-  "reason": "Ebbsfleet jest niepokonane od 10 spotkań i notuje serię 5 zwycięstw z rzędu, podczas gdy Dag & Red wyraźnie zawodzi w delegacjach (1 wygrana w 10 wyjazdach). Typ ma dodatnie EV (+0.021) oraz mocne wsparcie Forebet (59%) i fanów (80%).",
+  "reason": "Ebbsfleet jest w doskonałej formie (5 zwycięstw z rzędu), co przeważa nad historycznie niekorzystnym H2H.",
   "risks": [
-   "Niskie EV (+0.021) i ocena C",
-   "Historycznie korzystne H2H dla Dag & Red (5-3-2)",
-   "Niski kurs przy skłonności gości do remisów"
+   "słabe H2H",
+   "rywal potrafi sprawić niespodziankę"
   ],
   "decisionManager": {
    "source": "gemini-decision-1",
@@ -89,11 +92,10 @@
   "key": "football|Mukura Victory Sports vs APR|APR",
   "verdict": "GRAJ",
   "confidence": 4,
-  "reason": "APR wygrało 5 ostatnich meczów z rzędu i dominuje w H2H (6-2-2, ostatnio 3-0 na wyjeździe), a Mukura nie wygrała od 5 spotkań. Wyraźna przewaga formy i dodatnie EV (+0.036) przemawiają za zwycięstwem gości.",
+  "reason": "APR dominuje w lidze i ma zdecydowanie lepszą formę niż gospodarze, którzy notują serię bez zwycięstwa.",
   "risks": [
-   "Forebet daje tylko 52% szans (25% na remis)",
-   "Niski kurs wyjazdowy (1.58)",
-   "Brak danych o absencjach"
+   "mecze wyjazdowe bywają nieprzewidywalne",
+   "niski kurs"
   ],
   "decisionManager": {
    "source": "gemini-decision-1",
@@ -114,11 +116,10 @@
   "key": "football|Newtown vs Caersws FC|Newtown",
   "verdict": "ODPUŚĆ",
   "confidence": 2,
-  "reason": "Kurs 1.671 daje wyraźnie ujemne EV (-0.055), a Caersws jest niepokonane od 10 spotkań i bardzo często remisuje. W bilansie H2H aż połowa z 10 meczów kończyła się podziałem punktów, a ostatnie starcie wygrali goście.",
+  "reason": "Mimo dobrej formy, Newtown ma problem z wygrywaniem z tym rywalem (częste remisy w H2H).",
   "risks": [
-   "Ujemne EV (-0.055)",
-   "Seria 10 meczów bez porażki Caersws",
-   "Duża liczba remisów w H2H (5 z 10)"
+   "duża liczba remisów w H2H",
+   "rywal jest niewygodny"
   ],
   "match": "Newtown vs Caersws FC",
   "pick": "Newtown",
@@ -131,11 +132,9 @@
   "key": "football|Chesterfield vs Northampton|Chesterfield",
   "verdict": "GRAJ",
   "confidence": 5,
-  "reason": "Chesterfield wygrało 8 z ostatnich 10 meczów i imponuje u siebie (WLWWW w tym sezonie), natomiast Northampton notuje fatalną serię (1 wygrana w 10 meczach i brak zwycięstw w 6 ostatnich wyjazdach). Typ ma bardzo wysokie EV (+0.109) i 68% prawdopodobieństwa wg Forebet.",
+  "reason": "Chesterfield jest w świetnej formie, a Northampton notuje fatalną serię bez zwycięstw.",
   "risks": [
-   "Ostatnia ligowa porażka Chesterfield 1-3 z Accrington",
-   "Przestarzałe H2H (ostatni mecz w 2022 r.)",
-   "Niski kurs 1.521"
+   "brak"
   ],
   "decisionManager": {
    "source": "gemini-decision-1",
@@ -155,12 +154,11 @@
  {
   "key": "football|Dunfermline vs Raith|Dunfermline",
   "verdict": "GRAJ",
-  "confidence": 5,
-  "reason": "Dunfermline jest niepokonane w 10 meczach bieżącego sezonu i wygrało 5 ostatnich spotkań na własnym stadionie, podczas gdy Raith przegrało 5 z 9 meczów sezonu. Bardzo wysokie EV (+0.132), przewaga w H2H (6-1-3) oraz 64% wg Forebet dają mocną podstawę do gry.",
+  "confidence": 4,
+  "reason": "Dunfermline jest niepokonane u siebie, podczas gdy Raith ma duże problemy na wyjazdach.",
   "risks": [
-   "Bezbramkowy remis w ostatnim derbowym H2H",
-   "Niski kurs 1.621",
-   "Brak informacji o kontuzjach"
+   "Raith potrafi zremisować",
+   "derbowy charakter meczu"
   ],
   "decisionManager": {
    "source": "gemini-decision-1",
@@ -179,14 +177,22 @@
  },
  {
   "key": "football|Emley vs Cleethorpes|Cleethorpes",
-  "verdict": "ODPUŚĆ",
-  "confidence": 2,
-  "reason": "Mimo trzech kolejnych wyjazdowych zwycięstw Cleethorpes, ujemne EV (-0.034) oraz przegrana gospodarzy... wróć: porażka gości w ostatniej kolejce u siebie z Leek osłabiają pewność typu. Brak jakichkolwiek meczów H2H i wyrównana forma ligowa Emley sprawiają, że kurs 1.621 jest zbyt niski.",
+  "verdict": "OBSERWUJ",
+  "confidence": 3,
+  "reason": "Cleethorpes prezentuje wyższą jakość i lepszą formę w bieżącym sezonie.",
   "risks": [
-   "Ujemne EV (-0.034)",
-   "Brak historii H2H",
-   "Ostatnia porażka Cleethorpes z Leek (1-2)"
+   "brak danych H2H",
+   "mecz wyjazdowy",
+   "Decision Manager: high trap risk"
   ],
+  "decisionManager": {
+   "source": "gemini-decision-1",
+   "approveProb": 0.23,
+   "action": "SKIP_TRAP",
+   "trapRisk": "medium",
+   "editorialScore": 0.12,
+   "confidence": 0.496
+  },
   "match": "Emley vs Cleethorpes",
   "pick": "Cleethorpes",
   "odds": 1.621,
@@ -198,11 +204,10 @@
   "key": "football|Oxford Utd vs Plymouth|Oxford Utd",
   "verdict": "GRAJ",
   "confidence": 4,
-  "reason": "Oxford wygrało 6 ostatnich meczów u siebie i ma świetny bilans w sezonie, natomiast Plymouth pozostaje bez zwycięstwa od 8 spotkań (0 wygranych w 4 wyjazdach sezonu). Wysokie EV (+0.12) przy kursie 1.787 i 60% szans wg Forebet czynią ten typ bardzo atrakcyjnym.",
+  "reason": "Oxford Utd jest niezwykle silny u siebie, a Plymouth ma problemy z regularnością w meczach wyjazdowych.",
   "risks": [
-   "Historycznie wyrównane H2H (5-1-4 dla Plymouth)",
-   "Część passy domowej budowana w EFL Trophy",
-   "Niedawna porażka 0-1 z Doncaster"
+   "Plymouth potrafi sprawić niespodziankę",
+   "H2H jest wyrównane"
   ],
   "decisionManager": {
    "source": "gemini-decision-1",
@@ -222,12 +227,11 @@
  {
   "key": "football|Tonbridge vs AFC Totton|Tonbridge",
   "verdict": "GRAJ",
-  "confidence": 4,
-  "reason": "Tonbridge jest bardzo groźne na własnym boisku (4 wygrane i remis w 5 ostatnich meczach), a AFC Totton słabo punktuje i ma tylko 1 zwycięstwo w 7 ostatnich spotkaniach. Najwyższe EV w grupie typów średniokursowych (+0.145) przy kursie 1.80 daje solidną wartość.",
+  "confidence": 3,
+  "reason": "Tonbridge wygrywa większość meczów u siebie, co powinno wystarczyć na nierówno grający AFC Totton.",
   "risks": [
-   "Skłonność gości do remisów na wyjeździe (3 z rzędu)",
-   "Ostatnia porażka Tonbridge 0-2 z Torquay",
-   "Skromna próba H2H (1-0-1)"
+   "niestabilna forma gości",
+   "krótkie H2H"
   ],
   "decisionManager": {
    "source": "gemini-decision-1",
@@ -247,12 +251,11 @@
  {
   "key": "football|Tranmere vs Accrington|Tranmere",
   "verdict": "OBSERWUJ",
-  "confidence": 3,
-  "reason": "Tranmere wygrało 5 kolejnych meczów u siebie i niedawno rozbiło Accrington 3-0 na wyjeździe, co przy kursie 2.02 daje dodatnie EV (+0.055). Rywale jednak właśnie pokonali Chesterfield i Bristol Rovers, a dwie ostatnie ligowe wizyty Accrington w Tranmere kończyły się ich zwycięstwem 1-0.",
+  "confidence": 2,
+  "reason": "Tranmere jest mocne u siebie, ale ostatnie wyniki są w kratkę, a H2H jest bardzo zmienne.",
   "risks": [
-   "Dwie ostatnie ligowe wygrane Accrington",
-   "Przegrane 2 ostatnie ligowe H2H u siebie",
-   "Niskie Forebet (52%) i ocena C"
+   "nieprzewidywalność obu drużyn",
+   "słaba forma w ostatnich meczach"
   ],
   "match": "Tranmere vs Accrington",
   "pick": "Tranmere",
@@ -263,13 +266,12 @@
  },
  {
   "key": "handball|Amo HK vs Karlskrona|Amo HK",
-  "verdict": "ODPUŚĆ",
+  "verdict": "OBSERWUJ",
   "confidence": 2,
-  "reason": "Kurs 1.538 generuje ujemne EV (-0.012), a Karlskrona wygrała 3 ostatnie mecze wyjazdowe z rzędu. Ponadto Amo HK przegrało ostatni mecz 27-36 oraz uległo Karlskronie w dwóch ostatnich spotkaniach na własnej hali w 2025 roku.",
+  "reason": "Mimo przewagi w H2H, forma obu drużyn jest niestabilna, co czyni ten mecz ryzykownym.",
   "risks": [
-   "Ujemne EV (-0.012)",
-   "Seria 3 wyjazdowych wygranych Karlskrony",
-   "Wysoka ostatnia porażka Amo HK (27-36)"
+   "niestabilna forma gospodarzy",
+   "wysoki kurs na gości"
   ],
   "match": "Amo HK vs Karlskrona",
   "pick": "Amo HK",
@@ -280,14 +282,21 @@
  },
  {
   "key": "basketball|Wels vs Swans Gmunden|Wels",
-  "verdict": "OBSERWUJ",
-  "confidence": 3,
-  "reason": "Wels ma znakomitą serię u siebie (5 wygranych) i wyraźną przewagę w H2H (8-0-2), podczas gdy Swans Gmunden przegrali 3 ostatnie mecze. Jednak niski kurs 1.444 przekłada się na ujemne EV (-0.033), a ostatnie bezpośrednie starcie w październiku wygrało Gmunden.",
+  "verdict": "GRAJ",
+  "confidence": 4,
+  "reason": "Wels dominuje w H2H i jest bardzo silne na własnym parkiecie.",
   "risks": [
-   "Ujemne EV (-0.033) i niski kurs 1.444",
-   "Porażka w ostatnim H2H (77-79)",
-   "Zmęczenie po niedawnym meczu pucharowym"
+   "ostatni mecz wygrał rywal",
+   "duża presja"
   ],
+  "decisionManager": {
+   "source": "gemini-decision-1",
+   "approveProb": 0.367,
+   "action": "PUBLISH_STANDARD",
+   "trapRisk": "medium",
+   "editorialScore": 0.193,
+   "confidence": 0.415
+  },
   "match": "Wels vs Swans Gmunden",
   "pick": "Wels",
   "odds": 1.444,
@@ -298,12 +307,11 @@
  {
   "key": "basketball|Titan Akademi vs Corlu|Corlu",
   "verdict": "GRAJ",
-  "confidence": 3,
-  "reason": "Corlu wygrało wszystkie 4 wyjazdowe mecze w tym sezonie i w październiku rozgromiło Titan Akademi 82-55. Dodatnie EV (+0.05) oraz 67% prawdopodobieństwa wg Forebet uzasadniają grę mimo stosunkowo krótkiej historii sezonu.",
+  "confidence": 4,
+  "reason": "Corlu jest w lepszej formie i wygrało ostatnie bezpośrednie spotkanie bardzo wysoko.",
   "risks": [
-   "Niewielka próba meczów w sezonie (7-8)",
-   "Mała liczba głosów SofaScore (45)",
-   "Brak informacji o ewentualnych absencjach"
+   "mecz wyjazdowy",
+   "potencjał gospodarzy do poprawy"
   ],
   "decisionManager": {
    "source": "gemini-decision-1",
@@ -324,11 +332,10 @@
   "key": "football|Hapoel Umm al-Fahm vs Hapoel Tirat Karmel|Hapoel Umm al-Fahm",
   "verdict": "GRAJ",
   "confidence": 4,
-  "reason": "Gospodarze wygrali 4 kolejne mecze domowe w lidze do zera (bilans bramkowy 8-0) i wygrali jedyne bezpośrednie starcie 2-0. Ogromne EV (+0.38) i edge (+16.8%) przy kursie 2.27 czynią ten typ wyjątkowo atrakcyjnym pod kątem value.",
+  "reason": "Gospodarze są w świetnej formie u siebie, a rywal ma ogromne problemy z wygrywaniem na wyjazdach.",
   "risks": [
-   "Niska liga izraelska (większa zmienność)",
-   "Niedawna porażka 0-3 z Ironi Nesher",
-   "Brak danych o absencjach"
+   "niska liga, duża zmienność",
+   "brak"
   ],
   "decisionManager": {
    "source": "gemini-decision-1",
@@ -349,11 +356,10 @@
   "key": "volleyball|Projekt Warszawa vs Rzeszow|Projekt Warszawa",
   "verdict": "ODPUŚĆ",
   "confidence": 2,
-  "reason": "Kurs 1.581 jest nieopłacalny (EV -0.055), a Projekt Warszawa przegrał w ostatniej kolejce 0-3 z Lublinem. Rzeszów jest w dobrej formie (3 wygrane z rzędu) i potrafi wygrywać w Warszawie, co potwierdza równy bilans H2H (5-0-5).",
+  "reason": "H2H jest idealnie równe, a obie drużyny mają podobny potencjał, co czyni wynik nieprzewidywalnym.",
   "risks": [
-   "Wyraźnie ujemne EV (-0.055)",
-   "Dobra forma Rzeszowa (3 wygrane z rzędu)",
-   "Równy bilans H2H (5-0-5) i ocena C"
+   "bardzo wyrównany poziom",
+   "H2H 5-5"
   ],
   "match": "Projekt Warszawa vs Rzeszow",
   "pick": "Projekt Warszawa",
@@ -364,15 +370,21 @@
  },
  {
   "key": "football|St. Liege vs Royale Union SG|Royale Union SG",
-  "verdict": "OBSERWUJ",
-  "confidence": 3,
-  "reason": "Royale Union SG jest niepokonane od 10 spotkań (4 wygrane w 5 ostatnich wyjazdach) i mierzy się ze Standardem po serii 3 porażek. Mimo to ujemne EV (-0.029), wyjazdowa prognoza 1-1 wg Forebet oraz dwa ostatnie remisy H2H na stadionie w Liege skłaniają do ostrożności.",
+  "verdict": "GRAJ",
+  "confidence": 4,
+  "reason": "Royale Union SG jest w znacznie lepszej formie i ma miażdżącą przewagę w H2H.",
   "risks": [
-   "Ujemne EV (-0.029)",
-   "Prognoza remisu 1-1 wg Forebet",
-   "2 ostatnie remisy na wyjeździe w H2H",
-   "Obciążenie grą w Lidze Europy"
+   "St. Liege gra u siebie",
+   "możliwy remis"
   ],
+  "decisionManager": {
+   "source": "gemini-decision-1",
+   "approveProb": 0.486,
+   "action": "PUBLISH_STANDARD",
+   "trapRisk": "medium",
+   "editorialScore": 0.354,
+   "confidence": 0.41
+  },
   "match": "St. Liege vs Royale Union SG",
   "pick": "Royale Union SG",
   "odds": 1.532,
