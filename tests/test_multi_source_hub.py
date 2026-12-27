@@ -232,6 +232,7 @@ MLB_LIVE_FEED = {
 def _clear_caches():
     msh._secondary_scores_cache.clear()
     msh._secondary_detail_cache.clear()
+    api_server._livesport_cb_until = 0.0
     api_server._live_scores_cache_map.clear()
     api_server._live_match_detail_cache.clear()
     api_server._live_hot_cache.clear()
@@ -427,3 +428,53 @@ def test_sports_data_archive_write_and_idempotent_merge(monkeypatch, tmp_path):
     assert len(arch['matches']) == 1
     assert arch['matches'][0]['homeTeam'] == 'Boston Bruins'
     assert arch['matches'][0]['dataSources'] == ['nhl']
+
+
+def test_livesport_circuit_breaker_fast_failover(monkeypatch, tmp_path):
+    import time
+    import livesport_feed_client as lfc
+
+    _clear_caches()
+    monkeypatch.setattr(api_server, 'RESULTS_DIR', str(tmp_path))
+
+    calls = {'ls': 0}
+
+    class FailingClient:
+        def __init__(self, **kwargs):
+            assert kwargs.get('use_curl_fallback') is False
+            assert kwargs.get('max_retries') == 1
+            assert kwargs.get('timeout', 99) <= 4
+            self.stats = {'errors': 0}
+            self.last_error = None
+
+        def fetch_live_scores(self, sport):
+            calls['ls'] += 1
+            self.stats['errors'] = 1
+            self.last_error = 'connect timeout'
+            return []
+
+    def fake_get(u, timeout=6.0):
+        if 'api-web.nhle.com/v1/score/' in u:
+            return NHL_SCORE_NOW
+        return {}
+
+    monkeypatch.setattr(lfc, 'LivesportFeedClient', FailingClient)
+    monkeypatch.setattr(msh, '_http_get_json', fake_get)
+
+    rows1, cached1 = api_server._fetch_livesport_live_scores_cached('hockey')
+    assert cached1 is False
+    assert calls['ls'] == 1
+    assert len(rows1) == 2
+    assert api_server._livesport_cb_until > time.time()
+
+    hub = api_server.app.test_client().get('/api/data-hub/status').get_json()
+    ls_adapter = next(a for a in hub['adapters'] if a['name'] == 'livesport')
+    assert ls_adapter['status'] == 'degraded'
+    assert 'timeout' in (ls_adapter['lastError'] or '').lower()
+
+    # Clear per-sport score cache so call 2 exercises circuit breaker skip
+    api_server._live_scores_cache_map.clear()
+    rows2, _ = api_server._fetch_livesport_live_scores_cached('hockey')
+    assert calls['ls'] == 1  # skipped while circuit open
+    assert len(rows2) == 2
+

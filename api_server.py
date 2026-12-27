@@ -2634,10 +2634,15 @@ def stripe_webhook():
 # LIVE SCORES ENDPOINT
 # =============================================================================
 
+import threading as _live_threading
+
 _LIVE_ALL_SPORTS = ('football', 'basketball', 'hockey', 'volleyball', 'handball', 'tennis', 'baseball', 'table_tennis')
 _LIVE_SCORES_TTL = 20
 _LIVE_MATCH_DETAIL_TTL = 18
 _LIVE_HOT_TTL = 35
+_LIVESPORT_CB_COOLDOWN = 180.0
+_livesport_cb_until: float = 0.0
+_livesport_cb_lock = _live_threading.Lock()
 _live_scores_cache_map: dict = {}
 _live_match_detail_cache: dict = {}
 _live_prob_history: dict = {}
@@ -2645,7 +2650,8 @@ _live_hot_cache: dict = {}
 
 
 def _fetch_livesport_live_scores_cached(sport: str) -> tuple[list, bool]:
-    """Fetch live & finished scores from Livesport feeds with 30s per-sport cache."""
+    """Fetch live & finished scores from Livesport + free official/ESPN feeds in parallel."""
+    global _livesport_cb_until
     import time as _time
     from concurrent.futures import ThreadPoolExecutor
 
@@ -2655,31 +2661,69 @@ def _fetch_livesport_live_scores_cached(sport: str) -> tuple[list, bool]:
     if cached and now - cached['ts'] < _LIVE_SCORES_TTL:
         return cached['data'], True
 
-    scores: list = []
-    try:
-        from livesport_feed_client import LivesportFeedClient, LIVESPORT_SPORTS
-        client = LivesportFeedClient(request_delay=0.02, timeout=8, max_retries=2)
-        if key == 'all':
-            with ThreadPoolExecutor(max_workers=min(8, len(_LIVE_ALL_SPORTS))) as pool:
-                futs = [pool.submit(client.fetch_live_scores, sp) for sp in _LIVE_ALL_SPORTS]
-                for fut in futs:
-                    try:
-                        scores.extend(fut.result())
-                    except Exception:
-                        continue
-        elif key in LIVESPORT_SPORTS:
-            scores = client.fetch_live_scores(key)
-    except Exception as e:
-        logger.warning('Livesport live scores failed (%s): %s', key, e)
-        scores = []
+    with _livesport_cb_lock:
+        skip_livesport = now < _livesport_cb_until
 
+    def _run_livesport() -> tuple[list, str | None]:
+        if skip_livesport:
+            return [], 'circuit open (failover active)'
+        rows: list = []
+        ls_error: str | None = None
+        try:
+            from livesport_feed_client import LivesportFeedClient, LIVESPORT_SPORTS
+            client = LivesportFeedClient(
+                request_delay=0.02,
+                timeout=3,
+                max_retries=1,
+                use_curl_fallback=False,
+            )
+            if key == 'all':
+                with ThreadPoolExecutor(max_workers=min(8, len(_LIVE_ALL_SPORTS))) as pool:
+                    futs = [pool.submit(client.fetch_live_scores, sp) for sp in _LIVE_ALL_SPORTS]
+                    for fut in futs:
+                        try:
+                            rows.extend(fut.result())
+                        except Exception as exc:
+                            ls_error = str(exc)[:200]
+            elif key in LIVESPORT_SPORTS:
+                rows = client.fetch_live_scores(key)
+            if not rows and getattr(client, 'stats', {}).get('errors', 0) > 0:
+                ls_error = getattr(client, 'last_error', None) or 'upstream timeout (circuit open)'
+        except Exception as e:
+            logger.warning('Livesport live scores failed (%s): %s', key, e)
+            rows = []
+            ls_error = str(e)[:200]
+        return rows, ls_error
+
+    def _run_secondary() -> dict:
+        try:
+            from multi_source_hub import _fetch_secondary_scores_cached
+            return _fetch_secondary_scores_cached(key)
+        except Exception as e:
+            logger.warning('Multi-source secondary scores failed (%s): %s', key, e)
+            return {}
+
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        f_ls = pool.submit(_run_livesport)
+        f_sec = pool.submit(_run_secondary)
+        ls_rows, ls_err = f_ls.result()
+        _ = f_sec.result()
+
+    if ls_rows:
+        with _livesport_cb_lock:
+            _livesport_cb_until = 0.0
+    elif ls_err and not skip_livesport:
+        with _livesport_cb_lock:
+            _livesport_cb_until = _time.time() + _LIVESPORT_CB_COOLDOWN
+
+    scores = ls_rows
     try:
         from multi_source_hub import enrich_live_scores_with_secondary_sources
-        scores = enrich_live_scores_with_secondary_sources(scores, key)
+        scores = enrich_live_scores_with_secondary_sources(ls_rows, key, livesport_error=ls_err)
     except Exception as e:
         logger.warning('Multi-source live enrichment skipped (%s): %s', key, e)
 
-    _live_scores_cache_map[key] = {'data': scores, 'ts': now}
+    _live_scores_cache_map[key] = {'data': scores, 'ts': _time.time()}
     return scores, False
 
 
@@ -3009,33 +3053,42 @@ def _fetch_live_match_detail_cached(event_id: str, sport: str = 'football') -> d
     cached = _live_match_detail_cache.get(cache_key)
     if cached and now - cached['ts'] < _LIVE_MATCH_DETAIL_TTL:
         return cached['data']
+    empty = {
+        'eventId': event_id,
+        'stats': [],
+        'events': [],
+        'substitutions': [],
+        'timeline': [],
+        'periodScores': [],
+        'playByPlay': [],
+        'lineups': {
+            'homeFormation': '', 'awayFormation': '',
+            'homeStarters': [], 'awayStarters': [],
+            'homeBench': [], 'awayBench': [],
+        },
+        'commentary': [],
+        'redCardsHome': 0,
+        'redCardsAway': 0,
+        'yellowCardsHome': 0,
+        'yellowCardsAway': 0,
+        'goalsHome': 0,
+        'goalsAway': 0,
+    }
+    with _livesport_cb_lock:
+        if now < _livesport_cb_until:
+            return empty
     try:
         from livesport_feed_client import LivesportFeedClient
-        client = LivesportFeedClient(request_delay=0.02, timeout=8, max_retries=2)
+        client = LivesportFeedClient(
+            request_delay=0.02,
+            timeout=4,
+            max_retries=1,
+            use_curl_fallback=False,
+        )
         detail = client.fetch_live_match_detail(event_id, sport=sp)
     except Exception as e:
         logger.warning('live match detail failed (%s/%s): %s', sp, event_id, e)
-        detail = {
-            'eventId': event_id,
-            'stats': [],
-            'events': [],
-            'substitutions': [],
-            'timeline': [],
-            'periodScores': [],
-            'playByPlay': [],
-            'lineups': {
-                'homeFormation': '', 'awayFormation': '',
-                'homeStarters': [], 'awayStarters': [],
-                'homeBench': [], 'awayBench': [],
-            },
-            'commentary': [],
-            'redCardsHome': 0,
-            'redCardsAway': 0,
-            'yellowCardsHome': 0,
-            'yellowCardsAway': 0,
-            'goalsHome': 0,
-            'goalsAway': 0,
-        }
+        detail = empty
     _live_match_detail_cache[cache_key] = {'data': detail, 'ts': now}
     return detail
 

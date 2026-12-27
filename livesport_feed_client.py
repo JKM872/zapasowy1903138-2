@@ -1359,11 +1359,14 @@ class LivesportFeedClient:
         request_delay: float = 0.08,
         timeout: int = 20,
         max_retries: int = 3,
+        use_curl_fallback: bool = True,
     ) -> None:
         self.base_url = base_url.rstrip('/') + '/'
         self.request_delay = max(0.0, float(request_delay))
         self.timeout = int(timeout)
         self.max_retries = max(1, int(max_retries))
+        self.use_curl_fallback = bool(use_curl_fallback)
+        self.last_error: Optional[str] = None
         self._local = threading.local()
         self._lock = threading.Lock()
         self._last_req_ts = 0.0
@@ -1405,21 +1408,30 @@ class LivesportFeedClient:
                 if resp.status_code == 404:
                     return ''
                 if resp.status_code in (429, 500, 502, 503, 504):
+                    self.last_error = f'HTTP {resp.status_code}'
                     with self._lock:
                         self.stats['retries'] += 1
-                    time.sleep(min(8.0, (0.6 * (2 ** attempt)) + random.uniform(0.0, 0.4)))
+                    if attempt + 1 < self.max_retries:
+                        time.sleep(min(8.0, (0.6 * (2 ** attempt)) + random.uniform(0.0, 0.4)))
                     continue
                 # Fallback to curl_cffi for unexpected TLS/403 responses
-                curl_txt = self._fetch_curl_cffi(url)
-                if curl_txt:
-                    return curl_txt
-            except Exception:
+                self.last_error = f'HTTP {resp.status_code}'
+                if self.use_curl_fallback:
+                    curl_txt = self._fetch_curl_cffi(url)
+                    if curl_txt:
+                        self.last_error = None
+                        return curl_txt
+            except Exception as exc:
+                self.last_error = str(exc)[:200]
                 with self._lock:
                     self.stats['retries'] += 1
-                curl_txt = self._fetch_curl_cffi(url)
-                if curl_txt:
-                    return curl_txt
-                time.sleep(min(8.0, (0.5 * (2 ** attempt)) + random.uniform(0.0, 0.3)))
+                if self.use_curl_fallback:
+                    curl_txt = self._fetch_curl_cffi(url)
+                    if curl_txt:
+                        self.last_error = None
+                        return curl_txt
+                if attempt + 1 < self.max_retries:
+                    time.sleep(min(8.0, (0.5 * (2 ** attempt)) + random.uniform(0.0, 0.3)))
         with self._lock:
             self.stats['errors'] += 1
         return ''

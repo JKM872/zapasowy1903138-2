@@ -1257,15 +1257,22 @@ def _fetch_secondary_scores_cached(sport: str) -> Dict[str, List[Dict[str, Any]]
     return secondary
 
 
-def enrich_live_scores_with_secondary_sources(livesport_rows: List[Dict[str, Any]], sport: str) -> List[Dict[str, Any]]:
+def enrich_live_scores_with_secondary_sources(
+    livesport_rows: List[Dict[str, Any]],
+    sport: str,
+    livesport_error: Optional[str] = None,
+) -> List[Dict[str, Any]]:
     """Fuse Livesport live rows with NHL Official, MLB Official & ESPN feeds."""
     ls_rows = list(livesport_rows or [])
-    _record_adapter_health(
-        'livesport',
-        ok=bool(ls_rows),
-        count=len(ls_rows),
-        status_override='ok' if ls_rows else 'idle',
-    )
+    if livesport_error and not ls_rows:
+        _record_adapter_health('livesport', ok=False, count=0, error=livesport_error)
+    else:
+        _record_adapter_health(
+            'livesport',
+            ok=bool(ls_rows),
+            count=len(ls_rows),
+            status_override='ok' if ls_rows else 'idle',
+        )
     secondary = _fetch_secondary_scores_cached(sport)
     return merge_live_score_sources(ls_rows, secondary)
 
