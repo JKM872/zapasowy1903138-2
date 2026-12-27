@@ -9375,9 +9375,9 @@
       "source": "pickly_engine",
       "matchUrl": "https://www.livesport.com/pl/mecz/OAGcXGT1/",
       "forebetUrl": null,
-      "qualifies": false,
-      "channelQualifies": false,
-      "emailQualifies": false,
+      "qualifies": true,
+      "channelQualifies": true,
+      "emailQualifies": true,
       "skipReasons": [
         "brak_kursow"
       ],
@@ -10663,24 +10663,24 @@
       "earlySeason": false,
       "seasonFormConflict": false,
       "staleModel": false,
-      "marketGapPp": null,
+      "marketGapPp": -0.9,
       "predictionGradeRaw": null,
       "sofascore": {
-        "found": null,
-        "votes": null,
-        "homeProb": null,
-        "awayProb": null,
-        "url": null,
-        "orientation": null,
-        "unavailable": null,
+        "found": true,
+        "votes": 143,
+        "homeProb": 38,
+        "awayProb": 62,
+        "url": "https://www.sofascore.com/baseball/match/17834463",
+        "orientation": "direct",
+        "unavailable": false,
         "skipReason": null
       },
       "odds": {
-        "home": null,
+        "home": 1.71,
         "draw": null,
-        "away": null,
-        "source": null,
-        "bookmaker": null,
+        "away": 2.0,
+        "source": "livesport_bulk",
+        "bookmaker": "Livesport (bukm. 549)",
         "note": "brak_kursow|sofascore_bez_kursow",
         "forebet": {
           "home": null,
@@ -10689,11 +10689,11 @@
         }
       },
       "ai": {
-        "prediction": null,
-        "confidence": null,
-        "recommendation": null,
-        "reasoning": null,
-        "provider": null
+        "prediction": "Estrellas Orientales will leverage their superior home-field advantage and strong head-to-head history to edge out Aguilas Cibaenas in this LIDOM Winners stage matchup. The underlying projection models and bookmaker pricing both favor the hosts to secure a close victory.",
+        "confidence": 64,
+        "recommendation": "MEDIUM",
+        "reasoning": "Estrellas Orientales holds a 60% win rate in their last 10 head-to-head meetings against Aguilas Cibaenas, establishing a solid historical edge. Looking at the broader picture, the home team carries a 30-20 season record and boasts an Elo rating of 1528.7, outperforming the visitors who sit at 1491.8 with a 24-26 away record. Forebet's model projects a 53.0% home win probability, which aligns closely with the market offering odds of 1.71 on the home side. However, the bookmaker's fair odds calculation of 1.89 suggests the current price carries a modest implied probability markup, and Aguilas Cibaenas enters with notable recent momentum after winning three of their last four overall. Overall risk assessment points to a competitive contest where the home-field environment and Pythagorean expectation tip the scale toward Estrellas Orientales.",
+        "provider": "gemini:gemini-3.5-flash-lite"
       },
       "aiDecision": null,
       "injuries": null,
@@ -10701,13 +10701,15 @@
       "scoring": {
         "pick": "1",
         "prob": 53.9,
-        "ev": null,
-        "edge": null,
+        "ev": -0.101,
+        "edge": -5.9,
         "sources": 3,
         "components": {
           "forebet": 0.52,
           "h2h": 0.6,
-          "form": 0.5
+          "form": 0.5,
+          "sofascore": 0.38,
+          "odds": 0.585
         }
       },
       "predictionGrade": "F",
@@ -10746,9 +10748,9 @@
       "source": "pickly_engine",
       "matchUrl": "https://www.livesport.com/pl/mecz/jH8qeKL8/",
       "forebetUrl": null,
-      "qualifies": false,
-      "channelQualifies": false,
-      "emailQualifies": false,
+      "qualifies": true,
+      "channelQualifies": true,
+      "emailQualifies": true,
       "skipReasons": [
         "brak_kursow"
       ],
@@ -12034,24 +12036,24 @@
       "earlySeason": false,
       "seasonFormConflict": false,
       "staleModel": false,
-      "marketGapPp": null,
+      "marketGapPp": -0.8,
       "predictionGradeRaw": null,
       "sofascore": {
-        "found": null,
-        "votes": null,
-        "homeProb": null,
-        "awayProb": null,
-        "url": null,
-        "orientation": null,
-        "unavailable": null,
+        "found": true,
+        "votes": 125,
+        "homeProb": 70,
+        "awayProb": 30,
+        "url": "https://www.sofascore.com/baseball/match/17834477",
+        "orientation": "direct",
+        "unavailable": false,
         "skipReason": null
       },
       "odds": {
-        "home": null,
+        "home": 1.69,
         "draw": null,
-        "away": null,
-        "source": null,
-        "bookmaker": null,
+        "away": 2.05,
+        "source": "livesport_bulk",
+        "bookmaker": "Livesport (bukm. 549)",
         "note": "brak_kursow|sofascore_bez_kursow",
         "forebet": {
           "home": null,
@@ -12060,11 +12062,11 @@
         }
       },
       "ai": {
-        "prediction": null,
-        "confidence": null,
-        "recommendation": null,
-        "reasoning": null,
-        "provider": null
+        "prediction": "Tigres del Licey will leverage their historical parity and bookmaker backing to secure a narrow home victory in this tightly contested LIDOM Winners stage matchup. The data models project a 54.0% win probability for the home side despite identical overall Elo ratings.",
+        "confidence": 58,
+        "recommendation": "MEDIUM",
+        "reasoning": "The head-to-head record is dead even at 5 wins apiece over the last 10 meetings, reflecting a historically balanced rivalry where neither team holds a dominant psychological edge. However, Tigres del Licey's home performance (6-4 in their last 10 at home) slightly edges out Leones del Escogido's erratic away form (4-6 in their last 10 on the road). Bookmakers currently price Tigres del Licey as clear favorites at 1.69, translating to an implied probability of roughly 59.2%, which aligns closely with the PicklyPro model's 54.0% home win prediction. Both teams carry identical Elo ratings of 1501.0 (home) and 1501.7 (away) and identical 27-23 season records, indicating this is fundamentally a coin-flip contest. Overall risk is elevated due to the recent fluctuating form of both clubs—Licey is coming off a mixed run (W-W-W-L-L) while Escogido shows alternating results—making this a moderate-confidence play.",
+        "provider": "gemini:gemini-3.5-flash-lite"
       },
       "aiDecision": null,
       "injuries": null,
@@ -12072,13 +12074,15 @@
       "scoring": {
         "pick": "1",
         "prob": 50.2,
-        "ev": null,
-        "edge": null,
+        "ev": -0.081,
+        "edge": -4.8,
         "sources": 3,
         "components": {
           "forebet": 0.53,
           "h2h": 0.5,
-          "form": 0.45
+          "form": 0.45,
+          "sofascore": 0.7,
+          "odds": 0.592
         }
       },
       "predictionGrade": "F",

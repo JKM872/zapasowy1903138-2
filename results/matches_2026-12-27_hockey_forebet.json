@@ -48713,7 +48713,7 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 307,
+        "votes": 509,
         "homeProb": 80,
         "awayProb": 20,
         "url": "https://www.sofascore.com/ice-hockey/match/16298416",
@@ -58886,13 +58886,13 @@
       "marketGapPp": null,
       "predictionGradeRaw": null,
       "sofascore": {
-        "found": null,
-        "votes": null,
-        "homeProb": null,
-        "awayProb": null,
-        "url": null,
-        "orientation": null,
-        "unavailable": null,
+        "found": true,
+        "votes": 630,
+        "homeProb": 12,
+        "awayProb": 88,
+        "url": "https://www.sofascore.com/ice-hockey/match/16422678",
+        "orientation": "direct",
+        "unavailable": false,
         "skipReason": null
       },
       "odds": {
@@ -58909,13 +58909,20 @@
         }
       },
       "ai": {
-        "prediction": null,
-        "confidence": null,
-        "recommendation": null,
-        "reasoning": null,
-        "provider": null
+        "prediction": "Kolner is expected to secure a victory on the road, supported by a dominant historical record against Frankfurt Lowen and strong backing from analytical models. Kölner holds a clear advantage in both team quality and head-to-head performance.",
+        "confidence": 72,
+        "recommendation": "MEDIUM",
+        "reasoning": "The head-to-head data heavily favors Kolner, who has won 8 out of the last 10 meetings against Frankfurt Lowen, leaving the hosts with a dismal 20% home H2H win rate. Both teams show volatile overall and venue-specific form, with Frankfurt holding a 9-0-20 home record and Kolner sitting at 21-0-19 away. However, the quantitative models strongly align with the visitors, as the PicklyPro engine projects a 58.0% probability of an away win with a substantial 21 percentage-point gap. Bookmaker odds price Kolner as clear favorites at 1.503, reflecting market consensus, though their mediocre away form (4-6 in last 10) introduces a moderate element of risk. Overall, the sheer historical dominance and predictive model edge make the away win the most logical selection.",
+        "provider": "gemini:gemini-3.5-flash-lite"
       },
-      "aiDecision": null,
+      "aiDecision": {
+        "source": "gemini-decision-1",
+        "approveProb": 0.126,
+        "action": "SKIP_TRAP",
+        "trapRisk": "medium",
+        "editorialScore": 0.169,
+        "confidence": 0.744
+      },
       "injuries": null,
       "injuryCounts": null,
       "scoring": {
@@ -58928,7 +58935,8 @@
           "forebet": 0.6,
           "h2h": 0.769,
           "form": 0.5,
-          "odds": 0.706
+          "odds": 0.706,
+          "sofascore": 0.88
         }
       },
       "predictionGrade": "C",
@@ -60295,7 +60303,7 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 60,
+        "votes": 95,
         "homeProb": 65,
         "awayProb": 35,
         "url": "https://www.sofascore.com/ice-hockey/match/16501036",
@@ -64208,7 +64216,7 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 183,
+        "votes": 338,
         "homeProb": 79,
         "awayProb": 21,
         "url": "https://www.sofascore.com/ice-hockey/match/16500228",
@@ -72038,9 +72046,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 166,
-        "homeProb": 38,
-        "awayProb": 62,
+        "votes": 291,
+        "homeProb": 36,
+        "awayProb": 64,
         "url": "https://www.sofascore.com/ice-hockey/match/16500229",
         "orientation": "direct",
         "unavailable": false,
@@ -73443,9 +73451,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 1252,
-        "homeProb": 19,
-        "awayProb": 81,
+        "votes": 2246,
+        "homeProb": 18,
+        "awayProb": 82,
         "url": "https://www.sofascore.com/ice-hockey/match/16546754",
         "orientation": "direct",
         "unavailable": false,
@@ -73465,11 +73473,11 @@
         }
       },
       "ai": {
-        "prediction": null,
-        "confidence": null,
-        "recommendation": null,
-        "reasoning": null,
-        "provider": null
+        "prediction": "The Philadelphia Flyers are favored to secure a road victory based on superior recent momentum and a strong historical edge in this matchup. Despite Chicago's home-ice presence, the Flyers' statistical profile and bookmaker confidence point toward an away win.",
+        "confidence": 72,
+        "recommendation": "MEDIUM",
+        "reasoning": "The Philadelphia Flyers hold a 6-4 advantage in the last 10 head-to-head meetings, demonstrating a consistent ability to overcome the Blackhawks. While both teams have struggled recently, the Flyers' overall form is statistically more stable than Chicago’s, which has lost seven of their last ten games. Bookmaker odds of 1.714 for the Flyers align with the PicklyPro model’s 55% win probability, suggesting the market views the visitors as the clear favorites. Chicago’s home form is inconsistent, having lost six of their last ten games at the United Center. Given the 15 percentage point gap in the model's prediction versus the implied probability, there is a clear edge in backing the away side.",
+        "provider": "gemini:gemini-3.1-flash-lite"
       },
       "aiDecision": {
         "source": "gemini-decision-1",
@@ -81386,9 +81394,9 @@
       "source": "pickly_engine",
       "matchUrl": "https://www.livesport.com/pl/mecz/A76bD7Cr/",
       "forebetUrl": null,
-      "qualifies": false,
-      "channelQualifies": false,
-      "emailQualifies": false,
+      "qualifies": true,
+      "channelQualifies": true,
+      "emailQualifies": true,
       "skipReasons": [
         "brak_kursow"
       ],
@@ -82622,24 +82630,24 @@
       "earlySeason": false,
       "seasonFormConflict": false,
       "staleModel": false,
-      "marketGapPp": null,
+      "marketGapPp": 5.6,
       "predictionGradeRaw": null,
       "sofascore": {
-        "found": null,
-        "votes": null,
-        "homeProb": null,
-        "awayProb": null,
-        "url": null,
-        "orientation": null,
-        "unavailable": null,
+        "found": true,
+        "votes": 62,
+        "homeProb": 84,
+        "awayProb": 16,
+        "url": "https://www.sofascore.com/ice-hockey/match/16346665",
+        "orientation": "direct",
+        "unavailable": false,
         "skipReason": null
       },
       "odds": {
-        "home": null,
-        "draw": null,
-        "away": null,
-        "source": null,
-        "bookmaker": null,
+        "home": 2.1,
+        "draw": 4.2,
+        "away": 2.45,
+        "source": "pinnacle",
+        "bookmaker": "Pinnacle",
         "note": "brak_kursow|sofascore_bez_kursow",
         "forebet": {
           "home": null,
@@ -82654,19 +82662,28 @@
         "reasoning": null,
         "provider": null
       },
-      "aiDecision": null,
+      "aiDecision": {
+        "source": "gemini-decision-1",
+        "approveProb": 0.488,
+        "action": "PUBLISH_STANDARD",
+        "trapRisk": "medium",
+        "editorialScore": 0.154,
+        "confidence": 0.451
+      },
       "injuries": null,
       "injuryCounts": null,
       "scoring": {
         "pick": "1",
         "prob": 53.5,
-        "ev": null,
-        "edge": null,
+        "ev": 0.184,
+        "edge": 8.8,
         "sources": 3,
         "components": {
           "forebet": 0.5,
           "h2h": 0.7,
-          "form": 0.4
+          "form": 0.4,
+          "sofascore": 0.84,
+          "odds": 0.476
         }
       },
       "predictionGrade": "F",
@@ -85308,9 +85325,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 155,
-        "homeProb": 59,
-        "awayProb": 41,
+        "votes": 272,
+        "homeProb": 62,
+        "awayProb": 38,
         "url": "https://www.sofascore.com/ice-hockey/match/16500230",
         "orientation": "direct",
         "unavailable": false,
@@ -86688,7 +86705,7 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 195,
+        "votes": 361,
         "homeProb": 91,
         "awayProb": 9,
         "url": "https://www.sofascore.com/ice-hockey/match/16500233",
@@ -86710,11 +86727,11 @@
         }
       },
       "ai": {
-        "prediction": null,
-        "confidence": null,
-        "recommendation": null,
-        "reasoning": null,
-        "provider": null
+        "prediction": "Rochester enters this matchup as the clear favorite, backed by a dominant 70% head-to-head win rate and superior recent form compared to a struggling Syracuse side. The statistical model and bookmaker pricing both align to support a decisive home victory.",
+        "confidence": 82,
+        "recommendation": "HIGH",
+        "reasoning": "Rochester’s recent form is impressive, boasting 8 wins in their last 10 games, which stands in stark contrast to Syracuse’s inconsistent 4-6 record over the same span. The Americans maintain a significant Elo advantage (1554.0 vs 1420.5), reflecting their superior season performance of 20-10 compared to the Crunch's 12-16 road record. Historically, Rochester has dominated this rivalry with a 7-3 record in the last 10 meetings, reinforcing their psychological edge. Bookmaker odds of 1.599 imply a win probability of approximately 62.5%, which aligns closely with the PicklyPro model’s 60% projection. Given the home-ice advantage and the 25-percentage-point gap in model win probability, the risk of an upset is statistically minimized.",
+        "provider": "gemini:gemini-3.1-flash-lite"
       },
       "aiDecision": {
         "source": "gemini-decision-1",
@@ -86779,7 +86796,9 @@
       "qualifies": true,
       "channelQualifies": true,
       "emailQualifies": true,
-      "skipReasons": [],
+      "skipReasons": [
+        "kurs_faworyta_1.98>1.84"
+      ],
       "forebet": {
         "prediction": "2",
         "probability": 48.0,
@@ -88052,9 +88071,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 155,
-        "homeProb": 42,
-        "awayProb": 58,
+        "votes": 264,
+        "homeProb": 41,
+        "awayProb": 59,
         "url": "https://www.sofascore.com/ice-hockey/match/16500232",
         "orientation": "direct",
         "unavailable": false,
@@ -89413,9 +89432,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 166,
-        "homeProb": 67,
-        "awayProb": 33,
+        "votes": 288,
+        "homeProb": 64,
+        "awayProb": 36,
         "url": "https://www.sofascore.com/ice-hockey/match/16500231",
         "orientation": "direct",
         "unavailable": false,
@@ -95893,9 +95912,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 36,
-        "homeProb": 94,
-        "awayProb": 6,
+        "votes": 56,
+        "homeProb": 93,
+        "awayProb": 7,
         "url": "https://www.sofascore.com/ice-hockey/match/16492631",
         "orientation": "direct",
         "unavailable": false,
@@ -95915,11 +95934,11 @@
         }
       },
       "ai": {
-        "prediction": null,
-        "confidence": null,
-        "recommendation": null,
-        "reasoning": null,
-        "provider": null
+        "prediction": "Brandon Wheat Kings are positioned to secure a home victory, supported by a superior head-to-head record and a significant statistical edge in the predictive modeling. The combination of home-ice advantage and the Pats' struggles on the road makes Brandon the clear favorite.",
+        "confidence": 78,
+        "recommendation": "HIGH",
+        "reasoning": "Brandon holds a 60% win rate in the last 10 head-to-head meetings against Regina, establishing a clear psychological and tactical edge. While both teams have struggled with consistency recently, Brandon’s home form is marginally more stable than Regina’s poor away record, which shows six losses in their last ten road games. The PicklyPro model provides a strong 62% probability for a home win, creating a notable 28 percentage point gap over the away side. Furthermore, the bookmaker odds of 1.529 imply a high probability of success, and the fair odds calculation of 1.61 suggests there is still value in backing the Wheat Kings. Given the 93% fan sentiment and the Elo ratings being relatively close, the home team’s ability to capitalize on venue-specific performance is the deciding factor.",
+        "provider": "gemini:gemini-3.1-flash-lite"
       },
       "aiDecision": {
         "source": "gemini-decision-1",
@@ -97260,9 +97279,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 153,
-        "homeProb": 22,
-        "awayProb": 78,
+        "votes": 271,
+        "homeProb": 20,
+        "awayProb": 80,
         "url": "https://www.sofascore.com/ice-hockey/match/16500234",
         "orientation": "direct",
         "unavailable": false,
@@ -97282,11 +97301,11 @@
         }
       },
       "ai": {
-        "prediction": null,
-        "confidence": null,
-        "recommendation": null,
-        "reasoning": null,
-        "provider": null
+        "prediction": "Grand Rapids enters this matchup with superior road form and a higher Elo rating, making them the clear favorites to secure a victory against a struggling Chicago home side.",
+        "confidence": 72,
+        "recommendation": "MEDIUM",
+        "reasoning": "The head-to-head record is perfectly balanced at 5-5, but the current form and venue-specific data heavily favor the Griffins. While Chicago has struggled significantly at home with a 3-7 record in their last ten home games, Grand Rapids has excelled on the road, winning 7 of their last 10 away matches. The PicklyPro model aligns with this, assigning a 50% probability to an away win and identifying a fair odds value of 2.00 for the Griffins, which is higher than the current market price of 1.84. Chicago’s overall Elo rating of 1468.1 is notably lower than Grand Rapids' 1557.6, indicating a talent and performance gap. Despite the bookmaker odds being relatively tight, the statistical divergence between the two teams' venue-specific performances makes the away win the most logical outcome.",
+        "provider": "gemini:gemini-3.1-flash-lite"
       },
       "aiDecision": null,
       "injuries": null,
@@ -99740,9 +99759,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 436,
-        "homeProb": 40,
-        "awayProb": 60,
+        "votes": 602,
+        "homeProb": 38,
+        "awayProb": 62,
         "url": "https://www.sofascore.com/ice-hockey/match/16422672",
         "orientation": "direct",
         "unavailable": false,
@@ -103687,9 +103706,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 138,
-        "homeProb": 43,
-        "awayProb": 57,
+        "votes": 241,
+        "homeProb": 46,
+        "awayProb": 54,
         "url": "https://www.sofascore.com/ice-hockey/match/16500235",
         "orientation": "direct",
         "unavailable": false,
@@ -103709,11 +103728,11 @@
         }
       },
       "ai": {
-        "prediction": null,
-        "confidence": null,
-        "recommendation": null,
-        "reasoning": null,
-        "provider": null
+        "prediction": "Despite the bookmaker favoring Rockford, the superior Elo rating and historical head-to-head dominance of the Iowa Wild suggest they are the value play in this matchup. Iowa holds a 60% win rate in the last 10 meetings, making them the more reliable side despite the venue.",
+        "confidence": 58,
+        "recommendation": "MEDIUM",
+        "reasoning": "The Iowa Wild hold a significant edge in the head-to-head series, winning 6 of the last 10 encounters against the IceHogs. While Rockford is currently favored by bookmakers at 1.82, the PicklyPro model suggests fair odds for the away side should be closer to 2.27, indicating that the market may be overvaluing Rockford's home ice. Rockford’s recent form is highly volatile, featuring a long losing streak followed by a recent win streak, while their home record of 12-18-0 is statistically poor. Conversely, Iowa maintains a higher Elo rating of 1501.5 compared to Rockford’s 1344.6, suggesting a higher baseline of team quality. Given the 40% home win rate in H2H matchups, the statistical advantage clearly leans toward the visiting Iowa squad.",
+        "provider": "gemini:gemini-3.1-flash-lite"
       },
       "aiDecision": null,
       "injuries": null,
@@ -105083,9 +105102,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 27,
-        "homeProb": 7,
-        "awayProb": 93,
+        "votes": 43,
+        "homeProb": 9,
+        "awayProb": 91,
         "url": "https://www.sofascore.com/ice-hockey/match/16492632",
         "orientation": "direct",
         "unavailable": false,
@@ -105105,11 +105124,11 @@
         }
       },
       "ai": {
-        "prediction": null,
-        "confidence": null,
-        "recommendation": null,
-        "reasoning": null,
-        "provider": null
+        "prediction": "Despite the bookmaker favoring the Blades, the Prince Albert Raiders hold a significant historical edge and superior current form, making them the value play. The Raiders' 70% win rate in the last 10 head-to-head meetings suggests they match up exceptionally well against Saskatoon.",
+        "confidence": 62,
+        "recommendation": "MEDIUM",
+        "reasoning": "The Prince Albert Raiders enter this matchup with a dominant 9-1-0 record in their last 10 games, significantly outperforming the Saskatoon Blades' 8-2-0 stretch. Historically, the Raiders have dominated this rivalry, winning 7 of the last 10 meetings, which contradicts the 1.781 odds favoring the home side. While the Blades have a decent home record, their recent home form has been inconsistent with two losses in their last four games. The PicklyPro model suggests fair odds for the away team should be closer to 2.27, meaning the current 2.06 price offers substantial value for the underdog. Given the Raiders' superior Elo rating (1566.0 vs 1536.7) and their historical ability to secure wins in this building, backing the visitors is the statistically sound choice.",
+        "provider": "gemini:gemini-3.1-flash-lite"
       },
       "aiDecision": null,
       "injuries": null,
@@ -106489,9 +106508,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 987,
-        "homeProb": 67,
-        "awayProb": 33,
+        "votes": 1829,
+        "homeProb": 71,
+        "awayProb": 29,
         "url": "https://www.sofascore.com/ice-hockey/match/16546763",
         "orientation": "direct",
         "unavailable": false,
@@ -106511,11 +106530,11 @@
         }
       },
       "ai": {
-        "prediction": null,
-        "confidence": null,
-        "recommendation": null,
-        "reasoning": null,
-        "provider": null
+        "prediction": "The St. Louis Blues are positioned to capitalize on their superior recent momentum and home-ice advantage against a struggling Rangers side. The model’s 58% win probability and the favorable pricing suggest the Blues are the statistically sound choice.",
+        "confidence": 78,
+        "recommendation": "HIGH",
+        "reasoning": "The head-to-head record is perfectly balanced at 5-5 over the last ten meetings, indicating no historical dominance by either side. However, the Blues enter this matchup with a superior recent form of 6-4 in their last ten games, compared to the Rangers' 4-6 slump. St. Louis has shown resilience at home, winning three of their last five games at the Enterprise Center, while the Rangers have struggled on the road with a 2-3 record in their last five away contests. The bookmaker odds of 1.735 align closely with our model's fair odds of 1.72, confirming that the market correctly identifies the Blues as the favorites. With an Elo rating advantage of 1549.7 to 1481.0, the Blues possess a clear statistical edge that mitigates the risk of an upset.",
+        "provider": "gemini:gemini-3.1-flash-lite"
       },
       "aiDecision": null,
       "injuries": null,
@@ -107889,9 +107908,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 27,
-        "homeProb": 26,
-        "awayProb": 74,
+        "votes": 38,
+        "homeProb": 24,
+        "awayProb": 76,
         "url": "https://www.sofascore.com/ice-hockey/match/16492633",
         "orientation": "direct",
         "unavailable": false,
@@ -111771,9 +111790,9 @@
       "source": "pickly_engine",
       "matchUrl": "https://www.livesport.com/pl/mecz/fXgvQpdl/",
       "forebetUrl": null,
-      "qualifies": false,
-      "channelQualifies": false,
-      "emailQualifies": false,
+      "qualifies": true,
+      "channelQualifies": true,
+      "emailQualifies": true,
       "skipReasons": [
         "brak_kursow"
       ],
@@ -112963,24 +112982,24 @@
       "earlySeason": false,
       "seasonFormConflict": false,
       "staleModel": false,
-      "marketGapPp": null,
+      "marketGapPp": 2.4,
       "predictionGradeRaw": null,
       "sofascore": {
-        "found": null,
-        "votes": null,
-        "homeProb": null,
-        "awayProb": null,
-        "url": null,
-        "orientation": null,
-        "unavailable": null,
+        "found": true,
+        "votes": 50,
+        "homeProb": 62,
+        "awayProb": 38,
+        "url": "https://www.sofascore.com/ice-hockey/match/16346667",
+        "orientation": "direct",
+        "unavailable": false,
         "skipReason": null
       },
       "odds": {
-        "home": null,
-        "draw": null,
-        "away": null,
-        "source": null,
-        "bookmaker": null,
+        "home": 2.35,
+        "draw": 4.3,
+        "away": 2.05,
+        "source": "pinnacle",
+        "bookmaker": "Pinnacle",
         "note": "brak_kursow|sofascore_bez_kursow",
         "forebet": {
           "home": null,
@@ -113001,13 +113020,15 @@
       "scoring": {
         "pick": "2",
         "prob": 49.2,
-        "ev": null,
-        "edge": null,
+        "ev": -0.032,
+        "edge": -1.5,
         "sources": 3,
         "components": {
           "forebet": 0.46,
           "h2h": 0.412,
-          "form": 0.65
+          "form": 0.65,
+          "sofascore": 0.38,
+          "odds": 0.488
         }
       },
       "predictionGrade": "F",
@@ -115536,9 +115557,9 @@
       "source": "pickly_engine",
       "matchUrl": "https://www.livesport.com/pl/mecz/SphnOOQ0/",
       "forebetUrl": null,
-      "qualifies": false,
-      "channelQualifies": false,
-      "emailQualifies": false,
+      "qualifies": true,
+      "channelQualifies": true,
+      "emailQualifies": true,
       "skipReasons": [
         "brak_kursow"
       ],
@@ -116764,24 +116785,24 @@
       "earlySeason": false,
       "seasonFormConflict": false,
       "staleModel": false,
-      "marketGapPp": null,
+      "marketGapPp": 6.8,
       "predictionGradeRaw": null,
       "sofascore": {
-        "found": null,
-        "votes": null,
-        "homeProb": null,
-        "awayProb": null,
-        "url": null,
-        "orientation": null,
-        "unavailable": null,
+        "found": true,
+        "votes": 51,
+        "homeProb": 90,
+        "awayProb": 10,
+        "url": "https://www.sofascore.com/ice-hockey/match/16346669",
+        "orientation": "direct",
+        "unavailable": false,
         "skipReason": null
       },
       "odds": {
-        "home": null,
-        "draw": null,
-        "away": null,
-        "source": null,
-        "bookmaker": null,
+        "home": 1.95,
+        "draw": 4.1,
+        "away": 2.65,
+        "source": "pinnacle",
+        "bookmaker": "Pinnacle",
         "note": "brak_kursow|sofascore_bez_kursow",
         "forebet": {
           "home": null,
@@ -116796,19 +116817,28 @@
         "reasoning": null,
         "provider": null
       },
-      "aiDecision": null,
+      "aiDecision": {
+        "source": "gemini-decision-1",
+        "approveProb": 0.437,
+        "action": "PUBLISH_STANDARD",
+        "trapRisk": "medium",
+        "editorialScore": 0.13,
+        "confidence": 0.465
+      },
       "injuries": null,
       "injuryCounts": null,
       "scoring": {
         "pick": "1",
         "prob": 53.5,
-        "ev": null,
-        "edge": null,
+        "ev": 0.118,
+        "edge": 6.1,
         "sources": 3,
         "components": {
           "forebet": 0.55,
           "h2h": 0.5,
-          "form": 0.55
+          "form": 0.55,
+          "sofascore": 0.9,
+          "odds": 0.513
         }
       },
       "predictionGrade": "F",
@@ -118043,7 +118073,7 @@
       "earlySeason": false,
       "seasonFormConflict": false,
       "staleModel": false,
-      "marketGapPp": null,
+      "marketGapPp": 13.9,
       "predictionGradeRaw": null,
       "sofascore": {
         "found": null,
@@ -118056,11 +118086,11 @@
         "skipReason": null
       },
       "odds": {
-        "home": null,
-        "draw": null,
-        "away": null,
-        "source": null,
-        "bookmaker": null,
+        "home": 1.4,
+        "draw": 5.25,
+        "away": 4.4,
+        "source": "pinnacle",
+        "bookmaker": "Pinnacle",
         "note": "brak_kursow|sofascore_bez_kursow",
         "forebet": {
           "home": null,
@@ -118081,13 +118111,14 @@
       "scoring": {
         "pick": "1",
         "prob": 83.5,
-        "ev": null,
-        "edge": null,
+        "ev": 0.101,
+        "edge": 7.2,
         "sources": 3,
         "components": {
           "forebet": 0.85,
           "h2h": 0.8,
-          "form": 0.85
+          "form": 0.85,
+          "odds": 0.714
         }
       },
       "predictionGrade": "D",
@@ -119407,9 +119438,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 123,
-        "homeProb": 42,
-        "awayProb": 58,
+        "votes": 204,
+        "homeProb": 39,
+        "awayProb": 61,
         "url": "https://www.sofascore.com/ice-hockey/match/16500236",
         "orientation": "direct",
         "unavailable": false,
@@ -119429,11 +119460,11 @@
         }
       },
       "ai": {
-        "prediction": null,
-        "confidence": null,
-        "recommendation": null,
-        "reasoning": null,
-        "provider": null
+        "prediction": "Coachella Valley holds a slight edge due to their superior recent home performance and favorable bookmaker pricing, despite the evenly matched historical head-to-head record.",
+        "confidence": 58,
+        "recommendation": "MEDIUM",
+        "reasoning": "The head-to-head record is perfectly balanced at 5-5 over the last 10 meetings, indicating a highly competitive rivalry. While Coachella Valley has struggled with overall consistency (3-7 in their last 10), their home form is significantly stronger, boasting 4 wins in their last 5 games at home. Conversely, Ontario’s away form is inconsistent (5-5 in their last 10), and the bookmakers favor the Firebirds with odds of 1.87 compared to the Reign’s 1.943. The PicklyPro model suggests a 48% win probability for the home side, which aligns with the narrow odds gap. Given the volatility in both teams' recent overall form, this remains a high-variance matchup where home-ice advantage serves as the primary tiebreaker.",
+        "provider": "gemini:gemini-3.1-flash-lite"
       },
       "aiDecision": null,
       "injuries": null,
@@ -121982,9 +122013,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 18,
-        "homeProb": 22,
-        "awayProb": 78,
+        "votes": 29,
+        "homeProb": 21,
+        "awayProb": 79,
         "url": "https://www.sofascore.com/ice-hockey/match/16492635",
         "orientation": "direct",
         "unavailable": false,
@@ -123383,9 +123414,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 1020,
-        "homeProb": 19,
-        "awayProb": 81,
+        "votes": 1903,
+        "homeProb": 20,
+        "awayProb": 80,
         "url": "https://www.sofascore.com/ice-hockey/match/16546765",
         "orientation": "direct",
         "unavailable": false,
@@ -123405,11 +123436,11 @@
         }
       },
       "ai": {
-        "prediction": null,
-        "confidence": null,
-        "recommendation": null,
-        "reasoning": null,
-        "provider": null
+        "prediction": "The Edmonton Oilers are heavily favored to secure a road victory given their dominant recent form and superior Elo rating compared to the struggling Blue Jackets. The statistical model projects a 66% probability for an away win, aligning with the significant gap in team quality.",
+        "confidence": 88,
+        "recommendation": "HIGH",
+        "reasoning": "Edmonton enters this matchup on a blistering 9-1-0 run, showcasing elite form that dwarfs Columbus’s inconsistent 5-5-0 record over their last ten games. While Columbus holds a historical 6-4 edge in the last ten head-to-head meetings, their recent home performance is concerning, having lost four of their last six games at Nationwide Arena. The Oilers possess a significantly higher Elo rating of 1625.3 compared to Columbus’s 1502.8, reflecting a clear disparity in overall team strength. Bookmaker odds of 1.585 for an away win offer a fair reflection of the Oilers' dominance, and the PicklyPro model identifies a substantial 37 percentage point gap in win probability. Given the current trajectory of both clubs, the risk of an upset is statistically low.",
+        "provider": "gemini:gemini-3.1-flash-lite"
       },
       "aiDecision": {
         "source": "gemini-decision-1",
@@ -126083,9 +126114,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 19,
-        "homeProb": 11,
-        "awayProb": 89,
+        "votes": 33,
+        "homeProb": 21,
+        "awayProb": 79,
         "url": "https://www.sofascore.com/ice-hockey/match/16492637",
         "orientation": "direct",
         "unavailable": false,
@@ -128748,9 +128779,9 @@
       "source": "pickly_engine",
       "matchUrl": "https://www.livesport.com/pl/mecz/OUCE9PB7/",
       "forebetUrl": null,
-      "qualifies": false,
-      "channelQualifies": false,
-      "emailQualifies": false,
+      "qualifies": true,
+      "channelQualifies": true,
+      "emailQualifies": true,
       "skipReasons": [
         "brak_kursow"
       ],
@@ -129940,24 +129971,24 @@
       "earlySeason": false,
       "seasonFormConflict": false,
       "staleModel": false,
-      "marketGapPp": null,
+      "marketGapPp": 5.6,
       "predictionGradeRaw": null,
       "sofascore": {
-        "found": null,
-        "votes": null,
-        "homeProb": null,
-        "awayProb": null,
-        "url": null,
-        "orientation": null,
-        "unavailable": null,
+        "found": true,
+        "votes": 43,
+        "homeProb": 86,
+        "awayProb": 14,
+        "url": "https://www.sofascore.com/ice-hockey/match/16347214",
+        "orientation": "direct",
+        "unavailable": false,
         "skipReason": null
       },
       "odds": {
-        "home": null,
-        "draw": null,
-        "away": null,
-        "source": null,
-        "bookmaker": null,
+        "home": 1.8,
+        "draw": 4.6,
+        "away": 2.85,
+        "source": "pinnacle",
+        "bookmaker": "Pinnacle",
         "note": "brak_kursow|sofascore_bez_kursow",
         "forebet": {
           "home": null,
@@ -129972,19 +130003,28 @@
         "reasoning": null,
         "provider": null
       },
-      "aiDecision": null,
+      "aiDecision": {
+        "source": "gemini-decision-1",
+        "approveProb": 0.744,
+        "action": "PUBLISH_STRONG",
+        "trapRisk": "medium",
+        "editorialScore": 0.186,
+        "confidence": 0.561
+      },
       "injuries": null,
       "injuryCounts": null,
       "scoring": {
         "pick": "1",
         "prob": 62.1,
-        "ev": null,
-        "edge": null,
+        "ev": 0.145,
+        "edge": 8.1,
         "sources": 3,
         "components": {
           "forebet": 0.58,
           "h2h": 0.7,
-          "form": 0.6
+          "form": 0.6,
+          "sofascore": 0.86,
+          "odds": 0.556
         }
       },
       "predictionGrade": "D",
