@@ -43,17 +43,17 @@ export function SidebarNavContent({
                   onClick={onNavigate}
                   title={collapsed ? label : undefined}
                   className={cn(
-                    'group relative flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-[13px] font-medium transition-all',
+                    'group relative flex items-center gap-2.5 rounded-md border px-2.5 py-2 text-[13px] font-medium transition-colors',
                     collapsed && 'justify-center px-0',
                     active
-                      ? 'bg-primary text-primary-foreground shadow-xs'
-                      : 'text-muted-foreground hover:bg-accent hover:text-accent-foreground',
+                      ? 'border-cobalt-solid/45 bg-cobalt-tint font-semibold text-on-cobalt-tint'
+                      : 'border-transparent text-muted-foreground hover:bg-panel-hover hover:text-foreground',
                   )}
                 >
                   <Icon
                     className={cn(
-                      'h-4 w-4 shrink-0 transition-transform group-hover:scale-105',
-                      active ? 'text-primary-foreground' : 'text-muted-foreground group-hover:text-foreground',
+                      'h-4 w-4 shrink-0',
+                      active ? 'text-on-cobalt-tint' : 'text-muted-foreground group-hover:text-foreground',
                     )}
                   />
                   {!collapsed && (
@@ -63,7 +63,7 @@ export function SidebarNavContent({
                         <span
                           className={cn(
                             'h-1.5 w-1.5 shrink-0 animate-pulse rounded-full',
-                            active ? 'bg-primary-foreground' : (href === '/live' ? 'bg-red-500' : 'bg-emerald-500'),
+                            href === '/live' ? 'bg-live-solid' : 'bg-ev-solid',
                           )}
                           aria-label="Live updates"
                         />
@@ -71,14 +71,12 @@ export function SidebarNavContent({
                       {badge && (
                         <span
                           className={cn(
-                            'shrink-0 rounded px-1.5 py-0.5 text-[9px] font-bold tracking-wide',
-                            active
-                              ? 'bg-black/20 text-primary-foreground'
-                              : badge === 'VIP'
-                                ? 'bg-amber-400/15 text-amber-400 ring-1 ring-inset ring-amber-400/30'
-                                : badge === 'PRO'
-                                  ? 'bg-amber-500/15 text-amber-500'
-                                  : 'bg-emerald-500/15 text-emerald-500',
+                            'shrink-0 rounded px-1.5 py-0.5 font-mono text-[9px] font-bold tracking-wide',
+                            badge === 'VIP' || badge === 'PRO'
+                              ? 'border border-gold-solid/60 bg-gold-tint text-on-gold-tint'
+                              : badge === 'FREE'
+                                ? 'border border-ev-solid/50 bg-ev-tint text-on-ev-tint'
+                                : 'border border-cobalt-solid/50 bg-cobalt-tint text-on-cobalt-tint',
                           )}
                         >
                           {badge}
@@ -104,10 +102,10 @@ export function SidebarNavContent({
             onClick={onNavigate}
             title={isSubscriber ? 'PicklyPro Pass Active' : 'Upgrade to PicklyPro Pass'}
             className={cn(
-              'flex h-10 w-full items-center justify-center rounded-lg transition-colors',
+              'flex h-10 w-full items-center justify-center rounded-md border transition-colors',
               isSubscriber
-                ? 'border border-amber-500/35 bg-amber-500/10 text-amber-500 hover:bg-amber-500/20'
-                : 'bg-gradient-to-br from-emerald-600 to-teal-500 text-white hover:from-emerald-500 hover:to-teal-400',
+                ? 'border-gold-solid bg-gold-solid text-white hover:opacity-90'
+                : 'border-gold-solid bg-gold-tint text-on-gold-tint hover:bg-gold-solid hover:text-white',
             )}
           >
             <Crown className="h-4 w-4" />
@@ -116,16 +114,11 @@ export function SidebarNavContent({
           <Link
             href={isVip || isOwner ? '/vip-mcp' : '/pricing'}
             onClick={onNavigate}
-            className={cn(
-              'flex items-center gap-2.5 rounded-lg border px-3 py-2.5 text-xs transition-colors',
-              isVip || isOwner
-                ? 'border-amber-400/45 bg-gradient-to-r from-amber-500/15 via-amber-500/5 to-emerald-500/10 hover:border-amber-400/65'
-                : 'border-amber-500/35 bg-amber-500/10 hover:bg-amber-500/15',
-            )}
+            className="flex items-center gap-2.5 rounded-md border border-gold-solid bg-gold-tint/70 px-3 py-2.5 text-xs transition-colors hover:bg-gold-tint"
           >
-            <Crown className={cn('h-4 w-4 shrink-0', isVip || isOwner ? 'text-amber-400' : 'text-amber-500')} />
+            <Crown className="h-4 w-4 shrink-0 text-on-gold-tint" />
             <div className="min-w-0 flex-1">
-              <p className={cn('font-semibold', isVip || isOwner ? 'text-amber-300' : 'text-amber-500')}>
+              <p className="font-bold text-on-gold-tint">
                 {isOwner ? 'Owner VIP Active' : isVip ? 'PicklyPro VIP Active' : 'PicklyPro Pass Active'}
               </p>
               <p className="truncate text-[11px] text-muted-foreground">
@@ -134,32 +127,18 @@ export function SidebarNavContent({
             </div>
           </Link>
         ) : (
-          <div
-            className={cn(
-              'relative overflow-hidden rounded-xl border p-3 space-y-2',
-              FESTIVE_HOLIDAY_ENABLED
-                ? 'border-amber-400/40 bg-gradient-to-br from-emerald-500/[0.15] via-card to-amber-500/[0.10] shadow-[0_0_24px_-10px_rgba(251,191,36,0.45)]'
-                : 'border-emerald-500/35 bg-gradient-to-br from-emerald-500/[0.14] via-card to-teal-500/[0.06] shadow-[0_0_24px_-10px_rgba(16,185,129,0.45)]',
-            )}
-          >
+          <div className="rounded-lg border border-gold-solid/70 bg-gold-tint/45 p-3 space-y-2">
             <div className="flex items-center gap-1.5 text-xs font-bold text-foreground">
-              <Sparkles className={cn('h-3.5 w-3.5', FESTIVE_HOLIDAY_ENABLED ? 'text-amber-400' : 'text-emerald-400')} />
+              <Sparkles className="h-3.5 w-3.5 text-on-gold-tint" />
               <span>PicklyPro Pass</span>
-              <span
-                className={cn(
-                  'ml-auto rounded-full px-1.5 py-0.5 font-mono text-[9px] font-bold',
-                  FESTIVE_HOLIDAY_ENABLED
-                    ? 'bg-amber-400/20 text-amber-300'
-                    : 'bg-emerald-500/20 text-emerald-400',
-                )}
-              >
+              <span className="ml-auto rounded border border-gold-solid/60 bg-gold-tint px-1.5 py-0.5 font-mono text-[9px] font-bold text-on-gold-tint">
                 {FESTIVE_HOLIDAY_ENABLED ? 'HOLIDAY -50%' : 'SAVE 50%'}
               </span>
             </div>
             <p className="text-[11px] leading-snug text-muted-foreground">
               {isHolidayPromoActive() ? (
                 <>
-                  Use code <strong className="font-mono text-amber-300">{HOLIDAY_PROMO.code}</strong> for <strong className="text-foreground">50% off</strong> your first billing period until {HOLIDAY_PROMO.validUntilLabel}.
+                  Use code <strong className="font-mono text-on-gold-tint">{HOLIDAY_PROMO.code}</strong> for <strong className="text-foreground">50% off</strong> your first billing period until {HOLIDAY_PROMO.validUntilLabel}.
                 </>
               ) : (
                 <>
@@ -170,7 +149,7 @@ export function SidebarNavContent({
             <Button
               asChild
               size="sm"
-              className="h-8 w-full gap-1.5 bg-gradient-to-r from-emerald-500 to-teal-400 text-xs font-bold text-slate-950 shadow-sm shadow-emerald-500/25 hover:from-emerald-400 hover:to-teal-300"
+              className="h-8 w-full gap-1.5 bg-gold-solid text-xs font-bold text-white hover:opacity-90"
             >
               <Link href={isHolidayPromoActive() ? `/pricing?promo=${HOLIDAY_PROMO.code}` : '/pricing'} onClick={onNavigate}>
                 <Crown className="h-3.5 w-3.5" /> {isHolidayPromoActive() ? 'Claim Holiday -50%' : 'Unlock Pro'}
@@ -194,7 +173,7 @@ export function Sidebar({
     <aside
       aria-label="Primary navigation"
       className={cn(
-        'sticky top-0 z-40 hidden h-screen shrink-0 flex-col border-r bg-background/95 backdrop-blur transition-[width] duration-200 ease-out md:flex',
+        'sticky top-0 z-40 hidden h-screen shrink-0 flex-col border-r border-border bg-surface-lowest transition-[width] duration-200 ease-out md:flex',
         collapsed ? 'w-[64px]' : 'w-[228px]',
       )}
     >

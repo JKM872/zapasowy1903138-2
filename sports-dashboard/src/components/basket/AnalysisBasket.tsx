@@ -100,16 +100,16 @@ export function AnalysisBasket() {
 
   return (
     <div className="flex flex-col">
-      <div className="flex items-center gap-2 border-b border-border px-3 py-2">
-        <p className="text-sm font-semibold">Analysis slip</p>
-        <span className="rounded-full bg-primary px-1.5 text-[10px] font-bold text-primary-foreground tabular-nums">
-          {items.length}
+      <div className="flex items-center gap-2 border-b border-border bg-surface-lowest px-3 py-2.5">
+        <p className="font-display text-sm font-bold">Analysis Slip</p>
+        <span className="rounded bg-cobalt-tint px-1.5 py-0.5 font-mono text-[10px] font-bold text-on-cobalt-tint tabular-nums">
+          {items.length} Tracked
         </span>
         <Button
           variant="ghost"
           size="sm"
           onClick={clear}
-          className="ml-auto h-7 gap-1 px-2 text-xs text-muted-foreground"
+          className="ml-auto h-7 gap-1 px-2 text-xs text-muted-foreground hover:text-foreground"
         >
           <Trash2 className="h-3 w-3" />
           Clear
@@ -117,13 +117,13 @@ export function AnalysisBasket() {
       </div>
 
       {/* Selections */}
-      <ul className="divide-y divide-border/60">
+      <ul className="space-y-2 p-2.5">
         {items.map(item => {
           const implied = impliedProbability(item.odds)
           const singleEv =
             item.probability != null ? expectedValue(item.probability, item.odds) : null
           return (
-            <li key={item.matchId} className="px-3 py-2">
+            <li key={item.matchId} className="rounded-md border border-ev-solid/45 bg-card px-2.5 py-2">
               <div className="flex items-start gap-2">
                 <SportIcon sport={item.sport} colored className="mt-0.5 h-3.5 w-3.5" />
                 <div className="min-w-0 flex-1">
@@ -145,11 +145,11 @@ export function AnalysisBasket() {
               </div>
 
               <div className="mt-1.5 flex items-center gap-2 text-[11px]">
-                <span className="rounded border border-primary/50 px-1.5 py-0.5 font-semibold text-primary">
+                <span className="rounded border border-ev-solid/60 bg-ev-tint px-1.5 py-0.5 font-mono font-bold text-on-ev-tint">
                   {PREDICTION_LABELS[item.outcome] ?? item.outcome}
                 </span>
-                <span className="font-mono font-semibold tabular-nums">
-                  {fmtOdds(item.odds)}
+                <span className="font-mono font-bold tabular-nums text-on-ev-tint">
+                  @{fmtOdds(item.odds)}
                 </span>
                 <span className="ml-auto text-muted-foreground tabular-nums">
                   {item.probability != null ? (
@@ -166,8 +166,8 @@ export function AnalysisBasket() {
               {singleEv != null && (
                 <p
                   className={cn(
-                    'mt-0.5 text-[10px] tabular-nums',
-                    singleEv > 0 ? 'text-primary' : 'text-muted-foreground',
+                    'mt-0.5 font-mono text-[10px] font-semibold tabular-nums',
+                    singleEv > 0 ? 'text-on-ev-tint' : 'text-muted-foreground',
                   )}
                 >
                   Expected value: {singleEv > 0 ? '+' : ''}

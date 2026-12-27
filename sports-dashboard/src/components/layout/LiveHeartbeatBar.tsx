@@ -47,42 +47,43 @@ export function LiveHeartbeatBar() {
   return (
     <div
       translate="no"
-      className="notranslate border-b border-emerald-500/20 bg-emerald-950/15 dark:bg-emerald-950/30 px-2.5 py-1.5 text-[11px] sm:px-5"
+      className="notranslate border-b border-border bg-surface-lowest px-2.5 py-1.5 text-[11px] sm:px-5"
       role="status"
       aria-label="Live feed heartbeat"
     >
-      <div className="mx-auto flex flex-wrap items-center gap-x-2 gap-y-1 font-medium tabular-nums text-muted-foreground sm:gap-x-2.5">
+      <div className="mx-auto flex flex-wrap items-center gap-x-2.5 gap-y-1 font-medium tabular-nums text-muted-foreground">
         <Link
           href="/live"
-          className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap font-bold tracking-wide text-red-600 hover:underline underline-offset-2 dark:text-red-400"
+          className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded bg-live-solid px-1.5 py-0.5 font-mono text-[10px] font-bold tracking-wide text-white hover:bg-red-700"
         >
-          <span className="h-2 w-2 animate-pulse rounded-full bg-red-500" />
+          <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-white" />
           <span className="sm:hidden">LIVE</span>
           <span className="hidden sm:inline">LIVE MATCHES</span>
         </Link>
-        <span aria-hidden="true" className="opacity-40">•</span>
         <span className="inline-flex items-center gap-1">
-          <Activity className="h-3 w-3 text-emerald-500/80" />
+          <Activity className="h-3 w-3 text-ev-solid" />
           Updated <b className="text-foreground">{ago}</b>
         </span>
-        <span aria-hidden="true" className="hidden opacity-40 md:inline">•</span>
         <span className="hidden md:inline">
-          <b className="text-foreground">{data.matchCount.toLocaleString('en-US')}</b> matches across{' '}
+          · <b className="text-foreground">{data.matchCount.toLocaleString('en-US')}</b> matches across{' '}
           <b className="text-foreground">{data.sportCount}</b> sports
         </span>
-        <span aria-hidden="true" className="hidden opacity-40 sm:inline">•</span>
         <Link
           href="/dropping-odds"
-          className="ml-auto inline-flex items-center gap-1 font-semibold text-amber-500 hover:underline underline-offset-2 sm:ml-0"
+          className="inline-flex items-center gap-1 rounded border border-gold-solid/50 bg-gold-tint px-1.5 py-0 font-mono text-[10px] font-bold text-on-gold-tint hover:opacity-90"
         >
           <span>{data.droppingOddsCount.toLocaleString('en-US')} drops</span>
         </Link>
+        <span className="hidden items-center gap-1.5 rounded border border-ev-solid/50 bg-ev-tint/60 px-2 py-0 font-mono text-[10px] font-semibold text-on-ev-tint xl:inline-flex">
+          <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+          Livesport · ESPN · NHL · MLB · Failover Active
+        </span>
         {tz && (
           <span
             className="hidden items-center gap-1 lg:ml-auto lg:inline-flex text-muted-foreground"
             title={`All kickoff times automatically match your local browser timezone (${tz})`}
           >
-            <Clock className="h-3 w-3 text-emerald-500/80" />
+            <Clock className="h-3 w-3 text-cobalt-solid" />
             Local time (<b className="text-foreground">{tz}</b>)
           </span>
         )}

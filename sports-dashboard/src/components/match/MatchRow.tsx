@@ -122,27 +122,27 @@ export function MatchRow({
       <div
         onClick={() => onSelect?.(match)}
         className={cn(
-          'group cursor-pointer items-stretch border-b border-border/40 bg-amber-500/[0.04] transition-colors last:border-b-0 hover:bg-amber-500/[0.08]',
+          'group cursor-pointer items-stretch border-b border-border/50 bg-gold-tint/20 transition-colors last:border-b-0 hover:bg-gold-tint/35',
           gridClass,
         )}
       >
         {/* Time + lock indicator */}
-        <div className="flex flex-col items-center justify-center gap-1 border-r border-border/30 py-2 text-muted-foreground">
-          <LocalTime date={match.date} time={match.time} className="text-[11px] font-medium" />
-          <Lock className="h-3 w-3 text-amber-500/80" aria-hidden="true" />
+        <div className="flex flex-col items-center justify-center gap-1 border-r border-border/40 py-2 text-muted-foreground">
+          <LocalTime date={match.date} time={match.time} className="font-mono text-[11px] font-medium" />
+          <Lock className="h-3 w-3 text-on-gold-tint" aria-hidden="true" />
         </div>
 
         {/* Veiled teams + Grade A badge + mobile Pro CTA */}
         <div className="flex min-w-0 flex-col justify-center gap-1.5 px-2 py-2 text-left">
           <div className="space-y-1.5 select-none" aria-hidden="true">
             <div className="flex items-center gap-2">
-              <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-amber-500/25 bg-amber-500/10 text-amber-500/70">
+              <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-gold-solid/60 bg-gold-tint text-on-gold-tint">
                 <Lock className="h-2.5 w-2.5" />
               </span>
               <span className="inline-block h-3 w-28 sm:w-36 rounded bg-foreground/20 blur-[4px]" />
             </div>
             <div className="flex items-center gap-2">
-              <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-amber-500/25 bg-amber-500/10 text-amber-500/70">
+              <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-gold-solid/60 bg-gold-tint text-on-gold-tint">
                 <Lock className="h-2.5 w-2.5" />
               </span>
               <span className="inline-block h-3 w-24 sm:w-32 rounded bg-foreground/15 blur-[4px]" />
@@ -151,9 +151,9 @@ export function MatchRow({
 
           <div className="flex min-w-0 flex-wrap items-center gap-1.5 pt-0.5">
             <GradeBadge grade={match.predictionGrade || 'A'} />
-            <span className="inline-flex items-center gap-1 text-[11px] font-medium text-amber-600 dark:text-amber-400">
-              <Lock className="h-3 w-3 shrink-0" />
-              Hidden Grade A pick · Pro only
+            <span className="inline-flex items-center gap-1 rounded border border-gold-solid bg-gold-tint px-1.5 py-0 text-[10px] font-bold text-on-gold-tint">
+              <Lock className="h-2.5 w-2.5 shrink-0" />
+              Grade A Pick · Unlock with PicklyPro Pass
             </span>
           </div>
 
@@ -161,7 +161,7 @@ export function MatchRow({
             <Link
               href="/pricing"
               onClick={e => e.stopPropagation()}
-              className="flex h-9 w-full items-center justify-center gap-1.5 rounded-md border border-amber-500/40 bg-amber-500/15 px-3 text-xs font-semibold text-amber-600 transition-colors hover:bg-amber-500/25 dark:text-amber-300"
+              className="flex h-9 w-full items-center justify-center gap-1.5 rounded-md border border-gold-solid bg-gold-tint px-3 text-xs font-bold text-on-gold-tint transition-colors hover:bg-gold-solid hover:text-white"
             >
               <Lock className="h-3.5 w-3.5 shrink-0" />
               Unlock match &amp; odds · PicklyPro Pass
@@ -172,14 +172,14 @@ export function MatchRow({
         {/* Desktop CTA spanning market + confidence columns (zero odds buttons) */}
         <div
           className={cn(
-            'hidden items-center justify-center border-l border-border/30 px-2 lg:flex',
+            'hidden items-center justify-center border-l border-border/40 px-2 lg:flex',
             desktopSpanClass,
           )}
         >
           <Link
             href="/pricing"
             onClick={e => e.stopPropagation()}
-            className="inline-flex h-9 w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-md border border-amber-500/40 bg-amber-500/15 px-3 text-xs font-semibold text-amber-600 transition-colors hover:bg-amber-500/25 dark:text-amber-300"
+            className="inline-flex h-9 w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-md border border-gold-solid bg-gold-tint px-3 text-xs font-bold text-on-gold-tint transition-colors hover:bg-gold-solid hover:text-white"
           >
             <Lock className="h-3.5 w-3.5 shrink-0" />
             Unlock Grade A
@@ -201,7 +201,7 @@ export function MatchRow({
         'group cursor-pointer items-stretch transition-colors',
         gridClass,
         'hover:bg-panel-hover',
-        isLive && 'bg-red-500/5',
+        isLive && 'bg-live-tint/20',
       )}
     >
       {/* ─── Time + Watchlist bookmark ─── */}
@@ -284,8 +284,10 @@ export function MatchRow({
               )}
               <span
                 className={cn(
-                  'w-4 text-right text-[13px] font-bold tabular-nums',
-                  isLive ? 'text-red-500' : 'text-muted-foreground',
+                  'min-w-[1.25rem] text-center font-mono text-[13px] font-bold tabular-nums',
+                  isLive
+                    ? 'rounded-sm bg-live-solid px-1 py-0 text-white'
+                    : 'text-foreground',
                 )}
               >
                 {(isLive || isFinished) && score != null ? score : ''}
@@ -300,16 +302,25 @@ export function MatchRow({
           <GradeBadge grade={match.predictionGrade} />
 
           {pick && pickDisplayName && (
-            <span className="flex min-w-0 items-center gap-1 text-[11px] text-muted-foreground">
-              <span className="shrink-0">Pick:</span>
-              <span className="truncate font-semibold text-foreground" title={pickDisplayName}>
-                {pickDisplayName}
+            <span className="inline-flex min-w-0 max-w-full items-center gap-1.5 whitespace-nowrap rounded border border-ev-solid/55 bg-ev-tint/85 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-on-ev-tint">
+              <span className="truncate max-w-[140px]" title={pickDisplayName}>
+                Pick: {pickDisplayName}
               </span>
+              {match.scoring?.prob != null && match.scoring.prob > 0 && (
+                <span className="shrink-0 tabular-nums opacity-90">
+                  · {formatPct(match.scoring.prob)}
+                </span>
+              )}
+              {typeof match.scoring?.ev === 'number' && Number.isFinite(match.scoring.ev) && match.scoring.ev > 0 && (
+                <span className="hidden shrink-0 tabular-nums font-bold sm:inline">
+                  · +EV +{(match.scoring.ev * 100).toFixed(1)}%
+                </span>
+              )}
             </span>
           )}
 
-          {match.scoring?.prob != null && match.scoring.prob > 0 && (
-            <span className="shrink-0 text-[11px] tabular-nums text-muted-foreground">
+          {!pick && match.scoring?.prob != null && match.scoring.prob > 0 && (
+            <span className="shrink-0 font-mono text-[11px] tabular-nums text-muted-foreground">
               {formatPct(match.scoring.prob)}
             </span>
           )}
@@ -450,14 +461,31 @@ export function MatchRow({
         </div>
       ))}
 
-      {/* ─── Confidence + the row's keyboard-accessible trigger ─── */}
-      <div className="hidden items-center justify-end gap-0.5 border-l border-border/30 pr-1 lg:flex">
-        {conf > 0 ? <RadialProgress value={conf} size={34} strokeWidth={3} /> : <span className="w-[30px]" />}
+      {/* ─── Confidence / Probability bar + keyboard-accessible trigger ─── */}
+      <div className="hidden items-center justify-end gap-1 border-l border-border/40 px-1.5 lg:flex">
+        {match.forebet?.homeProb != null && match.forebet?.awayProb != null ? (
+          <div className="flex w-[44px] flex-col gap-0.5" title={`Model probabilities: ${match.forebet.homeProb}% / ${match.forebet.drawProb ?? 0}% / ${match.forebet.awayProb}%`}>
+            <span className="text-center font-mono text-[10px] font-bold tabular-nums text-foreground">
+              {Math.round(conf > 0 ? conf : Math.max(match.forebet.homeProb, match.forebet.awayProb))}%
+            </span>
+            <div className="flex h-1.5 w-full overflow-hidden rounded-full bg-muted">
+              <div className="h-full bg-ev-solid" style={{ width: `${match.forebet.homeProb}%` }} />
+              {match.forebet.drawProb != null && match.forebet.drawProb > 0 && (
+                <div className="h-full bg-amber-500" style={{ width: `${match.forebet.drawProb}%` }} />
+              )}
+              <div className="h-full bg-cobalt-solid" style={{ width: `${match.forebet.awayProb}%` }} />
+            </div>
+          </div>
+        ) : conf > 0 ? (
+          <RadialProgress value={conf} size={32} strokeWidth={3} />
+        ) : (
+          <span className="w-[30px]" />
+        )}
         <button
           type="button"
           onClick={e => { e.stopPropagation(); onSelect?.(match) }}
           aria-label={`Details: ${match.homeTeam} - ${match.awayTeam}`}
-          className="rounded p-0.5 text-muted-foreground/30 transition-colors group-hover:text-foreground/60 hover:bg-accent"
+          className="rounded p-0.5 text-muted-foreground/40 transition-colors group-hover:text-foreground/75 hover:bg-panel-hover"
         >
           <ChevronRight className="h-4 w-4 shrink-0" />
         </button>
@@ -512,16 +540,15 @@ function OddsButton({
         if (odds != null) onPick?.(match, outcome, odds)
       }}
       className={cn(
-        'flex flex-col items-center justify-center rounded-md border font-semibold tabular-nums transition-colors',
+        'flex flex-col items-center justify-center rounded-md border font-mono font-semibold tabular-nums transition-colors',
         compact ? 'h-9 w-full px-1 text-xs' : 'h-9 w-full text-[13px]',
         odds == null
-          ? 'cursor-default border-border/25 bg-muted/15 text-muted-foreground/35'
+          ? 'cursor-default border-border/30 bg-muted/20 text-muted-foreground/40'
           : isSelected
             ? 'border-primary bg-primary text-primary-foreground font-bold'
-            : cn(
-                'border-odds-border bg-odds text-foreground hover:bg-odds-hover',
-                isPick && 'border-primary/60 text-primary',
-              ),
+            : isPick
+              ? 'border-ev-solid bg-ev-tint text-on-ev-tint font-bold hover:opacity-90'
+              : 'border-odds-border bg-odds text-foreground hover:bg-odds-hover',
         disabled && odds != null && 'cursor-default',
       )}
     >

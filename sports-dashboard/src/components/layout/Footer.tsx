@@ -11,16 +11,21 @@ import { FESTIVE_HOLIDAY_ENABLED } from '@/lib/festive'
  */
 export function Footer() {
   return (
-    <footer className="mt-6 border-t border-border bg-panel">
+    <footer className="mt-6 border-t border-border bg-surface-lowest">
       <div className="mx-auto max-w-[1700px] space-y-3 px-2 py-5 text-xs text-muted-foreground sm:px-4">
-        <div className="flex flex-wrap items-center gap-2.5">
-          <PicklyLogo />
-          {FESTIVE_HOLIDAY_ENABLED && (
-            <span className="inline-flex items-center gap-1 rounded-full border border-amber-400/30 bg-amber-400/10 px-2.5 py-0.5 text-[11px] font-medium text-amber-300">
-              <Snowflake className="h-3 w-3 text-amber-300" aria-hidden="true" />
-              Happy Holidays 2026
-            </span>
-          )}
+        <div className="flex flex-wrap items-center justify-between gap-2.5">
+          <div className="flex flex-wrap items-center gap-2.5">
+            <PicklyLogo />
+            {FESTIVE_HOLIDAY_ENABLED && (
+              <span className="inline-flex items-center gap-1 rounded border border-gold-solid/50 bg-gold-tint px-2 py-0.5 text-[11px] font-semibold text-on-gold-tint">
+                <Snowflake className="h-3 w-3" aria-hidden="true" />
+                Happy Holidays 2026
+              </span>
+            )}
+          </div>
+          <span className="rounded border border-border bg-panel px-2 py-0.5 font-mono text-[11px] font-semibold text-foreground">
+            Analytics only — not a bookmaker. 18+
+          </span>
         </div>
         <p className="max-w-3xl leading-relaxed">
           <strong className="text-foreground">PicklyPro</strong> is an analytics

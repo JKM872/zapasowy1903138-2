@@ -7,8 +7,23 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-surface-lowest: var(--surface-lowest);
+  --font-display: var(--font-display);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+  /* Semantic Stitch 2027 tokens (Option D Dark / Option E Light) */
+  --color-ev-solid: var(--ev-solid);
+  --color-ev-tint: var(--ev-tint);
+  --color-on-ev-tint: var(--on-ev-tint);
+  --color-live-solid: var(--live-solid);
+  --color-live-tint: var(--live-tint);
+  --color-on-live-tint: var(--on-live-tint);
+  --color-gold-solid: var(--gold-solid);
+  --color-gold-tint: var(--gold-tint);
+  --color-on-gold-tint: var(--on-gold-tint);
+  --color-cobalt-solid: var(--cobalt-solid);
+  --color-cobalt-tint: var(--cobalt-tint);
+  --color-on-cobalt-tint: var(--on-cobalt-tint);
   /* Bookmaker-style surfaces: side panels and the odds buttons sit on their own
      tokens so the event grid keeps a consistent rhythm across pages. */
   --color-panel: var(--panel);
@@ -54,87 +69,111 @@
   --radius-4xl: calc(var(--radius) + 16px);
 }
 
+/* Light Theme — Google Stitch Option E: Modern Athletic Daylight */
 :root {
-  /* Tighter than the shadcn default: a dense event grid reads better with less
-     rounding. */
-  --radius: 0.375rem;
-  --panel: oklch(0.98 0 0);
-  --panel-hover: oklch(0.95 0 0);
-  --odds: oklch(0.96 0 0);
-  --odds-hover: oklch(0.92 0.02 155);
-  --odds-border: oklch(0.88 0 0);
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.58 0.145 162);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.96 0.02 162);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.58 0.145 162);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  --radius: 0.5rem;
+  --surface-lowest: #FFFFFF;
+  --panel: #F8FAFC;
+  --panel-hover: #EDF1F7;
+  --odds: #F8FAFC;
+  --odds-hover: #DBEAFE;
+  --odds-border: #CBD5E1;
+  --background: #F4F6FA;
+  --foreground: #0F172A;
+  --card: #FFFFFF;
+  --card-foreground: #0F172A;
+  --popover: #FFFFFF;
+  --popover-foreground: #0F172A;
+  --primary: #1D4ED8;
+  --primary-foreground: #FFFFFF;
+  --secondary: #EDF1F7;
+  --secondary-foreground: #0F172A;
+  --muted: #EDF1F7;
+  --muted-foreground: #475569;
+  --accent: #DBEAFE;
+  --accent-foreground: #1E3A8A;
+  --destructive: #DC2626;
+  --border: #CBD5E1;
+  --input: #CBD5E1;
+  --ring: #1D4ED8;
+  --ev-solid: #047857;
+  --ev-tint: #D1FAE5;
+  --on-ev-tint: #065F46;
+  --live-solid: #DC2626;
+  --live-tint: #FEE2E2;
+  --on-live-tint: #991B1B;
+  --gold-solid: #B45309;
+  --gold-tint: #FEF3C7;
+  --on-gold-tint: #92400E;
+  --cobalt-solid: #1D4ED8;
+  --cobalt-tint: #DBEAFE;
+  --on-cobalt-tint: #1E40AF;
+  --chart-1: #1D4ED8;
+  --chart-2: #047857;
+  --chart-3: #D97706;
+  --chart-4: #DC2626;
+  --chart-5: #0284C7;
+  --sidebar: #FFFFFF;
+  --sidebar-foreground: #0F172A;
+  --sidebar-primary: #1D4ED8;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: #EDF1F7;
+  --sidebar-accent-foreground: #0F172A;
+  --sidebar-border: #CBD5E1;
+  --sidebar-ring: #1D4ED8;
 }
 
-/* Dark is the primary theme. Near-black with a cool cast, one strong accent, and
-   panels a step lighter than the page so the three-column shell reads clearly. */
+/* Dark Theme (Default) — Google Stitch Option D: Stadium Night Arena */
 .dark {
-  --background: oklch(0.17 0.012 255);
-  --foreground: oklch(0.97 0.005 255);
-  --card: oklch(0.215 0.014 255);
-  --card-foreground: oklch(0.97 0.005 255);
-  --popover: oklch(0.235 0.015 255);
-  --popover-foreground: oklch(0.97 0.005 255);
-  --primary: oklch(0.75 0.17 155);
-  --primary-foreground: oklch(0.18 0.03 155);
-  --secondary: oklch(0.275 0.014 255);
-  --secondary-foreground: oklch(0.97 0.005 255);
-  --muted: oklch(0.27 0.013 255);
-  --muted-foreground: oklch(0.7 0.012 255);
-  --accent: oklch(0.3 0.03 155);
-  --accent-foreground: oklch(0.97 0.005 255);
-  --destructive: oklch(0.68 0.2 22);
-  --border: oklch(1 0 0 / 11%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.75 0.17 155);
-  --panel: oklch(0.205 0.013 255);
-  --panel-hover: oklch(0.25 0.015 255);
-  --odds: oklch(0.28 0.015 255);
-  --odds-hover: oklch(0.36 0.05 155);
-  --odds-border: oklch(1 0 0 / 12%);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  --surface-lowest: #080D1A;
+  --background: #0B1120;
+  --foreground: #F1F5F9;
+  --card: #11192C;
+  --card-foreground: #F1F5F9;
+  --popover: #182238;
+  --popover-foreground: #F1F5F9;
+  --primary: #38BDF8;
+  --primary-foreground: #082F49;
+  --secondary: #182238;
+  --secondary-foreground: #F1F5F9;
+  --muted: #182238;
+  --muted-foreground: #94A3B8;
+  --accent: #0C4A6E;
+  --accent-foreground: #E0F2FE;
+  --destructive: #DC2626;
+  --border: #24324D;
+  --input: #2D3D5E;
+  --ring: #38BDF8;
+  --panel: #182238;
+  --panel-hover: #222E4A;
+  --odds: #182238;
+  --odds-hover: #222E4A;
+  --odds-border: #24324D;
+  --ev-solid: #059669;
+  --ev-tint: #064E3B;
+  --on-ev-tint: #6EE7B7;
+  --live-solid: #DC2626;
+  --live-tint: #7F1D1D;
+  --on-live-tint: #FCA5A5;
+  --gold-solid: #D97706;
+  --gold-tint: #451A03;
+  --on-gold-tint: #FCD34D;
+  --cobalt-solid: #0284C7;
+  --cobalt-tint: #0C4A6E;
+  --on-cobalt-tint: #7DD3FC;
+  --chart-1: #38BDF8;
+  --chart-2: #10B981;
+  --chart-3: #F59E0B;
+  --chart-4: #EF4444;
+  --chart-5: #84CC16;
+  --sidebar: #080D1A;
+  --sidebar-foreground: #F1F5F9;
+  --sidebar-primary: #38BDF8;
+  --sidebar-primary-foreground: #082F49;
+  --sidebar-accent: #182238;
+  --sidebar-accent-foreground: #F1F5F9;
+  --sidebar-border: #24324D;
+  --sidebar-ring: #38BDF8;
 }
 
 @layer base {
@@ -148,37 +187,25 @@
     font-feature-settings: "cv11", "ss01", "tnum";
   }
   h1, h2, h3 {
+    font-family: var(--font-display), var(--font-sans), sans-serif;
     letter-spacing: -0.02em;
   }
 }
 
-/* ── Refined surfaces: crisp light mode, soft dark-mode ambiance, clean motion ── */
-:root {
-  --radius: 0.625rem;
-}
-.dark body {
-  background-image:
-    radial-gradient(1100px 480px at 12% 0%, oklch(0.75 0.17 155 / 0.08), transparent 62%),
-    radial-gradient(850px 420px at 96% 0%, oklch(0.6 0.2 264 / 0.08), transparent 60%);
-  background-repeat: no-repeat;
-}
+/* ── Crisp architectural 2027 surfaces (zero AI-slop ambient radial glows) ── */
 [data-slot="card"] {
   background: var(--card);
   border-color: var(--border);
-  box-shadow: 0 1px 2px oklch(0 0 0 / 5%);
-  transition: border-color 150ms ease, box-shadow 150ms ease;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  transition: border-color 120ms ease-out, background-color 120ms ease-out;
 }
 .dark [data-slot="card"] {
-  background: color-mix(in oklab, var(--card) 88%, transparent);
-  border-color: oklch(1 0 0 / 9%);
-  box-shadow: 0 1px 0 oklch(1 0 0 / 4%) inset, 0 8px 20px -12px oklch(0 0 0 / 50%);
-}
-header {
-  backdrop-filter: blur(14px) saturate(150%);
-  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  background: var(--card);
+  border-color: var(--border);
+  box-shadow: none;
 }
 a, button {
-  transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease;
+  transition: color 120ms ease-out, background-color 120ms ease-out, border-color 120ms ease-out;
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; }

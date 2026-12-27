@@ -117,82 +117,83 @@ export function TopHero() {
   const statusLine = topTodayLine(data.todayStatus)
 
   return (
-    <section className="border-b border-border bg-gradient-to-r from-primary/10 via-card/60 to-card/40">
-      <div className="mx-auto max-w-[1700px] space-y-2.5 px-2 py-2.5 sm:px-4">
-        {/* Compact single-row command bar so match rows appear immediately above the fold */}
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+    <section className="border-b border-border bg-card">
+      <div className="mx-auto max-w-[1700px] space-y-2.5 px-2 py-2 sm:px-4">
+        {/* Compact verified ledger command strip — matches sit immediately above the fold */}
+        <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
           <div className="flex items-center gap-2">
-            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-primary/15 text-primary">
-              <Star className="h-4 w-4" />
+            <span className="inline-flex items-center gap-1 rounded border border-gold-solid bg-gold-tint px-2 py-0.5 text-[11px] font-bold text-on-gold-tint">
+              <Star className="h-3 w-3 shrink-0" />
+              Top Picks
             </span>
-            <div className="leading-tight">
-              <div className="flex flex-wrap items-center gap-2">
-                <p className="text-sm font-bold tracking-tight sm:text-base">Top Picks</p>
-                {lockedToday > 0 && !isPro && (
-                  <span className="inline-flex items-center gap-1 rounded-full border border-primary/40 bg-primary/10 px-2 py-0.5 text-[11px] font-semibold text-primary">
-                    <Lock className="h-3 w-3" />
-                    {lockedToday} today
-                  </span>
-                )}
-                {isPro && (
-                  <Link
-                    href="/pricing"
-                    className="inline-flex items-center gap-1 rounded-full border border-amber-400/50 bg-gradient-to-r from-amber-500/20 to-emerald-500/20 px-2.5 py-0.5 text-[11px] font-bold text-amber-300 shadow-2xs"
-                  >
-                    <Crown className="h-3 w-3 text-amber-400" />
-                    Pro Unlocked{openToday.length > 0 ? ` · ${openToday.length} live today` : ''}
-                  </Link>
-                )}
-              </div>
-              <p className="hidden text-xs text-muted-foreground md:block">
-                {statusLine && lockedToday === 0 && openToday.length === 0
-                  ? statusLine
-                  : 'Highest-conviction daily picks · every settled pick stays public'}
-              </p>
-            </div>
+            {lockedToday > 0 && !isPro && (
+              <span className="inline-flex items-center gap-1 rounded border border-gold-solid/60 bg-gold-tint/60 px-2 py-0.5 font-mono text-[11px] font-bold text-on-gold-tint">
+                <Lock className="h-3 w-3" />
+                {lockedToday} locked today
+              </span>
+            )}
+            {isPro && (
+              <Link
+                href="/pricing"
+                className="inline-flex items-center gap-1 rounded border border-gold-solid bg-gold-solid px-2 py-0.5 text-[11px] font-bold text-white hover:opacity-90"
+              >
+                <Crown className="h-3 w-3" />
+                Pro Unlocked{openToday.length > 0 ? ` · ${openToday.length} live` : ''}
+              </Link>
+            )}
           </div>
 
-          {/* Transparent settled summary pill */}
+          {/* Transparent settled summary pills */}
           {s.settled > 0 && (
             <Link
               href="/top"
-              className="flex items-center gap-2 rounded-md border border-border bg-card/90 px-2.5 py-1 text-xs transition-colors hover:border-primary/40"
+              className="flex flex-wrap items-center gap-1.5 text-xs transition-opacity hover:opacity-90"
               title="View full settled record, ROI, CLV and bankroll chart"
             >
-              <span className="text-muted-foreground">Public record:</span>
-              <span className="font-bold tabular-nums text-foreground">
-                {s.hitRate != null ? `${s.hitRate.toFixed(0)}%` : '-'} hit rate
+              <span className="rounded bg-cobalt-tint px-2 py-0.5 font-mono text-[11px] font-bold tabular-nums text-on-cobalt-tint">
+                {s.hitRate != null ? `${s.hitRate.toFixed(1)}%` : '-'} Hit Rate
               </span>
-              <span className="hidden text-muted-foreground tabular-nums sm:inline">
-                ({s.won}/{s.settled})
+              <span className="hidden rounded bg-ev-tint px-2 py-0.5 font-mono text-[11px] font-bold tabular-nums text-on-ev-tint sm:inline">
+                {s.won}/{s.settled} settled
               </span>
-              <ArrowRight className="h-3 w-3 text-primary" />
             </Link>
           )}
 
+          <span className="hidden text-xs text-muted-foreground xl:inline">
+            {statusLine && lockedToday === 0 && openToday.length === 0
+              ? statusLine
+              : 'Every settled pick stays public'}
+          </span>
+
           <div className="ml-auto flex items-center gap-2">
+            <Link
+              href="/top"
+              className="hidden items-center gap-1 text-xs font-bold text-primary hover:underline lg:inline-flex"
+            >
+              Verified Public Ledger <ArrowRight className="h-3 w-3" />
+            </Link>
             {recentWins.length > 0 && (
               <Button
                 type="button"
                 variant="ghost"
                 size="sm"
                 onClick={() => setShowWinners(v => !v)}
-                className="h-8 gap-1 px-2.5 text-xs text-muted-foreground hover:text-foreground"
+                className="h-7 gap-1 px-2 text-xs text-muted-foreground hover:text-foreground"
                 aria-expanded={showWinners}
               >
-                <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500" />
+                <CheckCircle2 className="h-3.5 w-3.5 text-ev-solid" />
                 <span className="hidden sm:inline">Recent winners</span>
                 <span className="sm:hidden">Winners</span>
-                <span className="tabular-nums opacity-70">({recentWins.length})</span>
+                <span className="font-mono tabular-nums opacity-75">({recentWins.length})</span>
                 <ChevronDown className={cn('h-3.5 w-3.5 transition-transform', showWinners && 'rotate-180')} />
               </Button>
             )}
 
             {!isPro && lockedToday > 0 && (
-              <Button asChild size="sm" className="h-8 gap-1.5 text-xs">
+              <Button asChild size="sm" className="h-7 gap-1.5 border border-gold-solid bg-gold-solid text-xs font-bold text-white hover:opacity-90">
                 <Link href="/pricing">
-                  <Crown className="h-3.5 w-3.5" />
-                  <span className="hidden sm:inline">Unlock Pro · $6.99/wk</span>
+                  <Crown className="h-3 w-3" />
+                  <span className="hidden sm:inline">Unlock · $6.99/wk</span>
                   <span className="sm:hidden">Unlock</span>
                 </Link>
               </Button>

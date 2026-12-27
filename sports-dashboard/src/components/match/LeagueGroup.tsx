@@ -8,6 +8,7 @@ import { ChevronDown } from 'lucide-react'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
 import { cn } from '@/lib/utils'
 import { SportIcon } from '@/components/shared/SportIcon'
+import { getCompetitionHeaderTheme } from '@/lib/constants'
 import { marketLayout } from './marketGrid'
 
 interface Props {
@@ -32,74 +33,79 @@ export function LeagueGroup({
 }: Props) {
   const [open, setOpen] = useState(defaultOpen)
   const { gridClass, columns } = marketLayout(sport)
+  const theme = getCompetitionHeaderTheme(sport, country, league)
 
   return (
-    <Collapsible open={open} onOpenChange={setOpen}>
-      <CollapsibleTrigger asChild>
-        <button
-          className={cn(
-            'w-full items-center border-b border-border/40 bg-panel text-left transition-colors hover:bg-panel-hover',
-            // Same template as the rows, so the 1-X-2 labels sit exactly above
-            // their odds buttons.
-            gridClass,
-            hasLive && 'bg-red-500/5',
-          )}
-        >
-          {/* Sport glyph, in the time column */}
-          <span className="flex items-center justify-center py-1.5">
-            <SportIcon sport={sport} colored className="h-4 w-4" />
-          </span>
-
-          {/* League name */}
-          <span className="flex min-w-0 items-center gap-1.5 px-2 py-1.5">
-            {hasLive && (
-              <span className="relative flex h-1.5 w-1.5 shrink-0">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-red-500 opacity-75" />
-                <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-red-500" />
-              </span>
+    <div className="mb-3 overflow-hidden rounded-lg border border-border bg-card">
+      <Collapsible open={open} onOpenChange={setOpen}>
+        <CollapsibleTrigger asChild>
+          <button
+            className={cn(
+              'w-full items-center border-b border-border/60 text-left transition-colors',
+              // Same template as the rows, so the 1-X-2 labels sit exactly above
+              // their odds buttons.
+              gridClass,
+              theme.headerBg,
+              theme.text,
             )}
-            {country && (
-              <>
-                <span className="shrink-0 text-[10px] uppercase text-muted-foreground/70">
-                  {country}
+          >
+            {/* Sport accent bar + glyph in the time column */}
+            <span className="flex items-center justify-center gap-1.5 py-2">
+              <span className={cn('h-4 w-1 shrink-0 rounded-full', theme.accentBar)} aria-hidden="true" />
+              <SportIcon sport={sport} className="h-4 w-4 shrink-0 opacity-95" />
+            </span>
+
+            {/* League name */}
+            <span className="flex min-w-0 items-center gap-1.5 px-2 py-2">
+              {hasLive && (
+                <span className="relative flex h-2 w-2 shrink-0">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-red-400 opacity-85" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-live-solid ring-1 ring-white/70" />
                 </span>
-                <span className="text-muted-foreground/30">·</span>
-              </>
-            )}
-            <span className="truncate text-[11px] font-semibold uppercase tracking-wide text-foreground/90">
-              {league}
-            </span>
-            <span className="shrink-0 text-[10px] tabular-nums text-muted-foreground">
-              {matchCount}
-            </span>
-            <ChevronDown
-              className={cn(
-                'ml-auto h-3.5 w-3.5 shrink-0 text-muted-foreground/50 transition-transform duration-200',
-                open && 'rotate-180',
               )}
-            />
-          </span>
-
-          {/* Market column headers */}
-          {columns.map(outcome => (
-            <span
-              key={outcome}
-              className="hidden items-center justify-center py-1.5 text-[10px] font-semibold text-muted-foreground lg:flex"
-            >
-              {outcome}
+              {country && (
+                <>
+                  <span className={cn('shrink-0 text-[10px] font-semibold uppercase tracking-wide', theme.subText)}>
+                    {country}
+                  </span>
+                  <span className={cn('opacity-50', theme.subText)}>·</span>
+                </>
+              )}
+              <span className="font-display truncate text-xs font-bold tracking-tight sm:text-[13px]">
+                {league}
+              </span>
+              <span className={cn('shrink-0 rounded px-1.5 py-0 font-mono text-[10px] font-semibold tabular-nums', theme.badgeBg)}>
+                {matchCount}
+              </span>
+              <ChevronDown
+                className={cn(
+                  'ml-auto h-3.5 w-3.5 shrink-0 opacity-75 transition-transform duration-200',
+                  open && 'rotate-180',
+                )}
+              />
             </span>
-          ))}
 
-          {/* Confidence column */}
-          <span className="hidden items-center justify-end pr-2 text-[10px] font-semibold text-muted-foreground lg:flex">
-            %
-          </span>
-        </button>
-      </CollapsibleTrigger>
+            {/* Market column headers */}
+            {columns.map(outcome => (
+              <span
+                key={outcome}
+                className={cn('hidden items-center justify-center py-2 font-mono text-[10px] font-bold lg:flex', theme.subText)}
+              >
+                {outcome}
+              </span>
+            ))}
 
-      <CollapsibleContent>
-        <div className="bg-card">{children}</div>
-      </CollapsibleContent>
-    </Collapsible>
+            {/* Confidence / probability column */}
+            <span className={cn('hidden items-center justify-end pr-2 font-mono text-[10px] font-bold lg:flex', theme.subText)}>
+              Prob
+            </span>
+          </button>
+        </CollapsibleTrigger>
+
+        <CollapsibleContent>
+          <div className="bg-card">{children}</div>
+        </CollapsibleContent>
+      </Collapsible>
+    </div>
   )
 }

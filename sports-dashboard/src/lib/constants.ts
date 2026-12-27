@@ -10,6 +10,7 @@ import {
   MdSportsHockey,
   MdSportsVolleyball,
   MdSportsBaseball,
+  MdSportsRugby,
   MdSportsScore,
 } from 'react-icons/md'
 import type { Sport } from './types'
@@ -36,6 +37,10 @@ export interface SportConfig {
   icon: IconType
   /** Accent used for the icon in the sport tree. */
   color: string
+  /** Vivid Stitch 2027 color dot for sport tabs & sidebar rail. */
+  dotBg: string
+  /** Vivid vertical accent bar for competition headers. */
+  accentBar: string
   /** Whether the sport has a draw, i.e. a three-way 1-X-2 market. */
   hasDraw: boolean
   /** Sidebar ordering; lower comes first. */
@@ -47,14 +52,15 @@ export interface SportConfig {
  * racket. Everything else maps one to one.
  */
 export const SPORTS: SportConfig[] = [
-  { id: 'football',     name: 'Football',      icon: MdSportsSoccer,     color: 'text-emerald-500', hasDraw: true,  order: 1 },
-  { id: 'tennis',       name: 'Tennis',        icon: MdSportsTennis,     color: 'text-violet-500',  hasDraw: false, order: 2 },
-  { id: 'basketball',   name: 'Basketball',    icon: MdSportsBasketball, color: 'text-amber-500',   hasDraw: false, order: 3 },
-  { id: 'handball',     name: 'Handball',      icon: MdSportsHandball,   color: 'text-teal-500',    hasDraw: true,  order: 4 },
-  { id: 'hockey',       name: 'Ice Hockey',    icon: MdSportsHockey,     color: 'text-sky-500',     hasDraw: true,  order: 5 },
-  { id: 'volleyball',   name: 'Volleyball',    icon: MdSportsVolleyball, color: 'text-pink-500',    hasDraw: false, order: 6 },
-  { id: 'baseball',     name: 'Baseball',      icon: MdSportsBaseball,   color: 'text-orange-500',  hasDraw: false, order: 7 },
-  { id: 'table_tennis', name: 'Table Tennis',  icon: MdSportsTennis,     color: 'text-lime-500',    hasDraw: false, order: 8 },
+  { id: 'football',     name: 'Football',      icon: MdSportsSoccer,     color: 'text-emerald-500', dotBg: 'bg-emerald-500', accentBar: 'bg-emerald-500', hasDraw: true,  order: 1 },
+  { id: 'basketball',   name: 'Basketball',    icon: MdSportsBasketball, color: 'text-orange-500',  dotBg: 'bg-orange-500',  accentBar: 'bg-orange-500',  hasDraw: false, order: 2 },
+  { id: 'tennis',       name: 'Tennis',        icon: MdSportsTennis,     color: 'text-lime-500',    dotBg: 'bg-lime-500',    accentBar: 'bg-lime-500',    hasDraw: false, order: 3 },
+  { id: 'hockey',       name: 'Ice Hockey',    icon: MdSportsHockey,     color: 'text-sky-400',     dotBg: 'bg-sky-400',     accentBar: 'bg-sky-500',     hasDraw: true,  order: 4 },
+  { id: 'baseball',     name: 'Baseball',      icon: MdSportsBaseball,   color: 'text-red-500',     dotBg: 'bg-red-500',     accentBar: 'bg-red-500',     hasDraw: false, order: 5 },
+  { id: 'volleyball',   name: 'Volleyball',    icon: MdSportsVolleyball, color: 'text-amber-400',   dotBg: 'bg-amber-400',   accentBar: 'bg-amber-400',   hasDraw: false, order: 6 },
+  { id: 'handball',     name: 'Handball',      icon: MdSportsHandball,   color: 'text-blue-500',    dotBg: 'bg-blue-500',    accentBar: 'bg-blue-500',    hasDraw: true,  order: 7 },
+  { id: 'rugby',        name: 'Rugby',         icon: MdSportsRugby,      color: 'text-teal-500',    dotBg: 'bg-teal-500',    accentBar: 'bg-teal-500',    hasDraw: true,  order: 8 },
+  { id: 'table_tennis', name: 'Table Tennis',  icon: MdSportsTennis,     color: 'text-rose-400',    dotBg: 'bg-rose-400',    accentBar: 'bg-rose-500',    hasDraw: false, order: 9 },
 ]
 
 const SPORT_BY_ID = new Map(SPORTS.map(s => [s.id, s]))
@@ -64,9 +70,90 @@ export const UNKNOWN_SPORT: SportConfig = {
   id: 'unknown',
   name: 'Other',
   icon: MdSportsScore,
-  color: 'text-zinc-400',
+  color: 'text-slate-400',
+  dotBg: 'bg-slate-400',
+  accentBar: 'bg-slate-500',
   hasDraw: false,
   order: 99,
+}
+
+export interface CompetitionHeaderTheme {
+  headerBg: string
+  text: string
+  subText: string
+  badgeBg: string
+  accentBar: string
+}
+
+const COMP_THEMES: Record<string, CompetitionHeaderTheme> = {
+  cobalt: {
+    headerBg: 'bg-[#1D4ED8] hover:bg-[#1E40AF] dark:bg-[#0C4A6E]/70 dark:hover:bg-[#0C4A6E]/90',
+    text: 'text-white dark:text-slate-100',
+    subText: 'text-blue-100 dark:text-sky-200/90',
+    badgeBg: 'bg-white/20 text-white dark:bg-[#182238] dark:text-[#7DD3FC]',
+    accentBar: 'bg-emerald-400',
+  },
+  crimson: {
+    headerBg: 'bg-[#DC2626] hover:bg-[#B91C1C] dark:bg-[#7F1D1D]/55 dark:hover:bg-[#7F1D1D]/75',
+    text: 'text-white dark:text-slate-100',
+    subText: 'text-red-100 dark:text-rose-200/90',
+    badgeBg: 'bg-white/20 text-white dark:bg-[#182238] dark:text-[#FCA5A5]',
+    accentBar: 'bg-amber-300',
+  },
+  emerald: {
+    headerBg: 'bg-[#047857] hover:bg-[#065F46] dark:bg-[#064E3B]/70 dark:hover:bg-[#064E3B]/90',
+    text: 'text-white dark:text-slate-100',
+    subText: 'text-emerald-100 dark:text-emerald-200/90',
+    badgeBg: 'bg-white/20 text-white dark:bg-[#182238] dark:text-[#6EE7B7]',
+    accentBar: 'bg-lime-300',
+  },
+  orange: {
+    headerBg: 'bg-[#EA580C] hover:bg-[#C2410C] dark:bg-[#7C2D12]/60 dark:hover:bg-[#7C2D12]/80',
+    text: 'text-white dark:text-slate-100',
+    subText: 'text-orange-100 dark:text-orange-200/90',
+    badgeBg: 'bg-white/20 text-white dark:bg-[#182238] dark:text-[#FDBA74]',
+    accentBar: 'bg-amber-300',
+  },
+  sky: {
+    headerBg: 'bg-[#0284C7] hover:bg-[#0369A1] dark:bg-[#075985]/70 dark:hover:bg-[#075985]/90',
+    text: 'text-white dark:text-slate-100',
+    subText: 'text-sky-100 dark:text-sky-200/90',
+    badgeBg: 'bg-white/20 text-white dark:bg-[#182238] dark:text-[#7DD3FC]',
+    accentBar: 'bg-cyan-300',
+  },
+  indigo: {
+    headerBg: 'bg-[#4338CA] hover:bg-[#3730A3] dark:bg-[#312E81]/65 dark:hover:bg-[#312E81]/85',
+    text: 'text-white dark:text-slate-100',
+    subText: 'text-indigo-100 dark:text-indigo-200/90',
+    badgeBg: 'bg-white/20 text-white dark:bg-[#182238] dark:text-[#C7D2FE]',
+    accentBar: 'bg-sky-300',
+  },
+}
+
+/** Deterministic vivid competition band matching Stitch Option D (Dark) & Option E (Light). */
+export function getCompetitionHeaderTheme(
+  sport?: string | null,
+  country?: string | null,
+  league?: string | null,
+): CompetitionHeaderTheme {
+  const sp = String(sport || '').toLowerCase()
+  const key = `${country || ''} ${league || ''}`.toLowerCase()
+  if (sp === 'basketball') return COMP_THEMES.orange
+  if (sp === 'hockey') return COMP_THEMES.sky
+  if (sp === 'tennis' || sp === 'table_tennis') return COMP_THEMES.emerald
+  if (sp === 'baseball') return COMP_THEMES.crimson
+  if (sp === 'handball' || sp === 'volleyball') return COMP_THEMES.indigo
+  if (sp === 'rugby') return COMP_THEMES.emerald
+  // Football: unmistakable league color coding (matching Option D/E renders)
+  if (key.includes('premier league') || key.includes('england')) return COMP_THEMES.cobalt
+  if (key.includes('la liga') || key.includes('laliga') || key.includes('spain')) return COMP_THEMES.crimson
+  if (key.includes('serie a') || key.includes('italy')) return COMP_THEMES.emerald
+  if (key.includes('bundesliga') || key.includes('germany')) return COMP_THEMES.orange
+  if (key.includes('champions') || key.includes('europa') || key.includes('ligue 1') || key.includes('france')) return COMP_THEMES.indigo
+  let hash = 0
+  for (let i = 0; i < key.length; i++) hash = ((hash << 5) - hash + key.charCodeAt(i)) | 0
+  const palette = ['cobalt', 'crimson', 'emerald', 'indigo', 'sky', 'orange']
+  return COMP_THEMES[palette[Math.abs(hash) % palette.length]]
 }
 
 /**

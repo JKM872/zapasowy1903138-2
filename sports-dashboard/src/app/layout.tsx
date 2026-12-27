@@ -1,18 +1,26 @@
 import type { Metadata, Viewport } from 'next'
-import { Geist, Geist_Mono } from 'next/font/google'
+import { Instrument_Sans, Red_Hat_Display, Red_Hat_Mono } from 'next/font/google'
 import './globals.css'
 import { Providers } from '@/components/providers'
 import { AppShell } from '@/components/layout/AppShell'
 import { Toaster } from '@/components/ui/sonner'
 
-const geistSans = Geist({
-  variable: '--font-geist-sans',
+const instrumentSans = Instrument_Sans({
+  variable: '--font-sans',
   subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
 })
 
-const geistMono = Geist_Mono({
-  variable: '--font-geist-mono',
+const redHatDisplay = Red_Hat_Display({
+  variable: '--font-display',
   subsets: ['latin'],
+  weight: ['600', '700', '800'],
+})
+
+const redHatMono = Red_Hat_Mono({
+  variable: '--font-mono',
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
 })
 
 
@@ -115,7 +123,10 @@ const STRUCTURED_DATA = {
 }
 
 export const viewport: Viewport = {
-  themeColor: '#10b981',
+  themeColor: [
+    { media: '(prefers-color-scheme: dark)', color: '#0B1120' },
+    { media: '(prefers-color-scheme: light)', color: '#1D4ED8' },
+  ],
 }
 
 export const metadata: Metadata = {
@@ -193,9 +204,9 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className="dark" suppressHydrationWarning>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${instrumentSans.variable} ${redHatDisplay.variable} ${redHatMono.variable} antialiased`}
         suppressHydrationWarning
       >
         <Providers>

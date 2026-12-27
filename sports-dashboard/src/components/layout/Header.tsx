@@ -54,7 +54,7 @@ export function Header({
   const pageTitle = getPageTitle(pathname || '/')
 
   return (
-    <header className="sticky top-0 z-30 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/75">
+    <header className="sticky top-0 z-30 w-full border-b border-border bg-surface-lowest">
       <div className="flex h-14 items-center gap-1.5 px-2.5 sm:gap-2 sm:px-5">
         {/* Mobile navigation drawer trigger */}
         <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
@@ -157,19 +157,16 @@ export function Header({
           aria-label={liveCount > 0 ? `Live matches (${liveCount} ongoing)` : 'Live matches'}
           title="Open Live Match Centre (live scores, shots, stats & lineups)"
           className={cn(
-            'notranslate inline-flex h-8 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-2.5 text-xs font-bold transition-colors',
+            'notranslate inline-flex h-8 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md border px-2.5 text-xs font-bold transition-colors',
             isOnLive
-              ? 'border-red-600 bg-red-600 text-white shadow-xs'
-              : 'border-red-500/40 bg-red-500/15 text-red-600 hover:bg-red-500/25 dark:text-red-400',
+              ? 'border-red-700 bg-red-700 text-white'
+              : 'border-live-solid bg-live-solid text-white hover:bg-red-700',
           )}
         >
-          <span className={cn('h-1.5 w-1.5 shrink-0 animate-pulse rounded-full', isOnLive ? 'bg-white' : 'bg-red-500')} />
+          <span className="h-1.5 w-1.5 shrink-0 animate-pulse rounded-full bg-white" />
           <span>LIVE</span>
           {liveCount > 0 && (
-            <span className={cn(
-              'rounded-full px-1.5 py-0 text-[10px] font-bold tabular-nums',
-              isOnLive ? 'bg-white/20 text-white' : 'bg-red-500/20 text-red-700 dark:text-red-300',
-            )}>
+            <span className="rounded bg-black/25 px-1.5 py-0 font-mono text-[10px] font-bold tabular-nums text-white">
               {liveCount}
             </span>
           )}
@@ -218,22 +215,22 @@ export function Header({
           <SupportButton />
         </div>
 
-        {/* Premium / Upgrade */}
+        {/* Premium / Upgrade — Stitch Gold Pass */}
         <Link href="/pricing" className="shrink-0">
           <Button
-            variant={isSubscriber ? 'outline' : 'default'}
+            variant="outline"
             size="sm"
             className={cn(
-              'h-8 shrink-0 gap-1 px-2.5 text-xs transition-all sm:gap-1.5 sm:px-3',
+              'h-8 shrink-0 gap-1 px-2.5 text-xs font-bold transition-colors sm:gap-1.5 sm:px-3',
               isSubscriber
-                ? 'border-amber-400/60 bg-gradient-to-r from-amber-500/20 via-emerald-500/15 to-amber-500/20 font-semibold text-amber-300 shadow-[0_0_16px_-4px_rgba(245,158,11,0.45)] hover:from-amber-500/30 hover:to-emerald-500/25'
-                : 'bg-gradient-to-r from-emerald-600 to-teal-500 text-white shadow-xs hover:from-emerald-500 hover:to-teal-400',
+                ? 'border-gold-solid bg-gold-solid text-white hover:opacity-90'
+                : 'border-gold-solid bg-gold-tint text-on-gold-tint hover:bg-gold-solid hover:text-white',
             )}
             title={isSubscriber ? 'PicklyPro Pass active, manage plan' : 'Unlock Grade A, Smart Money & Full Tables'}
           >
-            <Crown className="h-3.5 w-3.5 text-amber-400" />
-            <span className="sm:hidden">Pro</span>
-            <span className="hidden sm:inline">{isSubscriber ? 'Pro Pass' : 'Go Pro'}</span>
+            <Crown className="h-3.5 w-3.5" />
+            <span className="sm:hidden">Pass</span>
+            <span className="hidden sm:inline">{isSubscriber ? 'Pro Pass' : 'PicklyPro Pass'}</span>
           </Button>
         </Link>
 

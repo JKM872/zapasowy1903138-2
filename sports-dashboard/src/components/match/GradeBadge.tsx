@@ -7,11 +7,11 @@ import { Crown } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
 const GRADE_STYLES: Record<string, string> = {
-  A: 'bg-gradient-to-r from-amber-400 to-yellow-500 text-black border-amber-500/50',
-  B: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border-emerald-500/30',
-  C: 'bg-blue-500/15 text-blue-700 dark:text-blue-400 border-blue-500/30',
-  D: 'bg-zinc-500/15 text-zinc-600 dark:text-zinc-400 border-zinc-500/30',
-  F: 'bg-zinc-500/10 text-muted-foreground border-border',
+  A: 'bg-amber-500 text-slate-950 border-amber-400',
+  B: 'bg-ev-tint text-on-ev-tint border-ev-solid',
+  C: 'bg-cobalt-tint text-on-cobalt-tint border-cobalt-solid',
+  D: 'bg-panel text-muted-foreground border-border',
+  F: 'bg-muted text-muted-foreground border-border',
 }
 
 interface Props {

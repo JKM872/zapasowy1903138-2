@@ -539,9 +539,9 @@ export function LiveMatchPanel({
 
   return (
     <div className={cn(
-      'min-w-0 rounded-2xl border p-3 sm:p-4 space-y-3.5 shadow-sm',
+      'min-w-0 rounded-xl border p-3 sm:p-4 space-y-3.5',
       isLive
-        ? 'border-red-500/45 bg-gradient-to-b from-red-500/[0.06] via-card to-card'
+        ? 'border-live-solid/55 bg-card'
         : 'border-border bg-card',
     )}>
       {/* ── Broadcast Scoreboard Header with real team logos ── */}
@@ -629,11 +629,11 @@ export function LiveMatchPanel({
       {/* ── PicklyPro Prediction & Live Pick Tracker Banner ── */}
       {hasPredictionBanner && (
         predLocked ? (
-          <div className="flex flex-wrap items-center justify-between gap-2.5 rounded-xl border border-amber-500/45 bg-gradient-to-r from-amber-500/15 via-amber-500/10 to-yellow-500/5 px-3.5 py-3">
+          <div className="flex flex-wrap items-center justify-between gap-2.5 rounded-lg border border-gold-solid bg-gold-tint/50 px-3.5 py-3">
             <div className="flex items-center gap-2">
               <GradeBadge grade={grade || 'A'} />
               <div className="text-xs sm:text-sm">
-                <p className="font-bold text-amber-800 dark:text-amber-300 flex items-center gap-1.5">
+                <p className="font-bold text-on-gold-tint flex items-center gap-1.5">
                   <Crown className="h-3.5 w-3.5" /> Grade A Live Pick Locked
                 </p>
                 <p className="text-[11px] text-muted-foreground">
@@ -641,14 +641,14 @@ export function LiveMatchPanel({
                 </p>
               </div>
             </div>
-            <Button asChild size="sm" className="h-8 gap-1.5 bg-amber-500 text-xs font-bold text-black hover:bg-amber-400">
+            <Button asChild size="sm" className="h-8 gap-1.5 border border-gold-solid bg-gold-solid text-xs font-bold text-white hover:opacity-90">
               <Link href="/pricing">
                 <Lock className="h-3.5 w-3.5" /> Unlock Grade A
               </Link>
             </Button>
           </div>
         ) : (
-          <div className="rounded-xl border border-primary/40 bg-gradient-to-r from-primary/10 via-primary/[0.05] to-card p-3 space-y-2">
+          <div className="rounded-lg border border-ev-solid/60 bg-ev-tint/40 p-3 space-y-2">
             <div className="flex flex-wrap items-center gap-2">
               <span className="inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wide text-primary">
                 <Target className="h-3.5 w-3.5" /> PicklyPro Pick
@@ -810,23 +810,23 @@ export function LiveMatchPanel({
               </span>
             </div>
 
-            <div className="flex h-7 overflow-hidden rounded-full text-xs font-extrabold text-white shadow-inner">
+            <div className="flex h-7 overflow-hidden rounded-full text-xs font-extrabold text-white">
               <div
-                className="flex items-center justify-center bg-emerald-500 transition-all duration-300"
+                className="flex items-center justify-center bg-ev-solid transition-all duration-300"
                 style={{ width: `${analysis.liveProbs.home}%` }}
               >
                 {analysis.liveProbs.home >= 11 ? `${analysis.liveProbs.home.toFixed(0)}%` : ''}
               </div>
               {showDraw && analysis.liveProbs.draw > 0 && (
                 <div
-                  className="flex items-center justify-center bg-amber-500 transition-all duration-300"
+                  className="flex items-center justify-center bg-amber-500 text-slate-950 transition-all duration-300"
                   style={{ width: `${analysis.liveProbs.draw}%` }}
                 >
                   {analysis.liveProbs.draw >= 11 ? `${analysis.liveProbs.draw.toFixed(0)}%` : ''}
                 </div>
               )}
               <div
-                className="flex items-center justify-center bg-sky-500 transition-all duration-300"
+                className="flex items-center justify-center bg-cobalt-solid transition-all duration-300"
                 style={{ width: `${analysis.liveProbs.away}%` }}
               >
                 {analysis.liveProbs.away >= 11 ? `${analysis.liveProbs.away.toFixed(0)}%` : ''}

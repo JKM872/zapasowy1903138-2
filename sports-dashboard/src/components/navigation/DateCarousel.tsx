@@ -58,9 +58,9 @@ export function DateCarousel() {
   return (
     /* Sits directly under the 56px header now that the sport tabs moved into the
        sidebar, so it anchors at top-14 rather than top-[100px]. */
-    <div className="sticky top-14 z-30 w-full border-b border-border bg-card/95 backdrop-blur supports-[backdrop-filter]:bg-card/85">
+    <div className="sticky top-14 z-30 w-full border-b border-border bg-surface-lowest">
       <div className="mx-auto max-w-[1700px] px-1.5 sm:px-4">
-        <div className="flex items-center justify-center gap-0.5 py-1.5 sm:gap-1">
+        <div className="flex items-center justify-center gap-1 py-1.5">
           {/* Back arrow */}
           <Button
             variant="ghost"
@@ -72,8 +72,8 @@ export function DateCarousel() {
             <ChevronLeft className="h-4 w-4" />
           </Button>
 
-          {/* Date buttons – compact 2-line pills, zero native horizontal scrollbar */}
-          <div className="flex items-center gap-1 overflow-x-auto scrollbar-none">
+          {/* Segmented date bar matching Stitch Option D/E */}
+          <div className="flex items-center gap-0.5 overflow-x-auto rounded-lg border border-border bg-panel p-0.5 scrollbar-none">
             {days.map((day) => {
               const isSelected = isSameDay(day, centre)
               const isTodayDate = isToday(day)
@@ -83,22 +83,22 @@ export function DateCarousel() {
                   key={day.toISOString()}
                   onClick={() => selectDay(day)}
                   className={cn(
-                    'flex shrink-0 flex-col items-center whitespace-nowrap rounded-lg px-2.5 py-1 text-xs transition-colors sm:min-w-[74px] sm:px-3.5 sm:py-1.5',
-                    'hover:bg-accent',
-                    isSelected && 'bg-primary text-primary-foreground shadow-xs hover:bg-primary/90',
+                    'flex shrink-0 flex-col items-center whitespace-nowrap rounded-md px-2.5 py-1 text-xs transition-colors sm:min-w-[74px] sm:px-3.5 sm:py-1',
+                    !isSelected && 'hover:bg-panel-hover',
+                    isSelected && 'bg-primary text-primary-foreground font-bold',
                     !isSelected && isTodayDate && 'font-semibold text-foreground',
                     !isSelected && !isTodayDate && 'text-muted-foreground',
                   )}
                 >
-                  <span className="font-medium leading-tight sm:hidden">
+                  <span className="leading-tight sm:hidden">
                     {getMobileDateLabel(day)}
                   </span>
-                  <span className="hidden font-medium leading-tight sm:inline">
+                  <span className="hidden leading-tight sm:inline">
                     {getDateLabel(day)}
                   </span>
                   <span className={cn(
-                    'text-[10px] leading-tight tabular-nums',
-                    isSelected ? 'text-primary-foreground/80' : 'text-muted-foreground/80',
+                    'font-mono text-[10px] leading-tight tabular-nums',
+                    isSelected ? 'text-primary-foreground/85' : 'text-muted-foreground/80',
                   )}>
                     {format(day, 'd MMM', { locale: enGB })}
                   </span>

@@ -82,7 +82,7 @@ export function MatchHeaderHero({
         <div className="flex shrink-0 flex-col items-center gap-1 px-1 sm:px-3">
           {showScore && liveScore ? (
             <>
-              <span className="inline-flex items-center gap-1 rounded-full bg-red-600/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-red-600 dark:text-red-400">
+              <span className="inline-flex items-center gap-1 rounded bg-live-solid px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wide text-white">
                 {isLive && <Radio className="h-3 w-3 animate-pulse" />}
                 {isLive
                   ? `${liveScore.minute || liveScore.time || 'LIVE'}${liveScore.minute && /^\d+$/.test(liveScore.minute) ? "'" : ''}`
@@ -110,18 +110,18 @@ export function MatchHeaderHero({
         {match.locked ? (
           <Link
             href="/pricing"
-            className="inline-flex items-center gap-1 rounded border border-amber-500/40 bg-amber-500/10 px-2 py-0.5 font-semibold text-amber-400 hover:bg-amber-500/20"
+            className="inline-flex items-center gap-1 rounded border border-gold-solid bg-gold-tint px-2.5 py-0.5 font-bold text-on-gold-tint hover:bg-gold-solid hover:text-white"
           >
-            <Lock className="h-3 w-3" /> Pick locked (Premium)
+            <Lock className="h-3 w-3" /> Pick locked (PicklyPro Pass)
           </Link>
         ) : pick ? (
-          <span className="inline-flex max-w-full flex-wrap items-center justify-center gap-1.5 rounded border border-primary/40 bg-primary/10 px-2.5 py-0.5">
-            <span className="text-muted-foreground">Our pick:</span>
-            <span className="font-semibold text-foreground break-words">
+          <span className="inline-flex max-w-full flex-wrap items-center justify-center gap-1.5 rounded border border-ev-solid/60 bg-ev-tint px-2.5 py-0.5 font-mono">
+            <span className="text-on-ev-tint/80">Our pick:</span>
+            <span className="font-bold text-on-ev-tint break-words">
               {pickName ?? (PREDICTION_LABELS[pick] ?? pick)}
             </span>
             {odds != null && (
-              <span className="font-bold tabular-nums text-primary">@ {fmtOdds(odds)}</span>
+              <span className="font-bold tabular-nums text-on-ev-tint">@ {fmtOdds(odds)}</span>
             )}
           </span>
         ) : null}

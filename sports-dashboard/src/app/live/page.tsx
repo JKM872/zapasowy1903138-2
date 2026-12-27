@@ -22,7 +22,7 @@ import { EntityAvatar } from '@/components/match/SideAvatar'
 import { GradeBadge } from '@/components/match/GradeBadge'
 import { LiveMatchPanel } from '@/components/match/LiveMatchPanel'
 import { cn } from '@/lib/utils'
-import { getSportConfig } from '@/lib/constants'
+import { getCompetitionHeaderTheme, getSportConfig } from '@/lib/constants'
 import { formatPct } from '@/lib/format'
 import {
   playGoalChime,
@@ -472,40 +472,40 @@ export default function LivePage() {
         </div>
       </div>
 
-      {/* Executive Live KPI Strip */}
+      {/* Executive Live KPI Strip — Stitch Option D/E semantic blocks */}
       <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-        <div className="rounded-xl border border-red-500/35 bg-red-500/[0.06] p-3">
-          <p className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide text-red-600 dark:text-red-400">
+        <div className="rounded-lg border border-live-solid/55 bg-live-tint/25 p-3">
+          <p className="flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-wide text-on-live-tint">
             <Radio className="h-3.5 w-3.5 animate-pulse" /> Live Now
           </p>
-          <p className="mt-1 font-mono text-2xl font-black tabular-nums">{liveNow.length}</p>
+          <p className="mt-1 font-mono text-2xl font-black tabular-nums text-foreground">{liveNow.length}</p>
         </div>
         <button
           type="button"
           onClick={() => { setTab('live'); setPickFilter('picks') }}
-          className="rounded-xl border border-emerald-500/35 bg-emerald-500/[0.06] p-3 text-left transition-colors hover:bg-emerald-500/[0.12]"
+          className="rounded-lg border border-ev-solid/55 bg-ev-tint/35 p-3 text-left transition-colors hover:bg-ev-tint/55"
         >
-          <p className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide text-emerald-700 dark:text-emerald-400">
+          <p className="flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-wide text-on-ev-tint">
             <Target className="h-3.5 w-3.5" /> Our Picks Live
           </p>
           <div className="mt-1 flex items-baseline gap-2">
-            <span className="font-mono text-2xl font-black tabular-nums">{liveWithPicksCount}</span>
+            <span className="font-mono text-2xl font-black tabular-nums text-foreground">{liveWithPicksCount}</span>
             {leadingCount > 0 && (
-              <span className="text-[11px] font-bold text-emerald-600 dark:text-emerald-400">{leadingCount} leading</span>
+              <span className="font-mono text-[11px] font-bold text-on-ev-tint">{leadingCount} leading</span>
             )}
           </div>
         </button>
-        <div className="rounded-xl border border-orange-500/35 bg-orange-500/[0.06] p-3">
-          <p className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide text-orange-700 dark:text-orange-400">
+        <div className="rounded-lg border border-gold-solid/55 bg-gold-tint/35 p-3">
+          <p className="flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-wide text-on-gold-tint">
             <Flame className="h-3.5 w-3.5" /> Hot Momentum
           </p>
-          <p className="mt-1 font-mono text-2xl font-black tabular-nums">{hotData?.matches?.length ?? 0}</p>
+          <p className="mt-1 font-mono text-2xl font-black tabular-nums text-foreground">{hotData?.matches?.length ?? 0}</p>
         </div>
-        <div className="rounded-xl border border-amber-500/35 bg-amber-500/[0.06] p-3">
-          <p className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide text-amber-700 dark:text-amber-400">
+        <div className="rounded-lg border border-cobalt-solid/55 bg-cobalt-tint/35 p-3">
+          <p className="flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-wide text-on-cobalt-tint">
             <BellRing className="h-3.5 w-3.5" /> Watched
           </p>
-          <p className="mt-1 font-mono text-2xl font-black tabular-nums">{watchedMatches.length}</p>
+          <p className="mt-1 font-mono text-2xl font-black tabular-nums text-foreground">{watchedMatches.length}</p>
         </div>
       </div>
 
@@ -551,22 +551,26 @@ export default function LivePage() {
       {/* Sport pills (single-row scroll, never splits) & search */}
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
         <div className="flex min-w-0 flex-1 flex-nowrap items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none sm:pb-0">
-          {LIVE_SPORTS.map((sp) => (
-            <button
-              key={sp}
-              type="button"
-              onClick={() => setSport(sp)}
-              className={cn(
-                'inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors',
-                sport === sp
-                  ? 'border-red-500 bg-red-600 text-white shadow-xs'
-                  : 'border-border bg-card text-muted-foreground hover:text-foreground',
-              )}
-            >
-              {sp !== 'all' && <SportIcon sport={sp} className={cn('h-3.5 w-3.5 shrink-0', sport !== sp && getSportConfig(sp).color)} />}
-              <span>{sp === 'all' ? 'All sports' : getSportConfig(sp).name}</span>
-            </button>
-          ))}
+          {LIVE_SPORTS.map((sp) => {
+            const cfg = getSportConfig(sp)
+            return (
+              <button
+                key={sp}
+                type="button"
+                onClick={() => setSport(sp)}
+                className={cn(
+                  'inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md border px-2.5 py-1.5 text-xs font-semibold transition-colors',
+                  sport === sp
+                    ? 'border-live-solid bg-live-solid text-white'
+                    : 'border-border bg-panel text-muted-foreground hover:bg-panel-hover hover:text-foreground',
+                )}
+              >
+                <span className={cn('h-2 w-2 shrink-0 rounded-full', sport === sp ? 'bg-white' : (sp === 'all' ? 'bg-cobalt-solid' : cfg.dotBg))} />
+                {sp !== 'all' && <SportIcon sport={sp} className={cn('h-3.5 w-3.5 shrink-0', sport !== sp && cfg.color)} />}
+                <span>{sp === 'all' ? 'All sports' : cfg.name}</span>
+              </button>
+            )
+          })}
         </div>
         <div className="relative w-full shrink-0 sm:w-64">
           <Search className="pointer-events-none absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
@@ -670,7 +674,7 @@ export default function LivePage() {
                 const isOpen = expandedId === `hot:${h.eventId}`
                 const ls = hotToLiveScore(h)
                 return (
-                  <Card key={h.eventId} className="border-orange-500/40 bg-gradient-to-br from-orange-500/[0.06] via-card to-card">
+                  <Card key={h.eventId} className="border-live-solid/45 bg-card">
                     <CardContent className="p-3.5 space-y-2.5">
                       <div className="flex items-center justify-between gap-2">
                         <div className="flex min-w-0 items-center gap-1.5 text-[11px] font-medium text-muted-foreground">
@@ -871,22 +875,27 @@ export default function LivePage() {
           </Card>
         ) : (
           <div className="space-y-3.5">
-            {grouped.map(({ label: groupLabel, items, groupHasPick }) => (
-              <Card key={groupLabel} className={cn('overflow-hidden', groupHasPick && 'border-primary/35')}>
+            {grouped.map(({ label: groupLabel, items, groupHasPick }) => {
+              const first = items[0]
+              const compTheme = getCompetitionHeaderTheme(first.sport, first.country, first.league)
+              return (
+              <Card key={groupLabel} className={cn('overflow-hidden rounded-lg', groupHasPick && 'border-ev-solid/50')}>
                 <div className={cn(
-                  'flex items-center justify-between border-b px-3 py-2 text-xs font-bold',
-                  groupHasPick ? 'bg-primary/[0.08]' : 'bg-muted/45',
+                  'flex items-center justify-between border-b border-border/60 px-3 py-2 text-xs font-bold',
+                  compTheme.headerBg,
+                  compTheme.text,
                 )}>
                   <div className="flex min-w-0 items-center gap-2">
-                    <SportIcon sport={items[0].sport} colored className="h-4 w-4 shrink-0" />
-                    <span className="truncate uppercase tracking-wide">{groupLabel}</span>
+                    <span className={cn('h-4 w-1 shrink-0 rounded-full', compTheme.accentBar)} aria-hidden="true" />
+                    <SportIcon sport={first.sport} className="h-4 w-4 shrink-0 opacity-95" />
+                    <span className="font-display truncate text-xs font-bold tracking-tight sm:text-[13px]">{groupLabel}</span>
                     {groupHasPick && (
-                      <Badge variant="outline" className="hidden h-4 shrink-0 border-primary/40 bg-primary/10 px-1.5 text-[9px] font-bold text-primary sm:inline-flex">
+                      <span className="hidden shrink-0 rounded border border-white/25 bg-black/20 px-1.5 py-0 font-mono text-[9px] font-bold sm:inline-flex">
                         PicklyPro Tracked
-                      </Badge>
+                      </span>
                     )}
                   </div>
-                  <span className="text-[11px] tabular-nums text-muted-foreground">{items.length}</span>
+                  <span className={cn('rounded px-1.5 py-0 font-mono text-[10px] font-semibold tabular-nums', compTheme.badgeBg)}>{items.length}</span>
                 </div>
 
                 <div className="divide-y divide-border/50">
@@ -1006,7 +1015,8 @@ export default function LivePage() {
                   })}
                 </div>
               </Card>
-            ))}
+              )
+            })}
           </div>
         )}
       </section>

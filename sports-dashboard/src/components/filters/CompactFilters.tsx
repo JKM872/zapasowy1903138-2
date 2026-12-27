@@ -33,7 +33,7 @@ const QUICK_CHIPS = [
     id: 'ai-picks',
     label: 'Model picks',
     icon: Sparkles,
-    activeColor: 'bg-amber-500/15 text-amber-700 dark:text-amber-400 border-amber-300/50',
+    activeColor: 'bg-gold-tint text-on-gold-tint border-gold-solid font-bold',
     filter: { geminiRecommendation: 'HIGH' as const, hasPredictions: true },
     clear: { geminiRecommendation: 'all' as const, hasPredictions: false },
     check: (f: ReturnType<typeof useFilterStore.getState>) =>
@@ -43,7 +43,7 @@ const QUICK_CHIPS = [
     id: 'value-bets',
     label: 'Value',
     icon: Zap,
-    activeColor: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border-emerald-300/50',
+    activeColor: 'bg-ev-tint text-on-ev-tint border-ev-solid font-bold',
     filter: { hasPredictions: true },
     clear: { hasPredictions: false },
     check: (f: ReturnType<typeof useFilterStore.getState>) =>
@@ -53,7 +53,7 @@ const QUICK_CHIPS = [
     id: 'high-conf',
     label: 'High confidence',
     icon: Target,
-    activeColor: 'bg-blue-500/15 text-blue-700 dark:text-blue-400 border-blue-300/50',
+    activeColor: 'bg-cobalt-tint text-on-cobalt-tint border-cobalt-solid font-bold',
     filter: { minConfidence: 70, hasPredictions: true },
     clear: { minConfidence: 0, hasPredictions: false },
     check: (f: ReturnType<typeof useFilterStore.getState>) =>
@@ -187,9 +187,9 @@ export function CompactFilters({ matchCount }: { matchCount?: number }) {
       <div className="flex min-w-0 flex-1 items-center gap-1.5 overflow-x-auto scrollbar-none">
         <Link
           href="/live"
-          className="inline-flex h-7 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-red-500/40 bg-red-500/15 px-2.5 text-xs font-semibold text-red-600 transition-colors hover:bg-red-500/25 dark:text-red-400"
+          className="inline-flex h-7 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md border border-live-solid bg-live-solid px-2.5 text-xs font-bold text-white transition-colors hover:bg-red-700"
         >
-          <span className="h-1.5 w-1.5 shrink-0 animate-pulse rounded-full bg-red-500" />
+          <span className="h-1.5 w-1.5 shrink-0 animate-pulse rounded-full bg-white" />
           Live
         </Link>
         {QUICK_CHIPS.map((chip) => {

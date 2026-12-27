@@ -87,8 +87,8 @@ export function PicklyLogo({ showTagline = false, compactMobile = false, classNa
     <span className={cn('inline-flex items-center gap-2 whitespace-nowrap font-bold', className)}>
       <PicklyMark className="h-7 w-7" />
       <span className="flex flex-col leading-none">
-        <span className="text-[17px] font-extrabold tracking-tight text-foreground">
-          Pickly<span className="text-primary">Pro</span>
+        <span className="font-display text-[17px] font-extrabold tracking-tight text-foreground">
+          Pickly<span className="text-emerald-500 dark:text-sky-400">Pro</span>
         </span>
         {showTagline && (
           <span

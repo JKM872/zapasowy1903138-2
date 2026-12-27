@@ -63,15 +63,15 @@ export function SportSidebar({
         type="button"
         onClick={() => selectSport('all')}
         className={cn(
-          'flex w-full items-center gap-2 whitespace-nowrap rounded-md px-2 py-2 text-left transition-colors',
+          'flex w-full items-center gap-2 whitespace-nowrap rounded-md border px-2 py-1.5 text-left transition-colors',
           activeSport === 'all'
-            ? 'bg-primary text-primary-foreground font-semibold'
-            : 'text-foreground/80 hover:bg-panel-hover',
+            ? 'border-ev-solid bg-ev-tint font-bold text-on-ev-tint'
+            : 'border-transparent text-foreground/85 hover:bg-panel-hover',
         )}
       >
-        <SportIcon sport="unknown" className="h-[18px] w-[18px] shrink-0" />
-        <span className="min-w-0 flex-1 whitespace-nowrap">All</span>
-        <span className="shrink-0 text-xs tabular-nums opacity-70">{total}</span>
+        <span className={cn('h-2 w-2 shrink-0 rounded-full', activeSport === 'all' ? 'bg-ev-solid' : 'bg-cobalt-solid')} />
+        <span className="min-w-0 flex-1 whitespace-nowrap">All Sports</span>
+        <span className="shrink-0 font-mono text-xs tabular-nums opacity-80">{total}</span>
       </button>
 
       {sports.map(({ config, count }) => {
@@ -83,18 +83,19 @@ export function SportSidebar({
               onClick={() => selectSport(config.id as Sport)}
               aria-expanded={isActive}
               className={cn(
-                'flex w-full items-center gap-2 whitespace-nowrap rounded-md px-2 py-2 text-left transition-colors',
+                'flex w-full items-center gap-2 whitespace-nowrap rounded-md border px-2 py-1.5 text-left transition-colors',
                 isActive
-                  ? 'bg-primary text-primary-foreground font-semibold'
-                  : 'text-foreground/80 hover:bg-panel-hover',
+                  ? 'border-primary bg-primary font-bold text-primary-foreground'
+                  : 'border-transparent text-foreground/85 hover:bg-panel-hover',
               )}
             >
+              <span className={cn('h-2 w-2 shrink-0 rounded-full', isActive ? 'bg-white' : config.dotBg)} />
               <SportIcon
                 sport={config.id}
-                className={cn('h-[18px] w-[18px] shrink-0', !isActive && config.color)}
+                className={cn('h-4 w-4 shrink-0', !isActive && config.color)}
               />
               <span className="min-w-0 flex-1 truncate whitespace-nowrap">{config.name}</span>
-              <span className="shrink-0 text-xs tabular-nums opacity-70">{count}</span>
+              <span className="shrink-0 font-mono text-xs tabular-nums opacity-80">{count}</span>
               {isActive && leagues.length > 0 && <ChevronDown className="h-3.5 w-3.5 shrink-0" />}
             </button>
 
