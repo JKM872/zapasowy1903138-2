@@ -79,6 +79,7 @@ _EXEMPT_PREFIXES = (
     '/api/stripe/webhook',
     '/api/dates',
     '/api/sports',
+    '/api/data-hub',
     '/api/promo',
     '/mcp/vip',
     '/.well-known/oauth-',

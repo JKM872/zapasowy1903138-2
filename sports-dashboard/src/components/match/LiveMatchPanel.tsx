@@ -83,6 +83,21 @@ function eventLabel(type: LiveMatchEvent['type']): string {
   }
 }
 
+function formatSourceLabel(src: string): string {
+  switch (String(src || '').toLowerCase()) {
+    case 'livesport':
+      return 'Livesport'
+    case 'espn':
+      return 'ESPN'
+    case 'nhl':
+      return 'NHL Official'
+    case 'mlb':
+      return 'MLB Official'
+    default:
+      return src
+  }
+}
+
 function pickStatusMeta(status?: LiveScore['pickStatus']) {
   switch (status) {
     case 'winning':
@@ -504,6 +519,10 @@ export function LiveMatchPanel({
   const awayLogo = match.awayLogo ?? liveScore?.awayLogo ?? null
   const homeMedia = match.homeMedia ?? liveScore?.homeMedia ?? null
   const awayMedia = match.awayMedia ?? liveScore?.awayMedia ?? null
+  const sourcesList = Array.from(
+    new Set([...(data.dataSources ?? []), ...(liveScore?.dataSources ?? [])].filter(Boolean)),
+  )
+  const comebackAlert = rawAnalysis?.comebackAlert ?? null
 
   const isTeamSport = TEAM_LINEUP_SPORTS.has(String(match.sport || '').toLowerCase())
   const subTabs: Array<{ key: string; label: string; Icon: typeof BarChart3 }> = [
@@ -532,7 +551,15 @@ export function LiveMatchPanel({
             {isLive ? <Radio className="h-3 w-3 animate-pulse" /> : <Activity className="h-3 w-3" />}
             {isLive ? `LIVE · ${data.minute || '—'}${data.minute && /^\d+$/.test(data.minute) ? "'" : ''}` : 'FULL TIME'}
           </Badge>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
+            {sourcesList.length > 0 && (
+              <span
+                className="inline-flex items-center gap-1 rounded-full border border-border/80 bg-muted/60 px-2 py-0.5 text-[10px] font-semibold text-muted-foreground"
+                title="Verified data sources"
+              >
+                {sourcesList.map(formatSourceLabel).join(' · ')}
+              </span>
+            )}
             {isLive && (
               <span className="hidden text-[11px] font-medium text-muted-foreground sm:inline">Live · 20s sync</span>
             )}
@@ -742,6 +769,37 @@ export function LiveMatchPanel({
             </div>
           )}
 
+          {/* Comeback / Live Value Alert */}
+          {comebackAlert && (
+            <div className={cn(
+              'flex flex-wrap items-center justify-between gap-2 rounded-xl border px-3.5 py-2.5 text-xs',
+              comebackAlert.rating === 'HIGH'
+                ? 'border-orange-500/55 bg-orange-500/15 text-orange-950 dark:text-orange-100'
+                : 'border-amber-500/45 bg-amber-500/10 text-amber-950 dark:text-amber-100',
+            )}>
+              <div className="flex min-w-0 items-center gap-2">
+                <Flame className={cn('h-4 w-4 shrink-0', comebackAlert.rating === 'HIGH' ? 'text-orange-600 dark:text-orange-400' : 'text-amber-600 dark:text-amber-400')} />
+                <div className="min-w-0">
+                  <p className="font-extrabold">
+                    Comeback Value Alert · {comebackAlert.side === 'home' ? match.homeTeam : match.awayTeam}
+                  </p>
+                  <p className="text-[11px] opacity-85">{comebackAlert.reason}</p>
+                </div>
+              </div>
+              <div className="flex shrink-0 items-center gap-2 font-mono text-[11px] font-bold tabular-nums">
+                <Badge className={cn('text-[10px] font-extrabold', comebackAlert.rating === 'HIGH' ? 'bg-orange-600 text-white' : 'bg-amber-500 text-black')}>
+                  {comebackAlert.rating}
+                </Badge>
+                <span>Fair {comebackAlert.liveProb.toFixed(0)}%</span>
+                {Number.isFinite(comebackAlert.fairOdds) && comebackAlert.fairOdds > 1 && (
+                  <span className="rounded bg-background/80 px-1.5 py-0.5 text-foreground">
+                    @{fmtOdds(comebackAlert.fairOdds)}
+                  </span>
+                )}
+              </div>
+            </div>
+          )}
+
           {/* Dynamic Live Win Probability bar */}
           <div className="space-y-2.5 rounded-xl border bg-background/85 p-3.5">
             <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
@@ -934,7 +992,17 @@ export function LiveMatchPanel({
               />
             </div>
             <p className="text-[11px] text-muted-foreground">
-              Source: {lineups.source === 'espn' ? 'ESPN Live Rosters' : lineups.source === 'snapshot' ? 'Pre-match Snapshot' : 'Livesport'}
+              Source: {
+                lineups.source === 'espn'
+                  ? 'ESPN Live Rosters'
+                  : lineups.source === 'nhl'
+                    ? 'NHL Official Boxscore'
+                    : lineups.source === 'mlb'
+                      ? 'MLB Official Lineups'
+                      : lineups.source === 'snapshot'
+                        ? 'Pre-match Snapshot'
+                        : 'Livesport'
+              }
               {lineups.confirmed ? ' · confirmed lineups' : ''}
             </p>
           </div>

@@ -193,6 +193,7 @@ def analyze_live_match(
             'delta': {k: round(live_out[k] - pre_out[k], 1) for k in ('home', 'draw', 'away')},
             'pressureIndex': pressure_index,
             'signals': signals[:4],
+            'comebackAlert': None,
         }
 
     if st not in ('live', 'halftime') or home_score is None or away_score is None:
@@ -202,6 +203,7 @@ def analyze_live_match(
             'delta': {'home': 0.0, 'draw': 0.0, 'away': 0.0},
             'pressureIndex': pressure_index,
             'signals': signals[:4],
+            'comebackAlert': None,
         }
 
     cur_min = _parse_minute(minute, sp, st)
@@ -266,11 +268,62 @@ def analyze_live_match(
         p_home = _clamp(1.0 / (1.0 + math.exp(-log_odds)), 0.02, 0.98)
         live_out = _round_triple(p_home, 0.0, 1.0 - p_home)
 
-    # Extra signal when pre-match favorite is pushing while level or behind
+    # Extra signal & explicit Comeback / Live Value Alert when a favorite or
+    # clearly dominant side is level or behind.
+    comeback_alert: Optional[Dict[str, Any]] = None
+    xg_edge_home = (xg_h - xg_a) if (xg_h is not None and xg_a is not None) else None
+    sot_edge_home = (sot_h - sot_a) if (sot_h is not None and sot_a is not None) else None
+
     if pre_raw['home'] >= 55.0 and diff <= 0 and pressure_index >= 25:
         signals.append('Pre-match favorite pushing hard while level/behind')
     elif pre_raw['away'] >= 55.0 and diff >= 0 and pressure_index <= -25:
         signals.append('Pre-match favorite pushing hard while level/behind')
+
+    def _build_comeback(side: str) -> Optional[Dict[str, Any]]:
+        is_home = side == 'home'
+        is_trailing = (diff < 0) if is_home else (diff > 0)
+        is_level = diff == 0
+        if not (is_trailing or is_level):
+            return None
+        pre_side = pre_raw[side]
+        side_pressure = pressure_index if is_home else -pressure_index
+        has_red_adv = (red_a > red_h) if is_home else (red_h > red_a)
+        side_xg_edge = xg_edge_home if (is_home and xg_edge_home is not None) else (
+            -xg_edge_home if (not is_home and xg_edge_home is not None) else None
+        )
+        side_sot_edge = sot_edge_home if (is_home and sot_edge_home is not None) else (
+            -sot_edge_home if (not is_home and sot_edge_home is not None) else None
+        )
+
+        fav_push = pre_side >= 55.0 and (side_pressure >= 22 or has_red_adv or (side_xg_edge is not None and side_xg_edge >= 0.55))
+        dom_push = side_pressure >= 38 and (side_sot_edge is not None and side_sot_edge >= 3)
+        if not (fav_push or dom_push):
+            return None
+
+        rating = 'HIGH' if (
+            is_trailing and (pre_side >= 60.0 or side_pressure >= 38 or has_red_adv)
+        ) else 'MEDIUM'
+        state_lbl = 'Trailing' if is_trailing else 'Level'
+        if fav_push and has_red_adv:
+            reason = f'{state_lbl} favorite with man advantage'
+        elif fav_push and side_xg_edge is not None and side_xg_edge >= 0.55:
+            reason = f'{state_lbl} favorite dominating xG (+{side_xg_edge:.2f})'
+        elif fav_push:
+            reason = f'{state_lbl} favorite dominating play (pressure {side_pressure:+d})'
+        else:
+            reason = f'{state_lbl} side dominating shots on target (+{int(side_sot_edge or 0)})'
+
+        live_prob = live_out[side]
+        return {
+            'side': side,
+            'rating': rating,
+            'reason': reason,
+            'preProb': round(pre_side, 1),
+            'liveProb': live_prob,
+            'fairOdds': round(100.0 / max(5.0, live_prob), 2),
+        }
+
+    comeback_alert = _build_comeback('home') or _build_comeback('away')
 
     return {
         'preProbs': pre_out,
@@ -278,6 +331,7 @@ def analyze_live_match(
         'delta': {k: round(live_out[k] - pre_out[k], 1) for k in ('home', 'draw', 'away')},
         'pressureIndex': pressure_index,
         'signals': signals[:4],
+        'comebackAlert': comeback_alert,
     }
 
 

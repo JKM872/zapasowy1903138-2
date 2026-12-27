@@ -107,6 +107,8 @@ export interface LiveScore {
   recommendation?: GeminiRecommendation | null
   homeForm?: string[]
   awayForm?: string[]
+  dataSources?: string[]
+  sourceIds?: Record<string, string>
 }
 
 export interface LiveStatRow {
@@ -179,12 +181,46 @@ export interface LiveProbTriple {
   away: number
 }
 
+export interface LiveComebackAlert {
+  side: 'home' | 'away'
+  rating: 'HIGH' | 'MEDIUM'
+  reason: string
+  preProb: number
+  liveProb: number
+  fairOdds: number
+}
+
+export interface DataHubAdapterStatus {
+  name: string
+  status: 'ok' | 'degraded' | 'idle' | string
+  lastSuccessAt: string | null
+  lastError: string | null
+  lastCount: number
+  latencyMs: number | null
+}
+
+export interface DataHubStatus {
+  failoverReady: boolean
+  activeSources: string[]
+  adapters: DataHubAdapterStatus[]
+  archive: {
+    days: number
+    matches: number
+    withStats: number
+    withLineups: number
+    canonicalEntities: number
+    latestDate: string | null
+  }
+  updatedAt: string
+}
+
 export interface LiveMatchAnalysis {
   preProbs: LiveProbTriple
   liveProbs: LiveProbTriple
   delta: LiveProbTriple
   pressureIndex: number
   signals: string[]
+  comebackAlert?: LiveComebackAlert | null
 }
 
 export interface LiveMatchDetail {
@@ -209,6 +245,8 @@ export interface LiveMatchDetail {
   yellowCardsAway: number
   analysis: LiveMatchAnalysis
   source: string
+  dataSources?: string[]
+  sourceIds?: Record<string, string>
   updatedAt: string
 }
 
@@ -249,6 +287,9 @@ export interface LiveHotMatch {
   recommendation?: GeminiRecommendation | null
   homeForm?: string[]
   awayForm?: string[]
+  comebackAlert?: LiveComebackAlert | null
+  dataSources?: string[]
+  sourceIds?: Record<string, string>
 }
 
 export interface LiveHotResponse {

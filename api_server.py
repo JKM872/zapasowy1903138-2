@@ -2673,6 +2673,12 @@ def _fetch_livesport_live_scores_cached(sport: str) -> tuple[list, bool]:
         logger.warning('Livesport live scores failed (%s): %s', key, e)
         scores = []
 
+    try:
+        from multi_source_hub import enrich_live_scores_with_secondary_sources
+        scores = enrich_live_scores_with_secondary_sources(scores, key)
+    except Exception as e:
+        logger.warning('Multi-source live enrichment skipped (%s): %s', key, e)
+
     _live_scores_cache_map[key] = {'data': scores, 'ts': now}
     return scores, False
 
@@ -2919,10 +2925,19 @@ def get_live_scores():
     scores, was_cached = _fetch_livesport_live_scores_cached(sport)
     if scores:
         enriched = _enrich_live_rows(scores, is_subscriber)
+        sources_used: list = []
+        for row in enriched:
+            for s in (row.get('dataSources') or []):
+                if s and s not in sources_used:
+                    sources_used.append(s)
+        if not sources_used:
+            sources_used = ['livesport']
         return jsonify({
             'scores': enriched,
             'cached': was_cached,
-            'source': 'livesport',
+            'source': 'multi' if len(sources_used) >= 2 else sources_used[0],
+            'sources': sources_used,
+            'failoverActive': ('livesport' not in sources_used and len(enriched) > 0),
             'sport': sport,
             'isSubscriber': is_subscriber,
             'count': len(enriched),
@@ -3113,10 +3128,26 @@ def get_live_match():
 
     home_score = _opt_int(request.args.get('home_score'))
     away_score = _opt_int(request.args.get('away_score'))
+    home_arg = (request.args.get('home') or '').strip()
+    away_arg = (request.args.get('away') or '').strip()
+    date_arg = (request.args.get('date') or '').strip() or None
 
-    if home_score is None or away_score is None or not status:
+    hit = None
+    is_secondary_id = event_id.startswith(('nhl:', 'mlb:', 'espn:'))
+    if home_score is None or away_score is None or not status or is_secondary_id:
         live_rows, _ = _fetch_livesport_live_scores_cached(sport)
         hit = next((r for r in live_rows if r.get('eventId') == event_id or r.get('id') == event_id), None)
+        if not hit and home_arg and away_arg:
+            h_n = _normalize_team_name(home_arg)
+            a_n = _normalize_team_name(away_arg)
+            hit = next(
+                (
+                    r for r in live_rows
+                    if _normalize_team_name(r.get('homeTeam') or '') == h_n
+                    and _normalize_team_name(r.get('awayTeam') or '') == a_n
+                ),
+                None,
+            )
         if hit:
             if home_score is None:
                 home_score = hit.get('homeScore')
@@ -3126,18 +3157,73 @@ def get_live_match():
                 status = hit.get('status')
             if not minute:
                 minute = hit.get('minute') or hit.get('time') or ''
+            if not home_arg:
+                home_arg = str(hit.get('homeTeam') or '').strip()
+            if not away_arg:
+                away_arg = str(hit.get('awayTeam') or '').strip()
+
+    source_ids: dict = dict((hit.get('sourceIds') if isinstance(hit, dict) else None) or {})
+    row_sources: list = list((hit.get('dataSources') if isinstance(hit, dict) else None) or [])
+    if event_id.startswith('nhl:'):
+        source_ids['nhl'] = event_id[4:]
+    elif event_id.startswith('mlb:'):
+        source_ids['mlb'] = event_id[4:]
+    elif event_id.startswith('espn:'):
+        source_ids['espn'] = event_id[5:]
+    for qp, pkey in (('nhl_id', 'nhl'), ('espn_id', 'espn'), ('mlb_id', 'mlb')):
+        qv = (request.args.get(qp) or '').strip()
+        if qv:
+            source_ids[pkey] = qv
 
     status = status or 'live'
     minute = minute or ''
-    detail = _fetch_live_match_detail_cached(event_id, sport=sport)
-
-    home_arg = (request.args.get('home') or '').strip()
-    away_arg = (request.args.get('away') or '').strip()
-    date_arg = (request.args.get('date') or '').strip() or None
+    if is_secondary_id and 'livesport' not in source_ids:
+        detail = {
+            'eventId': event_id,
+            'stats': [],
+            'events': [],
+            'substitutions': [],
+            'timeline': [],
+            'periodScores': [],
+            'playByPlay': [],
+            'lineups': {
+                'homeFormation': '', 'awayFormation': '',
+                'homeStarters': [], 'awayStarters': [],
+                'homeBench': [], 'awayBench': [],
+            },
+            'commentary': [],
+            'redCardsHome': 0,
+            'redCardsAway': 0,
+            'yellowCardsHome': 0,
+            'yellowCardsAway': 0,
+            'goalsHome': 0,
+            'goalsAway': 0,
+            'dataSources': [],
+        }
+    else:
+        detail = _fetch_live_match_detail_cached(
+            source_ids.get('livesport') or event_id,
+            sport=sport,
+        )
 
     raw_lineups = detail.get('lineups') if isinstance(detail.get('lineups'), dict) else {}
     lineups = dict(raw_lineups)
     has_starters = bool(lineups.get('homeStarters') or lineups.get('awayStarters'))
+    if any(source_ids.get(p) for p in ('nhl', 'mlb', 'espn')):
+        try:
+            from multi_source_hub import fetch_and_fuse_secondary_details
+            fused = fetch_and_fuse_secondary_details(
+                {**detail, 'lineups': lineups},
+                sport=sport,
+                source_ids=source_ids,
+                home=home_arg,
+                away=away_arg,
+            )
+            detail = fused
+            lineups = dict(fused.get('lineups') or {})
+            has_starters = bool(lineups.get('homeStarters') or lineups.get('awayStarters'))
+        except Exception as e:
+            logger.debug('Multi-source detail fusion skipped (%s): %s', event_id, e)
     if not has_starters and home_arg and away_arg:
         try:
             from livesport_feed_client import fetch_espn_live_lineups
@@ -3203,6 +3289,15 @@ def get_live_match():
     )
     prob_history = _record_live_prob_point(event_id, minute, home_score, away_score, analysis.get('liveProbs') or {})
 
+    data_sources: list = []
+    for s in (row_sources + list(detail.get('dataSources') or [])):
+        if s and s not in data_sources:
+            data_sources.append(s)
+    if lineups.get('source') == 'espn' and 'espn' not in data_sources:
+        data_sources.append('espn')
+    if not data_sources:
+        data_sources = ['livesport']
+
     return jsonify({
         'eventId': event_id,
         'sport': sport,
@@ -3224,7 +3319,9 @@ def get_live_match():
         'yellowCardsHome': detail.get('yellowCardsHome', 0),
         'yellowCardsAway': detail.get('yellowCardsAway', 0),
         'analysis': analysis,
-        'source': 'livesport',
+        'source': 'multi' if len(data_sources) >= 2 else data_sources[0],
+        'dataSources': data_sources,
+        'sourceIds': source_ids,
         'updatedAt': datetime.now().isoformat(),
     })
 
@@ -3267,11 +3364,25 @@ def get_live_hot():
         diff = abs(int(row.get('homeScore') or 0) - int(row.get('awayScore') or 0))
         return (has_pre, diff)
 
+    def _fetch_hot_detail(row: dict) -> dict:
+        eid = str(row.get('eventId') or row.get('id') or '')
+        sp = str(row.get('sport') or 'football')
+        sids = dict(row.get('sourceIds') or {})
+        is_sec = eid.startswith(('nhl:', 'mlb:', 'espn:'))
+        base = {'eventId': eid, 'stats': [], 'events': [], 'timeline': [], 'periodScores': [], 'lineups': {}} if (is_sec and 'livesport' not in sids) else _fetch_live_match_detail_cached(sids.get('livesport') or eid, sp)
+        if any(sids.get(p) for p in ('nhl', 'mlb', 'espn')):
+            try:
+                from multi_source_hub import fetch_and_fuse_secondary_details
+                return fetch_and_fuse_secondary_details(base, sport=sp, source_ids=sids, home=row.get('homeTeam') or '', away=row.get('awayTeam') or '')
+            except Exception:
+                return base
+        return base
+
     candidates = sorted(ongoing, key=_cand_rank)[:12]
     details_by_id: dict = {}
     with ThreadPoolExecutor(max_workers=min(6, len(candidates))) as pool:
         futs = {
-            pool.submit(_fetch_live_match_detail_cached, c.get('eventId') or c.get('id'), c.get('sport') or 'football'): c
+            pool.submit(_fetch_hot_detail, c): c
             for c in candidates
             if (c.get('eventId') or c.get('id'))
         }
@@ -3321,6 +3432,9 @@ def get_live_hot():
             hot += 12 * min(3, len(signals))
         if abs(pressure) >= 25:
             hot += 15
+        comeback = analysis.get('comebackAlert')
+        if isinstance(comeback, dict):
+            hot += 35 if comeback.get('rating') == 'HIGH' else 25
         close_cap = 8 if sp == 'basketball' else 1
         if abs(diff) <= close_cap:
             hot += 10
@@ -3343,6 +3457,9 @@ def get_live_hot():
             'redCardsHome': rc_h,
             'redCardsAway': rc_a,
             'hasStats': bool(det.get('stats')),
+            'comebackAlert': comeback,
+            'dataSources': list(c.get('dataSources') or ['livesport']),
+            'sourceIds': dict(c.get('sourceIds') or {}),
             'analysis': analysis,
         })
 
@@ -3365,6 +3482,13 @@ def get_live_hot():
     out_payload['matches'] = _enrich_live_rows(payload['matches'], is_subscriber)
     out_payload['isSubscriber'] = is_subscriber
     return jsonify(out_payload)
+
+
+@app.route('/api/data-hub/status', methods=['GET'])
+def get_data_hub_status():
+    """Public read-only Multi-Source Data Hub health & archive telemetry."""
+    from multi_source_hub import get_hub_status
+    return jsonify(get_hub_status(RESULTS_DIR))
 
 
 # Serve sample data for development

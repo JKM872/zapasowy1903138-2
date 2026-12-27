@@ -121,6 +121,16 @@ export function useLiveHotMatches(sport: string = 'all', enabled = true) {
   })
 }
 
+export function useDataHubStatus(enabled = true) {
+  return useQuery({
+    queryKey: ['data-hub-status'],
+    queryFn: () => api.getDataHubStatus(),
+    enabled,
+    staleTime: 60_000,
+    retry: 0,
+  })
+}
+
 export function useLiveMatchDetail(
   params: {
     eventId?: string | null

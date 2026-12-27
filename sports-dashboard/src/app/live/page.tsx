@@ -7,7 +7,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import {
-  BarChart3, Bell, BellOff, BellRing, CheckCircle2, ChevronUp, Crown,
+  BarChart3, Bell, BellOff, BellRing, CheckCircle2, ChevronUp, Crown, Database,
   ExternalLink, Flame, Loader2, Lock, MinusCircle, Radio, Search, Target,
   Volume2, VolumeX, X, XCircle,
 } from 'lucide-react'
@@ -30,7 +30,7 @@ import {
   sendBrowserNotification,
 } from '@/lib/liveAlerts'
 import { matchHref } from '@/lib/api'
-import { useLiveHotMatches, useLiveScores } from '@/hooks/useMatches'
+import { useDataHubStatus, useLiveHotMatches, useLiveScores } from '@/hooks/useMatches'
 import { useLiveWatchStore } from '@/store/liveWatchStore'
 import { useMatchViewStore } from '@/store/matchViewStore'
 import { useOddsFormat } from '@/store/oddsFormatStore'
@@ -104,6 +104,21 @@ function liveToMatch(ls: LiveScore): Match {
   }
 }
 
+function formatSourceBadge(src: string): string {
+  switch (String(src || '').toLowerCase()) {
+    case 'livesport':
+      return 'Livesport'
+    case 'espn':
+      return 'ESPN'
+    case 'nhl':
+      return 'NHL Official'
+    case 'mlb':
+      return 'MLB Official'
+    default:
+      return src
+  }
+}
+
 function hotToLiveScore(h: LiveHotMatch): LiveScore {
   return {
     id: h.eventId,
@@ -140,6 +155,8 @@ function hotToLiveScore(h: LiveHotMatch): LiveScore {
     recommendation: h.recommendation,
     homeForm: h.homeForm,
     awayForm: h.awayForm,
+    dataSources: h.dataSources,
+    sourceIds: h.sourceIds,
   }
 }
 
@@ -281,6 +298,7 @@ export default function LivePage() {
 
   const { data: scores = [], isLoading } = useLiveScores(sport)
   const { data: hotData, isLoading: hotLoading } = useLiveHotMatches(sport, true)
+  const { data: hubStatus } = useDataHubStatus(true)
 
   const watchedIds = useLiveWatchStore((s) => s.watchedIds)
   const soundEnabled = useLiveWatchStore((s) => s.soundEnabled)
@@ -491,6 +509,45 @@ export default function LivePage() {
         </div>
       </div>
 
+      {/* Multi-Source Data Hub status strip */}
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border/70 bg-muted/35 px-3 py-2 text-[11px]">
+        <div className="flex flex-wrap items-center gap-1.5">
+          <span className="inline-flex items-center gap-1 font-bold text-foreground">
+            <Database className="h-3.5 w-3.5 text-primary" />
+            Data Hub:
+          </span>
+          {['livesport', 'espn', 'nhl', 'mlb'].map((src) => {
+            const adapter = hubStatus?.adapters?.find((a) => a.name === src)
+            const isOk = adapter?.status === 'ok'
+            const isDeg = adapter?.status === 'degraded'
+            return (
+              <span
+                key={src}
+                className={cn(
+                  'inline-flex items-center gap-1 rounded-full border px-2 py-0.5 font-semibold',
+                  isOk
+                    ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300'
+                    : isDeg
+                      ? 'border-amber-500/40 bg-amber-500/10 text-amber-700 dark:text-amber-300'
+                      : 'border-border bg-background/70 text-muted-foreground',
+                )}
+              >
+                <span className={cn('h-1.5 w-1.5 rounded-full', isOk ? 'bg-emerald-500' : isDeg ? 'bg-amber-500' : 'bg-muted-foreground/50')} />
+                {formatSourceBadge(src)}
+              </span>
+            )
+          })}
+        </div>
+        <div className="flex flex-wrap items-center gap-2 text-muted-foreground">
+          <span className="font-semibold text-emerald-700 dark:text-emerald-300">Auto-Failover Ready</span>
+          {(hubStatus?.archive?.matches ?? 0) > 0 && (
+            <span className="rounded bg-background/80 px-1.5 py-0.5 font-mono font-semibold tabular-nums text-foreground">
+              {hubStatus?.archive?.matches} archived
+            </span>
+          )}
+        </div>
+      </div>
+
       {/* Sport pills (single-row scroll, never splits) & search */}
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
         <div className="flex min-w-0 flex-1 flex-nowrap items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none sm:pb-0">
@@ -661,6 +718,33 @@ export default function LivePage() {
                       </div>
 
                       <PicklyPredictionStrip ls={ls} />
+
+                      {h.comebackAlert && (
+                        <div className={cn(
+                          'flex flex-wrap items-center justify-between gap-1.5 rounded-lg border px-2.5 py-1.5 text-[11px]',
+                          h.comebackAlert.rating === 'HIGH'
+                            ? 'border-orange-500/50 bg-orange-500/15 text-orange-950 dark:text-orange-100'
+                            : 'border-amber-500/45 bg-amber-500/10 text-amber-950 dark:text-amber-100',
+                        )}>
+                          <span className="font-extrabold">
+                            🔥 Comeback · {h.comebackAlert.side === 'home' ? h.homeTeam : h.awayTeam}
+                          </span>
+                          <span className="font-mono font-bold tabular-nums">
+                            {h.comebackAlert.rating} · Fair {h.comebackAlert.liveProb.toFixed(0)}%
+                          </span>
+                          <span className="w-full text-[10px] opacity-85">{h.comebackAlert.reason}</span>
+                        </div>
+                      )}
+
+                      {(h.dataSources?.length ?? 0) > 0 && (
+                        <div className="flex flex-wrap items-center gap-1">
+                          {h.dataSources?.map((src) => (
+                            <span key={src} className="rounded border border-border/70 bg-background/70 px-1.5 py-0 text-[9px] font-semibold text-muted-foreground">
+                              {formatSourceBadge(src)}
+                            </span>
+                          ))}
+                        </div>
+                      )}
 
                       {/* Live prob quick bar */}
                       <div className="flex h-2 w-full overflow-hidden rounded-full bg-muted">
@@ -863,6 +947,14 @@ export default function LivePage() {
 
                           {/* Clear, inviting action bar */}
                           <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
+                            {ls.dataSources && (ls.dataSources.length >= 2 || ls.dataSources.some((s) => s !== 'livesport')) && (
+                              <span
+                                className="inline-flex h-6 items-center rounded-md border border-border/80 bg-muted/60 px-2 text-[10px] font-semibold text-muted-foreground"
+                                title="Fused / failover data sources"
+                              >
+                                {ls.dataSources.map(formatSourceBadge).join(' · ')}
+                              </span>
+                            )}
                             <Button
                               type="button"
                               size="sm"

@@ -71,6 +71,7 @@ _ALLOWED_HOSTS = frozenset({
     "r2.thesportsdb.com", "www.thesportsdb.com",
     "upload.wikimedia.org", "thumb.wikimedia.org",
     "static.flashscore.com",
+    "assets.nhle.com",
 })
 _ESPN_HOSTS = frozenset({"a.espncdn.com"})
 
@@ -290,8 +291,10 @@ def media_from_url(url: Any) -> Optional[Dict[str, Any]]:
     host = urllib.parse.urlparse(url).hostname or ""
     source = ("thesportsdb" if "thesportsdb" in host else
               "wikimedia" if "wikimedia" in host else
-              "livesport" if "flashscore" in host else "espn")
-    return {"url": url, "source": source, "license": None, "author": None, "attributionUrl": None}
+              "livesport" if "flashscore" in host else
+              "nhl" if "nhle.com" in host else "espn")
+    attribution = "https://www.nhl.com" if source == "nhl" else None
+    return {"url": url, "source": source, "license": None, "author": None, "attributionUrl": attribution}
 
 
 # ---------------------------------------------------------------------------

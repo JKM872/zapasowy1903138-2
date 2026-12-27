@@ -16,6 +16,7 @@ import type {
   MatchStandingsResponse,
   LiveMatchDetail,
   LiveHotResponse,
+  DataHubStatus,
 } from './types'
 
 /** Get auth token from zustand store (lazy import to avoid circular deps) */
@@ -186,6 +187,10 @@ export async function getLiveMatchDetail(params: {
 export async function getLiveHotMatches(sport: string = 'all'): Promise<LiveHotResponse> {
   const sp = encodeURIComponent(sport || 'all')
   return fetchApi(`/api/live-hot?sport=${sp}`)
+}
+
+export async function getDataHubStatus(): Promise<DataHubStatus> {
+  return fetchApi('/api/data-hub/status', { auth: false })
 }
 
 // ---------------------------------------------------------------------------
