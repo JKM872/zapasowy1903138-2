@@ -20,8 +20,8 @@ import { OddsMoveBadge, TeamNewsBadge } from './PickSignals'
 
 const SOURCE: Record<string, string> = {
   pinnacle: 'Pinnacle',
-  oddssafari: 'OddsSafari',
-  livesport: 'Livesport',
+  oddssafari: 'Market',
+  livesport: 'Market',
 }
 
 function sourceName(s?: string | null) {

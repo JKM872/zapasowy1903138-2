@@ -65,7 +65,7 @@ const VIP_TOOLS = [
   {
     title: 'Lineups, Injuries & Newsroom',
     tag: 'Team News',
-    desc: 'Multi-source injury and lineup absences (RotoWire, ESPN, Transfermarkt, CBS, DailyFaceoff) plus unlocked AI Editorial briefings.',
+    desc: 'Multi-source injury, suspension, and confirmed lineup intelligence plus unlocked AI Editorial briefings.',
   },
   {
     title: 'Verified ROI & CLV Guide',

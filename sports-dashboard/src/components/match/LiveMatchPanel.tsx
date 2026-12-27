@@ -83,21 +83,6 @@ function eventLabel(type: LiveMatchEvent['type']): string {
   }
 }
 
-function formatSourceLabel(src: string): string {
-  switch (String(src || '').toLowerCase()) {
-    case 'livesport':
-      return 'Livesport'
-    case 'espn':
-      return 'ESPN'
-    case 'nhl':
-      return 'NHL Official'
-    case 'mlb':
-      return 'MLB Official'
-    default:
-      return src
-  }
-}
-
 function pickStatusMeta(status?: LiveScore['pickStatus']) {
   switch (status) {
     case 'winning':
@@ -519,9 +504,6 @@ export function LiveMatchPanel({
   const awayLogo = match.awayLogo ?? liveScore?.awayLogo ?? null
   const homeMedia = match.homeMedia ?? liveScore?.homeMedia ?? null
   const awayMedia = match.awayMedia ?? liveScore?.awayMedia ?? null
-  const sourcesList = Array.from(
-    new Set([...(data.dataSources ?? []), ...(liveScore?.dataSources ?? [])].filter(Boolean)),
-  )
   const comebackAlert = rawAnalysis?.comebackAlert ?? null
 
   const isTeamSport = TEAM_LINEUP_SPORTS.has(String(match.sport || '').toLowerCase())
@@ -552,14 +534,6 @@ export function LiveMatchPanel({
             {isLive ? `LIVE · ${data.minute || '—'}${data.minute && /^\d+$/.test(data.minute) ? "'" : ''}` : 'FULL TIME'}
           </Badge>
           <div className="flex flex-wrap items-center gap-2">
-            {sourcesList.length > 0 && (
-              <span
-                className="inline-flex items-center gap-1 rounded-full border border-border/80 bg-muted/60 px-2 py-0.5 text-[10px] font-semibold text-muted-foreground"
-                title="Verified data sources"
-              >
-                {sourcesList.map(formatSourceLabel).join(' · ')}
-              </span>
-            )}
             {isLive && (
               <span className="hidden text-[11px] font-medium text-muted-foreground sm:inline">Live · 20s sync</span>
             )}
@@ -992,18 +966,7 @@ export function LiveMatchPanel({
               />
             </div>
             <p className="text-[11px] text-muted-foreground">
-              Source: {
-                lineups.source === 'espn'
-                  ? 'ESPN Live Rosters'
-                  : lineups.source === 'nhl'
-                    ? 'NHL Official Boxscore'
-                    : lineups.source === 'mlb'
-                      ? 'MLB Official Lineups'
-                      : lineups.source === 'snapshot'
-                        ? 'Pre-match Snapshot'
-                        : 'Livesport'
-              }
-              {lineups.confirmed ? ' · confirmed lineups' : ''}
+              {lineups.confirmed ? 'Confirmed starting lineups · PicklyPro Live Feed' : 'Projected lineups · PicklyPro Live Feed'}
             </p>
           </div>
         ) : (

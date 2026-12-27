@@ -76,7 +76,7 @@ export function LiveHeartbeatBar() {
         </Link>
         <span className="hidden items-center gap-1.5 rounded border border-ev-solid/50 bg-ev-tint/60 px-2 py-0 font-mono text-[10px] font-semibold text-on-ev-tint xl:inline-flex">
           <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-          Livesport · ESPN · NHL · MLB · Failover Active
+          PicklyPro Live Feed · Real-Time Sync
         </span>
         {tz && (
           <span

@@ -56,7 +56,7 @@ function bookmakerLabel(b?: string): string {
     betfair: 'Betfair',
     nordicbet: 'NordicBet',
     '1xbet': '1xBet',
-    livesport: 'LiveSport',
+    livesport: 'Market',
   }
   return map[b.toLowerCase()] ?? b
 }
@@ -832,7 +832,7 @@ export default function TotalsPage() {
                 <span>{day.date}</span>
                 <span className="text-xs font-normal text-muted-foreground">
                   {day.picks.length} value lines
-                  {day.stats && ` · scanned ${day.stats.matchesScanned} matches (${day.stats.withPinnacleLines} Pinnacle + ${day.stats.withLivesportLines} LiveSport)`}
+                  {day.stats && ` · scanned ${day.stats.matchesScanned} matches (${day.stats.withPinnacleLines + day.stats.withLivesportLines} priced lines)`}
                 </span>
               </CardTitle>
             </CardHeader>

@@ -57,7 +57,7 @@ function WidgetFrame({ w, eventId, homeTeam, awayTeam }: { w: Widget; eventId: n
       </div>
       <iframe
         src={`${WIDGET_HOST}/${w.key}?id=${eventId}&widgetTheme=dark`}
-        title={`Sofascore ${w.label.toLowerCase()}: ${homeTeam} vs ${awayTeam}`}
+        title={`${w.label}: ${homeTeam} vs ${awayTeam}`}
         loading="lazy"
         className="block w-full rounded-lg border-0"
         style={{ height: w.height }}
@@ -72,7 +72,7 @@ export function SofascoreWidgets({ eventId, sport, homeTeam, awayTeam, status, d
   if (!eventId) {
     return (
       <p className="text-sm text-muted-foreground text-center py-8">
-        Match Centre widgets appear once this match is matched on Sofascore.
+        Match Centre widgets appear once this match is synced.
       </p>
     )
   }
