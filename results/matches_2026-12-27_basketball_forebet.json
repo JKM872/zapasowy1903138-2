@@ -197549,9 +197549,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 4681,
-        "homeProb": 37,
-        "awayProb": 63,
+        "votes": 8569,
+        "homeProb": 36,
+        "awayProb": 64,
         "url": "https://www.sofascore.com/basketball/match/16822596",
         "orientation": "direct",
         "unavailable": false,
@@ -197571,11 +197571,11 @@
         }
       },
       "ai": {
-        "prediction": null,
-        "confidence": null,
-        "recommendation": null,
-        "reasoning": null,
-        "provider": null
+        "prediction": "The Utah Jazz are favored to secure an away victory due to their superior Elo rating and recent momentum compared to the struggling Sacramento Kings. Despite Sacramento's historical H2H edge, their current form suggests they lack the consistency to overcome Utah's statistical advantage.",
+        "confidence": 68,
+        "recommendation": "MEDIUM",
+        "reasoning": "While the Sacramento Kings hold a 70% win rate in the last 10 head-to-head meetings, their current form is abysmal, having lost 8 of their last 10 games overall. Conversely, the Utah Jazz possess a significantly higher Elo rating of 1378.3 compared to Sacramento’s 1238.8, indicating a clear gap in team quality. The PicklyPro model reinforces this with a 55% probability for an away win and a 10 percentage point gap in expected performance. Bookmaker odds of 1.694 for Utah align with the model's fair odds assessment, suggesting the market correctly identifies the Jazz as the superior side. Given that both teams are missing key personnel, the reliance on the Jazz's higher baseline performance and better recent road form makes them the safer play.",
+        "provider": "gemini:gemini-3.1-flash-lite"
       },
       "aiDecision": null,
       "injuries": {
@@ -201597,9 +201597,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 183,
-        "homeProb": 85,
-        "awayProb": 15,
+        "votes": 555,
+        "homeProb": 83,
+        "awayProb": 17,
         "url": "https://www.sofascore.com/basketball/match/17843061",
         "orientation": "direct",
         "unavailable": false,
@@ -201619,13 +201619,20 @@
         }
       },
       "ai": {
-        "prediction": null,
-        "confidence": null,
-        "recommendation": null,
-        "reasoning": null,
-        "provider": null
+        "prediction": "Leones Quilpue will leverage their dominant 10-game home winning streak to overcome a surging Valdivia side in this playoff matchup. The statistical edge in venue performance outweighs Valdivia's recent overall momentum.",
+        "confidence": 72,
+        "recommendation": "MEDIUM",
+        "reasoning": "Leones Quilpue enters this contest with a perfect 10-0 record in their last ten home games, establishing a formidable fortress that is difficult for any opponent to breach. While Valdivia has been impressive with a 7-3 run in their last ten overall, their away form remains inconsistent at 6-4. The H2H record favors Leones Quilpue at 60%, and the PicklyPro model identifies a significant 14 percentage point gap, suggesting the home side is undervalued at 1.709 odds. The fair odds calculation of 1.75 for the home win indicates that the current market price offers slight value for the home side. Given the high-stakes nature of the LNB Clausura playoffs, the home court advantage is the decisive factor in this closely matched contest.",
+        "provider": "gemini:gemini-3.1-flash-lite"
       },
-      "aiDecision": null,
+      "aiDecision": {
+        "source": "gemini-decision-1",
+        "approveProb": 0.345,
+        "action": "PUBLISH_STANDARD",
+        "trapRisk": "medium",
+        "editorialScore": 0.243,
+        "confidence": 0.447
+      },
       "injuries": null,
       "injuryCounts": null,
       "scoring": {

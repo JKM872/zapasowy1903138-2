@@ -16234,9 +16234,9 @@
       "source": "pickly_engine",
       "matchUrl": "https://www.livesport.com/pl/mecz/f5mm1B9C/",
       "forebetUrl": null,
-      "qualifies": false,
-      "channelQualifies": false,
-      "emailQualifies": false,
+      "qualifies": true,
+      "channelQualifies": true,
+      "emailQualifies": true,
       "skipReasons": [
         "brak_kursow"
       ],
@@ -17522,24 +17522,24 @@
       "earlySeason": false,
       "seasonFormConflict": false,
       "staleModel": false,
-      "marketGapPp": null,
+      "marketGapPp": 0.1,
       "predictionGradeRaw": null,
       "sofascore": {
-        "found": null,
-        "votes": null,
-        "homeProb": null,
-        "awayProb": null,
-        "url": null,
-        "orientation": null,
-        "unavailable": null,
+        "found": true,
+        "votes": 263,
+        "homeProb": 67,
+        "awayProb": 33,
+        "url": "https://www.sofascore.com/baseball/match/16906079",
+        "orientation": "direct",
+        "unavailable": false,
         "skipReason": null
       },
       "odds": {
-        "home": null,
+        "home": 1.8,
         "draw": null,
-        "away": null,
-        "source": null,
-        "bookmaker": null,
+        "away": 1.943,
+        "source": "pinnacle",
+        "bookmaker": "Pinnacle",
         "note": "brak_kursow|sofascore_bez_kursow",
         "forebet": {
           "home": null,
@@ -17548,25 +17548,34 @@
         }
       },
       "ai": {
-        "prediction": null,
-        "confidence": null,
-        "recommendation": null,
-        "reasoning": null,
-        "provider": null
+        "prediction": "Aguilas de Mexicali will leverage their strong historical dominance at home and positive model projection to edge out Yaquis de Obregon in a tightly contested matchup.",
+        "confidence": 54,
+        "recommendation": "LOW",
+        "reasoning": "The head-to-head history heavily favors Aguilas de Mexicali, who have won 7 out of the last 10 meetings against Yaquis de Obregon, establishing a 70% home H2H win rate. Mexicali also boasts a solid 7-3 record in their last 10 home games, showcasing comfort at their venue. The PicklyPro engine and Pythagorean log5 model project a 52.0% home win probability, translating to fair odds of roughly 1.92, which offers slight value compared to the current bookmaker odds of 1.8. However, the overall risk remains moderate to high due to Mexicali's erratic recent 10-game form (5-5) and Obregon's respectable 6-4 away stretch in their last 10 road games. Consequently, this matchup presents a narrow margin for error despite the home-field indicators.",
+        "provider": "gemini:gemini-3.5-flash-lite"
       },
-      "aiDecision": null,
+      "aiDecision": {
+        "source": "gemini-decision-1",
+        "approveProb": 0.413,
+        "action": "PUBLISH_STANDARD",
+        "trapRisk": "medium",
+        "editorialScore": 0.182,
+        "confidence": 0.486
+      },
       "injuries": null,
       "injuryCounts": null,
       "scoring": {
         "pick": "1",
         "prob": 55.6,
-        "ev": null,
-        "edge": null,
+        "ev": 0.03,
+        "edge": 1.7,
         "sources": 3,
         "components": {
           "forebet": 0.52,
           "h2h": 0.7,
-          "form": 0.45
+          "form": 0.45,
+          "sofascore": 0.67,
+          "odds": 0.556
         }
       },
       "predictionGrade": "D",
