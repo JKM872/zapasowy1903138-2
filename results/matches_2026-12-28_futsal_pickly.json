@@ -6215,9 +6215,9 @@
       "source": "pickly_engine",
       "matchUrl": "https://www.livesport.com/pl/mecz/ph3ylp16/",
       "forebetUrl": null,
-      "qualifies": false,
+      "qualifies": true,
       "channelQualifies": false,
-      "emailQualifies": false,
+      "emailQualifies": true,
       "skipReasons": [
         "brak_kursow"
       ],
@@ -7326,24 +7326,24 @@
       "earlySeason": false,
       "seasonFormConflict": false,
       "staleModel": false,
-      "marketGapPp": null,
+      "marketGapPp": 1.2,
       "predictionGradeRaw": null,
       "sofascore": {
-        "found": null,
+        "found": false,
         "votes": null,
         "homeProb": null,
         "awayProb": null,
-        "url": null,
-        "orientation": null,
-        "unavailable": null,
-        "skipReason": null
+        "url": "https://www.sofascore.com/football/match/16596466",
+        "orientation": "mismatch",
+        "unavailable": false,
+        "skipReason": "zly_mecz"
       },
       "odds": {
-        "home": null,
-        "draw": null,
-        "away": null,
-        "source": null,
-        "bookmaker": null,
+        "home": 2.6,
+        "draw": 4.5,
+        "away": 1.95,
+        "source": "pinnacle",
+        "bookmaker": "Pinnacle",
         "note": "brak_kursow|sofascore_zle_dopasowanie",
         "forebet": {
           "home": null,
@@ -7352,11 +7352,11 @@
         }
       },
       "ai": {
-        "prediction": null,
-        "confidence": null,
-        "recommendation": null,
-        "reasoning": null,
-        "provider": null
+        "prediction": "TFSE is favored to secure a narrow away victory against Airnergy, supported by superior overall form metrics and bookmaker backing. The Poisson-based Dixon-Coles model assigns a 47.0% probability to the away win.",
+        "confidence": 62,
+        "recommendation": "MEDIUM",
+        "reasoning": "Head-to-head history is thin with only 1 prior meeting ending in a draw, providing limited direct precedent. However, recent form strongly tilts toward TFSE, who have secured 4 wins in their last 10 outings compared to Airnergy's heavy struggles (2 wins, 8 losses). Airnergy's home form is similarly poor at 1-1-5 this season, while TFSE's away record stands at a more respectable 6-2-8. Bookmakers price TFSE as favorites at 1.95 (implied ~51.3%), which aligns well with the model's 47.0% probability and fair odds estimate of 2.13. Overall risk is moderate given TFSE's inconsistent away results, but the sheer volume of Airnergy defeats creates a clear statistical edge for the visitors.",
+        "provider": "gemini:gemini-3.5-flash-lite"
       },
       "aiDecision": null,
       "injuries": null,
@@ -7364,12 +7364,13 @@
       "scoring": {
         "pick": "2",
         "prob": 50.3,
-        "ev": null,
-        "edge": null,
+        "ev": -0.015,
+        "edge": -0.8,
         "sources": 2,
         "components": {
           "forebet": 0.47,
-          "form": 0.567
+          "form": 0.567,
+          "odds": 0.513
         }
       },
       "predictionGrade": "F",

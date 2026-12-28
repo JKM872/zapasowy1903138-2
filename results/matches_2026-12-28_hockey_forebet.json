@@ -141254,9 +141254,9 @@
       "source": "pickly_engine",
       "matchUrl": "https://www.livesport.com/pl/mecz/zF3AcjjK/",
       "forebetUrl": null,
-      "qualifies": false,
-      "channelQualifies": false,
-      "emailQualifies": false,
+      "qualifies": true,
+      "channelQualifies": true,
+      "emailQualifies": true,
       "skipReasons": [
         "brak_kursow"
       ],
@@ -142370,24 +142370,24 @@
       "earlySeason": false,
       "seasonFormConflict": false,
       "staleModel": false,
-      "marketGapPp": null,
+      "marketGapPp": 10.1,
       "predictionGradeRaw": null,
       "sofascore": {
-        "found": null,
-        "votes": null,
-        "homeProb": null,
-        "awayProb": null,
-        "url": null,
-        "orientation": null,
-        "unavailable": null,
+        "found": true,
+        "votes": 74,
+        "homeProb": 58,
+        "awayProb": 42,
+        "url": "https://www.sofascore.com/ice-hockey/match/17158239",
+        "orientation": "direct",
+        "unavailable": false,
         "skipReason": null
       },
       "odds": {
-        "home": null,
-        "draw": null,
-        "away": null,
-        "source": null,
-        "bookmaker": null,
+        "home": 1.8,
+        "draw": 4.0,
+        "away": 3.25,
+        "source": "pinnacle",
+        "bookmaker": "Pinnacle",
         "note": "brak_kursow|sofascore_bez_kursow",
         "forebet": {
           "home": null,
@@ -142396,24 +142396,33 @@
         }
       },
       "ai": {
-        "prediction": null,
-        "confidence": null,
-        "recommendation": null,
-        "reasoning": null,
-        "provider": null
+        "prediction": "St. Lawrence Saints are heavily favored to defeat the struggling Ferris State Bulldogs at home, supported by a 60% analytical model projection and starkly contrasting recent form.",
+        "confidence": 78,
+        "recommendation": "HIGH",
+        "reasoning": "The head-to-head history is deadlocked at 2 wins apiece over the last 4 meetings, but current trajectories paint a vastly different picture. St. Lawrence brings a relatively strong momentum with 6 wins in their last 10 games, whereas Ferris State enters in a dreadful slump, carrying a 9-game losing streak (L-L-L-W-L-L-L-L-L-L) and an abysmal 3-0-16 away record this season. Bookmakers price the Saints at 1.80 (implied ~55.6%), which aligns closely with the PicklyPro Poisson model projecting a 60.0% home win probability and fair odds of 1.67. With an Elo rating advantage of 1459.4 to 1399.0 and zero reported key injuries for either side, the home side holds all the structural advantages. Overall, this presents a low-complexity matchup where the massive disparity in away form strongly outweighs the historical H2H parity.",
+        "provider": "gemini:gemini-3.5-flash-lite"
       },
-      "aiDecision": null,
+      "aiDecision": {
+        "source": "gemini-decision-1",
+        "approveProb": 0.841,
+        "action": "PUBLISH_STRONG",
+        "trapRisk": "medium",
+        "editorialScore": 0.122,
+        "confidence": 0.517
+      },
       "injuries": null,
       "injuryCounts": null,
       "scoring": {
         "pick": "1",
         "prob": 69.8,
-        "ev": null,
-        "edge": null,
+        "ev": 0.124,
+        "edge": 6.9,
         "sources": 2,
         "components": {
           "forebet": 0.67,
-          "form": 0.75
+          "form": 0.75,
+          "sofascore": 0.58,
+          "odds": 0.556
         }
       },
       "predictionGrade": "D",
@@ -144965,9 +144974,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 18,
-        "homeProb": 67,
-        "awayProb": 33,
+        "votes": 52,
+        "homeProb": 63,
+        "awayProb": 37,
         "url": "https://www.sofascore.com/ice-hockey/match/16356455",
         "orientation": "direct",
         "unavailable": false,
@@ -144987,11 +144996,11 @@
         }
       },
       "ai": {
-        "prediction": null,
-        "confidence": null,
-        "recommendation": null,
-        "reasoning": null,
-        "provider": null
+        "prediction": "Saint John Sea Dogs are projected to secure an away victory based on superior underlying metrics, an active 8-2 recent form run, and favorable statistical backing from advanced models.",
+        "confidence": 68,
+        "recommendation": "MEDIUM",
+        "reasoning": "The matchup features the Saint John Sea Dogs boasting a formidable 8-2 record in their last 10 games, outperforming the Cape Breton Eagles who sit at 5-5 over the same span. Saint John holds a higher Elo rating of 1609.1 compared to Cape Breton's 1536.2, reflecting their overall superior strength of play this season. While Cape Breton holds a 60% home H2H win rate historically, Saint John's strong away record (6-4 in their last 10 on the road) coupled with a 52.0% projection from the Forebet engine highlights solid value. Bookmakers have priced Saint John at 1.735, aligning with the Poisson model's fair odds calculation of 1.92 for an away win. Overall risk remains moderate given Cape Breton's respectable 19-17 home record, but the visitor's momentum provides a clear edge.",
+        "provider": "gemini:gemini-3.5-flash-lite"
       },
       "aiDecision": null,
       "injuries": null,
@@ -145049,7 +145058,9 @@
       "qualifies": true,
       "channelQualifies": true,
       "emailQualifies": true,
-      "skipReasons": [],
+      "skipReasons": [
+        "kurs_ponizej_progu"
+      ],
       "forebet": {
         "prediction": "2",
         "probability": 56.0,
@@ -150270,9 +150281,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 79,
-        "homeProb": 29,
-        "awayProb": 71,
+        "votes": 247,
+        "homeProb": 25,
+        "awayProb": 75,
         "url": "https://www.sofascore.com/ice-hockey/match/16500239",
         "orientation": "direct",
         "unavailable": false,
@@ -150292,11 +150303,11 @@
         }
       },
       "ai": {
-        "prediction": null,
-        "confidence": null,
-        "recommendation": null,
-        "reasoning": null,
-        "provider": null
+        "prediction": "The Charlotte Checkers are favored to secure an away victory over the Cleveland Monsters, supported by a superior Elo rating and a robust 52.0% model probability from the PicklyPro Engine.",
+        "confidence": 65,
+        "recommendation": "MEDIUM",
+        "reasoning": "Head-to-head history is perfectly deadlocked with both teams splitting their last 10 meetings evenly at 5 wins apiece, showing a 50% home win rate historically. However, recent form and underlying metrics heavily tilt toward the visitors, with Charlotte holding a higher Elo rating of 1572.0 compared to Cleveland's 1466.4. While both teams have experienced mixed overall trajectories—Cleveland going 3-7 and Charlotte going 4-6 in their last 10—the Checkers have shown stronger recent momentum on the road by winning 3 of their last 4 away matches. Bookmakers price Charlotte at 1.658 (implying roughly a 60% probability), which aligns reasonably well with the model's 52.0% away win projection (fair odds of 1.92). Overall risk is moderate given the volatile nature of AHL matchups and the historical parity in their head-to-head encounters.",
+        "provider": "gemini:gemini-3.5-flash-lite"
       },
       "aiDecision": null,
       "injuries": null,
