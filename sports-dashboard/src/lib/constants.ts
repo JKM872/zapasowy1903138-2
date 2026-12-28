@@ -12,7 +12,26 @@ import {
   MdSportsBaseball,
   MdSportsRugby,
   MdSportsScore,
+  MdSportsFootball,
+  MdSportsCricket,
+  MdSportsMma,
+  MdSportsEsports,
+  MdSportsGolf,
+  MdSportsMotorsports,
+  MdPool,
+  MdPedalBike,
+  MdDownhillSkiing,
 } from 'react-icons/md'
+import { FaTableTennisPaddleBall, FaHandFist } from 'react-icons/fa6'
+import {
+  DartsIcon,
+  FloorballIcon,
+  BandyIcon,
+  FutsalIcon,
+  BadmintonIcon,
+  SnookerIcon,
+  FieldHockeyIcon,
+} from '@/components/shared/SportCustomIcons'
 import type { Sport } from './types'
 
 export const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || ''
@@ -60,10 +79,41 @@ export const SPORTS: SportConfig[] = [
   { id: 'volleyball',   name: 'Volleyball',    icon: MdSportsVolleyball, color: 'text-amber-400',   dotBg: 'bg-amber-400',   accentBar: 'bg-amber-400',   hasDraw: false, order: 6 },
   { id: 'handball',     name: 'Handball',      icon: MdSportsHandball,   color: 'text-blue-500',    dotBg: 'bg-blue-500',    accentBar: 'bg-blue-500',    hasDraw: true,  order: 7 },
   { id: 'rugby',        name: 'Rugby',         icon: MdSportsRugby,      color: 'text-teal-500',    dotBg: 'bg-teal-500',    accentBar: 'bg-teal-500',    hasDraw: true,  order: 8 },
-  { id: 'table_tennis', name: 'Table Tennis',  icon: MdSportsTennis,     color: 'text-rose-400',    dotBg: 'bg-rose-400',    accentBar: 'bg-rose-500',    hasDraw: false, order: 9 },
+  { id: 'table_tennis', name: 'Table Tennis',  icon: FaTableTennisPaddleBall, color: 'text-rose-400',    dotBg: 'bg-rose-400',    accentBar: 'bg-rose-500',    hasDraw: false, order: 9 },
 ]
 
-const SPORT_BY_ID = new Map(SPORTS.map(s => [s.id, s]))
+/** Secondary sports supported across board, live centre, and standings. */
+export const EXTRA_SPORTS: SportConfig[] = [
+  { id: 'american_football', name: 'American Football', icon: MdSportsFootball,    color: 'text-amber-600',   dotBg: 'bg-amber-600',   accentBar: 'bg-amber-600',   hasDraw: false, order: 10 },
+  { id: 'darts',             name: 'Darts',             icon: DartsIcon,           color: 'text-rose-500',    dotBg: 'bg-rose-500',    accentBar: 'bg-rose-500',    hasDraw: false, order: 11 },
+  { id: 'floorball',         name: 'Floorball',         icon: FloorballIcon,       color: 'text-cyan-400',    dotBg: 'bg-cyan-400',    accentBar: 'bg-cyan-400',    hasDraw: true,  order: 12 },
+  { id: 'futsal',            name: 'Futsal',            icon: FutsalIcon,          color: 'text-teal-400',    dotBg: 'bg-teal-400',    accentBar: 'bg-teal-400',    hasDraw: true,  order: 13 },
+  { id: 'bandy',             name: 'Bandy',             icon: BandyIcon,           color: 'text-indigo-400',  dotBg: 'bg-indigo-400',  accentBar: 'bg-indigo-400',  hasDraw: true,  order: 14 },
+  { id: 'cricket',           name: 'Cricket',           icon: MdSportsCricket,     color: 'text-green-500',   dotBg: 'bg-green-500',   accentBar: 'bg-green-500',   hasDraw: false, order: 15 },
+  { id: 'mma',               name: 'MMA',               icon: MdSportsMma,         color: 'text-red-500',     dotBg: 'bg-red-500',     accentBar: 'bg-red-500',     hasDraw: false, order: 16 },
+  { id: 'boxing',            name: 'Boxing',            icon: FaHandFist,          color: 'text-rose-600',    dotBg: 'bg-rose-600',    accentBar: 'bg-rose-600',    hasDraw: false, order: 17 },
+  { id: 'badminton',         name: 'Badminton',         icon: BadmintonIcon,       color: 'text-lime-400',    dotBg: 'bg-lime-400',    accentBar: 'bg-lime-400',    hasDraw: false, order: 18 },
+  { id: 'snooker',           name: 'Snooker',           icon: SnookerIcon,         color: 'text-emerald-600', dotBg: 'bg-emerald-600', accentBar: 'bg-emerald-600', hasDraw: false, order: 19 },
+  { id: 'esports',           name: 'Esports',           icon: MdSportsEsports,     color: 'text-violet-400',  dotBg: 'bg-violet-500',  accentBar: 'bg-violet-500',  hasDraw: false, order: 20 },
+  { id: 'water_polo',        name: 'Water Polo',        icon: MdPool,              color: 'text-sky-500',     dotBg: 'bg-sky-500',     accentBar: 'bg-sky-500',     hasDraw: true,  order: 21 },
+  { id: 'field_hockey',      name: 'Field Hockey',      icon: FieldHockeyIcon,     color: 'text-teal-500',    dotBg: 'bg-teal-500',    accentBar: 'bg-teal-500',    hasDraw: true,  order: 22 },
+  { id: 'golf',              name: 'Golf',              icon: MdSportsGolf,        color: 'text-green-400',   dotBg: 'bg-green-400',   accentBar: 'bg-green-400',   hasDraw: false, order: 23 },
+  { id: 'motorsport',        name: 'Motorsport',        icon: MdSportsMotorsports, color: 'text-red-400',     dotBg: 'bg-red-500',     accentBar: 'bg-red-500',     hasDraw: false, order: 24 },
+  { id: 'cycling',           name: 'Cycling',           icon: MdPedalBike,         color: 'text-yellow-400',  dotBg: 'bg-yellow-400',  accentBar: 'bg-yellow-400',  hasDraw: false, order: 25 },
+  { id: 'beach_volleyball',  name: 'Beach Volleyball',  icon: MdSportsVolleyball,  color: 'text-yellow-400',  dotBg: 'bg-yellow-400',  accentBar: 'bg-yellow-400',  hasDraw: false, order: 26 },
+  { id: 'aussie_rules',      name: 'Aussie Rules',      icon: MdSportsFootball,    color: 'text-yellow-500',  dotBg: 'bg-yellow-500',  accentBar: 'bg-yellow-500',  hasDraw: false, order: 27 },
+  { id: 'winter_sports',     name: 'Winter Sports',     icon: MdDownhillSkiing,    color: 'text-cyan-300',    dotBg: 'bg-cyan-300',    accentBar: 'bg-cyan-300',    hasDraw: false, order: 28 },
+  { id: 'rugby_union',       name: 'Rugby Union',       icon: MdSportsRugby,       color: 'text-teal-500',    dotBg: 'bg-teal-500',    accentBar: 'bg-teal-500',    hasDraw: true,  order: 29 },
+  { id: 'rugby_league',      name: 'Rugby League',      icon: MdSportsRugby,       color: 'text-teal-400',    dotBg: 'bg-teal-400',    accentBar: 'bg-teal-400',    hasDraw: true,  order: 30 },
+]
+
+const SPORT_BY_ID = new Map([...SPORTS, ...EXTRA_SPORTS].map(s => [s.id, s]))
+
+const SPORT_ALIASES: Record<string, string> = {
+  ice_hockey: 'hockey',
+  soccer: 'football',
+  ping_pong: 'table_tennis',
+}
 
 /** Shown for any sport key the registry does not recognise. */
 export const UNKNOWN_SPORT: SportConfig = {
@@ -138,12 +188,12 @@ export function getCompetitionHeaderTheme(
 ): CompetitionHeaderTheme {
   const sp = String(sport || '').toLowerCase()
   const key = `${country || ''} ${league || ''}`.toLowerCase()
-  if (sp === 'basketball') return COMP_THEMES.orange
-  if (sp === 'hockey') return COMP_THEMES.sky
+  if (sp === 'basketball' || sp === 'american_football' || sp === 'aussie_rules') return COMP_THEMES.orange
+  if (sp === 'hockey' || sp === 'floorball' || sp === 'water_polo' || sp === 'winter_sports') return COMP_THEMES.sky
   if (sp === 'tennis' || sp === 'table_tennis') return COMP_THEMES.emerald
-  if (sp === 'baseball') return COMP_THEMES.crimson
-  if (sp === 'handball' || sp === 'volleyball') return COMP_THEMES.indigo
-  if (sp === 'rugby') return COMP_THEMES.emerald
+  if (sp === 'baseball' || sp === 'darts' || sp === 'mma' || sp === 'boxing' || sp === 'motorsport') return COMP_THEMES.crimson
+  if (sp === 'handball' || sp === 'volleyball' || sp === 'bandy' || sp === 'esports') return COMP_THEMES.indigo
+  if (sp === 'rugby' || sp === 'rugby_union' || sp === 'rugby_league' || sp === 'futsal' || sp === 'cricket' || sp === 'badminton' || sp === 'snooker' || sp === 'field_hockey' || sp === 'golf') return COMP_THEMES.emerald
   // Football: unmistakable league color coding (matching Option D/E renders)
   if (key.includes('premier league') || key.includes('england')) return COMP_THEMES.cobalt
   if (key.includes('la liga') || key.includes('laliga') || key.includes('spain')) return COMP_THEMES.crimson
@@ -162,7 +212,9 @@ export function getCompetitionHeaderTheme(
  */
 export function getSportConfig(id: string | null | undefined): SportConfig {
   if (!id) return UNKNOWN_SPORT
-  return SPORT_BY_ID.get(id) ?? { ...UNKNOWN_SPORT, id, name: humaniseSportKey(id) }
+  const raw = id.trim().toLowerCase().replace(/[\s-]+/g, '_')
+  const norm = SPORT_ALIASES[raw] ?? raw
+  return SPORT_BY_ID.get(norm) ?? { ...UNKNOWN_SPORT, id: norm, name: humaniseSportKey(norm) }
 }
 
 /** `table_tennis` → `Table tennis`, used only for keys missing from the registry. */

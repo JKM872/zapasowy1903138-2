@@ -248,6 +248,66 @@ def test_match_endpoint_separate_league_and_cup_tables(standings_client):
     assert r_ten.get_json()['cupTable'] is None
 
 
+def test_standings_media_keys_are_country_scoped_and_attached(standings_client, monkeypatch):
+    import team_logo_resolver as tlr
+
+    eng_key = tlr.league_cache_key('Premier League', 'football', 'England')
+    eth_key = tlr.league_cache_key('Premier League', 'football', 'Ethiopia')
+    assert eng_key == 'football|league|england|premier league'
+    assert eth_key == 'football|league|ethiopia|premier league'
+    assert eng_key != eth_key
+
+    # Serve strictly from mocked in-memory cache (zero network)
+    fake_team = {
+        'url': 'https://r2.thesportsdb.com/images/media/team/badge/arsenal.png',
+        'source': 'thesportsdb', 'license': None, 'author': None, 'attributionUrl': None,
+    }
+    fake_league = {
+        'url': 'https://r2.thesportsdb.com/images/media/league/badge/epl.png',
+        'source': 'thesportsdb', 'license': None, 'author': None, 'attributionUrl': None,
+    }
+    fake_cup = {
+        'url': 'https://r2.thesportsdb.com/images/media/league/badge/ucl.png',
+        'source': 'thesportsdb', 'license': None, 'author': None, 'attributionUrl': None,
+    }
+
+    monkeypatch.setattr(
+        tlr, 'resolve_media',
+        lambda name, sport=None, kind=None, network='none', **kw: (
+            fake_team if name == 'Arsenal' and network == 'none' else None
+        ),
+    )
+    monkeypatch.setattr(
+        tlr, 'resolve_league_media',
+        lambda league, sport=None, country=None, network='none', **kw: (
+            fake_league if league == 'Premier League' and country == 'England' and network == 'none'
+            else fake_cup if league == 'Champions League' and network == 'none'
+            else None
+        ),
+    )
+
+    cat = standings_client.get('/api/standings/catalog?date=2026-12-25').get_json()
+    pl_cat = next(x for x in cat['leagues'] if x['league'] == 'Premier League')
+    assert pl_cat['leagueLogo'] == fake_league['url']
+    assert pl_cat['leagueMedia']['source'] == 'thesportsdb'
+    cl_cat = next(x for x in cat['cups'] if x['league'] == 'Champions League')
+    assert cl_cat['leagueLogo'] == fake_cup['url']
+
+    tbl = standings_client.get('/api/standings/table?table_id=football:pl1&home=Arsenal&away=Chelsea').get_json()
+    assert tbl['leagueLogo'] == fake_league['url']
+    assert tbl['homeRow']['teamLogo'] == fake_team['url']
+    assert tbl['awayRow']['teamLogo'] is None
+    assert tbl['rows'][0]['teamLogo'] == fake_team['url']
+
+    ms = standings_client.get(
+        '/api/standings/match?sport=football&date=2026-12-25&home=Arsenal&away=Chelsea&table_id=football:cl1&competition_type=international_cup'
+    ).get_json()
+    assert ms['leagueTable']['leagueLogo'] == fake_league['url']
+    assert ms['cupTable']['leagueLogo'] == fake_cup['url']
+    assert ms['leagueTable']['homeRow']['teamLogo'] == fake_team['url']
+
+
+
 def test_match_endpoint_knockout_cup_never_mixes_into_league_slot(standings_client, monkeypatch):
     monkeypatch.setattr(api_server, '_fetch_live_standings_cached', lambda eid, stage_id=None: [])
     monkeypatch.setattr(api_server, '_fetch_live_h2h_cached', lambda eid, sport, home, away: {})

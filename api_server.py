@@ -4164,7 +4164,32 @@ def _load_standings_snapshots(date_str: str | None = None) -> dict:
     return data
 
 
+def _resolve_standing_team_media(team: str, sport: str) -> dict | None:
+    if not team:
+        return None
+    try:
+        from team_logo_resolver import resolve_media
+        return resolve_media(team, sport, kind='logo', network='none')
+    except Exception:
+        return None
+
+
+def _resolve_standing_league_media(league: str, sport: str, country: str) -> dict | None:
+    if not league:
+        return None
+    try:
+        from team_logo_resolver import resolve_league_media
+        return resolve_league_media(league, sport, country, network='none')
+    except Exception:
+        return None
+
+
 def _catalog_item(entry: dict) -> dict:
+    lg_media = _resolve_standing_league_media(
+        entry.get('league') or '',
+        entry.get('sport') or 'football',
+        entry.get('country') or '',
+    )
     return {
         'tableId': entry['tableId'],
         'sport': entry['sport'],
@@ -4177,6 +4202,8 @@ def _catalog_item(entry: dict) -> dict:
         'rowCount': entry['rowCount'],
         'hasSnapshot': entry['hasSnapshot'],
         'updatedAt': entry['updatedAt'],
+        'leagueLogo': lg_media.get('url') if lg_media else None,
+        'leagueMedia': lg_media,
     }
 
 
@@ -4188,24 +4215,41 @@ def _format_table_payload(
     home: str | None = None,
     away: str | None = None,
 ) -> dict:
-    home_row = _find_team_standing_row(rows, home)
-    away_row = _find_team_standing_row(rows, away)
+    sport = entry['sport']
+    enriched_rows = []
+    for row in rows or []:
+        if not isinstance(row, dict):
+            continue
+        copy_row = dict(row)
+        tm = _resolve_standing_team_media(str(copy_row.get('team') or ''), sport)
+        copy_row['teamLogo'] = tm.get('url') if tm else None
+        copy_row['teamMedia'] = tm
+        enriched_rows.append(copy_row)
+    home_row = _find_team_standing_row(enriched_rows, home)
+    away_row = _find_team_standing_row(enriched_rows, away)
+    lg_media = _resolve_standing_league_media(
+        entry.get('league') or '',
+        sport,
+        entry.get('country') or '',
+    )
     return {
         'tableId': entry['tableId'],
-        'sport': entry['sport'],
+        'sport': sport,
         'category': entry['category'],
         'competitionType': entry['competitionType'],
         'league': entry['league'],
         'country': entry['country'],
         'stageId': entry['stageId'],
         'source': source,
-        'rowCount': len(rows),
-        'hasDraws': entry['sport'] in _STANDINGS_DRAW_SPORTS,
-        'rows': rows,
+        'rowCount': len(enriched_rows),
+        'hasDraws': sport in _STANDINGS_DRAW_SPORTS,
+        'rows': enriched_rows,
         'homeRow': home_row,
         'awayRow': away_row,
         'comparison': _build_standing_comparison(home_row, away_row),
         'updatedAt': entry.get('updatedAt') or '',
+        'leagueLogo': lg_media.get('url') if lg_media else None,
+        'leagueMedia': lg_media,
     }
 
 

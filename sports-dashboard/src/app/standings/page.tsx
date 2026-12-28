@@ -15,6 +15,8 @@ import {
 import { cn } from '@/lib/utils'
 import { getSportConfig } from '@/lib/constants'
 import { SportIcon } from '@/components/shared/SportIcon'
+import { LeagueLogo } from '@/components/shared/LeagueLogo'
+import { EntityAvatar } from '@/components/match/SideAvatar'
 import { useCompetitionTable, useStandingsCatalog } from '@/hooks/useMatches'
 import type { CompetitionStandingRow, StandingsCatalogItem } from '@/lib/types'
 
@@ -259,7 +261,20 @@ function StandingsPageContent() {
               <SelectContent>
                 {filteredItems.map((item) => (
                   <SelectItem key={item.tableId} value={item.tableId}>
-                    {itemLabel(item)}{item.hasSnapshot ? ` · ${item.rowCount} teams` : ''}
+                    <span className="inline-flex min-w-0 items-center gap-2">
+                      <LeagueLogo
+                        league={item.league}
+                        country={item.country}
+                        sport={item.sport}
+                        category={item.category}
+                        media={item.leagueMedia}
+                        logoUrl={item.leagueLogo}
+                        size="xs"
+                      />
+                      <span className="truncate">
+                        {itemLabel(item)}{item.hasSnapshot ? ` · ${item.rowCount} teams` : ''}
+                      </span>
+                    </span>
                   </SelectItem>
                 ))}
               </SelectContent>
@@ -315,10 +330,16 @@ function StandingsPageContent() {
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
                 <div className="flex flex-wrap items-center gap-2">
-                  <CardTitle className="flex items-center gap-2 text-lg sm:text-xl">
-                    {isCupTab
-                      ? <Trophy className="h-5 w-5 text-amber-500" />
-                      : <Shield className="h-5 w-5 text-emerald-500" />}
+                  <CardTitle className="flex items-center gap-2.5 text-lg sm:text-xl">
+                    <LeagueLogo
+                      league={tableData.league}
+                      country={tableData.country}
+                      sport={tableData.sport}
+                      category={tableData.category}
+                      media={tableData.leagueMedia}
+                      logoUrl={tableData.leagueLogo}
+                      size="md"
+                    />
                     {tableData.league}
                   </CardTitle>
                   <Badge
@@ -351,7 +372,12 @@ function StandingsPageContent() {
                       <SelectItem value="__none__">None (Team A)</SelectItem>
                       {rows.map((r) => (
                         <SelectItem key={`a-${r.teamId ?? r.team}`} value={r.team}>
-                          {r.position != null ? `#${r.position} ` : ''}{r.team}
+                          <span className="inline-flex min-w-0 items-center gap-1.5">
+                            <EntityAvatar name={r.team} sport={tableData.sport} media={r.teamMedia} url={r.teamLogo} size="xs" />
+                            <span className="truncate">
+                              {r.position != null ? `#${r.position} ` : ''}{r.team}
+                            </span>
+                          </span>
                         </SelectItem>
                       ))}
                     </SelectContent>
@@ -364,7 +390,12 @@ function StandingsPageContent() {
                       <SelectItem value="__none__">None (Team B)</SelectItem>
                       {rows.map((r) => (
                         <SelectItem key={`b-${r.teamId ?? r.team}`} value={r.team}>
-                          {r.position != null ? `#${r.position} ` : ''}{r.team}
+                          <span className="inline-flex min-w-0 items-center gap-1.5">
+                            <EntityAvatar name={r.team} sport={tableData.sport} media={r.teamMedia} url={r.teamLogo} size="xs" />
+                            <span className="truncate">
+                              {r.position != null ? `#${r.position} ` : ''}{r.team}
+                            </span>
+                          </span>
                         </SelectItem>
                       ))}
                     </SelectContent>
@@ -375,9 +406,12 @@ function StandingsPageContent() {
                   <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                     {rowA && (
                       <div className="rounded-lg border border-emerald-500/35 bg-emerald-500/5 p-2.5 text-xs space-y-1">
-                        <div className="flex items-center justify-between font-semibold">
-                          <span className="truncate text-emerald-700 dark:text-emerald-300">{rowA.team}</span>
-                          <span className="tabular-nums">#{rowA.position ?? '—'}</span>
+                        <div className="flex items-center justify-between gap-2 font-semibold">
+                          <span className="flex min-w-0 items-center gap-2">
+                            <EntityAvatar name={rowA.team} sport={tableData.sport} media={rowA.teamMedia} url={rowA.teamLogo} size="sm" />
+                            <span className="truncate text-emerald-700 dark:text-emerald-300">{rowA.team}</span>
+                          </span>
+                          <span className="shrink-0 tabular-nums">#{rowA.position ?? '—'}</span>
                         </div>
                         <p className="text-muted-foreground tabular-nums">
                           {rowA.points ?? '—'} pts · {rowA.ppg != null ? rowA.ppg.toFixed(2) : '—'} PPG · {rowA.played} P ·{' '}
@@ -387,9 +421,12 @@ function StandingsPageContent() {
                     )}
                     {rowB && (
                       <div className="rounded-lg border border-sky-500/35 bg-sky-500/5 p-2.5 text-xs space-y-1">
-                        <div className="flex items-center justify-between font-semibold">
-                          <span className="truncate text-sky-700 dark:text-sky-300">{rowB.team}</span>
-                          <span className="tabular-nums">#{rowB.position ?? '—'}</span>
+                        <div className="flex items-center justify-between gap-2 font-semibold">
+                          <span className="flex min-w-0 items-center gap-2">
+                            <EntityAvatar name={rowB.team} sport={tableData.sport} media={rowB.teamMedia} url={rowB.teamLogo} size="sm" />
+                            <span className="truncate text-sky-700 dark:text-sky-300">{rowB.team}</span>
+                          </span>
+                          <span className="shrink-0 tabular-nums">#{rowB.position ?? '—'}</span>
                         </div>
                         <p className="text-muted-foreground tabular-nums">
                           {rowB.points ?? '—'} pts · {rowB.ppg != null ? rowB.ppg.toFixed(2) : '—'} PPG · {rowB.played} P ·{' '}
@@ -469,7 +506,14 @@ function StandingsPageContent() {
                           </td>
                           <td className="py-2 px-3">
                             <div className="flex items-center gap-2 min-w-0">
-                              <span className="truncate max-w-[240px]">{row.team}</span>
+                              <EntityAvatar
+                                name={row.team}
+                                sport={tableData.sport}
+                                media={row.teamMedia}
+                                url={row.teamLogo}
+                                size="xs"
+                              />
+                              <span className="truncate max-w-[220px]">{row.team}</span>
                               {isA && (
                                 <span className="shrink-0 rounded bg-emerald-500/20 px-1.5 py-0.5 text-[10px] font-bold text-emerald-700 dark:text-emerald-300">
                                   A

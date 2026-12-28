@@ -5,9 +5,11 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
-import { ExternalLink, Loader2, Shield, Trophy } from 'lucide-react'
+import { ExternalLink, Loader2, Trophy } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
+import { LeagueLogo } from '@/components/shared/LeagueLogo'
+import { EntityAvatar } from './SideAvatar'
 import { cn } from '@/lib/utils'
 import { useMatchStandings } from '@/hooks/useMatches'
 import type { CompetitionStandingRow, CompetitionTableData, Match } from '@/lib/types'
@@ -44,11 +46,13 @@ function rowsMatch(a: CompetitionStandingRow | null | undefined, b: CompetitionS
 function TeamSummaryCard({
   label,
   teamName,
+  sport,
   row,
   tone,
 }: {
   label: string
   teamName: string
+  sport?: string
   row: CompetitionStandingRow | null
   tone: 'home' | 'away'
 }) {
@@ -71,7 +75,16 @@ function TeamSummaryCard({
           {row?.position != null ? `#${row.position}` : '—'}
         </span>
       </div>
-      <p className="truncate text-sm font-semibold">{row?.team || teamName}</p>
+      <div className="flex items-center gap-2 min-w-0">
+        <EntityAvatar
+          name={row?.team || teamName}
+          sport={sport}
+          media={row?.teamMedia}
+          url={row?.teamLogo}
+          size="sm"
+        />
+        <p className="truncate text-sm font-semibold">{row?.team || teamName}</p>
+      </div>
       {row ? (
         <div className="grid grid-cols-4 gap-1.5 text-center text-[11px]">
           <div className="rounded bg-background/70 px-1 py-1">
@@ -181,6 +194,15 @@ function TableView({
     <div className="space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap items-center gap-2 min-w-0">
+          <LeagueLogo
+            league={table.league}
+            country={table.country}
+            sport={table.sport}
+            category={table.category}
+            media={table.leagueMedia}
+            logoUrl={table.leagueLogo}
+            size="sm"
+          />
           <Badge
             variant="outline"
             className={cn(
@@ -192,7 +214,6 @@ function TableView({
                   : 'border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300',
             )}
           >
-            {isCup ? <Trophy className="h-3 w-3" /> : <Shield className="h-3 w-3" />}
             {focusSide === 'home'
               ? `Home Club Domestic League${table.country ? ` · ${table.country}` : ''}`
               : focusSide === 'away'
@@ -228,13 +249,13 @@ function TableView({
       {/* Side-by-side comparison (or single-club domestic league card) */}
       {focusSide === 'both' ? (
         <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-          <TeamSummaryCard label="Home" teamName={homeTeam} row={table.homeRow} tone="home" />
-          <TeamSummaryCard label="Away" teamName={awayTeam} row={table.awayRow} tone="away" />
+          <TeamSummaryCard label="Home" teamName={homeTeam} sport={table.sport} row={table.homeRow} tone="home" />
+          <TeamSummaryCard label="Away" teamName={awayTeam} sport={table.sport} row={table.awayRow} tone="away" />
         </div>
       ) : focusSide === 'home' ? (
-        <TeamSummaryCard label={`Home · ${table.league}`} teamName={homeTeam} row={table.homeRow} tone="home" />
+        <TeamSummaryCard label={`Home · ${table.league}`} teamName={homeTeam} sport={table.sport} row={table.homeRow} tone="home" />
       ) : (
-        <TeamSummaryCard label={`Away · ${table.league}`} teamName={awayTeam} row={table.awayRow} tone="away" />
+        <TeamSummaryCard label={`Away · ${table.league}`} teamName={awayTeam} sport={table.sport} row={table.awayRow} tone="away" />
       )}
 
       {focusSide === 'both' && table.comparison && (
@@ -300,6 +321,7 @@ function TableView({
                   colSpan={colSpan}
                   rowRef={idx === firstMatchIdx ? highlightRef : undefined}
                   row={row}
+                  sport={table.sport}
                   hasDraws={table.hasDraws}
                   isHome={isHome}
                   isAway={isAway}
@@ -318,6 +340,7 @@ function FragmentRow({
   colSpan,
   rowRef,
   row,
+  sport,
   hasDraws,
   isHome,
   isAway,
@@ -326,6 +349,7 @@ function FragmentRow({
   colSpan: number
   rowRef?: React.Ref<HTMLTableRowElement>
   row: CompetitionStandingRow
+  sport?: string
   hasDraws: boolean
   isHome: boolean
   isAway: boolean
@@ -353,7 +377,14 @@ function FragmentRow({
         </td>
         <td className="py-1.5 px-2">
           <div className="flex items-center gap-1.5 min-w-0">
-            <span className="truncate max-w-[120px] sm:max-w-[200px]">{row.team}</span>
+            <EntityAvatar
+              name={row.team}
+              sport={sport}
+              media={row.teamMedia}
+              url={row.teamLogo}
+              size="xs"
+            />
+            <span className="truncate max-w-[115px] sm:max-w-[190px]">{row.team}</span>
             {isHome && (
               <span className="shrink-0 rounded bg-emerald-500/20 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wide text-emerald-700 dark:text-emerald-300">
                 <span className="hidden sm:inline">HOME</span>
@@ -512,9 +543,27 @@ export function MatchStandingsPanel({
       {homeLeagueTable && awayLeagueTable && (
         <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
           <div className="rounded-lg border border-emerald-500/35 bg-emerald-500/5 px-3 py-2 text-xs">
-            <p className="truncate font-semibold text-emerald-700 dark:text-emerald-300">
-              {match.homeTeam} · {homeLeagueTable.country ? `${homeLeagueTable.country} ` : ''}{homeLeagueTable.league}
-            </p>
+            <div className="flex items-center gap-1.5 min-w-0">
+              <EntityAvatar
+                name={match.homeTeam}
+                sport={match.sport}
+                media={homeLeagueTable.homeRow?.teamMedia ?? match.homeMedia}
+                url={homeLeagueTable.homeRow?.teamLogo ?? match.homeLogo}
+                size="xs"
+              />
+              <LeagueLogo
+                league={homeLeagueTable.league}
+                country={homeLeagueTable.country}
+                sport={homeLeagueTable.sport}
+                category={homeLeagueTable.category}
+                media={homeLeagueTable.leagueMedia}
+                logoUrl={homeLeagueTable.leagueLogo}
+                size="xs"
+              />
+              <p className="truncate font-semibold text-emerald-700 dark:text-emerald-300">
+                {match.homeTeam} · {homeLeagueTable.country ? `${homeLeagueTable.country} ` : ''}{homeLeagueTable.league}
+              </p>
+            </div>
             <p className="mt-0.5 text-[11px] text-muted-foreground tabular-nums">
               {homeLeagueTable.homeRow
                 ? `#${homeLeagueTable.homeRow.position ?? '—'} · ${homeLeagueTable.homeRow.points ?? '—'} pts · ${homeLeagueTable.homeRow.ppg != null ? homeLeagueTable.homeRow.ppg.toFixed(2) : '—'} PPG`
@@ -522,9 +571,27 @@ export function MatchStandingsPanel({
             </p>
           </div>
           <div className="rounded-lg border border-sky-500/35 bg-sky-500/5 px-3 py-2 text-xs">
-            <p className="truncate font-semibold text-sky-700 dark:text-sky-300">
-              {match.awayTeam} · {awayLeagueTable.country ? `${awayLeagueTable.country} ` : ''}{awayLeagueTable.league}
-            </p>
+            <div className="flex items-center gap-1.5 min-w-0">
+              <EntityAvatar
+                name={match.awayTeam}
+                sport={match.sport}
+                media={awayLeagueTable.awayRow?.teamMedia ?? match.awayMedia}
+                url={awayLeagueTable.awayRow?.teamLogo ?? match.awayLogo}
+                size="xs"
+              />
+              <LeagueLogo
+                league={awayLeagueTable.league}
+                country={awayLeagueTable.country}
+                sport={awayLeagueTable.sport}
+                category={awayLeagueTable.category}
+                media={awayLeagueTable.leagueMedia}
+                logoUrl={awayLeagueTable.leagueLogo}
+                size="xs"
+              />
+              <p className="truncate font-semibold text-sky-700 dark:text-sky-300">
+                {match.awayTeam} · {awayLeagueTable.country ? `${awayLeagueTable.country} ` : ''}{awayLeagueTable.league}
+              </p>
+            </div>
             <p className="mt-0.5 text-[11px] text-muted-foreground tabular-nums">
               {awayLeagueTable.awayRow
                 ? `#${awayLeagueTable.awayRow.position ?? '—'} · ${awayLeagueTable.awayRow.points ?? '—'} pts · ${awayLeagueTable.awayRow.ppg != null ? awayLeagueTable.awayRow.ppg.toFixed(2) : '—'} PPG`
@@ -554,7 +621,15 @@ export function MatchStandingsPanel({
                   active ? activeClass : 'text-muted-foreground hover:text-foreground',
                 )}
               >
-                {tab.tone === 'cup' ? <Trophy className="h-3.5 w-3.5 shrink-0" /> : <Shield className="h-3.5 w-3.5 shrink-0" />}
+                <LeagueLogo
+                  league={tab.table.league}
+                  country={tab.table.country}
+                  sport={tab.table.sport}
+                  category={tab.table.category}
+                  media={tab.table.leagueMedia}
+                  logoUrl={tab.table.leagueLogo}
+                  size="xs"
+                />
                 <span>{tab.label}</span>
               </button>
             )

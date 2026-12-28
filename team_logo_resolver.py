@@ -150,6 +150,133 @@ def allowed_media_url(url: Any) -> bool:
     return host in _ESPN_HOSTS and espn_allowed()
 
 
+_GLOBAL_LEAGUE_COUNTRIES = frozenset({
+    "", "world", "europe", "international", "intl", "european",
+})
+
+_UNAMBIGUOUS_GLOBAL_LEAGUES = frozenset({
+    "nba", "wnba", "nhl", "mlb", "nfl", "euroleague", "eurocup",
+    "champions league", "uefa champions league", "europa league", "uefa europa league",
+    "conference league", "uefa conference league", "khl", "shl", "liiga",
+    "ekstraklasa", "la liga", "laliga", "ligue 1", "eredivisie", "primeira liga",
+    "mls", "acb", "plusliga", "six nations", "top 14", "urc", "ufc", "cba", "nbb",
+})
+
+_TSDB_LEAGUE_SPORT_MAP = {
+    "football": "Soccer", "basketball": "Basketball", "hockey": "Ice Hockey",
+    "volleyball": "Volleyball", "handball": "Handball", "baseball": "Baseball",
+    "rugby": "Rugby", "american_football": "American Football",
+    "cricket": "Cricket", "futsal": "Soccer", "floorball": "Ice Hockey",
+    "bandy": "Ice Hockey",
+}
+
+# Verified TheSportsDB v1 league IDs keyed by (sport, folded_country_or_underscore, folded_league).
+_TSDB_LEAGUE_IDS: Dict[Tuple[str, str, str], str] = {
+    # Football — major domestic leagues & cups
+    ("football", "england", "premier league"): "4328",
+    ("football", "england", "championship"): "4329",
+    ("football", "england", "league one"): "4396",
+    ("football", "england", "league two"): "4397",
+    ("football", "england", "fa cup"): "4482",
+    ("football", "england", "efl cup"): "4570",
+    ("football", "spain", "la liga"): "4335",
+    ("football", "spain", "laliga"): "4335",
+    ("football", "spain", "la liga 2"): "4400",
+    ("football", "spain", "laliga2"): "4400",
+    ("football", "spain", "copa del rey"): "4483",
+    ("football", "italy", "serie a"): "4332",
+    ("football", "italy", "serie b"): "4394",
+    ("football", "italy", "coppa italia"): "4506",
+    ("football", "germany", "bundesliga"): "4331",
+    ("football", "germany", "2 bundesliga"): "4399",
+    ("football", "germany", "dfb pokal"): "4484",
+    ("football", "france", "ligue 1"): "4334",
+    ("football", "france", "ligue 2"): "4401",
+    ("football", "netherlands", "eredivisie"): "4337",
+    ("football", "portugal", "primeira liga"): "4344",
+    ("football", "portugal", "liga portugal"): "4344",
+    ("football", "portugal", "liga portugal 2"): "4676",
+    ("football", "poland", "ekstraklasa"): "4422",
+    ("football", "scotland", "premiership"): "4330",
+    ("football", "belgium", "jupiler pro league"): "4338",
+    ("football", "belgium", "pro league"): "4338",
+    ("football", "turkey", "super lig"): "4339",
+    ("football", "greece", "super league"): "4336",
+    ("football", "austria", "bundesliga"): "4621",
+    ("football", "switzerland", "super league"): "4675",
+    ("football", "denmark", "superliga"): "4340",
+    ("football", "sweden", "allsvenskan"): "4347",
+    ("football", "norway", "eliteserien"): "4358",
+    ("football", "brazil", "serie a"): "4351",
+    ("football", "argentina", "liga profesional"): "4406",
+    ("football", "mexico", "liga mx"): "4350",
+    ("football", "usa", "mls"): "4346",
+    # Football — international cups
+    ("football", "_", "champions league"): "4480",
+    ("football", "_", "uefa champions league"): "4480",
+    ("football", "_", "europa league"): "4481",
+    ("football", "_", "uefa europa league"): "4481",
+    ("football", "_", "conference league"): "5071",
+    ("football", "_", "uefa conference league"): "5071",
+    # Basketball
+    ("basketball", "_", "nba"): "4387",
+    ("basketball", "usa", "nba"): "4387",
+    ("basketball", "_", "euroleague"): "4546",
+    ("basketball", "_", "eurocup"): "4547",
+    ("basketball", "spain", "acb"): "4408",
+    ("basketball", "italy", "lega a"): "4433",
+    ("basketball", "germany", "bbl"): "4431",
+    ("basketball", "france", "lnb"): "4432",
+    ("basketball", "turkey", "super lig"): "4436",
+    ("basketball", "turkey", "bsl"): "4436",
+    ("basketball", "greece", "basket league"): "4434",
+    ("basketball", "poland", "basket liga"): "4435",
+    ("basketball", "china", "cba"): "4548",
+    ("basketball", "brazil", "nbb"): "4549",
+    # Ice Hockey
+    ("hockey", "_", "nhl"): "4380",
+    ("hockey", "usa", "nhl"): "4380",
+    ("hockey", "canada", "nhl"): "4380",
+    ("hockey", "_", "khl"): "4920",
+    ("hockey", "sweden", "shl"): "4419",
+    ("hockey", "finland", "liiga"): "4924",
+    ("hockey", "germany", "del"): "4923",
+    ("hockey", "switzerland", "nla"): "4925",
+    ("hockey", "switzerland", "national league"): "4925",
+    ("hockey", "czech republic", "extraliga"): "4921",
+    # Baseball / American Football / Volleyball / Handball / Rugby
+    ("baseball", "_", "mlb"): "4424",
+    ("baseball", "usa", "mlb"): "4424",
+    ("american_football", "_", "nfl"): "4391",
+    ("american_football", "usa", "nfl"): "4391",
+    ("american_football", "usa", "ncaa"): "4479",
+    ("volleyball", "poland", "plusliga"): "4973",
+    ("handball", "germany", "bundesliga"): "4964",
+    ("handball", "_", "champions league"): "4966",
+    ("rugby", "england", "premiership"): "4414",
+    ("rugby", "france", "top 14"): "4430",
+    ("rugby", "_", "united rugby championship"): "4446",
+    ("rugby", "_", "urc"): "4446",
+    ("rugby", "_", "six nations"): "4714",
+}
+
+_tsdb_country_leagues_cache: Dict[Tuple[str, str], List[Dict[str, Any]]] = {}
+
+
+def _league_country_key(country: Optional[str], sport: Optional[str] = None) -> str:
+    sp = _sport_key(sport)
+    raw = fold(country or "", sp)
+    return "_" if raw in _GLOBAL_LEAGUE_COUNTRIES else raw
+
+
+def league_cache_key(league: str, sport: Optional[str] = None, country: Optional[str] = None) -> str:
+    """Country-scoped league cache key so homonymous leagues never collide."""
+    sp = _sport_key(sport)
+    ct = _league_country_key(country, sp)
+    lg = fold(league, sp)
+    return f"{sp}|league|{ct}|{lg}"
+
+
 def cache_key(name: str, sport: Optional[str], kind: Optional[str] = None) -> str:
     sp = _sport_key(sport)
     return f"{sp}|{kind or _kind_for(sport)}|{fold(name, sp)}"
@@ -1177,6 +1304,27 @@ def competitors(days: List[str], results_dir: Path) -> List[Tuple[str, str, Opti
                     q = bool(m.get("qualifies"))
                     if key not in seen or (q and not seen[key][3]):
                         seen[key] = (name, sport, m.get("league"), q)
+        for sf in sorted(results_dir.glob(f"standings_{day}_*.json")):
+            try:
+                sdata = json.loads(sf.read_text(encoding="utf-8-sig"))
+            except (json.JSONDecodeError, OSError):
+                continue
+            for tbl in (sdata.get("tables") or {}).values():
+                if not isinstance(tbl, dict):
+                    continue
+                sport = _sport_key(tbl.get("sport") or sdata.get("sport"))
+                if sport == "any" or sport in PLAYER_SPORTS:
+                    continue
+                lg = tbl.get("league")
+                for row in tbl.get("rows") or []:
+                    if not isinstance(row, dict):
+                        continue
+                    name = (row.get("team") or "").strip()
+                    if not name:
+                        continue
+                    key = (sport, fold(name, sport))
+                    if key not in seen:
+                        seen[key] = (name, sport, lg, False)
     return sorted(seen.values(), key=lambda c: (not c[3], c[1], c[0].lower()))
 
 
@@ -1593,6 +1741,308 @@ def fill_totals_media(budget_sec: float = 120.0, results_dir: Path = _ROOT / "re
     return stats
 
 
+def _tsdb_league_lookup(league_id: str) -> Optional[Dict[str, Any]]:
+    url = f"{_SPORTSDB_BASE}/{_API_KEY}/lookupleague.php?id={urllib.parse.quote(str(league_id))}"
+    data = _get_json(url, "thesportsdb")
+    leagues = (data or {}).get("leagues") or []
+    if not leagues or not isinstance(leagues[0], dict):
+        return None
+    row = leagues[0]
+    badge = _normalize_media_url(row.get("strBadge") or row.get("strLogo"))
+    if not allowed_media_url(badge):
+        return None
+    return {
+        "url": badge,
+        "source": "thesportsdb",
+        "license": None,
+        "author": None,
+        "attributionUrl": None,
+    }
+
+
+def _tsdb_league_by_country(league: str, sport: str, country: str) -> Optional[Dict[str, Any]]:
+    ct = _league_country_key(country, sport)
+    tsdb_sport = _TSDB_LEAGUE_SPORT_MAP.get(sport)
+    if ct == "_" or not tsdb_sport:
+        return None
+    ck = (country.strip().lower(), tsdb_sport)
+    items = _tsdb_country_leagues_cache.get(ck)
+    if items is None:
+        q = urllib.parse.urlencode({"c": country.strip(), "s": tsdb_sport})
+        data = _get_json(f"{_SPORTSDB_BASE}/{_API_KEY}/search_all_leagues.php?{q}", "thesportsdb")
+        raw = (data or {}).get("countries") or (data or {}).get("leagues") or []
+        items = [x for x in raw if isinstance(x, dict)]
+        _tsdb_country_leagues_cache[ck] = items
+    target = fold(league, sport)
+    if not target:
+        return None
+    target_toks = {t for t in target.split() if len(t) > 1}
+    best: Optional[Tuple[int, Dict[str, Any]]] = None
+    for row in items:
+        badge = _normalize_media_url(row.get("strBadge"))
+        if not allowed_media_url(badge):
+            continue
+        names = [row.get("strLeague") or ""]
+        alt = row.get("strLeagueAlternate") or ""
+        if alt:
+            names.extend(x.strip() for x in str(alt).split(",") if x.strip())
+        for nm in names:
+            nf = fold(nm, sport)
+            if not nf:
+                continue
+            score = 0
+            if nf == target:
+                score = 100
+            elif nf == f"{ct} {target}" or target == f"{ct} {nf}":
+                score = 95
+            elif len(target) >= 4 and (nf.endswith(f" {target}") or target in nf):
+                ntoks = {t for t in nf.split() if len(t) > 1}
+                overlap = len(target_toks & ntoks)
+                if overlap >= max(1, len(target_toks)):
+                    score = 70 - abs(len(ntoks) - len(target_toks))
+            if score and (best is None or score > best[0]):
+                best = (score, {
+                    "url": badge,
+                    "source": "thesportsdb",
+                    "license": None,
+                    "author": None,
+                    "attributionUrl": None,
+                })
+    return best[1] if best else None
+
+
+def _wikidata_league(league: str, sport: str, country: str) -> Optional[Dict[str, Any]]:
+    ct = _league_country_key(country, sport)
+    lg_clean = str(league or "").strip()
+    if not lg_clean:
+        return None
+    query = f"{country.strip()} {lg_clean}" if ct != "_" and country.strip().lower() not in lg_clean.lower() else lg_clean
+    ids = _wd_search(query, [])
+    if not ids:
+        return None
+    entities = _wd_entities(ids[:4])
+    comp_hints = ("league", "cup", "championship", "tournament", "division", "liga", "serie", "bundesliga", "premiership", "competition", "association", "super")
+    sport_hint = sport.replace("_", " ")
+    for qid in ids[:4]:
+        ent = entities.get(qid)
+        if not isinstance(ent, dict):
+            continue
+        desc = str(((ent.get("descriptions") or {}).get("en") or {}).get("value") or "").lower()
+        labels = " ".join(n.lower() for n in _wd_names(ent))
+        blob = f"{labels} {desc}"
+        if not any(h in blob for h in comp_hints):
+            continue
+        # Reject wrong-country homonyms strictly
+        if ct != "_" and ct not in fold(blob, sport):
+            continue
+        if sport_hint == "football" and not any(w in blob for w in ("football", "soccer", "uefa", "fifa", "liga", "league", "cup")):
+            continue
+        if sport_hint == "basketball" and not any(w in blob for w in ("basketball", "nba", "euroleague", "eurocup", "acb", "basket", "baloncesto", "pallacanestro", "bsl")):
+            continue
+        if sport_hint == "hockey" and not any(w in blob for w in ("hockey", "nhl", "khl", "shl", "liiga", "ice", "extraliga")):
+            continue
+        if sport_hint == "baseball" and not any(w in blob for w in ("baseball", "mlb", "world series", "npb")):
+            continue
+        if sport_hint == "volleyball" and not any(w in blob for w in ("volleyball", "plusliga", "volley")):
+            continue
+        if sport_hint == "handball" and not any(w in blob for w in ("handball", "ehf", "hbl")):
+            continue
+        if sport_hint == "rugby" and not any(w in blob for w in ("rugby", "six nations", "top 14", "urc")):
+            continue
+        if sport_hint == "american football" and not any(w in blob for w in ("american football", "nfl", "ncaa", "college football")):
+            continue
+        fn = _wd_file(ent, "P154")
+        if fn:
+            rec = _commons_file(fn)
+            if rec:
+                return rec
+    return None
+
+
+def resolve_league_media(
+    league: str,
+    sport: Optional[str] = None,
+    country: Optional[str] = None,
+    *,
+    network: str = "none",
+    force: bool = False,
+) -> Optional[Dict[str, Any]]:
+    """Country-scoped competition crest/badge as ``{url, source, license, author,
+    attributionUrl}``, or None. Never mixes homonymous leagues across countries."""
+    if not league or not str(league).strip():
+        return None
+    sp = _sport_key(sport)
+    ct = _league_country_key(country, sp)
+    lg_fold = fold(league, sp)
+    if not lg_fold:
+        return None
+
+    cache = _load_file_cache()
+    key = league_cache_key(league, sp, country)
+    now = time.time()
+    cached = cache.get(key)
+
+    global_fallback = None
+    if ct == "_" or lg_fold in _UNAMBIGUOUS_GLOBAL_LEAGUES:
+        gk = f"{sp}|league|_|{lg_fold}"
+        if gk != key:
+            gc = cache.get(gk)
+            if gc and gc.get("url"):
+                global_fallback = gc
+
+    if cached and _fresh(cached, now) and not force:
+        return _public(cached) or _public(global_fallback)
+    if network == "none":
+        return (_public(cached) if cached and cached.get("url") else None) or _public(global_fallback)
+
+    rec = None
+    rate_limited_by: Optional[str] = None
+    try:
+        tid = _TSDB_LEAGUE_IDS.get((sp, ct, lg_fold)) or (
+            _TSDB_LEAGUE_IDS.get((sp, "_", lg_fold)) if (ct == "_" or lg_fold in _UNAMBIGUOUS_GLOBAL_LEAGUES) else None
+        )
+        if tid:
+            try:
+                rec = _tsdb_league_lookup(tid)
+            except _RateLimited as e:
+                rate_limited_by = str(e) or "thesportsdb"
+        if not rec and ct != "_" and not rate_limited_by:
+            try:
+                rec = _tsdb_league_by_country(league, sp, str(country or ""))
+            except _RateLimited as e:
+                rate_limited_by = str(e) or "thesportsdb"
+        if not rec:
+            rec = _wikidata_league(league, sp, str(country or ""))
+        if rec:
+            entry: Dict[str, Any] = dict(rec, ts=int(now))
+        elif rate_limited_by:
+            entry = {"url": None, "miss": "429", "rateLimitedBy": rate_limited_by, "ts": int(now)}
+        else:
+            entry = {"url": None, "miss": "none", "ts": int(now)}
+    except _RateLimited as e:
+        entry = {"url": None, "miss": "429", "rateLimitedBy": str(e) or None, "ts": int(now)}
+    except Exception:
+        entry = {"url": None, "miss": "error", "ts": int(now)}
+    if entry.get("miss") in ("error", "429") and cached and cached.get("url"):
+        entry = cached
+    cache[key] = entry
+    global _cache_ver
+    _cache_ver += 1
+    return _public(entry) or _public(global_fallback)
+
+
+def standings_leagues(results_dir: Path, max_days: int = 7) -> List[Tuple[str, str, str, int]]:
+    """Return unique (sport, country, league, row_count) from recent standings snapshots + curated list."""
+    seen: Dict[Tuple[str, str, str], Tuple[str, str, str, int]] = {}
+    if results_dir.exists():
+        files = sorted(results_dir.glob("standings_*.json"), reverse=True)
+        dates_seen: set = set()
+        for f in files:
+            m = re.match(r"^standings_(\d{4}-\d{2}-\d{2})_", f.name)
+            if m:
+                dates_seen.add(m.group(1))
+                if len(dates_seen) > max_days:
+                    break
+            try:
+                data = json.loads(f.read_text(encoding="utf-8-sig"))
+            except (json.JSONDecodeError, OSError):
+                continue
+            for t in (data.get("tables") or {}).values():
+                if not isinstance(t, dict):
+                    continue
+                sp = _sport_key(t.get("sport") or data.get("sport"))
+                lg = str(t.get("league") or "").strip()
+                ctry = str(t.get("country") or "").strip()
+                rc = int(t.get("rowCount") or len(t.get("rows") or []))
+                if not lg or sp == "any":
+                    continue
+                k = (sp, _league_country_key(ctry, sp), fold(lg, sp))
+                if k not in seen or rc > seen[k][3]:
+                    seen[k] = (sp, ctry, lg, rc)
+    return sorted(seen.values(), key=lambda x: (-x[3], x[0], x[1].lower(), x[2].lower()))
+
+
+def fill_leagues(budget_sec: float = 120.0, results_dir: Path = _ROOT / "results") -> Dict[str, int]:
+    """Fill country-scoped competition crests in outputs/media_cache.json."""
+    global _throttle
+    _throttle = True
+    started = time.time()
+    _load_file_cache()
+    stats = {"curated": 0, "snapshot_leagues": 0, "fresh": 0, "looked_up": 0, "hits": 0, "skipped_budget": 0}
+
+    # Phase 1: curated major world leagues (fast deterministic ID lookups, Wikidata fallback on 429)
+    curated_items = [
+        (sp, "" if ct == "_" else ct.title(), lg, tid)
+        for (sp, ct, lg), tid in _TSDB_LEAGUE_IDS.items()
+    ]
+    stats["curated"] = len(curated_items)
+    seen_tids: Dict[str, Dict[str, Any]] = {}
+    tsdb_limited = False
+    for sp, ctry, lg, tid in curated_items:
+        key = league_cache_key(lg, sp, ctry)
+        existing = _mem_cache.get(key)
+        if existing and existing.get("url") and _fresh(existing, time.time()):
+            stats["fresh"] += 1
+            continue
+        if tid in seen_tids:
+            _mem_cache[key] = dict(seen_tids[tid])
+            stats["hits"] += 1
+            continue
+        if time.time() - started > budget_sec:
+            stats["skipped_budget"] += 1
+            continue
+        try:
+            rec = None if tsdb_limited else _tsdb_league_lookup(tid)
+            if not rec:
+                rec = _wikidata_league(lg, sp, ctry)
+            stats["looked_up"] += 1
+            if rec:
+                entry = dict(rec, ts=int(time.time()))
+                _mem_cache[key] = entry
+                seen_tids[tid] = entry
+                stats["hits"] += 1
+        except _RateLimited:
+            tsdb_limited = True
+            try:
+                rec = _wikidata_league(lg, sp, ctry)
+                stats["looked_up"] += 1
+                if rec:
+                    entry = dict(rec, ts=int(time.time()))
+                    _mem_cache[key] = entry
+                    seen_tids[tid] = entry
+                    stats["hits"] += 1
+            except Exception:
+                continue
+        except Exception:
+            continue
+
+    # Phase 2: active leagues from recent standings_*.json snapshots (skip if TSDB rate-limited)
+    snap_leagues = standings_leagues(results_dir)
+    stats["snapshot_leagues"] = len(snap_leagues)
+    if not tsdb_limited:
+        for sp, ctry, lg, _rc in snap_leagues:
+            key = league_cache_key(lg, sp, ctry)
+            existing = _mem_cache.get(key)
+            if existing and existing.get("url") and _fresh(existing, time.time()):
+                stats["fresh"] += 1
+                continue
+            if time.time() - started > budget_sec:
+                stats["skipped_budget"] += 1
+                continue
+            rec = resolve_league_media(lg, sp, ctry, network="full")
+            stats["looked_up"] += 1
+            if rec:
+                stats["hits"] += 1
+            elif (_mem_cache.get(key) or {}).get("miss") == "429":
+                tsdb_limited = True
+                _mem_cache.pop(key, None)
+                break
+
+    save_media_cache()
+    _throttle = False
+    return stats
+
+
 def _pick_matching_side(name: str, sport: str, ls_media: Dict[str, Dict[str, Any]]) -> Dict[str, Dict[str, Any]]:
     """Select the single home/away LiveSport media record matching *name*."""
     nf = fold(name, sport)
@@ -1625,12 +2075,18 @@ def _main(argv: List[str]) -> int:
     ap = argparse.ArgumentParser(description="Fill outputs/media_cache.json (logos/photos).")
     ap.add_argument("--fill", action="store_true")
     ap.add_argument("--fill-totals", action="store_true", help="Fill logos/photos for outputs/totals_btts.json")
+    ap.add_argument("--fill-leagues", action="store_true", help="Fill country-scoped league/cup badges")
     ap.add_argument("--days", default="", help="comma-separated YYYY-MM-DD (default: today+tomorrow UTC)")
     ap.add_argument("--budget-sec", type=float, default=300.0)
     ap.add_argument("--results-dir", default=str(_ROOT / "results"))
     a = ap.parse_args(argv)
-    if not a.fill and not a.fill_totals:
-        ap.error("one of --fill or --fill-totals is required")
+    if not a.fill and not a.fill_totals and not a.fill_leagues:
+        ap.error("one of --fill, --fill-totals, or --fill-leagues is required")
+    if a.fill_leagues:
+        lst = fill_leagues(budget_sec=min(a.budget_sec, 180.0), results_dir=Path(a.results_dir))
+        print("media cache leagues: " + ", ".join(f"{k}={v}" for k, v in lst.items()) + f", entries={len(_mem_cache)}")
+        if not a.fill and not a.fill_totals:
+            return 0
     if a.fill_totals:
         st = fill_totals_media(budget_sec=a.budget_sec, results_dir=Path(a.results_dir))
         print("media cache totals: " + ", ".join(f"{k}={v}" for k, v in st.items()) + f", entries={len(_mem_cache)}")

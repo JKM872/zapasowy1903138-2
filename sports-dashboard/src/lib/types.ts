@@ -638,6 +638,8 @@ export interface CompetitionStandingRow {
   goalDifference: number | null
   points: number | null
   ppg: number | null
+  teamLogo?: string | null
+  teamMedia?: MediaInfo | null
 }
 
 export interface StandingsCatalogItem {
@@ -652,6 +654,8 @@ export interface StandingsCatalogItem {
   rowCount: number
   hasSnapshot: boolean
   updatedAt?: string
+  leagueLogo?: string | null
+  leagueMedia?: MediaInfo | null
 }
 
 export interface StandingsCatalogResponse {
@@ -688,6 +692,8 @@ export interface CompetitionTableData {
   awayRow: CompetitionStandingRow | null
   comparison: MatchStandingsComparison | null
   updatedAt?: string
+  leagueLogo?: string | null
+  leagueMedia?: MediaInfo | null
 }
 
 export interface MatchStandingsResponse {
