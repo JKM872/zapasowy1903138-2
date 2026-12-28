@@ -147,7 +147,14 @@ for (const { pattern, name } of [
 }
 const sitemapFile = path.join(OUT, 'sitemap.xml')
 const sitemap = fs.existsSync(sitemapFile) ? fs.readFileSync(sitemapFile, 'utf-8') : ''
-assert(/\/team</.test(sitemap) && /\/how-to-use</.test(sitemap), 'sitemap lists /team and /how-to-use')
+assert(/\/live</.test(sitemap) && /\/how-to-use</.test(sitemap), 'sitemap lists /live and /how-to-use')
+assert(!/\/team</.test(sitemap), 'sitemap excludes noindex /team shell')
+const liveHTML = fs.existsSync(path.join(OUT, 'live.html')) ? fs.readFileSync(path.join(OUT, 'live.html'), 'utf-8') : ''
+const vipHTML = fs.existsSync(path.join(OUT, 'vip-mcp.html')) ? fs.readFileSync(path.join(OUT, 'vip-mcp.html'), 'utf-8') : ''
+const robotsTxt = fs.existsSync(path.join(OUT, 'robots.txt')) ? fs.readFileSync(path.join(OUT, 'robots.txt'), 'utf-8') : ''
+assert(liveHTML.includes('rel="canonical" href="https://picklypro.com/live"'), '/live has self-canonical')
+assert(vipHTML.includes('rel="canonical" href="https://picklypro.com/vip-mcp"'), '/vip-mcp has self-canonical')
+assert(robotsTxt.includes('Disallow: /team?') && robotsTxt.includes('Disallow: /vip-mcp/authorize'), 'robots.txt disallows parameter traps and OAuth authorize')
 
 // ── 4. Verify OLD UI artifacts are NOT dominant ──
 section('Old UI patterns (should be absent from page route)')
