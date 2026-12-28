@@ -30,6 +30,7 @@ import { EntityAvatar } from '@/components/match/SideAvatar'
 import type { MediaInfo } from '@/lib/types'
 import { ClvTile } from '@/components/top/ClvTile'
 import { BankrollChart } from '@/components/top/BankrollChart'
+import { MonthlyPerformanceTable } from '@/components/top/MonthlyPerformanceTable'
 import { WithdrawnList } from '@/components/top/WithdrawnList'
 import { RiskDisclaimer } from '@/components/top/RiskDisclaimer'
 import { useWatchlistStore, watchlistKey } from '@/store/watchlistStore'
@@ -398,6 +399,9 @@ export default function TopPage() {
   const activeBySport: Record<string, TopSummary> = data
     ? (data.byGrade?.[effectiveGrade]?.bySport ?? data.bySport)
     : {}
+  const activeByMonth = data
+    ? (data.byGrade?.[effectiveGrade]?.byMonth ?? data.byMonth ?? [])
+    : []
   const activeMeta = GRADE_META.find((g) => g.id === effectiveGrade)
 
   const filteredDays = useMemo(() => {
@@ -483,6 +487,13 @@ export default function TopPage() {
           <BankrollChart
             bankroll={activeSummary.bankroll}
             label={activeMeta ? `${activeMeta.title} · ${activeMeta.badge}` : undefined}
+          />
+
+          <MonthlyPerformanceTable
+            months={activeByMonth}
+            total={activeSummary}
+            title={activeMeta ? `Monthly Performance (${activeMeta.title})` : 'Monthly Performance'}
+            subtitle="Settled 1-unit flat performance month by month, with the cumulative All-Time total at the bottom."
           />
 
           {Object.keys(activeBySport).length > 0 && (

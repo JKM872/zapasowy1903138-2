@@ -733,6 +733,7 @@ def score_row(row: Dict[str, Any]) -> Dict[str, Any]:
     row['scoring_components'] = {k: round(v, 3) for k, v in parts.items()}
     row['scoring_sources'] = len(parts)
     row['scoring_pick'] = '1' if fav_home else '2'
+    row['focus_team'] = 'home' if fav_home else 'away'
     row['scoring_prob'] = round(score * 100.0, 1)
     row['advanced_score'] = round(score * 100.0, 1)
 
@@ -1468,6 +1469,7 @@ def run_sport(
             'forebet_url': None,
             'forebet_id': m.get('event_id'),
             'favorite': pred['favorite'],
+            'focus_team': 'home' if pred['favorite'] == 'home' else 'away',
             'forebet_fav_prob': pred['fav_prob'],
             'forebet_gap': pred['gap'],
             'forebet_prediction': pred['prediction'],
@@ -1521,6 +1523,10 @@ def run_sport(
         score_row(row)
         apply_qualification(row, min_score, min_sources)
 
+        if use_ai and row.get('qualifies') and ai_calls < AI_ANALYSIS_MAX_PER_SPORT and time.time() < deadline:
+            row.update(run_ai_analysis(row))
+            ai_calls += 1
+
         try:
             from prediction_data_contract import enrich_match_with_contract
             enrich_match_with_contract(row)
@@ -1531,10 +1537,6 @@ def run_sport(
             recency.lower_grade_if_stale(row)
         except Exception:
             pass
-
-        if use_ai and row.get('qualifies') and ai_calls < AI_ANALYSIS_MAX_PER_SPORT and time.time() < deadline:
-            row.update(run_ai_analysis(row))
-            ai_calls += 1
 
         if (use_ai and row.get('qualifies') and str(row.get('prediction_grade') or '') in ('A', 'B')
                 and dec_calls < DECISION_MAX_PER_SPORT and time.time() < deadline):

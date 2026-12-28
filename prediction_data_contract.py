@@ -501,7 +501,29 @@ def _predicted_side(row: Dict[str, Any]) -> str:
         fav = row.get('favorite', '')
         if fav:
             return 'home' if str(fav).upper() in ('A', 'PLAYER_A') else 'away'
-    return (row.get('focus_team') or 'home').lower()
+        focus = str(row.get('focus_team') or '').strip().lower()
+        if focus in ('home', 'away'):
+            return focus
+        return 'home'
+    focus = str(row.get('focus_team') or '').strip().lower()
+    if focus in ('home', 'away'):
+        return focus
+    pick = str(row.get('scoring_pick') or '').strip()
+    if pick == '1':
+        return 'home'
+    if pick == '2':
+        return 'away'
+    fav = str(row.get('favorite') or '').strip().upper()
+    if fav in ('HOME', 'A', 'PLAYER_A', '1'):
+        return 'home'
+    if fav in ('AWAY', 'B', 'PLAYER_B', '2'):
+        return 'away'
+    fp = str(row.get('forebet_prediction') or '').strip()
+    if fp == '1':
+        return 'home'
+    if fp == '2':
+        return 'away'
+    return 'home'
 
 
 # ═══════════════════════════════════════════════════════════════════════════

@@ -1635,6 +1635,8 @@ def _top_track_record() -> dict:
             'roi': all_sum.get('roi'),
             'profitUnits': all_sum.get('profitUnits'),
         },
+        'monthly_grade_a': ((data.get('byGrade') or {}).get('A') or {}).get('byMonth') or [],
+        'monthly_all': data.get('byMonth') or [],
         'accuracy_7d': out['accuracy_7d'],
         'roi_7d': out['roi_7d'],
         'accuracy_30d': out['accuracy_30d'],

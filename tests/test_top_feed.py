@@ -100,3 +100,58 @@ def test_by_grade_splits_bankroll_across_four_buckets(tmp_path):
     assert bg['all']['summary']['settled'] == 3
     assert d['days'][0]['lockedByGrade']['A'] == 1
     assert d['days'][0]['lockedByGrade']['B'] == 0
+
+
+def test_by_month_groups_chronologically_and_reconciles_with_summary(tmp_path):
+    res = tmp_path / 'results'
+    res.mkdir()
+    (res / 'top_2026-10-21.json').write_text(json.dumps([
+        {**pick('O1 vs O2', 'O1', odds=2.0, sport='football'), 'grade': 'A'},
+        {**pick('O3 vs O4', 'O3', odds=2.0, sport='football'), 'grade': 'B'},
+    ]), encoding='utf-8')
+    (res / 'top_2026-11-15.json').write_text(json.dumps([
+        {**pick('N1 vs N2', 'N1', odds=1.5, sport='volleyball'), 'grade': 'A'},
+        {**pick('N3 vs N4', 'N3', odds=2.0, sport='volleyball'), 'grade': 'A'},
+    ]), encoding='utf-8')
+    (res / 'top_2026-12-05.json').write_text(json.dumps([
+        {**pick('D1 vs D2', 'D1', odds=1.8, sport='basketball'), 'grade': 'B'},
+        {**pick('D3 vs D4', 'D3', odds=1.9, sport='hockey'), 'grade': 'A'},  # pending
+    ]), encoding='utf-8')
+    settled = {
+        '2026-10-21|football|O1|O2': {'status': 'settled', 'winner': 'home', 'score': '2-0'},
+        '2026-10-21|football|O3|O4': {'status': 'settled', 'winner': 'away', 'score': '0-1'},
+        '2026-11-15|volleyball|N1|N2': {'status': 'settled', 'winner': 'home', 'score': '3-0'},
+        '2026-11-15|volleyball|N3|N4': {'status': 'settled', 'winner': 'away', 'score': '1-3'},
+        '2026-12-05|basketball|D1|D2': {'status': 'settled', 'winner': 'home', 'score': '90-80'},
+    }
+    (res / 'forebet_settled.json').write_text(json.dumps(settled), encoding='utf-8')
+    sp = tmp_path / 'store.json'
+    sp.write_text(json.dumps({}), encoding='utf-8')
+    t._store_cache.update(mtime=None, index={}, path=None)
+
+    d = t.load_top(str(res), str(sp), is_subscriber=False)
+
+    assert [r['month'] for r in d['byMonth']] == ['2026-10', '2026-11', '2026-12']
+    assert sum(r['settled'] for r in d['byMonth']) == d['summary']['settled'] == 5
+    assert sum(r['won'] for r in d['byMonth']) == d['summary']['won'] == 3
+    assert sum(r['lost'] for r in d['byMonth']) == 2
+    assert sum(r['pending'] for r in d['byMonth']) == d['summary']['pending'] == 1
+    assert round(sum(r['profitUnits'] or 0 for r in d['byMonth']), 2) == d['summary']['profitUnits']
+
+    ga_months = d['byGrade']['A']['byMonth']
+    assert [r['month'] for r in ga_months] == ['2026-10', '2026-11', '2026-12']
+    assert ga_months[0]['won'] == 1 and ga_months[0]['lost'] == 0 and ga_months[0]['roi'] == 100.0
+    assert ga_months[1]['settled'] == 2 and ga_months[1]['won'] == 1 and ga_months[1]['lost'] == 1
+    assert ga_months[1]['profitUnits'] == -0.5 and ga_months[1]['roi'] == -25.0
+    assert ga_months[2]['settled'] == 0 and ga_months[2]['pending'] == 1 and ga_months[2]['roi'] is None
+    assert sum(r['settled'] for r in ga_months) == d['byGrade']['A']['summary']['settled']
+    assert round(sum(r['profitUnits'] or 0 for r in ga_months), 2) == d['byGrade']['A']['summary']['profitUnits']
+
+    gb_months = d['byGrade']['B']['byMonth']
+    assert [r['month'] for r in gb_months] == ['2026-10', '2026-12']
+    assert sum(r['settled'] for r in gb_months) == d['byGrade']['B']['summary']['settled']
+
+    assert [r['month'] for r in d['byPlan']['pro']['byMonth']] == ['2026-10', '2026-11', '2026-12']
+    assert [r['month'] for r in d['byPlan']['free']['byMonth']] == ['2026-10', '2026-12']
+    # Paywall intact: pending Grade A pick is still hidden from non-subscribers.
+    assert d['days'][0]['locked'] == 1

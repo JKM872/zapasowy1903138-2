@@ -298,6 +298,36 @@ def _summary(picks: List[Dict[str, Any]]) -> Dict[str, Any]:
     }
 
 
+def _by_month(picks: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    """Chronological month-by-month performance breakdown (YYYY-MM)."""
+    groups: Dict[str, List[Dict[str, Any]]] = {}
+    for p in picks:
+        ym = str(p.get('date') or '')[:7]
+        if re.fullmatch(r'\d{4}-\d{2}', ym):
+            groups.setdefault(ym, []).append(p)
+    rows: List[Dict[str, Any]] = []
+    for ym in sorted(groups.keys()):
+        s = _summary(groups[ym])
+        rows.append({
+            'month': ym,
+            'picks': s['picks'],
+            'settled': s['settled'],
+            'won': s['won'],
+            'lost': max(0, s['settled'] - s['won']),
+            'pending': s['pending'],
+            'void': s['void'],
+            'hitRate': s['hitRate'],
+            'roi': s['roi'],
+            'profitUnits': s['profitUnits'],
+            'roiAsStored': s['roiAsStored'],
+            'profitUnitsAsStored': s['profitUnitsAsStored'],
+            'pricedAsStored': s['pricedAsStored'],
+            'withdrawn': s['withdrawn'],
+            'clv': s['clv'],
+        })
+    return rows
+
+
 def _kick_sort(p: Dict[str, Any]) -> Tuple[str, str]:
     return (p.get('kickoffUtc') or f"{p['date']}T{p.get('time') or '00:00'}", p.get('match') or '')
 
@@ -753,6 +783,7 @@ def load_top(results_dir: str = RESULTS_DIR, store_path: str = STORE_PATH,
         by_grade[gk] = {
             'summary': g_sum,
             'bySport': {s: _summary(v) for s, v in sorted(g_sports.items(), key=lambda kv: -len(kv[1]))},
+            'byMonth': _by_month(g_picks),
         }
 
     # Also compute direct 2-tier Pro (Grade A) vs Free (Grade B+C) bankroll comparison
@@ -763,8 +794,8 @@ def load_top(results_dir: str = RESULTS_DIR, store_path: str = STORE_PATH,
     free_sum = _summary(free_picks)
     free_sum['bankroll'] = _bankroll(free_picks)
     by_plan = {
-        'pro': {'summary': pro_sum},
-        'free': {'summary': free_sum},
+        'pro': {'summary': pro_sum, 'byMonth': _by_month(pro_picks)},
+        'free': {'summary': free_sum, 'byMonth': _by_month(free_picks)},
     }
 
     used_free = (max(0, int(free_preview)) - remaining_free) if not is_subscriber else 0
@@ -773,6 +804,7 @@ def load_top(results_dir: str = RESULTS_DIR, store_path: str = STORE_PATH,
         'todayStatus': _today_status(results_dir, now.date().isoformat(), remote),
         'summary': summary,
         'bySport': {s: _summary(v) for s, v in sorted(by_sport.items(), key=lambda kv: -len(kv[1]))},
+        'byMonth': _by_month(everything),
         'byGrade': by_grade,
         'byPlan': by_plan,
         'isSubscriber': is_subscriber,

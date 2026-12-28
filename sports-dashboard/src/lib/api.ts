@@ -871,9 +871,28 @@ export interface TopDay {
   lockedByGrade?: Record<string, number>
 }
 
+export interface TopMonthlyRow {
+  month: string
+  picks: number
+  settled: number
+  won: number
+  lost: number
+  pending: number
+  void?: number
+  hitRate: number | null
+  roi: number | null
+  profitUnits: number | null
+  roiAsStored?: number | null
+  profitUnitsAsStored?: number | null
+  pricedAsStored?: number
+  withdrawn?: TopWithdrawn | number | null
+  clv?: TopClv | null
+}
+
 export interface TopGradeBucket {
   summary: TopSummary
   bySport: Record<string, TopSummary>
+  byMonth?: TopMonthlyRow[]
 }
 
 /** Local kick-off time (24 h) from kickoffUtc, else the scraped time. */
@@ -905,10 +924,11 @@ export interface TopResponse {
   todayStatus?: TopTodayStatus | null
   summary: TopSummary
   bySport: Record<string, TopSummary>
+  byMonth?: TopMonthlyRow[]
   byGrade?: Record<string, TopGradeBucket>
   byPlan?: {
-    pro?: { summary: TopSummary }
-    free?: { summary: TopSummary }
+    pro?: { summary: TopSummary; byMonth?: TopMonthlyRow[] }
+    free?: { summary: TopSummary; byMonth?: TopMonthlyRow[] }
   }
   days: TopDay[]
 }

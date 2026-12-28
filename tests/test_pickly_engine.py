@@ -573,3 +573,46 @@ def test_odds_gate_enforces_sport_thresholds_and_135_floor():
     assert api_server._passes_sport_odds_threshold('basketball', 1.35, 1.35) is True
 
 
+def test_away_pick_resolves_side_and_grades_a_without_focus_team():
+    import prediction_data_contract as pdc
+
+    row = {
+        'sport': 'basketball',
+        'favorite': 'away',
+        'scoring_pick': '2',
+        'scoring_prob': 74.0,
+        'scoring_edge': 9.5,
+        'forebet_prediction': '2',
+        'home_odds': 2.80,
+        'away_odds': 1.62,
+        'sofascore_home_win_prob': 18.0,
+        'sofascore_away_win_prob': 82.0,
+        'home_form': list('LLWLL'),
+        'away_form': list('WWWWW'),
+        'h2h_count': 6,
+    }
+    assert pdc._predicted_side(row) == 'away'
+    pdc.enrich_match_with_contract(row)
+    assert row['data_quality']['consensus_strength'] == 'moderate'
+    assert row['data_quality']['market_model_gap'] == pytest.approx(74.0 - (100.0 / 1.62), abs=0.1)
+    assert row['prediction_grade'] == 'A'
+
+
+def test_score_row_sets_focus_team_for_home_and_away_favorites():
+    base = {
+        'sport': 'hockey',
+        'forebet_fav_prob': 68.0,
+        'home_odds': 2.40,
+        'away_odds': 1.65,
+        'home_form': list('LLWLL'),
+        'away_form': list('WWWWL'),
+    }
+    away_row = pep.score_row({**base, 'favorite': 'away'})
+    assert away_row['scoring_pick'] == '2'
+    assert away_row['focus_team'] == 'away'
+
+    home_row = pep.score_row({**base, 'favorite': 'home', 'home_odds': 1.65, 'away_odds': 2.40})
+    assert home_row['scoring_pick'] == '1'
+    assert home_row['focus_team'] == 'home'
+
+

@@ -484,6 +484,20 @@ export interface MatchWinnerGradeSummary {
   profitUnits: number | null
 }
 
+export interface MatchWinnerMonthlyRow {
+  month: string
+  picks: number
+  settled: number
+  won: number
+  lost: number
+  pending: number
+  hitRate: number | null
+  roi: number | null
+  profitUnits: number | null
+  roiAsStored?: number | null
+  profitUnitsAsStored?: number | null
+}
+
 export interface StatsData {
   total_matches: number
   matches_with_predictions: number
@@ -496,6 +510,8 @@ export interface StatsData {
   match_winner?: {
     grade_a: MatchWinnerGradeSummary
     all_top: MatchWinnerGradeSummary
+    monthly_grade_a?: MatchWinnerMonthlyRow[]
+    monthly_all?: MatchWinnerMonthlyRow[]
     accuracy_7d: number | null
     roi_7d: number | null
     accuracy_30d: number | null

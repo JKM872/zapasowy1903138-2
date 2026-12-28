@@ -3,11 +3,13 @@
 // ============================================================================
 'use client'
 
+import { useState } from 'react'
 import Link from 'next/link'
 import { ArrowRight, Crown, Layers, Loader2, ShieldCheck, Trophy } from 'lucide-react'
 import { StatsOverview } from '@/components/stats/StatsOverview'
 import { AccuracyChart } from '@/components/stats/AccuracyChart'
 import { SportBreakdown } from '@/components/stats/SportBreakdown'
+import { MonthlyPerformanceTable } from '@/components/top/MonthlyPerformanceTable'
 import { SeoMethodologySection } from '@/components/shared/SeoMethodologySection'
 import { useStats } from '@/hooks/useMatches'
 import { cn } from '@/lib/utils'
@@ -102,7 +104,17 @@ function SecondaryMarketCard({
 
 export default function StatsPage() {
   const { data, isLoading, isError, error } = useStats()
+  const [monthlyScope, setMonthlyScope] = useState<'grade_a' | 'all_top'>('grade_a')
   const mwA = data?.match_winner?.grade_a
+  const monthlyA = data?.match_winner?.monthly_grade_a ?? []
+  const monthlyAll = data?.match_winner?.monthly_all ?? []
+  const effectiveScope = monthlyScope === 'grade_a' && monthlyA.length > 0
+    ? 'grade_a'
+    : (monthlyAll.length > 0 ? 'all_top' : 'grade_a')
+  const activeMonths = effectiveScope === 'grade_a' ? monthlyA : monthlyAll
+  const activeMonthlyTotal = effectiveScope === 'grade_a'
+    ? data?.match_winner?.grade_a
+    : data?.match_winner?.all_top
   const tb = data?.totals_and_btts
 
   return (
@@ -177,6 +189,45 @@ export default function StatsPage() {
             )}
 
             <StatsOverview data={data} />
+
+            {activeMonths.length > 0 && (
+              <MonthlyPerformanceTable
+                months={activeMonths}
+                total={activeMonthlyTotal}
+                title={effectiveScope === 'grade_a'
+                  ? 'Monthly Performance (Grade A)'
+                  : 'Monthly Performance (All TOP)'}
+                subtitle="Settled Match Winner 1-unit flat record month by month, with the cumulative All-Time total at the bottom."
+                headerRight={monthlyA.length > 0 && monthlyAll.length > 0 ? (
+                  <div className="inline-flex rounded-lg border border-border bg-muted/40 p-0.5 text-xs">
+                    <button
+                      type="button"
+                      onClick={() => setMonthlyScope('grade_a')}
+                      className={cn(
+                        'rounded-md px-2.5 py-1 font-medium transition-colors',
+                        effectiveScope === 'grade_a'
+                          ? 'bg-background text-foreground shadow-xs'
+                          : 'text-muted-foreground hover:text-foreground',
+                      )}
+                    >
+                      Grade A
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setMonthlyScope('all_top')}
+                      className={cn(
+                        'rounded-md px-2.5 py-1 font-medium transition-colors',
+                        effectiveScope === 'all_top'
+                          ? 'bg-background text-foreground shadow-xs'
+                          : 'text-muted-foreground hover:text-foreground',
+                      )}
+                    >
+                      All TOP
+                    </button>
+                  </div>
+                ) : undefined}
+              />
+            )}
 
             <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
               <AccuracyChart sportStats={data.sport_breakdown ?? []} />
