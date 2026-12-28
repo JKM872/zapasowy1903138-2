@@ -670,10 +670,10 @@
       },
       "forebet": null,
       "sofascore": {
-        "home": 10,
+        "home": 15,
         "draw": null,
-        "away": 90,
-        "votes": 100
+        "away": 85,
+        "votes": 205
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
@@ -1172,7 +1172,7 @@
         "home": 10,
         "draw": null,
         "away": 90,
-        "votes": 250
+        "votes": 427
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
@@ -1835,10 +1835,10 @@
       },
       "forebet": null,
       "sofascore": {
-        "home": 6,
+        "home": 8,
         "draw": null,
-        "away": 94,
-        "votes": 85
+        "away": 92,
+        "votes": 173
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
@@ -1909,7 +1909,7 @@
       "country": "",
       "sport": "volleyball",
       "matchUrl": "https://www.livesport.com/pl/mecz/siatkowka/kp-brno-AcYxcdHQ/tj-ostrava-dASwzZ9D/?mid=jR1luWIr",
-      "qualifies": false,
+      "qualifies": true,
       "channelQualifies": false,
       "channelSkipReasons": [
         "base_qualification_failed"
@@ -1952,7 +1952,7 @@
         "L",
         "L"
       ],
-      "formAdvantage": false,
+      "formAdvantage": true,
       "earlySeason": false,
       "seasonFormConflict": false,
       "form": {
@@ -2059,21 +2059,86 @@
       },
       "category": null,
       "nationalFriendly": false,
-      "odds": null,
-      "forebet": null,
-      "sofascore": null,
-      "sofascoreFound": null,
+      "odds": {
+        "home": 2.0,
+        "draw": null,
+        "away": 1.65,
+        "bookmaker": "Pinnacle"
+      },
+      "forebet": {
+        "prediction": "2",
+        "probability": 64.0,
+        "exactScore": "1-3",
+        "overUnder": "Over 3.5",
+        "btts": null,
+        "homeProb": 36,
+        "drawProb": null,
+        "awayProb": 64
+      },
+      "sofascore": {
+        "home": 14,
+        "draw": null,
+        "away": 86,
+        "votes": 172
+      },
+      "sofascoreFound": true,
       "sofascoreSkipReason": null,
       "focusTeam": "home",
-      "scoring": null,
+      "scoring": {
+        "pick": "2",
+        "prob": 66.8,
+        "ev": 0.103,
+        "edge": 6.2,
+        "kelly": 4.0,
+        "confidence": 58.0,
+        "dataQuality": 0.82
+      },
       "tennis": null,
       "baseball": null,
       "confidence": 0,
-      "value_bet": false,
-      "dataQuality": null,
-      "availability": null,
-      "explanation": null,
-      "predictionGrade": null
+      "value_bet": true,
+      "dataQuality": {
+        "sources_available": 4,
+        "quality_score": 1.0,
+        "h2h_available": true,
+        "h2h_neutral": false,
+        "forebet_available": true,
+        "sofascore_available": true,
+        "gemini_available": true,
+        "odds_available": true,
+        "form_available": true,
+        "h2h_count": 5,
+        "consensus_strength": "moderate",
+        "market_model_gap": 6.194,
+        "skip_reason": null
+      },
+      "availability": {
+        "home_days_since_last": null,
+        "away_days_since_last": null,
+        "home_matches_last_7d": 5,
+        "away_matches_last_7d": 5,
+        "home_retirement_flag": false,
+        "away_retirement_flag": false,
+        "schedule_density_home": "normal",
+        "schedule_density_away": "normal",
+        "fatigue_risk": "high",
+        "availability_impact": 0.0
+      },
+      "explanation": {
+        "primary_factors": [
+          "Positive expected value: 0.10",
+          "Source consensus: moderate (2/4)",
+          "Form advantage confirmed"
+        ],
+        "risk_factors": [
+          "Fatigue risk: high"
+        ],
+        "data_quality_note": "4/4 sources available (quality: 100%)",
+        "availability_note": "",
+        "expected_edge": 6.2,
+        "consensus_note": "moderate (2 sources agree)"
+      },
+      "predictionGrade": "B"
     },
     {
       "id": -6493333627977685890,
@@ -2493,10 +2558,10 @@
         "awayProb": 92
       },
       "sofascore": {
-        "home": 8,
+        "home": 9,
         "draw": null,
-        "away": 92,
-        "votes": 75
+        "away": 91,
+        "votes": 156
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
@@ -3249,7 +3314,7 @@
         "home": 23,
         "draw": null,
         "away": 77,
-        "votes": 70
+        "votes": 120
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
@@ -3494,10 +3559,10 @@
         "awayProb": 71
       },
       "sofascore": {
-        "home": 15,
+        "home": 17,
         "draw": null,
-        "away": 85,
-        "votes": 140
+        "away": 83,
+        "votes": 271
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
