@@ -3,6 +3,7 @@
 // ============================================================================
 'use client'
 
+import Link from 'next/link'
 import { Trophy, Medal, Target, Brain, BarChart3, TrendingUp, Loader2 } from 'lucide-react'
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
@@ -84,13 +85,57 @@ export default function LeaderboardPage() {
   return (
     <div className="mx-auto max-w-6xl space-y-5 px-3 py-6 sm:px-4">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">Data Sources</h1>
+        <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">Model Coverage &amp; Accuracy</h1>
         <p className="text-muted-foreground mt-1">
-          Where the data comes from and how many events it covers.
+          How each analytical signal layer contributes across tracked fixtures and how many events it covers.
           {!isLoading && (
             <> Based on {totalMatches.toLocaleString('en-GB')} events from the last 30 days.</>
           )}
         </p>
+      </div>
+
+      <section aria-label="Signal layers methodology" className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="rounded-xl border border-border bg-card p-4 space-y-1">
+          <p className="text-xs font-semibold text-foreground">Statistical Probability Model</p>
+          <p className="text-xs leading-relaxed text-muted-foreground">
+            Algorithmic win, draw, and goal projections calibrated against recent club form, home and away splits, and head-to-head results across 9 sports.
+          </p>
+        </div>
+        <div className="rounded-xl border border-border bg-card p-4 space-y-1">
+          <p className="text-xs font-semibold text-foreground">Community Fan Consensus</p>
+          <p className="text-xs leading-relaxed text-muted-foreground">
+            Pre-match crowd sentiment tracking vote volume and directional splits to spot public bias or strong consensus alignment before kick-off.
+          </p>
+        </div>
+        <div className="rounded-xl border border-border bg-card p-4 space-y-1">
+          <p className="text-xs font-semibold text-foreground">AI Match Engine</p>
+          <p className="text-xs leading-relaxed text-muted-foreground">
+            Multi-factor reasoning layer reviewing lineup news, rest schedules, trap risk, and market pricing context to grade selection conviction from A to C.
+          </p>
+        </div>
+        <div className="rounded-xl border border-border bg-card p-4 space-y-1">
+          <p className="text-xs font-semibold text-foreground">Bookmaker Odds Consensus</p>
+          <p className="text-xs leading-relaxed text-muted-foreground">
+            Pre-match decimal price tracking used to benchmark implied probabilities, detect significant line drops, and calculate Closing Line Value after settlement.
+          </p>
+        </div>
+      </section>
+
+      <section aria-label="Signal layer verification" className="rounded-xl border border-border/80 bg-card/60 p-4 space-y-2 text-xs leading-relaxed text-muted-foreground">
+        <h2 className="text-sm font-semibold text-foreground">How Coverage &amp; Accuracy Are Measured</h2>
+        <p>
+          Every fixture tracked on PicklyPro is logged with a pre-match UTC timestamp before kick-off so signal coverage counts reflect real eligible events from the rolling 30-day archive rather than backfilled estimates. Coverage percentages divide events carrying each layer by the total tracked slate; any layer without a verified count is explicitly marked as no data rather than extrapolated from another feed.
+        </p>
+        <p>
+          After full-time, graded selections settle automatically against official final scores and closing market prices to measure flat-stake return on investment, hit rate, and Closing Line Value across every supported competition. High-conviction Grade A picks remain masked before the start of play and unlock publicly once settled so visitors can independently audit every win, loss, and void in full transparency.
+        </p>
+      </section>
+
+      <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+        <span>Verify settled performance across public ledgers:</span>
+        <Link href="/stats" className="rounded-md border border-border px-2.5 py-1 text-foreground hover:bg-accent transition-colors">Public Stats</Link>
+        <Link href="/top" className="rounded-md border border-border px-2.5 py-1 text-foreground hover:bg-accent transition-colors">Top Picks</Link>
+        <Link href="/totals" className="rounded-md border border-border px-2.5 py-1 text-foreground hover:bg-accent transition-colors">Lines &amp; Totals</Link>
       </div>
 
       {isLoading ? (

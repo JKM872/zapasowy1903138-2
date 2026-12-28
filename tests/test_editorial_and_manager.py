@@ -346,3 +346,42 @@ class TestPillowCoverLayout:
             assert im.format == 'JPEG'
             assert im.size == (1280, 720)
 
+
+class TestSeoRetentionAndDedup:
+    def test_article_retention_raised_to_prevent_early_404s(self):
+        assert ea.MAX_STORED_ARTICLES >= 750
+
+    def test_data_driven_article_avoids_duplicated_bookmaker_line_phrase(self):
+        draft = ea._build_data_driven_article({
+            'date': '2026-12-26',
+            'time': '00:07',
+            'sport': 'hockey',
+            'league': 'NHL',
+            'home': 'Montreal Canadiens',
+            'away': 'Toronto Maple Leafs',
+            'market': 'over_under',
+            'line': 6.0,
+            'odds': 2.0,
+            'bookmaker': 'pinnacle',
+            'grade': 'B',
+            'pickLabel': 'UNDER 6',
+            'edgePct': 11.8,
+            'coverage': {'combinedHits': 10, 'combinedN': 17, 'combinedPct': 59.0},
+        })
+        body = json.dumps(draft, ensure_ascii=False)
+        assert 'around Bookmaker line' not in body
+        assert '6.0 at odds of 2.0' in body
+
+    def test_match_dedup_key_collapses_club_affixes_only(self):
+        k1 = ea._match_dedup_key({'date': '2026-12-05', 'sport': 'football', 'home': 'Manta FC', 'away': 'Mushuc Runa'})
+        k2 = ea._match_dedup_key({'date': '2026-12-05', 'sport': 'football', 'home': 'Manta', 'away': 'Mushuc Runa SC'})
+        assert k1 == k2
+        # Women/youth markers must stay distinct
+        w1 = ea._match_dedup_key({'date': '2026-12-05', 'sport': 'football', 'home': 'Arsenal', 'away': 'Chelsea'})
+        w2 = ea._match_dedup_key({'date': '2026-12-05', 'sport': 'football', 'home': 'Arsenal W', 'away': 'Chelsea'})
+        assert w1 != w2
+        u1 = ea._match_dedup_key({'date': '2026-12-05', 'sport': 'football', 'home': 'Hoffenheim', 'away': 'Freiburg'})
+        u2 = ea._match_dedup_key({'date': '2026-12-05', 'sport': 'football', 'home': 'Hoffenheim U19', 'away': 'Freiburg'})
+        assert u1 != u2
+
+

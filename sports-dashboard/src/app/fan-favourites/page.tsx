@@ -170,7 +170,7 @@ function PickCard({ p }: { p: FanPick }) {
             <span key={i} className="inline-flex items-center gap-1">
               {i > 0 && <span className="mx-0.5 text-muted-foreground">vs</span>}
               {name && <EntityAvatar name={name} sport={p.sport} media={media} size="xs" />}
-              <Link href={teamHref(name ?? '', p.sport)} className={cn('hover:underline', name === p.team && 'text-primary')}>{name}</Link>
+              <Link href={teamHref(name ?? '', p.sport)} rel="nofollow" className={cn('hover:underline', name === p.team && 'text-primary')}>{name}</Link>
             </span>
           ))}
           {p.league && <span className="ml-1 text-xs font-normal text-muted-foreground">{p.league}</span>}

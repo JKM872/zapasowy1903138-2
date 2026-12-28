@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import { AnalysisClient } from './AnalysisClient'
 import {
   SITE_ORIGIN,
@@ -96,6 +97,8 @@ export default function AnalysisPage() {
     },
   }
 
+  const archiveArticles = staticArticles.slice(36, 120)
+
   return (
     <>
       <script
@@ -103,6 +106,41 @@ export default function AnalysisPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionSchema) }}
       />
       <AnalysisClient initialArticles={initialArticles} />
+      {archiveArticles.length > 0 && (
+        <section
+          aria-label="Recent Match Previews Archive"
+          className="mx-auto max-w-6xl px-3 pb-8 sm:px-4"
+        >
+          <div className="rounded-xl border border-border bg-card p-5 space-y-4">
+            <div className="space-y-1">
+              <h2 className="text-lg font-bold tracking-tight text-foreground">
+                Recent Match Previews Archive
+              </h2>
+              <p className="text-xs text-muted-foreground">
+                Browse earlier pre-match briefings and historical form breakdowns across tracked competitions.
+              </p>
+            </div>
+            <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+              {archiveArticles.map((art) => (
+                <Link
+                  key={art.slug}
+                  href={`/analysis/${art.slug}`}
+                  className="group rounded-lg border border-border/80 bg-background/50 px-3 py-2 text-xs transition-colors hover:border-emerald-500/40 hover:bg-accent/50"
+                >
+                  <div className="flex items-center justify-between gap-2 text-[11px] text-muted-foreground">
+                    <span className="capitalize font-medium text-emerald-500">{art.sport}</span>
+                    <span className="tabular-nums">{art.date}</span>
+                  </div>
+                  <p className="mt-0.5 font-semibold text-foreground group-hover:text-emerald-500 transition-colors line-clamp-1">
+                    {art.home} vs {art.away}
+                  </p>
+                  <p className="text-[11px] text-muted-foreground line-clamp-1">{art.league}</p>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
     </>
   )
 }

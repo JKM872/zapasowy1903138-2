@@ -72,7 +72,7 @@ export function FestiveBanner() {
                 {HOLIDAY_PROMO.code}
               </button>
               <Link
-                href={`/pricing?promo=${HOLIDAY_PROMO.code}`}
+                href="/pricing"
                 className="hidden sm:inline-flex items-center gap-1 rounded-full border border-amber-300/40 bg-amber-400/20 px-2.5 py-0.5 text-[11px] font-semibold text-amber-200 hover:bg-amber-400/30 transition-colors"
               >
                 <Crown className="h-3 w-3 text-amber-300" />

@@ -4,7 +4,14 @@ import type { MetadataRoute } from 'next'
 export const dynamic = 'force-static'
 
 const PUBLIC_ALLOW = '/'
-const PRIVATE_DISALLOW = ['/my-bets']
+const PRIVATE_DISALLOW = [
+  '/my-bets',
+  '/vip-mcp/authorize',
+  '/team?',
+  '/match?',
+  '/analysis?',
+  '/pricing?',
+]
 
 export default function robots(): MetadataRoute.Robots {
   return {

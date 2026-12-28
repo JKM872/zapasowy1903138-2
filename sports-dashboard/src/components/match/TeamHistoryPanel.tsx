@@ -149,7 +149,7 @@ export function TeamHistoryCard({ name, sport, limit = 10, compact = false }: {
           <span className="truncate">{name}</span>
         </span>
         {compact && (
-          <Link href={teamHref(name, sport)} className="shrink-0 whitespace-nowrap text-xs text-primary hover:underline">
+          <Link href={teamHref(name, sport)} rel="nofollow" className="shrink-0 whitespace-nowrap text-xs text-primary hover:underline">
             Full history
           </Link>
         )}
@@ -173,7 +173,7 @@ export function TeamHistoryCard({ name, sport, limit = 10, compact = false }: {
               {data.suggestions.map((s, i) => (
                 <span key={s}>
                   {i > 0 && ', '}
-                  <Link href={teamHref(s, sport)} className="text-primary hover:underline">{s}</Link>
+                  <Link href={teamHref(s, sport)} rel="nofollow" className="text-primary hover:underline">{s}</Link>
                 </span>
               ))}
               ?

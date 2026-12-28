@@ -151,7 +151,7 @@ export function SidebarNavContent({
               size="sm"
               className="h-8 w-full gap-1.5 bg-gold-solid text-xs font-bold text-white hover:opacity-90"
             >
-              <Link href={isHolidayPromoActive() ? `/pricing?promo=${HOLIDAY_PROMO.code}` : '/pricing'} onClick={onNavigate}>
+              <Link href="/pricing" onClick={onNavigate}>
                 <Crown className="h-3.5 w-3.5" /> {isHolidayPromoActive() ? 'Claim Holiday -50%' : 'Unlock Pro'}
               </Link>
             </Button>

@@ -138,6 +138,7 @@ export function WatchlistDrawer() {
                   <div className="font-semibold text-sm flex flex-wrap items-center gap-1.5">
                     <Link
                       href={teamHref(item.homeTeam, item.sport)}
+                      rel="nofollow"
                       onClick={() => setOpen(false)}
                       className="hover:text-primary hover:underline"
                     >
@@ -146,6 +147,7 @@ export function WatchlistDrawer() {
                     <span className="text-muted-foreground font-normal text-xs">vs</span>
                     <Link
                       href={teamHref(item.awayTeam, item.sport)}
+                      rel="nofollow"
                       onClick={() => setOpen(false)}
                       className="hover:text-primary hover:underline"
                     >

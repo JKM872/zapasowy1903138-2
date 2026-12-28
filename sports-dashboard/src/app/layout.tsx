@@ -141,7 +141,6 @@ export const metadata: Metadata = {
     yandex: 'a2b794fc0f31a978',
   },
   alternates: {
-    canonical: '/',
     types: {
       'application/rss+xml': 'https://picklypro.com/feed.xml',
     },

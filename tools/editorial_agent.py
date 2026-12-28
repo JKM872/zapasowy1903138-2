@@ -58,7 +58,31 @@ DROPPING_PATH = ROOT / 'outputs' / 'dropping_odds.json'
 LINEUPS_PATH = ROOT / 'outputs' / 'lineups_latest.json'
 RESULTS_DIR = ROOT / 'results'
 SITE_URL = (os.getenv('FRONTEND_URL', '') or 'https://picklypro.com').rstrip('/')
-MAX_STORED_ARTICLES = 240
+MAX_STORED_ARTICLES = 750
+
+_CLUB_AFFIXES = frozenset({
+    'fc', 'cf', 'sc', 'ac', 'afc', 'fk', 'sk', 'nk', 'bk', 'cd', 'sd', 'ud',
+    'sv', 'tsv', 'vfb', 'vfl', 'rc', 'rcd', 'ssc', 'ca', 'cs', 'as', 'us',
+})
+
+
+def _dedup_team_key(name: Any, sport: str) -> str:
+    folded = fold(name, sport)
+    if not folded or sport in ('tennis', 'table_tennis'):
+        return folded
+    tokens = folded.split()
+    cleaned = [t for t in tokens if t not in _CLUB_AFFIXES]
+    return ' '.join(cleaned) if cleaned else folded
+
+
+def _match_dedup_key(item: Dict[str, Any]) -> Tuple[str, str, str, str]:
+    sport = str(item.get('sport') or '').lower()
+    return (
+        str(item.get('date') or '')[:10],
+        sport,
+        _dedup_team_key(item.get('home') or '', sport),
+        _dedup_team_key(item.get('away') or '', sport),
+    )
 
 # Free, 0-AI-token public sports RSS feeds for real breaking news & injury headlines
 _SPORTS_RSS_FEEDS: Dict[str, List[Tuple[str, str]]] = {
@@ -711,16 +735,16 @@ def _build_data_driven_article(d: Dict[str, Any]) -> Dict[str, Any]:
 
     if d['market'] == 'btts':
         market_phrase = 'Both Teams to Score market'
-        line_stat = f"BTTS odds {d.get('odds')}"
+        line_stat = f"odds of {d.get('odds')}"
     elif d['market'] == 'sets_ou' and line is not None:
         market_phrase = f"Sets Over/Under {line} line"
-        line_stat = f"Line {line} sets @ {d.get('odds')}"
+        line_stat = f"{line} sets at {d.get('odds')}"
     elif line is not None:
         market_phrase = f"Total {line} line"
-        line_stat = f"Bookmaker line {line} @ {d.get('odds')}"
+        line_stat = f"{line} at odds of {d.get('odds')}"
     else:
         market_phrase = 'match winner market'
-        line_stat = f"Market price {d.get('odds')}"
+        line_stat = f"odds of {d.get('odds')}"
 
     comb_pct = cov.get('combinedPct')
     comb_hits = cov.get('combinedHits')
@@ -1276,6 +1300,13 @@ def run_editorial_pipeline(
     existing_raw = pro_vault.read_vault(ARTICLES_VAULT_PATH) or _load_json(ARTICLES_PATH) or {}
     existing_list: List[Dict[str, Any]] = existing_raw.get('articles') or []
     existing_by_slug = {a['slug']: a for a in existing_list if isinstance(a, dict) and a.get('slug')}
+    existing_by_match: Dict[Tuple[str, str, str, str], Dict[str, Any]] = {}
+    for a in existing_list:
+        if isinstance(a, dict) and a.get('home') and a.get('away'):
+            mk = _match_dedup_key(a)
+            prev_mk = existing_by_match.get(mk)
+            if not prev_mk or (prev_mk.get('writerModel') in (None, '', 'pickly-data-desk') and a.get('writerModel') not in (None, '', 'pickly-data-desk')):
+                existing_by_match[mk] = a
 
     candidates = collect_story_candidates(
         target_date=target_date,
@@ -1287,11 +1318,16 @@ def run_editorial_pipeline(
 
     # Pre-filter fixtures already written by a real Gemini model BEFORE calling Decision 1 (saves tokens!)
     fresh_candidates = []
+    seen_fresh_keys = set()
     for c in candidates:
         c_slug = slugify(f"{c['date']}-{c['sport']}-{c['home']}-vs-{c['away']}")
-        prev = existing_by_slug.get(c_slug)
+        c_key = _match_dedup_key(c)
+        prev = existing_by_slug.get(c_slug) or existing_by_match.get(c_key)
         if prev and prev.get('writerModel') not in (None, '', 'pickly-data-desk'):
             continue
+        if c_key in seen_fresh_keys:
+            continue
+        seen_fresh_keys.add(c_key)
         fresh_candidates.append(c)
 
     if not fresh_candidates:
@@ -1303,9 +1339,12 @@ def run_editorial_pipeline(
 
     for idx, d in enumerate(chosen):
         slug = slugify(f"{d['date']}-{d['sport']}-{d['home']}-vs-{d['away']}")
-        prev = existing_by_slug.get(slug)
+        m_key = _match_dedup_key(d)
+        prev = existing_by_slug.get(slug) or existing_by_match.get(m_key)
         if prev and prev.get('writerModel') not in (None, '', 'pickly-data-desk'):
             continue
+        if prev and prev.get('slug') and prev['slug'] != slug:
+            slug = prev['slug']
 
         # Enforce hard per-run token budget and wall-clock deadline so newsroom never stalls CI
         used_so_far = gm.get_usage_stats()['totalTokens']
@@ -1402,6 +1441,7 @@ def run_editorial_pipeline(
             },
         })
         existing_by_slug[slug] = article
+        existing_by_match[m_key] = article
         new_articles.append(article)
 
     # Sort newest first and cap archive size

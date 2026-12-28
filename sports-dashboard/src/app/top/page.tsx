@@ -319,7 +319,7 @@ function MatchTeams({
         <span key={i} className="inline-flex items-center gap-1">
           {i > 0 && <span className="mx-0.5 text-muted-foreground">vs</span>}
           <EntityAvatar name={name} sport={sport} media={medias[i]} size="xs" />
-          <Link href={teamHref(name, sport)} className="hover:text-primary hover:underline" title={`Team history: ${name}`}>
+          <Link href={teamHref(name, sport)} rel="nofollow" className="hover:text-primary hover:underline" title={`Team history: ${name}`}>
             {name}
           </Link>
         </span>

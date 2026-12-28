@@ -413,7 +413,7 @@ function TotalsPickCard({ p, onNeedAuth }: { p: TotalsPick; onNeedAuth: () => vo
           {p.home && (
             <span className="inline-flex items-center gap-1.5">
               <EntityAvatar name={p.home} sport={p.sport} media={p.homeMedia} size="sm" />
-              <Link href={teamHref(p.home, p.sport)} className="hover:text-primary hover:underline">
+              <Link href={teamHref(p.home, p.sport)} rel="nofollow" className="hover:text-primary hover:underline">
                 {p.home}
               </Link>
             </span>
@@ -422,7 +422,7 @@ function TotalsPickCard({ p, onNeedAuth }: { p: TotalsPick; onNeedAuth: () => vo
           {p.away && (
             <span className="inline-flex items-center gap-1.5">
               <EntityAvatar name={p.away} sport={p.sport} media={p.awayMedia} size="sm" />
-              <Link href={teamHref(p.away, p.sport)} className="hover:text-primary hover:underline">
+              <Link href={teamHref(p.away, p.sport)} rel="nofollow" className="hover:text-primary hover:underline">
                 {p.away}
               </Link>
             </span>

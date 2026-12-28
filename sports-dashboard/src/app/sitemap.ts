@@ -11,6 +11,7 @@ const CORE_ROUTES: Array<{
   priority: number
 }> = [
   { path: '', changeFrequency: 'hourly', priority: 1.0 },
+  { path: '/live', changeFrequency: 'hourly', priority: 0.9 },
   { path: '/top', changeFrequency: 'hourly', priority: 0.9 },
   { path: '/totals', changeFrequency: 'hourly', priority: 0.9 },
   { path: '/dropping-odds', changeFrequency: 'hourly', priority: 0.8 },
@@ -24,7 +25,6 @@ const CORE_ROUTES: Array<{
   { path: '/leaderboard', changeFrequency: 'daily', priority: 0.6 },
   { path: '/about', changeFrequency: 'monthly', priority: 0.7 },
   { path: '/contact', changeFrequency: 'monthly', priority: 0.6 },
-  { path: '/team', changeFrequency: 'daily', priority: 0.4 },
   { path: '/how-to-use', changeFrequency: 'monthly', priority: 0.4 },
   { path: '/terms', changeFrequency: 'monthly', priority: 0.2 },
   { path: '/privacy', changeFrequency: 'monthly', priority: 0.2 },
@@ -37,12 +37,14 @@ function parseArticleDate(raw?: string): Date {
   return Number.isNaN(parsed.getTime()) ? new Date() : parsed
 }
 
+const STATIC_LAST_MOD = new Date('2026-12-27T00:00:00Z')
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date()
 
   const coreEntries: MetadataRoute.Sitemap = CORE_ROUTES.map((route) => ({
     url: `${SITE_ORIGIN}${route.path || '/'}`,
-    lastModified: now,
+    lastModified: route.changeFrequency === 'monthly' ? STATIC_LAST_MOD : now,
     changeFrequency: route.changeFrequency,
     priority: route.priority,
   }))
@@ -63,7 +65,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const toolEntries: MetadataRoute.Sitemap = BETTING_TOOLS.map((tool) => ({
     url: `${SITE_ORIGIN}/tools/${tool.slug}`,
-    lastModified: now,
+    lastModified: STATIC_LAST_MOD,
     changeFrequency: 'monthly',
     priority: 0.85,
   }))

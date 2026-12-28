@@ -256,6 +256,73 @@ function htmlToMarkdown(html, pathname) {
   return lines.join('\n')
 }
 
+const ARCHIVED_SPORT_SLUGS = new Set([
+  'football', 'basketball', 'tennis', 'hockey', 'baseball', 'volleyball', 'handball', 'rugby', 'mma',
+])
+
+function escapeHtml(text) {
+  return String(text || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;')
+}
+
+function buildArchivedArticleMarkdown(pathname, sportSlug) {
+  const safeSport = sportSlug && ARCHIVED_SPORT_SLUGS.has(sportSlug) ? sportSlug : null
+  const lines = [
+    '# 410 Gone — Match Preview Archived',
+    '',
+    `The pre-match briefing \`${pathname}\` has completed and been retired from PicklyPro's active archive (${SITE_ORIGIN}).`,
+    '',
+    '## Explore Active Coverage',
+    '- [Latest Match Analysis](https://picklypro.com/analysis)',
+  ]
+  if (safeSport) {
+    const label = safeSport.toUpperCase() === 'MMA' ? 'MMA' : `${safeSport[0].toUpperCase()}${safeSport.slice(1)}`
+    lines.push(`- [${label} Hub & Previews](https://picklypro.com/sports/${safeSport})`)
+  }
+  lines.push(
+    '- [PicklyPro Home & Live Board](https://picklypro.com/)',
+    '- [Top Picks & Public ROI](https://picklypro.com/top)',
+    '- [Public Stats Archive](https://picklypro.com/stats)',
+  )
+  return lines.join('\n')
+}
+
+function buildArchivedArticleHtml(pathname, sportSlug) {
+  const safeSport = sportSlug && ARCHIVED_SPORT_SLUGS.has(sportSlug) ? sportSlug : null
+  const safePath = escapeHtml(pathname)
+  const sportLabel = safeSport
+    ? (safeSport === 'mma' ? 'MMA' : `${safeSport[0].toUpperCase()}${safeSport.slice(1)}`)
+    : null
+  const sportLink = safeSport
+    ? `<a href="${SITE_ORIGIN}/sports/${safeSport}" style="display:inline-block;padding:10px 16px;border-radius:8px;border:1px solid #334155;color:#e2e8f0;text-decoration:none;font-weight:600;">${sportLabel} Previews</a>`
+    : ''
+  return `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="robots" content="noindex, follow" />
+  <title>Match Preview Archived | PicklyPro</title>
+</head>
+<body style="margin:0;background:#0b1120;color:#e2e8f0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:48px 20px;">
+  <main style="max-width:640px;margin:0 auto;background:#111827;border:1px solid #1f2937;border-radius:16px;padding:32px;">
+    <p style="margin:0 0 8px;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:#10b981;font-weight:700;">HTTP 410 &middot; Archived Briefing</p>
+    <h1 style="margin:0 0 12px;font-size:24px;line-height:1.25;">This match preview has been archived</h1>
+    <p style="margin:0 0 24px;color:#94a3b8;line-height:1.6;">The pre-match preview at <code>${safePath}</code> is no longer active because the event has passed. Browse current daily previews, verified stats, and live analytics below.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;">
+      <a href="${SITE_ORIGIN}/analysis" style="display:inline-block;padding:10px 16px;border-radius:8px;background:#10b981;color:#020617;text-decoration:none;font-weight:700;">Latest Analysis</a>
+      ${sportLink}
+      <a href="${SITE_ORIGIN}/" style="display:inline-block;padding:10px 16px;border-radius:8px;border:1px solid #334155;color:#e2e8f0;text-decoration:none;font-weight:600;">PicklyPro Home</a>
+    </div>
+  </main>
+</body>
+</html>`
+}
+
 function buildMarkdown404(pathname) {
   return [
     '# 404 Not Found',
@@ -589,16 +656,35 @@ async function proxyVipMcpToBackend(request, pathname, search) {
   }
   upstreamHeaders.set('User-Agent', UPSTREAM_UA)
   const hasBody = !['GET', 'HEAD'].includes(request.method.toUpperCase())
-  const upstreamResp = await fetch(`${API_ORIGIN}${pathname}${search}`, {
-    method: request.method,
-    headers: upstreamHeaders,
-    body: hasBody ? request.body : undefined,
-    redirect: 'manual',
-    signal: AbortSignal.timeout(15000),
-  })
+  let upstreamResp
+  try {
+    upstreamResp = await fetch(`${API_ORIGIN}${pathname}${search}`, {
+      method: request.method,
+      headers: upstreamHeaders,
+      body: hasBody ? request.body : undefined,
+      redirect: 'manual',
+      signal: AbortSignal.timeout(15000),
+    })
+  } catch {
+    return new Response(
+      JSON.stringify({ error: 'Upstream service temporarily unavailable' }),
+      {
+        status: 503,
+        headers: {
+          'Content-Type': 'application/json; charset=utf-8',
+          'Retry-After': '30',
+          'Cache-Control': 'private, no-store, max-age=0',
+          'X-Robots-Tag': 'noindex, nofollow',
+          'Strict-Transport-Security': 'max-age=31536000; includeSubDomains; preload',
+          'X-Content-Type-Options': 'nosniff',
+        },
+      },
+    )
+  }
   const respHeaders = new Headers(upstreamResp.headers)
   respHeaders.set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains; preload')
   respHeaders.set('X-Content-Type-Options', 'nosniff')
+  respHeaders.set('X-Robots-Tag', 'noindex, nofollow')
   if (pathname.startsWith('/mcp/vip') || pathname.startsWith('/oauth/')) {
     respHeaders.set('Cache-Control', 'private, no-store, max-age=0')
   }
@@ -644,14 +730,72 @@ export default {
       return proxyVipMcpToBackend(request, url.pathname, url.search)
     }
 
+    // 2c. Canonical URL redirects (301) for trailing slashes and .html suffixes
+    if (request.method === 'GET' || request.method === 'HEAD') {
+      if (url.pathname.length > 1 && url.pathname.endsWith('/')) {
+        const cleanPath = url.pathname.replace(/\/+$/, '') || '/'
+        return Response.redirect(`${SITE_ORIGIN}${cleanPath}${url.search}`, 301)
+      }
+      if (url.pathname.endsWith('.html')) {
+        const stripped = url.pathname === '/index.html' ? '/' : url.pathname.slice(0, -5)
+        return Response.redirect(`${SITE_ORIGIN}${stripped}${url.search}`, 301)
+      }
+    }
+
     // 3. Fetch underlying static asset from Cloudflare Assets binding
     const assetReq = new Request(request.url, {
       method: request.method === 'HEAD' ? 'HEAD' : 'GET',
       headers: { Accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8' },
+      redirect: 'manual',
     })
-    const assetResp = await env.ASSETS.fetch(assetReq)
+    let assetResp
+    try {
+      assetResp = await env.ASSETS.fetch(assetReq)
+    } catch {
+      const headers = new Headers({
+        'Content-Type': 'text/plain; charset=utf-8',
+        'Retry-After': '15',
+        'Cache-Control': 'no-store',
+        'X-Robots-Tag': 'noindex, nofollow',
+      })
+      applySecurityHeaders(headers)
+      return new Response(request.method === 'HEAD' ? null : 'Service temporarily unavailable. Please retry shortly.', {
+        status: 503,
+        headers,
+      })
+    }
+    if (assetResp.status >= 300 && assetResp.status < 400) {
+      const headers = new Headers(assetResp.headers)
+      applySecurityHeaders(headers)
+      return new Response(assetResp.body, {
+        status: assetResp.status,
+        statusText: assetResp.statusText,
+        headers,
+      })
+    }
     const mdRequested = wantsMarkdown(request)
     const contentType = (assetResp.headers.get('content-type') || '').toLowerCase()
+
+    // 3b. Return HTTP 410 Gone for retired dated match previews
+    if (assetResp.status === 404) {
+      const archivedMatch = url.pathname.match(/^\/analysis\/(\d{4}-\d{2}-\d{2})-([a-z]+)-[a-z0-9-]+$/i)
+      if (archivedMatch) {
+        const sportSlug = archivedMatch[2].toLowerCase()
+        const validSport = ARCHIVED_SPORT_SLUGS.has(sportSlug) ? sportSlug : null
+        const body = mdRequested
+          ? buildArchivedArticleMarkdown(url.pathname, validSport)
+          : buildArchivedArticleHtml(url.pathname, validSport)
+        const headers = new Headers({
+          'Content-Type': mdRequested ? 'text/markdown; charset=utf-8' : 'text/html; charset=utf-8',
+          'X-Robots-Tag': 'noindex, follow',
+          'Cache-Control': 'public, max-age=3600',
+          Vary: 'Accept',
+          Link: DISCOVERY_LINK_HEADER,
+        })
+        applySecurityHeaders(headers)
+        return new Response(request.method === 'HEAD' ? null : body, { status: 410, headers })
+      }
+    }
 
     // 4. Agent-friendly Markdown 404
     if (assetResp.status === 404 && mdRequested) {

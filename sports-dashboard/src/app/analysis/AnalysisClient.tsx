@@ -124,7 +124,7 @@ function ArticleReader({
 
   const handleShare = async () => {
     const url = typeof window !== 'undefined'
-      ? `${window.location.origin}/analysis?article=${encodeURIComponent(article.slug)}`
+      ? `${window.location.origin}/analysis/${encodeURIComponent(article.slug)}`
       : ''
     try {
       await navigator.clipboard.writeText(url)
@@ -216,6 +216,7 @@ function ArticleReader({
           <div className="flex flex-wrap items-center gap-3">
             <Link
               href={teamHref(article.home, article.sport)}
+              rel="nofollow"
               className="inline-flex items-center gap-2 font-semibold text-sm hover:text-primary hover:underline"
             >
               <EntityAvatar name={article.home} sport={article.sport} media={article.homeMedia} size="sm" />
@@ -224,6 +225,7 @@ function ArticleReader({
             <span className="text-xs font-bold uppercase text-muted-foreground">vs</span>
             <Link
               href={teamHref(article.away, article.sport)}
+              rel="nofollow"
               className="inline-flex items-center gap-2 font-semibold text-sm hover:text-primary hover:underline"
             >
               <EntityAvatar name={article.away} sport={article.sport} media={article.awayMedia} size="sm" />

@@ -65,6 +65,7 @@ export function MatchHeaderHero({
         </div>
         <Link
           href={teamHref(name, match.sport)}
+          rel="nofollow"
           className="max-w-full break-words text-center text-xs font-bold leading-tight hover:text-primary hover:underline sm:text-sm"
           title={`Team history: ${name}`}
         >
