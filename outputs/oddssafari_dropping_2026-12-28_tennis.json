@@ -1,0 +1,209 @@
+{
+  "meta": {
+    "generated_at": "2026-12-28T03:02:39.683584+01:00",
+    "target_date": "2026-12-28",
+    "filter": {
+      "min_odds": 1.35,
+      "max_odds": 2.5,
+      "per_sport_range": true
+    },
+    "totals": {
+      "events": 2,
+      "qualified": 1
+    },
+    "enrichment_status_counts": {
+      "enriched": 0,
+      "resolve_failed": 0,
+      "process_match_error": 0,
+      "enriched_sofascore_only": 1
+    },
+    "skip_reason_counts": {
+      "odds_out_of_range": 1
+    },
+    "odds_change_counts": {
+      "down": 0,
+      "up": 0,
+      "flat": 0,
+      "new": 2
+    },
+    "elapsed_seconds": 35.5,
+    "dry_run": false
+  },
+  "events": [
+    {
+      "league": "United Cup",
+      "match_url": "https://www.oddssafari.com/matches/tennis/united-cup/lehecka-j.-vs-tsitsipas-s./49121994?MarketTypeID=301",
+      "match_id": "49121994",
+      "sport_slug": "tennis",
+      "sport": "tennis",
+      "home_team": "Lehecka J.",
+      "away_team": "Tsitsipas S.",
+      "event_date": "02/01",
+      "event_time": "08:00",
+      "outcome": "2",
+      "open_odds": 2.7,
+      "current_odds": 2.29,
+      "drop_pct": 15.0,
+      "max_odds": 2.75,
+      "sport_page_id": "30",
+      "notes": [],
+      "qualifies": true,
+      "skip_reason": null,
+      "dropped_outcome": "2",
+      "focus_team": "away",
+      "away_team_focus": true,
+      "enrichment_status": "enriched_sofascore_only",
+      "livesport_url": null,
+      "livesport_confidence": 0.0,
+      "enrichment": {
+        "home_form": [
+          "W",
+          "W",
+          "L",
+          "L",
+          "W"
+        ],
+        "home_form_overall": [
+          "W",
+          "W",
+          "L",
+          "L",
+          "W"
+        ],
+        "form_source": "sofascore_api",
+        "away_form": [
+          "L",
+          "W",
+          "W",
+          "W",
+          "L"
+        ],
+        "away_form_overall": [
+          "L",
+          "W",
+          "W",
+          "W",
+          "L"
+        ],
+        "h2h_count": 5,
+        "home_wins_in_h2h_last5": 2,
+        "away_wins_in_h2h_last5": 3,
+        "h2h_source": "sofascore_api",
+        "win_rate": 0.6,
+        "sofascore_event_id": 17666646,
+        "sofascore_home_team_id": 254742,
+        "sofascore_away_team_id": 122366,
+        "home_team": "Lehecka J.",
+        "away_team": "Tsitsipas S.",
+        "sport": "tennis",
+        "league": "United Cup",
+        "match_time": "08:00",
+        "sofascore_home_win_prob": 54,
+        "sofascore_draw_prob": null,
+        "sofascore_away_win_prob": 46,
+        "sofascore_total_votes": 402
+      },
+      "enrichment_error": null
+    },
+    {
+      "league": "Six Kings Slam",
+      "match_url": "https://www.oddssafari.com/matches/tennis/six-kings-slam/alcaraz-c.-vs-musetti-l./57128152?MarketTypeID=301",
+      "match_id": "57128152",
+      "sport_slug": "tennis",
+      "sport": "tennis",
+      "home_team": "Alcaraz C.",
+      "away_team": "Musetti L.",
+      "event_date": "28/12",
+      "event_time": "16:30",
+      "outcome": "1",
+      "open_odds": 1.25,
+      "current_odds": 1.11,
+      "drop_pct": 12.0,
+      "max_odds": 1.12,
+      "sport_page_id": "30",
+      "notes": [],
+      "qualifies": false,
+      "skip_reason": "odds_out_of_range",
+      "dropped_outcome": "1",
+      "focus_team": "home",
+      "away_team_focus": false
+    }
+  ],
+  "qualified": [
+    {
+      "league": "United Cup",
+      "match_url": "https://www.oddssafari.com/matches/tennis/united-cup/lehecka-j.-vs-tsitsipas-s./49121994?MarketTypeID=301",
+      "match_id": "49121994",
+      "sport_slug": "tennis",
+      "sport": "tennis",
+      "home_team": "Lehecka J.",
+      "away_team": "Tsitsipas S.",
+      "event_date": "02/01",
+      "event_time": "08:00",
+      "outcome": "2",
+      "open_odds": 2.7,
+      "current_odds": 2.29,
+      "drop_pct": 15.0,
+      "max_odds": 2.75,
+      "sport_page_id": "30",
+      "notes": [],
+      "qualifies": true,
+      "skip_reason": null,
+      "dropped_outcome": "2",
+      "focus_team": "away",
+      "away_team_focus": true,
+      "enrichment_status": "enriched_sofascore_only",
+      "livesport_url": null,
+      "livesport_confidence": 0.0,
+      "enrichment": {
+        "home_form": [
+          "W",
+          "W",
+          "L",
+          "L",
+          "W"
+        ],
+        "home_form_overall": [
+          "W",
+          "W",
+          "L",
+          "L",
+          "W"
+        ],
+        "form_source": "sofascore_api",
+        "away_form": [
+          "L",
+          "W",
+          "W",
+          "W",
+          "L"
+        ],
+        "away_form_overall": [
+          "L",
+          "W",
+          "W",
+          "W",
+          "L"
+        ],
+        "h2h_count": 5,
+        "home_wins_in_h2h_last5": 2,
+        "away_wins_in_h2h_last5": 3,
+        "h2h_source": "sofascore_api",
+        "win_rate": 0.6,
+        "sofascore_event_id": 17666646,
+        "sofascore_home_team_id": 254742,
+        "sofascore_away_team_id": 122366,
+        "home_team": "Lehecka J.",
+        "away_team": "Tsitsipas S.",
+        "sport": "tennis",
+        "league": "United Cup",
+        "match_time": "08:00",
+        "sofascore_home_win_prob": 54,
+        "sofascore_draw_prob": null,
+        "sofascore_away_win_prob": 46,
+        "sofascore_total_votes": 402
+      },
+      "enrichment_error": null
+    }
+  ]
+}
