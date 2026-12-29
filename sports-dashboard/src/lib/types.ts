@@ -592,6 +592,30 @@ export interface OddsMoveSide {
   source?: string | null
 }
 
+export interface OddsMoveCause {
+  category:
+    | 'lineup_injury'
+    | 'confirmed_xi'
+    | 'fatigue_schedule'
+    | 'cup_rotation'
+    | 'motivation_context'
+    | 'weather_pitch'
+    | 'coach_offfield'
+    | 'sharp_money'
+    | 'market_unknown'
+    | string
+  label: string
+  confidence: 'high' | 'medium' | 'low' | string
+  summary: string
+  signals?: string[]
+  checkedAt?: string | null
+}
+
+export interface OddsTrajectoryPoint {
+  ts: string
+  price: number
+}
+
 /** Dropping on our pick = market agrees ("with"); rising = against. */
 export interface OddsMove {
   pick: OddsMoveSide | null
@@ -599,6 +623,12 @@ export interface OddsMove {
   stance: 'with' | 'against' | 'flat' | null
   line: string
   noPick?: boolean
+  morningOdds?: number | null
+  afternoonOdds?: number | null
+  morningToAfternoonPct?: number | null
+  velocity?: string | null
+  trajectory?: OddsTrajectoryPoint[]
+  cause?: OddsMoveCause | null
 }
 
 export interface TeamNewsPlayer {

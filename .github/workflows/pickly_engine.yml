@@ -10,9 +10,19 @@ name: PicklyPro Engine (Livesport-first)
 
 on:
   schedule:
-    # 5 dynamic refreshes/day on non-round minute :23 (off-peak GitHub Actions):
-    # 03:23, 07:23, 11:23, 15:23, 19:23 CET (winter).
-    - cron: '23 2,6,10,14,18 * * *'
+    # DST-safe Warsaw slots (CET=UTC+1, CEST=UTC+2); schedule-gate runs each local hour once:
+    # 04:07 Warsaw -> early opening odds baseline
+    - cron: '7 2 * * *'
+    - cron: '7 3 * * *'
+    # 08:07 Warsaw -> mandatory morning PicklyPro Engine run (opening baseline + A/B/C/D)
+    - cron: '7 6 * * *'
+    - cron: '7 7 * * *'
+    # 15:07 Warsaw -> mandatory afternoon run (full 08:00->15:00 drops & rises check)
+    - cron: '7 13 * * *'
+    - cron: '7 14 * * *'
+    # 19:07 Warsaw -> pre-evening kickoff refresh
+    - cron: '7 17 * * *'
+    - cron: '7 18 * * *'
 
   workflow_dispatch:
     inputs:
@@ -66,7 +76,40 @@ env:
   PYTHONUNBUFFERED: '1'
 
 jobs:
+  schedule-gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    outputs:
+      proceed: ${{ steps.check.outputs.proceed }}
+      slot: ${{ steps.check.outputs.slot }}
+    steps:
+      - name: Gate DST-paired Warsaw hours
+        id: check
+        run: |
+          if [ "${{ github.event_name }}" != "schedule" ]; then
+            echo "proceed=true" >> "$GITHUB_OUTPUT"
+            echo "slot=manual" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          LOCAL_HOUR=$(TZ='Europe/Warsaw' date +%H)
+          case "$LOCAL_HOUR" in
+            04) SLOT=early; PROCEED=true ;;
+            08) SLOT=morning; PROCEED=true ;;
+            15) SLOT=afternoon; PROCEED=true ;;
+            19) SLOT=evening; PROCEED=true ;;
+            *)
+              echo "Skipping duplicate DST fire (Europe/Warsaw hour=$LOCAL_HOUR)"
+              SLOT=skip
+              PROCEED=false
+              ;;
+          esac
+          echo "proceed=$PROCEED" >> "$GITHUB_OUTPUT"
+          echo "slot=$SLOT" >> "$GITHUB_OUTPUT"
+          echo "Schedule gate: Warsaw hour=$LOCAL_HOUR -> slot=$SLOT proceed=$PROCEED"
+
   run-engine:
+    needs: schedule-gate
+    if: needs.schedule-gate.outputs.proceed == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 210
 
@@ -259,8 +302,8 @@ jobs:
           if-no-files-found: warn
 
   commit-results:
-    needs: run-engine
-    if: always()
+    needs: [schedule-gate, run-engine]
+    if: always() && needs.schedule-gate.outputs.proceed == 'true'
     runs-on: ubuntu-latest
     permissions:
       contents: write

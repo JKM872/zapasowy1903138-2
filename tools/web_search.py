@@ -155,7 +155,7 @@ def _call(provider: str, key: str, q: str):
 
 
 def search(match_key: str, sport: str, home: str, away: str, day: str, tier: str = 'ab',
-           call=_call) -> Tuple[List[Dict[str, str]], Optional[str]]:
+           call=_call, query_override: Optional[str] = None) -> Tuple[List[Dict[str, str]], Optional[str]]:
     """-> (results, provider) or ([], None). Never raises."""
     month = day[:7]
     u = load_usage(month)
@@ -166,7 +166,9 @@ def search(match_key: str, sport: str, home: str, away: str, day: str, tier: str
     if ck in cache:
         _stat('cache_hit')
         return cache[ck]['results'], cache[ck]['provider']
-    q = query(sport, home, away, day)
+    q = (query_override.strip()
+         if isinstance(query_override, str) and query_override.strip()
+         else query(sport, home, away, day))
     for provider in ('tavily', 'brave'):
         ks = keys(provider)
         if not ks:

@@ -9,9 +9,10 @@ name: Availability refresh (player availability for the main e-mails)
 # Never fails the pipeline: the agent step ends with `|| echo`.
 on:
   schedule:
-    - cron: '37 11 * * *'
-    - cron: '7 14 * * *'
-    - cron: '7 15 * * *'
+    - cron: '37 7 * * *'   # 08:37 CET — morning availability right after 08:00 engine
+    - cron: '37 11 * * *'  # 12:37 CET — midday refresh
+    - cron: '37 13 * * *'  # 14:37 CET — fresh right before 15:00 movement & cause analysis
+    - cron: '37 15 * * *'  # 16:37 CET — evening lineups
   workflow_dispatch:
     inputs:
       date:

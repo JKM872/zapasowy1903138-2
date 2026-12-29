@@ -1,11 +1,42 @@
 'use client'
 
-import type { OddsMove, OddsMoveSide, TeamNews, TeamNewsPlayer } from '@/lib/types'
+import type { OddsMove, OddsMoveCause, OddsMoveSide, TeamNews, TeamNewsPlayer } from '@/lib/types'
 import { cn } from '@/lib/utils'
 
 function arrow(mv: OddsMoveSide): string {
   if (mv.direction === 'flat') return `= ${Math.round(mv.changePct)}%`
   return `${mv.direction === 'down' ? '▼' : '▲'}${Math.abs(Math.round(mv.changePct))}%`
+}
+
+const CAUSE_TONE: Record<string, string> = {
+  lineup_injury: 'border-rose-500/40 bg-rose-500/10 text-rose-500 dark:text-rose-400',
+  confirmed_xi: 'border-amber-500/40 bg-amber-500/10 text-amber-600 dark:text-amber-400',
+  fatigue_schedule: 'border-violet-500/40 bg-violet-500/10 text-violet-600 dark:text-violet-400',
+  cup_rotation: 'border-violet-500/40 bg-violet-500/10 text-violet-600 dark:text-violet-400',
+  motivation_context: 'border-sky-500/40 bg-sky-500/10 text-sky-600 dark:text-sky-400',
+  weather_pitch: 'border-cyan-500/40 bg-cyan-500/10 text-cyan-600 dark:text-cyan-400',
+  coach_offfield: 'border-amber-500/40 bg-amber-500/10 text-amber-600 dark:text-amber-400',
+  sharp_money: 'border-sky-500/40 bg-sky-500/10 text-sky-600 dark:text-sky-400',
+  market_unknown: 'border-border bg-muted/50 text-muted-foreground',
+}
+
+export function MovementCausePill({
+  cause,
+  className,
+}: {
+  cause?: Pick<OddsMoveCause, 'category' | 'label' | 'confidence' | 'summary'> | null
+  className?: string
+}) {
+  if (!cause?.label) return null
+  const tone = CAUSE_TONE[cause.category] ?? CAUSE_TONE.market_unknown
+  return (
+    <span
+      title={cause.summary || cause.label}
+      className={cn('inline-flex shrink-0 items-center rounded-full border px-2 py-0.5 text-[10px] font-semibold', tone, className)}
+    >
+      {cause.label}
+    </span>
+  )
 }
 
 /** Small ▲/▼ % chip for the picked side. Green = market agrees, red = against. */
@@ -15,9 +46,10 @@ export function OddsMoveBadge({ move, className }: { move?: OddsMove | null; cla
   const tone = move.stance === 'with' ? 'text-emerald-400 border-emerald-500/40 bg-emerald-500/10'
     : move.stance === 'against' ? 'text-rose-400 border-rose-500/40 bg-rose-500/10'
       : 'text-muted-foreground border-border'
+  const tip = move.cause?.summary ? `${move.line} — ${move.cause.summary}` : move.line
   return (
     <span
-      title={move.line}
+      title={tip}
       className={cn('inline-flex shrink-0 items-center rounded border px-1 py-0 text-[9px] font-semibold tabular-nums', tone, className)}
     >
       {move.pick ? '' : 'opp '}{arrow(mv)}
@@ -28,7 +60,29 @@ export function OddsMoveBadge({ move, className }: { move?: OddsMove | null; cla
 export function OddsMoveLine({ move, className }: { move?: OddsMove | null; className?: string }) {
   if (!move?.line) return null
   const tone = move.stance === 'with' ? 'text-emerald-400' : move.stance === 'against' ? 'text-rose-400' : 'text-muted-foreground'
-  return <p className={cn('text-xs', tone, className)}>📈 {move.line}</p>
+  const hasCheckpoints = typeof move.morningOdds === 'number' && typeof move.afternoonOdds === 'number'
+  const showCause = Boolean(move.cause?.summary && move.cause.category !== 'market_unknown')
+  return (
+    <div className={cn('space-y-1', className)}>
+      <p className={cn('text-xs', tone)}>
+        📈 {move.line}
+        {hasCheckpoints && (
+          <span className="ml-2 font-mono text-[10px] text-muted-foreground tabular-nums">
+            (08:00 {move.morningOdds!.toFixed(2)} → 15:00 {move.afternoonOdds!.toFixed(2)}
+            {typeof move.morningToAfternoonPct === 'number'
+              ? ` ${move.morningToAfternoonPct > 0 ? '+' : ''}${move.morningToAfternoonPct.toFixed(1)}%`
+              : ''})
+          </span>
+        )}
+      </p>
+      {showCause && move.cause && (
+        <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-muted-foreground">
+          <MovementCausePill cause={move.cause} />
+          <span>{move.cause.summary}</span>
+        </div>
+      )}
+    </div>
+  )
 }
 
 /** "2 stars out" for our side (red) and the opponent (neutral). */

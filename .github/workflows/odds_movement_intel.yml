@@ -1,0 +1,114 @@
+name: Odds Movement & Cause Analyzer (Drops + Rises)
+
+on:
+  workflow_run:
+    workflows: ["PicklyPro Engine (Livesport-first)", "OddsSafari Dropping Odds Pipeline"]
+    types: [completed]
+  schedule:
+    # DST-safe Warsaw safety checkpoints: 08:45, 12:45, 15:45, 19:45 Warsaw
+    - cron: '45 6,7,10,11,13,14,17,18 * * *'
+  workflow_dispatch:
+    inputs:
+      date:
+        description: 'Date YYYY-MM-DD (empty = today Europe/Warsaw)'
+        required: false
+        default: ''
+      use_search:
+        description: 'Enable budgeted grounded web search + free Groq cause synthesis'
+        required: false
+        default: true
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency:
+  group: odds-movement-intel
+  cancel-in-progress: false
+
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PYTHONUNBUFFERED: '1'
+      PYTHONIOENCODING: utf-8
+    steps:
+      - name: Gate DST-paired Warsaw hours
+        id: gate
+        run: |
+          if [ "${{ github.event_name }}" != "schedule" ]; then
+            echo "proceed=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          LOCAL_HOUR=$(TZ='Europe/Warsaw' date +%H)
+          case "$LOCAL_HOUR" in
+            08|12|15|19)
+              echo "proceed=true" >> "$GITHUB_OUTPUT"
+              echo "Running odds movement intel at Warsaw hour=$LOCAL_HOUR"
+              ;;
+            *)
+              echo "proceed=false" >> "$GITHUB_OUTPUT"
+              echo "Skipping duplicate DST fire (Europe/Warsaw hour=$LOCAL_HOUR)"
+              ;;
+          esac
+
+      - uses: actions/checkout@v6
+        if: steps.gate.outputs.proceed == 'true'
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v6
+        if: steps.gate.outputs.proceed == 'true'
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install dependencies
+        if: steps.gate.outputs.proceed == 'true'
+        run: pip install -q requests
+
+      - name: Analyze odds drops, rises, checkpoints & causes
+        if: steps.gate.outputs.proceed == 'true'
+        env:
+          TAVILY_API_KEYS: ${{ secrets.TAVILY_API_KEYS }}
+          BRAVE_API_KEYS: ${{ secrets.BRAVE_API_KEYS }}
+          GROQ_API_KEYS: ${{ secrets.GROQ_API_KEYS }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GROQ_API_KEY_2: ${{ secrets.GROQ_API_KEY_2 }}
+          GROQ_API_KEY_3: ${{ secrets.GROQ_API_KEY_3 }}
+          GROQ_API_KEY_4: ${{ secrets.GROQ_API_KEY_4 }}
+        run: |
+          DAY="${{ github.event.inputs.date }}"
+          [ -z "$DAY" ] && DAY=$(TZ='Europe/Warsaw' date +%F)
+          echo "DAY=$DAY" >> "$GITHUB_ENV"
+          SEARCH_FLAG="--use-search"
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ github.event.inputs.use_search }}" = "false" ]; then
+            SEARCH_FLAG=""
+          fi
+          python -u tools/odds_cause_analyzer.py "$DAY" $SEARCH_FLAG
+
+      - name: Commit odds movement causes
+        if: always() && steps.gate.outputs.proceed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add results/odds_causes_*.json 2>/dev/null || true
+          git add -f outputs/search_usage_*.json 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo "No odds cause updates to commit."
+            exit 0
+          fi
+          git commit -q -m "data: odds movement causes ${DAY:-$(date -u +%F)} [skip ci]"
+          pushed=false
+          for attempt in 1 2 3 4; do
+            if git push origin HEAD:main; then
+              pushed=true
+              break
+            fi
+            git stash push --include-untracked -m "auto-rebase-odds-causes" >/dev/null 2>&1 || true
+            git pull --rebase -X theirs origin main || git rebase --abort 2>/dev/null || true
+            git stash pop >/dev/null 2>&1 || true
+            sleep $(( attempt * 3 ))
+          done
+          [ "$pushed" = "true" ] || exit 1

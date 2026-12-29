@@ -9,7 +9,8 @@ name: Multi-Source Lineups & Injuries Sync (RotoWire + SportsGambler + ESPN + Tr
 #   - Transfermarkt (17 European football leagues)
 on:
   schedule:
-    - cron: '17 10,13,16,19 * * *'
+    # Fresh multi-source lineups ~15 min before 08:00 & 15:00 Warsaw engine runs (CET/CEST covered)
+    - cron: '47 6,10,13,16,19 * * *'
   workflow_dispatch:
     inputs:
       date:

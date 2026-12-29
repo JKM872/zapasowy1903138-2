@@ -668,6 +668,42 @@ export interface DroppingOddsEvent {
   smartMoneyLocked?: boolean
   /** Historical verdict for moves in the same sport and side. */
   verdict?: DropVerdict
+  cause?: import('./types').OddsMoveCause | null
+  causeCategory?: string | null
+  causeLabel?: string | null
+  morningOdds?: number | null
+  afternoonOdds?: number | null
+  morningToAfternoonPct?: number | null
+  velocity?: string | null
+}
+
+export interface MarketMoverEvent {
+  matchId?: string
+  sport: string
+  homeTeam?: string
+  awayTeam?: string
+  match?: string
+  league?: string
+  eventDate: string
+  eventTime?: string
+  kickoffUtc?: string | null
+  side?: 'home' | 'away' | 'draw' | string
+  direction: 'down' | 'up' | string
+  openOdds: number | null
+  morningOdds?: number | null
+  afternoonOdds?: number | null
+  currentOdds: number | null
+  changePct: number
+  morningToAfternoonPct?: number | null
+  velocity?: string | null
+  predictionGrade?: string
+  isTopPick?: boolean
+  homeMedia?: MediaInfo | null
+  awayMedia?: MediaInfo | null
+  cause?: import('./types').OddsMoveCause | null
+  causeCategory?: string | null
+  causeLabel?: string | null
+  locked?: boolean
 }
 
 export interface DropVerdict {
@@ -695,6 +731,14 @@ export interface DroppingOddsResponse {
   comparison?: { with: number; against: number; no_pick: number }
   date: string | null
   events: DroppingOddsEvent[]
+  marketMovers?: MarketMoverEvent[]
+  movementSummary?: {
+    total: number
+    drops: number
+    rises: number
+    withCause: number
+    byCategory?: Record<string, number>
+  }
   sportCounts: Record<string, number>
   availableDates: string[]
   /** History the verdicts were built from; null when no model exists yet. */

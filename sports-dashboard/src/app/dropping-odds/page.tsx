@@ -6,7 +6,7 @@
 import { useState } from 'react'
 import Link from 'next/link'
 import { useQuery } from '@tanstack/react-query'
-import { Crown, Flame, Loader2, TrendingDown, TriangleAlert } from 'lucide-react'
+import { Crown, Flame, Loader2, Radar, TrendingDown, TrendingUp } from 'lucide-react'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -22,8 +22,9 @@ import { ProofBar } from '@/components/shared/ProofBar'
 import { SeoMethodologySection } from '@/components/shared/SeoMethodologySection'
 import { FormTimeline } from '@/components/charts/FormTimeline'
 import { EntityAvatar } from '@/components/match/SideAvatar'
+import { MovementCausePill } from '@/components/match/PickSignals'
 import { useOddsFormat } from '@/store/oddsFormatStore'
-import { getDroppingOdds, type DroppingOddsEvent, type DropVerdict } from '@/lib/api'
+import { getDroppingOdds, type DroppingOddsEvent, type DropVerdict, type MarketMoverEvent } from '@/lib/api'
 import { AddToPicksButton } from '@/components/shared/AddToPicksButton'
 import { useAuthStore } from '@/store/authStore'
 import { useSubscription } from '@/hooks/useSubscription'
@@ -35,6 +36,7 @@ export default function DroppingOddsPage() {
   // held up, and hiding the rest without being asked would look like missing data.
   const [onlyWorth, setOnlyWorth] = useState(false)
   const [onlySmart, setOnlySmart] = useState(false)
+  const [onlyRises, setOnlyRises] = useState(false)
   const [compare, setCompare] = useState(false)
   const user = useAuthStore(s => s.user)
   const initialized = useAuthStore(s => s.initialized)
@@ -50,6 +52,11 @@ export default function DroppingOddsPage() {
   })
 
   const allEvents = data?.events ?? []
+  const allRises = (data?.marketMovers ?? []).filter(m => m.direction === 'up')
+  const unlockedRises = allRises.filter(m => !m.locked)
+  const lockedRises = allRises.filter(m => m.locked)
+  const riseCount = data?.movementSummary?.rises ?? allRises.length
+  const withCauseCount = data?.movementSummary?.withCause ?? 0
   const worthCount = allEvents.filter(e => e.verdict?.verdict === 'warto').length
   const smartCount = allEvents.filter(e => e.smartMoney).length
   const ourCount = allEvents.filter(e => e.ourRelation && e.ourRelation !== 'no_pick').length
@@ -74,16 +81,16 @@ export default function DroppingOddsPage() {
           <div className="flex flex-wrap items-center gap-2.5">
             <h1 className="flex items-center gap-2 text-2xl font-bold tracking-tight sm:text-3xl">
               <TrendingDown className="h-6 w-6 text-primary" />
-              Dropping Odds
+              Odds Movements
             </h1>
             <Badge variant="outline" className="gap-1.5 border-emerald-500/40 bg-emerald-500/10 text-[11px] text-emerald-500">
               <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-500" />
-              Live · refreshes every 3h
+              08:00 &amp; 15:00 checkpoints · Drops &amp; Rises
             </Badge>
           </div>
           <p className="mt-1 max-w-3xl text-sm text-muted-foreground">
-            Events where the odds have dropped sharply since opening. Sharp Smart Money moves
-            (≥10% drop) are tracked live for PicklyPro Pass. All past days remain public to verify.
+            Track both sharp odds drops and odds rises across 9 sports with Open → 08:00 → 15:00 → Live
+            checkpoints and automated lineup, injury, fatigue, and pre-match news cause analysis.
           </p>
         </div>
         {smartLockedCount > 0 && !data?.isSubscriber && (
@@ -96,14 +103,15 @@ export default function DroppingOddsPage() {
         )}
       </div>
 
-      {/* The honest caveat, stated before the data rather than under it. */}
-      <div className="flex gap-2 rounded-md border border-amber-500/30 bg-amber-500/5 p-3 text-xs leading-relaxed text-muted-foreground">
-        <TriangleAlert className="mt-0.5 h-4 w-4 shrink-0 text-amber-500" />
+      {/* Transparent explanation of how checkpoints & cause checks work */}
+      <div className="flex gap-2 rounded-md border border-sky-500/30 bg-sky-500/5 p-3 text-xs leading-relaxed text-muted-foreground">
+        <Radar className="mt-0.5 h-4 w-4 shrink-0 text-sky-500" />
         <p>
-          <strong className="text-foreground">We don’t know why the odds dropped.</strong>{' '}
-          It may be an injury, a line-up change, the weather or a big bet. None of
-          that is in our data. We show the move and the attached analysis without
-          guessing the cause. A drop in odds is not a recommendation.
+          <strong className="text-foreground">Movement &amp; Cause Intelligence (08:00 &amp; 15:00 Warsaw).</strong>{' '}
+          We compare Open → 08:00 → 15:00 → Live prices for both drops and rises, then cross-check
+          confirmed lineups, injuries, fixture fatigue, cup rotation, and verified pre-match news.
+          When no verified catalyst exists, the move is labelled honestly as a sharp or unconfirmed
+          market move instead of guessing.
         </p>
       </div>
 
@@ -174,24 +182,25 @@ export default function DroppingOddsPage() {
       </div>
 
       {/* Headline numbers */}
-      {summary && summary.count > 0 && (
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-          <Stat label="Events" value={String(summary.count)} />
+      {(summary && summary.count > 0) || riseCount > 0 ? (
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
+          <Stat label="Drops" value={String(summary?.count ?? 0)} />
+          <Stat label="Rises (Drifters)" value={String(riseCount)} hint="≥5% move up" />
+          <Stat
+            label="With Cause"
+            value={String(withCauseCount)}
+            hint="verified signal"
+          />
           <Stat
             label="Median drop"
-            value={summary.medianDrop != null ? `${summary.medianDrop}%` : '-'}
+            value={summary?.medianDrop != null ? `${summary.medianDrop}%` : '-'}
           />
           <Stat
             label="Largest drop"
-            value={summary.maxDrop != null ? `${summary.maxDrop}%` : '-'}
-          />
-          <Stat
-            label="Drops ≥ 20%"
-            value={String(summary.bigMoves ?? 0)}
-            hint="where the data thins out"
+            value={summary?.maxDrop != null ? `${summary.maxDrop}%` : '-'}
           />
         </div>
-      )}
+      ) : null}
 
       {isLoading && (
         <div className="flex justify-center py-16">
@@ -207,14 +216,14 @@ export default function DroppingOddsPage() {
 
       {/* Filter by verdict. The count is shown up front so the reader knows
           what the toggle will leave before pressing it. */}
-      {allEvents.length > 0 && (
+      {(allEvents.length > 0 || allRises.length > 0) && (
         <div className="flex flex-wrap items-center gap-2">
           <button
-            onClick={() => { setOnlyWorth(false); setOnlySmart(false); setCompare(false) }}
-            aria-pressed={!onlyWorth && !onlySmart && !compare}
+            onClick={() => { setOnlyWorth(false); setOnlySmart(false); setOnlyRises(false); setCompare(false) }}
+            aria-pressed={!onlyWorth && !onlySmart && !onlyRises && !compare}
             className={cn(
               'rounded-md border px-3 py-1.5 text-sm transition-colors',
-              !onlyWorth && !onlySmart && !compare
+              !onlyWorth && !onlySmart && !onlyRises && !compare
                 ? 'border-primary bg-primary text-primary-foreground font-semibold'
                 : 'border-border text-muted-foreground hover:bg-accent',
             )}
@@ -223,7 +232,22 @@ export default function DroppingOddsPage() {
             <span className="ml-1.5 text-[10px] tabular-nums opacity-70">{allEvents.length}</span>
           </button>
           <button
-            onClick={() => { setOnlySmart(true); setOnlyWorth(false); setCompare(false) }}
+            onClick={() => { setOnlyRises(true); setOnlyWorth(false); setOnlySmart(false); setCompare(false) }}
+            aria-pressed={onlyRises && !compare}
+            disabled={allRises.length === 0}
+            className={cn(
+              'inline-flex items-center gap-1 rounded-md border px-3 py-1.5 text-sm transition-colors disabled:cursor-not-allowed disabled:opacity-50',
+              onlyRises && !compare
+                ? 'border-rose-500 bg-rose-500 text-white font-semibold'
+                : 'border-rose-500/40 text-rose-500 hover:bg-rose-500/10',
+            )}
+          >
+            <TrendingUp className="h-3.5 w-3.5" />
+            Odds Rises (Drifters)
+            <span className="ml-1 text-[10px] tabular-nums opacity-80">{allRises.length}</span>
+          </button>
+          <button
+            onClick={() => { setOnlySmart(true); setOnlyWorth(false); setOnlyRises(false); setCompare(false) }}
             aria-pressed={onlySmart && !compare}
             disabled={smartCount === 0}
             className={cn(
@@ -238,7 +262,7 @@ export default function DroppingOddsPage() {
             <span className="ml-1 text-[10px] tabular-nums opacity-80">{smartCount}</span>
           </button>
           <button
-            onClick={() => { setOnlyWorth(true); setOnlySmart(false); setCompare(false) }}
+            onClick={() => { setOnlyWorth(true); setOnlySmart(false); setOnlyRises(false); setCompare(false) }}
             aria-pressed={onlyWorth && !compare}
             disabled={worthCount === 0}
             className={cn(
@@ -252,7 +276,7 @@ export default function DroppingOddsPage() {
             <span className="ml-1.5 text-[10px] tabular-nums opacity-80">{worthCount}</span>
           </button>
           <button
-            onClick={() => { setCompare(true); setOnlySmart(false); setOnlyWorth(false) }}
+            onClick={() => { setCompare(true); setOnlySmart(false); setOnlyWorth(false); setOnlyRises(false) }}
             aria-pressed={compare}
             className={cn(
               'rounded-md border px-3 py-1.5 text-sm transition-colors',
@@ -274,7 +298,7 @@ export default function DroppingOddsPage() {
         </div>
       )}
 
-      {!isLoading && events.length === 0 && (
+      {!isLoading && !onlyRises && events.length === 0 && (
         <Card>
           <CardContent className="py-12 text-center text-sm text-muted-foreground">
             {compare
@@ -286,7 +310,49 @@ export default function DroppingOddsPage() {
         </Card>
       )}
 
-      {events.length > 0 && (
+      {onlyRises && (
+        <div className="space-y-4">
+          <ProofBar />
+          <Card>
+            <CardHeader>
+              <CardTitle>Odds Rises (Drifters ≥5%)</CardTitle>
+              <CardDescription>
+                Matches where bookmaker odds drifted upward across Open → 08:00 → 15:00 → Live checkpoints.
+                Top 3 live drifters open free; all past dates stay public.
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-2">
+              {unlockedRises.map((m, i) => (
+                <RiseRow key={`${m.sport}-${m.match ?? i}-${m.side}`} mover={m} />
+              ))}
+              {unlockedRises.length === 0 && lockedRises.length === 0 && (
+                <p className="py-8 text-center text-sm text-muted-foreground">
+                  No qualifying odds rises recorded for this day and sport yet.
+                </p>
+              )}
+              {lockedRises.length > 0 && !data?.isSubscriber && (
+                <GlassWall
+                  items={lockedRises.map((m, i) => ({
+                    id: String(m.matchId || `rise-locked-${i}`),
+                    sport: m.sport,
+                    league: m.league,
+                    date: data?.date ?? m.eventDate,
+                    time: m.eventTime,
+                    kickoffUtc: m.kickoffUtc,
+                    dropPct: m.changePct,
+                    openOdds: m.openOdds,
+                    currentOdds: m.currentOdds,
+                  }))}
+                  totalLockedCount={lockedRises.length}
+                  freeShownCount={unlockedRises.length}
+                />
+              )}
+            </CardContent>
+          </Card>
+        </div>
+      )}
+
+      {!onlyRises && events.length > 0 && (
         <div className="space-y-4">
           <ProofBar />
           <Card>
@@ -507,10 +573,21 @@ function DropRow({ event: e }: { event: DroppingOddsEvent }) {
         <span className="truncate">{e.league}</span>
         {(e.detectedAt || e.scrapedAt) && (
           <span className="font-mono tabular-nums">
-            Detected at <LocalTime date={e.eventDate} iso={e.detectedAt || e.scrapedAt} /> @ {fmtOdds(e.openOdds)} → Current / Close <b className="text-foreground">{fmtOdds(e.currentOdds)}</b>
+            Detected at <LocalTime date={e.eventDate} iso={e.detectedAt || e.scrapedAt} /> @ {fmtOdds(e.openOdds)}
+            {typeof e.morningOdds === 'number' && typeof e.afternoonOdds === 'number' && (
+              <> · 08:00 {fmtOdds(e.morningOdds)} → 15:00 {fmtOdds(e.afternoonOdds)}</>
+            )}
+            {' '}→ Current / Close <b className="text-foreground">{fmtOdds(e.currentOdds)}</b>
           </span>
         )}
       </div>
+
+      {e.cause && (
+        <div className="mt-2 flex flex-wrap items-center gap-2 text-[11px] text-muted-foreground">
+          <MovementCausePill cause={e.cause} />
+          <span>{e.cause.summary}</span>
+        </div>
+      )}
 
       {e.verdict && <VerdictLine verdict={e.verdict} />}
       <OurPickLine event={e} />
@@ -582,6 +659,68 @@ function DropRow({ event: e }: { event: DroppingOddsEvent }) {
         <p className="mt-1.5 text-[10px] text-muted-foreground">
           No analysis attached to this event.
         </p>
+      )}
+    </div>
+  )
+}
+
+function RiseRow({ mover: m }: { mover: MarketMoverEvent }) {
+  const { fmtOdds } = useOddsFormat()
+  const sideLabel = m.side === 'home' ? '1' : m.side === 'away' ? '2' : m.side === 'draw' ? 'X' : (m.side ?? '')
+  const pct = Math.abs(m.changePct ?? 0)
+  return (
+    <div className="rounded-md border border-rose-500/25 bg-panel p-3 transition-colors">
+      <div className="flex flex-wrap items-center gap-2">
+        <SportIcon sport={m.sport} colored className="h-4 w-4" />
+        <LocalTime date={m.eventDate} time={m.eventTime} iso={m.kickoffUtc} className="text-[11px] text-muted-foreground" />
+        {m.predictionGrade && (
+          <Badge variant="outline" className="px-1.5 py-0 text-[9px] font-semibold">
+            Grade {m.predictionGrade}
+          </Badge>
+        )}
+        <span className="inline-flex min-w-0 flex-1 flex-wrap items-center gap-1.5 text-sm font-medium">
+          <span className="inline-flex items-center gap-1 truncate">
+            <EntityAvatar name={m.homeTeam || ''} sport={m.sport} media={m.homeMedia} size="xs" />
+            <span className="truncate">{m.homeTeam}</span>
+          </span>
+          <span className="text-muted-foreground">vs</span>
+          <span className="inline-flex items-center gap-1 truncate">
+            <EntityAvatar name={m.awayTeam || ''} sport={m.sport} media={m.awayMedia} size="xs" />
+            <span className="truncate">{m.awayTeam}</span>
+          </span>
+        </span>
+        {sideLabel && (
+          <Badge variant="outline" className="shrink-0 border-rose-500/50 text-[10px] font-semibold text-rose-500">
+            {sideLabel}
+          </Badge>
+        )}
+        <span className="shrink-0 font-mono text-xs tabular-nums text-muted-foreground">
+          {fmtOdds(m.openOdds)} → <span className="font-bold text-foreground">{fmtOdds(m.currentOdds)}</span>
+        </span>
+        <Badge className="shrink-0 gap-0.5 bg-rose-500 text-[10px] font-bold text-white tabular-nums">
+          <TrendingUp className="h-2.5 w-2.5" />
+          +{pct.toFixed(1)}%
+        </Badge>
+      </div>
+
+      <div className="mt-1 flex flex-wrap items-center justify-between gap-2 text-[10px] text-muted-foreground">
+        <span className="truncate">{m.league}</span>
+        <span className="font-mono tabular-nums">
+          Open {fmtOdds(m.openOdds)}
+          {typeof m.morningOdds === 'number' && <> → 08:00 {fmtOdds(m.morningOdds)}</>}
+          {typeof m.afternoonOdds === 'number' && <> → 15:00 {fmtOdds(m.afternoonOdds)}</>}
+          {' '}→ Live <b className="text-foreground">{fmtOdds(m.currentOdds)}</b>
+          {typeof m.morningToAfternoonPct === 'number' && (
+            <> ({m.morningToAfternoonPct > 0 ? '+' : ''}{m.morningToAfternoonPct.toFixed(1)}% 08–15)</>
+          )}
+        </span>
+      </div>
+
+      {m.cause && (
+        <div className="mt-2 flex flex-wrap items-center gap-2 text-[11px] text-muted-foreground">
+          <MovementCausePill cause={m.cause} />
+          <span>{m.cause.summary}</span>
+        </div>
       )}
     </div>
   )

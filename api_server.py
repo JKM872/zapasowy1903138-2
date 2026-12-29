@@ -4647,6 +4647,112 @@ def get_league_info():
 # and nothing else. Parsing lives in dropping_odds_feed so it stays testable.
 # =============================================================================
 
+def _load_odds_movers_for_day(day: str, sport: Optional[str] = None, direction: str = 'all') -> dict:
+    """Load drops & rises + cause intelligence for a day (zero external search on API path)."""
+    empty = {'date': day, 'summary': {'total': 0, 'drops': 0, 'rises': 0, 'withCause': 0, 'byCategory': {}}, 'movers': []}
+    if not day:
+        return empty
+    try:
+        import odds_movement as om
+        from tools import odds_cause_analyzer as oca
+    except Exception as e:
+        logger.debug('odds_cause_analyzer unavailable: %s', e)
+        return empty
+
+    raw = None
+    try:
+        raw = om._load(f'results/odds_causes_{day}.json', om.ROOT, day=day)
+    except Exception:
+        raw = None
+
+    if isinstance(raw, dict) and isinstance(raw.get('movers'), dict) and raw.get('movers'):
+        all_movers = [v for v in raw['movers'].values() if isinstance(v, dict)]
+    else:
+        try:
+            all_movers = list(oca.analyze_day(day, root=om.ROOT, use_search=False, write_file=False).get('movers', {}).values())
+        except Exception as e:
+            logger.debug('in-memory odds movement compute failed for %s: %s', day, e)
+            return empty
+
+    filtered = []
+    for mv in all_movers:
+        if sport and sport != 'all' and mv.get('sport') != sport:
+            continue
+        if direction in ('down', 'up') and mv.get('direction') != direction:
+            continue
+        filtered.append(mv)
+    filtered.sort(key=lambda r: (-abs(float(r.get('changePct') or 0.0)), str(r.get('eventTime') or '')))
+    return {
+        'date': day,
+        'summary': oca.summarize_movers(filtered),
+        'movers': filtered,
+    }
+
+
+def _mask_mover_list(movers: list, is_live_date: bool, subscriber: bool, per_direction_free: int = 3) -> list:
+    """Apply Glass Wall masking on live dates: top 3 drops + top 3 rises stay public."""
+    if not is_live_date or subscriber:
+        return [dict(m, locked=False) for m in movers]
+    shown_by_dir = {'down': 0, 'up': 0}
+    out = []
+    for idx, mv in enumerate(movers):
+        d_key = 'down' if mv.get('direction') == 'down' else 'up'
+        if shown_by_dir[d_key] < per_direction_free:
+            shown_by_dir[d_key] += 1
+            out.append(dict(mv, locked=False))
+        else:
+            cause = mv.get('cause') if isinstance(mv.get('cause'), dict) else {}
+            out.append({
+                'matchId': f'mover-locked-{d_key}-{idx}',
+                'locked': True,
+                'sport': mv.get('sport'),
+                'league': mv.get('league'),
+                'eventDate': mv.get('eventDate'),
+                'eventTime': mv.get('eventTime'),
+                'kickoffUtc': mv.get('kickoffUtc'),
+                'side': mv.get('side'),
+                'direction': mv.get('direction'),
+                'openOdds': mv.get('openOdds'),
+                'currentOdds': mv.get('currentOdds'),
+                'changePct': mv.get('changePct'),
+                'velocity': mv.get('velocity'),
+                'causeCategory': cause.get('category'),
+                'causeLabel': cause.get('label'),
+            })
+    return out
+
+
+@app.route('/api/odds-movements', methods=['GET'])
+@optional_auth
+def get_odds_movements():
+    """Unified drops + rises endpoint with checkpoints and causes."""
+    from datetime import timezone as _tz
+    day = request.args.get('date') or datetime.now(_tz.utc).date().isoformat()
+    sport = request.args.get('sport') or 'all'
+    direction = (request.args.get('direction') or 'all').lower()
+    if direction not in ('all', 'down', 'up'):
+        direction = 'all'
+    subscriber = _current_user_is_subscriber()
+    today_utc = datetime.now(_tz.utc).date().isoformat()
+    is_live_date = str(day) >= today_utc
+
+    res = _load_odds_movers_for_day(day, sport=sport, direction=direction)
+    masked = _mask_mover_list(res['movers'], is_live_date, subscriber)
+    try:
+        from team_logo_resolver import attach_cached_media
+        for mv in masked:
+            if not mv.get('locked'):
+                attach_cached_media(mv)
+    except Exception as e:
+        logger.debug('odds-movements media attach skipped: %s', e)
+    return jsonify({
+        'date': day,
+        'isSubscriber': subscriber,
+        'summary': res['summary'],
+        'movers': masked,
+    })
+
+
 @app.route('/api/dropping-odds', methods=['GET'])
 @optional_auth
 def get_dropping_odds():
@@ -4665,6 +4771,17 @@ def get_dropping_odds():
     subscriber = _current_user_is_subscriber()
     payload['isSubscriber'] = subscriber
     payload['summary'] = summarise(payload['events'])
+
+    causes_ctx = None
+    movers_bundle = {'summary': {'total': 0, 'drops': 0, 'rises': 0, 'withCause': 0, 'byCategory': {}}, 'movers': []}
+    if payload.get('date'):
+        try:
+            import odds_movement as om
+            causes_ctx = om.context(payload['date'])
+        except Exception:
+            causes_ctx = None
+        movers_bundle = _load_odds_movers_for_day(payload['date'], sport=request.args.get('sport') or 'all', direction='all')
+
     try:
         import odds_movement as om
         if payload.get('date'):
@@ -4703,6 +4820,18 @@ def get_dropping_odds():
                 ev['kickoffUtc'] = ko
         ev['kickoff_utc'] = ev.get('kickoffUtc')
         ev['detectedAt'] = ev.get('scrapedAt')
+        if causes_ctx:
+            try:
+                import odds_movement as om
+                c_rec = om._find_cause(causes_ctx, ev.get('sport') or '', ev.get('homeTeam') or '', ev.get('awayTeam') or '')
+                if isinstance(c_rec, dict):
+                    if isinstance(c_rec.get('cause'), dict):
+                        ev['cause'] = c_rec['cause']
+                    for field in ('morningOdds', 'afternoonOdds', 'morningToAfternoonPct', 'velocity'):
+                        if c_rec.get(field) is not None:
+                            ev[field] = c_rec[field]
+            except Exception:
+                pass
 
     today_utc = datetime.now(_tz.utc).date().isoformat()
     is_live_date = bool(payload.get('date') and str(payload['date']) >= today_utc)
@@ -4717,6 +4846,7 @@ def get_dropping_odds():
         if is_live_date and not subscriber and idx >= free_preview_limit:
             locked_count += 1
             raw_drop = ev.get('dropPct')
+            cause_obj = ev.get('cause') if isinstance(ev.get('cause'), dict) else {}
             out_events.append({
                 'matchId': f'locked-{idx}',
                 'locked': True,
@@ -4734,6 +4864,8 @@ def get_dropping_odds():
                 'kickoff_utc': ev.get('kickoffUtc'),
                 'scrapedAt': ev.get('scrapedAt'),
                 'detectedAt': ev.get('detectedAt'),
+                'causeCategory': cause_obj.get('category'),
+                'causeLabel': cause_obj.get('label'),
             })
         else:
             ev['locked'] = False
@@ -4745,11 +4877,18 @@ def get_dropping_odds():
     payload['lockedCount'] = locked_count
     payload['smartMoneyLockedCount'] = locked_count
 
+    market_movers_out = _mask_mover_list(movers_bundle['movers'], is_live_date, subscriber)
+    payload['marketMovers'] = market_movers_out
+    payload['movementSummary'] = movers_bundle['summary']
+
     try:
         from team_logo_resolver import attach_cached_media
         for ev in payload.get('events') or []:
             if not ev.get('locked'):
                 attach_cached_media(ev)
+        for mv in payload.get('marketMovers') or []:
+            if not mv.get('locked'):
+                attach_cached_media(mv)
     except Exception as e:
         logger.debug('dropping media attach skipped: %s', e)
     return jsonify(payload)

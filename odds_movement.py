@@ -476,6 +476,7 @@ def context(day: str, root: str = ROOT, ttl: float = TTL_S) -> Dict[str, Any]:
 
 def _rebuild(key, day: str, root: str) -> Dict[str, Any]:
     avail_rel = f'results/availability_{day}.json'
+    causes_rel = f'results/odds_causes_{day}.json'
     prefetched: Optional[Dict[str, Any]] = None
     if _remote_on(root, day=day):
         from datetime import date as _date, timedelta as _td
@@ -485,7 +486,7 @@ def _rebuild(key, day: str, root: str) -> Dict[str, Any]:
             prev_day = None
         days = [x for x in (prev_day, day) if x]
         batch_rels = (
-            [avail_rel, f'results/top_live_{day}.json']
+            [avail_rel, causes_rel, f'results/top_live_{day}.json']
             + _day_rels(days, root, True)
             + [f'results/odds_snapshots_{day}_{src}.json' for src in SNAP_SOURCES]
         )
@@ -495,16 +496,65 @@ def _rebuild(key, day: str, root: str) -> Dict[str, Any]:
         avail = avail if isinstance(avail, dict) else {}
     except Exception:
         avail = {}
-    hit = {'t': time.time(), 'root': root, 'index': build_index(day, root, prefetched=prefetched), 'avail': avail}
+    try:
+        causes_raw = _load(causes_rel, root, day=day, prefetched=prefetched)
+        causes_movers = (causes_raw.get('movers') if isinstance(causes_raw, dict) else {}) or {}
+        if not isinstance(causes_movers, dict):
+            causes_movers = {}
+    except Exception:
+        causes_movers = {}
+    causes_exact: Dict[tuple, Dict[str, Any]] = {}
+    causes_norm: Dict[str, List[Any]] = {}
+    for ck, cv in causes_movers.items():
+        if not isinstance(cv, dict):
+            continue
+        sp, _, ms = str(ck).partition('|')
+        h = cv.get('homeTeam') or ms.partition(' vs ')[0]
+        a = cv.get('awayTeam') or ms.partition(' vs ')[2]
+        nh, na = _h2h_norm(h), _h2h_norm(a)
+        if sp and nh and na:
+            causes_exact[(sp, nh, na)] = cv
+            causes_exact.setdefault((sp, na, nh), cv)
+            causes_norm.setdefault(sp, []).append((nh, na, cv))
+    hit = {
+        't': time.time(),
+        'root': root,
+        'index': build_index(day, root, prefetched=prefetched),
+        'avail': avail,
+        'causes': causes_movers,
+        'causes_exact': causes_exact,
+        'causes_norm': causes_norm,
+    }
     _CTX[key] = hit
     while len(_CTX) > 16:  # memory: keep only the newest few days
         _CTX.pop(min(_CTX, key=lambda k: _CTX[k]['t']))
     return hit
 
 
+def _find_cause(ctx: Dict[str, Any], sport: str, home: str, away: str) -> Optional[Dict[str, Any]]:
+    causes = ctx.get('causes') or {}
+    if not causes:
+        return None
+    direct = causes.get(f'{sport}|{home} vs {away}')
+    if isinstance(direct, dict):
+        return direct
+    nh, na = _h2h_norm(home), _h2h_norm(away)
+    if not nh or not na:
+        return None
+    hit = (ctx.get('causes_exact') or {}).get((sport, nh, na))
+    if isinstance(hit, dict):
+        return hit
+    for rh, ra, cv in (ctx.get('causes_norm') or {}).get(sport) or ():
+        if (rh == nh or rh in nh or nh in rh) and (ra == na or ra in na or na in ra):
+            return cv
+        if (rh == na or rh in na or na in rh) and (ra == nh or ra in nh or nh in ra):
+            return cv
+    return None
+
+
 def enrich(item: Dict[str, Any], day: str, sport: str, home: str, away: str,
            side: Optional[str], live: Optional[Dict[str, Any]] = None, root: str = ROOT) -> Dict[str, Any]:
-    """Add oddsMove and teamNews to a pick/match dict in place."""
+    """Add oddsMove (with checkpoints & cause when available) and teamNews to a pick/match dict in place."""
     if not day:
         return item
     ctx = context(day, root)
@@ -513,6 +563,16 @@ def enrich(item: Dict[str, Any], day: str, sport: str, home: str, away: str,
         index = {**index, 'live': {f'{sport}|{home} vs {away}': live}}
     mv = for_pick(index, sport, home, away, side)
     if mv:
+        c_rec = _find_cause(ctx, sport, home, away)
+        if c_rec:
+            if isinstance(c_rec.get('cause'), dict):
+                mv['cause'] = c_rec['cause']
+            if c_rec.get('side') in (side, None) or side == 'draw':
+                for field in ('morningOdds', 'afternoonOdds', 'morningToAfternoonPct', 'velocity', 'trajectory'):
+                    if c_rec.get(field) is not None:
+                        mv[field] = c_rec[field]
+            elif c_rec.get('velocity') and not mv.get('velocity'):
+                mv['velocity'] = c_rec['velocity']
         item['oddsMove'] = mv
     try:
         from tools.availability_agent import team_news
@@ -526,14 +586,19 @@ def enrich(item: Dict[str, Any], day: str, sport: str, home: str, away: str,
 
 def mail_lines(day: str, sport: str, home: str, away: str, side: Optional[str],
                news: bool = True, root: str = ROOT) -> List[str]:
-    """Short e-mail lines: odds movement (if known) and team news (TOP/Fan only)."""
+    """Short e-mail lines: odds movement (if known), cause (if verified), and team news."""
     out = []
     try:
         item = enrich({}, day, sport, home, away, side, root=root)
     except Exception:
         return out
-    if (item.get('oddsMove') or {}).get('line'):
-        out.append('📈 ' + item['oddsMove']['line'])
+    mv = item.get('oddsMove') or {}
+    if mv.get('line'):
+        out.append('📈 ' + mv['line'])
+    cause = mv.get('cause') or {}
+    if cause.get('summary') and cause.get('category') != 'market_unknown':
+        lbl = cause.get('label') or 'Movement cause'
+        out.append(f"🔍 {lbl}: {cause['summary']}")
     if news:
         try:
             from tools.availability_agent import email_line
