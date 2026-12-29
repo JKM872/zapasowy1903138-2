@@ -48769,7 +48769,9 @@
       "qualifies": true,
       "channelQualifies": true,
       "emailQualifies": true,
-      "skipReasons": [],
+      "skipReasons": [
+        "kurs_ponizej_progu"
+      ],
       "forebet": {
         "prediction": "1",
         "probability": 65.0,
@@ -51486,9 +51488,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 376,
-        "homeProb": 21,
-        "awayProb": 79,
+        "votes": 707,
+        "homeProb": 18,
+        "awayProb": 82,
         "url": "https://www.sofascore.com/ice-hockey/match/16422680",
         "orientation": "direct",
         "unavailable": false,
@@ -51508,11 +51510,11 @@
         }
       },
       "ai": {
-        "prediction": null,
-        "confidence": null,
-        "recommendation": null,
-        "reasoning": null,
-        "provider": null
+        "prediction": "EHC Munchen is expected to defeat Kölner due to superior current form, higher Elo ratings, and strong historical dominance in the matchup.",
+        "confidence": 75,
+        "recommendation": "HIGH",
+        "reasoning": "Munchen enters this DEL fixture in exceptional form, having won 9 of their last 10 matches overall, whereas Kölner has struggled with a 4-6 record over the same stretch. The underlying metrics strongly support the visitors, featuring a significant Elo rating gap (164.9 points in favor of Munchen at 1646.9 vs 1478.5) and a robust 63.0% win probability projected by the Forebet and PicklyPro models. Furthermore, Munchen holds the historical edge in this head-to-head series, having won 6 of the last 10 encounters against Kölner. Bookmaker odds offering 1.621 on the away win align reasonably well with the calculated fair odds of 1.59, offering decent value given the disparity in team quality. While Kölner holds home-ice advantage—where they maintain a middling 21-0-20 record this season—their inconsistency at home (5-5 in their last 10) leaves them vulnerable against a powerhouse visiting side boasting a 24-0-8 away record.",
+        "provider": "gemini:gemini-3.5-flash-lite"
       },
       "aiDecision": {
         "source": "gemini-decision-1",
@@ -52874,9 +52876,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 97,
-        "homeProb": 23,
-        "awayProb": 77,
+        "votes": 217,
+        "homeProb": 40,
+        "awayProb": 60,
         "url": "https://www.sofascore.com/ice-hockey/match/16698226",
         "orientation": "direct",
         "unavailable": false,
@@ -52896,13 +52898,20 @@
         }
       },
       "ai": {
-        "prediction": null,
-        "confidence": null,
-        "recommendation": null,
-        "reasoning": null,
-        "provider": null
+        "prediction": "Herlev will leverage their historical dominance over Rungsted and a favorable analytical edge to secure a crucial away victory. The model and bookmaker consensus both point toward value on the visitors.",
+        "confidence": 64,
+        "recommendation": "MEDIUM",
+        "reasoning": "The head-to-head data heavily favors Herlev, who have won 9 out of the last 10 meetings against Rungsted, leaving the home side with a meager 10% H2H win rate. While both teams display fluctuating overall and venue-specific form (Rungsted home: 4-6 in last 10; Herlev away: 4-6 in last 10), Herlev's historical matchup success creates a strong psychological edge. The PicklyPro model projects Herlev with a 51.0% win probability, offering fair odds of 1.96 compared to the bookmaker offering of 1.694, indicating actionable value. Elo ratings further validate a tight contest with a slight away lean (Herlev 1495.5 vs Rungsted 1465.1). Overall risk is moderate given Herlev's inconsistent away form, but the historical mismatch heavily tilts the scale.",
+        "provider": "gemini:gemini-3.5-flash-lite"
       },
-      "aiDecision": null,
+      "aiDecision": {
+        "source": "gemini-decision-1",
+        "approveProb": 0.383,
+        "action": "PUBLISH_STANDARD",
+        "trapRisk": "medium",
+        "editorialScore": 0.202,
+        "confidence": 0.506
+      },
       "injuries": null,
       "injuryCounts": null,
       "scoring": {
@@ -54227,13 +54236,13 @@
       "marketGapPp": null,
       "predictionGradeRaw": null,
       "sofascore": {
-        "found": null,
-        "votes": null,
-        "homeProb": null,
-        "awayProb": null,
-        "url": null,
-        "orientation": null,
-        "unavailable": null,
+        "found": true,
+        "votes": 562,
+        "homeProb": 91,
+        "awayProb": 9,
+        "url": "https://www.sofascore.com/ice-hockey/match/16422683",
+        "orientation": "direct",
+        "unavailable": false,
         "skipReason": null
       },
       "odds": {
@@ -54250,13 +54259,20 @@
         }
       },
       "ai": {
-        "prediction": null,
-        "confidence": null,
-        "recommendation": null,
-        "reasoning": null,
-        "provider": null
+        "prediction": "Straubing Tigers are expected to leverage their superior home form and historical edge against Grizzly Wolfsburg to secure a regulation or overtime victory. The quantitative models strongly support a home win with a 63.0% probability.",
+        "confidence": 78,
+        "recommendation": "HIGH",
+        "reasoning": "Head-to-head metrics favor the Straubing Tigers, who have won 6 of the last 10 encounters against Grizzly Wolfsburg, yielding a 60% home H2H win rate. Straubing also boasts a solid home season record of 16-0-14 and strong venue-specific momentum despite some recent mixed results. Grizzly Wolfsburg struggles considerably on the road, holding a dismal 12-0-19 away record and a poor recent away form (W-L-L-W-L-L-L-L-W-L). Bookmaker odds of 1.571 accurately reflect the home team's favoritism, aligning closely with the PicklyPro model's fair odds calculation of 1.59 (63.0% win probability). Overall risk is mitigated by Wolfsburg's severe road vulnerabilities and a massive 91% fan vote backing the Tigers.",
+        "provider": "gemini:gemini-3.5-flash-lite"
       },
-      "aiDecision": null,
+      "aiDecision": {
+        "source": "gemini-decision-1",
+        "approveProb": 0.507,
+        "action": "PUBLISH_STRONG",
+        "trapRisk": "medium",
+        "editorialScore": 0.308,
+        "confidence": 0.457
+      },
       "injuries": null,
       "injuryCounts": null,
       "scoring": {
@@ -54269,7 +54285,8 @@
           "forebet": 0.66,
           "h2h": 0.667,
           "form": 0.6,
-          "odds": 0.694
+          "odds": 0.694,
+          "sofascore": 0.91
         }
       },
       "predictionGrade": "C",
@@ -55571,13 +55588,13 @@
       "marketGapPp": null,
       "predictionGradeRaw": null,
       "sofascore": {
-        "found": null,
-        "votes": null,
-        "homeProb": null,
-        "awayProb": null,
-        "url": null,
-        "orientation": null,
-        "unavailable": null,
+        "found": true,
+        "votes": 157,
+        "homeProb": 59,
+        "awayProb": 41,
+        "url": "https://www.sofascore.com/ice-hockey/match/16484510",
+        "orientation": "direct",
+        "unavailable": false,
         "skipReason": null
       },
       "odds": {
@@ -55594,11 +55611,11 @@
         }
       },
       "ai": {
-        "prediction": null,
-        "confidence": null,
-        "recommendation": null,
-        "reasoning": null,
-        "provider": null
+        "prediction": "Sierre is projected to edge a tight contest on the road, supported by the mathematical modeling and slight Elo advantage. The market heavily favors the visitors despite Visp's strong home record.",
+        "confidence": 42,
+        "recommendation": "LOW",
+        "reasoning": "The head-to-head record is dead even at 5-5 across the last 10 meetings, demonstrating how closely matched these Swiss League rivals are. Both teams enter this fixture boasting formidable overall form, each winning 8 of their last 10 games, though Visp holds a dominant 9-1 home stretch compared to Sierre's respectable 8-2 away run. Bookmakers and predictive engines show a slight divergence; the PicklyPro engine and Forebet both lean toward a 50% probability of an away win, despite bookmakers pricing Sierre aggressively at 1.658. With identical season records (Visp 21-7, Sierre 23-6) and razor-thin Elo separation (Sierre at 1625.5 vs. Visp at 1606.1), this matchup carries high volatility. Overall risk is elevated due to conflicting indicators between Visp's elite home dominance and the visitors' model-backed edge.",
+        "provider": "gemini:gemini-3.5-flash-lite"
       },
       "aiDecision": null,
       "injuries": null,
@@ -55613,7 +55630,8 @@
           "forebet": 0.56,
           "h2h": 0.533,
           "form": 0.5,
-          "odds": 0.674
+          "odds": 0.674,
+          "sofascore": 0.41
         }
       },
       "predictionGrade": "D",
@@ -56967,9 +56985,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 295,
-        "homeProb": 22,
-        "awayProb": 78,
+        "votes": 546,
+        "homeProb": 21,
+        "awayProb": 79,
         "url": "https://www.sofascore.com/ice-hockey/match/16422682",
         "orientation": "direct",
         "unavailable": false,
@@ -56989,11 +57007,11 @@
         }
       },
       "ai": {
-        "prediction": null,
-        "confidence": null,
-        "recommendation": null,
-        "reasoning": null,
-        "provider": null
+        "prediction": "Bremerhaven is favored to secure a victory based on historical dominance and superior underlying ratings. However, their struggles on the road keep this matchup tightly contested.",
+        "confidence": 58,
+        "recommendation": "MEDIUM",
+        "reasoning": "Bremerhaven holds the upper hand in the head-to-head statistics, having won 7 out of the last 10 meetings against Krefeld Pinguine. The visitors also boast a slightly higher Elo rating (1536.0 compared to Krefeld's 1495.6) and a better overall season record (14-0-16 for away vs. 10-0-21 for home). However, Bremerhaven's away form has been poor with a 1-9 record in their last 10 road matches, mirroring Krefeld's inconsistent overall trajectory (L-L-L-L-L-W-W-W-L-L). Bookmakers price Bremerhaven at 2.3, closely aligning with the model's fair odds of 2.22 and the 45.0% win probability. Overall risk is moderate to high due to Bremerhaven's severe road vulnerabilities, making it a cautious value play.",
+        "provider": "gemini:gemini-3.5-flash-lite"
       },
       "aiDecision": {
         "source": "gemini-decision-1",
@@ -58368,7 +58386,7 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 276,
+        "votes": 500,
         "homeProb": 86,
         "awayProb": 14,
         "url": "https://www.sofascore.com/ice-hockey/match/16422684",
@@ -58390,11 +58408,11 @@
         }
       },
       "ai": {
-        "prediction": null,
-        "confidence": null,
-        "recommendation": null,
-        "reasoning": null,
-        "provider": null
+        "prediction": "Schwenninger holds a significant historical and situational advantage, making them the clear favorites to secure a regulation win against a struggling Frankfurt side. The combination of a dominant 80% H2H win rate and Frankfurt's abysmal away record points toward a home victory.",
+        "confidence": 78,
+        "recommendation": "HIGH",
+        "reasoning": "Schwenninger’s dominance in this matchup is undeniable, having won 8 of the last 10 meetings against Frankfurt. While Schwenninger’s overall form is inconsistent, their performance at home is markedly superior, evidenced by a 7-3 record in their last 10 home games. Conversely, Frankfurt has struggled immensely on the road, losing 7 of their last 8 away matches. The bookmaker odds of 1.83 imply a probability of roughly 54.6%, which offers value compared to the PicklyPro model’s 59% win probability and fair odds calculation of 1.69. Given the massive gap in venue-specific performance, the risk of an upset is mitigated by Frankfurt's inability to secure points away from home.",
+        "provider": "gemini:gemini-3.1-flash-lite"
       },
       "aiDecision": {
         "source": "gemini-decision-1",
@@ -59773,9 +59791,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 86,
-        "homeProb": 86,
-        "awayProb": 14,
+        "votes": 150,
+        "homeProb": 83,
+        "awayProb": 17,
         "url": "https://www.sofascore.com/ice-hockey/match/16484512",
         "orientation": "direct",
         "unavailable": false,
@@ -59795,11 +59813,11 @@
         }
       },
       "ai": {
-        "prediction": null,
-        "confidence": null,
-        "recommendation": null,
-        "reasoning": null,
-        "provider": null
+        "prediction": "Basel is expected to leverage their dominant home ice performance to defeat Olten. Statistical models heavily favor the hosts backed by strong venue-specific trends.",
+        "confidence": 70,
+        "recommendation": "MEDIUM",
+        "reasoning": "The head-to-head record is dead even over the last 10 meetings with 5 wins apiece, indicating historical parity. However, recent venue splits tell a drastically different story, with Basel boasting an impressive 7-3 run in their last 10 home matches compared to Olten's dismal 3-7 away record. Bookmakers have priced Basel at 1.549, implying roughly a 64.5% win probability, which aligns closely with the Forebet model and PicklyPro engine projection of 58.0% home win likelihood. Additionally, both teams sit nearly identical on the season record front (Basel 16-13, Olten 14-15), making venue advantage the definitive tipping point. Overall risk remains moderate given the historical H2H balance, but the contrasting home/away dynamics provide a clear analytical edge.",
+        "provider": "gemini:gemini-3.5-flash-lite"
       },
       "aiDecision": {
         "source": "gemini-decision-1",
@@ -62300,9 +62318,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 20,
-        "homeProb": 25,
-        "awayProb": 75,
+        "votes": 58,
+        "homeProb": 33,
+        "awayProb": 67,
         "url": "https://www.sofascore.com/ice-hockey/match/16501041",
         "orientation": "direct",
         "unavailable": false,
@@ -62322,11 +62340,11 @@
         }
       },
       "ai": {
-        "prediction": null,
-        "confidence": null,
-        "recommendation": null,
-        "reasoning": null,
-        "provider": null
+        "prediction": "Fife is favored by both quantitative models and bookmakers to secure an away victory. Despite inconsistent overall form, their historical dominance in this matchup gives them the decisive edge.",
+        "confidence": 62,
+        "recommendation": "MEDIUM",
+        "reasoning": "The head-to-head history heavily favors Fife, who have won 7 of the last 10 meetings against Dundee, giving Dundee a poor home H2H win rate of just 30%. Both teams exhibit volatile recent form (both sitting at 4-6 in their last 10 games), and Dundee's home record is sub-par at 4-6 over their last 10 matches at the venue. Fife holds a superior Elo rating of 1471.1 compared to Dundee's 1367.8, aligning with the PicklyPro model's 53.0% probability for an away win. Bookmakers price Fife at 1.676 (implied ~59.7%), which sits slightly shorter than the model's fair odds of 1.89, indicating moderate value on the visitors despite the tight odds. Overall risk is moderate due to both teams' fluctuating recent streaks, but the Elo and H2H gaps provide a clear leaning toward the away side.",
+        "provider": "gemini:gemini-3.5-flash-lite"
       },
       "aiDecision": null,
       "injuries": null,
@@ -63523,9 +63541,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 330,
-        "homeProb": 58,
-        "awayProb": 42,
+        "votes": 557,
+        "homeProb": 60,
+        "awayProb": 40,
         "url": "https://www.sofascore.com/ice-hockey/match/17314632",
         "orientation": "direct",
         "unavailable": false,
@@ -63545,11 +63563,11 @@
         }
       },
       "ai": {
-        "prediction": null,
-        "confidence": null,
-        "recommendation": null,
-        "reasoning": null,
-        "provider": null
+        "prediction": "USA U20 is expected to edge out Finland U20 in a tightly contested match, supported by favorable bookmaker odds of 1.617 and analytical models forecasting a 50.0% win probability for the away side.",
+        "confidence": 62,
+        "recommendation": "MEDIUM",
+        "reasoning": "The head-to-head history is perfectly deadlocked at 5 wins apiece over the last 10 meetings, reflecting a historically fierce rivalry where home ice has provided no statistical cushion, as seen by Finland's 50% home H2H win rate. While Finland's overall form shows intermittent success (6 wins in their last 10), their specific venue form at home is concerning with 5 losses in their last 10 matches. Conversely, USA U20 brings a respectable away profile featuring 6 wins in their last 10 road games, even accounting for a recent dip. Bookmakers have installed USA as the clear favorites at 1.617 odds, aligning with the PicklyPro poisson model that values the away win probability at an even 50.0%. Overall, this matchup carries moderate risk due to the historical parity between these two elite junior programs, but the visitors possess the structural edge in recent away performance and model backing.",
+        "provider": "gemini:gemini-3.5-flash-lite"
       },
       "aiDecision": null,
       "injuries": null,
@@ -64749,7 +64767,7 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 49,
+        "votes": 75,
         "homeProb": 16,
         "awayProb": 84,
         "url": "https://www.sofascore.com/ice-hockey/match/17158241",
@@ -64771,11 +64789,11 @@
         }
       },
       "ai": {
-        "prediction": null,
-        "confidence": null,
-        "recommendation": null,
-        "reasoning": null,
-        "provider": null
+        "prediction": "Despite the bookmaker odds favoring the visitors, Michigan Tech’s dominant home record and superior Elo rating suggest they are undervalued, making them the smart play to upset Western Michigan.",
+        "confidence": 62,
+        "recommendation": "MEDIUM",
+        "reasoning": "Michigan Tech enters this matchup with an exceptional home record, having won 9 of their last 10 games at their own arena. While Western Michigan holds a 2-0 head-to-head advantage, their away form is inconsistent, featuring a 4-6 record in their last ten road games. The PicklyPro model identifies a significant gap in fair odds, suggesting the bookmaker's price of 3.8 for a home win offers substantial value compared to the calculated fair odds of 2.86. Furthermore, Michigan Tech holds a higher Elo rating (1597.1) than Western Michigan (1560.3), contradicting the betting market's heavy lean toward the visitors. This analysis prioritizes the Huskies' fortress-like home performance over the historical head-to-head data, which is limited to only two meetings.",
+        "provider": "gemini:gemini-3.1-flash-lite"
       },
       "aiDecision": null,
       "injuries": null,
@@ -66017,11 +66035,11 @@
         }
       },
       "ai": {
-        "prediction": null,
-        "confidence": null,
-        "recommendation": null,
-        "reasoning": null,
-        "provider": null
+        "prediction": "Massachusetts holds a slight edge due to their superior home-ice performance and favorable bookmaker pricing compared to the model's fair odds. Expect a tight, low-scoring affair where UMass leverages their home advantage to secure a narrow victory.",
+        "confidence": 58,
+        "recommendation": "MEDIUM",
+        "reasoning": "With no head-to-head history, this matchup relies heavily on current form and venue-specific metrics. Massachusetts boasts a respectable 60% win rate in their last ten home games, whereas Arizona State has struggled on the road, losing 60% of their last ten away contests. The PicklyPro model identifies a 3% gap in favor of the home side, and the bookmaker odds of 2.15 for UMass offer better value than the calculated fair odds of 2.33. While both teams have shown inconsistent overall form, the Sun Devils' recent four-game losing streak suggests a lack of momentum heading into this road trip. The overall risk is moderate given the parity in Elo ratings (1464.2 vs 1469.1), but the home-ice advantage remains the most reliable differentiator.",
+        "provider": "gemini:gemini-3.1-flash-lite"
       },
       "aiDecision": null,
       "injuries": null,
@@ -67233,9 +67251,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 47,
-        "homeProb": 68,
-        "awayProb": 32,
+        "votes": 68,
+        "homeProb": 71,
+        "awayProb": 29,
         "url": "https://www.sofascore.com/ice-hockey/match/17158242",
         "orientation": "direct",
         "unavailable": false,
@@ -71115,11 +71133,11 @@
         }
       },
       "ai": {
-        "prediction": null,
-        "confidence": null,
-        "recommendation": null,
-        "reasoning": null,
-        "provider": null
+        "prediction": "The Charlotte Checkers are favored to secure a victory on the road against the Cleveland Monsters, backed by superior recent momentum and predictive modeling. The PicklyPro model gives Charlotte a 55.0% probability of winning this AHL matchup.",
+        "confidence": 68,
+        "recommendation": "MEDIUM",
+        "reasoning": "Head-to-head history is perfectly deadlocked with both teams splitting their last 10 meetings 5-5, offering no historical edge. However, recent form strongly favors the Checkers, who have won 3 of their last 4 games, compared to the struggling Monsters who have dropped 7 of their last 10 overall and 7 of their last 10 at home. Bookmakers heavily align with this trajectory, pricing Charlotte as clear favorites at 1.613 odds (fair odds calculated at 1.82). The Elo ratings also highlight a significant talent gap, with Charlotte holding a 1572.0 rating compared to Cleveland's 1466.4. Overall risk is moderate due to hockey's inherent volatility and Cleveland's 50% historical H2H success rate at home, but the statistical divergence in current form makes the away win the most logical play.",
+        "provider": "gemini:gemini-3.5-flash-lite"
       },
       "aiDecision": null,
       "injuries": null,
@@ -72473,6 +72491,1162 @@
         "odds_available": false,
         "form_available": true,
         "h2h_count": 8,
+        "consensus_strength": "weak",
+        "market_model_gap": null,
+        "skip_reason": "no_odds"
+      },
+      "sidesReversed": false,
+      "oddsOrientationUnknown": false
+    },
+    {
+      "homeTeam": "St. Lawrence Saints",
+      "awayTeam": "Army Black Knights",
+      "time": "21:00",
+      "kickoffUtc": "2026-12-29T20:00:00Z",
+      "kickoffSource": "livesport",
+      "league": "NCAA",
+      "country": "USA",
+      "eventId": "Kjyix3tQ",
+      "competitionType": "league",
+      "competitionCategory": "league",
+      "standingsTableId": "hockey:0",
+      "homeLeagueTableId": null,
+      "awayLeagueTableId": null,
+      "source": "pickly_engine",
+      "matchUrl": "https://www.livesport.com/pl/mecz/Kjyix3tQ/",
+      "forebetUrl": null,
+      "qualifies": false,
+      "channelQualifies": false,
+      "emailQualifies": false,
+      "skipReasons": [
+        "brak_kursow"
+      ],
+      "forebet": {
+        "prediction": "2",
+        "probability": 46.0,
+        "homeProb": 40,
+        "drawProb": 14,
+        "awayProb": 46,
+        "exactScore": "2-2",
+        "avgGoals": 5.67,
+        "overUnder": "Under 5.5",
+        "btts": null,
+        "favorite": "away",
+        "gap": 6,
+        "engine": "pickly_v2"
+      },
+      "picklyEngine": {
+        "version": "pickly_v2",
+        "learned_version": "v2-2026-12-28",
+        "temperature": 0.8,
+        "sofascore_temp": 4.5,
+        "model": "poisson_ot",
+        "competition_type": "league",
+        "uncertainty_factor": 1.0,
+        "signals_used": [
+          "elo",
+          "form10",
+          "season_form",
+          "stat_model"
+        ],
+        "sub_models": {
+          "stat_model": {
+            "home": 38.7,
+            "draw": 16.9,
+            "away": 44.4
+          },
+          "season_form": {
+            "home": 35.0,
+            "draw": 16.9,
+            "away": 48.1
+          },
+          "form10": {
+            "home": 41.5,
+            "draw": 16.9,
+            "away": 41.5
+          },
+          "elo": {
+            "home": 35.5,
+            "draw": 17.1,
+            "away": 47.4
+          }
+        },
+        "steam_pct": null,
+        "elo": {
+          "home": 1459.4,
+          "away": 1549.6,
+          "home_n": 15,
+          "away_n": 15
+        },
+        "h2h_effective_n": 0.0,
+        "h2h_full": {
+          "total": 0,
+          "home_wins": 0,
+          "away_wins": 0,
+          "draws": 0,
+          "avg_home_goals": null,
+          "avg_away_goals": null,
+          "avg_total_goals": null,
+          "venue_total": 0,
+          "venue_home_wins": 0,
+          "venue_away_wins": 0,
+          "surface_total": 0,
+          "surface_home_wins": 0,
+          "surface_away_wins": 0,
+          "home_streak": 0,
+          "away_streak": 0,
+          "last_date": null,
+          "last_score": null
+        },
+        "home_10": {
+          "count": 10,
+          "comp_count": 10,
+          "friendlies_excluded": 0,
+          "wins": 5,
+          "draws": 0,
+          "losses": 5,
+          "ot_wins": 0,
+          "ot_losses": 0,
+          "weighted_win_rate": 0.4599,
+          "weighted_scored": 2.257,
+          "weighted_conceded": 3.467,
+          "avg_scored": 2.3,
+          "avg_conceded": 3.5,
+          "goal_diff": -12,
+          "clean_sheet_rate": 0.1,
+          "btts_rate": 0.9,
+          "over25_rate": 0.9,
+          "momentum": -0.3,
+          "retirement_flag": false,
+          "days_since_last": 1.0,
+          "matches_7d": 1,
+          "matches_14d": 1,
+          "fatigue_penalty": 0.05,
+          "by_comp_type": {
+            "league": {
+              "n": 10,
+              "w": 5,
+              "d": 0,
+              "l": 5,
+              "gf": 23,
+              "ga": 35,
+              "form": [
+                "L",
+                "W",
+                "L",
+                "W",
+                "L",
+                "W",
+                "L",
+                "L",
+                "W",
+                "W"
+              ]
+            },
+            "domestic_cup": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            },
+            "local_cup": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            },
+            "international_cup": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            },
+            "friendly": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            },
+            "national_official": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            }
+          }
+        },
+        "away_10": {
+          "count": 10,
+          "comp_count": 10,
+          "friendlies_excluded": 0,
+          "wins": 6,
+          "draws": 0,
+          "losses": 4,
+          "ot_wins": 1,
+          "ot_losses": 1,
+          "weighted_win_rate": 0.497,
+          "weighted_scored": 2.787,
+          "weighted_conceded": 3.119,
+          "avg_scored": 3.2,
+          "avg_conceded": 2.8,
+          "goal_diff": 4,
+          "clean_sheet_rate": 0.0,
+          "btts_rate": 0.9,
+          "over25_rate": 1.0,
+          "momentum": -0.9,
+          "retirement_flag": false,
+          "days_since_last": 0.8,
+          "matches_7d": 1,
+          "matches_14d": 2,
+          "fatigue_penalty": 0.05,
+          "by_comp_type": {
+            "league": {
+              "n": 10,
+              "w": 6,
+              "d": 0,
+              "l": 4,
+              "gf": 32,
+              "ga": 28,
+              "form": [
+                "L",
+                "L",
+                "L",
+                "W",
+                "W",
+                "L",
+                "W",
+                "W",
+                "W",
+                "W"
+              ]
+            },
+            "domestic_cup": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            },
+            "local_cup": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            },
+            "international_cup": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            },
+            "friendly": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            },
+            "national_official": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            }
+          }
+        },
+        "home_season": {
+          "season_start": "2026-10-02",
+          "season_fallback": false,
+          "count": 15,
+          "comp_count": 15,
+          "friendlies_excluded": 0,
+          "wins": 6,
+          "draws": 0,
+          "losses": 9,
+          "ppg": 0.8,
+          "win_rate": 0.4,
+          "weighted_win_rate": 0.3994,
+          "avg_scored": 2.533,
+          "avg_conceded": 3.8,
+          "weighted_scored": 2.49,
+          "weighted_conceded": 3.739,
+          "goal_diff": -19,
+          "scoring_std": 1.302,
+          "clean_sheet_rate": 0.067,
+          "btts_rate": 0.933,
+          "over25_rate": 0.933,
+          "by_comp_type": {
+            "league": {
+              "n": 15,
+              "w": 6,
+              "d": 0,
+              "l": 9,
+              "gf": 38,
+              "ga": 57,
+              "form": [
+                "L",
+                "W",
+                "L",
+                "W",
+                "L",
+                "W",
+                "L",
+                "L",
+                "W",
+                "W",
+                "W",
+                "L",
+                "L",
+                "L",
+                "L"
+              ]
+            },
+            "domestic_cup": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            },
+            "local_cup": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            },
+            "international_cup": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            },
+            "friendly": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            },
+            "national_official": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            }
+          },
+          "home_split": {
+            "n": 7,
+            "w": 2,
+            "d": 0,
+            "l": 5,
+            "gf": 17.0,
+            "ga": 26.0,
+            "avg_scored": 2.429,
+            "avg_conceded": 3.714,
+            "win_rate": 0.2857
+          },
+          "away_split": {
+            "n": 8,
+            "w": 4,
+            "d": 0,
+            "l": 4,
+            "gf": 21.0,
+            "ga": 31.0,
+            "avg_scored": 2.625,
+            "avg_conceded": 3.875,
+            "win_rate": 0.5
+          },
+          "trend_5_vs_season": 0.0,
+          "trend_10_vs_season": 0.1
+        },
+        "away_season": {
+          "season_start": "2026-10-02",
+          "season_fallback": false,
+          "count": 19,
+          "comp_count": 19,
+          "friendlies_excluded": 0,
+          "wins": 12,
+          "draws": 0,
+          "losses": 7,
+          "ppg": 1.263,
+          "win_rate": 0.6316,
+          "weighted_win_rate": 0.6028,
+          "avg_scored": 3.053,
+          "avg_conceded": 2.421,
+          "weighted_scored": 2.968,
+          "weighted_conceded": 2.518,
+          "goal_diff": 12,
+          "scoring_std": 1.682,
+          "clean_sheet_rate": 0.105,
+          "btts_rate": 0.789,
+          "over25_rate": 0.842,
+          "by_comp_type": {
+            "league": {
+              "n": 19,
+              "w": 12,
+              "d": 0,
+              "l": 7,
+              "gf": 58,
+              "ga": 46,
+              "form": [
+                "L",
+                "L",
+                "L",
+                "W",
+                "W",
+                "L",
+                "W",
+                "W",
+                "W",
+                "W",
+                "L",
+                "W",
+                "W",
+                "W",
+                "W",
+                "W",
+                "W",
+                "L",
+                "L"
+              ]
+            },
+            "domestic_cup": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            },
+            "local_cup": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            },
+            "international_cup": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            },
+            "friendly": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            },
+            "national_official": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            }
+          },
+          "home_split": {
+            "n": 10,
+            "w": 7,
+            "d": 0,
+            "l": 3,
+            "gf": 32.0,
+            "ga": 22.0,
+            "avg_scored": 3.2,
+            "avg_conceded": 2.2,
+            "win_rate": 0.7
+          },
+          "away_split": {
+            "n": 9,
+            "w": 5,
+            "d": 0,
+            "l": 4,
+            "gf": 26.0,
+            "ga": 24.0,
+            "avg_scored": 2.889,
+            "avg_conceded": 2.667,
+            "win_rate": 0.5556
+          },
+          "trend_5_vs_season": -0.2116,
+          "trend_10_vs_season": -0.0216
+        },
+        "home_venue_10": {
+          "count": 10,
+          "comp_count": 10,
+          "friendlies_excluded": 0,
+          "wins": 5,
+          "draws": 0,
+          "losses": 5,
+          "ot_wins": 1,
+          "ot_losses": 0,
+          "weighted_win_rate": 0.3686,
+          "weighted_scored": 2.683,
+          "weighted_conceded": 3.387,
+          "avg_scored": 3.2,
+          "avg_conceded": 3.2,
+          "goal_diff": 0,
+          "clean_sheet_rate": 0.0,
+          "btts_rate": 1.0,
+          "over25_rate": 1.0,
+          "momentum": -0.9,
+          "retirement_flag": false,
+          "days_since_last": 1.0,
+          "matches_7d": 1,
+          "matches_14d": 1,
+          "fatigue_penalty": 0.05,
+          "by_comp_type": {
+            "league": {
+              "n": 10,
+              "w": 5,
+              "d": 0,
+              "l": 5,
+              "gf": 32,
+              "ga": 32,
+              "form": [
+                "L",
+                "L",
+                "L",
+                "W",
+                "W",
+                "L",
+                "L",
+                "W",
+                "W",
+                "W"
+              ]
+            },
+            "domestic_cup": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            },
+            "local_cup": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            },
+            "international_cup": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            },
+            "friendly": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            },
+            "national_official": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            }
+          }
+        },
+        "away_venue_10": {
+          "count": 10,
+          "comp_count": 10,
+          "friendlies_excluded": 0,
+          "wins": 5,
+          "draws": 0,
+          "losses": 5,
+          "ot_wins": 1,
+          "ot_losses": 1,
+          "weighted_win_rate": 0.4381,
+          "weighted_scored": 2.692,
+          "weighted_conceded": 3.109,
+          "avg_scored": 3.0,
+          "avg_conceded": 2.9,
+          "goal_diff": 1,
+          "clean_sheet_rate": 0.0,
+          "btts_rate": 0.8,
+          "over25_rate": 0.9,
+          "momentum": -0.9,
+          "retirement_flag": false,
+          "days_since_last": 0.8,
+          "matches_7d": 1,
+          "matches_14d": 2,
+          "fatigue_penalty": 0.05,
+          "by_comp_type": {
+            "league": {
+              "n": 10,
+              "w": 5,
+              "d": 0,
+              "l": 5,
+              "gf": 30,
+              "ga": 29,
+              "form": [
+                "L",
+                "L",
+                "L",
+                "W",
+                "L",
+                "W",
+                "W",
+                "W",
+                "W",
+                "L"
+              ]
+            },
+            "domestic_cup": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            },
+            "local_cup": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            },
+            "international_cup": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            },
+            "friendly": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            },
+            "national_official": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            }
+          }
+        },
+        "standings": null,
+        "sofascore_deep": null,
+        "injury_impact": 0.0,
+        "fatigue": {
+          "home_days_rest": 1.0,
+          "away_days_rest": 0.8,
+          "home_matches_7d": 1,
+          "away_matches_7d": 1,
+          "home_penalty": 0.05,
+          "away_penalty": 0.05
+        },
+        "over_under": "Under 5.5",
+        "over_under_prob": 50.0,
+        "btts": null,
+        "btts_prob": null,
+        "fair_odds": {
+          "home": 2.5,
+          "draw": 7.14,
+          "away": 2.17
+        }
+      },
+      "h2h": {
+        "total": 0,
+        "homeWins": 0,
+        "awayWins": 0,
+        "lastDate": null,
+        "lastScore": null,
+        "effectiveTotal": null,
+        "homeWinsEff": null,
+        "awayWinsEff": null,
+        "allStale": null,
+        "meetings": [],
+        "last": null,
+        "edge": null,
+        "line": "No previous meetings"
+      },
+      "form": {
+        "home": [
+          "L",
+          "W",
+          "L",
+          "W",
+          "L",
+          "W",
+          "L",
+          "L",
+          "W",
+          "W"
+        ],
+        "away": [
+          "L",
+          "L",
+          "L",
+          "W",
+          "W",
+          "L",
+          "W",
+          "W",
+          "W",
+          "W"
+        ],
+        "homeAtHome": [
+          "L",
+          "L",
+          "L",
+          "W",
+          "W",
+          "L",
+          "L",
+          "W",
+          "W",
+          "W"
+        ],
+        "awayAtAway": [
+          "L",
+          "L",
+          "L",
+          "W",
+          "L",
+          "W",
+          "W",
+          "W",
+          "W",
+          "L"
+        ],
+        "homeDated": [
+          {
+            "date": "28.12.2026",
+            "result": "L",
+            "score": "1-3",
+            "event": "NCAA",
+            "opponent": "Ferris State Bulldogs",
+            "at_home": true,
+            "comp_type": "league"
+          },
+          {
+            "date": "12.12.2026",
+            "result": "W",
+            "score": "2-4",
+            "event": "NCAA",
+            "opponent": "Vermont Catamounts",
+            "at_home": false,
+            "comp_type": "league"
+          },
+          {
+            "date": "11.12.2026",
+            "result": "L",
+            "score": "2-5",
+            "event": "NCAA",
+            "opponent": "Vermont Catamounts",
+            "at_home": true,
+            "comp_type": "league"
+          },
+          {
+            "date": "06.12.2026",
+            "result": "W",
+            "score": "0-2",
+            "event": "NCAA",
+            "opponent": "Princeton Tigers",
+            "at_home": false,
+            "comp_type": "league"
+          },
+          {
+            "date": "05.12.2026",
+            "result": "L",
+            "score": "9-2",
+            "event": "NCAA",
+            "opponent": "Quinnipiac Bobcats",
+            "at_home": false,
+            "comp_type": "league"
+          },
+          {
+            "date": "28.11.2026",
+            "result": "W",
+            "score": "2-3",
+            "event": "NCAA",
+            "opponent": "RIT Tigers",
+            "at_home": false,
+            "comp_type": "league"
+          },
+          {
+            "date": "27.11.2026",
+            "result": "L",
+            "score": "1-5",
+            "event": "NCAA",
+            "opponent": "Merrimack Warriors",
+            "at_home": true,
+            "comp_type": "league"
+          },
+          {
+            "date": "22.11.2026",
+            "result": "L",
+            "score": "5-2",
+            "event": "NCAA",
+            "opponent": "Cornell Big Red",
+            "at_home": false,
+            "comp_type": "league"
+          },
+          {
+            "date": "21.11.2026",
+            "result": "W",
+            "score": "3-4",
+            "event": "NCAA",
+            "opponent": "Colgate Raiders",
+            "at_home": false,
+            "comp_type": "league"
+          },
+          {
+            "date": "08.11.2026",
+            "result": "W",
+            "score": "2-1",
+            "event": "NCAA",
+            "opponent": "Union Dutchmen",
+            "at_home": true,
+            "comp_type": "league"
+          }
+        ],
+        "awayDated": [
+          {
+            "date": "29.12.2026",
+            "result": "L",
+            "score": "4-1",
+            "event": "NCAA",
+            "opponent": "Long Island Sharks",
+            "at_home": false,
+            "comp_type": "league"
+          },
+          {
+            "date": "19.12.2026",
+            "result": "L",
+            "score": "5-4",
+            "event": "NCAA",
+            "opponent": "Maine Black Bears",
+            "at_home": false,
+            "comp_type": "league"
+          },
+          {
+            "date": "12.12.2026",
+            "result": "L",
+            "score": "4-0",
+            "event": "NCAA",
+            "opponent": "Penn State Nittany Lions",
+            "at_home": false,
+            "comp_type": "league"
+          },
+          {
+            "date": "11.12.2026",
+            "result": "W",
+            "score": "2-1",
+            "event": "NCAA",
+            "opponent": "Penn State Nittany Lions",
+            "at_home": true,
+            "comp_type": "league"
+          },
+          {
+            "date": "05.12.2026",
+            "result": "W",
+            "score": "3-2",
+            "event": "NCAA",
+            "opponent": "Bentley Falcons",
+            "at_home": true,
+            "comp_type": "league"
+          },
+          {
+            "date": "05.12.2026",
+            "result": "L",
+            "score": "3-5",
+            "event": "NCAA",
+            "opponent": "Bentley Falcons",
+            "at_home": true,
+            "comp_type": "league"
+          },
+          {
+            "date": "28.11.2026",
+            "result": "W",
+            "score": "6-2",
+            "event": "NCAA",
+            "opponent": "Rensselaer Engineers",
+            "at_home": true,
+            "comp_type": "league"
+          },
+          {
+            "date": "28.11.2026",
+            "result": "W",
+            "score": "2-5",
+            "event": "NCAA",
+            "opponent": "Rensselaer Engineers",
+            "at_home": false,
+            "comp_type": "league"
+          },
+          {
+            "date": "15.11.2026",
+            "result": "W",
+            "score": "3-1",
+            "event": "NCAA",
+            "opponent": "Sacred Heart Pioneers",
+            "at_home": true,
+            "comp_type": "league"
+          },
+          {
+            "date": "14.11.2026",
+            "result": "W",
+            "score": "5-2",
+            "event": "NCAA",
+            "opponent": "Sacred Heart Pioneers",
+            "at_home": true,
+            "comp_type": "league"
+          }
+        ],
+        "surface": null,
+        "homeSurface": [],
+        "awaySurface": [],
+        "surfaceIsProxy": null,
+        "source": "livesport_feed",
+        "homeSeason": [
+          "L",
+          "W",
+          "L",
+          "W",
+          "L",
+          "W",
+          "L",
+          "L",
+          "W",
+          "W"
+        ],
+        "awaySeason": [
+          "L",
+          "L",
+          "L",
+          "W",
+          "W",
+          "L",
+          "W",
+          "W",
+          "W",
+          "W"
+        ],
+        "homeAtHomeSeason": [
+          "L",
+          "L",
+          "L",
+          "W",
+          "W"
+        ],
+        "awayAtAwaySeason": [
+          "L",
+          "L",
+          "L",
+          "W",
+          "L",
+          "W"
+        ],
+        "homeSeasonMatches": 10,
+        "awaySeasonMatches": 10,
+        "homeSeasonStart": "2026-10-30",
+        "awaySeasonStart": "2026-10-30",
+        "homeClean": [
+          "L",
+          "W",
+          "L",
+          "W",
+          "L",
+          "W",
+          "L",
+          "L",
+          "W",
+          "W"
+        ],
+        "awayClean": [
+          "L",
+          "L",
+          "L",
+          "W",
+          "W",
+          "L",
+          "W",
+          "W",
+          "W",
+          "W"
+        ],
+        "homeAtHomeClean": [
+          "L",
+          "L",
+          "L",
+          "W",
+          "W",
+          "L",
+          "L",
+          "W",
+          "W",
+          "W"
+        ],
+        "awayAtAwayClean": [
+          "L",
+          "L",
+          "L",
+          "W",
+          "L",
+          "W",
+          "W",
+          "W",
+          "W",
+          "L"
+        ],
+        "homeCup": [],
+        "awayCup": [],
+        "homeCupCompetitions": [],
+        "awayCupCompetitions": [],
+        "homeCompetitions": [
+          "NCAA"
+        ],
+        "awayCompetitions": [
+          "NCAA"
+        ],
+        "friendliesExcluded": 0
+      },
+      "category": null,
+      "nationalFriendly": false,
+      "seasonMatchCount": 10,
+      "earlySeason": false,
+      "seasonFormConflict": false,
+      "staleModel": false,
+      "marketGapPp": null,
+      "predictionGradeRaw": null,
+      "sofascore": {
+        "found": null,
+        "votes": null,
+        "homeProb": null,
+        "awayProb": null,
+        "url": null,
+        "orientation": null,
+        "unavailable": null,
+        "skipReason": null
+      },
+      "odds": {
+        "home": null,
+        "draw": null,
+        "away": null,
+        "source": null,
+        "bookmaker": null,
+        "note": "brak_kursow|sofascore_bez_kursow",
+        "forebet": {
+          "home": null,
+          "draw": null,
+          "away": null
+        }
+      },
+      "ai": {
+        "prediction": null,
+        "confidence": null,
+        "recommendation": null,
+        "reasoning": null,
+        "provider": null
+      },
+      "aiDecision": null,
+      "injuries": null,
+      "injuryCounts": null,
+      "scoring": {
+        "pick": "2",
+        "prob": 49.1,
+        "ev": null,
+        "edge": null,
+        "sources": 2,
+        "components": {
+          "forebet": 0.46,
+          "form": 0.55
+        }
+      },
+      "predictionGrade": "F",
+      "dataQuality": {
+        "sources_available": 1,
+        "quality_score": 0.5,
+        "h2h_available": false,
+        "h2h_neutral": true,
+        "forebet_available": true,
+        "sofascore_available": false,
+        "gemini_available": false,
+        "odds_available": false,
+        "form_available": true,
+        "h2h_count": 0,
         "consensus_strength": "weak",
         "market_model_gap": null,
         "skip_reason": "no_odds"

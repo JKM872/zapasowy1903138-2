@@ -2913,7 +2913,7 @@
       "earlySeason": false,
       "seasonFormConflict": false,
       "staleModel": false,
-      "marketGapPp": null,
+      "marketGapPp": -14.6,
       "predictionGradeRaw": null,
       "sofascore": {
         "found": null,
@@ -2926,11 +2926,11 @@
         "skipReason": null
       },
       "odds": {
-        "home": null,
+        "home": 1.22,
         "draw": null,
-        "away": null,
-        "source": null,
-        "bookmaker": null,
+        "away": 4.0,
+        "source": "livesport_bulk",
+        "bookmaker": "Livesport (bukm. 1149)",
         "note": "brak_kursow|sofascore_zle_dopasowanie",
         "forebet": {
           "home": null,
@@ -2951,11 +2951,12 @@
       "scoring": {
         "pick": "1",
         "prob": 50.0,
-        "ev": null,
-        "edge": null,
+        "ev": -0.18,
+        "edge": -14.8,
         "sources": 1,
         "components": {
-          "forebet": 0.5
+          "forebet": 0.5,
+          "odds": 0.82
         }
       },
       "predictionGrade": "F",
@@ -2994,9 +2995,9 @@
       "source": "pickly_engine",
       "matchUrl": "https://www.livesport.com/pl/mecz/4G2BC2ZA/",
       "forebetUrl": null,
-      "qualifies": false,
-      "channelQualifies": false,
-      "emailQualifies": false,
+      "qualifies": true,
+      "channelQualifies": true,
+      "emailQualifies": true,
       "skipReasons": [
         "brak_kursow"
       ],
@@ -3656,24 +3657,24 @@
       "earlySeason": false,
       "seasonFormConflict": false,
       "staleModel": false,
-      "marketGapPp": null,
+      "marketGapPp": -1.5,
       "predictionGradeRaw": null,
       "sofascore": {
-        "found": null,
-        "votes": null,
-        "homeProb": null,
-        "awayProb": null,
-        "url": null,
-        "orientation": null,
-        "unavailable": null,
+        "found": true,
+        "votes": 77,
+        "homeProb": 16,
+        "awayProb": 78,
+        "url": "https://www.sofascore.com/football/match/17818660",
+        "orientation": "direct",
+        "unavailable": false,
         "skipReason": null
       },
       "odds": {
-        "home": null,
+        "home": 2.0,
         "draw": null,
-        "away": null,
-        "source": null,
-        "bookmaker": null,
+        "away": 1.74,
+        "source": "livesport_bulk",
+        "bookmaker": "Livesport (bukm. 1149)",
         "note": "brak_kursow|sofascore_bez_kursow",
         "forebet": {
           "home": null,
@@ -3682,11 +3683,11 @@
         }
       },
       "ai": {
-        "prediction": null,
-        "confidence": null,
-        "recommendation": null,
-        "reasoning": null,
-        "provider": null
+        "prediction": "Rob Cross is favored to secure the victory at the PDC World Championship, backed by the mathematical models and bookmaker odds. However, Beau Greaves presents a formidable challenge in what promises to be a competitive encounter.",
+        "confidence": 54,
+        "recommendation": "LOW",
+        "reasoning": "With no prior head-to-head meetings recorded between these two players and limited recent form data available, the analysis heavily relies on the algorithmic projections and market pricing. The Forebet prediction gives Cross a 52.0% chance of winning, while the bookmaker odds position him as the favorite at 1.74 (implied probability of roughly 57.5%). The PicklyPro engine model calculates fair odds at 1.92 for the away win, aligning closely with the slight edge given to Cross. Fan sentiment heavily leans toward Cross with 78% of the 77 votes supporting the away player, though Greaves retains a vocal 16% backing. Overall, this match carries a moderate risk profile due to the lack of historical data and Greaves' known giant-killing capabilities on the major stage.",
+        "provider": "gemini:gemini-3.5-flash-lite"
       },
       "aiDecision": null,
       "injuries": null,
@@ -3694,11 +3695,13 @@
       "scoring": {
         "pick": "1",
         "prob": 50.0,
-        "ev": null,
-        "edge": null,
+        "ev": 0.029,
+        "edge": 1.7,
         "sources": 1,
         "components": {
-          "forebet": 0.5
+          "forebet": 0.5,
+          "sofascore": 0.78,
+          "odds": 0.575
         }
       },
       "predictionGrade": "F",

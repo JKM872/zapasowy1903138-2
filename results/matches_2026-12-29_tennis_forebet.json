@@ -17091,26 +17091,44 @@
         "line": "No previous meetings"
       },
       "form": {
-        "home": [],
+        "home": [
+          "W"
+        ],
         "away": [],
         "homeAtHome": [],
         "awayAtAway": [],
-        "homeDated": [],
+        "homeDated": [
+          {
+            "date": "29.12.2026",
+            "result": "W",
+            "score": "2-0",
+            "event": "M15 Monastir 46",
+            "opponent": "Gatti F. M./Stella G.",
+            "at_home": true,
+            "comp_type": "league"
+          }
+        ],
         "awayDated": [],
         "surface": "hard",
-        "homeSurface": [],
+        "homeSurface": [
+          "W"
+        ],
         "awaySurface": [],
-        "surfaceIsProxy": null,
-        "source": null,
-        "homeSeason": null,
+        "surfaceIsProxy": false,
+        "source": "livesport_feed",
+        "homeSeason": [
+          "W"
+        ],
         "awaySeason": null,
         "homeAtHomeSeason": null,
         "awayAtAwaySeason": null,
-        "homeSeasonMatches": null,
+        "homeSeasonMatches": 1,
         "awaySeasonMatches": null,
-        "homeSeasonStart": null,
+        "homeSeasonStart": "2026-10-30",
         "awaySeasonStart": null,
-        "homeClean": [],
+        "homeClean": [
+          "W"
+        ],
         "awayClean": [],
         "homeAtHomeClean": [],
         "awayAtAwayClean": [],
@@ -17118,13 +17136,15 @@
         "awayCup": [],
         "homeCupCompetitions": [],
         "awayCupCompetitions": [],
-        "homeCompetitions": [],
+        "homeCompetitions": [
+          "M15 Monastir 46"
+        ],
         "awayCompetitions": [],
         "friendliesExcluded": 0
       },
       "category": null,
       "nationalFriendly": false,
-      "seasonMatchCount": null,
+      "seasonMatchCount": 1,
       "earlySeason": false,
       "seasonFormConflict": false,
       "staleModel": false,
@@ -17132,9 +17152,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 71,
-        "homeProb": 92,
-        "awayProb": 8,
+        "votes": 99,
+        "homeProb": 90,
+        "awayProb": 10,
         "url": "https://www.sofascore.com/tennis/match/17857144",
         "orientation": "direct",
         "unavailable": false,
@@ -17160,7 +17180,14 @@
         "reasoning": "With no head-to-head or historical form data available for either pair, the analysis relies heavily on the PicklyPro engine and market sentiment. The model assigns a 63% win probability to the home side, creating a 26 percentage point gap over the away team. Bookmaker odds of 1.4 for the home win imply a 71.4% probability, which aligns with the strong 92% fan vote favoring the home pair. While the lack of Elo ratings and recent match history introduces volatility, the consensus between the predictive model and the betting market provides a solid foundation for a home victory. The risk remains moderate due to the absence of concrete performance metrics for these specific pairings.",
         "provider": "gemini:gemini-3.1-flash-lite"
       },
-      "aiDecision": null,
+      "aiDecision": {
+        "source": "gemini-decision-1",
+        "approveProb": 0.491,
+        "action": "WATCHLIST",
+        "trapRisk": "medium",
+        "editorialScore": 0.07,
+        "confidence": 0.303
+      },
       "injuries": null,
       "injuryCounts": null,
       "scoring": {
@@ -17172,7 +17199,8 @@
         "components": {
           "forebet": 0.63,
           "sofascore": 0.92,
-          "odds": 0.714
+          "odds": 0.714,
+          "surface": 1.0
         }
       },
       "predictionGrade": "C",
