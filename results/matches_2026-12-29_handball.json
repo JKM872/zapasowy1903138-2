@@ -1,15 +1,15 @@
 {
   "date": "2026-12-29",
   "sport": "handball",
-  "generatedAt": "2026-12-29T17:10:21.994839",
+  "generatedAt": "2026-12-29T22:56:32.157165",
   "stats": {
     "total": 18,
-    "qualifying": 2,
-    "formAdvantage": 2
+    "qualifying": 9,
+    "formAdvantage": 4
   },
   "matches": [
     {
-      "id": -204091691021621756,
+      "id": -2001768006097261722,
       "homeTeam": "Esbjerg K",
       "awayTeam": "Sønderjyske K",
       "time": "29.12.2026 16:30",
@@ -21,7 +21,6 @@
       "qualifies": true,
       "channelQualifies": false,
       "channelSkipReasons": [
-        "base_qualification_failed",
         "match_already_started"
       ],
       "channelSkipWarnings": [
@@ -32,11 +31,11 @@
         "draw": 0,
         "away": 0,
         "total": 5,
-        "winRate": 0
+        "winRate": 100
       },
       "homeForm": [
-        "L",
         "W",
+        "L",
         "W",
         "W",
         "W"
@@ -45,21 +44,21 @@
         "L",
         "L",
         "L",
-        "D",
+        "L",
         "D"
       ],
       "homeFormHome": [
-        "L",
         "W",
+        "L",
         "W",
         "W",
         "W"
       ],
       "awayFormAway": [
         "L",
+        "L",
         "D",
         "W",
-        "L",
         "L"
       ],
       "formAdvantage": true,
@@ -67,8 +66,8 @@
       "seasonFormConflict": false,
       "form": {
         "home": [
-          "L",
           "W",
+          "L",
           "W",
           "W",
           "W"
@@ -77,26 +76,26 @@
           "L",
           "L",
           "L",
-          "D",
+          "L",
           "D"
         ],
         "homeAtHome": [
-          "L",
           "W",
+          "L",
           "W",
           "W",
           "W"
         ],
         "awayAtAway": [
           "L",
+          "L",
           "D",
           "W",
-          "L",
           "L"
         ],
         "homeClean": [
-          "L",
           "W",
+          "L",
           "W",
           "W",
           "W"
@@ -105,28 +104,30 @@
           "L",
           "L",
           "L",
-          "D",
+          "L",
           "D"
         ],
         "homeAtHomeClean": [
-          "L",
           "W",
+          "L",
           "W",
           "W",
           "W"
         ],
         "awayAtAwayClean": [
           "L",
+          "L",
           "D",
           "W",
-          "L",
           "L"
         ],
         "homeCup": [
+          "W",
           "L",
           "W"
         ],
         "awayCup": [
+          "L",
           "L"
         ],
         "homeCupCompetitions": [
@@ -146,19 +147,22 @@
           "Kvindeligaen Kobiety (Dania)"
         ],
         "homeSeason": [
+          "W",
           "L"
         ],
         "awaySeason": [
+          "L",
           "L"
         ],
         "homeAtHomeSeason": [
+          "W",
           "L"
         ],
         "awayAtAwaySeason": [
           "L"
         ],
-        "homeSeasonMatches": 1,
-        "awaySeasonMatches": 1,
+        "homeSeasonMatches": 2,
+        "awaySeasonMatches": 2,
         "friendliesExcluded": 0
       },
       "category": null,
@@ -178,34 +182,34 @@
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
-      "focusTeam": "away",
+      "focusTeam": "home",
       "scoring": {
         "pick": "1",
-        "prob": 97.5,
-        "ev": -0.005,
-        "edge": -0.5,
+        "prob": 92.0,
+        "ev": -999.0,
+        "edge": 0.0,
         "kelly": 0.0,
-        "confidence": 70.0,
-        "dataQuality": 0.82
+        "confidence": 60.0,
+        "dataQuality": 0.73
       },
       "tennis": null,
       "baseball": null,
-      "confidence": 0,
+      "confidence": 90,
       "value_bet": false,
       "dataQuality": {
         "sources_available": 3,
-        "quality_score": 0.85,
+        "quality_score": 0.6,
         "h2h_available": true,
         "h2h_neutral": false,
         "forebet_available": false,
         "sofascore_available": true,
         "gemini_available": true,
-        "odds_available": true,
+        "odds_available": false,
         "form_available": true,
         "h2h_count": 5,
         "consensus_strength": "moderate",
-        "market_model_gap": -0.539,
-        "skip_reason": null
+        "market_model_gap": null,
+        "skip_reason": "no_odds"
       },
       "availability": {
         "home_days_since_last": null,
@@ -221,22 +225,22 @@
       },
       "explanation": {
         "primary_factors": [
-          "Model probability: 98%",
+          "Model probability: 92%",
           "Source consensus: moderate (2/3)",
           "Form advantage confirmed"
         ],
         "risk_factors": [
           "Fatigue risk: high"
         ],
-        "data_quality_note": "3/4 sources available (quality: 85%)",
+        "data_quality_note": "3/4 sources available (quality: 60%)",
         "availability_note": "",
-        "expected_edge": -0.5,
+        "expected_edge": 0.0,
         "consensus_note": "moderate (2 sources agree)"
       },
-      "predictionGrade": "B"
+      "predictionGrade": "C"
     },
     {
-      "id": 3422999824220512665,
+      "id": 8905560601018003520,
       "homeTeam": "Odense K",
       "awayTeam": "Viborg K",
       "time": "29.12.2026 19:00",
@@ -248,7 +252,8 @@
       "qualifies": true,
       "channelQualifies": false,
       "channelSkipReasons": [
-        "base_qualification_failed"
+        "odds_below_threshold",
+        "match_already_started"
       ],
       "channelSkipWarnings": [
         "fan_vote_missing"
@@ -258,35 +263,35 @@
         "draw": 0,
         "away": 1,
         "total": 5,
-        "winRate": 20
+        "winRate": 80
       },
       "homeForm": [
         "W",
         "W",
         "W",
-        "L",
-        "W"
+        "W",
+        "L"
       ],
       "awayForm": [
+        "L",
         "W",
         "D",
-        "W",
         "W",
         "W"
       ],
       "homeFormHome": [
         "W",
+        "W",
         "L",
         "D",
-        "W",
-        "L"
+        "W"
       ],
       "awayFormAway": [
+        "L",
         "W",
         "D",
         "W",
-        "W",
-        "L"
+        "W"
       ],
       "formAdvantage": false,
       "earlySeason": true,
@@ -296,64 +301,65 @@
           "W",
           "W",
           "W",
-          "L",
-          "W"
+          "W",
+          "L"
         ],
         "away": [
+          "L",
           "W",
           "D",
-          "W",
           "W",
           "W"
         ],
         "homeAtHome": [
           "W",
+          "W",
           "L",
           "D",
-          "W",
-          "L"
+          "W"
         ],
         "awayAtAway": [
+          "L",
           "W",
           "D",
           "W",
-          "W",
-          "L"
+          "W"
         ],
         "homeClean": [
           "W",
           "W",
           "W",
-          "L",
-          "W"
+          "W",
+          "L"
         ],
         "awayClean": [
+          "L",
           "W",
           "D",
-          "W",
           "W",
           "W"
         ],
         "homeAtHomeClean": [
           "W",
+          "W",
           "L",
           "D",
-          "W",
-          "L"
+          "W"
         ],
         "awayAtAwayClean": [
+          "L",
           "W",
           "D",
           "W",
-          "W",
-          "L"
+          "W"
         ],
         "homeCup": [
+          "W",
           "W",
           "L"
         ],
         "awayCup": [
-          "W",
+          "L",
           "W",
           "W"
         ],
@@ -376,25 +382,30 @@
           "European League Kobiety (Europa)"
         ],
         "homeSeason": [
+          "W",
           "W"
         ],
         "awaySeason": [
+          "L",
           "W"
         ],
-        "homeAtHomeSeason": [],
+        "homeAtHomeSeason": [
+          "W"
+        ],
         "awayAtAwaySeason": [
+          "L",
           "W"
         ],
-        "homeSeasonMatches": 1,
-        "awaySeasonMatches": 1,
+        "homeSeasonMatches": 2,
+        "awaySeasonMatches": 2,
         "friendliesExcluded": 0
       },
       "category": null,
       "nationalFriendly": false,
       "odds": {
-        "home": 1.11,
+        "home": 1.1,
         "draw": 14.0,
-        "away": 7.5,
+        "away": 7.75,
         "bookmaker": "Pinnacle"
       },
       "forebet": {
@@ -411,23 +422,23 @@
         "home": 89,
         "draw": 2,
         "away": 9,
-        "votes": 254
+        "votes": 275
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
-      "focusTeam": "away",
+      "focusTeam": "home",
       "scoring": {
         "pick": "1",
-        "prob": 87.0,
-        "ev": -0.034,
-        "edge": -3.1,
+        "prob": 89.7,
+        "ev": -0.013,
+        "edge": -1.2,
         "kelly": 0.0,
-        "confidence": 56.0,
+        "confidence": 66.0,
         "dataQuality": 0.91
       },
       "tennis": null,
       "baseball": null,
-      "confidence": 0,
+      "confidence": 92,
       "value_bet": false,
       "dataQuality": {
         "sources_available": 4,
@@ -441,7 +452,7 @@
         "form_available": true,
         "h2h_count": 5,
         "consensus_strength": "strong",
-        "market_model_gap": -3.09,
+        "market_model_gap": -1.209,
         "skip_reason": null
       },
       "availability": {
@@ -458,7 +469,7 @@
       },
       "explanation": {
         "primary_factors": [
-          "Model probability: 87%",
+          "Model probability: 90%",
           "Source consensus: strong (3/4)"
         ],
         "risk_factors": [
@@ -466,13 +477,13 @@
         ],
         "data_quality_note": "4/4 sources available (quality: 100%)",
         "availability_note": "",
-        "expected_edge": -3.1,
+        "expected_edge": -1.2,
         "consensus_note": "strong (3 sources agree)"
       },
       "predictionGrade": "B"
     },
     {
-      "id": 122002935143537617,
+      "id": -4314722350056601757,
       "homeTeam": "Podravka K",
       "awayTeam": "Crvena zvezda K",
       "time": "29.12.2026 17:00",
@@ -481,21 +492,21 @@
       "country": "",
       "sport": "handball",
       "matchUrl": "https://www.livesport.com/pl/mecz/pilka-reczna/crvena-zvezda-00PKENkO/podravka-l4LASqJ6/?mid=0h5Pgdc2",
-      "qualifies": false,
+      "qualifies": true,
       "channelQualifies": false,
       "channelSkipReasons": [
-        "base_qualification_failed",
+        "fan_vote_below_threshold:50/65",
         "match_already_started"
       ],
       "channelSkipWarnings": [
         "fan_vote_missing"
       ],
       "h2h": {
-        "home": 1,
+        "home": 2,
         "draw": 0,
         "away": 0,
-        "total": 1,
-        "winRate": 0
+        "total": 2,
+        "winRate": 100
       },
       "homeForm": [
         "W",
@@ -505,7 +516,7 @@
         "W"
       ],
       "awayForm": [
-        "W",
+        "L",
         "W",
         "W",
         "W",
@@ -519,14 +530,14 @@
         "W"
       ],
       "awayFormAway": [
-        "W",
-        "W",
-        "W",
         "L",
-        "W"
+        "W",
+        "W",
+        "W",
+        "L"
       ],
-      "formAdvantage": false,
-      "earlySeason": false,
+      "formAdvantage": true,
+      "earlySeason": true,
       "seasonFormConflict": false,
       "form": {
         "home": [
@@ -537,7 +548,7 @@
           "W"
         ],
         "away": [
-          "W",
+          "L",
           "W",
           "W",
           "W",
@@ -551,11 +562,11 @@
           "W"
         ],
         "awayAtAway": [
-          "W",
-          "W",
-          "W",
           "L",
-          "W"
+          "W",
+          "W",
+          "W",
+          "L"
         ],
         "homeClean": [
           "W",
@@ -565,7 +576,7 @@
           "W"
         ],
         "awayClean": [
-          "W",
+          "L",
           "W",
           "W",
           "W",
@@ -579,56 +590,50 @@
           "W"
         ],
         "awayAtAwayClean": [
-          "W",
-          "W",
-          "W",
           "L",
-          "W"
+          "W",
+          "W",
+          "W",
+          "L"
         ],
         "homeCup": [
+          "W",
           "W"
         ],
         "awayCup": [
+          "L",
           "W"
         ],
         "homeCupCompetitions": [
+          "WRHL Kobiety (Europa)",
           "Liga Mistrzów - Kobiety (Europa)"
         ],
         "awayCupCompetitions": [
           "WRHL Kobiety (Europa)"
         ],
         "homeCompetitions": [
+          "WRHL Kobiety (Europa)",
           "1. HRL Kobiety (Chorwacja)",
           "Liga Mistrzów - Kobiety (Europa)"
         ],
         "awayCompetitions": [
-          "ARKUS Liga Women (Serbia)",
-          "WRHL Kobiety (Europa)"
+          "WRHL Kobiety (Europa)",
+          "ARKUS Liga Women (Serbia)"
         ],
         "homeSeason": [
-          "W",
-          "W",
-          "W",
-          "W",
           "W"
         ],
         "awaySeason": [
-          "W",
-          "W",
-          "W",
-          "W"
+          "L"
         ],
         "homeAtHomeSeason": [
-          "W",
-          "W",
           "W"
         ],
         "awayAtAwaySeason": [
-          "W",
-          "W"
+          "L"
         ],
-        "homeSeasonMatches": 5,
-        "awaySeasonMatches": 4,
+        "homeSeasonMatches": 1,
+        "awaySeasonMatches": 1,
         "friendliesExcluded": 0
       },
       "category": null,
@@ -652,19 +657,19 @@
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
-      "focusTeam": "away",
+      "focusTeam": "home",
       "scoring": {
         "pick": "1",
-        "prob": 59.5,
+        "prob": 71.2,
         "ev": -999.0,
         "edge": 0.0,
         "kelly": 0.0,
-        "confidence": 33.0,
+        "confidence": 50.0,
         "dataQuality": 0.82
       },
       "tennis": null,
       "baseball": null,
-      "confidence": 0,
+      "confidence": 90,
       "value_bet": false,
       "dataQuality": {
         "sources_available": 4,
@@ -676,7 +681,7 @@
         "gemini_available": true,
         "odds_available": false,
         "form_available": true,
-        "h2h_count": 1,
+        "h2h_count": 2,
         "consensus_strength": "strong",
         "market_model_gap": null,
         "skip_reason": "no_odds"
@@ -695,7 +700,9 @@
       },
       "explanation": {
         "primary_factors": [
-          "Source consensus: strong (3/4)"
+          "Model probability: 71%",
+          "Source consensus: strong (3/4)",
+          "Form advantage confirmed"
         ],
         "risk_factors": [
           "Fatigue risk: high"
@@ -705,10 +712,10 @@
         "expected_edge": 0.0,
         "consensus_note": "strong (3 sources agree)"
       },
-      "predictionGrade": "C"
+      "predictionGrade": "B"
     },
     {
-      "id": 4521938511754556971,
+      "id": -4368427159971497656,
       "homeTeam": "Elche Mustang K",
       "awayTeam": "Malaga K",
       "time": "29.12.2026 17:30",
@@ -717,19 +724,18 @@
       "country": "",
       "sport": "handball",
       "matchUrl": "https://www.livesport.com/pl/mecz/pilka-reczna/elche-mustang-YcYDwWg4/malaga-IZYftq3q/?mid=jTOB9hmo",
-      "qualifies": false,
+      "qualifies": true,
       "channelQualifies": false,
       "channelSkipReasons": [
-        "base_qualification_failed",
         "match_already_started"
       ],
       "channelSkipWarnings": [
         "fan_vote_missing"
       ],
       "h2h": {
-        "home": 2,
+        "home": 3,
         "draw": 0,
-        "away": 3,
+        "away": 2,
         "total": 5,
         "winRate": 60
       },
@@ -741,11 +747,11 @@
         "W"
       ],
       "awayForm": [
+        "L",
         "D",
         "W",
         "W",
-        "L",
-        "W"
+        "L"
       ],
       "homeFormHome": [
         "W",
@@ -755,14 +761,14 @@
         "W"
       ],
       "awayFormAway": [
+        "L",
         "W",
         "L",
         "W",
-        "W",
-        "L"
+        "W"
       ],
-      "formAdvantage": false,
-      "earlySeason": false,
+      "formAdvantage": true,
+      "earlySeason": true,
       "seasonFormConflict": false,
       "form": {
         "home": [
@@ -773,11 +779,11 @@
           "W"
         ],
         "away": [
+          "L",
           "D",
           "W",
           "W",
-          "L",
-          "W"
+          "L"
         ],
         "homeAtHome": [
           "W",
@@ -787,11 +793,11 @@
           "W"
         ],
         "awayAtAway": [
+          "L",
           "W",
           "L",
           "W",
-          "W",
-          "L"
+          "W"
         ],
         "homeClean": [
           "W",
@@ -801,11 +807,11 @@
           "W"
         ],
         "awayClean": [
+          "L",
           "D",
           "W",
           "W",
-          "L",
-          "W"
+          "L"
         ],
         "homeAtHomeClean": [
           "W",
@@ -815,11 +821,11 @@
           "W"
         ],
         "awayAtAwayClean": [
+          "L",
           "W",
           "L",
           "W",
-          "W",
-          "L"
+          "W"
         ],
         "homeCup": null,
         "awayCup": [
@@ -838,51 +844,106 @@
           "European League Kobiety (Europa)"
         ],
         "homeSeason": [
-          "W",
-          "W",
-          "W",
           "W"
         ],
         "awaySeason": [
-          "D",
-          "W",
-          "W",
-          "L",
-          "W"
+          "L"
         ],
         "homeAtHomeSeason": [
-          "W",
           "W"
         ],
         "awayAtAwaySeason": [
-          "W",
-          "L",
-          "W"
+          "L"
         ],
-        "homeSeasonMatches": 4,
-        "awaySeasonMatches": 5,
+        "homeSeasonMatches": 1,
+        "awaySeasonMatches": 1,
         "friendliesExcluded": 0
       },
       "category": null,
       "nationalFriendly": false,
-      "odds": null,
-      "forebet": null,
-      "sofascore": null,
-      "sofascoreFound": null,
+      "odds": {
+        "home": 1.55,
+        "draw": 8.5,
+        "away": 2.85,
+        "bookmaker": "Pinnacle"
+      },
+      "forebet": {
+        "prediction": "1",
+        "probability": 62.0,
+        "exactScore": "26-24",
+        "overUnder": "Under 56.5",
+        "btts": null,
+        "homeProb": 62,
+        "drawProb": 6,
+        "awayProb": 32
+      },
+      "sofascore": {
+        "home": 86,
+        "draw": 4,
+        "away": 10,
+        "votes": 144
+      },
+      "sofascoreFound": true,
       "sofascoreSkipReason": null,
-      "focusTeam": "away",
-      "scoring": null,
+      "focusTeam": "home",
+      "scoring": {
+        "pick": "1",
+        "prob": 75.5,
+        "ev": 0.17,
+        "edge": 11.0,
+        "kelly": 5.0,
+        "confidence": 77.0,
+        "dataQuality": 0.91
+      },
       "tennis": null,
       "baseball": null,
-      "confidence": 0,
-      "value_bet": false,
-      "dataQuality": null,
-      "availability": null,
-      "explanation": null,
-      "predictionGrade": null
+      "confidence": 82,
+      "value_bet": true,
+      "dataQuality": {
+        "sources_available": 4,
+        "quality_score": 1.0,
+        "h2h_available": true,
+        "h2h_neutral": false,
+        "forebet_available": true,
+        "sofascore_available": true,
+        "gemini_available": true,
+        "odds_available": true,
+        "form_available": true,
+        "h2h_count": 5,
+        "consensus_strength": "strong",
+        "market_model_gap": 10.984,
+        "skip_reason": null
+      },
+      "availability": {
+        "home_days_since_last": null,
+        "away_days_since_last": null,
+        "home_matches_last_7d": 5,
+        "away_matches_last_7d": 5,
+        "home_retirement_flag": false,
+        "away_retirement_flag": false,
+        "schedule_density_home": "normal",
+        "schedule_density_away": "normal",
+        "fatigue_risk": "high",
+        "availability_impact": 0.0
+      },
+      "explanation": {
+        "primary_factors": [
+          "Model probability: 76%",
+          "Positive expected value: 0.17",
+          "Source consensus: strong (3/4)"
+        ],
+        "risk_factors": [
+          "Fatigue risk: high"
+        ],
+        "data_quality_note": "4/4 sources available (quality: 100%)",
+        "availability_note": "",
+        "expected_edge": 11.0,
+        "consensus_note": "strong (3 sources agree)"
+      },
+      "predictionGrade": "A"
     },
     {
-      "id": 2398444905864855155,
+      "id": 7185372702454688089,
       "homeTeam": "Pozuelo de Calatrava K",
       "awayTeam": "Guardes K",
       "time": "29.12.2026 18:00",
@@ -901,10 +962,10 @@
         "fan_vote_missing"
       ],
       "h2h": {
-        "home": 1,
+        "home": 0,
         "draw": 0,
-        "away": 0,
-        "total": 5,
+        "away": 1,
+        "total": 1,
         "winRate": 0
       },
       "homeForm": [],
@@ -944,7 +1005,7 @@
       "sofascore": null,
       "sofascoreFound": null,
       "sofascoreSkipReason": null,
-      "focusTeam": "away",
+      "focusTeam": "home",
       "scoring": null,
       "tennis": null,
       "baseball": null,
@@ -956,7 +1017,7 @@
       "predictionGrade": null
     },
     {
-      "id": -8811240681702607484,
+      "id": -7660981540633196209,
       "homeTeam": "BM Granollers K",
       "awayTeam": "Porrino K",
       "time": "29.12.2026 18:30",
@@ -968,17 +1029,18 @@
       "qualifies": false,
       "channelQualifies": false,
       "channelSkipReasons": [
-        "base_qualification_failed"
+        "base_qualification_failed",
+        "match_already_started"
       ],
       "channelSkipWarnings": [
         "fan_vote_missing"
       ],
       "h2h": {
-        "home": 1,
+        "home": 2,
         "draw": 0,
-        "away": 3,
+        "away": 2,
         "total": 5,
-        "winRate": 60
+        "winRate": 40
       },
       "homeForm": [
         "D",
@@ -1109,7 +1171,7 @@
       "sofascore": null,
       "sofascoreFound": null,
       "sofascoreSkipReason": null,
-      "focusTeam": "away",
+      "focusTeam": "home",
       "scoring": null,
       "tennis": null,
       "baseball": null,
@@ -1121,7 +1183,7 @@
       "predictionGrade": null
     },
     {
-      "id": -7273790980701791730,
+      "id": 5140777325210644503,
       "homeTeam": "Oviedo K",
       "awayTeam": "Gran Canaria K",
       "time": "29.12.2026 18:45",
@@ -1133,7 +1195,8 @@
       "qualifies": true,
       "channelQualifies": false,
       "channelSkipReasons": [
-        "odds_below_threshold"
+        "base_qualification_failed",
+        "match_already_started"
       ],
       "channelSkipWarnings": [
         "fan_vote_missing"
@@ -1143,7 +1206,7 @@
         "draw": 0,
         "away": 5,
         "total": 5,
-        "winRate": 100
+        "winRate": 0
       },
       "homeForm": [
         "L",
@@ -1303,7 +1366,7 @@
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
-      "focusTeam": "away",
+      "focusTeam": "home",
       "scoring": {
         "pick": "2",
         "prob": 88.9,
@@ -1315,7 +1378,7 @@
       },
       "tennis": null,
       "baseball": null,
-      "confidence": 88,
+      "confidence": 0,
       "value_bet": true,
       "dataQuality": {
         "sources_available": 4,
@@ -1361,7 +1424,7 @@
       "predictionGrade": "B"
     },
     {
-      "id": 4029345509231698671,
+      "id": -2049264606203211245,
       "homeTeam": "Morvedre K",
       "awayTeam": "Bera Bera K",
       "time": "29.12.2026 19:00",
@@ -1373,7 +1436,8 @@
       "qualifies": true,
       "channelQualifies": false,
       "channelSkipReasons": [
-        "odds_below_threshold"
+        "base_qualification_failed",
+        "match_already_started"
       ],
       "channelSkipWarnings": [
         "fan_vote_missing"
@@ -1383,7 +1447,7 @@
         "draw": 0,
         "away": 5,
         "total": 5,
-        "winRate": 100
+        "winRate": 0
       },
       "homeForm": [
         "D",
@@ -1541,7 +1605,7 @@
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
-      "focusTeam": "away",
+      "focusTeam": "home",
       "scoring": {
         "pick": "2",
         "prob": 88.7,
@@ -1553,7 +1617,7 @@
       },
       "tennis": null,
       "baseball": null,
-      "confidence": 90,
+      "confidence": 0,
       "value_bet": true,
       "dataQuality": {
         "sources_available": 4,
@@ -1599,7 +1663,7 @@
       "predictionGrade": "B"
     },
     {
-      "id": -3606967906192728854,
+      "id": -5223954949123923985,
       "homeTeam": "Lanzarote Zonzamas K",
       "awayTeam": "Beti-Onak K",
       "time": "29.12.2026 20:00",
@@ -1611,17 +1675,18 @@
       "qualifies": false,
       "channelQualifies": false,
       "channelSkipReasons": [
-        "base_qualification_failed"
+        "base_qualification_failed",
+        "match_already_started"
       ],
       "channelSkipWarnings": [
         "fan_vote_missing"
       ],
       "h2h": {
-        "home": 0,
+        "home": 1,
         "draw": 0,
         "away": 2,
-        "total": 2,
-        "winRate": 100
+        "total": 3,
+        "winRate": 33
       },
       "homeForm": [
         "W",
@@ -1752,7 +1817,7 @@
       "sofascore": null,
       "sofascoreFound": null,
       "sofascoreSkipReason": null,
-      "focusTeam": "away",
+      "focusTeam": "home",
       "scoring": null,
       "tennis": null,
       "baseball": null,
@@ -1764,7 +1829,7 @@
       "predictionGrade": null
     },
     {
-      "id": 5862906366271585748,
+      "id": 4164007141152545915,
       "homeTeam": "Kobierzyce K",
       "awayTeam": "Galiczanka Lwów K",
       "time": "29.12.2026 17:00",
@@ -1776,7 +1841,7 @@
       "qualifies": true,
       "channelQualifies": false,
       "channelSkipReasons": [
-        "base_qualification_failed",
+        "odds_below_threshold",
         "match_already_started"
       ],
       "channelSkipWarnings": [
@@ -1787,94 +1852,94 @@
         "draw": 0,
         "away": 2,
         "total": 5,
-        "winRate": 40
+        "winRate": 60
       },
       "homeForm": [
         "W",
+        "W",
         "L",
         "W",
-        "W",
-        "L"
+        "W"
       ],
       "awayForm": [
-        "W",
-        "W",
-        "W",
         "L",
+        "W",
+        "W",
+        "W",
         "L"
       ],
       "homeFormHome": [
-        "L",
-        "L",
         "W",
+        "L",
+        "L",
         "W",
         "W"
       ],
       "awayFormAway": [
-        "W",
         "L",
         "W",
         "L",
+        "W",
         "L"
       ],
-      "formAdvantage": false,
+      "formAdvantage": true,
       "earlySeason": true,
       "seasonFormConflict": false,
       "form": {
         "home": [
           "W",
+          "W",
           "L",
           "W",
-          "W",
-          "L"
+          "W"
         ],
         "away": [
-          "W",
-          "W",
-          "W",
           "L",
+          "W",
+          "W",
+          "W",
           "L"
         ],
         "homeAtHome": [
-          "L",
-          "L",
           "W",
+          "L",
+          "L",
           "W",
           "W"
         ],
         "awayAtAway": [
-          "W",
           "L",
           "W",
           "L",
+          "W",
           "L"
         ],
         "homeClean": [
           "W",
+          "W",
           "L",
           "W",
-          "W",
-          "L"
+          "W"
         ],
         "awayClean": [
-          "W",
-          "W",
-          "W",
           "L",
+          "W",
+          "W",
+          "W",
           "L"
         ],
         "homeAtHomeClean": [
-          "L",
-          "L",
           "W",
+          "L",
+          "L",
           "W",
           "W"
         ],
         "awayAtAwayClean": [
-          "W",
           "L",
           "W",
           "L",
+          "W",
           "L"
         ],
         "homeCup": [],
@@ -1894,32 +1959,27 @@
           "Puchar EHF Kobiety (Europa)"
         ],
         "homeSeason": [
-          "W",
-          "L",
           "W"
         ],
         "awaySeason": [
-          "W",
-          "W",
-          "W",
           "L"
         ],
         "homeAtHomeSeason": [
-          "L"
-        ],
-        "awayAtAwaySeason": [
           "W"
         ],
-        "homeSeasonMatches": 3,
-        "awaySeasonMatches": 4,
+        "awayAtAwaySeason": [
+          "L"
+        ],
+        "homeSeasonMatches": 1,
+        "awaySeasonMatches": 1,
         "friendliesExcluded": 0
       },
       "category": null,
       "nationalFriendly": false,
       "odds": {
-        "home": 1.03,
-        "draw": 19.0,
-        "away": 12.0,
+        "home": 1.04,
+        "draw": 18.0,
+        "away": 11.0,
         "bookmaker": "Pinnacle"
       },
       "forebet": null,
@@ -1931,20 +1991,20 @@
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
-      "focusTeam": "away",
+      "focusTeam": "home",
       "scoring": {
-        "pick": "2",
-        "prob": 9.0,
-        "ev": 0.076,
-        "edge": 0.6,
-        "kelly": 0.2,
-        "confidence": 28.0,
+        "pick": "1",
+        "prob": 89.1,
+        "ev": -0.074,
+        "edge": -7.1,
+        "kelly": 0.0,
+        "confidence": 54.0,
         "dataQuality": 0.82
       },
       "tennis": null,
       "baseball": null,
-      "confidence": 0,
-      "value_bet": true,
+      "confidence": 92,
+      "value_bet": false,
       "dataQuality": {
         "sources_available": 3,
         "quality_score": 0.85,
@@ -1957,7 +2017,7 @@
         "form_available": true,
         "h2h_count": 5,
         "consensus_strength": "moderate",
-        "market_model_gap": -88.087,
+        "market_model_gap": -7.054,
         "skip_reason": null
       },
       "availability": {
@@ -1974,20 +2034,22 @@
       },
       "explanation": {
         "primary_factors": [
-          "Source consensus: moderate (2/3)"
+          "Model probability: 89%",
+          "Source consensus: moderate (2/3)",
+          "Form advantage confirmed"
         ],
         "risk_factors": [
           "Fatigue risk: high"
         ],
         "data_quality_note": "3/4 sources available (quality: 85%)",
         "availability_note": "",
-        "expected_edge": 0.6,
+        "expected_edge": -7.1,
         "consensus_note": "moderate (2 sources agree)"
       },
-      "predictionGrade": "C"
+      "predictionGrade": "B"
     },
     {
-      "id": -5565657178133136178,
+      "id": 8205320691068293218,
       "homeTeam": "MKS Lublin K",
       "awayTeam": "MKS Gniezno K",
       "time": "29.12.2026 19:15",
@@ -1999,7 +2061,8 @@
       "qualifies": true,
       "channelQualifies": false,
       "channelSkipReasons": [
-        "base_qualification_failed"
+        "odds_below_threshold",
+        "match_already_started"
       ],
       "channelSkipWarnings": [
         "fan_vote_missing"
@@ -2009,35 +2072,35 @@
         "draw": 0,
         "away": 0,
         "total": 5,
-        "winRate": 0
+        "winRate": 100
       },
       "homeForm": [
         "W",
-        "L",
-        "L",
         "W",
-        "L"
+        "L",
+        "L",
+        "W"
       ],
       "awayForm": [
-        "W",
+        "L",
         "W",
         "W",
         "W",
         "W"
       ],
       "homeFormHome": [
-        "L",
         "W",
         "L",
         "W",
+        "L",
         "W"
       ],
       "awayFormAway": [
+        "L",
         "W",
         "W",
         "L",
-        "W",
-        "L"
+        "W"
       ],
       "formAdvantage": false,
       "earlySeason": true,
@@ -2045,57 +2108,57 @@
       "form": {
         "home": [
           "W",
-          "L",
-          "L",
           "W",
-          "L"
+          "L",
+          "L",
+          "W"
         ],
         "away": [
-          "W",
+          "L",
           "W",
           "W",
           "W",
           "W"
         ],
         "homeAtHome": [
-          "L",
           "W",
           "L",
           "W",
+          "L",
           "W"
         ],
         "awayAtAway": [
+          "L",
           "W",
           "W",
           "L",
-          "W",
-          "L"
+          "W"
         ],
         "homeClean": [
           "W",
-          "L",
-          "L",
           "W",
-          "L"
+          "L",
+          "L",
+          "W"
         ],
         "awayClean": [
-          "W",
+          "L",
           "W",
           "W",
           "W",
           "W"
         ],
         "homeAtHomeClean": [
-          "L",
           "W",
           "L",
           "W",
+          "L",
           "W"
         ],
         "awayAtAwayClean": [
+          "L",
           "W",
-          "W",
-          "L"
+          "W"
         ],
         "homeCup": [
           "L",
@@ -2114,34 +2177,27 @@
           "Superliga K (Polska)"
         ],
         "homeSeason": [
-          "W",
-          "L",
-          "L",
-          "W",
-          "L"
+          "W"
         ],
         "awaySeason": [
-          "W",
-          "W"
-        ],
-        "homeAtHomeSeason": [
-          "L",
-          "W",
           "L"
         ],
-        "awayAtAwaySeason": [
+        "homeAtHomeSeason": [
           "W"
         ],
-        "homeSeasonMatches": 5,
-        "awaySeasonMatches": 2,
+        "awayAtAwaySeason": [
+          "L"
+        ],
+        "homeSeasonMatches": 1,
+        "awaySeasonMatches": 1,
         "friendliesExcluded": 2
       },
       "category": null,
       "nationalFriendly": false,
       "odds": {
-        "home": 1.1,
-        "draw": 14.0,
-        "away": 8.0,
+        "home": 1.28,
+        "draw": 10.0,
+        "away": 4.3,
         "bookmaker": "Pinnacle"
       },
       "forebet": {
@@ -2155,27 +2211,27 @@
         "awayProb": 16
       },
       "sofascore": {
-        "home": 79,
-        "draw": 5,
-        "away": 17,
-        "votes": 149
+        "home": 78,
+        "draw": 4,
+        "away": 18,
+        "votes": 162
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
-      "focusTeam": "away",
+      "focusTeam": "home",
       "scoring": {
         "pick": "1",
-        "prob": 87.6,
-        "ev": -0.037,
-        "edge": -3.3,
-        "kelly": 0.0,
-        "confidence": 53.0,
+        "prob": 83.4,
+        "ev": 0.067,
+        "edge": 5.3,
+        "kelly": 5.0,
+        "confidence": 69.0,
         "dataQuality": 0.91
       },
       "tennis": null,
       "baseball": null,
-      "confidence": 0,
-      "value_bet": false,
+      "confidence": 82,
+      "value_bet": true,
       "dataQuality": {
         "sources_available": 4,
         "quality_score": 1.0,
@@ -2188,7 +2244,7 @@
         "form_available": true,
         "h2h_count": 5,
         "consensus_strength": "strong",
-        "market_model_gap": -3.309,
+        "market_model_gap": 5.275,
         "skip_reason": null
       },
       "availability": {
@@ -2205,7 +2261,7 @@
       },
       "explanation": {
         "primary_factors": [
-          "Model probability: 88%",
+          "Model probability: 83%",
           "Source consensus: strong (3/4)"
         ],
         "risk_factors": [
@@ -2213,13 +2269,13 @@
         ],
         "data_quality_note": "4/4 sources available (quality: 100%)",
         "availability_note": "",
-        "expected_edge": -3.3,
+        "expected_edge": 5.3,
         "consensus_note": "strong (3 sources agree)"
       },
       "predictionGrade": "B"
     },
     {
-      "id": -3417096331366694418,
+      "id": -5479110753924420659,
       "homeTeam": "Tunezja",
       "awayTeam": "Katar",
       "time": "29.12.2026 16:30",
@@ -2238,11 +2294,11 @@
         "fan_vote_missing"
       ],
       "h2h": {
-        "home": 1,
+        "home": 2,
         "draw": 0,
         "away": 1,
-        "total": 4,
-        "winRate": 25
+        "total": 5,
+        "winRate": 40
       },
       "homeForm": [],
       "awayForm": [],
@@ -2281,7 +2337,7 @@
       "sofascore": null,
       "sofascoreFound": null,
       "sofascoreSkipReason": null,
-      "focusTeam": "away",
+      "focusTeam": "home",
       "scoring": null,
       "tennis": null,
       "baseball": null,
@@ -2293,7 +2349,7 @@
       "predictionGrade": null
     },
     {
-      "id": 7857924198766318769,
+      "id": 1475299289851007739,
       "homeTeam": "Grecja",
       "awayTeam": "Algieria",
       "time": "29.12.2026 17:00",
@@ -2312,11 +2368,11 @@
         "fan_vote_missing"
       ],
       "h2h": {
-        "home": 1,
+        "home": 2,
         "draw": 0,
         "away": 2,
-        "total": 4,
-        "winRate": 50
+        "total": 5,
+        "winRate": 40
       },
       "homeForm": [],
       "awayForm": [],
@@ -2355,7 +2411,7 @@
       "sofascore": null,
       "sofascoreFound": null,
       "sofascoreSkipReason": null,
-      "focusTeam": "away",
+      "focusTeam": "home",
       "scoring": null,
       "tennis": null,
       "baseball": null,
@@ -2367,7 +2423,7 @@
       "predictionGrade": null
     },
     {
-      "id": 4318746797201724853,
+      "id": 1941644232679656346,
       "homeTeam": "Chorwacja",
       "awayTeam": "Włochy",
       "time": "29.12.2026 19:30",
@@ -2379,7 +2435,8 @@
       "qualifies": true,
       "channelQualifies": false,
       "channelSkipReasons": [
-        "base_qualification_failed"
+        "odds_below_threshold",
+        "match_already_started"
       ],
       "channelSkipWarnings": [
         "fan_vote_missing"
@@ -2387,69 +2444,69 @@
       "h2h": {
         "home": 4,
         "draw": 0,
-        "away": 0,
-        "total": 4,
-        "winRate": 0
+        "away": 1,
+        "total": 5,
+        "winRate": 80
       },
       "homeForm": [
-        "W",
-        "W",
-        "W",
         "L",
-        "D"
+        "W",
+        "W",
+        "W",
+        "L"
       ],
       "awayForm": [
         "W",
         "W",
-        "L",
         "W",
-        "L"
+        "L",
+        "W"
       ],
       "homeFormHome": [
+        "L",
         "W",
         "W",
         "D",
-        "W",
         "W"
       ],
       "awayFormAway": [
         "W",
+        "W",
         "L",
         "L",
-        "L",
-        "W"
+        "L"
       ],
-      "formAdvantage": true,
+      "formAdvantage": false,
       "earlySeason": true,
       "seasonFormConflict": false,
       "form": {
         "home": [
-          "W",
-          "W",
-          "W",
           "L",
-          "D"
+          "W",
+          "W",
+          "W",
+          "L"
         ],
         "away": [
           "W",
           "W",
-          "L",
           "W",
-          "L"
+          "L",
+          "W"
         ],
         "homeAtHome": [
+          "L",
           "W",
           "W",
           "D",
-          "W",
           "W"
         ],
         "awayAtAway": [
           "W",
+          "W",
           "L",
           "L",
-          "L",
-          "W"
+          "L"
         ],
         "homeClean": [
           "W",
@@ -2459,18 +2516,15 @@
           "W",
           "W",
           "L",
-          "W",
-          "L"
+          "W"
         ],
         "homeAtHomeClean": [
-          "W",
           "W"
         ],
         "awayAtAwayClean": [
           "W",
           "L",
-          "L",
-          "W"
+          "L"
         ],
         "homeCup": [
           "W",
@@ -2509,38 +2563,38 @@
         ],
         "homeSeasonMatches": 2,
         "awaySeasonMatches": 2,
-        "friendliesExcluded": 7
+        "friendliesExcluded": 10
       },
       "category": "reprezentacje",
       "nationalFriendly": false,
       "odds": {
         "home": 1.4,
         "draw": 9.0,
-        "away": 3.3,
+        "away": 3.25,
         "bookmaker": "Pinnacle"
       },
       "forebet": null,
       "sofascore": {
-        "home": 92,
+        "home": 93,
         "draw": 2,
-        "away": 7,
-        "votes": 1506
+        "away": 6,
+        "votes": 2030
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
-      "focusTeam": "away",
+      "focusTeam": "home",
       "scoring": {
         "pick": "1",
-        "prob": 81.3,
-        "ev": 0.139,
-        "edge": 9.9,
-        "kelly": 5.0,
-        "confidence": 74.0,
+        "prob": 76.4,
+        "ev": 0.069,
+        "edge": 4.9,
+        "kelly": 4.3,
+        "confidence": 62.0,
         "dataQuality": 0.82
       },
       "tennis": null,
       "baseball": null,
-      "confidence": 0,
+      "confidence": 82,
       "value_bet": true,
       "dataQuality": {
         "sources_available": 3,
@@ -2552,9 +2606,9 @@
         "gemini_available": true,
         "odds_available": true,
         "form_available": true,
-        "h2h_count": 4,
+        "h2h_count": 5,
         "consensus_strength": "moderate",
-        "market_model_gap": 9.871,
+        "market_model_gap": 4.971,
         "skip_reason": null
       },
       "availability": {
@@ -2571,8 +2625,7 @@
       },
       "explanation": {
         "primary_factors": [
-          "Model probability: 81%",
-          "Positive expected value: 0.14",
+          "Model probability: 76%",
           "Source consensus: moderate (2/3)"
         ],
         "risk_factors": [
@@ -2580,13 +2633,13 @@
         ],
         "data_quality_note": "3/4 sources available (quality: 85%)",
         "availability_note": "",
-        "expected_edge": 9.9,
+        "expected_edge": 4.9,
         "consensus_note": "moderate (2 sources agree)"
       },
       "predictionGrade": "B"
     },
     {
-      "id": -7445772132147128047,
+      "id": 6294230483839394132,
       "homeTeam": "Alingsås",
       "awayTeam": "Hammarby",
       "time": "29.12.2026 18:00",
@@ -2609,7 +2662,7 @@
         "draw": 0,
         "away": 3,
         "total": 5,
-        "winRate": 60
+        "winRate": 40
       },
       "homeForm": [
         "L",
@@ -2747,7 +2800,7 @@
       "sofascore": null,
       "sofascoreFound": null,
       "sofascoreSkipReason": null,
-      "focusTeam": "away",
+      "focusTeam": "home",
       "scoring": null,
       "tennis": null,
       "baseball": null,
@@ -2759,7 +2812,7 @@
       "predictionGrade": null
     },
     {
-      "id": 3680956799172601963,
+      "id": 8369844518323844583,
       "homeTeam": "Skanela",
       "awayTeam": "Amo HK",
       "time": "29.12.2026 18:00",
@@ -2778,11 +2831,11 @@
         "fan_vote_missing"
       ],
       "h2h": {
-        "home": 0,
+        "home": 1,
         "draw": 0,
-        "away": 5,
+        "away": 4,
         "total": 5,
-        "winRate": 100
+        "winRate": 20
       },
       "homeForm": [
         "L",
@@ -2920,7 +2973,7 @@
       "sofascore": null,
       "sofascoreFound": null,
       "sofascoreSkipReason": null,
-      "focusTeam": "away",
+      "focusTeam": "home",
       "scoring": null,
       "tennis": null,
       "baseball": null,
@@ -2932,7 +2985,7 @@
       "predictionGrade": null
     },
     {
-      "id": 3675616599441934813,
+      "id": -6722690547595343488,
       "homeTeam": "Skövde",
       "awayTeam": "Lugi",
       "time": "29.12.2026 18:00",
@@ -2944,7 +2997,7 @@
       "qualifies": true,
       "channelQualifies": false,
       "channelSkipReasons": [
-        "base_qualification_failed",
+        "odds_below_threshold",
         "match_already_started"
       ],
       "channelSkipWarnings": [
@@ -2955,28 +3008,28 @@
         "draw": 0,
         "away": 0,
         "total": 5,
-        "winRate": 0
+        "winRate": 100
       },
       "homeForm": [
+        "W",
         "L",
         "W",
         "L",
-        "D",
-        "L"
+        "D"
       ],
       "awayForm": [
+        "L",
         "W",
         "W",
         "L",
-        "W",
-        "L"
+        "W"
       ],
       "homeFormHome": [
         "W",
+        "W",
         "D",
         "W",
-        "W",
-        "L"
+        "W"
       ],
       "awayFormAway": [
         "L",
@@ -2990,25 +3043,25 @@
       "seasonFormConflict": false,
       "form": {
         "home": [
+          "W",
           "L",
           "W",
           "L",
-          "D",
-          "L"
+          "D"
         ],
         "away": [
+          "L",
           "W",
           "W",
           "L",
-          "W",
-          "L"
+          "W"
         ],
         "homeAtHome": [
           "W",
+          "W",
           "D",
           "W",
-          "W",
-          "L"
+          "W"
         ],
         "awayAtAway": [
           "L",
@@ -3018,25 +3071,25 @@
           "L"
         ],
         "homeClean": [
+          "W",
           "L",
           "W",
           "L",
-          "D",
-          "L"
+          "D"
         ],
         "awayClean": [
+          "L",
           "W",
           "W",
           "L",
-          "W",
-          "L"
+          "W"
         ],
         "homeAtHomeClean": [
           "W",
+          "W",
           "D",
           "W",
-          "W",
-          "L"
+          "W"
         ],
         "awayAtAwayClean": [
           "L",
@@ -3056,27 +3109,28 @@
           "Handbollsligan (Szwecja)"
         ],
         "homeSeason": [
+          "W",
           "L",
           "W",
           "L",
-          "D",
-          "L"
+          "D"
         ],
         "awaySeason": [
+          "L",
           "W",
           "W",
           "L",
-          "W",
-          "L"
+          "W"
         ],
         "homeAtHomeSeason": [
           "W",
+          "W",
           "D",
           "W",
-          "W",
-          "L"
+          "W"
         ],
         "awayAtAwaySeason": [
+          "L",
           "L",
           "L",
           "L",
@@ -3089,9 +3143,9 @@
       "category": null,
       "nationalFriendly": false,
       "odds": {
-        "home": 1.33,
-        "draw": 10.0,
-        "away": 3.9,
+        "home": 1.35,
+        "draw": 9.5,
+        "away": 3.55,
         "bookmaker": "Pinnacle"
       },
       "forebet": {
@@ -3112,19 +3166,19 @@
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
-      "focusTeam": "away",
+      "focusTeam": "home",
       "scoring": {
         "pick": "1",
-        "prob": 81.1,
-        "ev": 0.078,
-        "edge": 5.9,
+        "prob": 82.9,
+        "ev": 0.119,
+        "edge": 8.8,
         "kelly": 5.0,
-        "confidence": 66.0,
+        "confidence": 71.0,
         "dataQuality": 0.91
       },
       "tennis": null,
       "baseball": null,
-      "confidence": 0,
+      "confidence": 82,
       "value_bet": true,
       "dataQuality": {
         "sources_available": 4,
@@ -3137,8 +3191,8 @@
         "odds_available": true,
         "form_available": true,
         "h2h_count": 5,
-        "consensus_strength": "moderate",
-        "market_model_gap": 5.912,
+        "consensus_strength": "strong",
+        "market_model_gap": 8.826,
         "skip_reason": null
       },
       "availability": {
@@ -3155,21 +3209,22 @@
       },
       "explanation": {
         "primary_factors": [
-          "Model probability: 81%",
-          "Source consensus: moderate (2/4)"
+          "Model probability: 83%",
+          "Positive expected value: 0.12",
+          "Source consensus: strong (3/4)"
         ],
         "risk_factors": [
           "Fatigue risk: high"
         ],
         "data_quality_note": "4/4 sources available (quality: 100%)",
         "availability_note": "",
-        "expected_edge": 5.9,
-        "consensus_note": "moderate (2 sources agree)"
+        "expected_edge": 8.8,
+        "consensus_note": "strong (3 sources agree)"
       },
-      "predictionGrade": "B"
+      "predictionGrade": "A"
     },
     {
-      "id": 3898796454339840880,
+      "id": -6567359310369858666,
       "homeTeam": "Kristianstad K",
       "awayTeam": "Hallby K",
       "time": "29.12.2026 18:00",
@@ -3179,9 +3234,8 @@
       "sport": "handball",
       "matchUrl": "https://www.livesport.com/pl/mecz/pilka-reczna/hallby-Sr7DV79B/hk-kristianstad-IgqI8iHP/?mid=Mox1GBk5",
       "qualifies": true,
-      "channelQualifies": true,
+      "channelQualifies": false,
       "channelSkipReasons": [
-        "base_qualification_failed",
         "match_already_started"
       ],
       "channelSkipWarnings": [
@@ -3192,7 +3246,7 @@
         "draw": 0,
         "away": 2,
         "total": 5,
-        "winRate": 40
+        "winRate": 60
       },
       "homeForm": [
         "L",
@@ -3203,10 +3257,10 @@
       ],
       "awayForm": [
         "W",
+        "W",
         "L",
         "L",
-        "D",
-        "L"
+        "D"
       ],
       "homeFormHome": [
         "L",
@@ -3217,8 +3271,8 @@
       ],
       "awayFormAway": [
         "W",
+        "W",
         "D",
-        "L",
         "L",
         "L"
       ],
@@ -3235,10 +3289,10 @@
         ],
         "away": [
           "W",
+          "W",
           "L",
           "L",
-          "D",
-          "L"
+          "D"
         ],
         "homeAtHome": [
           "L",
@@ -3249,8 +3303,8 @@
         ],
         "awayAtAway": [
           "W",
+          "W",
           "D",
-          "L",
           "L",
           "L"
         ],
@@ -3263,10 +3317,10 @@
         ],
         "awayClean": [
           "W",
+          "W",
           "L",
           "L",
-          "D",
-          "L"
+          "D"
         ],
         "homeAtHomeClean": [
           "L",
@@ -3277,8 +3331,8 @@
         ],
         "awayAtAwayClean": [
           "W",
+          "W",
           "D",
-          "L",
           "L",
           "L"
         ],
@@ -3301,18 +3355,20 @@
         ],
         "awaySeason": [
           "W",
+          "W",
           "L",
           "L",
-          "D",
-          "L"
+          "D"
         ],
         "homeAtHomeSeason": [
+          "L",
           "L",
           "L",
           "L",
           "L"
         ],
         "awayAtAwaySeason": [
+          "W",
           "W",
           "D",
           "L"
@@ -3324,9 +3380,9 @@
       "category": null,
       "nationalFriendly": false,
       "odds": {
-        "home": 2.6,
-        "draw": 8.5,
-        "away": 1.63,
+        "home": 2.3,
+        "draw": 8.0,
+        "away": 1.8,
         "bookmaker": "Pinnacle"
       },
       "forebet": {
@@ -3347,20 +3403,20 @@
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
-      "focusTeam": "away",
+      "focusTeam": "home",
       "scoring": {
         "pick": "2",
-        "prob": 57.2,
-        "ev": -0.068,
-        "edge": -4.1,
-        "kelly": 0.0,
-        "confidence": 44.0,
+        "prob": 58.3,
+        "ev": 0.049,
+        "edge": 2.7,
+        "kelly": 1.5,
+        "confidence": 58.0,
         "dataQuality": 0.91
       },
       "tennis": null,
       "baseball": null,
-      "confidence": 0,
-      "value_bet": false,
+      "confidence": 80,
+      "value_bet": true,
       "dataQuality": {
         "sources_available": 4,
         "quality_score": 1.0,
@@ -3372,8 +3428,8 @@
         "odds_available": true,
         "form_available": true,
         "h2h_count": 5,
-        "consensus_strength": "none",
-        "market_model_gap": 18.738,
+        "consensus_strength": "weak",
+        "market_model_gap": 14.822,
         "skip_reason": null
       },
       "availability": {
@@ -3396,8 +3452,8 @@
         ],
         "data_quality_note": "4/4 sources available (quality: 100%)",
         "availability_note": "",
-        "expected_edge": -4.1,
-        "consensus_note": "none (0 sources agree)"
+        "expected_edge": 2.7,
+        "consensus_note": "weak (1 sources agree)"
       },
       "predictionGrade": "B"
     }

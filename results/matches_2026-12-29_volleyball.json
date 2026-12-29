@@ -2791,7 +2791,7 @@
       "country": "",
       "sport": "volleyball",
       "matchUrl": "https://www.livesport.com/pl/mecz/siatkowka/beziers-angels-tfz04Z98/nantes-KpZ33gPE/?mid=nXN8MRw2",
-      "qualifies": false,
+      "qualifies": true,
       "channelQualifies": false,
       "channelSkipReasons": [
         "base_qualification_failed"
@@ -2834,7 +2834,7 @@
         "W",
         "L"
       ],
-      "formAdvantage": false,
+      "formAdvantage": true,
       "earlySeason": false,
       "seasonFormConflict": false,
       "form": {
@@ -2948,21 +2948,86 @@
       },
       "category": null,
       "nationalFriendly": false,
-      "odds": null,
-      "forebet": null,
-      "sofascore": null,
-      "sofascoreFound": null,
+      "odds": {
+        "home": 1.13,
+        "draw": null,
+        "away": 5.0,
+        "bookmaker": "Pinnacle"
+      },
+      "forebet": {
+        "prediction": "1",
+        "probability": 89.0,
+        "exactScore": "3-0",
+        "overUnder": "Over 3.5",
+        "btts": null,
+        "homeProb": 89,
+        "drawProb": null,
+        "awayProb": 11
+      },
+      "sofascore": {
+        "home": 72,
+        "draw": null,
+        "away": 28,
+        "votes": 261
+      },
+      "sofascoreFound": true,
       "sofascoreSkipReason": null,
       "focusTeam": "away",
-      "scoring": null,
+      "scoring": {
+        "pick": "1",
+        "prob": 83.0,
+        "ev": -0.062,
+        "edge": -5.5,
+        "kelly": 0.0,
+        "confidence": 54.0,
+        "dataQuality": 0.82
+      },
       "tennis": null,
       "baseball": null,
       "confidence": 0,
       "value_bet": false,
-      "dataQuality": null,
-      "availability": null,
-      "explanation": null,
-      "predictionGrade": null
+      "dataQuality": {
+        "sources_available": 4,
+        "quality_score": 1.0,
+        "h2h_available": true,
+        "h2h_neutral": false,
+        "forebet_available": true,
+        "sofascore_available": true,
+        "gemini_available": true,
+        "odds_available": true,
+        "form_available": true,
+        "h2h_count": 5,
+        "consensus_strength": "strong",
+        "market_model_gap": -5.496,
+        "skip_reason": null
+      },
+      "availability": {
+        "home_days_since_last": null,
+        "away_days_since_last": null,
+        "home_matches_last_7d": 5,
+        "away_matches_last_7d": 5,
+        "home_retirement_flag": false,
+        "away_retirement_flag": false,
+        "schedule_density_home": "normal",
+        "schedule_density_away": "normal",
+        "fatigue_risk": "high",
+        "availability_impact": 0.0
+      },
+      "explanation": {
+        "primary_factors": [
+          "Model probability: 83%",
+          "Source consensus: strong (3/4)",
+          "Form advantage confirmed"
+        ],
+        "risk_factors": [
+          "Fatigue risk: high"
+        ],
+        "data_quality_note": "4/4 sources available (quality: 100%)",
+        "availability_note": "",
+        "expected_edge": -5.5,
+        "consensus_note": "strong (3 sources agree)"
+      },
+      "predictionGrade": "B"
     },
     {
       "id": 7730803269866184767,
@@ -3559,10 +3624,10 @@
         "awayProb": 9
       },
       "sofascore": {
-        "home": 95,
+        "home": 94,
         "draw": null,
-        "away": 5,
-        "votes": 238
+        "away": 6,
+        "votes": 244
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
@@ -5600,7 +5665,7 @@
         "home": 90,
         "draw": null,
         "away": 10,
-        "votes": 348
+        "votes": 373
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
@@ -6458,10 +6523,18 @@
           "L",
           "L"
         ],
-        "homeCup": [],
-        "awayCup": [],
-        "homeCupCompetitions": [],
-        "awayCupCompetitions": [],
+        "homeCup": [
+          "W"
+        ],
+        "awayCup": [
+          "L"
+        ],
+        "homeCupCompetitions": [
+          "Puchar Polski (Polska)"
+        ],
+        "awayCupCompetitions": [
+          "Puchar Polski (Polska)"
+        ],
         "homeCompetitions": [
           "TAURON Liga (Polska)"
         ],
@@ -6518,10 +6591,10 @@
         "awayProb": 26
       },
       "sofascore": {
-        "home": 90,
+        "home": 89,
         "draw": null,
-        "away": 10,
-        "votes": 716
+        "away": 11,
+        "votes": 773
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
@@ -8463,10 +8536,10 @@
         "awayProb": 37
       },
       "sofascore": {
-        "home": 88,
+        "home": 87,
         "draw": null,
-        "away": 12,
-        "votes": 1071
+        "away": 13,
+        "votes": 1195
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
