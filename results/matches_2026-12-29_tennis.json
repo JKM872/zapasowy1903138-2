@@ -1825,8 +1825,13 @@
         "bookmaker": "Pinnacle"
       },
       "forebet": null,
-      "sofascore": null,
-      "sofascoreFound": null,
+      "sofascore": {
+        "home": 54,
+        "draw": null,
+        "away": 46,
+        "votes": 374
+      },
+      "sofascoreFound": true,
       "sofascoreSkipReason": null,
       "focusTeam": "home",
       "scoring": {
@@ -1872,9 +1877,29 @@
       "confidence": 42.0,
       "value_bet": false,
       "dataQuality": 0.71,
-      "availability": null,
-      "explanation": null,
-      "predictionGrade": null
+      "availability": {
+        "home_days_since_last": null,
+        "away_days_since_last": null,
+        "home_matches_last_7d": 0,
+        "away_matches_last_7d": 0,
+        "home_retirement_flag": false,
+        "away_retirement_flag": false,
+        "schedule_density_home": "normal",
+        "schedule_density_away": "normal",
+        "fatigue_risk": "low",
+        "availability_impact": 0.0
+      },
+      "explanation": {
+        "primary_factors": [],
+        "risk_factors": [
+          "Sources disagree on prediction"
+        ],
+        "data_quality_note": "3/4 sources available (quality: 80%)",
+        "availability_note": "",
+        "expected_edge": -7.0,
+        "consensus_note": "weak (1 sources agree)"
+      },
+      "predictionGrade": "D"
     },
     {
       "id": 733096373956528104,
@@ -2147,7 +2172,7 @@
         "home": 92,
         "draw": null,
         "away": 8,
-        "votes": 72
+        "votes": 75
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
@@ -4126,10 +4151,10 @@
         "awayProb": 63
       },
       "sofascore": {
-        "home": 8,
+        "home": 11,
         "draw": null,
-        "away": 92,
-        "votes": 65
+        "away": 89,
+        "votes": 76
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
@@ -4475,7 +4500,7 @@
         "home": 90,
         "draw": null,
         "away": 10,
-        "votes": 69
+        "votes": 73
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
