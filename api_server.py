@@ -22,6 +22,7 @@ import glob
 import math
 import logging
 from datetime import datetime, timedelta
+from typing import Optional
 from flask import Flask, jsonify, request, send_from_directory
 from flask_cors import CORS
 

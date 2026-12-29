@@ -65,16 +65,22 @@ def test_git_add_does_not_mix_vault_with_non_vault_outputs():
 
 
 def test_scraper_chain_order_forebet_then_home_then_away():
-    """PicklyPro Engine runs 5x/day (02:23..18:23 UTC), triggers Home (with backup cron), which triggers Away."""
+    """PicklyPro Engine runs on DST-safe Warsaw slots (04, 08, 15, 19), triggers Home & odds intel."""
     wf_docs = {}
-    for name in ('pickly_engine.yml', 'scrape.yml', 'scrape_away.yml', 'editorial_agent.yml'):
+    for name in ('pickly_engine.yml', 'scrape.yml', 'scrape_away.yml', 'editorial_agent.yml', 'odds_movement_intel.yml'):
         p = os.path.join(WF, name)
         with open(p, encoding='utf-8') as fh:
             doc = yaml.safe_load(fh.read())
         wf_docs[name] = (doc, doc.get('on', doc.get(True)) or {})
 
     _, p_on = wf_docs['pickly_engine.yml']
-    assert [c['cron'] for c in (p_on.get('schedule') or [])] == ['23 2,6,10,14,18 * * *']
+    expected_engine_crons = [
+        '7 2 * * *', '7 3 * * *',
+        '7 6 * * *', '7 7 * * *',
+        '7 13 * * *', '7 14 * * *',
+        '7 17 * * *', '7 18 * * *',
+    ]
+    assert [c['cron'] for c in (p_on.get('schedule') or [])] == expected_engine_crons
 
     p_name = wf_docs['pickly_engine.yml'][0]['name']
     h_doc, h_on = wf_docs['scrape.yml']
@@ -87,3 +93,6 @@ def test_scraper_chain_order_forebet_then_home_then_away():
 
     _, e_on = wf_docs['editorial_agent.yml']
     assert p_name in (e_on.get('workflow_run', {}).get('workflows') or [])
+
+    _, om_on = wf_docs['odds_movement_intel.yml']
+    assert p_name in (om_on.get('workflow_run', {}).get('workflows') or [])
