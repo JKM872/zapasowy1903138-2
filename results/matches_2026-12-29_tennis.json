@@ -1389,9 +1389,23 @@
         "away": 1.9,
         "bookmaker": "Pinnacle"
       },
-      "forebet": null,
-      "sofascore": null,
-      "sofascoreFound": null,
+      "forebet": {
+        "prediction": "1",
+        "probability": 54.0,
+        "exactScore": "2-0",
+        "overUnder": "Under 2.5",
+        "btts": null,
+        "homeProb": 54,
+        "drawProb": null,
+        "awayProb": 46
+      },
+      "sofascore": {
+        "home": 76,
+        "draw": null,
+        "away": 24,
+        "votes": 408
+      },
+      "sofascoreFound": true,
       "sofascoreSkipReason": null,
       "focusTeam": "home",
       "scoring": {
@@ -1432,9 +1446,29 @@
       "confidence": 42.0,
       "value_bet": false,
       "dataQuality": 0.71,
-      "availability": null,
-      "explanation": null,
-      "predictionGrade": null
+      "availability": {
+        "home_days_since_last": null,
+        "away_days_since_last": null,
+        "home_matches_last_7d": 0,
+        "away_matches_last_7d": 0,
+        "home_retirement_flag": false,
+        "away_retirement_flag": false,
+        "schedule_density_home": "normal",
+        "schedule_density_away": "normal",
+        "fatigue_risk": "low",
+        "availability_impact": 0.0
+      },
+      "explanation": {
+        "primary_factors": [
+          "Source consensus: moderate (2/4)"
+        ],
+        "risk_factors": [],
+        "data_quality_note": "4/4 sources available (quality: 100%)",
+        "availability_note": "",
+        "expected_edge": -1.8,
+        "consensus_note": "moderate (2 sources agree)"
+      },
+      "predictionGrade": "C"
     },
     {
       "id": 4589938966253963930,
@@ -2111,7 +2145,9 @@
       "matchUrl": "https://www.livesport.com/pl/mecz/tenis/j5jXcty9/",
       "qualifies": true,
       "channelQualifies": true,
-      "channelSkipReasons": [],
+      "channelSkipReasons": [
+        "match_already_started"
+      ],
       "channelSkipWarnings": [],
       "h2h": {
         "home": 0,
@@ -2169,10 +2205,10 @@
         "awayProb": 37
       },
       "sofascore": {
-        "home": 92,
+        "home": 90,
         "draw": null,
-        "away": 8,
-        "votes": 75
+        "away": 10,
+        "votes": 99
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
@@ -4074,7 +4110,7 @@
       "baseball": null,
       "confidence": 32.0,
       "value_bet": false,
-      "dataQuality": null,
+      "dataQuality": 0.29,
       "availability": null,
       "explanation": null,
       "predictionGrade": null
@@ -4151,10 +4187,10 @@
         "awayProb": 63
       },
       "sofascore": {
-        "home": 11,
+        "home": 14,
         "draw": null,
-        "away": 89,
-        "votes": 76
+        "away": 86,
+        "votes": 97
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
@@ -4439,7 +4475,9 @@
       "matchUrl": "https://www.livesport.com/pl/mecz/tenis/vg3bAVsT/",
       "qualifies": true,
       "channelQualifies": true,
-      "channelSkipReasons": [],
+      "channelSkipReasons": [
+        "match_already_started"
+      ],
       "channelSkipWarnings": [],
       "h2h": {
         "home": 0,
@@ -4497,10 +4535,10 @@
         "awayProb": 35
       },
       "sofascore": {
-        "home": 90,
+        "home": 89,
         "draw": null,
-        "away": 10,
-        "votes": 73
+        "away": 11,
+        "votes": 90
       },
       "sofascoreFound": true,
       "sofascoreSkipReason": null,
