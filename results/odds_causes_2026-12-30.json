@@ -1,18 +1,18 @@
 {
  "date": "2026-12-30",
- "generatedAt": "2026-12-30T14:31:28Z",
+ "generatedAt": "2026-12-30T15:13:46Z",
  "minPct": 5.0,
  "searchesUsed": 25,
  "summary": {
-  "total": 170,
-  "drops": 121,
-  "rises": 49,
-  "withCause": 129,
+  "total": 197,
+  "drops": 132,
+  "rises": 65,
+  "withCause": 137,
   "byCategory": {
-   "sharp_money": 115,
+   "sharp_money": 121,
    "lineup_injury": 10,
-   "market_unknown": 41,
-   "cup_rotation": 1,
+   "market_unknown": 60,
+   "cup_rotation": 3,
    "confirmed_xi": 3
   }
  },
@@ -62,7 +62,7 @@
     "signals": [
      "Velocity: sharp_drift"
     ],
-    "checkedAt": "2026-12-30T14:30:54Z"
+    "checkedAt": "2026-12-30T15:13:23Z"
    }
   },
   "basketball|Antranik vs Atlas Ferzol": {
@@ -110,7 +110,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T14:30:56Z"
+    "checkedAt": "2026-12-30T15:13:25Z"
    }
   },
   "basketball|OSE Lions vs Szolnoki Olaj": {
@@ -158,63 +158,7 @@
     "signals": [
      "3 notable absences for Szolnoki Olaj"
     ],
-    "checkedAt": "2026-12-30T14:30:57Z"
-   }
-  },
-  "volleyball|Cannes vs Nice": {
-   "sport": "volleyball",
-   "homeTeam": "Cannes",
-   "awayTeam": "Nice",
-   "match": "Cannes vs Nice",
-   "league": "Ligue A",
-   "eventDate": "2026-12-30",
-   "eventTime": "19:00",
-   "kickoffUtc": "2026-12-30T18:00:00Z",
-   "predictionGrade": "B",
-   "qualifies": true,
-   "isTopPick": false,
-   "competitionType": "league",
-   "source": "snapshots",
-   "side": "away",
-   "openOdds": 2.25,
-   "morningOdds": null,
-   "afternoonOdds": 2.59,
-   "currentOdds": 2.59,
-   "changePct": 15.1,
-   "morningToAfternoonPct": null,
-   "direction": "up",
-   "velocity": "sharp_drift",
-   "firstTs": "2026-12-30T10:42:48Z",
-   "lastTs": "2026-12-30T13:08:38Z",
-   "snapshots": 4,
-   "trajectory": [
-    {
-     "ts": "2026-12-30T10:42:48Z",
-     "price": 2.25
-    },
-    {
-     "ts": "2026-12-30T12:33:23Z",
-     "price": 2.59
-    },
-    {
-     "ts": "2026-12-30T12:45:12Z",
-     "price": 2.59
-    },
-    {
-     "ts": "2026-12-30T13:08:38Z",
-     "price": 2.59
-    }
-   ],
-   "otherSide": null,
-   "cause": {
-    "category": "sharp_money",
-    "label": "Sharp Market Move",
-    "confidence": "medium",
-    "summary": "Sharp rise (+15.1%) with no confirmed injury or lineup news — consistent with sharp market repricing.",
-    "signals": [
-     "Velocity: sharp_drift"
-    ],
-    "checkedAt": "2026-12-30T14:30:57Z"
+    "checkedAt": "2026-12-30T15:13:25Z"
    }
   },
   "basketball|Nitra Blue Wings vs Slovan Bratislava": {
@@ -262,7 +206,65 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T14:30:59Z"
+    "checkedAt": "2026-12-30T15:13:25Z"
+   }
+  },
+  "volleyball|Ostrava vs Zlin": {
+   "sport": "volleyball",
+   "homeTeam": "Ostrava",
+   "awayTeam": "Zlin",
+   "match": "Ostrava vs Zlin",
+   "league": "Extraliga",
+   "eventDate": "2026-12-30",
+   "eventTime": "18:00",
+   "kickoffUtc": "2026-12-30T17:00:00Z",
+   "predictionGrade": "B",
+   "qualifies": true,
+   "isTopPick": false,
+   "competitionType": "league",
+   "source": "snapshots",
+   "side": "home",
+   "openOdds": 2.2,
+   "morningOdds": null,
+   "afternoonOdds": 2.37,
+   "currentOdds": 2.47,
+   "changePct": 12.3,
+   "morningToAfternoonPct": null,
+   "direction": "up",
+   "velocity": "sharp_drift",
+   "firstTs": "2026-12-30T12:33:23Z",
+   "lastTs": "2026-12-30T15:06:41Z",
+   "snapshots": 3,
+   "trajectory": [
+    {
+     "ts": "2026-12-30T12:33:23Z",
+     "price": 2.2
+    },
+    {
+     "ts": "2026-12-30T14:22:30Z",
+     "price": 2.37
+    },
+    {
+     "ts": "2026-12-30T15:06:41Z",
+     "price": 2.47
+    }
+   ],
+   "otherSide": {
+    "side": "away",
+    "openOdds": 1.685,
+    "currentOdds": 1.556,
+    "changePct": -7.7,
+    "direction": "down"
+   },
+   "cause": {
+    "category": "sharp_money",
+    "label": "Sharp Market Move",
+    "confidence": "medium",
+    "summary": "Sharp rise (+12.3%) with no confirmed injury or lineup news — consistent with sharp market repricing.",
+    "signals": [
+     "Velocity: sharp_drift"
+    ],
+    "checkedAt": "2026-12-30T15:13:26Z"
    }
   },
   "basketball|Antranik Beirut vs Atlas": {
@@ -322,70 +324,14 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T14:31:00Z"
+    "checkedAt": "2026-12-30T15:13:27Z"
    }
   },
-  "volleyball|Tours vs Poitiers": {
+  "volleyball|Odolena Voda vs Kladno": {
    "sport": "volleyball",
-   "homeTeam": "Tours",
-   "awayTeam": "Poitiers",
-   "match": "Tours vs Poitiers",
-   "league": "Ligue A",
-   "eventDate": "2026-12-30",
-   "eventTime": "18:00",
-   "kickoffUtc": "2026-12-30T17:00:00Z",
-   "predictionGrade": "B",
-   "qualifies": true,
-   "isTopPick": false,
-   "competitionType": "league",
-   "source": "snapshots",
-   "side": "away",
-   "openOdds": 2.75,
-   "morningOdds": null,
-   "afternoonOdds": 3.02,
-   "currentOdds": 3.02,
-   "changePct": 9.8,
-   "morningToAfternoonPct": null,
-   "direction": "up",
-   "velocity": "steady_rise",
-   "firstTs": "2026-12-30T10:42:48Z",
-   "lastTs": "2026-12-30T13:08:38Z",
-   "snapshots": 4,
-   "trajectory": [
-    {
-     "ts": "2026-12-30T10:42:48Z",
-     "price": 2.75
-    },
-    {
-     "ts": "2026-12-30T12:33:23Z",
-     "price": 3.02
-    },
-    {
-     "ts": "2026-12-30T12:45:12Z",
-     "price": 3.02
-    },
-    {
-     "ts": "2026-12-30T13:08:38Z",
-     "price": 3.02
-    }
-   ],
-   "otherSide": null,
-   "cause": {
-    "category": "market_unknown",
-    "label": "Unconfirmed Market Move",
-    "confidence": "low",
-    "summary": "Line moved +9.8% with no verified public catalyst yet.",
-    "signals": [
-     "Monitoring pre-match lineups and news"
-    ],
-    "checkedAt": "2026-12-30T14:31:02Z"
-   }
-  },
-  "volleyball|Ostrava vs Zlin": {
-   "sport": "volleyball",
-   "homeTeam": "Ostrava",
-   "awayTeam": "Zlin",
-   "match": "Ostrava vs Zlin",
+   "homeTeam": "Odolena Voda",
+   "awayTeam": "Kladno",
+   "match": "Odolena Voda vs Kladno",
    "league": "Extraliga",
    "eventDate": "2026-12-30",
    "eventTime": "18:00",
@@ -396,43 +342,161 @@
    "competitionType": "league",
    "source": "snapshots",
    "side": "home",
-   "openOdds": 2.2,
+   "openOdds": 2.91,
    "morningOdds": null,
-   "afternoonOdds": 2.37,
-   "currentOdds": 2.37,
-   "changePct": 7.7,
+   "afternoonOdds": 2.92,
+   "currentOdds": 2.7,
+   "changePct": -7.2,
    "morningToAfternoonPct": null,
-   "direction": "up",
-   "velocity": "steady_rise",
+   "direction": "down",
+   "velocity": "steady_drop",
    "firstTs": "2026-12-30T12:33:23Z",
-   "lastTs": "2026-12-30T14:22:30Z",
-   "snapshots": 2,
+   "lastTs": "2026-12-30T15:06:41Z",
+   "snapshots": 6,
    "trajectory": [
     {
      "ts": "2026-12-30T12:33:23Z",
-     "price": 2.2
+     "price": 2.91
+    },
+    {
+     "ts": "2026-12-30T12:45:12Z",
+     "price": 2.91
+    },
+    {
+     "ts": "2026-12-30T13:08:38Z",
+     "price": 2.91
     },
     {
      "ts": "2026-12-30T14:22:30Z",
-     "price": 2.37
+     "price": 2.92
+    },
+    {
+     "ts": "2026-12-30T14:36:05Z",
+     "price": 2.92
+    },
+    {
+     "ts": "2026-12-30T15:06:41Z",
+     "price": 2.7
     }
    ],
-   "otherSide": {
-    "side": "away",
-    "openOdds": 1.685,
-    "currentOdds": 1.599,
-    "changePct": -5.1,
-    "direction": "down"
-   },
+   "otherSide": null,
    "cause": {
     "category": "market_unknown",
     "label": "Unconfirmed Market Move",
     "confidence": "low",
-    "summary": "Line moved +7.7% with no verified public catalyst yet.",
+    "summary": "Line moved -7.2% with no verified public catalyst yet.",
     "signals": [
      "Monitoring pre-match lineups and news"
     ],
-    "checkedAt": "2026-12-30T14:31:03Z"
+    "checkedAt": "2026-12-30T15:13:28Z"
+   }
+  },
+  "basketball|Navy vs Lafayette": {
+   "sport": "basketball",
+   "homeTeam": "Navy",
+   "awayTeam": "Lafayette",
+   "match": "Navy vs Lafayette",
+   "league": "NCAA",
+   "eventDate": "2026-12-30",
+   "eventTime": "22:00",
+   "kickoffUtc": "2026-12-30T21:00:00Z",
+   "predictionGrade": "B",
+   "qualifies": false,
+   "isTopPick": false,
+   "competitionType": "league",
+   "source": "snapshots",
+   "side": "home",
+   "openOdds": 2.1,
+   "morningOdds": null,
+   "afternoonOdds": 2.05,
+   "currentOdds": 1.971,
+   "changePct": -6.1,
+   "morningToAfternoonPct": null,
+   "direction": "down",
+   "velocity": "steady_drop",
+   "firstTs": "2026-12-30T12:36:05Z",
+   "lastTs": "2026-12-30T15:08:27Z",
+   "snapshots": 4,
+   "trajectory": [
+    {
+     "ts": "2026-12-30T12:36:05Z",
+     "price": 2.1
+    },
+    {
+     "ts": "2026-12-30T14:27:15Z",
+     "price": 2.05
+    },
+    {
+     "ts": "2026-12-30T14:36:05Z",
+     "price": 2.1
+    },
+    {
+     "ts": "2026-12-30T15:08:27Z",
+     "price": 1.971
+    }
+   ],
+   "otherSide": null,
+   "cause": {
+    "category": "market_unknown",
+    "label": "Unconfirmed Market Move",
+    "confidence": "low",
+    "summary": "Line moved -6.1% with no verified public catalyst yet.",
+    "signals": [
+     "Monitoring pre-match lineups and news"
+    ],
+    "checkedAt": "2026-12-30T15:13:28Z"
+   }
+  },
+  "volleyball|Chaumont vs Tourcoing": {
+   "sport": "volleyball",
+   "homeTeam": "Chaumont",
+   "awayTeam": "Tourcoing",
+   "match": "Chaumont vs Tourcoing",
+   "league": "Ligue A",
+   "eventDate": "2026-12-30",
+   "eventTime": "20:00",
+   "kickoffUtc": "2026-12-30T19:00:00Z",
+   "predictionGrade": "B",
+   "qualifies": true,
+   "isTopPick": false,
+   "competitionType": "league",
+   "source": "snapshots",
+   "side": "away",
+   "openOdds": 1.53,
+   "morningOdds": null,
+   "afternoonOdds": 1.61,
+   "currentOdds": 1.61,
+   "changePct": 5.2,
+   "morningToAfternoonPct": null,
+   "direction": "up",
+   "velocity": "steady_rise",
+   "firstTs": "2026-12-30T11:50:24Z",
+   "lastTs": "2026-12-30T12:45:12Z",
+   "snapshots": 3,
+   "trajectory": [
+    {
+     "ts": "2026-12-30T11:50:24Z",
+     "price": 1.53
+    },
+    {
+     "ts": "2026-12-30T12:33:23Z",
+     "price": 1.61
+    },
+    {
+     "ts": "2026-12-30T12:45:12Z",
+     "price": 1.61
+    }
+   ],
+   "otherSide": null,
+   "cause": {
+    "category": "market_unknown",
+    "label": "Unconfirmed Market Move",
+    "confidence": "low",
+    "summary": "Line moved +5.2% with no verified public catalyst yet.",
+    "signals": [
+     "Monitoring pre-match lineups and news"
+    ],
+    "checkedAt": "2026-12-30T15:13:28Z"
    }
   },
   "floorball|Vary Bohemians vs Ostrava": {
@@ -453,14 +517,14 @@
    "openOdds": 2.5,
    "morningOdds": null,
    "afternoonOdds": 7.0,
-   "currentOdds": 7.0,
-   "changePct": 180.0,
+   "currentOdds": 9.5,
+   "changePct": 280.0,
    "morningToAfternoonPct": null,
    "direction": "up",
    "velocity": "sharp_drift",
    "firstTs": "2026-12-30T12:32:00Z",
-   "lastTs": "2026-12-30T14:19:32Z",
-   "snapshots": 2,
+   "lastTs": "2026-12-30T15:04:33Z",
+   "snapshots": 3,
    "trajectory": [
     {
      "ts": "2026-12-30T12:32:00Z",
@@ -469,78 +533,90 @@
     {
      "ts": "2026-12-30T14:19:32Z",
      "price": 7.0
+    },
+    {
+     "ts": "2026-12-30T15:04:33Z",
+     "price": 9.5
     }
    ],
    "otherSide": {
     "side": "away",
     "openOdds": 2.8,
-    "currentOdds": 1.36,
-    "changePct": -51.4,
+    "currentOdds": 1.33,
+    "changePct": -52.5,
     "direction": "down"
    },
    "cause": {
     "category": "sharp_money",
     "label": "Sharp Market Move",
     "confidence": "medium",
-    "summary": "Sharp rise (+180.0%) with no confirmed injury or lineup news — consistent with sharp market repricing.",
+    "summary": "Sharp rise (+280.0%) with no confirmed injury or lineup news — consistent with sharp market repricing.",
     "signals": [
      "Velocity: sharp_drift"
     ],
-    "checkedAt": "2026-12-30T14:31:03Z"
+    "checkedAt": "2026-12-30T15:13:28Z"
    }
   },
-  "tennis|Urankar V. vs Olszakowski S.": {
-   "sport": "tennis",
-   "homeTeam": "Urankar V.",
-   "awayTeam": "Olszakowski S.",
-   "match": "Urankar V. vs Olszakowski S.",
-   "league": "M15 Monastir 46 (Tunisia), hard",
+  "football|Treze PB (Bra) vs Palmeira da Una (Bra)": {
+   "sport": "football",
+   "homeTeam": "Treze PB (Bra)",
+   "awayTeam": "Palmeira da Una (Bra)",
+   "match": "Treze PB (Bra) vs Palmeira da Una (Bra)",
+   "league": "Club Friendly",
    "eventDate": "2026-12-30",
-   "eventTime": "12:00",
-   "kickoffUtc": "2026-12-30T11:00:00Z",
-   "predictionGrade": "D",
+   "eventTime": "00:00",
+   "kickoffUtc": "2026-12-30T23:00:00Z",
+   "predictionGrade": "C",
    "qualifies": false,
    "isTopPick": false,
-   "competitionType": "league",
+   "competitionType": "friendly",
    "source": "snapshots",
-   "side": "away",
-   "openOdds": 1.28,
+   "side": "home",
+   "openOdds": 3.6,
    "morningOdds": null,
-   "afternoonOdds": 2.57,
-   "currentOdds": 2.57,
-   "changePct": 100.8,
+   "afternoonOdds": 5.5,
+   "currentOdds": 8.0,
+   "changePct": 122.2,
    "morningToAfternoonPct": null,
    "direction": "up",
    "velocity": "sharp_drift",
-   "firstTs": "2026-12-30T12:31:15Z",
-   "lastTs": "2026-12-30T14:18:52Z",
-   "snapshots": 2,
+   "firstTs": "2026-12-30T12:35:54Z",
+   "lastTs": "2026-12-30T15:07:47Z",
+   "snapshots": 4,
    "trajectory": [
     {
-     "ts": "2026-12-30T12:31:15Z",
-     "price": 1.28
+     "ts": "2026-12-30T12:35:54Z",
+     "price": 3.6
     },
     {
-     "ts": "2026-12-30T14:18:52Z",
-     "price": 2.57
+     "ts": "2026-12-30T12:45:12Z",
+     "price": 3.6
+    },
+    {
+     "ts": "2026-12-30T14:23:57Z",
+     "price": 5.5
+    },
+    {
+     "ts": "2026-12-30T15:07:47Z",
+     "price": 8.0
     }
    ],
    "otherSide": {
-    "side": "home",
-    "openOdds": 3.1,
-    "currentOdds": 1.508,
-    "changePct": -51.4,
-    "direction": "down"
+    "side": "away",
+    "openOdds": 1.9,
+    "currentOdds": 3.5,
+    "changePct": 84.2,
+    "direction": "up"
    },
    "cause": {
-    "category": "sharp_money",
-    "label": "Sharp Market Move",
+    "category": "cup_rotation",
+    "label": "Cup / Rotation Risk",
     "confidence": "medium",
-    "summary": "Sharp rise (+100.8%) with no confirmed injury or lineup news — consistent with sharp market repricing.",
+    "summary": "Large friendly move (+122.2%) consistent with possible squad rotation.",
     "signals": [
-     "Velocity: sharp_drift"
+     "Competition type: friendly"
     ],
-    "checkedAt": "2026-12-30T14:31:05Z"
+    "checkedAt": "2026-12-30T15:13:29Z"
    }
   },
   "tennis|Ren K. vs Jovanovic M.": {
@@ -594,7 +670,55 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T14:31:06Z"
+    "checkedAt": "2026-12-30T15:13:29Z"
+   }
+  },
+  "basketball|Galatasaray W vs Istanbul GSK W": {
+   "sport": "basketball",
+   "homeTeam": "Galatasaray W",
+   "awayTeam": "Istanbul GSK W",
+   "match": "Galatasaray W vs Istanbul GSK W",
+   "league": "KBSL Women",
+   "eventDate": "2026-12-30",
+   "eventTime": "16:30",
+   "kickoffUtc": "2026-12-30T15:30:00Z",
+   "predictionGrade": "D",
+   "qualifies": false,
+   "isTopPick": false,
+   "competitionType": "league",
+   "source": "snapshots",
+   "side": "away",
+   "openOdds": 30.0,
+   "morningOdds": null,
+   "afternoonOdds": 30.0,
+   "currentOdds": 51.0,
+   "changePct": 70.0,
+   "morningToAfternoonPct": null,
+   "direction": "up",
+   "velocity": "sharp_drift",
+   "firstTs": "2026-12-30T14:27:15Z",
+   "lastTs": "2026-12-30T15:08:27Z",
+   "snapshots": 2,
+   "trajectory": [
+    {
+     "ts": "2026-12-30T14:27:15Z",
+     "price": 30.0
+    },
+    {
+     "ts": "2026-12-30T15:08:27Z",
+     "price": 51.0
+    }
+   ],
+   "otherSide": null,
+   "cause": {
+    "category": "sharp_money",
+    "label": "Sharp Market Move",
+    "confidence": "medium",
+    "summary": "Sharp rise (+70.0%) with no confirmed injury or lineup news — consistent with sharp market repricing.",
+    "signals": [
+     "Velocity: sharp_drift"
+    ],
+    "checkedAt": "2026-12-30T15:13:32Z"
    }
   },
   "tennis|Munoz Fuster J. vs Guarducci F.": {
@@ -648,59 +772,7 @@
     "signals": [
      "Velocity: sharp_drift"
     ],
-    "checkedAt": "2026-12-30T14:31:07Z"
-   }
-  },
-  "football|Treze PB (Bra) vs Palmeira da Una (Bra)": {
-   "sport": "football",
-   "homeTeam": "Treze PB (Bra)",
-   "awayTeam": "Palmeira da Una (Bra)",
-   "match": "Treze PB (Bra) vs Palmeira da Una (Bra)",
-   "league": "Club Friendly",
-   "eventDate": "2026-12-30",
-   "eventTime": "00:00",
-   "kickoffUtc": "2026-12-30T23:00:00Z",
-   "predictionGrade": "C",
-   "qualifies": false,
-   "isTopPick": false,
-   "competitionType": "friendly",
-   "source": "snapshots",
-   "side": "home",
-   "openOdds": 3.6,
-   "morningOdds": null,
-   "afternoonOdds": 5.5,
-   "currentOdds": 5.5,
-   "changePct": 52.8,
-   "morningToAfternoonPct": null,
-   "direction": "up",
-   "velocity": "sharp_drift",
-   "firstTs": "2026-12-30T12:35:54Z",
-   "lastTs": "2026-12-30T14:23:57Z",
-   "snapshots": 3,
-   "trajectory": [
-    {
-     "ts": "2026-12-30T12:35:54Z",
-     "price": 3.6
-    },
-    {
-     "ts": "2026-12-30T12:45:12Z",
-     "price": 3.6
-    },
-    {
-     "ts": "2026-12-30T14:23:57Z",
-     "price": 5.5
-    }
-   ],
-   "otherSide": null,
-   "cause": {
-    "category": "cup_rotation",
-    "label": "Cup / Rotation Risk",
-    "confidence": "medium",
-    "summary": "Large friendly move (+52.8%) consistent with possible squad rotation.",
-    "signals": [
-     "Competition type: friendly"
-    ],
-    "checkedAt": "2026-12-30T14:31:08Z"
+    "checkedAt": "2026-12-30T15:13:33Z"
    }
   },
   "basketball|Sichuan Blue Whales vs Shandong": {
@@ -748,7 +820,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T14:31:08Z"
+    "checkedAt": "2026-12-30T15:13:34Z"
    }
   },
   "hockey|Dunaujvarosi vs DEAC": {
@@ -796,115 +868,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T14:31:09Z"
-   }
-  },
-  "hockey|Farjestad vs Linkoping": {
-   "sport": "hockey",
-   "homeTeam": "Farjestad",
-   "awayTeam": "Linkoping",
-   "match": "Farjestad vs Linkoping",
-   "league": "SHL",
-   "eventDate": "2026-12-30",
-   "eventTime": "19:00",
-   "kickoffUtc": "2026-12-30T18:00:00Z",
-   "predictionGrade": "C",
-   "qualifies": false,
-   "isTopPick": false,
-   "competitionType": "league",
-   "source": "snapshots",
-   "side": "away",
-   "openOdds": 4.29,
-   "morningOdds": null,
-   "afternoonOdds": 2.38,
-   "currentOdds": 2.38,
-   "changePct": -44.5,
-   "morningToAfternoonPct": null,
-   "direction": "down",
-   "velocity": "sharp_steam",
-   "firstTs": "2026-12-30T12:36:45Z",
-   "lastTs": "2026-12-30T14:24:12Z",
-   "snapshots": 2,
-   "trajectory": [
-    {
-     "ts": "2026-12-30T12:36:45Z",
-     "price": 4.29
-    },
-    {
-     "ts": "2026-12-30T14:24:12Z",
-     "price": 2.38
-    }
-   ],
-   "otherSide": {
-    "side": "home",
-    "openOdds": 1.206,
-    "currentOdds": 1.526,
-    "changePct": 26.5,
-    "direction": "up"
-   },
-   "cause": {
-    "category": "sharp_money",
-    "label": "Sharp Market Move",
-    "confidence": "medium",
-    "summary": "Sharp drop (-44.5%) with no confirmed injury or lineup news — consistent with sharp market repricing.",
-    "signals": [
-     "Velocity: sharp_steam"
-    ],
-    "checkedAt": "2026-12-30T14:31:10Z"
-   }
-  },
-  "hockey|Linkoping W vs Farjestad W": {
-   "sport": "hockey",
-   "homeTeam": "Linkoping W",
-   "awayTeam": "Farjestad W",
-   "match": "Linkoping W vs Farjestad W",
-   "league": "SDHL Women",
-   "eventDate": "2026-12-30",
-   "eventTime": "18:00",
-   "kickoffUtc": "2026-12-30T18:00:00Z",
-   "predictionGrade": "D",
-   "qualifies": false,
-   "isTopPick": false,
-   "competitionType": "league",
-   "source": "snapshots",
-   "side": "home",
-   "openOdds": 4.29,
-   "morningOdds": null,
-   "afternoonOdds": 2.38,
-   "currentOdds": 2.38,
-   "changePct": -44.5,
-   "morningToAfternoonPct": null,
-   "direction": "down",
-   "velocity": "sharp_steam",
-   "firstTs": "2026-12-30T12:36:45Z",
-   "lastTs": "2026-12-30T14:24:12Z",
-   "snapshots": 2,
-   "trajectory": [
-    {
-     "ts": "2026-12-30T12:36:45Z",
-     "price": 4.29
-    },
-    {
-     "ts": "2026-12-30T14:24:12Z",
-     "price": 2.38
-    }
-   ],
-   "otherSide": {
-    "side": "away",
-    "openOdds": 1.206,
-    "currentOdds": 1.526,
-    "changePct": 26.5,
-    "direction": "up"
-   },
-   "cause": {
-    "category": "sharp_money",
-    "label": "Sharp Market Move",
-    "confidence": "medium",
-    "summary": "Sharp drop (-44.5%) with no confirmed injury or lineup news — consistent with sharp market repricing.",
-    "signals": [
-     "Velocity: sharp_steam"
-    ],
-    "checkedAt": "2026-12-30T14:31:11Z"
+    "checkedAt": "2026-12-30T15:13:34Z"
    }
   },
   "esports|Lynn Vision vs WXM": {
@@ -952,7 +916,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T14:31:13Z"
+    "checkedAt": "2026-12-30T15:13:35Z"
    }
   },
   "football|Kuching City vs Penang": {
@@ -1000,7 +964,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T14:31:14Z"
+    "checkedAt": "2026-12-30T15:13:35Z"
    }
   },
   "basketball|Dinamo Sassari vs Fortitudo Bologna": {
@@ -1048,7 +1012,7 @@
     "signals": [
      "Verified pre-match news"
     ],
-    "checkedAt": "2026-12-30T14:31:15Z"
+    "checkedAt": "2026-12-30T15:13:37Z"
    }
   },
   "football|Falcons vs Real Banjul": {
@@ -1075,8 +1039,8 @@
    "direction": "up",
    "velocity": "sharp_drift",
    "firstTs": "2026-12-30T11:50:24Z",
-   "lastTs": "2026-12-30T14:23:57Z",
-   "snapshots": 3,
+   "lastTs": "2026-12-30T15:07:47Z",
+   "snapshots": 4,
    "trajectory": [
     {
      "ts": "2026-12-30T11:50:24Z",
@@ -1089,13 +1053,17 @@
     {
      "ts": "2026-12-30T14:23:57Z",
      "price": 2.85
+    },
+    {
+     "ts": "2026-12-30T15:07:47Z",
+     "price": 2.85
     }
    ],
    "otherSide": {
     "side": "home",
     "openOdds": 3.7,
-    "currentOdds": 2.6,
-    "changePct": -29.7,
+    "currentOdds": 2.5,
+    "changePct": -32.4,
     "direction": "down"
    },
    "cause": {
@@ -1106,7 +1074,7 @@
     "signals": [
      "Velocity: sharp_drift"
     ],
-    "checkedAt": "2026-12-30T14:31:15Z"
+    "checkedAt": "2026-12-30T15:13:37Z"
    }
   },
   "hockey|Spisska Nova Ves vs Poprad": {
@@ -1164,7 +1132,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T14:31:16Z"
+    "checkedAt": "2026-12-30T15:13:37Z"
    }
   },
   "basketball|Botas SK vs Emlak Konut": {
@@ -1212,7 +1180,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T14:31:18Z"
+    "checkedAt": "2026-12-30T15:13:39Z"
    }
   },
   "basketball|Sporting Lisbon vs Benfica": {
@@ -1260,7 +1228,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T14:31:18Z"
+    "checkedAt": "2026-12-30T15:13:39Z"
    }
   },
   "hockey|HV 71 vs Orebro": {
@@ -1281,14 +1249,14 @@
    "openOdds": 2.5,
    "morningOdds": null,
    "afternoonOdds": 1.781,
-   "currentOdds": 1.781,
-   "changePct": -28.8,
+   "currentOdds": 1.735,
+   "changePct": -30.6,
    "morningToAfternoonPct": null,
    "direction": "down",
    "velocity": "sharp_steam",
    "firstTs": "2026-12-30T10:42:48Z",
-   "lastTs": "2026-12-30T14:24:12Z",
-   "snapshots": 4,
+   "lastTs": "2026-12-30T15:06:25Z",
+   "snapshots": 5,
    "trajectory": [
     {
      "ts": "2026-12-30T10:42:48Z",
@@ -1305,24 +1273,86 @@
     {
      "ts": "2026-12-30T14:24:12Z",
      "price": 1.781
+    },
+    {
+     "ts": "2026-12-30T15:06:25Z",
+     "price": 1.735
     }
    ],
    "otherSide": {
     "side": "home",
     "openOdds": 2.4,
-    "currentOdds": 2.05,
-    "changePct": -14.6,
+    "currentOdds": 2.12,
+    "changePct": -11.7,
     "direction": "down"
    },
    "cause": {
     "category": "sharp_money",
     "label": "Sharp Market Move",
     "confidence": "medium",
-    "summary": "Sharp drop (-28.8%) with no confirmed injury or lineup news — consistent with sharp market repricing.",
+    "summary": "Sharp drop (-30.6%) with no confirmed injury or lineup news — consistent with sharp market repricing.",
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T14:31:20Z"
+    "checkedAt": "2026-12-30T15:13:40Z"
+   }
+  },
+  "volleyball|Aich/Dob (Aut) vs HAOK Mladost (Cro)": {
+   "sport": "volleyball",
+   "homeTeam": "Aich/Dob (Aut)",
+   "awayTeam": "HAOK Mladost (Cro)",
+   "match": "Aich/Dob (Aut) vs HAOK Mladost (Cro)",
+   "league": "MEVZA",
+   "eventDate": "2026-12-30",
+   "eventTime": "18:00",
+   "kickoffUtc": "2026-12-30T17:00:00Z",
+   "predictionGrade": "C",
+   "qualifies": false,
+   "isTopPick": false,
+   "competitionType": "league",
+   "source": "snapshots",
+   "side": "home",
+   "openOdds": 3.11,
+   "morningOdds": null,
+   "afternoonOdds": 3.72,
+   "currentOdds": 3.97,
+   "changePct": 27.7,
+   "morningToAfternoonPct": null,
+   "direction": "up",
+   "velocity": "sharp_drift",
+   "firstTs": "2026-12-30T12:33:23Z",
+   "lastTs": "2026-12-30T15:06:41Z",
+   "snapshots": 3,
+   "trajectory": [
+    {
+     "ts": "2026-12-30T12:33:23Z",
+     "price": 3.11
+    },
+    {
+     "ts": "2026-12-30T14:22:30Z",
+     "price": 3.72
+    },
+    {
+     "ts": "2026-12-30T15:06:41Z",
+     "price": 3.97
+    }
+   ],
+   "otherSide": {
+    "side": "away",
+    "openOdds": 1.377,
+    "currentOdds": 1.256,
+    "changePct": -8.8,
+    "direction": "down"
+   },
+   "cause": {
+    "category": "sharp_money",
+    "label": "Sharp Market Move",
+    "confidence": "medium",
+    "summary": "Sharp rise (+27.7%) with no confirmed injury or lineup news — consistent with sharp market repricing.",
+    "signals": [
+     "Velocity: sharp_drift"
+    ],
+    "checkedAt": "2026-12-30T15:13:41Z"
    }
   },
   "volleyball|Pas Gorgan vs Esteghlal Gonbad": {
@@ -1370,7 +1400,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T14:31:22Z"
+    "checkedAt": "2026-12-30T15:13:42Z"
    }
   },
   "basketball|Guangzhou Loong Lions vs Beijing Ducks": {
@@ -1418,7 +1448,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T14:31:25Z"
+    "checkedAt": "2026-12-30T15:13:43Z"
    }
   },
   "handball|Sporting La Rioja vs Elda Prestigio": {
@@ -1466,7 +1496,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T14:31:27Z"
+    "checkedAt": "2026-12-30T15:13:43Z"
    }
   },
   "hockey|Milano vs Bolzano": {
@@ -1524,7 +1554,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T14:31:28Z"
+    "checkedAt": "2026-12-30T15:13:44Z"
    }
   },
   "volleyball|Usti Nad Labem vs VK Pribram": {
@@ -1572,7 +1602,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T14:31:28Z"
+    "checkedAt": "2026-12-30T15:13:45Z"
    }
   },
   "hockey|Sweden U20 vs Germany U20": {
@@ -1620,7 +1650,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T14:31:28Z"
+    "checkedAt": "2026-12-30T15:13:46Z"
    }
   },
   "hockey|Lulea vs Timra": {
@@ -1682,7 +1712,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T14:31:28Z"
+    "checkedAt": "2026-12-30T15:13:46Z"
    }
   },
   "basketball|KTP vs Kataja": {
@@ -1730,7 +1760,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T14:31:28Z"
+    "checkedAt": "2026-12-30T15:13:46Z"
    }
   },
   "hockey|FW Komets vs Wheeling Nailers": {
@@ -1778,7 +1808,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T14:31:28Z"
+    "checkedAt": "2026-12-30T15:13:46Z"
    }
   },
   "handball|Malmo vs Savehof": {
@@ -1836,7 +1866,7 @@
     "signals": [
      "Velocity: sharp_drift"
     ],
-    "checkedAt": "2026-12-30T14:31:28Z"
+    "checkedAt": "2026-12-30T15:13:46Z"
    }
   },
   "handball|Gyor W vs Vaci W": {
@@ -1884,7 +1914,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T14:31:28Z"
+    "checkedAt": "2026-12-30T15:13:46Z"
    }
   },
   "hockey|SaiPa vs Lukko": {
@@ -1901,40 +1931,44 @@
    "isTopPick": false,
    "competitionType": "league",
    "source": "snapshots",
-   "side": "home",
-   "openOdds": 1.95,
+   "side": "away",
+   "openOdds": 3.3,
    "morningOdds": null,
-   "afternoonOdds": 1.505,
-   "currentOdds": 1.505,
-   "changePct": -22.8,
+   "afternoonOdds": 2.58,
+   "currentOdds": 2.54,
+   "changePct": -23.0,
    "morningToAfternoonPct": null,
    "direction": "down",
    "velocity": "sharp_steam",
    "firstTs": "2026-12-30T10:42:48Z",
-   "lastTs": "2026-12-30T14:24:12Z",
-   "snapshots": 4,
+   "lastTs": "2026-12-30T15:06:25Z",
+   "snapshots": 5,
    "trajectory": [
     {
      "ts": "2026-12-30T10:42:48Z",
-     "price": 1.95
+     "price": 3.3
     },
     {
      "ts": "2026-12-30T12:36:45Z",
-     "price": 1.565
+     "price": 2.43
     },
     {
      "ts": "2026-12-30T12:45:12Z",
-     "price": 1.565
+     "price": 2.43
     },
     {
      "ts": "2026-12-30T14:24:12Z",
-     "price": 1.505
+     "price": 2.58
+    },
+    {
+     "ts": "2026-12-30T15:06:25Z",
+     "price": 2.54
     }
    ],
    "otherSide": {
-    "side": "away",
-    "openOdds": 3.3,
-    "currentOdds": 2.58,
+    "side": "home",
+    "openOdds": 1.95,
+    "currentOdds": 1.524,
     "changePct": -21.8,
     "direction": "down"
    },
@@ -1942,11 +1976,11 @@
     "category": "sharp_money",
     "label": "Sharp Market Move",
     "confidence": "medium",
-    "summary": "Sharp drop (-22.8%) with no confirmed injury or lineup news — consistent with sharp market repricing.",
+    "summary": "Sharp drop (-23.0%) with no confirmed injury or lineup news — consistent with sharp market repricing.",
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T14:31:28Z"
+    "checkedAt": "2026-12-30T15:13:46Z"
    }
   },
   "hockey|Cergy-Pontoise vs Angers": {
@@ -1994,7 +2028,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T14:31:28Z"
+    "checkedAt": "2026-12-30T15:13:46Z"
    }
   },
   "hockey|MoDo Hockey vs Brynas": {
@@ -2042,7 +2076,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T14:31:28Z"
+    "checkedAt": "2026-12-30T15:13:46Z"
    }
   },
   "hockey|EC KAC II vs RB Salzburg II": {
@@ -2090,7 +2124,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T14:31:28Z"
+    "checkedAt": "2026-12-30T15:13:46Z"
    }
   },
   "hockey|Tingsryds vs Tyringe": {
@@ -2138,7 +2172,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T14:31:28Z"
+    "checkedAt": "2026-12-30T15:13:46Z"
    }
   },
   "hockey|Morrum vs Karlskrona": {
@@ -2186,7 +2220,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T14:31:28Z"
+    "checkedAt": "2026-12-30T15:13:46Z"
    }
   },
   "hockey|Briancon vs Bordeaux": {
@@ -2234,7 +2268,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T14:31:28Z"
+    "checkedAt": "2026-12-30T15:13:46Z"
    }
   },
   "hockey|New York Islanders vs Washington Capitals": {
@@ -2296,7 +2330,55 @@
     "signals": [
      "2 notable absences for Washington Capitals"
     ],
-    "checkedAt": "2026-12-30T14:31:28Z"
+    "checkedAt": "2026-12-30T15:13:46Z"
+   }
+  },
+  "volleyball|OFI vs Panathinaikos": {
+   "sport": "volleyball",
+   "homeTeam": "OFI",
+   "awayTeam": "Panathinaikos",
+   "match": "OFI vs Panathinaikos",
+   "league": "Volley League",
+   "eventDate": "2026-12-30",
+   "eventTime": "16:00",
+   "kickoffUtc": "2026-12-30T15:00:00Z",
+   "predictionGrade": "C",
+   "qualifies": false,
+   "isTopPick": false,
+   "competitionType": "league",
+   "source": "snapshots",
+   "side": "home",
+   "openOdds": 8.32,
+   "morningOdds": null,
+   "afternoonOdds": 6.6,
+   "currentOdds": 6.6,
+   "changePct": -20.7,
+   "morningToAfternoonPct": null,
+   "direction": "down",
+   "velocity": "sharp_steam",
+   "firstTs": "2026-12-30T12:33:23Z",
+   "lastTs": "2026-12-30T15:06:41Z",
+   "snapshots": 2,
+   "trajectory": [
+    {
+     "ts": "2026-12-30T12:33:23Z",
+     "price": 8.32
+    },
+    {
+     "ts": "2026-12-30T15:06:41Z",
+     "price": 6.6
+    }
+   ],
+   "otherSide": null,
+   "cause": {
+    "category": "sharp_money",
+    "label": "Sharp Market Move",
+    "confidence": "medium",
+    "summary": "Sharp drop (-20.7%) with no confirmed injury or lineup news — consistent with sharp market repricing.",
+    "signals": [
+     "Velocity: sharp_steam"
+    ],
+    "checkedAt": "2026-12-30T15:13:46Z"
    }
   },
   "basketball|Galatasaray vs Istanbul Genclik Spor": {
@@ -2344,7 +2426,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T14:31:28Z"
+    "checkedAt": "2026-12-30T15:13:46Z"
    }
   },
   "basketball|Hercegovac vs OKK Sloboda Tuzla": {
@@ -2392,7 +2474,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T14:31:28Z"
+    "checkedAt": "2026-12-30T15:13:46Z"
    }
   },
   "basketball|Mobis Phoebus vs Daegu Pegasus": {
@@ -2440,7 +2522,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T14:31:28Z"
+    "checkedAt": "2026-12-30T15:13:46Z"
    }
   },
   "hockey|Vienna Capitals vs EC KAC": {
@@ -2488,7 +2570,7 @@
     "signals": [
      "2 notable absences for Vienna Capitals"
     ],
-    "checkedAt": "2026-12-30T14:31:28Z"
+    "checkedAt": "2026-12-30T15:13:46Z"
    }
   },
   "basketball|Perth Lynx vs Geelong Venom": {
@@ -2536,61 +2618,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T14:31:28Z"
-   }
-  },
-  "volleyball|Aich/Dob (Aut) vs HAOK Mladost (Cro)": {
-   "sport": "volleyball",
-   "homeTeam": "Aich/Dob (Aut)",
-   "awayTeam": "HAOK Mladost (Cro)",
-   "match": "Aich/Dob (Aut) vs HAOK Mladost (Cro)",
-   "league": "MEVZA",
-   "eventDate": "2026-12-30",
-   "eventTime": "18:00",
-   "kickoffUtc": "2026-12-30T17:00:00Z",
-   "predictionGrade": "C",
-   "qualifies": false,
-   "isTopPick": false,
-   "competitionType": "league",
-   "source": "snapshots",
-   "side": "home",
-   "openOdds": 3.11,
-   "morningOdds": null,
-   "afternoonOdds": 3.72,
-   "currentOdds": 3.72,
-   "changePct": 19.6,
-   "morningToAfternoonPct": null,
-   "direction": "up",
-   "velocity": "sharp_drift",
-   "firstTs": "2026-12-30T12:33:23Z",
-   "lastTs": "2026-12-30T14:22:30Z",
-   "snapshots": 2,
-   "trajectory": [
-    {
-     "ts": "2026-12-30T12:33:23Z",
-     "price": 3.11
-    },
-    {
-     "ts": "2026-12-30T14:22:30Z",
-     "price": 3.72
-    }
-   ],
-   "otherSide": {
-    "side": "away",
-    "openOdds": 1.377,
-    "currentOdds": 1.284,
-    "changePct": -6.8,
-    "direction": "down"
-   },
-   "cause": {
-    "category": "sharp_money",
-    "label": "Sharp Market Move",
-    "confidence": "medium",
-    "summary": "Sharp rise (+19.6%) with no confirmed injury or lineup news — consistent with sharp market repricing.",
-    "signals": [
-     "Velocity: sharp_drift"
-    ],
-    "checkedAt": "2026-12-30T14:31:28Z"
+    "checkedAt": "2026-12-30T15:13:46Z"
    }
   },
   "basketball|Taipei Taishin Mars vs Hsinchu Lioneers": {
@@ -2638,7 +2666,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T14:31:28Z"
+    "checkedAt": "2026-12-30T15:13:46Z"
    }
   },
   "hockey|Dukla Trencin vs Zilina": {
@@ -2686,7 +2714,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T14:31:28Z"
+    "checkedAt": "2026-12-30T15:13:46Z"
    }
   },
   "basketball|Decin vs Slavia Praha ERA NBK": {
@@ -2734,7 +2762,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T14:31:28Z"
+    "checkedAt": "2026-12-30T15:13:46Z"
    }
   },
   "football|Maccabi Tel Aviv vs Hapoel Beer Sheva": {
@@ -2782,7 +2810,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T14:31:28Z"
+    "checkedAt": "2026-12-30T15:13:46Z"
    }
   },
   "basketball|Bonn vs Phoenix Hagen": {
@@ -2830,7 +2858,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T14:31:28Z"
+    "checkedAt": "2026-12-30T15:13:46Z"
    }
   },
   "hockey|Corona Brasov vs Haromszeki Agyusok": {
@@ -2878,7 +2906,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T14:31:28Z"
+    "checkedAt": "2026-12-30T15:13:46Z"
    }
   },
   "football|PWD Bamenda vs Victoria Utd": {
@@ -2926,7 +2954,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T14:31:28Z"
+    "checkedAt": "2026-12-30T15:13:46Z"
    }
   },
   "basketball|Bilbao vs Lleida": {
@@ -2974,7 +3002,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T14:31:28Z"
+    "checkedAt": "2026-12-30T15:13:46Z"
    }
   },
   "basketball|Kosice Wolves vs Spisski Rytieri": {
@@ -3032,7 +3060,7 @@
     "signals": [
      "Velocity: sharp_drift"
     ],
-    "checkedAt": "2026-12-30T14:31:28Z"
+    "checkedAt": "2026-12-30T15:13:46Z"
    }
   },
   "hockey|Norway U20 vs Latvia U20": {
@@ -3080,7 +3108,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T14:31:28Z"
+    "checkedAt": "2026-12-30T15:13:46Z"
    }
   },
   "handball|Skovde W vs Skara W": {
@@ -3134,55 +3162,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T14:31:28Z"
-   }
-  },
-  "basketball|MBK Handlova vs Iskra Svit": {
-   "sport": "basketball",
-   "homeTeam": "MBK Handlova",
-   "awayTeam": "Iskra Svit",
-   "match": "MBK Handlova vs Iskra Svit",
-   "league": "Extraliga",
-   "eventDate": "2026-12-30",
-   "eventTime": "19:00",
-   "kickoffUtc": "2026-12-30T18:00:00Z",
-   "predictionGrade": "C",
-   "qualifies": false,
-   "isTopPick": false,
-   "competitionType": "league",
-   "source": "snapshots",
-   "side": "away",
-   "openOdds": 7.63,
-   "morningOdds": null,
-   "afternoonOdds": 8.91,
-   "currentOdds": 8.91,
-   "changePct": 16.8,
-   "morningToAfternoonPct": null,
-   "direction": "up",
-   "velocity": "sharp_drift",
-   "firstTs": "2026-12-30T12:36:05Z",
-   "lastTs": "2026-12-30T14:27:15Z",
-   "snapshots": 2,
-   "trajectory": [
-    {
-     "ts": "2026-12-30T12:36:05Z",
-     "price": 7.63
-    },
-    {
-     "ts": "2026-12-30T14:27:15Z",
-     "price": 8.91
-    }
-   ],
-   "otherSide": null,
-   "cause": {
-    "category": "sharp_money",
-    "label": "Sharp Market Move",
-    "confidence": "medium",
-    "summary": "Sharp rise (+16.8%) with no confirmed injury or lineup news — consistent with sharp market repricing.",
-    "signals": [
-     "Velocity: sharp_drift"
-    ],
-    "checkedAt": "2026-12-30T14:31:28Z"
+    "checkedAt": "2026-12-30T15:13:46Z"
    }
   },
   "handball|Helsingborg W vs Savehof W": {
@@ -3230,7 +3210,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T14:31:28Z"
+    "checkedAt": "2026-12-30T15:13:46Z"
    }
   },
   "volleyball|Paykan vs Shahrdari Urmia": {
@@ -3278,7 +3258,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T14:31:28Z"
+    "checkedAt": "2026-12-30T15:13:46Z"
    }
   },
   "hockey|ANA Ducks vs TOR Maple Leafs": {
@@ -3326,7 +3306,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T14:31:28Z"
+    "checkedAt": "2026-12-30T15:13:46Z"
    }
   },
   "hockey|Blue Devils Weiden vs Memmingen Indians": {
@@ -3374,7 +3354,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T14:31:28Z"
+    "checkedAt": "2026-12-30T15:13:46Z"
    }
   },
   "hockey|SEA Kraken vs PHI Flyers": {
@@ -3422,7 +3402,7 @@
     "signals": [
      "3 notable absences for SEA Kraken"
     ],
-    "checkedAt": "2026-12-30T14:31:28Z"
+    "checkedAt": "2026-12-30T15:13:46Z"
    }
   },
   "football|Mufulira Wanderers vs Red Arrows": {
@@ -3470,7 +3450,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T14:31:28Z"
+    "checkedAt": "2026-12-30T15:13:46Z"
    }
   },
   "basketball|Koping Stars vs Sloga Uppsala": {
@@ -3518,7 +3498,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T14:31:28Z"
+    "checkedAt": "2026-12-30T15:13:46Z"
    }
   },
   "hockey|Spartiates Marseille vs Nice": {
@@ -3566,7 +3546,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T14:31:28Z"
+    "checkedAt": "2026-12-30T15:13:46Z"
    }
   },
   "handball|Zwickau W vs BVB Dortmund W": {
@@ -3614,7 +3594,7 @@
     "signals": [
      "Velocity: sharp_drift"
     ],
-    "checkedAt": "2026-12-30T14:31:28Z"
+    "checkedAt": "2026-12-30T15:13:46Z"
    }
   },
   "hockey|Regina Pats vs Brandon Wheat Kings": {
@@ -3662,7 +3642,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T14:31:28Z"
+    "checkedAt": "2026-12-30T15:13:46Z"
    }
   },
   "hockey|Spokane Chiefs vs Wenatchee Wild": {
@@ -3710,7 +3690,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T14:31:28Z"
+    "checkedAt": "2026-12-30T15:13:46Z"
    }
   },
   "hockey|CHI Blackhawks vs VGS Golden Knights": {
@@ -3758,7 +3738,69 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T14:31:28Z"
+    "checkedAt": "2026-12-30T15:13:46Z"
+   }
+  },
+  "basketball|Cedevita Olimpija vs Aris": {
+   "sport": "basketball",
+   "homeTeam": "Cedevita Olimpija",
+   "awayTeam": "Aris",
+   "match": "Cedevita Olimpija vs Aris",
+   "league": "Eurocup",
+   "eventDate": "2026-12-30",
+   "eventTime": "18:30",
+   "kickoffUtc": "2026-12-30T17:30:00Z",
+   "predictionGrade": "C",
+   "qualifies": false,
+   "isTopPick": false,
+   "competitionType": "international_cup",
+   "source": "snapshots",
+   "side": "home",
+   "openOdds": 3.3,
+   "morningOdds": null,
+   "afternoonOdds": 3.75,
+   "currentOdds": 3.8,
+   "changePct": 15.2,
+   "morningToAfternoonPct": null,
+   "direction": "up",
+   "velocity": "sharp_drift",
+   "firstTs": "2026-12-30T10:42:48Z",
+   "lastTs": "2026-12-30T15:08:27Z",
+   "snapshots": 4,
+   "trajectory": [
+    {
+     "ts": "2026-12-30T10:42:48Z",
+     "price": 3.3
+    },
+    {
+     "ts": "2026-12-30T12:36:05Z",
+     "price": 3.29
+    },
+    {
+     "ts": "2026-12-30T14:27:15Z",
+     "price": 3.75
+    },
+    {
+     "ts": "2026-12-30T15:08:27Z",
+     "price": 3.8
+    }
+   ],
+   "otherSide": {
+    "side": "away",
+    "openOdds": 1.35,
+    "currentOdds": 1.254,
+    "changePct": -7.1,
+    "direction": "down"
+   },
+   "cause": {
+    "category": "sharp_money",
+    "label": "Sharp Market Move",
+    "confidence": "medium",
+    "summary": "Sharp rise (+15.2%) with no confirmed injury or lineup news — consistent with sharp market repricing.",
+    "signals": [
+     "Velocity: sharp_drift"
+    ],
+    "checkedAt": "2026-12-30T15:13:46Z"
    }
   },
   "basketball|Phoenix Mt Fot vs Szombathely": {
@@ -3806,7 +3848,63 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T14:31:28Z"
+    "checkedAt": "2026-12-30T15:13:46Z"
+   }
+  },
+  "volleyball|Cannes vs Nice": {
+   "sport": "volleyball",
+   "homeTeam": "Cannes",
+   "awayTeam": "Nice",
+   "match": "Cannes vs Nice",
+   "league": "Ligue A",
+   "eventDate": "2026-12-30",
+   "eventTime": "19:00",
+   "kickoffUtc": "2026-12-30T18:00:00Z",
+   "predictionGrade": "C",
+   "qualifies": true,
+   "isTopPick": false,
+   "competitionType": "league",
+   "source": "snapshots",
+   "side": "away",
+   "openOdds": 2.25,
+   "morningOdds": null,
+   "afternoonOdds": 2.59,
+   "currentOdds": 2.59,
+   "changePct": 15.1,
+   "morningToAfternoonPct": null,
+   "direction": "up",
+   "velocity": "sharp_drift",
+   "firstTs": "2026-12-30T10:42:48Z",
+   "lastTs": "2026-12-30T13:08:38Z",
+   "snapshots": 4,
+   "trajectory": [
+    {
+     "ts": "2026-12-30T10:42:48Z",
+     "price": 2.25
+    },
+    {
+     "ts": "2026-12-30T12:33:23Z",
+     "price": 2.59
+    },
+    {
+     "ts": "2026-12-30T12:45:12Z",
+     "price": 2.59
+    },
+    {
+     "ts": "2026-12-30T13:08:38Z",
+     "price": 2.59
+    }
+   ],
+   "otherSide": null,
+   "cause": {
+    "category": "sharp_money",
+    "label": "Sharp Market Move",
+    "confidence": "medium",
+    "summary": "Sharp rise (+15.1%) with no confirmed injury or lineup news — consistent with sharp market repricing.",
+    "signals": [
+     "Velocity: sharp_drift"
+    ],
+    "checkedAt": "2026-12-30T15:13:46Z"
    }
   },
   "football|Masar vs Haras El Hodood": {
@@ -3858,7 +3956,7 @@
     "signals": [
      "Velocity: sharp_drift"
     ],
-    "checkedAt": "2026-12-30T14:31:28Z"
+    "checkedAt": "2026-12-30T15:13:46Z"
    }
   },
   "hockey|Moose Jaw Warriors vs Red Deer Rebels": {
@@ -3906,7 +4004,61 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T14:31:28Z"
+    "checkedAt": "2026-12-30T15:13:46Z"
+   }
+  },
+  "hockey|RoKi vs Hermes": {
+   "sport": "hockey",
+   "homeTeam": "RoKi",
+   "awayTeam": "Hermes",
+   "match": "RoKi vs Hermes",
+   "league": "Mestis",
+   "eventDate": "2026-12-30",
+   "eventTime": "17:30",
+   "kickoffUtc": "2026-12-30T16:30:00Z",
+   "predictionGrade": "D",
+   "qualifies": false,
+   "isTopPick": false,
+   "competitionType": "league",
+   "source": "snapshots",
+   "side": "away",
+   "openOdds": 2.47,
+   "morningOdds": null,
+   "afternoonOdds": 2.1,
+   "currentOdds": 2.1,
+   "changePct": -15.0,
+   "morningToAfternoonPct": null,
+   "direction": "down",
+   "velocity": "sharp_steam",
+   "firstTs": "2026-12-30T12:36:45Z",
+   "lastTs": "2026-12-30T15:06:25Z",
+   "snapshots": 2,
+   "trajectory": [
+    {
+     "ts": "2026-12-30T12:36:45Z",
+     "price": 2.47
+    },
+    {
+     "ts": "2026-12-30T15:06:25Z",
+     "price": 2.1
+    }
+   ],
+   "otherSide": {
+    "side": "home",
+    "openOdds": 1.49,
+    "currentOdds": 1.685,
+    "changePct": 13.1,
+    "direction": "up"
+   },
+   "cause": {
+    "category": "sharp_money",
+    "label": "Sharp Market Move",
+    "confidence": "medium",
+    "summary": "Sharp drop (-15.0%) with no confirmed injury or lineup news — consistent with sharp market repricing.",
+    "signals": [
+     "Velocity: sharp_steam"
+    ],
+    "checkedAt": "2026-12-30T15:13:46Z"
    }
   },
   "basketball|Dabrowa Gornicza vs Szczecin": {
@@ -3954,7 +4106,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T14:31:28Z"
+    "checkedAt": "2026-12-30T15:13:46Z"
    }
   },
   "football|Al Faisaly Amman vs Al Salt": {
@@ -4002,7 +4154,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T14:31:28Z"
+    "checkedAt": "2026-12-30T15:13:46Z"
    }
   },
   "volleyball|Sepahan vs Chadormalu": {
@@ -4050,7 +4202,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T14:31:28Z"
+    "checkedAt": "2026-12-30T15:13:46Z"
    }
   },
   "hockey|EHC Chur vs ECH Arosa": {
@@ -4098,7 +4250,55 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T14:31:28Z"
+    "checkedAt": "2026-12-30T15:13:46Z"
+   }
+  },
+  "volleyball|Montpellier vs Sete": {
+   "sport": "volleyball",
+   "homeTeam": "Montpellier",
+   "awayTeam": "Sete",
+   "match": "Montpellier vs Sete",
+   "league": "Ligue A",
+   "eventDate": "2026-12-30",
+   "eventTime": "18:00",
+   "kickoffUtc": "2026-12-30T17:00:00Z",
+   "predictionGrade": "C",
+   "qualifies": false,
+   "isTopPick": false,
+   "competitionType": "league",
+   "source": "snapshots",
+   "side": "away",
+   "openOdds": 4.35,
+   "morningOdds": null,
+   "afternoonOdds": 4.97,
+   "currentOdds": 4.97,
+   "changePct": 14.3,
+   "morningToAfternoonPct": null,
+   "direction": "up",
+   "velocity": "sharp_drift",
+   "firstTs": "2026-12-30T12:33:23Z",
+   "lastTs": "2026-12-30T15:06:41Z",
+   "snapshots": 2,
+   "trajectory": [
+    {
+     "ts": "2026-12-30T12:33:23Z",
+     "price": 4.35
+    },
+    {
+     "ts": "2026-12-30T15:06:41Z",
+     "price": 4.97
+    }
+   ],
+   "otherSide": null,
+   "cause": {
+    "category": "sharp_money",
+    "label": "Sharp Market Move",
+    "confidence": "medium",
+    "summary": "Sharp rise (+14.3%) with no confirmed injury or lineup news — consistent with sharp market repricing.",
+    "signals": [
+     "Velocity: sharp_drift"
+    ],
+    "checkedAt": "2026-12-30T15:13:46Z"
    }
   },
   "football|Young Africans vs Azam": {
@@ -4146,7 +4346,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T14:31:28Z"
+    "checkedAt": "2026-12-30T15:13:46Z"
    }
   },
   "volleyball|DevelopRes Rzeszow vs Bydgoszcz": {
@@ -4194,7 +4394,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T14:31:28Z"
+    "checkedAt": "2026-12-30T15:13:46Z"
    }
   },
   "basketball|Swans Gmunden vs Kufstein": {
@@ -4242,7 +4442,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T14:31:28Z"
+    "checkedAt": "2026-12-30T15:13:46Z"
    }
   },
   "basketball|Usti Nad Labem vs NH Ostrava": {
@@ -4290,117 +4490,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T14:31:28Z"
-   }
-  },
-  "basketball|Sodertalje vs Nassjo": {
-   "sport": "basketball",
-   "homeTeam": "Sodertalje",
-   "awayTeam": "Nassjo",
-   "match": "Sodertalje vs Nassjo",
-   "league": "Basketligan",
-   "eventDate": "2026-12-30",
-   "eventTime": "19:04",
-   "kickoffUtc": "2026-12-30T18:04:00Z",
-   "predictionGrade": "C",
-   "qualifies": true,
-   "isTopPick": false,
-   "competitionType": "league",
-   "source": "snapshots",
-   "side": "away",
-   "openOdds": 2.7,
-   "morningOdds": null,
-   "afternoonOdds": 2.33,
-   "currentOdds": 2.33,
-   "changePct": -13.7,
-   "morningToAfternoonPct": null,
-   "direction": "down",
-   "velocity": "sharp_steam",
-   "firstTs": "2026-12-30T11:50:24Z",
-   "lastTs": "2026-12-30T12:45:12Z",
-   "snapshots": 3,
-   "trajectory": [
-    {
-     "ts": "2026-12-30T11:50:24Z",
-     "price": 2.7
-    },
-    {
-     "ts": "2026-12-30T12:36:05Z",
-     "price": 2.33
-    },
-    {
-     "ts": "2026-12-30T12:45:12Z",
-     "price": 2.33
-    }
-   ],
-   "otherSide": null,
-   "cause": {
-    "category": "sharp_money",
-    "label": "Sharp Market Move",
-    "confidence": "medium",
-    "summary": "Sharp drop (-13.7%) with no confirmed injury or lineup news — consistent with sharp market repricing.",
-    "signals": [
-     "Velocity: sharp_steam"
-    ],
-    "checkedAt": "2026-12-30T14:31:28Z"
-   }
-  },
-  "basketball|Cedevita Olimpija vs Aris": {
-   "sport": "basketball",
-   "homeTeam": "Cedevita Olimpija",
-   "awayTeam": "Aris",
-   "match": "Cedevita Olimpija vs Aris",
-   "league": "Eurocup",
-   "eventDate": "2026-12-30",
-   "eventTime": "18:30",
-   "kickoffUtc": "2026-12-30T17:30:00Z",
-   "predictionGrade": "C",
-   "qualifies": false,
-   "isTopPick": false,
-   "competitionType": "international_cup",
-   "source": "snapshots",
-   "side": "home",
-   "openOdds": 3.3,
-   "morningOdds": null,
-   "afternoonOdds": 3.75,
-   "currentOdds": 3.75,
-   "changePct": 13.6,
-   "morningToAfternoonPct": null,
-   "direction": "up",
-   "velocity": "sharp_drift",
-   "firstTs": "2026-12-30T10:42:48Z",
-   "lastTs": "2026-12-30T14:27:15Z",
-   "snapshots": 3,
-   "trajectory": [
-    {
-     "ts": "2026-12-30T10:42:48Z",
-     "price": 3.3
-    },
-    {
-     "ts": "2026-12-30T12:36:05Z",
-     "price": 3.29
-    },
-    {
-     "ts": "2026-12-30T14:27:15Z",
-     "price": 3.75
-    }
-   ],
-   "otherSide": {
-    "side": "away",
-    "openOdds": 1.35,
-    "currentOdds": 1.26,
-    "changePct": -6.7,
-    "direction": "down"
-   },
-   "cause": {
-    "category": "sharp_money",
-    "label": "Sharp Market Move",
-    "confidence": "medium",
-    "summary": "Sharp rise (+13.6%) with no confirmed injury or lineup news — consistent with sharp market repricing.",
-    "signals": [
-     "Velocity: sharp_drift"
-    ],
-    "checkedAt": "2026-12-30T14:31:28Z"
+    "checkedAt": "2026-12-30T15:13:46Z"
    }
   },
   "basketball|Ulm vs Lietkabelis": {
@@ -4448,7 +4538,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T14:31:28Z"
+    "checkedAt": "2026-12-30T15:13:46Z"
    }
   },
   "football|Aston Villa vs Liverpool": {
@@ -4496,7 +4586,7 @@
     "signals": [
      "3 notable absences for Liverpool"
     ],
-    "checkedAt": "2026-12-30T14:31:28Z"
+    "checkedAt": "2026-12-30T15:13:46Z"
    }
   },
   "volleyball|Razin Polymer vs Foolad Sirjan": {
@@ -4544,7 +4634,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T14:31:28Z"
+    "checkedAt": "2026-12-30T15:13:46Z"
    }
   },
   "football|El Daklyeh vs El Mansoura": {
@@ -4592,7 +4682,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T14:31:28Z"
+    "checkedAt": "2026-12-30T15:13:46Z"
    }
   },
   "basketball|Breogan vs CB Coruna": {
@@ -4640,7 +4730,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T14:31:28Z"
+    "checkedAt": "2026-12-30T15:13:46Z"
    }
   },
   "basketball|Podgorica vs TFT Skopje": {
@@ -4688,7 +4778,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T14:31:28Z"
+    "checkedAt": "2026-12-30T15:13:46Z"
    }
   },
   "basketball|Basket Mestre vs Urania Milano": {
@@ -4736,7 +4826,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T14:31:28Z"
+    "checkedAt": "2026-12-30T15:13:46Z"
    }
   },
   "football|Hibernian vs St. Mirren": {
@@ -4784,7 +4874,7 @@
     "signals": [
      "3 notable absences for Hibernian"
     ],
-    "checkedAt": "2026-12-30T14:31:28Z"
+    "checkedAt": "2026-12-30T15:13:46Z"
    }
   },
   "basketball|Malaga vs Obradoiro": {
@@ -4832,7 +4922,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T14:31:28Z"
+    "checkedAt": "2026-12-30T15:13:46Z"
    }
   },
   "hockey|OTT Senators vs DAL Stars": {
@@ -4880,7 +4970,61 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T14:31:28Z"
+    "checkedAt": "2026-12-30T15:13:46Z"
+   }
+  },
+  "hockey|IPK vs Kiekko-Pojat": {
+   "sport": "hockey",
+   "homeTeam": "IPK",
+   "awayTeam": "Kiekko-Pojat",
+   "match": "IPK vs Kiekko-Pojat",
+   "league": "Mestis",
+   "eventDate": "2026-12-30",
+   "eventTime": "17:30",
+   "kickoffUtc": "2026-12-30T16:30:00Z",
+   "predictionGrade": "D",
+   "qualifies": false,
+   "isTopPick": false,
+   "competitionType": "league",
+   "source": "snapshots",
+   "side": "away",
+   "openOdds": 2.35,
+   "morningOdds": null,
+   "afternoonOdds": 2.65,
+   "currentOdds": 2.65,
+   "changePct": 12.8,
+   "morningToAfternoonPct": null,
+   "direction": "up",
+   "velocity": "sharp_drift",
+   "firstTs": "2026-12-30T12:36:45Z",
+   "lastTs": "2026-12-30T15:06:25Z",
+   "snapshots": 2,
+   "trajectory": [
+    {
+     "ts": "2026-12-30T12:36:45Z",
+     "price": 2.35
+    },
+    {
+     "ts": "2026-12-30T15:06:25Z",
+     "price": 2.65
+    }
+   ],
+   "otherSide": {
+    "side": "home",
+    "openOdds": 2.25,
+    "currentOdds": 2.05,
+    "changePct": -8.9,
+    "direction": "down"
+   },
+   "cause": {
+    "category": "sharp_money",
+    "label": "Sharp Market Move",
+    "confidence": "medium",
+    "summary": "Sharp rise (+12.8%) with no confirmed injury or lineup news — consistent with sharp market repricing.",
+    "signals": [
+     "Velocity: sharp_drift"
+    ],
+    "checkedAt": "2026-12-30T15:13:46Z"
    }
   },
   "hockey|UTA Mammoth vs NJ Devils": {
@@ -4928,7 +5072,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T14:31:28Z"
+    "checkedAt": "2026-12-30T15:13:46Z"
    }
   },
   "basketball|Keflavik vs Njardvik": {
@@ -4976,7 +5120,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T14:31:28Z"
+    "checkedAt": "2026-12-30T15:13:46Z"
    }
   },
   "football|Oman Club vs Ibri Club": {
@@ -5024,7 +5168,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T14:31:28Z"
+    "checkedAt": "2026-12-30T15:13:46Z"
    }
   },
   "basketball|Kalev vs VEF Riga": {
@@ -5072,7 +5216,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T14:31:28Z"
+    "checkedAt": "2026-12-30T15:13:46Z"
    }
   },
   "volleyball|AC Oulu vs VaLePa": {
@@ -5120,7 +5264,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T14:31:28Z"
+    "checkedAt": "2026-12-30T15:13:46Z"
    }
   },
   "hockey|Lulea vs Timra IK": {
@@ -5168,7 +5312,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T14:31:28Z"
+    "checkedAt": "2026-12-30T15:13:46Z"
    }
   },
   "volleyball|Minnesota W vs Salt Lake W": {
@@ -5222,7 +5366,7 @@
     "signals": [
      "Velocity: sharp_drift"
     ],
-    "checkedAt": "2026-12-30T14:31:28Z"
+    "checkedAt": "2026-12-30T15:13:46Z"
    }
   },
   "basketball|Patrioti Levice vs BC Prievidza": {
@@ -5270,7 +5414,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T14:31:28Z"
+    "checkedAt": "2026-12-30T15:13:46Z"
    }
   },
   "hockey|Cape Breton Eagles vs Halifax Mooseheads": {
@@ -5318,7 +5462,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T14:31:28Z"
+    "checkedAt": "2026-12-30T15:13:46Z"
    }
   },
   "volleyball|Mes Rafsanjan vs Shahdab Yazd": {
@@ -5366,7 +5510,69 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T14:31:28Z"
+    "checkedAt": "2026-12-30T15:13:46Z"
+   }
+  },
+  "basketball|Lehigh W vs American University W": {
+   "sport": "basketball",
+   "homeTeam": "Lehigh W",
+   "awayTeam": "American University W",
+   "match": "Lehigh W vs American University W",
+   "league": "NCAA Women",
+   "eventDate": "2026-12-30",
+   "eventTime": "20:00",
+   "kickoffUtc": "2026-12-30T19:00:00Z",
+   "predictionGrade": "D",
+   "qualifies": true,
+   "isTopPick": false,
+   "competitionType": "league",
+   "source": "snapshots",
+   "side": "away",
+   "openOdds": 1.63,
+   "morningOdds": null,
+   "afternoonOdds": 1.63,
+   "currentOdds": 1.826,
+   "changePct": 12.0,
+   "morningToAfternoonPct": null,
+   "direction": "up",
+   "velocity": "sharp_drift",
+   "firstTs": "2026-12-30T12:36:05Z",
+   "lastTs": "2026-12-30T15:08:27Z",
+   "snapshots": 4,
+   "trajectory": [
+    {
+     "ts": "2026-12-30T12:36:05Z",
+     "price": 1.63
+    },
+    {
+     "ts": "2026-12-30T14:23:56Z",
+     "price": 1.63
+    },
+    {
+     "ts": "2026-12-30T14:27:15Z",
+     "price": 1.65
+    },
+    {
+     "ts": "2026-12-30T15:08:27Z",
+     "price": 1.826
+    }
+   ],
+   "otherSide": {
+    "side": "home",
+    "openOdds": 2.15,
+    "currentOdds": 2.01,
+    "changePct": -6.5,
+    "direction": "down"
+   },
+   "cause": {
+    "category": "sharp_money",
+    "label": "Sharp Market Move",
+    "confidence": "medium",
+    "summary": "Sharp rise (+12.0%) with no confirmed injury or lineup news — consistent with sharp market repricing.",
+    "signals": [
+     "Velocity: sharp_drift"
+    ],
+    "checkedAt": "2026-12-30T15:13:46Z"
    }
   },
   "hockey|Linkoping vs Farjestad": {
@@ -5414,7 +5620,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T14:31:28Z"
+    "checkedAt": "2026-12-30T15:13:46Z"
    }
   },
   "basketball|Busan BNK Sum vs Incheon": {
@@ -5462,7 +5668,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T14:31:28Z"
+    "checkedAt": "2026-12-30T15:13:46Z"
    }
   },
   "volleyball|Paris vs Plessis Robinson": {
@@ -5514,7 +5720,7 @@
     "signals": [
      "Velocity: sharp_drift"
     ],
-    "checkedAt": "2026-12-30T14:31:28Z"
+    "checkedAt": "2026-12-30T15:13:46Z"
    }
   },
   "basketball|Toyama Grouses vs NeoPhoenix": {
@@ -5562,59 +5768,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T14:31:28Z"
-   }
-  },
-  "basketball|Sporting CP vs Benfica": {
-   "sport": "basketball",
-   "homeTeam": "Sporting CP",
-   "awayTeam": "Benfica",
-   "match": "Sporting CP vs Benfica",
-   "league": "LPB",
-   "eventDate": "2026-12-30",
-   "eventTime": "20:30",
-   "kickoffUtc": "2026-12-30T19:30:00Z",
-   "predictionGrade": "C",
-   "qualifies": true,
-   "isTopPick": false,
-   "competitionType": "league",
-   "source": "snapshots",
-   "side": "away",
-   "openOdds": 1.65,
-   "morningOdds": null,
-   "afternoonOdds": 1.459,
-   "currentOdds": 1.459,
-   "changePct": -11.6,
-   "morningToAfternoonPct": null,
-   "direction": "down",
-   "velocity": "sharp_steam",
-   "firstTs": "2026-12-30T11:50:24Z",
-   "lastTs": "2026-12-30T12:45:12Z",
-   "snapshots": 3,
-   "trajectory": [
-    {
-     "ts": "2026-12-30T11:50:24Z",
-     "price": 1.65
-    },
-    {
-     "ts": "2026-12-30T12:36:05Z",
-     "price": 1.459
-    },
-    {
-     "ts": "2026-12-30T12:45:12Z",
-     "price": 1.459
-    }
-   ],
-   "otherSide": null,
-   "cause": {
-    "category": "sharp_money",
-    "label": "Sharp Market Move",
-    "confidence": "medium",
-    "summary": "Sharp drop (-11.6%) with no confirmed injury or lineup news — consistent with sharp market repricing.",
-    "signals": [
-     "Velocity: sharp_steam"
-    ],
-    "checkedAt": "2026-12-30T14:31:28Z"
+    "checkedAt": "2026-12-30T15:13:46Z"
    }
   },
   "basketball|Vienna vs Flyers Wels": {
@@ -5662,7 +5816,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T14:31:28Z"
+    "checkedAt": "2026-12-30T15:13:46Z"
    }
   },
   "football|Jordan U20 vs Lebanon U20": {
@@ -5710,7 +5864,59 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T14:31:28Z"
+    "checkedAt": "2026-12-30T15:13:46Z"
+   }
+  },
+  "volleyball|Zawiercie vs Rzeszow": {
+   "sport": "volleyball",
+   "homeTeam": "Zawiercie",
+   "awayTeam": "Rzeszow",
+   "match": "Zawiercie vs Rzeszow",
+   "league": "Polish Cup",
+   "eventDate": "2026-12-30",
+   "eventTime": "20:30",
+   "kickoffUtc": "2026-12-30T19:30:00Z",
+   "predictionGrade": "C",
+   "qualifies": false,
+   "isTopPick": false,
+   "competitionType": "domestic_cup",
+   "source": "snapshots",
+   "side": "away",
+   "openOdds": 5.02,
+   "morningOdds": null,
+   "afternoonOdds": 5.0,
+   "currentOdds": 4.45,
+   "changePct": -11.4,
+   "morningToAfternoonPct": null,
+   "direction": "down",
+   "velocity": "sharp_steam",
+   "firstTs": "2026-12-30T12:33:23Z",
+   "lastTs": "2026-12-30T15:06:41Z",
+   "snapshots": 3,
+   "trajectory": [
+    {
+     "ts": "2026-12-30T12:33:23Z",
+     "price": 5.02
+    },
+    {
+     "ts": "2026-12-30T14:22:30Z",
+     "price": 5.0
+    },
+    {
+     "ts": "2026-12-30T15:06:41Z",
+     "price": 4.45
+    }
+   ],
+   "otherSide": null,
+   "cause": {
+    "category": "cup_rotation",
+    "label": "Cup / Rotation Risk",
+    "confidence": "medium",
+    "summary": "Large domestic cup move (-11.4%) consistent with possible squad rotation.",
+    "signals": [
+     "Competition type: domestic cup"
+    ],
+    "checkedAt": "2026-12-30T15:13:46Z"
    }
   },
   "basketball|Cedevita Olimpija vs Aris Salonika": {
@@ -5758,7 +5964,55 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T14:31:28Z"
+    "checkedAt": "2026-12-30T15:13:46Z"
+   }
+  },
+  "tennis|Fahim A. vs Khotchenkov E.": {
+   "sport": "tennis",
+   "homeTeam": "Fahim A.",
+   "awayTeam": "Khotchenkov E.",
+   "match": "Fahim A. vs Khotchenkov E.",
+   "league": "M25 Marrakech 2 (Morocco), clay",
+   "eventDate": "2026-12-30",
+   "eventTime": "14:35",
+   "kickoffUtc": "2026-12-30T13:00:00Z",
+   "predictionGrade": "D",
+   "qualifies": false,
+   "isTopPick": false,
+   "competitionType": "league",
+   "source": "snapshots",
+   "side": "home",
+   "openOdds": 5.07,
+   "morningOdds": null,
+   "afternoonOdds": 4.5,
+   "currentOdds": 4.5,
+   "changePct": -11.2,
+   "morningToAfternoonPct": null,
+   "direction": "down",
+   "velocity": "sharp_steam",
+   "firstTs": "2026-12-30T12:31:15Z",
+   "lastTs": "2026-12-30T15:02:59Z",
+   "snapshots": 2,
+   "trajectory": [
+    {
+     "ts": "2026-12-30T12:31:15Z",
+     "price": 5.07
+    },
+    {
+     "ts": "2026-12-30T15:02:59Z",
+     "price": 4.5
+    }
+   ],
+   "otherSide": null,
+   "cause": {
+    "category": "sharp_money",
+    "label": "Sharp Market Move",
+    "confidence": "medium",
+    "summary": "Sharp drop (-11.2%) with no confirmed injury or lineup news — consistent with sharp market repricing.",
+    "signals": [
+     "Velocity: sharp_steam"
+    ],
+    "checkedAt": "2026-12-30T15:13:46Z"
    }
   },
   "basketball|Klosterneuburg vs Kapfenberg Bulls": {
@@ -5806,7 +6060,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T14:31:28Z"
+    "checkedAt": "2026-12-30T15:13:46Z"
    }
   },
   "basketball|Nagasaki Velca vs Akita Northern Happinets": {
@@ -5854,7 +6108,117 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T14:31:28Z"
+    "checkedAt": "2026-12-30T15:13:46Z"
+   }
+  },
+  "basketball|Siroki Brijeg vs Basket Zivinice": {
+   "sport": "basketball",
+   "homeTeam": "Siroki Brijeg",
+   "awayTeam": "Basket Zivinice",
+   "match": "Siroki Brijeg vs Basket Zivinice",
+   "league": "Prvenstvo BiH",
+   "eventDate": "2026-12-30",
+   "eventTime": "17:00",
+   "kickoffUtc": "2026-12-30T16:00:00Z",
+   "predictionGrade": "C",
+   "qualifies": false,
+   "isTopPick": false,
+   "competitionType": "league",
+   "source": "snapshots",
+   "side": "away",
+   "openOdds": 7.7,
+   "morningOdds": null,
+   "afternoonOdds": 6.86,
+   "currentOdds": 6.86,
+   "changePct": -10.9,
+   "morningToAfternoonPct": null,
+   "direction": "down",
+   "velocity": "sharp_steam",
+   "firstTs": "2026-12-30T12:36:05Z",
+   "lastTs": "2026-12-30T15:08:27Z",
+   "snapshots": 2,
+   "trajectory": [
+    {
+     "ts": "2026-12-30T12:36:05Z",
+     "price": 7.7
+    },
+    {
+     "ts": "2026-12-30T15:08:27Z",
+     "price": 6.86
+    }
+   ],
+   "otherSide": null,
+   "cause": {
+    "category": "sharp_money",
+    "label": "Sharp Market Move",
+    "confidence": "medium",
+    "summary": "Sharp drop (-10.9%) with no confirmed injury or lineup news — consistent with sharp market repricing.",
+    "signals": [
+     "Velocity: sharp_steam"
+    ],
+    "checkedAt": "2026-12-30T15:13:46Z"
+   }
+  },
+  "basketball|Lehigh vs American University": {
+   "sport": "basketball",
+   "homeTeam": "Lehigh",
+   "awayTeam": "American University",
+   "match": "Lehigh vs American University",
+   "league": "NCAA",
+   "eventDate": "2026-12-30",
+   "eventTime": "22:30",
+   "kickoffUtc": "2026-12-30T21:30:00Z",
+   "predictionGrade": "D",
+   "qualifies": true,
+   "isTopPick": false,
+   "competitionType": "league",
+   "source": "snapshots",
+   "side": "home",
+   "openOdds": 2.25,
+   "morningOdds": null,
+   "afternoonOdds": 2.2,
+   "currentOdds": 2.01,
+   "changePct": -10.7,
+   "morningToAfternoonPct": null,
+   "direction": "down",
+   "velocity": "sharp_steam",
+   "firstTs": "2026-12-30T12:36:05Z",
+   "lastTs": "2026-12-30T15:08:27Z",
+   "snapshots": 4,
+   "trajectory": [
+    {
+     "ts": "2026-12-30T12:36:05Z",
+     "price": 2.25
+    },
+    {
+     "ts": "2026-12-30T14:27:15Z",
+     "price": 2.2
+    },
+    {
+     "ts": "2026-12-30T14:36:05Z",
+     "price": 2.25
+    },
+    {
+     "ts": "2026-12-30T15:08:27Z",
+     "price": 2.01
+    }
+   ],
+   "otherSide": {
+    "side": "away",
+    "openOdds": 1.73,
+    "currentOdds": 1.826,
+    "changePct": 5.5,
+    "direction": "up"
+   },
+   "cause": {
+    "category": "sharp_money",
+    "label": "Sharp Market Move",
+    "confidence": "medium",
+    "summary": "Sharp drop (-10.7%) with no confirmed injury or lineup news — consistent with sharp market repricing.",
+    "signals": [
+     "Velocity: sharp_steam"
+    ],
+    "checkedAt": "2026-12-30T15:13:46Z"
    }
   },
   "volleyball|Mes Songon vs Tabiaat": {
@@ -5902,7 +6266,113 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T14:31:28Z"
+    "checkedAt": "2026-12-30T15:13:46Z"
+   }
+  },
+  "football|Rangers vs Dundee FC": {
+   "sport": "football",
+   "homeTeam": "Rangers",
+   "awayTeam": "Dundee FC",
+   "match": "Rangers vs Dundee FC",
+   "league": "Premiership",
+   "eventDate": "2026-12-30",
+   "eventTime": "20:45",
+   "kickoffUtc": "2026-12-30T19:45:00Z",
+   "predictionGrade": "C",
+   "qualifies": false,
+   "isTopPick": false,
+   "competitionType": "league",
+   "source": "snapshots",
+   "side": "away",
+   "openOdds": 18.65,
+   "morningOdds": null,
+   "afternoonOdds": 20.04,
+   "currentOdds": 20.65,
+   "changePct": 10.7,
+   "morningToAfternoonPct": null,
+   "direction": "up",
+   "velocity": "sharp_drift",
+   "firstTs": "2026-12-30T12:35:54Z",
+   "lastTs": "2026-12-30T15:07:47Z",
+   "snapshots": 3,
+   "trajectory": [
+    {
+     "ts": "2026-12-30T12:35:54Z",
+     "price": 18.65
+    },
+    {
+     "ts": "2026-12-30T14:23:57Z",
+     "price": 20.04
+    },
+    {
+     "ts": "2026-12-30T15:07:47Z",
+     "price": 20.65
+    }
+   ],
+   "otherSide": null,
+   "cause": {
+    "category": "sharp_money",
+    "label": "Sharp Market Move",
+    "confidence": "medium",
+    "summary": "Sharp rise (+10.7%) with no confirmed injury or lineup news — consistent with sharp market repricing.",
+    "signals": [
+     "Velocity: sharp_drift"
+    ],
+    "checkedAt": "2026-12-30T15:13:46Z"
+   }
+  },
+  "football|Sampaio Correa (Bra) vs Maranhao (Bra)": {
+   "sport": "football",
+   "homeTeam": "Sampaio Correa (Bra)",
+   "awayTeam": "Maranhao (Bra)",
+   "match": "Sampaio Correa (Bra) vs Maranhao (Bra)",
+   "league": "Club Friendly",
+   "eventDate": "2026-12-30",
+   "eventTime": "20:00",
+   "kickoffUtc": "2026-12-30T19:00:00Z",
+   "predictionGrade": "C",
+   "qualifies": false,
+   "isTopPick": false,
+   "competitionType": "friendly",
+   "source": "snapshots",
+   "side": "home",
+   "openOdds": 2.72,
+   "morningOdds": null,
+   "afternoonOdds": 3.01,
+   "currentOdds": 3.01,
+   "changePct": 10.7,
+   "morningToAfternoonPct": null,
+   "direction": "up",
+   "velocity": "sharp_drift",
+   "firstTs": "2026-12-30T12:35:54Z",
+   "lastTs": "2026-12-30T15:07:47Z",
+   "snapshots": 2,
+   "trajectory": [
+    {
+     "ts": "2026-12-30T12:35:54Z",
+     "price": 2.72
+    },
+    {
+     "ts": "2026-12-30T15:07:47Z",
+     "price": 3.01
+    }
+   ],
+   "otherSide": {
+    "side": "away",
+    "openOdds": 2.59,
+    "currentOdds": 2.37,
+    "changePct": -8.5,
+    "direction": "down"
+   },
+   "cause": {
+    "category": "cup_rotation",
+    "label": "Cup / Rotation Risk",
+    "confidence": "medium",
+    "summary": "Large friendly move (+10.7%) consistent with possible squad rotation.",
+    "signals": [
+     "Competition type: friendly"
+    ],
+    "checkedAt": "2026-12-30T15:13:46Z"
    }
   },
   "hockey|Karpat Oulu vs Tappara": {
@@ -5950,7 +6420,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T14:31:28Z"
+    "checkedAt": "2026-12-30T15:13:46Z"
    }
   },
   "hockey|Kitzbuhel vs Unterland Cavaliers": {
@@ -5998,7 +6468,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T14:31:28Z"
+    "checkedAt": "2026-12-30T15:13:46Z"
    }
   },
   "basketball|Rigas Zelli vs Burgos": {
@@ -6046,7 +6516,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T14:31:28Z"
+    "checkedAt": "2026-12-30T15:13:46Z"
    }
   },
   "football|Al-Saqer vs Hajer": {
@@ -6094,63 +6564,111 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T14:31:28Z"
+    "checkedAt": "2026-12-30T15:13:46Z"
    }
   },
-  "football|Newcastle vs Nottingham": {
-   "sport": "football",
-   "homeTeam": "Newcastle",
-   "awayTeam": "Nottingham",
-   "match": "Newcastle vs Nottingham",
-   "league": "Premier League",
+  "hockey|Germany U20 vs Slovakia U20": {
+   "sport": "hockey",
+   "homeTeam": "Germany U20",
+   "awayTeam": "Slovakia U20",
+   "match": "Germany U20 vs Slovakia U20",
+   "league": "WCH U20",
    "eventDate": "2026-12-30",
-   "eventTime": "20:30",
-   "kickoffUtc": "2026-12-30T19:30:00Z",
-   "predictionGrade": "C",
-   "qualifies": true,
+   "eventTime": "23:30",
+   "kickoffUtc": "2026-12-30T22:30:00Z",
+   "predictionGrade": "D",
+   "qualifies": false,
    "isTopPick": false,
    "competitionType": "league",
    "source": "snapshots",
-   "side": "away",
-   "openOdds": 3.55,
+   "side": "home",
+   "openOdds": 4.3,
    "morningOdds": null,
-   "afternoonOdds": 3.92,
-   "currentOdds": 3.92,
-   "changePct": 10.4,
+   "afternoonOdds": 4.19,
+   "currentOdds": 3.85,
+   "changePct": -10.5,
    "morningToAfternoonPct": null,
-   "direction": "up",
-   "velocity": "sharp_drift",
-   "firstTs": "2026-12-30T10:42:48Z",
-   "lastTs": "2026-12-30T14:23:57Z",
-   "snapshots": 4,
+   "direction": "down",
+   "velocity": "sharp_steam",
+   "firstTs": "2026-12-30T12:36:45Z",
+   "lastTs": "2026-12-30T15:06:25Z",
+   "snapshots": 3,
    "trajectory": [
     {
-     "ts": "2026-12-30T10:42:48Z",
-     "price": 3.55
+     "ts": "2026-12-30T12:36:45Z",
+     "price": 4.3
     },
     {
-     "ts": "2026-12-30T12:35:54Z",
-     "price": 3.82
+     "ts": "2026-12-30T14:24:12Z",
+     "price": 4.19
     },
     {
-     "ts": "2026-12-30T12:45:12Z",
-     "price": 3.82
-    },
-    {
-     "ts": "2026-12-30T14:23:57Z",
-     "price": 3.92
+     "ts": "2026-12-30T15:06:25Z",
+     "price": 3.85
     }
    ],
    "otherSide": null,
    "cause": {
-    "category": "lineup_injury",
-    "label": "Lineup / Injury News",
-    "confidence": "high",
-    "summary": "Nottingham missing C. Wood (kontuzja), N. Savona (kontuzja), D. Muñoz (wątpliwy) — price drifted against Nottingham.",
+    "category": "sharp_money",
+    "label": "Sharp Market Move",
+    "confidence": "medium",
+    "summary": "Sharp drop (-10.5%) with no confirmed injury or lineup news — consistent with sharp market repricing.",
     "signals": [
-     "3 notable absences for Nottingham"
+     "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T14:31:28Z"
+    "checkedAt": "2026-12-30T15:13:46Z"
+   }
+  },
+  "basketball|MBK Handlova vs Iskra Svit": {
+   "sport": "basketball",
+   "homeTeam": "MBK Handlova",
+   "awayTeam": "Iskra Svit",
+   "match": "MBK Handlova vs Iskra Svit",
+   "league": "Extraliga",
+   "eventDate": "2026-12-30",
+   "eventTime": "19:00",
+   "kickoffUtc": "2026-12-30T18:00:00Z",
+   "predictionGrade": "C",
+   "qualifies": false,
+   "isTopPick": false,
+   "competitionType": "league",
+   "source": "snapshots",
+   "side": "away",
+   "openOdds": 7.63,
+   "morningOdds": null,
+   "afternoonOdds": 8.91,
+   "currentOdds": 8.43,
+   "changePct": 10.5,
+   "morningToAfternoonPct": null,
+   "direction": "up",
+   "velocity": "sharp_drift",
+   "firstTs": "2026-12-30T12:36:05Z",
+   "lastTs": "2026-12-30T15:08:27Z",
+   "snapshots": 3,
+   "trajectory": [
+    {
+     "ts": "2026-12-30T12:36:05Z",
+     "price": 7.63
+    },
+    {
+     "ts": "2026-12-30T14:27:15Z",
+     "price": 8.91
+    },
+    {
+     "ts": "2026-12-30T15:08:27Z",
+     "price": 8.43
+    }
+   ],
+   "otherSide": null,
+   "cause": {
+    "category": "sharp_money",
+    "label": "Sharp Market Move",
+    "confidence": "medium",
+    "summary": "Sharp rise (+10.5%) with no confirmed injury or lineup news — consistent with sharp market repricing.",
+    "signals": [
+     "Velocity: sharp_drift"
+    ],
+    "checkedAt": "2026-12-30T15:13:46Z"
    }
   },
   "basketball|Shanxi Loongs vs Beijing Royal Fighters": {
@@ -6198,7 +6716,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T14:31:28Z"
+    "checkedAt": "2026-12-30T15:13:46Z"
    }
   },
   "basketball|Opava vs Olomoucko": {
@@ -6246,215 +6764,233 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T14:31:28Z"
+    "checkedAt": "2026-12-30T15:13:46Z"
    }
   },
-  "basketball|Holy Cross vs Army": {
-   "sport": "basketball",
-   "homeTeam": "Holy Cross",
-   "awayTeam": "Army",
-   "match": "Holy Cross vs Army",
-   "league": "NCAA",
+  "volleyball|OK Maribor (Slo) vs Fino Kaposvar SE (Hun)": {
+   "sport": "volleyball",
+   "homeTeam": "OK Maribor (Slo)",
+   "awayTeam": "Fino Kaposvar SE (Hun)",
+   "match": "OK Maribor (Slo) vs Fino Kaposvar SE (Hun)",
+   "league": "MEVZA",
    "eventDate": "2026-12-30",
-   "eventTime": "20:00",
-   "kickoffUtc": "2026-12-30T19:00:00Z",
+   "eventTime": "19:00",
+   "kickoffUtc": "2026-12-30T18:00:00Z",
+   "predictionGrade": "C",
+   "qualifies": false,
+   "isTopPick": false,
+   "competitionType": "league",
+   "source": "snapshots",
+   "side": "home",
+   "openOdds": 3.88,
+   "morningOdds": null,
+   "afternoonOdds": 3.84,
+   "currentOdds": 3.5,
+   "changePct": -9.8,
+   "morningToAfternoonPct": null,
+   "direction": "down",
+   "velocity": "steady_drop",
+   "firstTs": "2026-12-30T12:33:23Z",
+   "lastTs": "2026-12-30T15:06:41Z",
+   "snapshots": 3,
+   "trajectory": [
+    {
+     "ts": "2026-12-30T12:33:23Z",
+     "price": 3.88
+    },
+    {
+     "ts": "2026-12-30T14:22:30Z",
+     "price": 3.84
+    },
+    {
+     "ts": "2026-12-30T15:06:41Z",
+     "price": 3.5
+    }
+   ],
+   "otherSide": null,
+   "cause": {
+    "category": "market_unknown",
+    "label": "Unconfirmed Market Move",
+    "confidence": "low",
+    "summary": "Line moved -9.8% with no verified public catalyst yet.",
+    "signals": [
+     "Monitoring pre-match lineups and news"
+    ],
+    "checkedAt": "2026-12-30T15:13:46Z"
+   }
+  },
+  "basketball|Sporting CP vs Benfica": {
+   "sport": "basketball",
+   "homeTeam": "Sporting CP",
+   "awayTeam": "Benfica",
+   "match": "Sporting CP vs Benfica",
+   "league": "LPB",
+   "eventDate": "2026-12-30",
+   "eventTime": "20:30",
+   "kickoffUtc": "2026-12-30T19:30:00Z",
+   "predictionGrade": "C",
+   "qualifies": true,
+   "isTopPick": false,
+   "competitionType": "league",
+   "source": "snapshots",
+   "side": "away",
+   "openOdds": 1.65,
+   "morningOdds": null,
+   "afternoonOdds": 1.488,
+   "currentOdds": 1.488,
+   "changePct": -9.8,
+   "morningToAfternoonPct": null,
+   "direction": "down",
+   "velocity": "steady_drop",
+   "firstTs": "2026-12-30T11:50:24Z",
+   "lastTs": "2026-12-30T15:08:27Z",
+   "snapshots": 4,
+   "trajectory": [
+    {
+     "ts": "2026-12-30T11:50:24Z",
+     "price": 1.65
+    },
+    {
+     "ts": "2026-12-30T12:36:05Z",
+     "price": 1.459
+    },
+    {
+     "ts": "2026-12-30T12:45:12Z",
+     "price": 1.459
+    },
+    {
+     "ts": "2026-12-30T15:08:27Z",
+     "price": 1.488
+    }
+   ],
+   "otherSide": null,
+   "cause": {
+    "category": "market_unknown",
+    "label": "Unconfirmed Market Move",
+    "confidence": "low",
+    "summary": "Line moved -9.8% with no verified public catalyst yet.",
+    "signals": [
+     "Monitoring pre-match lineups and news"
+    ],
+    "checkedAt": "2026-12-30T15:13:46Z"
+   }
+  },
+  "volleyball|Tours vs Poitiers": {
+   "sport": "volleyball",
+   "homeTeam": "Tours",
+   "awayTeam": "Poitiers",
+   "match": "Tours vs Poitiers",
+   "league": "Ligue A",
+   "eventDate": "2026-12-30",
+   "eventTime": "18:00",
+   "kickoffUtc": "2026-12-30T17:00:00Z",
+   "predictionGrade": "C",
+   "qualifies": true,
+   "isTopPick": false,
+   "competitionType": "league",
+   "source": "snapshots",
+   "side": "away",
+   "openOdds": 2.75,
+   "morningOdds": null,
+   "afternoonOdds": 3.02,
+   "currentOdds": 3.02,
+   "changePct": 9.8,
+   "morningToAfternoonPct": null,
+   "direction": "up",
+   "velocity": "steady_rise",
+   "firstTs": "2026-12-30T10:42:48Z",
+   "lastTs": "2026-12-30T13:08:38Z",
+   "snapshots": 4,
+   "trajectory": [
+    {
+     "ts": "2026-12-30T10:42:48Z",
+     "price": 2.75
+    },
+    {
+     "ts": "2026-12-30T12:33:23Z",
+     "price": 3.02
+    },
+    {
+     "ts": "2026-12-30T12:45:12Z",
+     "price": 3.02
+    },
+    {
+     "ts": "2026-12-30T13:08:38Z",
+     "price": 3.02
+    }
+   ],
+   "otherSide": null,
+   "cause": {
+    "category": "market_unknown",
+    "label": "Unconfirmed Market Move",
+    "confidence": "low",
+    "summary": "Line moved +9.8% with no verified public catalyst yet.",
+    "signals": [
+     "Monitoring pre-match lineups and news"
+    ],
+    "checkedAt": "2026-12-30T15:13:46Z"
+   }
+  },
+  "volleyball|Foinikas Syroy vs Panionios": {
+   "sport": "volleyball",
+   "homeTeam": "Foinikas Syroy",
+   "awayTeam": "Panionios",
+   "match": "Foinikas Syroy vs Panionios",
+   "league": "Volley League",
+   "eventDate": "2026-12-30",
+   "eventTime": "18:30",
+   "kickoffUtc": "2026-12-30T17:30:00Z",
    "predictionGrade": "C",
    "qualifies": true,
    "isTopPick": false,
    "competitionType": "league",
    "source": "snapshots",
    "side": "home",
-   "openOdds": 2.45,
+   "openOdds": 2.69,
    "morningOdds": null,
-   "afternoonOdds": 2.2,
-   "currentOdds": 2.2,
-   "changePct": -10.2,
+   "afternoonOdds": 2.69,
+   "currentOdds": 2.43,
+   "changePct": -9.7,
    "morningToAfternoonPct": null,
    "direction": "down",
-   "velocity": "sharp_steam",
-   "firstTs": "2026-12-30T12:36:05Z",
-   "lastTs": "2026-12-30T14:27:15Z",
-   "snapshots": 3,
+   "velocity": "steady_drop",
+   "firstTs": "2026-12-30T12:33:23Z",
+   "lastTs": "2026-12-30T15:06:41Z",
+   "snapshots": 4,
    "trajectory": [
     {
-     "ts": "2026-12-30T12:36:05Z",
-     "price": 2.45
+     "ts": "2026-12-30T12:33:23Z",
+     "price": 2.69
     },
     {
      "ts": "2026-12-30T12:45:12Z",
-     "price": 2.45
+     "price": 2.69
     },
     {
-     "ts": "2026-12-30T14:27:15Z",
-     "price": 2.2
+     "ts": "2026-12-30T13:08:38Z",
+     "price": 2.69
+    },
+    {
+     "ts": "2026-12-30T15:06:41Z",
+     "price": 2.43
     }
    ],
    "otherSide": {
     "side": "away",
-    "openOdds": 1.65,
-    "currentOdds": 1.8,
-    "changePct": 9.1,
-    "direction": "up"
-   },
-   "cause": {
-    "category": "sharp_money",
-    "label": "Sharp Market Move",
-    "confidence": "medium",
-    "summary": "Sharp drop (-10.2%) with no confirmed injury or lineup news — consistent with sharp market repricing.",
-    "signals": [
-     "Velocity: sharp_steam"
-    ],
-    "checkedAt": "2026-12-30T14:31:28Z"
-   }
-  },
-  "basketball|Wofford vs Tennessee Tech": {
-   "sport": "basketball",
-   "homeTeam": "Wofford",
-   "awayTeam": "Tennessee Tech",
-   "match": "Wofford vs Tennessee Tech",
-   "league": "NCAA",
-   "eventDate": "2026-12-30",
-   "eventTime": "00:00",
-   "kickoffUtc": "2026-12-30T23:00:00Z",
-   "predictionGrade": "C",
-   "qualifies": false,
-   "isTopPick": false,
-   "competitionType": "league",
-   "source": "snapshots",
-   "side": "home",
-   "openOdds": 5.07,
-   "morningOdds": null,
-   "afternoonOdds": 5.56,
-   "currentOdds": 5.56,
-   "changePct": 9.7,
-   "morningToAfternoonPct": null,
-   "direction": "up",
-   "velocity": "steady_rise",
-   "firstTs": "2026-12-30T12:36:05Z",
-   "lastTs": "2026-12-30T14:27:15Z",
-   "snapshots": 2,
-   "trajectory": [
-    {
-     "ts": "2026-12-30T12:36:05Z",
-     "price": 5.07
-    },
-    {
-     "ts": "2026-12-30T14:27:15Z",
-     "price": 5.56
-    }
-   ],
-   "otherSide": null,
-   "cause": {
-    "category": "market_unknown",
-    "label": "Unconfirmed Market Move",
-    "confidence": "low",
-    "summary": "Line moved +9.7% with no verified public catalyst yet.",
-    "signals": [
-     "Monitoring pre-match lineups and news"
-    ],
-    "checkedAt": "2026-12-30T14:31:28Z"
-   }
-  },
-  "basketball|Army W vs Holy Cross W": {
-   "sport": "basketball",
-   "homeTeam": "Army W",
-   "awayTeam": "Holy Cross W",
-   "match": "Army W vs Holy Cross W",
-   "league": "NCAA Women",
-   "eventDate": "2026-12-30",
-   "eventTime": "00:00",
-   "kickoffUtc": "2026-12-30T23:00:00Z",
-   "predictionGrade": "D",
-   "qualifies": true,
-   "isTopPick": false,
-   "competitionType": "league",
-   "source": "snapshots",
-   "side": "away",
-   "openOdds": 2.32,
-   "morningOdds": null,
-   "afternoonOdds": 2.1,
-   "currentOdds": 2.1,
-   "changePct": -9.5,
-   "morningToAfternoonPct": null,
-   "direction": "down",
-   "velocity": "steady_drop",
-   "firstTs": "2026-12-30T12:36:05Z",
-   "lastTs": "2026-12-30T14:27:15Z",
-   "snapshots": 2,
-   "trajectory": [
-    {
-     "ts": "2026-12-30T12:36:05Z",
-     "price": 2.32
-    },
-    {
-     "ts": "2026-12-30T14:27:15Z",
-     "price": 2.1
-    }
-   ],
-   "otherSide": {
-    "side": "home",
-    "openOdds": 1.54,
-    "currentOdds": 1.67,
-    "changePct": 8.4,
+    "openOdds": 1.481,
+    "currentOdds": 1.575,
+    "changePct": 6.3,
     "direction": "up"
    },
    "cause": {
     "category": "market_unknown",
     "label": "Unconfirmed Market Move",
     "confidence": "low",
-    "summary": "Line moved -9.5% with no verified public catalyst yet.",
+    "summary": "Line moved -9.7% with no verified public catalyst yet.",
     "signals": [
      "Monitoring pre-match lineups and news"
     ],
-    "checkedAt": "2026-12-30T14:31:28Z"
-   }
-  },
-  "american_football|Auburn vs Louisville": {
-   "sport": "american_football",
-   "homeTeam": "Auburn",
-   "awayTeam": "Louisville",
-   "match": "Auburn vs Louisville",
-   "league": "NCAA - Bowl",
-   "eventDate": "2026-12-30",
-   "eventTime": "17:30",
-   "kickoffUtc": "2026-12-30T16:30:00Z",
-   "predictionGrade": "D",
-   "qualifies": false,
-   "isTopPick": false,
-   "competitionType": "league",
-   "source": "snapshots",
-   "side": "away",
-   "openOdds": 4.75,
-   "morningOdds": null,
-   "afternoonOdds": 5.2,
-   "currentOdds": 5.2,
-   "changePct": 9.5,
-   "morningToAfternoonPct": null,
-   "direction": "up",
-   "velocity": "steady_rise",
-   "firstTs": "2026-12-30T12:31:28Z",
-   "lastTs": "2026-12-30T14:19:03Z",
-   "snapshots": 2,
-   "trajectory": [
-    {
-     "ts": "2026-12-30T12:31:28Z",
-     "price": 4.75
-    },
-    {
-     "ts": "2026-12-30T14:19:03Z",
-     "price": 5.2
-    }
-   ],
-   "otherSide": null,
-   "cause": {
-    "category": "market_unknown",
-    "label": "Unconfirmed Market Move",
-    "confidence": "low",
-    "summary": "Line moved +9.5% with no verified public catalyst yet.",
-    "signals": [
-     "Monitoring pre-match lineups and news"
-    ],
-    "checkedAt": "2026-12-30T14:31:28Z"
+    "checkedAt": "2026-12-30T15:13:46Z"
    }
   },
   "football|Chemal vs Armee": {
@@ -6510,99 +7046,273 @@
     "signals": [
      "Monitoring pre-match lineups and news"
     ],
-    "checkedAt": "2026-12-30T14:31:28Z"
+    "checkedAt": "2026-12-30T15:13:46Z"
    }
   },
-  "basketball|Breogan vs Leyma Coruna": {
-   "sport": "basketball",
-   "homeTeam": "Breogan",
-   "awayTeam": "Leyma Coruna",
-   "match": "Breogan vs Leyma Coruna",
-   "league": "ACB",
+  "tennis|Alcaraz C. vs Zverev A.": {
+   "sport": "tennis",
+   "homeTeam": "Alcaraz C.",
+   "awayTeam": "Zverev A.",
+   "match": "Alcaraz C. vs Zverev A.",
+   "league": "Six Kings Slam (Saudi Arabia), hard (indoor)",
    "eventDate": "2026-12-30",
-   "eventTime": "18:00",
-   "kickoffUtc": "2026-12-30T17:00:00Z",
+   "eventTime": "17:30",
+   "kickoffUtc": "2026-12-30T16:30:00Z",
    "predictionGrade": "C",
+   "qualifies": false,
+   "isTopPick": false,
+   "competitionType": "friendly",
+   "source": "snapshots",
+   "side": "away",
+   "openOdds": 2.85,
+   "morningOdds": null,
+   "afternoonOdds": 3.09,
+   "currentOdds": 3.11,
+   "changePct": 9.1,
+   "morningToAfternoonPct": null,
+   "direction": "up",
+   "velocity": "steady_rise",
+   "firstTs": "2026-12-30T10:42:48Z",
+   "lastTs": "2026-12-30T15:02:59Z",
+   "snapshots": 5,
+   "trajectory": [
+    {
+     "ts": "2026-12-30T10:42:48Z",
+     "price": 2.85
+    },
+    {
+     "ts": "2026-12-30T12:31:15Z",
+     "price": 3.1
+    },
+    {
+     "ts": "2026-12-30T12:45:12Z",
+     "price": 3.1
+    },
+    {
+     "ts": "2026-12-30T14:18:52Z",
+     "price": 3.09
+    },
+    {
+     "ts": "2026-12-30T15:02:59Z",
+     "price": 3.11
+    }
+   ],
+   "otherSide": null,
+   "cause": {
+    "category": "market_unknown",
+    "label": "Unconfirmed Market Move",
+    "confidence": "low",
+    "summary": "Line moved +9.1% with no verified public catalyst yet.",
+    "signals": [
+     "Monitoring pre-match lineups and news"
+    ],
+    "checkedAt": "2026-12-30T15:13:46Z"
+   }
+  },
+  "american_football|Auburn vs Louisville": {
+   "sport": "american_football",
+   "homeTeam": "Auburn",
+   "awayTeam": "Louisville",
+   "match": "Auburn vs Louisville",
+   "league": "NCAA - Bowl",
+   "eventDate": "2026-12-30",
+   "eventTime": "17:30",
+   "kickoffUtc": "2026-12-30T16:30:00Z",
+   "predictionGrade": "D",
    "qualifies": false,
    "isTopPick": false,
    "competitionType": "league",
    "source": "snapshots",
    "side": "away",
-   "openOdds": 3.25,
+   "openOdds": 4.75,
    "morningOdds": null,
-   "afternoonOdds": 3.54,
-   "currentOdds": 3.54,
-   "changePct": 8.9,
+   "afternoonOdds": 5.2,
+   "currentOdds": 5.18,
+   "changePct": 9.1,
    "morningToAfternoonPct": null,
    "direction": "up",
    "velocity": "steady_rise",
-   "firstTs": "2026-12-30T10:42:48Z",
-   "lastTs": "2026-12-30T14:27:15Z",
+   "firstTs": "2026-12-30T12:31:28Z",
+   "lastTs": "2026-12-30T15:03:45Z",
    "snapshots": 3,
    "trajectory": [
     {
-     "ts": "2026-12-30T10:42:48Z",
-     "price": 3.25
+     "ts": "2026-12-30T12:31:28Z",
+     "price": 4.75
     },
     {
-     "ts": "2026-12-30T12:36:05Z",
-     "price": 3.52
+     "ts": "2026-12-30T14:19:03Z",
+     "price": 5.2
     },
     {
-     "ts": "2026-12-30T14:27:15Z",
-     "price": 3.54
+     "ts": "2026-12-30T15:03:45Z",
+     "price": 5.18
     }
    ],
    "otherSide": null,
    "cause": {
-    "category": "lineup_injury",
-    "label": "Lineup / Injury News",
-    "confidence": "high",
-    "summary": "Leyma Coruna missing Tomas Dimsa (8-10 weeks of absence) — price drifted against Leyma Coruna.",
+    "category": "market_unknown",
+    "label": "Unconfirmed Market Move",
+    "confidence": "low",
+    "summary": "Line moved +9.1% with no verified public catalyst yet.",
     "signals": [
-     "1 notable absence for Leyma Coruna"
+     "Monitoring pre-match lineups and news"
     ],
-    "checkedAt": "2026-12-30T14:31:28Z"
+    "checkedAt": "2026-12-30T15:13:46Z"
    }
   },
-  "basketball|Hottur vs Sindri": {
-   "sport": "basketball",
-   "homeTeam": "Hottur",
-   "awayTeam": "Sindri",
-   "match": "Hottur vs Sindri",
-   "league": "Premier League",
+  "volleyball|Selmy Brno W vs VK Liberec W": {
+   "sport": "volleyball",
+   "homeTeam": "Selmy Brno W",
+   "awayTeam": "VK Liberec W",
+   "match": "Selmy Brno W vs VK Liberec W",
+   "league": "Extraliga Women",
    "eventDate": "2026-12-30",
-   "eventTime": "20:30",
-   "kickoffUtc": "2026-12-30T19:30:00Z",
+   "eventTime": "19:00",
+   "kickoffUtc": "2026-12-30T18:00:00Z",
+   "predictionGrade": "C",
+   "qualifies": true,
+   "isTopPick": false,
+   "competitionType": "league",
+   "source": "snapshots",
+   "side": "away",
+   "openOdds": 2.01,
+   "morningOdds": null,
+   "afternoonOdds": 2.19,
+   "currentOdds": 2.19,
+   "changePct": 9.0,
+   "morningToAfternoonPct": null,
+   "direction": "up",
+   "velocity": "steady_rise",
+   "firstTs": "2026-12-30T12:33:23Z",
+   "lastTs": "2026-12-30T15:06:41Z",
+   "snapshots": 3,
+   "trajectory": [
+    {
+     "ts": "2026-12-30T12:33:23Z",
+     "price": 2.01
+    },
+    {
+     "ts": "2026-12-30T12:45:12Z",
+     "price": 2.01
+    },
+    {
+     "ts": "2026-12-30T15:06:41Z",
+     "price": 2.19
+    }
+   ],
+   "otherSide": {
+    "side": "home",
+    "openOdds": 1.746,
+    "currentOdds": 1.633,
+    "changePct": -6.5,
+    "direction": "down"
+   },
+   "cause": {
+    "category": "market_unknown",
+    "label": "Unconfirmed Market Move",
+    "confidence": "low",
+    "summary": "Line moved +9.0% with no verified public catalyst yet.",
+    "signals": [
+     "Monitoring pre-match lineups and news"
+    ],
+    "checkedAt": "2026-12-30T15:13:46Z"
+   }
+  },
+  "basketball|Army W vs Holy Cross W": {
+   "sport": "basketball",
+   "homeTeam": "Army W",
+   "awayTeam": "Holy Cross W",
+   "match": "Army W vs Holy Cross W",
+   "league": "NCAA Women",
+   "eventDate": "2026-12-30",
+   "eventTime": "00:00",
+   "kickoffUtc": "2026-12-30T23:00:00Z",
+   "predictionGrade": "D",
+   "qualifies": true,
+   "isTopPick": false,
+   "competitionType": "league",
+   "source": "snapshots",
+   "side": "home",
+   "openOdds": 1.54,
+   "morningOdds": null,
+   "afternoonOdds": 1.67,
+   "currentOdds": 1.676,
+   "changePct": 8.8,
+   "morningToAfternoonPct": null,
+   "direction": "up",
+   "velocity": "steady_rise",
+   "firstTs": "2026-12-30T12:36:05Z",
+   "lastTs": "2026-12-30T15:08:27Z",
+   "snapshots": 3,
+   "trajectory": [
+    {
+     "ts": "2026-12-30T12:36:05Z",
+     "price": 1.54
+    },
+    {
+     "ts": "2026-12-30T14:27:15Z",
+     "price": 1.67
+    },
+    {
+     "ts": "2026-12-30T15:08:27Z",
+     "price": 1.676
+    }
+   ],
+   "otherSide": null,
+   "cause": {
+    "category": "market_unknown",
+    "label": "Unconfirmed Market Move",
+    "confidence": "low",
+    "summary": "Line moved +8.8% with no verified public catalyst yet.",
+    "signals": [
+     "Monitoring pre-match lineups and news"
+    ],
+    "checkedAt": "2026-12-30T15:13:46Z"
+   }
+  },
+  "basketball|Holy Cross vs Army": {
+   "sport": "basketball",
+   "homeTeam": "Holy Cross",
+   "awayTeam": "Army",
+   "match": "Holy Cross vs Army",
+   "league": "NCAA",
+   "eventDate": "2026-12-30",
+   "eventTime": "20:00",
+   "kickoffUtc": "2026-12-30T19:00:00Z",
    "predictionGrade": "C",
    "qualifies": true,
    "isTopPick": false,
    "competitionType": "league",
    "source": "snapshots",
    "side": "home",
-   "openOdds": 1.48,
+   "openOdds": 2.45,
    "morningOdds": null,
-   "afternoonOdds": 1.353,
-   "currentOdds": 1.353,
+   "afternoonOdds": 2.2,
+   "currentOdds": 2.24,
    "changePct": -8.6,
    "morningToAfternoonPct": null,
    "direction": "down",
    "velocity": "steady_drop",
-   "firstTs": "2026-12-30T10:42:48Z",
-   "lastTs": "2026-12-30T12:45:12Z",
-   "snapshots": 3,
+   "firstTs": "2026-12-30T12:36:05Z",
+   "lastTs": "2026-12-30T15:08:27Z",
+   "snapshots": 4,
    "trajectory": [
     {
-     "ts": "2026-12-30T10:42:48Z",
-     "price": 1.48
-    },
-    {
      "ts": "2026-12-30T12:36:05Z",
-     "price": 1.353
+     "price": 2.45
     },
     {
      "ts": "2026-12-30T12:45:12Z",
-     "price": 1.353
+     "price": 2.45
+    },
+    {
+     "ts": "2026-12-30T14:27:15Z",
+     "price": 2.2
+    },
+    {
+     "ts": "2026-12-30T15:08:27Z",
+     "price": 2.24
     }
    ],
    "otherSide": null,
@@ -6614,7 +7324,7 @@
     "signals": [
      "Monitoring pre-match lineups and news"
     ],
-    "checkedAt": "2026-12-30T14:31:28Z"
+    "checkedAt": "2026-12-30T15:13:46Z"
    }
   },
   "handball|Onnereds W vs Vasteras W": {
@@ -6672,14 +7382,14 @@
     "signals": [
      "Monitoring pre-match lineups and news"
     ],
-    "checkedAt": "2026-12-30T14:31:28Z"
+    "checkedAt": "2026-12-30T15:13:46Z"
    }
   },
-  "football|Newroz vs Erbil": {
+  "football|Al Quwa Al Jawiya vs Al Golan": {
    "sport": "football",
-   "homeTeam": "Newroz",
-   "awayTeam": "Erbil",
-   "match": "Newroz vs Erbil",
+   "homeTeam": "Al Quwa Al Jawiya",
+   "awayTeam": "Al Golan",
+   "match": "Al Quwa Al Jawiya vs Al Golan",
    "league": "Stars League",
    "eventDate": "2026-12-30",
    "eventTime": "17:00",
@@ -6690,36 +7400,36 @@
    "competitionType": "league",
    "source": "snapshots",
    "side": "away",
-   "openOdds": 2.7,
+   "openOdds": 3.55,
    "morningOdds": null,
-   "afternoonOdds": 2.93,
-   "currentOdds": 2.93,
+   "afternoonOdds": 3.75,
+   "currentOdds": 3.85,
    "changePct": 8.5,
    "morningToAfternoonPct": null,
    "direction": "up",
    "velocity": "steady_rise",
-   "firstTs": "2026-12-30T10:42:48Z",
-   "lastTs": "2026-12-30T14:23:57Z",
+   "firstTs": "2026-12-30T12:35:54Z",
+   "lastTs": "2026-12-30T15:07:47Z",
    "snapshots": 3,
    "trajectory": [
     {
-     "ts": "2026-12-30T10:42:48Z",
-     "price": 2.7
-    },
-    {
      "ts": "2026-12-30T12:35:54Z",
-     "price": 2.81
+     "price": 3.55
     },
     {
      "ts": "2026-12-30T14:23:57Z",
-     "price": 2.93
+     "price": 3.75
+    },
+    {
+     "ts": "2026-12-30T15:07:47Z",
+     "price": 3.85
     }
    ],
    "otherSide": {
     "side": "home",
-    "openOdds": 2.5,
-    "currentOdds": 2.31,
-    "changePct": -7.6,
+    "openOdds": 1.85,
+    "currentOdds": 1.75,
+    "changePct": -5.4,
     "direction": "down"
    },
    "cause": {
@@ -6730,63 +7440,7 @@
     "signals": [
      "Monitoring pre-match lineups and news"
     ],
-    "checkedAt": "2026-12-30T14:31:28Z"
-   }
-  },
-  "tennis|Alcaraz C. vs Zverev A.": {
-   "sport": "tennis",
-   "homeTeam": "Alcaraz C.",
-   "awayTeam": "Zverev A.",
-   "match": "Alcaraz C. vs Zverev A.",
-   "league": "Six Kings Slam (Saudi Arabia), hard (indoor)",
-   "eventDate": "2026-12-30",
-   "eventTime": "17:30",
-   "kickoffUtc": "2026-12-30T16:30:00Z",
-   "predictionGrade": "C",
-   "qualifies": false,
-   "isTopPick": false,
-   "competitionType": "friendly",
-   "source": "snapshots",
-   "side": "away",
-   "openOdds": 2.85,
-   "morningOdds": null,
-   "afternoonOdds": 3.09,
-   "currentOdds": 3.09,
-   "changePct": 8.4,
-   "morningToAfternoonPct": null,
-   "direction": "up",
-   "velocity": "steady_rise",
-   "firstTs": "2026-12-30T10:42:48Z",
-   "lastTs": "2026-12-30T14:18:52Z",
-   "snapshots": 4,
-   "trajectory": [
-    {
-     "ts": "2026-12-30T10:42:48Z",
-     "price": 2.85
-    },
-    {
-     "ts": "2026-12-30T12:31:15Z",
-     "price": 3.1
-    },
-    {
-     "ts": "2026-12-30T12:45:12Z",
-     "price": 3.1
-    },
-    {
-     "ts": "2026-12-30T14:18:52Z",
-     "price": 3.09
-    }
-   ],
-   "otherSide": null,
-   "cause": {
-    "category": "market_unknown",
-    "label": "Unconfirmed Market Move",
-    "confidence": "low",
-    "summary": "Line moved +8.4% with no verified public catalyst yet.",
-    "signals": [
-     "Monitoring pre-match lineups and news"
-    ],
-    "checkedAt": "2026-12-30T14:31:28Z"
+    "checkedAt": "2026-12-30T15:13:46Z"
    }
   },
   "hockey|HK Olimpija vs Fehervar AV19": {
@@ -6834,7 +7488,69 @@
     "signals": [
      "Monitoring pre-match lineups and news"
     ],
-    "checkedAt": "2026-12-30T14:31:28Z"
+    "checkedAt": "2026-12-30T15:13:46Z"
+   }
+  },
+  "football|Club Tijuana (Mex) vs Juarez (Mex)": {
+   "sport": "football",
+   "homeTeam": "Club Tijuana (Mex)",
+   "awayTeam": "Juarez (Mex)",
+   "match": "Club Tijuana (Mex) vs Juarez (Mex)",
+   "league": "Club Friendly",
+   "eventDate": "2026-12-30",
+   "eventTime": "19:00",
+   "kickoffUtc": "2026-12-30T18:00:00Z",
+   "predictionGrade": "C",
+   "qualifies": false,
+   "isTopPick": false,
+   "competitionType": "friendly",
+   "source": "snapshots",
+   "side": "away",
+   "openOdds": 4.23,
+   "morningOdds": null,
+   "afternoonOdds": 4.56,
+   "currentOdds": 4.58,
+   "changePct": 8.3,
+   "morningToAfternoonPct": null,
+   "direction": "up",
+   "velocity": "steady_rise",
+   "firstTs": "2026-12-30T12:35:54Z",
+   "lastTs": "2026-12-30T15:07:47Z",
+   "snapshots": 4,
+   "trajectory": [
+    {
+     "ts": "2026-12-30T12:35:54Z",
+     "price": 4.23
+    },
+    {
+     "ts": "2026-12-30T12:45:12Z",
+     "price": 4.23
+    },
+    {
+     "ts": "2026-12-30T14:23:57Z",
+     "price": 4.56
+    },
+    {
+     "ts": "2026-12-30T15:07:47Z",
+     "price": 4.58
+    }
+   ],
+   "otherSide": {
+    "side": "home",
+    "openOdds": 1.704,
+    "currentOdds": 1.617,
+    "changePct": -5.1,
+    "direction": "down"
+   },
+   "cause": {
+    "category": "market_unknown",
+    "label": "Unconfirmed Market Move",
+    "confidence": "low",
+    "summary": "Line moved +8.3% with no verified public catalyst yet.",
+    "signals": [
+     "Monitoring pre-match lineups and news"
+    ],
+    "checkedAt": "2026-12-30T15:13:46Z"
    }
   },
   "football|Dunbeholden vs Montego Bay": {
@@ -6882,7 +7598,7 @@
     "signals": [
      "Monitoring pre-match lineups and news"
     ],
-    "checkedAt": "2026-12-30T14:31:28Z"
+    "checkedAt": "2026-12-30T15:13:46Z"
    }
   },
   "handball|Kristianstad vs Hallby": {
@@ -6930,7 +7646,7 @@
     "signals": [
      "Monitoring pre-match lineups and news"
     ],
-    "checkedAt": "2026-12-30T14:31:28Z"
+    "checkedAt": "2026-12-30T15:13:46Z"
    }
   },
   "basketball|KK Bosna vs BC Roma": {
@@ -6984,107 +7700,67 @@
     "signals": [
      "Monitoring pre-match lineups and news"
     ],
-    "checkedAt": "2026-12-30T14:31:28Z"
+    "checkedAt": "2026-12-30T15:13:46Z"
    }
   },
-  "football|Club Tijuana (Mex) vs Juarez (Mex)": {
+  "football|Newcastle vs Nottingham": {
    "sport": "football",
-   "homeTeam": "Club Tijuana (Mex)",
-   "awayTeam": "Juarez (Mex)",
-   "match": "Club Tijuana (Mex) vs Juarez (Mex)",
-   "league": "Club Friendly",
+   "homeTeam": "Newcastle",
+   "awayTeam": "Nottingham",
+   "match": "Newcastle vs Nottingham",
+   "league": "Premier League",
    "eventDate": "2026-12-30",
-   "eventTime": "19:00",
-   "kickoffUtc": "2026-12-30T18:00:00Z",
+   "eventTime": "20:30",
+   "kickoffUtc": "2026-12-30T19:30:00Z",
    "predictionGrade": "C",
-   "qualifies": false,
+   "qualifies": true,
    "isTopPick": false,
-   "competitionType": "friendly",
+   "competitionType": "league",
    "source": "snapshots",
    "side": "away",
-   "openOdds": 4.23,
+   "openOdds": 3.55,
    "morningOdds": null,
-   "afternoonOdds": 4.56,
-   "currentOdds": 4.56,
-   "changePct": 7.8,
+   "afternoonOdds": 3.92,
+   "currentOdds": 3.83,
+   "changePct": 7.9,
    "morningToAfternoonPct": null,
    "direction": "up",
    "velocity": "steady_rise",
-   "firstTs": "2026-12-30T12:35:54Z",
-   "lastTs": "2026-12-30T14:23:57Z",
-   "snapshots": 3,
+   "firstTs": "2026-12-30T10:42:48Z",
+   "lastTs": "2026-12-30T15:07:47Z",
+   "snapshots": 5,
    "trajectory": [
     {
+     "ts": "2026-12-30T10:42:48Z",
+     "price": 3.55
+    },
+    {
      "ts": "2026-12-30T12:35:54Z",
-     "price": 4.23
+     "price": 3.82
     },
     {
      "ts": "2026-12-30T12:45:12Z",
-     "price": 4.23
+     "price": 3.82
     },
     {
      "ts": "2026-12-30T14:23:57Z",
-     "price": 4.56
-    }
-   ],
-   "otherSide": null,
-   "cause": {
-    "category": "market_unknown",
-    "label": "Unconfirmed Market Move",
-    "confidence": "low",
-    "summary": "Line moved +7.8% with no verified public catalyst yet.",
-    "signals": [
-     "Monitoring pre-match lineups and news"
-    ],
-    "checkedAt": "2026-12-30T14:31:28Z"
-   }
-  },
-  "hockey|Langnau Tigers vs Collegiate Selects": {
-   "sport": "hockey",
-   "homeTeam": "Langnau Tigers",
-   "awayTeam": "Collegiate Selects",
-   "match": "Langnau Tigers vs Collegiate Selects",
-   "league": "Spengler Cup (Davos) - Play Offs",
-   "eventDate": "2026-12-30",
-   "eventTime": "20:15",
-   "kickoffUtc": "2026-12-30T19:15:00Z",
-   "predictionGrade": "D",
-   "qualifies": false,
-   "isTopPick": false,
-   "competitionType": "international_cup",
-   "source": "snapshots",
-   "side": "home",
-   "openOdds": 2.95,
-   "morningOdds": null,
-   "afternoonOdds": 2.72,
-   "currentOdds": 2.72,
-   "changePct": -7.8,
-   "morningToAfternoonPct": null,
-   "direction": "down",
-   "velocity": "steady_drop",
-   "firstTs": "2026-12-30T12:36:45Z",
-   "lastTs": "2026-12-30T14:24:12Z",
-   "snapshots": 2,
-   "trajectory": [
-    {
-     "ts": "2026-12-30T12:36:45Z",
-     "price": 2.95
+     "price": 3.92
     },
     {
-     "ts": "2026-12-30T14:24:12Z",
-     "price": 2.72
+     "ts": "2026-12-30T15:07:47Z",
+     "price": 3.83
     }
    ],
    "otherSide": null,
    "cause": {
-    "category": "market_unknown",
-    "label": "Unconfirmed Market Move",
-    "confidence": "low",
-    "summary": "Line moved -7.8% with no verified public catalyst yet.",
+    "category": "lineup_injury",
+    "label": "Lineup / Injury News",
+    "confidence": "high",
+    "summary": "Nottingham missing C. Wood (kontuzja), N. Savona (kontuzja), D. Muñoz (wątpliwy) — price drifted against Nottingham.",
     "signals": [
-     "Monitoring pre-match lineups and news"
+     "3 notable absences for Nottingham"
     ],
-    "checkedAt": "2026-12-30T14:31:28Z"
+    "checkedAt": "2026-12-30T15:13:46Z"
    }
   },
   "basketball|Cividale vs JuVi Cremona": {
@@ -7142,43 +7818,103 @@
     "signals": [
      "3 notable absences for JuVi Cremona"
     ],
-    "checkedAt": "2026-12-30T14:31:28Z"
+    "checkedAt": "2026-12-30T15:13:46Z"
    }
   },
-  "football|Rangers vs Dundee FC": {
+  "football|Newroz vs Erbil": {
    "sport": "football",
-   "homeTeam": "Rangers",
-   "awayTeam": "Dundee FC",
-   "match": "Rangers vs Dundee FC",
-   "league": "Premiership",
+   "homeTeam": "Newroz",
+   "awayTeam": "Erbil",
+   "match": "Newroz vs Erbil",
+   "league": "Stars League",
    "eventDate": "2026-12-30",
-   "eventTime": "20:45",
-   "kickoffUtc": "2026-12-30T19:45:00Z",
+   "eventTime": "17:00",
+   "kickoffUtc": "2026-12-30T16:00:00Z",
+   "predictionGrade": "C",
+   "qualifies": true,
+   "isTopPick": false,
+   "competitionType": "league",
+   "source": "snapshots",
+   "side": "home",
+   "openOdds": 2.5,
+   "morningOdds": null,
+   "afternoonOdds": 2.31,
+   "currentOdds": 2.69,
+   "changePct": 7.6,
+   "morningToAfternoonPct": null,
+   "direction": "up",
+   "velocity": "steady_rise",
+   "firstTs": "2026-12-30T10:42:48Z",
+   "lastTs": "2026-12-30T15:07:47Z",
+   "snapshots": 4,
+   "trajectory": [
+    {
+     "ts": "2026-12-30T10:42:48Z",
+     "price": 2.5
+    },
+    {
+     "ts": "2026-12-30T12:35:54Z",
+     "price": 2.42
+    },
+    {
+     "ts": "2026-12-30T14:23:57Z",
+     "price": 2.31
+    },
+    {
+     "ts": "2026-12-30T15:07:47Z",
+     "price": 2.69
+    }
+   ],
+   "otherSide": null,
+   "cause": {
+    "category": "market_unknown",
+    "label": "Unconfirmed Market Move",
+    "confidence": "low",
+    "summary": "Line moved +7.6% with no verified public catalyst yet.",
+    "signals": [
+     "Monitoring pre-match lineups and news"
+    ],
+    "checkedAt": "2026-12-30T15:13:46Z"
+   }
+  },
+  "basketball|Bilbao vs Forca Lleida": {
+   "sport": "basketball",
+   "homeTeam": "Bilbao",
+   "awayTeam": "Forca Lleida",
+   "match": "Bilbao vs Forca Lleida",
+   "league": "ACB",
+   "eventDate": "2026-12-30",
+   "eventTime": "18:00",
+   "kickoffUtc": "2026-12-30T17:00:00Z",
    "predictionGrade": "C",
    "qualifies": false,
    "isTopPick": false,
    "competitionType": "league",
    "source": "snapshots",
    "side": "away",
-   "openOdds": 18.65,
+   "openOdds": 5.32,
    "morningOdds": null,
-   "afternoonOdds": 20.04,
-   "currentOdds": 20.04,
+   "afternoonOdds": 5.43,
+   "currentOdds": 5.72,
    "changePct": 7.5,
    "morningToAfternoonPct": null,
    "direction": "up",
    "velocity": "steady_rise",
-   "firstTs": "2026-12-30T12:35:54Z",
-   "lastTs": "2026-12-30T14:23:57Z",
-   "snapshots": 2,
+   "firstTs": "2026-12-30T12:36:05Z",
+   "lastTs": "2026-12-30T15:08:27Z",
+   "snapshots": 3,
    "trajectory": [
     {
-     "ts": "2026-12-30T12:35:54Z",
-     "price": 18.65
+     "ts": "2026-12-30T12:36:05Z",
+     "price": 5.32
     },
     {
-     "ts": "2026-12-30T14:23:57Z",
-     "price": 20.04
+     "ts": "2026-12-30T14:27:15Z",
+     "price": 5.43
+    },
+    {
+     "ts": "2026-12-30T15:08:27Z",
+     "price": 5.72
     }
    ],
    "otherSide": null,
@@ -7190,7 +7926,123 @@
     "signals": [
      "Monitoring pre-match lineups and news"
     ],
-    "checkedAt": "2026-12-30T14:31:28Z"
+    "checkedAt": "2026-12-30T15:13:46Z"
+   }
+  },
+  "football|Fulham vs Arsenal": {
+   "sport": "football",
+   "homeTeam": "Fulham",
+   "awayTeam": "Arsenal",
+   "match": "Fulham vs Arsenal",
+   "league": "Premier League",
+   "eventDate": "2026-12-30",
+   "eventTime": "20:30",
+   "kickoffUtc": "2026-12-30T19:30:00Z",
+   "predictionGrade": "C",
+   "qualifies": true,
+   "isTopPick": false,
+   "competitionType": "league",
+   "source": "snapshots",
+   "side": "home",
+   "openOdds": 6.5,
+   "morningOdds": null,
+   "afternoonOdds": 6.96,
+   "currentOdds": 6.98,
+   "changePct": 7.4,
+   "morningToAfternoonPct": null,
+   "direction": "up",
+   "velocity": "steady_rise",
+   "firstTs": "2026-12-30T11:50:24Z",
+   "lastTs": "2026-12-30T15:07:47Z",
+   "snapshots": 5,
+   "trajectory": [
+    {
+     "ts": "2026-12-30T11:50:24Z",
+     "price": 6.5
+    },
+    {
+     "ts": "2026-12-30T12:35:54Z",
+     "price": 6.72
+    },
+    {
+     "ts": "2026-12-30T12:45:12Z",
+     "price": 6.72
+    },
+    {
+     "ts": "2026-12-30T14:23:57Z",
+     "price": 6.96
+    },
+    {
+     "ts": "2026-12-30T15:07:47Z",
+     "price": 6.98
+    }
+   ],
+   "otherSide": null,
+   "cause": {
+    "category": "confirmed_xi",
+    "label": "Confirmed Lineup / Goalie",
+    "confidence": "high",
+    "summary": "Fulham missing Oscar Bobb (OUT), Josh King (OUT), Benjamin Lecomte (OUT) — price drifted against Fulham.",
+    "signals": [
+     "3 notable absences for Fulham"
+    ],
+    "checkedAt": "2026-12-30T15:13:46Z"
+   }
+  },
+  "basketball|Sodertalje vs Nassjo": {
+   "sport": "basketball",
+   "homeTeam": "Sodertalje",
+   "awayTeam": "Nassjo",
+   "match": "Sodertalje vs Nassjo",
+   "league": "Basketligan",
+   "eventDate": "2026-12-30",
+   "eventTime": "19:04",
+   "kickoffUtc": "2026-12-30T18:04:00Z",
+   "predictionGrade": "C",
+   "qualifies": true,
+   "isTopPick": false,
+   "competitionType": "league",
+   "source": "snapshots",
+   "side": "away",
+   "openOdds": 2.7,
+   "morningOdds": null,
+   "afternoonOdds": 2.5,
+   "currentOdds": 2.5,
+   "changePct": -7.4,
+   "morningToAfternoonPct": null,
+   "direction": "down",
+   "velocity": "steady_drop",
+   "firstTs": "2026-12-30T11:50:24Z",
+   "lastTs": "2026-12-30T15:08:27Z",
+   "snapshots": 4,
+   "trajectory": [
+    {
+     "ts": "2026-12-30T11:50:24Z",
+     "price": 2.7
+    },
+    {
+     "ts": "2026-12-30T12:36:05Z",
+     "price": 2.33
+    },
+    {
+     "ts": "2026-12-30T12:45:12Z",
+     "price": 2.33
+    },
+    {
+     "ts": "2026-12-30T15:08:27Z",
+     "price": 2.5
+    }
+   ],
+   "otherSide": null,
+   "cause": {
+    "category": "market_unknown",
+    "label": "Unconfirmed Market Move",
+    "confidence": "low",
+    "summary": "Line moved -7.4% with no verified public catalyst yet.",
+    "signals": [
+     "Monitoring pre-match lineups and news"
+    ],
+    "checkedAt": "2026-12-30T15:13:46Z"
    }
   },
   "football|Bamenda vs Victoria United": {
@@ -7238,7 +8090,7 @@
     "signals": [
      "Monitoring pre-match lineups and news"
     ],
-    "checkedAt": "2026-12-30T14:31:28Z"
+    "checkedAt": "2026-12-30T15:13:46Z"
    }
   },
   "handball|Karlskrona vs Helsingborg": {
@@ -7290,63 +8142,59 @@
     "signals": [
      "Monitoring pre-match lineups and news"
     ],
-    "checkedAt": "2026-12-30T14:31:28Z"
+    "checkedAt": "2026-12-30T15:13:46Z"
    }
   },
-  "football|Fulham vs Arsenal": {
+  "football|Al Jazira vs Bani Yas": {
    "sport": "football",
-   "homeTeam": "Fulham",
-   "awayTeam": "Arsenal",
-   "match": "Fulham vs Arsenal",
-   "league": "Premier League",
+   "homeTeam": "Al Jazira",
+   "awayTeam": "Bani Yas",
+   "match": "Al Jazira vs Bani Yas",
+   "league": "UAE League",
    "eventDate": "2026-12-30",
-   "eventTime": "20:30",
-   "kickoffUtc": "2026-12-30T19:30:00Z",
+   "eventTime": "16:45",
+   "kickoffUtc": "2026-12-30T15:45:00Z",
    "predictionGrade": "C",
-   "qualifies": true,
+   "qualifies": false,
    "isTopPick": false,
    "competitionType": "league",
    "source": "snapshots",
-   "side": "home",
-   "openOdds": 6.5,
+   "side": "away",
+   "openOdds": 7.23,
    "morningOdds": null,
-   "afternoonOdds": 6.96,
-   "currentOdds": 6.96,
+   "afternoonOdds": 7.66,
+   "currentOdds": 7.74,
    "changePct": 7.1,
    "morningToAfternoonPct": null,
    "direction": "up",
    "velocity": "steady_rise",
-   "firstTs": "2026-12-30T11:50:24Z",
-   "lastTs": "2026-12-30T14:23:57Z",
-   "snapshots": 4,
+   "firstTs": "2026-12-30T12:35:54Z",
+   "lastTs": "2026-12-30T15:07:47Z",
+   "snapshots": 3,
    "trajectory": [
     {
-     "ts": "2026-12-30T11:50:24Z",
-     "price": 6.5
-    },
-    {
      "ts": "2026-12-30T12:35:54Z",
-     "price": 6.72
-    },
-    {
-     "ts": "2026-12-30T12:45:12Z",
-     "price": 6.72
+     "price": 7.23
     },
     {
      "ts": "2026-12-30T14:23:57Z",
-     "price": 6.96
+     "price": 7.66
+    },
+    {
+     "ts": "2026-12-30T15:07:47Z",
+     "price": 7.74
     }
    ],
    "otherSide": null,
    "cause": {
-    "category": "confirmed_xi",
-    "label": "Confirmed Lineup / Goalie",
-    "confidence": "high",
-    "summary": "Fulham missing Oscar Bobb (OUT), Josh King (OUT), Benjamin Lecomte (OUT) — price drifted against Fulham.",
+    "category": "market_unknown",
+    "label": "Unconfirmed Market Move",
+    "confidence": "low",
+    "summary": "Line moved +7.1% with no verified public catalyst yet.",
     "signals": [
-     "3 notable absences for Fulham"
+     "Monitoring pre-match lineups and news"
     ],
-    "checkedAt": "2026-12-30T14:31:28Z"
+    "checkedAt": "2026-12-30T15:13:46Z"
    }
   },
   "basketball|Michigan vs Toledo": {
@@ -7394,7 +8242,61 @@
     "signals": [
      "Monitoring pre-match lineups and news"
     ],
-    "checkedAt": "2026-12-30T14:31:28Z"
+    "checkedAt": "2026-12-30T15:13:46Z"
+   }
+  },
+  "hockey|Olomouc vs Vitkovice": {
+   "sport": "hockey",
+   "homeTeam": "Olomouc",
+   "awayTeam": "Vitkovice",
+   "match": "Olomouc vs Vitkovice",
+   "league": "Extraliga",
+   "eventDate": "2026-12-30",
+   "eventTime": "18:00",
+   "kickoffUtc": "2026-12-30T17:00:00Z",
+   "predictionGrade": "C",
+   "qualifies": true,
+   "isTopPick": false,
+   "competitionType": "league",
+   "source": "snapshots",
+   "side": "away",
+   "openOdds": 1.971,
+   "morningOdds": null,
+   "afternoonOdds": 2.11,
+   "currentOdds": 2.11,
+   "changePct": 7.1,
+   "morningToAfternoonPct": null,
+   "direction": "up",
+   "velocity": "steady_rise",
+   "firstTs": "2026-12-30T12:36:45Z",
+   "lastTs": "2026-12-30T15:06:25Z",
+   "snapshots": 2,
+   "trajectory": [
+    {
+     "ts": "2026-12-30T12:36:45Z",
+     "price": 1.971
+    },
+    {
+     "ts": "2026-12-30T15:06:25Z",
+     "price": 2.11
+    }
+   ],
+   "otherSide": {
+    "side": "home",
+    "openOdds": 1.847,
+    "currentOdds": 1.741,
+    "changePct": -5.7,
+    "direction": "down"
+   },
+   "cause": {
+    "category": "market_unknown",
+    "label": "Unconfirmed Market Move",
+    "confidence": "low",
+    "summary": "Line moved +7.1% with no verified public catalyst yet.",
+    "signals": [
+     "Monitoring pre-match lineups and news"
+    ],
+    "checkedAt": "2026-12-30T15:13:46Z"
    }
   },
   "handball|Solingen W vs Leverkusen W": {
@@ -7442,7 +8344,59 @@
     "signals": [
      "Monitoring pre-match lineups and news"
     ],
-    "checkedAt": "2026-12-30T14:31:28Z"
+    "checkedAt": "2026-12-30T15:13:46Z"
+   }
+  },
+  "basketball|Boston University W vs Loyola Maryland Greyhounds W": {
+   "sport": "basketball",
+   "homeTeam": "Boston University W",
+   "awayTeam": "Loyola Maryland Greyhounds W",
+   "match": "Boston University W vs Loyola Maryland Greyhounds W",
+   "league": "NCAA Women",
+   "eventDate": "2026-12-30",
+   "eventTime": "00:00",
+   "kickoffUtc": "2026-12-30T23:00:00Z",
+   "predictionGrade": "C",
+   "qualifies": false,
+   "isTopPick": false,
+   "competitionType": "league",
+   "source": "snapshots",
+   "side": "away",
+   "openOdds": 5.4,
+   "morningOdds": null,
+   "afternoonOdds": 5.2,
+   "currentOdds": 5.78,
+   "changePct": 7.0,
+   "morningToAfternoonPct": null,
+   "direction": "up",
+   "velocity": "steady_rise",
+   "firstTs": "2026-12-30T12:36:05Z",
+   "lastTs": "2026-12-30T15:08:27Z",
+   "snapshots": 3,
+   "trajectory": [
+    {
+     "ts": "2026-12-30T12:36:05Z",
+     "price": 5.4
+    },
+    {
+     "ts": "2026-12-30T14:27:15Z",
+     "price": 5.2
+    },
+    {
+     "ts": "2026-12-30T15:08:27Z",
+     "price": 5.78
+    }
+   ],
+   "otherSide": null,
+   "cause": {
+    "category": "market_unknown",
+    "label": "Unconfirmed Market Move",
+    "confidence": "low",
+    "summary": "Line moved +7.0% with no verified public catalyst yet.",
+    "signals": [
+     "Monitoring pre-match lineups and news"
+    ],
+    "checkedAt": "2026-12-30T15:13:46Z"
    }
   },
   "football|Difaa El Jadidi vs Maghreb Fez": {
@@ -7500,7 +8454,7 @@
     "signals": [
      "3 notable absences for Maghreb Fez"
     ],
-    "checkedAt": "2026-12-30T14:31:28Z"
+    "checkedAt": "2026-12-30T15:13:46Z"
    }
   },
   "football|Stade Renard vs Aigle Moungo": {
@@ -7552,7 +8506,59 @@
     "signals": [
      "Monitoring pre-match lineups and news"
     ],
-    "checkedAt": "2026-12-30T14:31:28Z"
+    "checkedAt": "2026-12-30T15:13:46Z"
+   }
+  },
+  "football|Anapolis (Bra) vs Ceilandia (Bra)": {
+   "sport": "football",
+   "homeTeam": "Anapolis (Bra)",
+   "awayTeam": "Ceilandia (Bra)",
+   "match": "Anapolis (Bra) vs Ceilandia (Bra)",
+   "league": "Club Friendly",
+   "eventDate": "2026-12-30",
+   "eventTime": "20:00",
+   "kickoffUtc": "2026-12-30T19:00:00Z",
+   "predictionGrade": "C",
+   "qualifies": false,
+   "isTopPick": false,
+   "competitionType": "friendly",
+   "source": "snapshots",
+   "side": "away",
+   "openOdds": 2.62,
+   "morningOdds": null,
+   "afternoonOdds": 2.8,
+   "currentOdds": 2.8,
+   "changePct": 6.9,
+   "morningToAfternoonPct": null,
+   "direction": "up",
+   "velocity": "steady_rise",
+   "firstTs": "2026-12-30T12:35:54Z",
+   "lastTs": "2026-12-30T15:07:47Z",
+   "snapshots": 3,
+   "trajectory": [
+    {
+     "ts": "2026-12-30T12:35:54Z",
+     "price": 2.62
+    },
+    {
+     "ts": "2026-12-30T12:45:12Z",
+     "price": 2.62
+    },
+    {
+     "ts": "2026-12-30T15:07:47Z",
+     "price": 2.8
+    }
+   ],
+   "otherSide": null,
+   "cause": {
+    "category": "market_unknown",
+    "label": "Unconfirmed Market Move",
+    "confidence": "low",
+    "summary": "Line moved +6.9% with no verified public catalyst yet.",
+    "signals": [
+     "Monitoring pre-match lineups and news"
+    ],
+    "checkedAt": "2026-12-30T15:13:46Z"
    }
   },
   "basketball|Basquet Girona vs MoraBanc Andorra": {
@@ -7600,7 +8606,59 @@
     "signals": [
      "Monitoring pre-match lineups and news"
     ],
-    "checkedAt": "2026-12-30T14:31:28Z"
+    "checkedAt": "2026-12-30T15:13:46Z"
+   }
+  },
+  "basketball|Lafayette W vs Navy W": {
+   "sport": "basketball",
+   "homeTeam": "Lafayette W",
+   "awayTeam": "Navy W",
+   "match": "Lafayette W vs Navy W",
+   "league": "NCAA Women",
+   "eventDate": "2026-12-30",
+   "eventTime": "19:00",
+   "kickoffUtc": "2026-12-30T18:00:00Z",
+   "predictionGrade": "D",
+   "qualifies": true,
+   "isTopPick": false,
+   "competitionType": "league",
+   "source": "snapshots",
+   "side": "home",
+   "openOdds": 1.75,
+   "morningOdds": null,
+   "afternoonOdds": 1.78,
+   "currentOdds": 1.87,
+   "changePct": 6.9,
+   "morningToAfternoonPct": null,
+   "direction": "up",
+   "velocity": "steady_rise",
+   "firstTs": "2026-12-30T12:36:05Z",
+   "lastTs": "2026-12-30T15:08:27Z",
+   "snapshots": 3,
+   "trajectory": [
+    {
+     "ts": "2026-12-30T12:36:05Z",
+     "price": 1.75
+    },
+    {
+     "ts": "2026-12-30T14:27:15Z",
+     "price": 1.78
+    },
+    {
+     "ts": "2026-12-30T15:08:27Z",
+     "price": 1.87
+    }
+   ],
+   "otherSide": null,
+   "cause": {
+    "category": "market_unknown",
+    "label": "Unconfirmed Market Move",
+    "confidence": "low",
+    "summary": "Line moved +6.9% with no verified public catalyst yet.",
+    "signals": [
+     "Monitoring pre-match lineups and news"
+    ],
+    "checkedAt": "2026-12-30T15:13:46Z"
    }
   },
   "football|Makeni All Stars vs Trident": {
@@ -7652,7 +8710,7 @@
     "signals": [
      "Monitoring pre-match lineups and news"
     ],
-    "checkedAt": "2026-12-30T14:31:28Z"
+    "checkedAt": "2026-12-30T15:13:46Z"
    }
   },
   "basketball|Boras vs Hogsbo": {
@@ -7700,7 +8758,7 @@
     "signals": [
      "Monitoring pre-match lineups and news"
     ],
-    "checkedAt": "2026-12-30T14:31:28Z"
+    "checkedAt": "2026-12-30T15:13:46Z"
    }
   },
   "basketball|Vechta vs Oldenburg": {
@@ -7748,7 +8806,63 @@
     "signals": [
      "Monitoring pre-match lineups and news"
     ],
-    "checkedAt": "2026-12-30T14:31:28Z"
+    "checkedAt": "2026-12-30T15:13:46Z"
+   }
+  },
+  "basketball|Hottur vs Sindri": {
+   "sport": "basketball",
+   "homeTeam": "Hottur",
+   "awayTeam": "Sindri",
+   "match": "Hottur vs Sindri",
+   "league": "Premier League",
+   "eventDate": "2026-12-30",
+   "eventTime": "20:30",
+   "kickoffUtc": "2026-12-30T19:30:00Z",
+   "predictionGrade": "C",
+   "qualifies": true,
+   "isTopPick": false,
+   "competitionType": "league",
+   "source": "snapshots",
+   "side": "home",
+   "openOdds": 1.48,
+   "morningOdds": null,
+   "afternoonOdds": 1.382,
+   "currentOdds": 1.382,
+   "changePct": -6.6,
+   "morningToAfternoonPct": null,
+   "direction": "down",
+   "velocity": "steady_drop",
+   "firstTs": "2026-12-30T10:42:48Z",
+   "lastTs": "2026-12-30T15:08:27Z",
+   "snapshots": 4,
+   "trajectory": [
+    {
+     "ts": "2026-12-30T10:42:48Z",
+     "price": 1.48
+    },
+    {
+     "ts": "2026-12-30T12:36:05Z",
+     "price": 1.353
+    },
+    {
+     "ts": "2026-12-30T12:45:12Z",
+     "price": 1.353
+    },
+    {
+     "ts": "2026-12-30T15:08:27Z",
+     "price": 1.382
+    }
+   ],
+   "otherSide": null,
+   "cause": {
+    "category": "market_unknown",
+    "label": "Unconfirmed Market Move",
+    "confidence": "low",
+    "summary": "Line moved -6.6% with no verified public catalyst yet.",
+    "signals": [
+     "Monitoring pre-match lineups and news"
+    ],
+    "checkedAt": "2026-12-30T15:13:46Z"
    }
   },
   "basketball|Vojvodina Novi Sad vs OKK Beograd": {
@@ -7796,7 +8910,55 @@
     "signals": [
      "Monitoring pre-match lineups and news"
     ],
-    "checkedAt": "2026-12-30T14:31:28Z"
+    "checkedAt": "2026-12-30T15:13:46Z"
+   }
+  },
+  "volleyball|Frydek-Mistek W vs TJ Sokol Sternberk W": {
+   "sport": "volleyball",
+   "homeTeam": "Frydek-Mistek W",
+   "awayTeam": "TJ Sokol Sternberk W",
+   "match": "Frydek-Mistek W vs TJ Sokol Sternberk W",
+   "league": "Extraliga Women",
+   "eventDate": "2026-12-30",
+   "eventTime": "18:00",
+   "kickoffUtc": "2026-12-30T17:00:00Z",
+   "predictionGrade": "C",
+   "qualifies": false,
+   "isTopPick": false,
+   "competitionType": "league",
+   "source": "snapshots",
+   "side": "away",
+   "openOdds": 4.52,
+   "morningOdds": null,
+   "afternoonOdds": 4.81,
+   "currentOdds": 4.81,
+   "changePct": 6.4,
+   "morningToAfternoonPct": null,
+   "direction": "up",
+   "velocity": "steady_rise",
+   "firstTs": "2026-12-30T12:33:23Z",
+   "lastTs": "2026-12-30T15:06:41Z",
+   "snapshots": 2,
+   "trajectory": [
+    {
+     "ts": "2026-12-30T12:33:23Z",
+     "price": 4.52
+    },
+    {
+     "ts": "2026-12-30T15:06:41Z",
+     "price": 4.81
+    }
+   ],
+   "otherSide": null,
+   "cause": {
+    "category": "market_unknown",
+    "label": "Unconfirmed Market Move",
+    "confidence": "low",
+    "summary": "Line moved +6.4% with no verified public catalyst yet.",
+    "signals": [
+     "Monitoring pre-match lineups and news"
+    ],
+    "checkedAt": "2026-12-30T15:13:46Z"
    }
   },
   "tennis|Kadiri Hassani Y. vs Missoum A.": {
@@ -7848,7 +9010,69 @@
     "signals": [
      "Monitoring pre-match lineups and news"
     ],
-    "checkedAt": "2026-12-30T14:31:28Z"
+    "checkedAt": "2026-12-30T15:13:46Z"
+   }
+  },
+  "hockey|Karpat vs Tappara": {
+   "sport": "hockey",
+   "homeTeam": "Karpat",
+   "awayTeam": "Tappara",
+   "match": "Karpat vs Tappara",
+   "league": "Liiga",
+   "eventDate": "2026-12-30",
+   "eventTime": "17:30",
+   "kickoffUtc": "2026-12-30T16:30:00Z",
+   "predictionGrade": "C",
+   "qualifies": true,
+   "isTopPick": false,
+   "competitionType": "league",
+   "source": "snapshots",
+   "side": "home",
+   "openOdds": 2.26,
+   "morningOdds": null,
+   "afternoonOdds": 2.25,
+   "currentOdds": 2.12,
+   "changePct": -6.2,
+   "morningToAfternoonPct": null,
+   "direction": "down",
+   "velocity": "steady_drop",
+   "firstTs": "2026-12-30T12:36:45Z",
+   "lastTs": "2026-12-30T15:06:25Z",
+   "snapshots": 4,
+   "trajectory": [
+    {
+     "ts": "2026-12-30T12:36:45Z",
+     "price": 2.26
+    },
+    {
+     "ts": "2026-12-30T12:45:12Z",
+     "price": 2.26
+    },
+    {
+     "ts": "2026-12-30T14:24:12Z",
+     "price": 2.25
+    },
+    {
+     "ts": "2026-12-30T15:06:25Z",
+     "price": 2.12
+    }
+   ],
+   "otherSide": {
+    "side": "away",
+    "openOdds": 1.649,
+    "currentOdds": 1.735,
+    "changePct": 5.2,
+    "direction": "up"
+   },
+   "cause": {
+    "category": "market_unknown",
+    "label": "Unconfirmed Market Move",
+    "confidence": "low",
+    "summary": "Line moved -6.2% with no verified public catalyst yet.",
+    "signals": [
+     "Monitoring pre-match lineups and news"
+    ],
+    "checkedAt": "2026-12-30T15:13:46Z"
    }
   },
   "basketball|Levice vs BC Prievidza": {
@@ -7900,7 +9124,7 @@
     "signals": [
      "Monitoring pre-match lineups and news"
     ],
-    "checkedAt": "2026-12-30T14:31:28Z"
+    "checkedAt": "2026-12-30T15:13:46Z"
    }
   },
   "football|Manchester Utd vs Sunderland": {
@@ -7921,14 +9145,14 @@
    "openOdds": 4.2,
    "morningOdds": null,
    "afternoonOdds": 4.46,
-   "currentOdds": 4.46,
-   "changePct": 6.2,
+   "currentOdds": 4.45,
+   "changePct": 6.0,
    "morningToAfternoonPct": null,
    "direction": "up",
    "velocity": "steady_rise",
    "firstTs": "2026-12-30T10:42:48Z",
-   "lastTs": "2026-12-30T14:23:57Z",
-   "snapshots": 4,
+   "lastTs": "2026-12-30T15:07:47Z",
+   "snapshots": 5,
    "trajectory": [
     {
      "ts": "2026-12-30T10:42:48Z",
@@ -7945,6 +9169,10 @@
     {
      "ts": "2026-12-30T14:23:57Z",
      "price": 4.46
+    },
+    {
+     "ts": "2026-12-30T15:07:47Z",
+     "price": 4.45
     }
    ],
    "otherSide": null,
@@ -7956,55 +9184,7 @@
     "signals": [
      "3 notable absences for Manchester Utd"
     ],
-    "checkedAt": "2026-12-30T14:31:28Z"
-   }
-  },
-  "football|Al Jazira vs Bani Yas": {
-   "sport": "football",
-   "homeTeam": "Al Jazira",
-   "awayTeam": "Bani Yas",
-   "match": "Al Jazira vs Bani Yas",
-   "league": "UAE League",
-   "eventDate": "2026-12-30",
-   "eventTime": "16:45",
-   "kickoffUtc": "2026-12-30T15:45:00Z",
-   "predictionGrade": "C",
-   "qualifies": false,
-   "isTopPick": false,
-   "competitionType": "league",
-   "source": "snapshots",
-   "side": "away",
-   "openOdds": 7.23,
-   "morningOdds": null,
-   "afternoonOdds": 7.66,
-   "currentOdds": 7.66,
-   "changePct": 5.9,
-   "morningToAfternoonPct": null,
-   "direction": "up",
-   "velocity": "steady_rise",
-   "firstTs": "2026-12-30T12:35:54Z",
-   "lastTs": "2026-12-30T14:23:57Z",
-   "snapshots": 2,
-   "trajectory": [
-    {
-     "ts": "2026-12-30T12:35:54Z",
-     "price": 7.23
-    },
-    {
-     "ts": "2026-12-30T14:23:57Z",
-     "price": 7.66
-    }
-   ],
-   "otherSide": null,
-   "cause": {
-    "category": "market_unknown",
-    "label": "Unconfirmed Market Move",
-    "confidence": "low",
-    "summary": "Line moved +5.9% with no verified public catalyst yet.",
-    "signals": [
-     "Monitoring pre-match lineups and news"
-    ],
-    "checkedAt": "2026-12-30T14:31:28Z"
+    "checkedAt": "2026-12-30T15:13:46Z"
    }
   },
   "basketball|Bisons Loimaa vs Honka": {
@@ -8060,97 +9240,55 @@
     "signals": [
      "Monitoring pre-match lineups and news"
     ],
-    "checkedAt": "2026-12-30T14:31:28Z"
+    "checkedAt": "2026-12-30T15:13:46Z"
    }
   },
-  "hockey|K-Vantaa vs TUTO": {
-   "sport": "hockey",
-   "homeTeam": "K-Vantaa",
-   "awayTeam": "TUTO",
-   "match": "K-Vantaa vs TUTO",
-   "league": "Mestis",
-   "eventDate": "2026-12-30",
-   "eventTime": "17:30",
-   "kickoffUtc": "2026-12-30T16:30:00Z",
-   "predictionGrade": "D",
-   "qualifies": true,
-   "isTopPick": false,
-   "competitionType": "league",
-   "source": "snapshots",
-   "side": "away",
-   "openOdds": 1.87,
-   "morningOdds": null,
-   "afternoonOdds": 1.98,
-   "currentOdds": 1.98,
-   "changePct": 5.9,
-   "morningToAfternoonPct": null,
-   "direction": "up",
-   "velocity": "steady_rise",
-   "firstTs": "2026-12-30T12:36:45Z",
-   "lastTs": "2026-12-30T14:24:12Z",
-   "snapshots": 2,
-   "trajectory": [
-    {
-     "ts": "2026-12-30T12:36:45Z",
-     "price": 1.87
-    },
-    {
-     "ts": "2026-12-30T14:24:12Z",
-     "price": 1.98
-    }
-   ],
-   "otherSide": {
-    "side": "home",
-    "openOdds": 1.87,
-    "currentOdds": 1.769,
-    "changePct": -5.4,
-    "direction": "down"
-   },
-   "cause": {
-    "category": "market_unknown",
-    "label": "Unconfirmed Market Move",
-    "confidence": "low",
-    "summary": "Line moved +5.9% with no verified public catalyst yet.",
-    "signals": [
-     "Monitoring pre-match lineups and news"
-    ],
-    "checkedAt": "2026-12-30T14:31:28Z"
-   }
-  },
-  "football|Al Quwa Al Jawiya vs Al Golan": {
+  "football|CARA Brazzaville vs Otoho d'Oyo": {
    "sport": "football",
-   "homeTeam": "Al Quwa Al Jawiya",
-   "awayTeam": "Al Golan",
-   "match": "Al Quwa Al Jawiya vs Al Golan",
-   "league": "Stars League",
+   "homeTeam": "CARA Brazzaville",
+   "awayTeam": "Otoho d'Oyo",
+   "match": "CARA Brazzaville vs Otoho d'Oyo",
+   "league": "Ligue 1",
    "eventDate": "2026-12-30",
-   "eventTime": "17:00",
-   "kickoffUtc": "2026-12-30T16:00:00Z",
+   "eventTime": "16:00",
+   "kickoffUtc": "2026-12-30T15:00:00Z",
    "predictionGrade": "C",
    "qualifies": true,
    "isTopPick": false,
    "competitionType": "league",
    "source": "snapshots",
    "side": "away",
-   "openOdds": 3.55,
+   "openOdds": 1.7,
    "morningOdds": null,
-   "afternoonOdds": 3.75,
-   "currentOdds": 3.75,
-   "changePct": 5.6,
+   "afternoonOdds": 1.65,
+   "currentOdds": 1.6,
+   "changePct": -5.9,
    "morningToAfternoonPct": null,
-   "direction": "up",
-   "velocity": "steady_rise",
-   "firstTs": "2026-12-30T12:35:54Z",
-   "lastTs": "2026-12-30T14:23:57Z",
-   "snapshots": 2,
+   "direction": "down",
+   "velocity": "steady_drop",
+   "firstTs": "2026-12-30T11:50:24Z",
+   "lastTs": "2026-12-30T15:07:47Z",
+   "snapshots": 5,
    "trajectory": [
     {
+     "ts": "2026-12-30T11:50:24Z",
+     "price": 1.7
+    },
+    {
      "ts": "2026-12-30T12:35:54Z",
-     "price": 3.55
+     "price": 1.65
+    },
+    {
+     "ts": "2026-12-30T12:45:12Z",
+     "price": 1.65
     },
     {
      "ts": "2026-12-30T14:23:57Z",
-     "price": 3.75
+     "price": 1.65
+    },
+    {
+     "ts": "2026-12-30T15:07:47Z",
+     "price": 1.6
     }
    ],
    "otherSide": null,
@@ -8158,11 +9296,115 @@
     "category": "market_unknown",
     "label": "Unconfirmed Market Move",
     "confidence": "low",
-    "summary": "Line moved +5.6% with no verified public catalyst yet.",
+    "summary": "Line moved -5.9% with no verified public catalyst yet.",
     "signals": [
      "Monitoring pre-match lineups and news"
     ],
-    "checkedAt": "2026-12-30T14:31:28Z"
+    "checkedAt": "2026-12-30T15:13:46Z"
+   }
+  },
+  "basketball|BKM Lucenec vs Inter Basket": {
+   "sport": "basketball",
+   "homeTeam": "BKM Lucenec",
+   "awayTeam": "Inter Basket",
+   "match": "BKM Lucenec vs Inter Basket",
+   "league": "Extraliga",
+   "eventDate": "2026-12-30",
+   "eventTime": "18:00",
+   "kickoffUtc": "2026-12-30T17:00:00Z",
+   "predictionGrade": "C",
+   "qualifies": false,
+   "isTopPick": false,
+   "competitionType": "league",
+   "source": "snapshots",
+   "side": "away",
+   "openOdds": 6.71,
+   "morningOdds": null,
+   "afternoonOdds": 6.74,
+   "currentOdds": 6.33,
+   "changePct": -5.7,
+   "morningToAfternoonPct": null,
+   "direction": "down",
+   "velocity": "steady_drop",
+   "firstTs": "2026-12-30T12:36:05Z",
+   "lastTs": "2026-12-30T15:08:27Z",
+   "snapshots": 3,
+   "trajectory": [
+    {
+     "ts": "2026-12-30T12:36:05Z",
+     "price": 6.71
+    },
+    {
+     "ts": "2026-12-30T14:27:15Z",
+     "price": 6.74
+    },
+    {
+     "ts": "2026-12-30T15:08:27Z",
+     "price": 6.33
+    }
+   ],
+   "otherSide": null,
+   "cause": {
+    "category": "market_unknown",
+    "label": "Unconfirmed Market Move",
+    "confidence": "low",
+    "summary": "Line moved -5.7% with no verified public catalyst yet.",
+    "signals": [
+     "Monitoring pre-match lineups and news"
+    ],
+    "checkedAt": "2026-12-30T15:13:46Z"
+   }
+  },
+  "basketball|Wofford vs Tennessee Tech": {
+   "sport": "basketball",
+   "homeTeam": "Wofford",
+   "awayTeam": "Tennessee Tech",
+   "match": "Wofford vs Tennessee Tech",
+   "league": "NCAA",
+   "eventDate": "2026-12-30",
+   "eventTime": "00:00",
+   "kickoffUtc": "2026-12-30T23:00:00Z",
+   "predictionGrade": "C",
+   "qualifies": false,
+   "isTopPick": false,
+   "competitionType": "league",
+   "source": "snapshots",
+   "side": "home",
+   "openOdds": 5.07,
+   "morningOdds": null,
+   "afternoonOdds": 5.56,
+   "currentOdds": 5.36,
+   "changePct": 5.7,
+   "morningToAfternoonPct": null,
+   "direction": "up",
+   "velocity": "steady_rise",
+   "firstTs": "2026-12-30T12:36:05Z",
+   "lastTs": "2026-12-30T15:08:27Z",
+   "snapshots": 3,
+   "trajectory": [
+    {
+     "ts": "2026-12-30T12:36:05Z",
+     "price": 5.07
+    },
+    {
+     "ts": "2026-12-30T14:27:15Z",
+     "price": 5.56
+    },
+    {
+     "ts": "2026-12-30T15:08:27Z",
+     "price": 5.36
+    }
+   ],
+   "otherSide": null,
+   "cause": {
+    "category": "market_unknown",
+    "label": "Unconfirmed Market Move",
+    "confidence": "low",
+    "summary": "Line moved +5.7% with no verified public catalyst yet.",
+    "signals": [
+     "Monitoring pre-match lineups and news"
+    ],
+    "checkedAt": "2026-12-30T15:13:46Z"
    }
   },
   "basketball|Dziki Warszawa vs GTK Gliwice": {
@@ -8210,7 +9452,55 @@
     "signals": [
      "Monitoring pre-match lineups and news"
     ],
-    "checkedAt": "2026-12-30T14:31:28Z"
+    "checkedAt": "2026-12-30T15:13:46Z"
+   }
+  },
+  "handball|Leipzig W vs Neckarsulmer W": {
+   "sport": "handball",
+   "homeTeam": "Leipzig W",
+   "awayTeam": "Neckarsulmer W",
+   "match": "Leipzig W vs Neckarsulmer W",
+   "league": "1. Bundesliga Women",
+   "eventDate": "2026-12-30",
+   "eventTime": "19:00",
+   "kickoffUtc": "2026-12-30T18:00:00Z",
+   "predictionGrade": "D",
+   "qualifies": false,
+   "isTopPick": false,
+   "competitionType": "league",
+   "source": "snapshots",
+   "side": "home",
+   "openOdds": 2.67,
+   "morningOdds": null,
+   "afternoonOdds": 2.82,
+   "currentOdds": 2.82,
+   "changePct": 5.6,
+   "morningToAfternoonPct": null,
+   "direction": "up",
+   "velocity": "steady_rise",
+   "firstTs": "2026-12-30T12:30:27Z",
+   "lastTs": "2026-12-30T15:03:56Z",
+   "snapshots": 2,
+   "trajectory": [
+    {
+     "ts": "2026-12-30T12:30:27Z",
+     "price": 2.67
+    },
+    {
+     "ts": "2026-12-30T15:03:56Z",
+     "price": 2.82
+    }
+   ],
+   "otherSide": null,
+   "cause": {
+    "category": "market_unknown",
+    "label": "Unconfirmed Market Move",
+    "confidence": "low",
+    "summary": "Line moved +5.6% with no verified public catalyst yet.",
+    "signals": [
+     "Monitoring pre-match lineups and news"
+    ],
+    "checkedAt": "2026-12-30T15:13:46Z"
    }
   },
   "basketball|Plzen vs Pardubice": {
@@ -8258,7 +9548,65 @@
     "signals": [
      "Monitoring pre-match lineups and news"
     ],
-    "checkedAt": "2026-12-30T14:31:28Z"
+    "checkedAt": "2026-12-30T15:13:46Z"
+   }
+  },
+  "hockey|K-Vantaa vs TUTO": {
+   "sport": "hockey",
+   "homeTeam": "K-Vantaa",
+   "awayTeam": "TUTO",
+   "match": "K-Vantaa vs TUTO",
+   "league": "Mestis",
+   "eventDate": "2026-12-30",
+   "eventTime": "17:30",
+   "kickoffUtc": "2026-12-30T16:30:00Z",
+   "predictionGrade": "D",
+   "qualifies": true,
+   "isTopPick": false,
+   "competitionType": "league",
+   "source": "snapshots",
+   "side": "home",
+   "openOdds": 1.87,
+   "morningOdds": null,
+   "afternoonOdds": 1.769,
+   "currentOdds": 1.971,
+   "changePct": 5.4,
+   "morningToAfternoonPct": null,
+   "direction": "up",
+   "velocity": "steady_rise",
+   "firstTs": "2026-12-30T12:36:45Z",
+   "lastTs": "2026-12-30T15:06:25Z",
+   "snapshots": 3,
+   "trajectory": [
+    {
+     "ts": "2026-12-30T12:36:45Z",
+     "price": 1.87
+    },
+    {
+     "ts": "2026-12-30T14:24:12Z",
+     "price": 1.769
+    },
+    {
+     "ts": "2026-12-30T15:06:25Z",
+     "price": 1.971
+    }
+   ],
+   "otherSide": {
+    "side": "away",
+    "openOdds": 1.87,
+    "currentOdds": 1.775,
+    "changePct": -5.1,
+    "direction": "down"
+   },
+   "cause": {
+    "category": "market_unknown",
+    "label": "Unconfirmed Market Move",
+    "confidence": "low",
+    "summary": "Line moved +5.4% with no verified public catalyst yet.",
+    "signals": [
+     "Monitoring pre-match lineups and news"
+    ],
+    "checkedAt": "2026-12-30T15:13:46Z"
    }
   },
   "basketball|North Carolina vs California": {
@@ -8310,7 +9658,7 @@
     "signals": [
      "Monitoring pre-match lineups and news"
     ],
-    "checkedAt": "2026-12-30T14:31:28Z"
+    "checkedAt": "2026-12-30T15:13:46Z"
    }
   },
   "basketball|Ohio State vs Oregon": {
@@ -8358,7 +9706,7 @@
     "signals": [
      "Monitoring pre-match lineups and news"
     ],
-    "checkedAt": "2026-12-30T14:31:28Z"
+    "checkedAt": "2026-12-30T15:13:46Z"
    }
   },
   "hockey|TPS Turku vs Hämeenlinna": {
@@ -8406,59 +9754,7 @@
     "signals": [
      "Monitoring pre-match lineups and news"
     ],
-    "checkedAt": "2026-12-30T14:31:28Z"
-   }
-  },
-  "volleyball|Chaumont vs Tourcoing": {
-   "sport": "volleyball",
-   "homeTeam": "Chaumont",
-   "awayTeam": "Tourcoing",
-   "match": "Chaumont vs Tourcoing",
-   "league": "Ligue A",
-   "eventDate": "2026-12-30",
-   "eventTime": "20:00",
-   "kickoffUtc": "2026-12-30T19:00:00Z",
-   "predictionGrade": "C",
-   "qualifies": true,
-   "isTopPick": false,
-   "competitionType": "league",
-   "source": "snapshots",
-   "side": "away",
-   "openOdds": 1.53,
-   "morningOdds": null,
-   "afternoonOdds": 1.61,
-   "currentOdds": 1.61,
-   "changePct": 5.2,
-   "morningToAfternoonPct": null,
-   "direction": "up",
-   "velocity": "steady_rise",
-   "firstTs": "2026-12-30T11:50:24Z",
-   "lastTs": "2026-12-30T12:45:12Z",
-   "snapshots": 3,
-   "trajectory": [
-    {
-     "ts": "2026-12-30T11:50:24Z",
-     "price": 1.53
-    },
-    {
-     "ts": "2026-12-30T12:33:23Z",
-     "price": 1.61
-    },
-    {
-     "ts": "2026-12-30T12:45:12Z",
-     "price": 1.61
-    }
-   ],
-   "otherSide": null,
-   "cause": {
-    "category": "market_unknown",
-    "label": "Unconfirmed Market Move",
-    "confidence": "low",
-    "summary": "Line moved +5.2% with no verified public catalyst yet.",
-    "signals": [
-     "Monitoring pre-match lineups and news"
-    ],
-    "checkedAt": "2026-12-30T14:31:28Z"
+    "checkedAt": "2026-12-30T15:13:46Z"
    }
   },
   "basketball|BC Kalev vs VEF Riga": {
@@ -8506,7 +9802,211 @@
     "signals": [
      "Monitoring pre-match lineups and news"
     ],
-    "checkedAt": "2026-12-30T14:31:28Z"
+    "checkedAt": "2026-12-30T15:13:46Z"
+   }
+  },
+  "football|Coventry vs Brentford": {
+   "sport": "football",
+   "homeTeam": "Coventry",
+   "awayTeam": "Brentford",
+   "match": "Coventry vs Brentford",
+   "league": "Premier League",
+   "eventDate": "2026-12-30",
+   "eventTime": "20:30",
+   "kickoffUtc": "2026-12-30T19:30:00Z",
+   "predictionGrade": "C",
+   "qualifies": true,
+   "isTopPick": false,
+   "competitionType": "league",
+   "source": "snapshots",
+   "side": "home",
+   "openOdds": 4.52,
+   "morningOdds": null,
+   "afternoonOdds": 4.7,
+   "currentOdds": 4.75,
+   "changePct": 5.1,
+   "morningToAfternoonPct": null,
+   "direction": "up",
+   "velocity": "steady_rise",
+   "firstTs": "2026-12-30T12:35:54Z",
+   "lastTs": "2026-12-30T15:07:47Z",
+   "snapshots": 4,
+   "trajectory": [
+    {
+     "ts": "2026-12-30T12:35:54Z",
+     "price": 4.52
+    },
+    {
+     "ts": "2026-12-30T12:45:12Z",
+     "price": 4.52
+    },
+    {
+     "ts": "2026-12-30T14:23:57Z",
+     "price": 4.7
+    },
+    {
+     "ts": "2026-12-30T15:07:47Z",
+     "price": 4.75
+    }
+   ],
+   "otherSide": null,
+   "cause": {
+    "category": "lineup_injury",
+    "label": "Lineup / Injury News",
+    "confidence": "high",
+    "summary": "Coventry missing Caleb Yirenkyi (Yellow cards), Haji Wright (Thigh), Miguel Angel Brau (Other) — price drifted against Coventry.",
+    "signals": [
+     "3 notable absences for Coventry"
+    ],
+    "checkedAt": "2026-12-30T15:13:46Z"
+   }
+  },
+  "football|Entebbe UPPC vs Villa": {
+   "sport": "football",
+   "homeTeam": "Entebbe UPPC",
+   "awayTeam": "Villa",
+   "match": "Entebbe UPPC vs Villa",
+   "league": "Premier League",
+   "eventDate": "2026-12-30",
+   "eventTime": "16:00",
+   "kickoffUtc": "2026-12-30T15:00:00Z",
+   "predictionGrade": "D",
+   "qualifies": true,
+   "isTopPick": false,
+   "competitionType": "league",
+   "source": "snapshots",
+   "side": "away",
+   "openOdds": 2.74,
+   "morningOdds": null,
+   "afternoonOdds": 2.73,
+   "currentOdds": 2.6,
+   "changePct": -5.1,
+   "morningToAfternoonPct": null,
+   "direction": "down",
+   "velocity": "steady_drop",
+   "firstTs": "2026-12-30T12:35:54Z",
+   "lastTs": "2026-12-30T15:07:47Z",
+   "snapshots": 3,
+   "trajectory": [
+    {
+     "ts": "2026-12-30T12:35:54Z",
+     "price": 2.74
+    },
+    {
+     "ts": "2026-12-30T14:23:57Z",
+     "price": 2.73
+    },
+    {
+     "ts": "2026-12-30T15:07:47Z",
+     "price": 2.6
+    }
+   ],
+   "otherSide": null,
+   "cause": {
+    "category": "market_unknown",
+    "label": "Unconfirmed Market Move",
+    "confidence": "low",
+    "summary": "Line moved -5.1% with no verified public catalyst yet.",
+    "signals": [
+     "Monitoring pre-match lineups and news"
+    ],
+    "checkedAt": "2026-12-30T15:13:46Z"
+   }
+  },
+  "basketball|Loyola Maryland vs Boston University": {
+   "sport": "basketball",
+   "homeTeam": "Loyola Maryland",
+   "awayTeam": "Boston University",
+   "match": "Loyola Maryland vs Boston University",
+   "league": "NCAA",
+   "eventDate": "2026-12-30",
+   "eventTime": "20:00",
+   "kickoffUtc": "2026-12-30T19:00:00Z",
+   "predictionGrade": "C",
+   "qualifies": false,
+   "isTopPick": false,
+   "competitionType": "league",
+   "source": "snapshots",
+   "side": "home",
+   "openOdds": 5.5,
+   "morningOdds": null,
+   "afternoonOdds": 5.78,
+   "currentOdds": 5.78,
+   "changePct": 5.1,
+   "morningToAfternoonPct": null,
+   "direction": "up",
+   "velocity": "steady_rise",
+   "firstTs": "2026-12-30T12:36:05Z",
+   "lastTs": "2026-12-30T15:08:27Z",
+   "snapshots": 2,
+   "trajectory": [
+    {
+     "ts": "2026-12-30T12:36:05Z",
+     "price": 5.5
+    },
+    {
+     "ts": "2026-12-30T15:08:27Z",
+     "price": 5.78
+    }
+   ],
+   "otherSide": null,
+   "cause": {
+    "category": "market_unknown",
+    "label": "Unconfirmed Market Move",
+    "confidence": "low",
+    "summary": "Line moved +5.1% with no verified public catalyst yet.",
+    "signals": [
+     "Monitoring pre-match lineups and news"
+    ],
+    "checkedAt": "2026-12-30T15:13:46Z"
+   }
+  },
+  "basketball|AEL vs AEK Larnaca": {
+   "sport": "basketball",
+   "homeTeam": "AEL",
+   "awayTeam": "AEK Larnaca",
+   "match": "AEL vs AEK Larnaca",
+   "league": "Division A",
+   "eventDate": "2026-12-30",
+   "eventTime": "18:00",
+   "kickoffUtc": "2026-12-30T17:00:00Z",
+   "predictionGrade": "F",
+   "qualifies": false,
+   "isTopPick": false,
+   "competitionType": "league",
+   "source": "snapshots",
+   "side": "home",
+   "openOdds": 4.0,
+   "morningOdds": null,
+   "afternoonOdds": 4.0,
+   "currentOdds": 4.2,
+   "changePct": 5.0,
+   "morningToAfternoonPct": null,
+   "direction": "up",
+   "velocity": "steady_rise",
+   "firstTs": "2026-12-30T14:27:15Z",
+   "lastTs": "2026-12-30T15:08:27Z",
+   "snapshots": 2,
+   "trajectory": [
+    {
+     "ts": "2026-12-30T14:27:15Z",
+     "price": 4.0
+    },
+    {
+     "ts": "2026-12-30T15:08:27Z",
+     "price": 4.2
+    }
+   ],
+   "otherSide": null,
+   "cause": {
+    "category": "market_unknown",
+    "label": "Unconfirmed Market Move",
+    "confidence": "low",
+    "summary": "Line moved +5.0% with no verified public catalyst yet.",
+    "signals": [
+     "Monitoring pre-match lineups and news"
+    ],
+    "checkedAt": "2026-12-30T15:13:46Z"
    }
   },
   "hockey|Dubnica vs Povazska Bystrica": {
@@ -8554,7 +10054,59 @@
     "signals": [
      "Monitoring pre-match lineups and news"
     ],
-    "checkedAt": "2026-12-30T14:31:28Z"
+    "checkedAt": "2026-12-30T15:13:46Z"
+   }
+  },
+  "basketball|Youngstown State vs Northern Illinois": {
+   "sport": "basketball",
+   "homeTeam": "Youngstown State",
+   "awayTeam": "Northern Illinois",
+   "match": "Youngstown State vs Northern Illinois",
+   "league": "NCAA",
+   "eventDate": "2026-12-30",
+   "eventTime": "00:00",
+   "kickoffUtc": "2026-12-30T23:00:00Z",
+   "predictionGrade": "C",
+   "qualifies": false,
+   "isTopPick": false,
+   "competitionType": "league",
+   "source": "snapshots",
+   "side": "home",
+   "openOdds": 1.962,
+   "morningOdds": null,
+   "afternoonOdds": 1.952,
+   "currentOdds": 2.06,
+   "changePct": 5.0,
+   "morningToAfternoonPct": null,
+   "direction": "up",
+   "velocity": "steady_rise",
+   "firstTs": "2026-12-30T12:36:05Z",
+   "lastTs": "2026-12-30T15:08:27Z",
+   "snapshots": 3,
+   "trajectory": [
+    {
+     "ts": "2026-12-30T12:36:05Z",
+     "price": 1.962
+    },
+    {
+     "ts": "2026-12-30T14:27:15Z",
+     "price": 1.952
+    },
+    {
+     "ts": "2026-12-30T15:08:27Z",
+     "price": 2.06
+    }
+   ],
+   "otherSide": null,
+   "cause": {
+    "category": "market_unknown",
+    "label": "Unconfirmed Market Move",
+    "confidence": "low",
+    "summary": "Line moved +5.0% with no verified public catalyst yet.",
+    "signals": [
+     "Monitoring pre-match lineups and news"
+    ],
+    "checkedAt": "2026-12-30T15:13:46Z"
    }
   }
  }
