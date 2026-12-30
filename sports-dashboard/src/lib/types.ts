@@ -447,6 +447,7 @@ export interface Match {
   } | null
   oddsMove?: OddsMove | null
   teamNews?: TeamNews | null
+  squadAnalysis?: SquadAnalysis | null
   /** Set by the backend paywall when premium (Grade A) data is masked for non-subscribers. */
   locked?: boolean
 }
@@ -636,6 +637,39 @@ export interface TeamNewsPlayer {
   importance: 'star' | 'key' | 'other'
   status: 'out' | 'doubtful' | 'bench'
   reason?: string
+}
+
+export interface SquadPlayerIssue {
+  name: string
+  importance: 'star' | 'key' | 'other' | string
+  status: 'out' | 'doubtful' | string
+  reason: string
+  isGoalie?: boolean
+}
+
+export interface SquadSideReport {
+  team: string
+  status: 'confirmed_xi' | 'expected_xi' | 'injury_report' | 'no_absences' | 'no_data' | string
+  statusLabelPl: string
+  statusLabelEn: string
+  starters: string[]
+  goalie: { name: string; status: string; reason: string } | null
+  starsOut: SquadPlayerIssue[]
+  keyOut: SquadPlayerIssue[]
+  doubtful: SquadPlayerIssue[]
+  otherOut: SquadPlayerIssue[]
+  fatigue: { matches7d: number; daysSinceLast: number | null; high: boolean } | null
+  severityScore: number
+}
+
+export interface SquadAnalysis {
+  hasData: boolean
+  home: SquadSideReport
+  away: SquadSideReport
+  edgeSide: 'home' | 'away' | 'even' | 'unknown' | string
+  pickImpact: 'supports_pick' | 'weakens_pick' | 'neutral' | 'unknown' | string
+  summaryPl: string
+  summaryEn: string
 }
 
 export interface TeamNews {

@@ -37,6 +37,7 @@ import { TeamHistoryPanel } from './TeamHistoryPanel'
 import { MatchStandingsPanel } from './MatchStandingsPanel'
 import { LiveMatchPanel } from './LiveMatchPanel'
 import { OddsMoveLine, TeamNewsLine, TeamNewsPanel } from './PickSignals'
+import { OddsCompareTable } from './OddsCompareTable'
 import type { LiveScore, Match } from '@/lib/types'
 
 const OUTDOOR_SPORTS = new Set(['football', 'baseball', 'rugby'])
@@ -262,7 +263,7 @@ export function MatchDetailView({
           ? (PREDICTION_LABELS[scoringPickNorm] ?? scoringPickNorm)
           : '-'
   const hasRealEv = match.scoring?.ev != null && Number.isFinite(match.scoring.ev) && match.scoring.ev > -99
-  const showNewsTab = Boolean(match.teamNews)
+  const showNewsTab = Boolean(match.teamNews || match.squadAnalysis?.hasData)
   const showTableTab = !INDIVIDUAL_STANDINGS_SPORTS.has(match.sport)
   const isLiveNow = liveScore?.status === 'live' || liveScore?.status === 'halftime'
   const showLiveTab = Boolean(liveEventId) && (isLiveNow || liveScore?.status === 'finished' || initialTab === 'live')
@@ -505,7 +506,7 @@ export function MatchDetailView({
           </TabsContent>
 
           {/* ── Odds tab ── */}
-          <TabsContent value="odds" className="mt-4 min-w-0">
+          <TabsContent value="odds" className="mt-4 min-w-0 space-y-4">
             {match.odds ? (
               <div className="rounded-xl border bg-card p-3 sm:p-4 space-y-4">
                 <div className="flex items-center justify-between gap-2">
@@ -534,10 +535,16 @@ export function MatchDetailView({
             ) : (
               <EmptyState text="No odds data available." />
             )}
+            <OddsCompareTable match={match} />
           </TabsContent>
 
           <TabsContent value="news" className="mt-4 min-w-0">
-            <TeamNewsPanel news={match.teamNews} home={match.homeTeam} away={match.awayTeam} />
+            <TeamNewsPanel
+              news={match.teamNews}
+              squadAnalysis={match.squadAnalysis}
+              home={match.homeTeam}
+              away={match.awayTeam}
+            />
           </TabsContent>
 
           {/* ── H2H tab ── */}

@@ -1611,6 +1611,18 @@ def run_sport(
         if snap_rows:
             odds_snapshots_recorded = _om.record_snapshots(date_str, snap_src, snap_rows, root=os.path.dirname(os.path.abspath(__file__)))
             print(f"   📈 Zapisano {odds_snapshots_recorded} snapshotów kursów ({snap_src} @ {date_str})")
+            if date_str == today_utc and odds_snapshots_recorded > 0:
+                try:
+                    from tools import odds_cause_analyzer as _oca
+                    _oca.analyze_day(
+                        date_str,
+                        root=os.path.dirname(os.path.abspath(__file__)),
+                        use_search=False,
+                        write_file=True,
+                    )
+                    _om._CTX.pop((date_str, os.path.dirname(os.path.abspath(__file__))), None)
+                except Exception as _ce:
+                    print(f"   ⚠️ Odds cause refresh błąd (pomijam): {_ce}")
     except Exception as e:
         print(f"   ⚠️ Odds snapshot błąd (pomijam): {e}")
 

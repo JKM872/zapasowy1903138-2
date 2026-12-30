@@ -1130,13 +1130,17 @@ def _apply_availability(matches: list, date_str) -> None:
 
 
 def _apply_odds_and_news(matches: list, date_str) -> None:
-    """oddsMove (dropping-odds archive / TOP live checks) and teamNews per match."""
+    """oddsMove (dropping-odds archive / TOP live checks), teamNews and squadAnalysis per match."""
     if not date_str:
         return
     try:
         import odds_movement as om
     except Exception:
         return
+    try:
+        from tools import squad_analysis as sa
+    except Exception:
+        sa = None
     for m in matches:
         try:
             h, a = m.get('homeTeam') or '', m.get('awayTeam') or ''
@@ -1151,6 +1155,10 @@ def _apply_odds_and_news(matches: list, date_str) -> None:
                 bits = [f"home {om.arrow(mv['pick'])}" if mv.get('pick') else '',
                         f"away {om.arrow(mv['opponent'])}" if mv.get('opponent') else '']
                 mv['line'] = 'Odds move: ' + ', '.join(b for b in bits if b)
+            if sa is not None:
+                sq = sa.analyze_squads(m, date_str, m.get('sport') or '', h, a, pick_side=side)
+                if sq.get('hasData'):
+                    m['squadAnalysis'] = sq
         except Exception as e:
             logger.debug('odds/news enrich failed: %s', e)
 
@@ -4721,6 +4729,32 @@ def _mask_mover_list(movers: list, is_live_date: bool, subscriber: bool, per_dir
                 'causeLabel': cause.get('label'),
             })
     return out
+
+
+@app.route('/api/odds-compare', methods=['GET'])
+def get_odds_compare():
+    """Compare Pinnacle sharp fair line against multiple bookmakers for one match."""
+    event_id = (request.args.get('event_id') or '').strip()
+    sport = (request.args.get('sport') or 'football').strip().lower()
+    home = (request.args.get('home') or '').strip()
+    away = (request.args.get('away') or '').strip()
+    day = (request.args.get('date') or '').strip()[:10]
+    if not event_id and not home:
+        return jsonify({'error': 'event_id or home is required'}), 400
+    try:
+        from tools.odds_compare import compare_match_odds
+        data = compare_match_odds(
+            event_id=event_id,
+            sport=sport,
+            home=home,
+            away=away,
+            day=day,
+            live_fetch=bool(event_id),
+        )
+        return jsonify(data)
+    except Exception as e:
+        logger.warning('odds-compare failed: %s', e)
+        return jsonify({'error': 'odds comparison unavailable'}), 503
 
 
 @app.route('/api/odds-movements', methods=['GET'])

@@ -948,22 +948,196 @@ _CARDS_START = '<!--MATCH-CARDS-START-->'
 _CARDS_END = '<!--MATCH-CARDS-END-->'
 
 
+_CAUSE_LABELS_PL = {
+    'lineup_injury': '🩹 Skład / Kontuzje',
+    'confirmed_xi': '✅ Potwierdzony skład / Bramkarz',
+    'fatigue_schedule': '📅 Zmęczenie / Terminarz',
+    'cup_rotation': '🔄 Ryzyko rotacji (puchar)',
+    'motivation_context': '🏆 Stawka meczu / Tabela',
+    'weather_pitch': '🌧️ Pogoda / Warunki',
+    'coach_offfield': '📰 Trener / News',
+    'sharp_money': '⚡ Ostry kapitał / Korekta rynku',
+    'market_unknown': '❓ Ruch rynkowy (bez potwierdzonej przyczyny)',
+}
+
+
+def _match_fair_info(match, side):
+    """Compute No-Vig fair odds & vig% for the match odds."""
+    try:
+        from pinnacle_full_odds import remove_vig_three_way, remove_vig_two_way
+        ho = safe_float(match.get('home_odds'))
+        do = safe_float(match.get('draw_odds'))
+        ao = safe_float(match.get('away_odds'))
+        odds_obj = match.get('odds') if isinstance(match.get('odds'), dict) else {}
+        if not ho:
+            ho = safe_float(odds_obj.get('home'))
+        if not do:
+            do = safe_float(odds_obj.get('draw'))
+        if not ao:
+            ao = safe_float(odds_obj.get('away'))
+        if not (ho and ao and ho > 1.0 and ao > 1.0):
+            return None, None, None
+        if do and do > 1.0:
+            fh, fd, fa, vig = remove_vig_three_way(ho, do, ao)
+        else:
+            fh, fa, vig = remove_vig_two_way(ho, ao)
+            fd = None
+        pick_o = ho if side == 'home' else (ao if side == 'away' else (do if side == 'draw' else None))
+        pick_p = fh if side == 'home' else (fa if side == 'away' else (fd if side == 'draw' else None))
+        fair_o = round(100.0 / pick_p, 2) if pick_p and pick_p > 0 else None
+        return pick_o, fair_o, vig
+    except Exception:
+        return None, None, None
+
+
 def _odds_move_html(match, day, home, away, focus_team=None) -> str:
-    """One short line: are the odds on our pick rising or falling (no team news here)."""
+    """Styled odds movement block: Open -> 08:00 -> 15:00 -> Now, Fair no-vig odds & cause."""
+    from html import escape as _esc
     try:
         import odds_movement as om
-        sc = match.get('scoring') if isinstance(match.get('scoring'), dict) else {}
-        # Same pick the card's "Typ modelu" line shows (scoring_pick, else Forebet).
         pick = _model_pick_code(match, _is_tennis_match(match))[0] or om.displayed_pick(match)
         side = om.side_of_pick(pick, str(home), str(away))
-        lines = om.mail_lines(str(day or '')[:10], str(match.get('sport') or 'football').lower(),
-                              str(home), str(away), side, news=False)
+        item: Dict[str, Any] = {}
+        om.enrich(
+            item,
+            str(day or '')[:10],
+            str(match.get('sport') or 'football').lower(),
+            str(home),
+            str(away),
+            side,
+            root=om.ROOT,
+        )
+        mv = item.get('oddsMove') or {}
+    except Exception:
+        side = focus_team if focus_team in ('home', 'away') else None
+        mv = {}
+
+    pick_o, fair_o, vig = _match_fair_info(match, side or focus_team)
+    fair_txt = f' · Fair bez marży: <b>{fair_o:.2f}</b>' if fair_o else ''
+    if vig is not None:
+        fair_txt += f' (marża {vig:.1f}%)'
+
+    if not mv:
+        if not pick_o:
+            return ''
+        return (
+            '<div style="margin-top: 8px; padding: 8px 10px; background: #f4f6f9; '
+            'border: 1px solid #e1e6ed; border-radius: 8px; font-size: 11px; color: #455a64; text-align: left;">'
+            f'📌 <b>Kurs bazowy (otwarcie):</b> {pick_o:.2f}{fair_txt}'
+            ' <span style="color: #78909c;">— pełne porównanie ruchu o 15:00</span>'
+            '</div>'
+        )
+
+    p_mv = mv.get('pick')
+    op_mv = mv.get('opponent')
+    st = mv.get('stance')
+    bg, bdr, fg = (
+        ('#e8f5e9', '#a5d6a7', '#1b5e20') if st == 'with'
+        else ('#ffebee', '#ef9a9a', '#b71c1c') if st == 'against'
+        else ('#f4f6f9', '#dce2ea', '#455a64')
+    )
+    parts: List[str] = []
+    if p_mv:
+        pts = [f"{p_mv['opening']:.2f}"]
+        if mv.get('morningOdds'):
+            pts.append(f"08:00 {float(mv['morningOdds']):.2f}")
+        if mv.get('afternoonOdds'):
+            pts.append(f"15:00 {float(mv['afternoonOdds']):.2f}")
+        pts.append(f"{p_mv['current']:.2f}")
+        arrow = '▼' if p_mv['direction'] == 'down' else ('▲' if p_mv['direction'] == 'up' else '=')
+        verdict = 'rynek ZA typem' if st == 'with' else ('rynek PRZECIW typowi' if st == 'against' else 'stabilny')
+        parts.append(
+            f"<b>📈 Ruch kursu:</b> {' → '.join(pts)} "
+            f"<span style='font-weight:bold;'>({arrow}{abs(p_mv['changePct']):.1f}% · {verdict})</span>"
+        )
+    elif op_mv:
+        arrow = '▼' if op_mv['direction'] == 'down' else ('▲' if op_mv['direction'] == 'up' else '=')
+        parts.append(
+            f"<b>📈 Kurs rywala:</b> {op_mv['opening']:.2f} → {op_mv['current']:.2f} "
+            f"({arrow}{abs(op_mv['changePct']):.1f}%)"
+        )
+    if fair_o:
+        parts.append(f"<span style='color:#455a64;'>Fair bez marży: <b>{fair_o:.2f}</b>"
+                     + (f" (marża {vig:.1f}%)" if vig is not None else '') + "</span>")
+
+    cause = mv.get('cause') if isinstance(mv.get('cause'), dict) else None
+    cause_html = ''
+    if cause and cause.get('summary'):
+        c_lbl = _CAUSE_LABELS_PL.get(str(cause.get('category') or ''), '🔍 Przyczyna ruchu')
+        cause_html = (
+            f"<div style='margin-top: 4px; padding-top: 4px; border-top: 1px dashed {bdr}; "
+            f"font-size: 11px; color: #37474f;'><b>{_esc(c_lbl)}:</b> {_esc(str(cause['summary']))}</div>"
+        )
+
+    return (
+        f'<div style="margin-top: 8px; padding: 8px 10px; background: {bg}; border: 1px solid {bdr}; '
+        f'border-radius: 8px; font-size: 11px; color: {fg}; text-align: left;">'
+        f'{" · ".join(parts)}{cause_html}</div>'
+    )
+
+
+def _squad_analysis_html(match, day, home, away, focus_team=None) -> str:
+    """Two-column professional squad & lineup breakdown card for PicklyPro Engine emails."""
+    from html import escape as _esc
+    try:
+        from tools import squad_analysis as sa
+        import odds_movement as om
+        pick = _model_pick_code(match, _is_tennis_match(match))[0] or om.displayed_pick(match)
+        side = om.side_of_pick(pick, str(home), str(away)) or (focus_team if focus_team in ('home', 'away') else None)
+        rep = sa.analyze_squads(match, str(day or '')[:10], str(match.get('sport') or 'football').lower(),
+                                str(home), str(away), pick_side=side, root=sa.ROOT)
     except Exception:
         return ''
-    if not lines:
+    if not rep or not rep.get('hasData'):
         return ''
-    from html import escape as _esc
-    return f'<div style="margin-top: 6px; font-size: 12px; color: #555;">{_esc(lines[0])}</div>'
+
+    edge = rep.get('edgeSide')
+    impact = rep.get('pickImpact')
+    if impact == 'weakens_pick':
+        badge_bg, badge_txt = '#d32f2f', '⚠️ Uwaga: osłabienie naszego typu'
+    elif impact == 'supports_pick':
+        badge_bg, badge_txt = '#2e7d32', '✅ Przewaga kadrowa za typem'
+    elif edge in ('home', 'away'):
+        badge_bg, badge_txt = '#1565c0', f"Przewaga kadrowa: {home if edge == 'home' else away}"
+    else:
+        badge_bg, badge_txt = '#546e7a', 'Równowaga kadrowa'
+
+    def _side_col(s_rep, label_icon):
+        lines = [
+            f"<div style='font-size:11px;font-weight:bold;color:#1a237e;'>{label_icon} {_esc(str(s_rep['team']))}</div>",
+            f"<div style='font-size:10px;color:#546e7a;margin-bottom:4px;'>{_esc(s_rep['statusLabelPl'])}</div>",
+        ]
+        if s_rep.get('goalie'):
+            g = s_rep['goalie']
+            g_col = '#d32f2f' if g.get('status') in ('out', 'backup') else '#2e7d32'
+            lines.append(f"<div style='font-size:10px;color:{g_col};margin-bottom:3px;'>🧤 Bramkarz: {_esc(g['name'])} ({_esc(g['reason'])})</div>")
+        if s_rep.get('starters'):
+            lines.append(f"<div style='font-size:10px;color:#37474f;margin-bottom:3px;'><b>XI/Start:</b> {_esc(', '.join(s_rep['starters'][:6]))}</div>")
+        for p in s_rep.get('starsOut') or []:
+            lines.append(f"<div style='font-size:10px;color:#c62828;'>★ {_esc(p['name'])} — {_esc(p['reason'])}</div>")
+        for p in (s_rep.get('keyOut') or [])[:3]:
+            lines.append(f"<div style='font-size:10px;color:#e65100;'>• {_esc(p['name'])} — {_esc(p['reason'])}</div>")
+        for p in (s_rep.get('doubtful') or [])[:2]:
+            lines.append(f"<div style='font-size:10px;color:#f57f17;'>? {_esc(p['name'])} — {_esc(p['reason'])}</div>")
+        if s_rep.get('fatigue') and s_rep['fatigue'].get('high'):
+            lines.append(f"<div style='font-size:10px;color:#6a1b9a;margin-top:2px;'>📅 {s_rep['fatigue']['matches7d']} mecze w 7 dni</div>")
+        if not (s_rep.get('starsOut') or s_rep.get('keyOut') or s_rep.get('doubtful')):
+            lines.append("<div style='font-size:10px;color:#607d8b;'>Brak kluczowych absencji</div>")
+        return ''.join(lines)
+
+    return (
+        '<div style="margin-bottom:12px;padding:10px;background:#ffffff;border:1px solid #dfe5ec;border-radius:8px;text-align:left;">'
+        '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px;">'
+        '<span style="font-size:11px;font-weight:bold;color:#1a237e;">📋 Profesjonalna analiza składów</span>'
+        f'<span style="background:{badge_bg};color:#fff;padding:2px 8px;border-radius:10px;font-size:10px;font-weight:bold;">{_esc(badge_txt)}</span>'
+        '</div>'
+        '<table style="width:100%;border-collapse:collapse;"><tr>'
+        f'<td style="width:50%;vertical-align:top;padding-right:8px;border-right:1px solid #eee;">{_side_col(rep["home"], "🏠")}</td>'
+        f'<td style="width:50%;vertical-align:top;padding-left:8px;">{_side_col(rep["away"], "✈️")}</td>'
+        '</tr></table>'
+        f'<div style="margin-top:6px;padding-top:5px;border-top:1px dashed #e0e0e0;font-size:10px;color:#455a64;">{_esc(rep["summaryPl"])}</div>'
+        '</div>'
+    )
 
 
 _AVAIL_CACHE: Dict[str, Dict[str, Any]] = {}
@@ -1960,6 +2134,7 @@ def create_html_email(matches: List[Dict[str, Any]], date: str, sort_by: str = '
                     {_render_drop_badge(match)}
                     {_odds_move_html(match, date, home, away, focus_team)}
                     {_availability_html(match, date, home, away, focus_team) if show_availability else ''}
+                    {_squad_analysis_html(match, date, home, away, focus_team) if (forebet_layout and not is_tennis) else ''}
                 </div>
                 
                 <!-- DANE MECZU - GRID -->

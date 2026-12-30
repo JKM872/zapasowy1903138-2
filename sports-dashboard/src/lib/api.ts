@@ -762,6 +762,81 @@ export async function getDroppingOdds(params: {
   return fetchApi<DroppingOddsResponse>(`/api/dropping-odds${qs ? '?' + qs : ''}`)
 }
 
+export interface OddsCompareOutcomeQuote {
+  odds: number
+  opening: number | null
+  movement: 'UP' | 'DOWN' | null
+  changePct: number | null
+}
+
+export interface OddsCompareBookmaker {
+  slug: string
+  name: string
+  isSharp: boolean
+  home: OddsCompareOutcomeQuote | null
+  draw: OddsCompareOutcomeQuote | null
+  away: OddsCompareOutcomeQuote | null
+  homeOdds: number | null
+  drawOdds: number | null
+  awayOdds: number | null
+  vigPct: number | null
+}
+
+export interface OddsCompareBestPrice {
+  side: 'home' | 'draw' | 'away' | string
+  bestOdds: number
+  bestBook: string
+  pinnacleOdds: number | null
+  fairOdds: number | null
+  fairProb: number | null
+  vsPinnaclePct: number | null
+  evVsFairPct: number | null
+  isPositiveEv: boolean
+}
+
+export interface OddsCompareFairLine {
+  source: string
+  sourceMode: 'pinnacle' | 'lowest_vig' | string
+  vigPct: number | null
+  homeProb: number | null
+  drawProb: number | null
+  awayProb: number | null
+  homeFairOdds: number | null
+  drawFairOdds: number | null
+  awayFairOdds: number | null
+}
+
+export interface OddsCompareResponse {
+  eventId: string
+  sport: string
+  homeTeam: string
+  awayTeam: string
+  hasDraw: boolean
+  bookmakerCount: number
+  sharpBenchmark: string | null
+  fairLine: OddsCompareFairLine | null
+  bestPrices: Record<string, OddsCompareBestPrice>
+  bookmakers: OddsCompareBookmaker[]
+  oddsMove?: import('./types').OddsMove | null
+  updatedAt?: string
+}
+
+export async function getOddsCompare(params: {
+  eventId: string
+  sport: string
+  home?: string
+  away?: string
+  date?: string
+}): Promise<OddsCompareResponse> {
+  const sp = new URLSearchParams()
+  sp.set('event_id', params.eventId)
+  sp.set('sport', params.sport)
+  if (params.home) sp.set('home', params.home)
+  if (params.away) sp.set('away', params.away)
+  if (params.date) sp.set('date', params.date)
+  return fetchApi<OddsCompareResponse>(`/api/odds-compare?${sp.toString()}`)
+}
+
 // ============================================================================
 // TOP picks – public track record. Settled picks are public; unsettled ones
 // come back only for subscribers (server-side paywall), the rest as `locked`.

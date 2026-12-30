@@ -1,6 +1,6 @@
 'use client'
 
-import type { OddsMove, OddsMoveCause, OddsMoveSide, TeamNews, TeamNewsPlayer } from '@/lib/types'
+import type { OddsMove, OddsMoveCause, OddsMoveSide, SquadAnalysis, SquadSideReport, TeamNews, TeamNewsPlayer } from '@/lib/types'
 import { cn } from '@/lib/utils'
 
 function arrow(mv: OddsMoveSide): string {
@@ -146,19 +146,124 @@ function SideNews({ team, players, lineup, ours }: { team: string; players: Team
   )
 }
 
-export function TeamNewsPanel({ news, home, away }: { news?: TeamNews | null; home: string; away: string }) {
-  if (!news) return <p className="py-6 text-center text-sm text-muted-foreground">No confirmed team news yet</p>
+function SquadSideCard({ report, isEdge }: { report: SquadSideReport; isEdge: boolean }) {
   return (
-    <div className="space-y-3">
-      <p className="text-sm">{news.summary || 'No confirmed team news yet'}</p>
-      <div className="grid gap-3 sm:grid-cols-2">
-        <SideNews team={home} players={news.home} lineup={news.lineup?.home} ours={news.side === 'home'} />
-        <SideNews team={away} players={news.away} lineup={news.lineup?.away} ours={news.side === 'away'} />
+    <div className={cn('space-y-2 rounded-lg border p-3', isEdge && 'border-emerald-500/40 bg-emerald-500/[0.04]')}>
+      <div className="flex flex-wrap items-center justify-between gap-1.5">
+        <p className="text-sm font-semibold">{report.team}</p>
+        <span className="rounded-full border border-border bg-muted/50 px-2 py-0.5 text-[10px] text-muted-foreground">
+          {report.statusLabelEn}
+        </span>
       </div>
-      <p className="text-[10px] text-muted-foreground">
-        Source: {news.source}{news.confirmedLineup ? ' · confirmed line-ups' : ' · line-ups not confirmed yet'}
-        {news.checkedAt ? ` · checked ${new Date(news.checkedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}` : ''}
-      </p>
+      {report.goalie && (
+        <p className={cn(
+          'text-xs font-medium',
+          report.goalie.status === 'out' || report.goalie.status === 'backup' ? 'text-rose-400' : 'text-emerald-500',
+        )}>
+          Goalie: {report.goalie.name} ({report.goalie.reason})
+        </p>
+      )}
+      {report.starters.length > 0 && (
+        <div>
+          <p className="text-[10px] font-semibold uppercase text-muted-foreground">Expected / Confirmed Start</p>
+          <p className="mt-0.5 text-xs text-foreground">{report.starters.slice(0, 8).join(', ')}</p>
+        </div>
+      )}
+      {report.starsOut.length > 0 && (
+        <div>
+          <p className="text-[10px] font-semibold uppercase text-rose-400">Stars Out</p>
+          <ul className="text-xs space-y-0.5">
+            {report.starsOut.map((p, i) => (
+              <li key={`${p.name}-${i}`} className="font-semibold text-amber-400">★ {p.name} <span className="font-normal text-muted-foreground">({p.reason})</span></li>
+            ))}
+          </ul>
+        </div>
+      )}
+      {report.keyOut.length > 0 && (
+        <div>
+          <p className="text-[10px] font-semibold uppercase text-muted-foreground">Key Out</p>
+          <ul className="text-xs space-y-0.5">
+            {report.keyOut.map((p, i) => (
+              <li key={`${p.name}-${i}`}>• {p.name} <span className="text-muted-foreground">({p.reason})</span></li>
+            ))}
+          </ul>
+        </div>
+      )}
+      {report.doubtful.length > 0 && (
+        <div>
+          <p className="text-[10px] font-semibold uppercase text-amber-400">Doubtful</p>
+          <ul className="text-xs space-y-0.5">
+            {report.doubtful.map((p, i) => (
+              <li key={`${p.name}-${i}`}>? {p.name} <span className="text-muted-foreground">({p.reason})</span></li>
+            ))}
+          </ul>
+        </div>
+      )}
+      {report.fatigue?.high && (
+        <p className="text-[11px] font-medium text-violet-400">
+          Fixture fatigue: {report.fatigue.matches7d} games in 7 days
+        </p>
+      )}
+    </div>
+  )
+}
+
+export function TeamNewsPanel({
+  news,
+  squadAnalysis,
+  home,
+  away,
+}: {
+  news?: TeamNews | null
+  squadAnalysis?: SquadAnalysis | null
+  home: string
+  away: string
+}) {
+  if (!news && !squadAnalysis?.hasData) {
+    return <p className="py-6 text-center text-sm text-muted-foreground">No confirmed team news yet</p>
+  }
+  return (
+    <div className="space-y-4">
+      {squadAnalysis?.hasData && (
+        <div className="space-y-3 rounded-xl border bg-card p-3 sm:p-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <p className="text-sm font-semibold">Professional Squad Analysis</p>
+            {squadAnalysis.pickImpact === 'supports_pick' && (
+              <span className="rounded-full border border-emerald-500/40 bg-emerald-500/10 px-2 py-0.5 text-[10px] font-semibold text-emerald-500">
+                Supports our pick
+              </span>
+            )}
+            {squadAnalysis.pickImpact === 'weakens_pick' && (
+              <span className="rounded-full border border-rose-500/40 bg-rose-500/10 px-2 py-0.5 text-[10px] font-semibold text-rose-500">
+                Weakens our pick
+              </span>
+            )}
+            {squadAnalysis.edgeSide === 'even' && (
+              <span className="rounded-full border border-border bg-muted/50 px-2 py-0.5 text-[10px] font-semibold text-muted-foreground">
+                Balanced squads
+              </span>
+            )}
+          </div>
+          <p className="text-xs text-muted-foreground">{squadAnalysis.summaryEn}</p>
+          <div className="grid gap-3 sm:grid-cols-2">
+            <SquadSideCard report={squadAnalysis.home} isEdge={squadAnalysis.edgeSide === 'home'} />
+            <SquadSideCard report={squadAnalysis.away} isEdge={squadAnalysis.edgeSide === 'away'} />
+          </div>
+        </div>
+      )}
+      {news && (
+        <div className="space-y-3">
+          <p className="text-sm">{news.summary || 'No confirmed team news yet'}</p>
+          <div className="grid gap-3 sm:grid-cols-2">
+            <SideNews team={home} players={news.home} lineup={news.lineup?.home} ours={news.side === 'home'} />
+            <SideNews team={away} players={news.away} lineup={news.lineup?.away} ours={news.side === 'away'} />
+          </div>
+          <p className="text-[10px] text-muted-foreground">
+            {news.confirmedLineup ? 'Confirmed line-ups' : 'Line-ups not confirmed yet'}
+            {news.checkedAt ? ` · checked ${new Date(news.checkedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}` : ''}
+          </p>
+        </div>
+      )}
     </div>
   )
 }
