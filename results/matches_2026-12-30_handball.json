@@ -653,7 +653,7 @@
       "country": "",
       "sport": "handball",
       "matchUrl": "https://www.livesport.com/pl/mecz/pilka-reczna/leipzig-MkFoVzPN/neckarsulmer-8xT569es/?mid=dM3eZ0Z7",
-      "qualifies": false,
+      "qualifies": true,
       "channelQualifies": false,
       "channelSkipReasons": [
         "base_qualification_failed"
@@ -668,53 +668,201 @@
         "total": 2,
         "winRate": 50
       },
-      "homeForm": [],
-      "awayForm": [],
-      "homeFormHome": [],
-      "awayFormAway": [],
-      "formAdvantage": false,
-      "earlySeason": false,
+      "homeForm": [
+        "L",
+        "D",
+        "L",
+        "D",
+        "L"
+      ],
+      "awayForm": [
+        "W",
+        "L",
+        "W",
+        "L",
+        "D"
+      ],
+      "homeFormHome": [
+        "L",
+        "D",
+        "D",
+        "L",
+        "L"
+      ],
+      "awayFormAway": [
+        "W",
+        "W",
+        "D",
+        "L",
+        "L"
+      ],
+      "formAdvantage": true,
+      "earlySeason": true,
       "seasonFormConflict": false,
       "form": {
-        "home": [],
-        "away": [],
-        "homeAtHome": [],
-        "awayAtAway": [],
-        "homeClean": null,
-        "awayClean": null,
-        "homeAtHomeClean": null,
-        "awayAtAwayClean": null,
+        "home": [
+          "L",
+          "D",
+          "L",
+          "D",
+          "L"
+        ],
+        "away": [
+          "W",
+          "L",
+          "W",
+          "L",
+          "D"
+        ],
+        "homeAtHome": [
+          "L",
+          "D",
+          "D",
+          "L",
+          "L"
+        ],
+        "awayAtAway": [
+          "W",
+          "W",
+          "D",
+          "L",
+          "L"
+        ],
+        "homeClean": [
+          "L",
+          "D",
+          "L",
+          "D",
+          "L"
+        ],
+        "awayClean": [
+          "W",
+          "L",
+          "W",
+          "L",
+          "D"
+        ],
+        "homeAtHomeClean": [
+          "L",
+          "D",
+          "D",
+          "L",
+          "L"
+        ],
+        "awayAtAwayClean": [
+          "W",
+          "W",
+          "D",
+          "L",
+          "L"
+        ],
         "homeCup": null,
         "awayCup": null,
         "homeCupCompetitions": null,
         "awayCupCompetitions": null,
-        "homeCompetitions": null,
-        "awayCompetitions": null,
-        "homeSeason": null,
-        "awaySeason": null,
-        "homeAtHomeSeason": null,
-        "awayAtAwaySeason": null,
-        "homeSeasonMatches": null,
-        "awaySeasonMatches": null,
-        "friendliesExcluded": null
+        "homeCompetitions": [
+          "1. Bundesliga Kobiet (Niemcy)"
+        ],
+        "awayCompetitions": [
+          "1. Bundesliga Kobiet (Niemcy)"
+        ],
+        "homeSeason": [
+          "L"
+        ],
+        "awaySeason": [
+          "W"
+        ],
+        "homeAtHomeSeason": [
+          "L"
+        ],
+        "awayAtAwaySeason": [
+          "W"
+        ],
+        "homeSeasonMatches": 1,
+        "awaySeasonMatches": 1,
+        "friendliesExcluded": 0
       },
       "category": null,
       "nationalFriendly": false,
-      "odds": null,
-      "forebet": null,
-      "sofascore": null,
-      "sofascoreFound": null,
+      "odds": {
+        "home": 3.1,
+        "draw": 9.0,
+        "away": 1.45,
+        "bookmaker": "Pinnacle"
+      },
+      "forebet": {
+        "prediction": "2",
+        "probability": 54.0,
+        "exactScore": "29-29",
+        "overUnder": "Over 56.5",
+        "btts": null,
+        "homeProb": 40,
+        "drawProb": 6,
+        "awayProb": 54
+      },
+      "sofascore": {
+        "home": 58,
+        "draw": 5,
+        "away": 37,
+        "votes": 201
+      },
+      "sofascoreFound": true,
       "sofascoreSkipReason": null,
       "focusTeam": "home",
-      "scoring": null,
+      "scoring": {
+        "pick": "2",
+        "prob": 68.4,
+        "ev": -0.008,
+        "edge": -0.6,
+        "kelly": 0.0,
+        "confidence": 43.0,
+        "dataQuality": 0.91
+      },
       "tennis": null,
       "baseball": null,
       "confidence": 0,
       "value_bet": false,
-      "dataQuality": null,
-      "availability": null,
-      "explanation": null,
-      "predictionGrade": null
+      "dataQuality": {
+        "sources_available": 4,
+        "quality_score": 1.0,
+        "h2h_available": true,
+        "h2h_neutral": false,
+        "forebet_available": true,
+        "sofascore_available": true,
+        "gemini_available": true,
+        "odds_available": true,
+        "form_available": true,
+        "h2h_count": 3,
+        "consensus_strength": "moderate",
+        "market_model_gap": -0.566,
+        "skip_reason": null
+      },
+      "availability": {
+        "home_days_since_last": null,
+        "away_days_since_last": null,
+        "home_matches_last_7d": 5,
+        "away_matches_last_7d": 5,
+        "home_retirement_flag": false,
+        "away_retirement_flag": false,
+        "schedule_density_home": "normal",
+        "schedule_density_away": "normal",
+        "fatigue_risk": "high",
+        "availability_impact": 0.0
+      },
+      "explanation": {
+        "primary_factors": [
+          "Source consensus: moderate (2/4)",
+          "Form advantage confirmed"
+        ],
+        "risk_factors": [
+          "Fatigue risk: high"
+        ],
+        "data_quality_note": "4/4 sources available (quality: 100%)",
+        "availability_note": "",
+        "expected_edge": -0.6,
+        "consensus_note": "moderate (2 sources agree)"
+      },
+      "predictionGrade": "B"
     },
     {
       "id": 8847259964474259846,
@@ -1922,7 +2070,7 @@
       "country": "",
       "sport": "handball",
       "matchUrl": "https://www.livesport.com/pl/mecz/pilka-reczna/tus-lintfort-YeGRRwAQ/waiblingen-t4IofzJF/?mid=naQGgja6",
-      "qualifies": false,
+      "qualifies": true,
       "channelQualifies": false,
       "channelSkipReasons": [
         "base_qualification_failed"
@@ -1965,7 +2113,7 @@
         "W",
         "W"
       ],
-      "formAdvantage": false,
+      "formAdvantage": true,
       "earlySeason": false,
       "seasonFormConflict": false,
       "form": {
@@ -2064,21 +2212,86 @@
       },
       "category": null,
       "nationalFriendly": false,
-      "odds": null,
-      "forebet": null,
-      "sofascore": null,
-      "sofascoreFound": null,
+      "odds": {
+        "home": 3.55,
+        "draw": 9.5,
+        "away": 1.35,
+        "bookmaker": "Pinnacle"
+      },
+      "forebet": {
+        "prediction": "2",
+        "probability": 66.0,
+        "exactScore": "29-29",
+        "overUnder": "Over 56.5",
+        "btts": null,
+        "homeProb": 29,
+        "drawProb": 5,
+        "awayProb": 66
+      },
+      "sofascore": {
+        "home": 63,
+        "draw": 3,
+        "away": 34,
+        "votes": 67
+      },
+      "sofascoreFound": true,
       "sofascoreSkipReason": null,
       "focusTeam": "home",
-      "scoring": null,
+      "scoring": {
+        "pick": "2",
+        "prob": 72.0,
+        "ev": -0.028,
+        "edge": -2.1,
+        "kelly": 0.0,
+        "confidence": 40.0,
+        "dataQuality": 0.91
+      },
       "tennis": null,
       "baseball": null,
       "confidence": 0,
       "value_bet": false,
-      "dataQuality": null,
-      "availability": null,
-      "explanation": null,
-      "predictionGrade": null
+      "dataQuality": {
+        "sources_available": 4,
+        "quality_score": 1.0,
+        "h2h_available": true,
+        "h2h_neutral": false,
+        "forebet_available": true,
+        "sofascore_available": true,
+        "gemini_available": true,
+        "odds_available": true,
+        "form_available": true,
+        "h2h_count": 5,
+        "consensus_strength": "moderate",
+        "market_model_gap": -2.074,
+        "skip_reason": null
+      },
+      "availability": {
+        "home_days_since_last": null,
+        "away_days_since_last": null,
+        "home_matches_last_7d": 5,
+        "away_matches_last_7d": 5,
+        "home_retirement_flag": false,
+        "away_retirement_flag": false,
+        "schedule_density_home": "normal",
+        "schedule_density_away": "normal",
+        "fatigue_risk": "high",
+        "availability_impact": 0.0
+      },
+      "explanation": {
+        "primary_factors": [
+          "Model probability: 72%",
+          "Source consensus: moderate (2/4)",
+          "Form advantage confirmed"
+        ],
+        "risk_factors": [
+          "Fatigue risk: high"
+        ],
+        "data_quality_note": "4/4 sources available (quality: 100%)",
+        "availability_note": "",
+        "expected_edge": -2.1,
+        "consensus_note": "moderate (2 sources agree)"
+      },
+      "predictionGrade": "B"
     },
     {
       "id": 3483107822856453737,
@@ -4060,7 +4273,7 @@
       "country": "",
       "sport": "handball",
       "matchUrl": "https://www.livesport.com/pl/mecz/pilka-reczna/helsingborg-ANu2Pzta/savehof-QsGu1hEG/?mid=Q1HYUA4b",
-      "qualifies": false,
+      "qualifies": true,
       "channelQualifies": false,
       "channelSkipReasons": [
         "base_qualification_failed"
@@ -4075,53 +4288,221 @@
         "total": 5,
         "winRate": 20
       },
-      "homeForm": [],
-      "awayForm": [],
-      "homeFormHome": [],
-      "awayFormAway": [],
-      "formAdvantage": false,
+      "homeForm": [
+        "L",
+        "D",
+        "L",
+        "L",
+        "W"
+      ],
+      "awayForm": [
+        "W",
+        "W",
+        "W",
+        "W",
+        "W"
+      ],
+      "homeFormHome": [
+        "L",
+        "L",
+        "L",
+        "L",
+        "W"
+      ],
+      "awayFormAway": [
+        "W",
+        "W",
+        "W",
+        "W",
+        "W"
+      ],
+      "formAdvantage": true,
       "earlySeason": false,
       "seasonFormConflict": false,
       "form": {
-        "home": [],
-        "away": [],
-        "homeAtHome": [],
-        "awayAtAway": [],
-        "homeClean": null,
-        "awayClean": null,
-        "homeAtHomeClean": null,
-        "awayAtAwayClean": null,
+        "home": [
+          "L",
+          "D",
+          "L",
+          "L",
+          "W"
+        ],
+        "away": [
+          "W",
+          "W",
+          "W",
+          "W",
+          "W"
+        ],
+        "homeAtHome": [
+          "L",
+          "L",
+          "L",
+          "L",
+          "W"
+        ],
+        "awayAtAway": [
+          "W",
+          "W",
+          "W",
+          "W",
+          "W"
+        ],
+        "homeClean": [
+          "L",
+          "D",
+          "L",
+          "L",
+          "W"
+        ],
+        "awayClean": [
+          "W",
+          "W",
+          "W",
+          "W",
+          "W"
+        ],
+        "homeAtHomeClean": [
+          "L",
+          "L",
+          "L",
+          "L",
+          "W"
+        ],
+        "awayAtAwayClean": [
+          "W",
+          "W",
+          "W",
+          "W",
+          "W"
+        ],
         "homeCup": null,
-        "awayCup": null,
+        "awayCup": [
+          "W"
+        ],
         "homeCupCompetitions": null,
-        "awayCupCompetitions": null,
-        "homeCompetitions": null,
-        "awayCompetitions": null,
-        "homeSeason": null,
-        "awaySeason": null,
-        "homeAtHomeSeason": null,
-        "awayAtAwaySeason": null,
-        "homeSeasonMatches": null,
-        "awaySeasonMatches": null,
-        "friendliesExcluded": null
+        "awayCupCompetitions": [
+          "European League Kobiety (Europa)"
+        ],
+        "homeCompetitions": [
+          "Handbollsligan Kobiety (Szwecja)"
+        ],
+        "awayCompetitions": [
+          "Handbollsligan Kobiety (Szwecja)",
+          "European League Kobiety (Europa)"
+        ],
+        "homeSeason": [
+          "L",
+          "D",
+          "L",
+          "L",
+          "W"
+        ],
+        "awaySeason": [
+          "W",
+          "W",
+          "W",
+          "W",
+          "W"
+        ],
+        "homeAtHomeSeason": [
+          "L",
+          "L",
+          "L"
+        ],
+        "awayAtAwaySeason": [
+          "W",
+          "W",
+          "W",
+          "W",
+          "W"
+        ],
+        "homeSeasonMatches": 5,
+        "awaySeasonMatches": 5,
+        "friendliesExcluded": 0
       },
       "category": null,
       "nationalFriendly": false,
-      "odds": null,
-      "forebet": null,
-      "sofascore": null,
-      "sofascoreFound": null,
+      "odds": {
+        "home": 11.0,
+        "draw": 18.0,
+        "away": 1.04,
+        "bookmaker": "Pinnacle"
+      },
+      "forebet": {
+        "prediction": "2",
+        "probability": 83.0,
+        "exactScore": "25-30",
+        "overUnder": "Under 56.5",
+        "btts": null,
+        "homeProb": 13,
+        "drawProb": 4,
+        "awayProb": 83
+      },
+      "sofascore": {
+        "home": 8,
+        "draw": 4,
+        "away": 88,
+        "votes": 142
+      },
+      "sofascoreFound": true,
       "sofascoreSkipReason": null,
       "focusTeam": "home",
-      "scoring": null,
+      "scoring": {
+        "pick": "2",
+        "prob": 89.8,
+        "ev": -0.067,
+        "edge": -6.4,
+        "kelly": 0.0,
+        "confidence": 62.0,
+        "dataQuality": 0.91
+      },
       "tennis": null,
       "baseball": null,
       "confidence": 0,
       "value_bet": false,
-      "dataQuality": null,
-      "availability": null,
-      "explanation": null,
-      "predictionGrade": null
+      "dataQuality": {
+        "sources_available": 4,
+        "quality_score": 1.0,
+        "h2h_available": true,
+        "h2h_neutral": false,
+        "forebet_available": true,
+        "sofascore_available": true,
+        "gemini_available": true,
+        "odds_available": true,
+        "form_available": true,
+        "h2h_count": 1,
+        "consensus_strength": "strong",
+        "market_model_gap": -6.354,
+        "skip_reason": null
+      },
+      "availability": {
+        "home_days_since_last": null,
+        "away_days_since_last": null,
+        "home_matches_last_7d": 5,
+        "away_matches_last_7d": 5,
+        "home_retirement_flag": false,
+        "away_retirement_flag": false,
+        "schedule_density_home": "normal",
+        "schedule_density_away": "normal",
+        "fatigue_risk": "high",
+        "availability_impact": 0.0
+      },
+      "explanation": {
+        "primary_factors": [
+          "Model probability: 90%",
+          "Source consensus: strong (3/4)",
+          "Form advantage confirmed"
+        ],
+        "risk_factors": [
+          "Fatigue risk: high"
+        ],
+        "data_quality_note": "4/4 sources available (quality: 100%)",
+        "availability_note": "",
+        "expected_edge": -6.4,
+        "consensus_note": "strong (3 sources agree)"
+      },
+      "predictionGrade": "B"
     },
     {
       "id": 8546604784495888617,
