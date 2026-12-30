@@ -1,16 +1,17 @@
 {
-  "updatedAt": "2026-12-30T14:01:41Z",
-  "count": 296,
+  "updatedAt": "2026-12-30T14:31:21Z",
+  "count": 297,
   "lastRunTokenStats": {
-    "inputTokens": 0,
-    "outputTokens": 0,
-    "totalTokens": 0,
-    "textCalls": 0,
+    "inputTokens": 1092,
+    "outputTokens": 673,
+    "totalTokens": 1765,
+    "textCalls": 1,
     "decisionCalls": 19,
     "imageCalls": 0,
     "groundedCalls": 0,
     "modelsUsed": {
-      "gemini-decision-1": 19
+      "gemini-decision-1": 19,
+      "gemini-3.5-flash-lite": 1
     }
   },
   "articles": [
@@ -19,7 +20,7 @@
       "slug": "2026-12-30-football-crystal-palace-vs-bournemouth",
       "date": "2026-12-30",
       "time": "30.12.2026 19:30",
-      "publishedAt": "2026-12-30T14:01:41Z",
+      "publishedAt": "2026-12-30T14:31:21Z",
       "sport": "football",
       "league": "Premier League",
       "home": "Crystal Palace",
@@ -157,7 +158,7 @@
       "slug": "2026-12-30-football-waterhouse-vs-chapelton",
       "date": "2026-12-30",
       "time": "00:00",
-      "publishedAt": "2026-12-30T14:01:41Z",
+      "publishedAt": "2026-12-30T14:31:21Z",
       "sport": "football",
       "league": "Jamaica - Premier League",
       "home": "Waterhouse",
@@ -249,7 +250,7 @@
       "slug": "2026-12-30-basketball-al-najma-vs-al-manama",
       "date": "2026-12-30",
       "time": "17:00",
-      "publishedAt": "2026-12-30T14:01:41Z",
+      "publishedAt": "2026-12-30T14:31:21Z",
       "sport": "basketball",
       "league": "Bahrain - Premier League",
       "home": "Al Najma",
@@ -342,7 +343,7 @@
       "slug": "2026-12-30-football-ipswich-vs-chelsea",
       "date": "2026-12-30",
       "time": "30.12.2026 20:15",
-      "publishedAt": "2026-12-30T14:01:41Z",
+      "publishedAt": "2026-12-30T14:31:21Z",
       "sport": "football",
       "league": "Premier League",
       "home": "Ipswich",
@@ -359,7 +360,7 @@
         {
           "heading": "Matchup Overview and Market Line",
           "paragraphs": [
-            "Premier League action brings Ipswich against Chelsea on 2026-12-30 at 30.12.2026 20:15 UTC. Bookmakers currently center the Total 2.5 line around 2.5 at odds of 1.87. Over the combined recent sample tracked by PicklyPro, the target side has landed in 13 of 20 matches (65%), creating a measurable gap against implied market pricing."
+            "Premier League action brings Ipswich against Chelsea on 2026-12-30 at 30.12.2026 20:15 UTC. Bookmakers currently center the Total 2.5 line around 2.5 at odds of 1.88. Over the combined recent sample tracked by PicklyPro, the target side has landed in 13 of 20 matches (65%), creating a measurable gap against implied market pricing."
           ]
         },
         {
@@ -441,17 +442,17 @@
       "writerModel": "pickly-data-desk",
       "decisionManager": {
         "source": "gemini-decision-1",
-        "approveProb": 0.655,
-        "action": "PUBLISH_STRONG",
+        "approveProb": 0.665,
+        "action": "PUBLISH_STANDARD",
         "trapRisk": "medium",
-        "editorialScore": 0.434,
-        "confidence": 0.42
+        "editorialScore": 0.461,
+        "confidence": 0.425
       },
       "editorialQa": {
         "source": "gemini-decision-1",
         "approved": false,
-        "factualProb": 0.711,
-        "toneProb": 0.32,
+        "factualProb": 0.824,
+        "toneProb": 0.366,
         "qualityTier": "solid"
       },
       "modelPick": {
@@ -468,7 +469,7 @@
       "slug": "2026-12-30-basketball-keflavik-vs-njardvik",
       "date": "2026-12-30",
       "time": "30.12.2026 19:30",
-      "publishedAt": "2026-12-30T14:01:41Z",
+      "publishedAt": "2026-12-30T14:31:21Z",
       "sport": "basketball",
       "league": "Premier League",
       "home": "Keflavik",
@@ -570,7 +571,7 @@
       "slug": "2026-12-30-football-aston-villa-vs-liverpool",
       "date": "2026-12-30",
       "time": "30.12.2026 20:15",
-      "publishedAt": "2026-12-30T14:01:41Z",
+      "publishedAt": "2026-12-30T14:31:21Z",
       "sport": "football",
       "league": "Premier League",
       "home": "Aston Villa",
@@ -714,6 +715,431 @@
       }
     },
     {
+      "id": "628b0e49429a",
+      "slug": "2026-12-30-basketball-phoenix-suns-vs-philadelphia-76ers",
+      "date": "2026-12-30",
+      "time": "02:10",
+      "publishedAt": "2026-12-30T14:31:21Z",
+      "sport": "basketball",
+      "league": "NBA",
+      "home": "Phoenix Suns",
+      "away": "Philadelphia 76ers",
+      "headline": "Phoenix Suns vs Philadelphia 76ers Odds and Picks for December 30",
+      "deck": "The Phoenix Suns host the Philadelphia 76ers in an NBA matchup where our mathematical models point directly toward the total. Pinnacle currently posts the line at 220.0, while our projections expect a significantly higher scoring affair.",
+      "tacticalAngle": "Pace and Total Value",
+      "keyTakeaways": [
+        "Pinnacle has set the total at 220.0 with odds at 1.97 for the over.",
+        "PicklyPro models calculate an expected total of 226.8 points, creating a 9.6 percent edge.",
+        "Combined recent trends show the over hitting at a 57.9 percent clip across 19 games."
+      ],
+      "sections": [
+        {
+          "heading": "Market Disconnect on the Total",
+          "paragraphs": [
+            "When sizing up the board for this cross conference battle, the primary value clearly lies in the totals market rather than side wagers. Pinnacle has parked their number at 220.0, a line that fails to account for the recent offensive outputs and tempo metrics of both squads. Our expected total sits at 226.8 points, yielding a robust 9.6 percent edge and an estimated positive expected value of 18.9 percent. Bettors looking at the numbers will immediately notice the gap between the bookmaker price and our analytical ceiling.",
+            "Recent form further supports an upward scoring trend. The Suns and 76ers combined have cashed the over in 11 out of their last 19 tracked games, good for a 57.9 percent success rate. Phoenix specifically has seen high totals in recent outings, such as a 119-131 loss to Minnesota and a 104-123 defeat against Oklahoma City, where defensive breakdowns continuously fueled rapid offensive transitions."
+          ]
+        },
+        {
+          "heading": "Roster Availability and Strategy",
+          "paragraphs": [
+            "Both coaching staffs must navigate key personnel absences that alter rotation depth and defensive schemes. The Suns will be without Koa Peat, Dillon Brooks, and Mark Williams. Meanwhile, the 76ers list Jaylen Brown as doubtful alongside the confirmed absence of Ariel Hukporti. These defensive gaps often force rotations into deeper bench minutes, which typically benefits high scoring game scripts as defensive efficiency drops off the floor.",
+            "With the decision manager issuing a standard publish approval and a medium trap risk rating, discipline remains paramount when approaching this total. The matchup profile suggests that neither team will completely lock down the perimeter, leaving plenty of room for both offenses to push the pace past the 220.0 threshold set by the oddsmakers."
+          ]
+        }
+      ],
+      "verdictSummary": "The glaring discrepancy between Pinnacle's 220.0 line and our 226.8 projection highlights a clear statistical opportunity on the board. Back the over with confidence as both teams push the tempo.",
+      "keyMetrics": [
+        {
+          "label": "Bookmaker Line",
+          "value": "220.0 (Pinnacle)"
+        },
+        {
+          "label": "Model Projection",
+          "value": "226.8"
+        },
+        {
+          "label": "H2H + Recent Cover",
+          "value": "11/19 (58%)"
+        },
+        {
+          "label": "Lineup Alerts",
+          "value": "5 flagged"
+        }
+      ],
+      "availability": {
+        "home": [
+          {
+            "player": "Koa Peat",
+            "status": "out"
+          },
+          {
+            "player": "Dillon Brooks",
+            "status": "out"
+          },
+          {
+            "player": "Mark Williams",
+            "status": "out"
+          }
+        ],
+        "away": [
+          {
+            "player": "Jaylen Brown",
+            "status": "doubtful"
+          },
+          {
+            "player": "Ariel Hukporti",
+            "status": "out"
+          }
+        ]
+      },
+      "droppingOdds": null,
+      "coverPath": "outputs/articles_covers/2026-12-30-basketball-phoenix-suns-vs-philadelphia-76ers.jpg",
+      "coverSource": "pickly-matchday-card",
+      "readingTimeMin": 2,
+      "writerModel": "gemini-3.5-flash-lite",
+      "decisionManager": {
+        "source": "gemini-decision-1",
+        "approveProb": 0.491,
+        "action": "PUBLISH_STANDARD",
+        "trapRisk": "medium",
+        "editorialScore": 0.369,
+        "confidence": 0.377
+      },
+      "editorialQa": {
+        "source": "gemini-decision-1",
+        "approved": false,
+        "factualProb": 0.451,
+        "toneProb": 0.294,
+        "qualityTier": "solid"
+      },
+      "modelPick": {
+        "grade": "B",
+        "market": "over_under",
+        "pickLabel": "OVER 220",
+        "line": 220.0,
+        "odds": 1.97,
+        "bookmaker": "pinnacle",
+        "edgePct": 9.6,
+        "evPct": 18.9,
+        "modelProbPct": null
+      }
+    },
+    {
+      "id": "0161029e0073",
+      "slug": "2026-12-30-football-al-faisaly-amman-vs-al-salt",
+      "date": "2026-12-30",
+      "time": "30.12.2026 16:00",
+      "publishedAt": "2026-12-30T14:31:21Z",
+      "sport": "football",
+      "league": "Premier League",
+      "home": "Al Faisaly Amman",
+      "away": "Al Salt",
+      "headline": "Al Faisaly Amman vs Al Salt Prediction & Odds: 64% Line Trend (Dec 30)",
+      "deck": "Al Faisaly Amman host Al Salt in Premier League (2026-12-30), with the Pinnacle Both Teams to Score market drawing sharp analytical interest. PicklyPro breaks down recent scoring form, head-to-head coverage, and team availability before kick-off.",
+      "tacticalAngle": "Premier League: 64% historical cover",
+      "keyTakeaways": [
+        "Combined sample hit rate: 14/22 (64%) across recent team matches and H2H.",
+        "Head-to-head meetings covered the target threshold in 2/2 (100%) clashes."
+      ],
+      "sections": [
+        {
+          "heading": "Matchup Overview and Market Line",
+          "paragraphs": [
+            "Premier League action brings Al Faisaly Amman against Al Salt on 2026-12-30 at 30.12.2026 16:00 UTC. Bookmakers currently center the Both Teams to Score market around odds of 1.83. Over the combined recent sample tracked by PicklyPro, the target side has landed in 14 of 22 matches (64%), creating a measurable gap against implied market pricing."
+          ]
+        },
+        {
+          "heading": "Recent Form and H2H Line Coverage",
+          "paragraphs": [
+            "Recent numbers paint a clear profile: Al Faisaly Amman have hit the mark in 6 of their last 10 outings (60%); Al Salt check in at 6 of 10 (60%); head-to-head history sits at 2/2 (100%) with recent scorelines 0-1, 0-1."
+          ]
+        },
+        {
+          "heading": "Lineups, Injuries and Tactical Context",
+          "paragraphs": [
+            "No major late absences are currently flagged on our lineup feeds for Al Faisaly Amman or Al Salt. That puts the focus squarely on baseline scoring pace, venue splits, and closing line value."
+          ]
+        },
+        {
+          "heading": "PicklyPro Model Outlook",
+          "paragraphs": [
+            "PicklyPro's calibrated Decision Manager rates this setup at 66% approval with medium trap risk. Current model pricing favors BTTS NO at 1.83, backed by a 6.7% modeled edge."
+          ]
+        }
+      ],
+      "verdictSummary": "PicklyPro's calibrated Decision Manager rates this setup at 66% approval with medium trap risk. Current model pricing favors BTTS NO at 1.83, backed by a 6.7% modeled edge.",
+      "keyMetrics": [
+        {
+          "label": "Market",
+          "value": "BTTS"
+        },
+        {
+          "label": "Model Projection",
+          "value": "2.39"
+        },
+        {
+          "label": "H2H + Recent Cover",
+          "value": "14/22 (64%)"
+        },
+        {
+          "label": "H2H Cover",
+          "value": "2/2 (100%)"
+        }
+      ],
+      "availability": null,
+      "droppingOdds": null,
+      "coverPath": "outputs/articles_covers/2026-12-30-football-al-faisaly-amman-vs-al-salt.jpg",
+      "coverSource": "pickly-matchday-card",
+      "readingTimeMin": 2,
+      "writerModel": "pickly-data-desk",
+      "decisionManager": {
+        "source": "gemini-decision-1",
+        "approveProb": 0.663,
+        "action": "PUBLISH_STANDARD",
+        "trapRisk": "medium",
+        "editorialScore": 0.083,
+        "confidence": 0.509
+      },
+      "editorialQa": {
+        "source": "deadline-fallback",
+        "publishReady": true
+      },
+      "modelPick": {
+        "grade": "B",
+        "market": "btts",
+        "pickLabel": "BTTS NO",
+        "line": null,
+        "odds": 1.83,
+        "bookmaker": "pinnacle",
+        "edgePct": 6.7,
+        "evPct": 12.1,
+        "modelProbPct": null
+      }
+    },
+    {
+      "id": "79fe374f3d16",
+      "slug": "2026-12-30-football-al-buqaa-vs-shabab-al-ordon",
+      "date": "2026-12-30",
+      "time": "30.12.2026 13:00",
+      "publishedAt": "2026-12-30T14:31:21Z",
+      "sport": "football",
+      "league": "Premier League",
+      "home": "Al Buqaa",
+      "away": "Shabab Al Ordon",
+      "headline": "Al Buqaa vs Shabab Al Ordon Prediction & Odds: 68% Line Trend (Dec 30)",
+      "deck": "Al Buqaa host Shabab Al Ordon in Premier League (2026-12-30), with the Pinnacle Both Teams to Score market drawing sharp analytical interest. PicklyPro breaks down recent scoring form, head-to-head coverage, and team availability before kick-off.",
+      "tacticalAngle": "Premier League: 68% historical cover",
+      "keyTakeaways": [
+        "Combined sample hit rate: 15/22 (68%) across recent team matches and H2H.",
+        "Head-to-head meetings covered the target threshold in 2/2 (100%) clashes."
+      ],
+      "sections": [
+        {
+          "heading": "Matchup Overview and Market Line",
+          "paragraphs": [
+            "Premier League action brings Al Buqaa against Shabab Al Ordon on 2026-12-30 at 30.12.2026 13:00 UTC. Bookmakers currently center the Both Teams to Score market around odds of 1.93. Over the combined recent sample tracked by PicklyPro, the target side has landed in 15 of 22 matches (68%), creating a measurable gap against implied market pricing."
+          ]
+        },
+        {
+          "heading": "Recent Form and H2H Line Coverage",
+          "paragraphs": [
+            "Recent numbers paint a clear profile: Al Buqaa have hit the mark in 8 of their last 10 outings (80%); Shabab Al Ordon check in at 5 of 10 (50%); head-to-head history sits at 2/2 (100%) with recent scorelines 0-3, 0-0."
+          ]
+        },
+        {
+          "heading": "Lineups, Injuries and Tactical Context",
+          "paragraphs": [
+            "No major late absences are currently flagged on our lineup feeds for Al Buqaa or Shabab Al Ordon. That puts the focus squarely on baseline scoring pace, venue splits, and closing line value."
+          ]
+        },
+        {
+          "heading": "PicklyPro Model Outlook",
+          "paragraphs": [
+            "PicklyPro's calibrated Decision Manager rates this setup at 59% approval with medium trap risk. Current model pricing favors BTTS NO at 1.93, backed by a 6.8% modeled edge."
+          ]
+        }
+      ],
+      "verdictSummary": "PicklyPro's calibrated Decision Manager rates this setup at 59% approval with medium trap risk. Current model pricing favors BTTS NO at 1.93, backed by a 6.8% modeled edge.",
+      "keyMetrics": [
+        {
+          "label": "Market",
+          "value": "BTTS"
+        },
+        {
+          "label": "Model Projection",
+          "value": "2.37"
+        },
+        {
+          "label": "H2H + Recent Cover",
+          "value": "15/22 (68%)"
+        },
+        {
+          "label": "H2H Cover",
+          "value": "2/2 (100%)"
+        }
+      ],
+      "availability": null,
+      "droppingOdds": null,
+      "coverPath": "outputs/articles_covers/2026-12-30-football-al-buqaa-vs-shabab-al-ordon.jpg",
+      "coverSource": "pickly-matchday-card",
+      "readingTimeMin": 2,
+      "writerModel": "pickly-data-desk",
+      "decisionManager": {
+        "source": "gemini-decision-1",
+        "approveProb": 0.592,
+        "action": "PUBLISH_STANDARD",
+        "trapRisk": "medium",
+        "editorialScore": 0.073,
+        "confidence": 0.472
+      },
+      "editorialQa": {
+        "source": "deadline-fallback",
+        "publishReady": true
+      },
+      "modelPick": {
+        "grade": "B",
+        "market": "btts",
+        "pickLabel": "BTTS NO",
+        "line": null,
+        "odds": 1.93,
+        "bookmaker": "pinnacle",
+        "edgePct": 6.8,
+        "evPct": 13.1,
+        "modelProbPct": null
+      }
+    },
+    {
+      "id": "55e6e503686d",
+      "slug": "2026-12-30-basketball-golden-state-warriors-vs-houston-rockets",
+      "date": "2026-12-30",
+      "time": "03:10",
+      "publishedAt": "2026-12-30T14:31:21Z",
+      "sport": "basketball",
+      "league": "NBA",
+      "home": "Golden State Warriors",
+      "away": "Houston Rockets",
+      "headline": "Golden State Warriors vs Houston Rockets Prediction & Odds: 65% Line Trend (Dec 30)",
+      "deck": "Golden State Warriors host Houston Rockets in NBA (2026-12-30), with the Pinnacle Total 221.5 line drawing sharp analytical interest. PicklyPro breaks down recent scoring form, head-to-head coverage, and team availability before kick-off.",
+      "tacticalAngle": "NBA: 65% historical cover",
+      "keyTakeaways": [
+        "Combined sample hit rate: 15/23 (65%) across recent team matches and H2H.",
+        "PicklyPro model projects 227.2 total versus the pinnacle line of 221.5.",
+        "Head-to-head meetings covered the target threshold in 3/3 (100%) clashes.",
+        "Availability tracker flagged 5 home and 1 away status notes."
+      ],
+      "sections": [
+        {
+          "heading": "Matchup Overview and Market Line",
+          "paragraphs": [
+            "NBA action brings Golden State Warriors against Houston Rockets on 2026-12-30 at 03:10 UTC. Bookmakers currently center the Total 221.5 line around 221.5 at odds of 1.94. Over the combined recent sample tracked by PicklyPro, the target side has landed in 15 of 23 matches (65%), creating a measurable gap against implied market pricing."
+          ]
+        },
+        {
+          "heading": "Recent Form and H2H Line Coverage",
+          "paragraphs": [
+            "Recent numbers paint a clear profile: Golden State Warriors have hit the mark in 6 of their last 10 outings (60%); Houston Rockets check in at 6 of 10 (60%); head-to-head history sits at 3/3 (100%) with recent scorelines 115-108, 116-117, 113-115."
+          ]
+        },
+        {
+          "heading": "Lineups, Injuries and Tactical Context",
+          "paragraphs": [
+            "Team news could tilt tempo and rotation. For Golden State Warriors, monitor: Will Richard (doubtful), Stephen Curry (out), Kristaps Porzingis (out), Draymond Green (doubtful). For Houston Rockets, key status notes include: Tari Eason (doubtful). Always verify final confirmed lineups in the hour before kick-off."
+          ]
+        },
+        {
+          "heading": "PicklyPro Model Outlook",
+          "paragraphs": [
+            "PicklyPro's calibrated Decision Manager rates this setup at 16% approval with high trap risk. Current model pricing favors OVER 221.5 at 1.94, backed by a 10.9% modeled edge."
+          ]
+        }
+      ],
+      "verdictSummary": "PicklyPro's calibrated Decision Manager rates this setup at 16% approval with high trap risk. Current model pricing favors OVER 221.5 at 1.94, backed by a 10.9% modeled edge.",
+      "keyMetrics": [
+        {
+          "label": "Bookmaker Line",
+          "value": "221.5 (Pinnacle)"
+        },
+        {
+          "label": "Model Projection",
+          "value": "227.2"
+        },
+        {
+          "label": "H2H + Recent Cover",
+          "value": "15/23 (65%)"
+        },
+        {
+          "label": "H2H Cover",
+          "value": "3/3 (100%)"
+        },
+        {
+          "label": "Lineup Alerts",
+          "value": "6 flagged"
+        }
+      ],
+      "availability": {
+        "home": [
+          {
+            "player": "Will Richard",
+            "status": "doubtful"
+          },
+          {
+            "player": "Stephen Curry",
+            "status": "out"
+          },
+          {
+            "player": "Kristaps Porzingis",
+            "status": "out"
+          },
+          {
+            "player": "Draymond Green",
+            "status": "doubtful"
+          },
+          {
+            "player": "De'Anthony Melton",
+            "status": "out"
+          }
+        ],
+        "away": [
+          {
+            "player": "Tari Eason",
+            "status": "doubtful"
+          }
+        ]
+      },
+      "droppingOdds": null,
+      "coverPath": "outputs/articles_covers/2026-12-30-basketball-golden-state-warriors-vs-houston-rockets.jpg",
+      "coverSource": "pickly-matchday-card",
+      "readingTimeMin": 2,
+      "writerModel": "pickly-data-desk",
+      "decisionManager": {
+        "source": "gemini-decision-1",
+        "approveProb": 0.164,
+        "action": "SKIP_TRAP",
+        "trapRisk": "high",
+        "editorialScore": 0.809,
+        "confidence": 0.528
+      },
+      "editorialQa": {
+        "source": "gemini-decision-1",
+        "approved": true,
+        "factualProb": 0.687,
+        "toneProb": 0.468,
+        "qualityTier": "solid"
+      },
+      "modelPick": {
+        "grade": "B",
+        "market": "over_under",
+        "pickLabel": "OVER 221.5",
+        "line": 221.5,
+        "odds": 1.94,
+        "bookmaker": "pinnacle",
+        "edgePct": 10.9,
+        "evPct": 21.2,
+        "modelProbPct": null
+      }
+    },
+    {
       "id": "3cd520a90ce0",
       "slug": "2026-12-30-football-manchester-utd-vs-sunderland",
       "date": "2026-12-30",
@@ -830,311 +1256,6 @@
         "bookmaker": "bet365",
         "edgePct": 6.5,
         "evPct": 12.9,
-        "modelProbPct": null
-      }
-    },
-    {
-      "id": "628b0e49429a",
-      "slug": "2026-12-30-basketball-phoenix-suns-vs-philadelphia-76ers",
-      "date": "2026-12-30",
-      "time": "02:10",
-      "publishedAt": "2026-12-30T14:01:41Z",
-      "sport": "basketball",
-      "league": "NBA",
-      "home": "Phoenix Suns",
-      "away": "Philadelphia 76ers",
-      "headline": "Phoenix Suns vs Philadelphia 76ers Prediction & Odds: 58% Line Trend (Dec 30)",
-      "deck": "Phoenix Suns host Philadelphia 76ers in NBA (2026-12-30), with the Pinnacle Total 220.0 line drawing sharp analytical interest. PicklyPro breaks down recent scoring form, head-to-head coverage, and team availability before kick-off.",
-      "tacticalAngle": "NBA: 58% historical cover",
-      "keyTakeaways": [
-        "Combined sample hit rate: 11/19 (58%) across recent team matches and H2H.",
-        "PicklyPro model projects 226.8 total versus the pinnacle line of 220.0.",
-        "Availability tracker flagged 3 home and 2 away status notes."
-      ],
-      "sections": [
-        {
-          "heading": "Matchup Overview and Market Line",
-          "paragraphs": [
-            "NBA action brings Phoenix Suns against Philadelphia 76ers on 2026-12-30 at 02:10 UTC. Bookmakers currently center the Total 220.0 line around 220.0 at odds of 1.94. Over the combined recent sample tracked by PicklyPro, the target side has landed in 11 of 19 matches (58%), creating a measurable gap against implied market pricing."
-          ]
-        },
-        {
-          "heading": "Recent Form and H2H Line Coverage",
-          "paragraphs": [
-            "Recent numbers paint a clear profile: Phoenix Suns have hit the mark in 5 of their last 9 outings (56%); Philadelphia 76ers check in at 6 of 10 (60%)."
-          ]
-        },
-        {
-          "heading": "Lineups, Injuries and Tactical Context",
-          "paragraphs": [
-            "Team news could tilt tempo and rotation. For Phoenix Suns, monitor: Koa Peat (out), Dillon Brooks (out), Mark Williams (out). For Philadelphia 76ers, key status notes include: Jaylen Brown (doubtful), Ariel Hukporti (out). Always verify final confirmed lineups in the hour before kick-off."
-          ]
-        },
-        {
-          "heading": "PicklyPro Model Outlook",
-          "paragraphs": [
-            "PicklyPro's calibrated Decision Manager rates this setup at 52% approval with medium trap risk. Current model pricing favors OVER 220 at 1.94, backed by a 8.8% modeled edge."
-          ]
-        }
-      ],
-      "verdictSummary": "PicklyPro's calibrated Decision Manager rates this setup at 52% approval with medium trap risk. Current model pricing favors OVER 220 at 1.94, backed by a 8.8% modeled edge.",
-      "keyMetrics": [
-        {
-          "label": "Bookmaker Line",
-          "value": "220.0 (Pinnacle)"
-        },
-        {
-          "label": "Model Projection",
-          "value": "226.8"
-        },
-        {
-          "label": "H2H + Recent Cover",
-          "value": "11/19 (58%)"
-        },
-        {
-          "label": "Lineup Alerts",
-          "value": "5 flagged"
-        }
-      ],
-      "availability": {
-        "home": [
-          {
-            "player": "Koa Peat",
-            "status": "out"
-          },
-          {
-            "player": "Dillon Brooks",
-            "status": "out"
-          },
-          {
-            "player": "Mark Williams",
-            "status": "out"
-          }
-        ],
-        "away": [
-          {
-            "player": "Jaylen Brown",
-            "status": "doubtful"
-          },
-          {
-            "player": "Ariel Hukporti",
-            "status": "out"
-          }
-        ]
-      },
-      "droppingOdds": null,
-      "coverPath": "outputs/articles_covers/2026-12-30-basketball-phoenix-suns-vs-philadelphia-76ers.jpg",
-      "coverSource": "pickly-matchday-card",
-      "readingTimeMin": 2,
-      "writerModel": "pickly-data-desk",
-      "decisionManager": {
-        "source": "gemini-decision-1",
-        "approveProb": 0.521,
-        "action": "PUBLISH_STANDARD",
-        "trapRisk": "medium",
-        "editorialScore": 0.377,
-        "confidence": 0.374
-      },
-      "editorialQa": {
-        "source": "gemini-decision-1",
-        "approved": true,
-        "factualProb": 0.713,
-        "toneProb": 0.455,
-        "qualityTier": "solid"
-      },
-      "modelPick": {
-        "grade": "B",
-        "market": "over_under",
-        "pickLabel": "OVER 220",
-        "line": 220.0,
-        "odds": 1.94,
-        "bookmaker": "pinnacle",
-        "edgePct": 8.8,
-        "evPct": 17.1,
-        "modelProbPct": null
-      }
-    },
-    {
-      "id": "0161029e0073",
-      "slug": "2026-12-30-football-al-faisaly-amman-vs-al-salt",
-      "date": "2026-12-30",
-      "time": "30.12.2026 16:00",
-      "publishedAt": "2026-12-30T14:01:41Z",
-      "sport": "football",
-      "league": "Premier League",
-      "home": "Al Faisaly Amman",
-      "away": "Al Salt",
-      "headline": "Al Faisaly Amman vs Al Salt Prediction & Odds: 64% Line Trend (Dec 30)",
-      "deck": "Al Faisaly Amman host Al Salt in Premier League (2026-12-30), with the Pinnacle Both Teams to Score market drawing sharp analytical interest. PicklyPro breaks down recent scoring form, head-to-head coverage, and team availability before kick-off.",
-      "tacticalAngle": "Premier League: 64% historical cover",
-      "keyTakeaways": [
-        "Combined sample hit rate: 14/22 (64%) across recent team matches and H2H.",
-        "Head-to-head meetings covered the target threshold in 2/2 (100%) clashes."
-      ],
-      "sections": [
-        {
-          "heading": "Matchup Overview and Market Line",
-          "paragraphs": [
-            "Premier League action brings Al Faisaly Amman against Al Salt on 2026-12-30 at 30.12.2026 16:00 UTC. Bookmakers currently center the Both Teams to Score market around odds of 1.83. Over the combined recent sample tracked by PicklyPro, the target side has landed in 14 of 22 matches (64%), creating a measurable gap against implied market pricing."
-          ]
-        },
-        {
-          "heading": "Recent Form and H2H Line Coverage",
-          "paragraphs": [
-            "Recent numbers paint a clear profile: Al Faisaly Amman have hit the mark in 6 of their last 10 outings (60%); Al Salt check in at 6 of 10 (60%); head-to-head history sits at 2/2 (100%) with recent scorelines 0-1, 0-1."
-          ]
-        },
-        {
-          "heading": "Lineups, Injuries and Tactical Context",
-          "paragraphs": [
-            "No major late absences are currently flagged on our lineup feeds for Al Faisaly Amman or Al Salt. That puts the focus squarely on baseline scoring pace, venue splits, and closing line value."
-          ]
-        },
-        {
-          "heading": "PicklyPro Model Outlook",
-          "paragraphs": [
-            "PicklyPro's calibrated Decision Manager rates this setup at 66% approval with medium trap risk. Current model pricing favors BTTS NO at 1.83, backed by a 6.7% modeled edge."
-          ]
-        }
-      ],
-      "verdictSummary": "PicklyPro's calibrated Decision Manager rates this setup at 66% approval with medium trap risk. Current model pricing favors BTTS NO at 1.83, backed by a 6.7% modeled edge.",
-      "keyMetrics": [
-        {
-          "label": "Market",
-          "value": "BTTS"
-        },
-        {
-          "label": "Model Projection",
-          "value": "2.39"
-        },
-        {
-          "label": "H2H + Recent Cover",
-          "value": "14/22 (64%)"
-        },
-        {
-          "label": "H2H Cover",
-          "value": "2/2 (100%)"
-        }
-      ],
-      "availability": null,
-      "droppingOdds": null,
-      "coverPath": "outputs/articles_covers/2026-12-30-football-al-faisaly-amman-vs-al-salt.jpg",
-      "coverSource": "pickly-matchday-card",
-      "readingTimeMin": 2,
-      "writerModel": "pickly-data-desk",
-      "decisionManager": {
-        "source": "gemini-decision-1",
-        "approveProb": 0.663,
-        "action": "PUBLISH_STANDARD",
-        "trapRisk": "medium",
-        "editorialScore": 0.083,
-        "confidence": 0.509
-      },
-      "editorialQa": {
-        "source": "deadline-fallback",
-        "publishReady": true
-      },
-      "modelPick": {
-        "grade": "B",
-        "market": "btts",
-        "pickLabel": "BTTS NO",
-        "line": null,
-        "odds": 1.83,
-        "bookmaker": "pinnacle",
-        "edgePct": 6.7,
-        "evPct": 12.1,
-        "modelProbPct": null
-      }
-    },
-    {
-      "id": "79fe374f3d16",
-      "slug": "2026-12-30-football-al-buqaa-vs-shabab-al-ordon",
-      "date": "2026-12-30",
-      "time": "30.12.2026 13:00",
-      "publishedAt": "2026-12-30T14:01:41Z",
-      "sport": "football",
-      "league": "Premier League",
-      "home": "Al Buqaa",
-      "away": "Shabab Al Ordon",
-      "headline": "Al Buqaa vs Shabab Al Ordon Prediction & Odds: 68% Line Trend (Dec 30)",
-      "deck": "Al Buqaa host Shabab Al Ordon in Premier League (2026-12-30), with the Pinnacle Both Teams to Score market drawing sharp analytical interest. PicklyPro breaks down recent scoring form, head-to-head coverage, and team availability before kick-off.",
-      "tacticalAngle": "Premier League: 68% historical cover",
-      "keyTakeaways": [
-        "Combined sample hit rate: 15/22 (68%) across recent team matches and H2H.",
-        "Head-to-head meetings covered the target threshold in 2/2 (100%) clashes."
-      ],
-      "sections": [
-        {
-          "heading": "Matchup Overview and Market Line",
-          "paragraphs": [
-            "Premier League action brings Al Buqaa against Shabab Al Ordon on 2026-12-30 at 30.12.2026 13:00 UTC. Bookmakers currently center the Both Teams to Score market around odds of 1.93. Over the combined recent sample tracked by PicklyPro, the target side has landed in 15 of 22 matches (68%), creating a measurable gap against implied market pricing."
-          ]
-        },
-        {
-          "heading": "Recent Form and H2H Line Coverage",
-          "paragraphs": [
-            "Recent numbers paint a clear profile: Al Buqaa have hit the mark in 8 of their last 10 outings (80%); Shabab Al Ordon check in at 5 of 10 (50%); head-to-head history sits at 2/2 (100%) with recent scorelines 0-3, 0-0."
-          ]
-        },
-        {
-          "heading": "Lineups, Injuries and Tactical Context",
-          "paragraphs": [
-            "No major late absences are currently flagged on our lineup feeds for Al Buqaa or Shabab Al Ordon. That puts the focus squarely on baseline scoring pace, venue splits, and closing line value."
-          ]
-        },
-        {
-          "heading": "PicklyPro Model Outlook",
-          "paragraphs": [
-            "PicklyPro's calibrated Decision Manager rates this setup at 59% approval with medium trap risk. Current model pricing favors BTTS NO at 1.93, backed by a 6.8% modeled edge."
-          ]
-        }
-      ],
-      "verdictSummary": "PicklyPro's calibrated Decision Manager rates this setup at 59% approval with medium trap risk. Current model pricing favors BTTS NO at 1.93, backed by a 6.8% modeled edge.",
-      "keyMetrics": [
-        {
-          "label": "Market",
-          "value": "BTTS"
-        },
-        {
-          "label": "Model Projection",
-          "value": "2.37"
-        },
-        {
-          "label": "H2H + Recent Cover",
-          "value": "15/22 (68%)"
-        },
-        {
-          "label": "H2H Cover",
-          "value": "2/2 (100%)"
-        }
-      ],
-      "availability": null,
-      "droppingOdds": null,
-      "coverPath": "outputs/articles_covers/2026-12-30-football-al-buqaa-vs-shabab-al-ordon.jpg",
-      "coverSource": "pickly-matchday-card",
-      "readingTimeMin": 2,
-      "writerModel": "pickly-data-desk",
-      "decisionManager": {
-        "source": "gemini-decision-1",
-        "approveProb": 0.592,
-        "action": "PUBLISH_STANDARD",
-        "trapRisk": "medium",
-        "editorialScore": 0.073,
-        "confidence": 0.472
-      },
-      "editorialQa": {
-        "source": "deadline-fallback",
-        "publishReady": true
-      },
-      "modelPick": {
-        "grade": "B",
-        "market": "btts",
-        "pickLabel": "BTTS NO",
-        "line": null,
-        "odds": 1.93,
-        "bookmaker": "pinnacle",
-        "edgePct": 6.8,
-        "evPct": 13.1,
         "modelProbPct": null
       }
     },
