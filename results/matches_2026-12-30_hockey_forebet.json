@@ -6664,9 +6664,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 199,
-        "homeProb": 76,
-        "awayProb": 24,
+        "votes": 215,
+        "homeProb": 75,
+        "awayProb": 25,
         "url": "https://www.sofascore.com/ice-hockey/match/16310760",
         "orientation": "direct",
         "unavailable": false,
@@ -8111,9 +8111,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 62,
-        "homeProb": 32,
-        "awayProb": 68,
+        "votes": 64,
+        "homeProb": 33,
+        "awayProb": 67,
         "url": "https://www.sofascore.com/ice-hockey/match/16836942",
         "orientation": "direct",
         "unavailable": false,
@@ -10983,7 +10983,9 @@
       "qualifies": true,
       "channelQualifies": true,
       "emailQualifies": true,
-      "skipReasons": [],
+      "skipReasons": [
+        "kurs_faworyta_1.97>1.85"
+      ],
       "forebet": {
         "prediction": "1",
         "probability": 42.0,
@@ -12307,9 +12309,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 372,
-        "homeProb": 50,
-        "awayProb": 50,
+        "votes": 405,
+        "homeProb": 49,
+        "awayProb": 51,
         "url": "https://www.sofascore.com/ice-hockey/match/16337552",
         "orientation": "direct",
         "unavailable": false,
@@ -13767,7 +13769,7 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 368,
+        "votes": 398,
         "homeProb": 22,
         "awayProb": 78,
         "url": "https://www.sofascore.com/ice-hockey/match/16337551",
@@ -15215,9 +15217,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 247,
-        "homeProb": 33,
-        "awayProb": 67,
+        "votes": 261,
+        "homeProb": 32,
+        "awayProb": 68,
         "url": "https://www.sofascore.com/ice-hockey/match/16310756",
         "orientation": "direct",
         "unavailable": false,
@@ -16671,9 +16673,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 198,
-        "homeProb": 10,
-        "awayProb": 90,
+        "votes": 211,
+        "homeProb": 9,
+        "awayProb": 91,
         "url": "https://www.sofascore.com/ice-hockey/match/16310757",
         "orientation": "direct",
         "unavailable": false,
@@ -18106,9 +18108,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 61,
-        "homeProb": 87,
-        "awayProb": 13,
+        "votes": 65,
+        "homeProb": 86,
+        "awayProb": 14,
         "url": "https://www.sofascore.com/ice-hockey/match/16332087",
         "orientation": "direct",
         "unavailable": false,
@@ -18134,7 +18136,14 @@
         "reasoning": "Pyry (Home) vs. KeuPa (Away)\nHockey (Mestis League)\n\n        *   H2H (Last 10): Pyry 8, KeuPa 2 (Pyry 80% win rate).\n        *   Recent Form (Pyry): L-W-L-W-W-W-W-L-W-L (Mixed, but generally positive/winning).\n        *   Recent Form (KeuPa): L-W-L-L-L-W-L-L-L-L (Very poor, mostly losses).\n        *   Pyry Home Form: W-W-L-W-L-L-W-L-W-L (Decent, inconsistent but winning).\n        *   KeuPa Away Form: L-L-L-L-L-W-W-W-W-L (Poor, recent slump).\n        *   Forebet Prediction: 51% Home Win.\n        *   Bookmaker Odds: Pyry (1.676), KeuPa (2.11).\n        *   PicklyPro Engine: 51% Home win, fair odds for home are 1.96 (meaning the bookmaker's 1.676 is actually *lower* than the fair odds, suggesting the market is heavily favoring Pyry).\n        *   Elo Ratings: Pyry (H) 1477.1, KeuPa (A) 1399.2.\n        *   Opponent-adj Perf Elo: Pyry (H) 1508.5, KeuPa (A) 1439.7.\n        *   Fan Vote: 87% for Pyry.\n\n    *   *H2H:* Pyry dominates (80%).\n    *   *Form:* Pyry is much stronger. KeuPa is in a massive slump (7 losses in last 10).\n    *   *Venue:* Pyry is at home; KeuPa's away form is poor.\n    *   *Odds/Value:* Bookmaker odds (1.676) are quite short for Pyry, implying high probability. However, the PicklyPro model suggests a 51% win probability, which would imply fair odds of 1.96. This discrepancy suggests the market (bookmakers) is more bullish on Pyry than the Poisson model, or the Poisson model is conservative.\n    *   *Elo:* Pyry has a significant advantage (1477 vs 1399).\n\n    *   Pyry is the clear favorite based on H2H, Elo, and recent form.\n    *   KeuPa's form is abysmal.\n    *   The 51% prediction from Forebet/PicklyPro is a bit low given the massive form gap, but it still points to a home win.\n    *   The bookmaker odds (1.676) reflect the dominance.\n\n    *   *PICK:* 1 (Home win).\n    *   *PREDICTION:* Pyry is expected to win due to their superior recent form and historical dominance over KeuPa.",
         "provider": "gemini:gemma-4-26b-a4b-it"
       },
-      "aiDecision": null,
+      "aiDecision": {
+        "source": "gemini-decision-1",
+        "approveProb": 0.075,
+        "action": "SKIP_TRAP",
+        "trapRisk": "medium",
+        "editorialScore": 0.105,
+        "confidence": 0.941
+      },
       "injuries": null,
       "injuryCounts": null,
       "scoring": {
@@ -19484,13 +19493,13 @@
       "marketGapPp": null,
       "predictionGradeRaw": null,
       "sofascore": {
-        "found": null,
-        "votes": null,
-        "homeProb": null,
-        "awayProb": null,
-        "url": null,
-        "orientation": null,
-        "unavailable": null,
+        "found": true,
+        "votes": 51,
+        "homeProb": 55,
+        "awayProb": 45,
+        "url": "https://www.sofascore.com/ice-hockey/match/16332088",
+        "orientation": "direct",
+        "unavailable": false,
         "skipReason": null
       },
       "odds": {
@@ -19507,11 +19516,11 @@
         }
       },
       "ai": {
-        "prediction": null,
-        "confidence": null,
-        "recommendation": null,
-        "reasoning": null,
-        "provider": null
+        "prediction": "Despite the bookmaker odds favoring the home side, Hermes holds a superior Elo rating and better recent momentum, making them the value play in this matchup. RoKi’s disastrous overall form of 1 win in their last 10 games outweighs their marginal home-ice advantage.",
+        "confidence": 58,
+        "recommendation": "MEDIUM",
+        "reasoning": "Hermes holds a historical edge in this matchup, winning 6 of the last 10 head-to-head meetings. While RoKi is playing at home, their recent form is abysmal, having lost 9 of their last 10 games overall. Conversely, Hermes has shown signs of life with 3 wins in their last 5 outings, and their adjusted performance Elo of 1457.1 significantly outclasses RoKi’s 1379.7. The bookmaker odds of 1.685 for RoKi appear to be an overreaction to the venue, as the PicklyPro model suggests fair odds for a home win are closer to 2.33. Given that both teams are playing on back-to-back nights, the fatigue factor is neutralized, leaving the superior current form and Elo rating of Hermes as the deciding variables.",
+        "provider": "gemini:gemini-3.1-flash-lite"
       },
       "aiDecision": null,
       "injuries": null,
@@ -19526,7 +19535,8 @@
           "forebet": 0.46,
           "h2h": 0.29,
           "form": 0.29,
-          "odds": 0.516
+          "odds": 0.516,
+          "sofascore": 0.475
         }
       },
       "predictionGrade": "D",
@@ -20942,9 +20952,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 406,
-        "homeProb": 82,
-        "awayProb": 18,
+        "votes": 437,
+        "homeProb": 83,
+        "awayProb": 17,
         "url": "https://www.sofascore.com/ice-hockey/match/16337553",
         "orientation": "direct",
         "unavailable": false,
@@ -20970,7 +20980,14 @@
         "reasoning": "Head-to-head metrics heavily favor SaiPa, who have won 7 out of the last 10 meetings against Lukko, translating to a 70% home H2H win rate. SaiPa also boasts an impressive 80% winning record in their last 10 home matches (W-W-W-W-L-W-W-W-W-L), making their arena a tough venue for visitors. Bookmakers have priced SaiPa at 1.505, implying roughly a 66% implied probability, which aligns well with the Forebet model projecting a 57.0% home win probability. Although Lukko brings respectable away form (7 wins in their last 10 on the road) and nearly identical Elo ratings (H=1574.4 vs A=1582.6), SaiPa's opponent-adjusted performance Elo (1567.5 vs 1487.9) underscores their superiority in controlling game flow. Overall, the risk remains moderate due to Lukko's competitive Elo and decent traveling form, but the weight of H2H dominance and home ice edge provides a solid foundation for the pick.",
         "provider": "gemini:gemini-3.6-flash"
       },
-      "aiDecision": null,
+      "aiDecision": {
+        "source": "gemini-decision-1",
+        "approveProb": 0.053,
+        "action": "SKIP_TRAP",
+        "trapRisk": "high",
+        "editorialScore": 0.184,
+        "confidence": 0.96
+      },
       "injuries": null,
       "injuryCounts": null,
       "scoring": {
@@ -23768,7 +23785,7 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 163,
+        "votes": 172,
         "homeProb": 16,
         "awayProb": 84,
         "url": "https://www.sofascore.com/ice-hockey/match/16492126",
@@ -23796,7 +23813,14 @@
         "reasoning": "Poprad holds a clear historical edge in the head-to-head matchup, having won 6 of the last 10 meetings against Spisska Nova Ves. Poprad's recent form also leans more positive, featuring 6 wins in their last 10 matches compared to Spisska Nova Ves's struggles (3 wins in 10). Furthermore, Poprad boasts a superior Elo rating of 1631.4 compared to the home side's 1506.5, reflecting better season performance (away record of 24-0-10 vs home record of 16-0-16). The bookmaker odds (1.645 for Poprad) and predictive models (54.0% away win probability) both point toward the visitors. However, because Spisska Nova Ves holds decent home-ice capabilities and Poprad's away form features some inconsistency (5-5 in their last 10 on the road), the risk level remains moderate.",
         "provider": "gemini:gemini-3.5-flash-lite"
       },
-      "aiDecision": null,
+      "aiDecision": {
+        "source": "gemini-decision-1",
+        "approveProb": 0.082,
+        "action": "SKIP_TRAP",
+        "trapRisk": "high",
+        "editorialScore": 0.117,
+        "confidence": 0.959
+      },
       "injuries": null,
       "injuryCounts": null,
       "scoring": {
@@ -25193,7 +25217,7 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 52,
+        "votes": 54,
         "homeProb": 19,
         "awayProb": 81,
         "url": "https://www.sofascore.com/ice-hockey/match/16817611",
@@ -28062,7 +28086,7 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 367,
+        "votes": 408,
         "homeProb": 88,
         "awayProb": 12,
         "url": "https://www.sofascore.com/ice-hockey/match/16337555",
@@ -29493,9 +29517,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 54,
-        "homeProb": 78,
-        "awayProb": 22,
+        "votes": 57,
+        "homeProb": 77,
+        "awayProb": 23,
         "url": "https://www.sofascore.com/ice-hockey/match/16332085",
         "orientation": "direct",
         "unavailable": false,
@@ -37843,7 +37867,7 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 206,
+        "votes": 219,
         "homeProb": 47,
         "awayProb": 53,
         "url": "https://www.sofascore.com/ice-hockey/match/16310761",
@@ -39285,7 +39309,7 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 173,
+        "votes": 182,
         "homeProb": 62,
         "awayProb": 38,
         "url": "https://www.sofascore.com/ice-hockey/match/16310759",
@@ -46240,9 +46264,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 57,
-        "homeProb": 61,
-        "awayProb": 39,
+        "votes": 59,
+        "homeProb": 63,
+        "awayProb": 37,
         "url": "https://www.sofascore.com/ice-hockey/match/16817613",
         "orientation": "direct",
         "unavailable": false,
@@ -67040,7 +67064,7 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 369,
+        "votes": 391,
         "homeProb": 29,
         "awayProb": 71,
         "url": "https://www.sofascore.com/ice-hockey/match/16230885",
@@ -77928,7 +77952,7 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 382,
+        "votes": 400,
         "homeProb": 91,
         "awayProb": 9,
         "url": "https://www.sofascore.com/ice-hockey/match/16230892",
@@ -79365,9 +79389,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 381,
-        "homeProb": 65,
-        "awayProb": 35,
+        "votes": 400,
+        "homeProb": 66,
+        "awayProb": 34,
         "url": "https://www.sofascore.com/ice-hockey/match/16230886",
         "orientation": "direct",
         "unavailable": false,
@@ -82111,9 +82135,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 129,
-        "homeProb": 78,
-        "awayProb": 22,
+        "votes": 148,
+        "homeProb": 79,
+        "awayProb": 21,
         "url": "https://www.sofascore.com/ice-hockey/match/16298427",
         "orientation": "direct",
         "unavailable": false,
@@ -87575,9 +87599,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 50,
-        "homeProb": 16,
-        "awayProb": 84,
+        "votes": 52,
+        "homeProb": 17,
+        "awayProb": 83,
         "url": "https://www.sofascore.com/ice-hockey/match/16839283",
         "orientation": "direct",
         "unavailable": false,
@@ -97170,7 +97194,7 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 150,
+        "votes": 157,
         "homeProb": 81,
         "awayProb": 19,
         "url": "https://www.sofascore.com/ice-hockey/match/16341354",
@@ -104159,7 +104183,7 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 81,
+        "votes": 84,
         "homeProb": 77,
         "awayProb": 23,
         "url": "https://www.sofascore.com/ice-hockey/match/16474916",
@@ -106959,9 +106983,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 71,
-        "homeProb": 80,
-        "awayProb": 20,
+        "votes": 73,
+        "homeProb": 81,
+        "awayProb": 19,
         "url": "https://www.sofascore.com/ice-hockey/match/16474919",
         "orientation": "direct",
         "unavailable": false,
@@ -111174,9 +111198,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 76,
-        "homeProb": 22,
-        "awayProb": 78,
+        "votes": 80,
+        "homeProb": 24,
+        "awayProb": 76,
         "url": "https://www.sofascore.com/ice-hockey/match/16474917",
         "orientation": "direct",
         "unavailable": false,
@@ -123584,7 +123608,7 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 245,
+        "votes": 253,
         "homeProb": 13,
         "awayProb": 87,
         "url": "https://www.sofascore.com/ice-hockey/match/16665061",
@@ -126417,9 +126441,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 68,
-        "homeProb": 71,
-        "awayProb": 29,
+        "votes": 69,
+        "homeProb": 70,
+        "awayProb": 30,
         "url": "https://www.sofascore.com/ice-hockey/match/16474921",
         "orientation": "direct",
         "unavailable": false,
@@ -127853,9 +127877,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 67,
-        "homeProb": 60,
-        "awayProb": 40,
+        "votes": 70,
+        "homeProb": 59,
+        "awayProb": 41,
         "url": "https://www.sofascore.com/ice-hockey/match/16474918",
         "orientation": "direct",
         "unavailable": false,
@@ -129151,7 +129175,7 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 356,
+        "votes": 369,
         "homeProb": 38,
         "awayProb": 62,
         "url": "https://www.sofascore.com/ice-hockey/match/17314633",
@@ -138825,7 +138849,7 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 118,
+        "votes": 120,
         "homeProb": 15,
         "awayProb": 85,
         "url": "https://www.sofascore.com/ice-hockey/match/16355375",
@@ -141411,7 +141435,7 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 104,
+        "votes": 106,
         "homeProb": 95,
         "awayProb": 5,
         "url": "https://www.sofascore.com/ice-hockey/match/16355374",
@@ -155308,9 +155332,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 84,
-        "homeProb": 96,
-        "awayProb": 4,
+        "votes": 87,
+        "homeProb": 97,
+        "awayProb": 3,
         "url": "https://www.sofascore.com/ice-hockey/match/16775999",
         "orientation": "direct",
         "unavailable": false,
@@ -162072,7 +162096,7 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 1608,
+        "votes": 1678,
         "homeProb": 24,
         "awayProb": 76,
         "url": "https://www.sofascore.com/ice-hockey/match/16546769",
@@ -168804,9 +168828,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 99,
-        "homeProb": 48,
-        "awayProb": 52,
+        "votes": 100,
+        "homeProb": 49,
+        "awayProb": 51,
         "url": "https://www.sofascore.com/ice-hockey/match/16500250",
         "orientation": "direct",
         "unavailable": false,
