@@ -1,16 +1,16 @@
 {
-  "updatedAt": "2026-12-30T22:45:32Z",
+  "updatedAt": "2026-12-30T23:41:13Z",
   "count": 303,
   "lastRunTokenStats": {
     "inputTokens": 0,
     "outputTokens": 0,
     "totalTokens": 0,
     "textCalls": 0,
-    "decisionCalls": 19,
+    "decisionCalls": 20,
     "imageCalls": 0,
     "groundedCalls": 0,
     "modelsUsed": {
-      "gemini-decision-1": 19
+      "gemini-decision-1": 20
     }
   },
   "articles": [
@@ -19,7 +19,7 @@
       "slug": "2026-12-30-football-ipswich-vs-chelsea",
       "date": "2026-12-30",
       "time": "30.12.2026 20:15",
-      "publishedAt": "2026-12-30T22:45:32Z",
+      "publishedAt": "2026-12-30T23:41:13Z",
       "sport": "football",
       "league": "Premier League",
       "home": "Ipswich",
@@ -54,11 +54,11 @@
         {
           "heading": "PicklyPro Model Outlook",
           "paragraphs": [
-            "PicklyPro's calibrated Decision Manager rates this setup at 77% approval with medium trap risk. Because this matchup qualifies as a high-conviction Grade A selection, the exact side, expected value, and stake size are unlocked for PicklyPro Pass members in the model box below."
+            "PicklyPro's calibrated Decision Manager rates this setup at 74% approval with medium trap risk. Because this matchup qualifies as a high-conviction Grade A selection, the exact side, expected value, and stake size are unlocked for PicklyPro Pass members in the model box below."
           ]
         }
       ],
-      "verdictSummary": "PicklyPro's calibrated Decision Manager rates this setup at 77% approval with medium trap risk. Because this matchup qualifies as a high-conviction Grade A selection, the exact side, expected value, and stake size are unlocked for PicklyPro Pass members in the model box below.",
+      "verdictSummary": "PicklyPro's calibrated Decision Manager rates this setup at 74% approval with medium trap risk. Because this matchup qualifies as a high-conviction Grade A selection, the exact side, expected value, and stake size are unlocked for PicklyPro Pass members in the model box below.",
       "keyMetrics": [
         {
           "label": "Bookmaker Line",
@@ -118,17 +118,17 @@
       "writerModel": "pickly-data-desk",
       "decisionManager": {
         "source": "gemini-decision-1",
-        "approveProb": 0.769,
+        "approveProb": 0.737,
         "action": "PUBLISH_STRONG",
         "trapRisk": "medium",
-        "editorialScore": 0.353,
-        "confidence": 0.467
+        "editorialScore": 0.364,
+        "confidence": 0.445
       },
       "editorialQa": {
         "source": "gemini-decision-1",
-        "approved": true,
-        "factualProb": 0.773,
-        "toneProb": 0.468,
+        "approved": false,
+        "factualProb": 0.737,
+        "toneProb": 0.434,
         "qualityTier": "solid"
       },
       "modelPick": {
@@ -145,7 +145,7 @@
       "slug": "2026-12-30-football-aston-villa-vs-liverpool",
       "date": "2026-12-30",
       "time": "30.12.2026 20:15",
-      "publishedAt": "2026-12-30T22:45:32Z",
+      "publishedAt": "2026-12-30T23:41:13Z",
       "sport": "football",
       "league": "Premier League",
       "home": "Aston Villa",
@@ -180,11 +180,11 @@
         {
           "heading": "PicklyPro Model Outlook",
           "paragraphs": [
-            "PicklyPro's calibrated Decision Manager rates this setup at 16% approval with medium trap risk. Current model pricing favors BTTS NO at 3.2, backed by a 4.3% modeled edge."
+            "PicklyPro's calibrated Decision Manager rates this setup at 7% approval with high trap risk. Current model pricing favors BTTS NO at 3.2, backed by a 4.3% modeled edge."
           ]
         }
       ],
-      "verdictSummary": "PicklyPro's calibrated Decision Manager rates this setup at 16% approval with medium trap risk. Current model pricing favors BTTS NO at 3.2, backed by a 4.3% modeled edge.",
+      "verdictSummary": "PicklyPro's calibrated Decision Manager rates this setup at 7% approval with high trap risk. Current model pricing favors BTTS NO at 3.2, backed by a 4.3% modeled edge.",
       "keyMetrics": [
         {
           "label": "Market",
@@ -265,11 +265,11 @@
       "writerModel": "pickly-data-desk",
       "decisionManager": {
         "source": "gemini-decision-1",
-        "approveProb": 0.158,
+        "approveProb": 0.074,
         "action": "SKIP_TRAP",
-        "trapRisk": "medium",
-        "editorialScore": 0.561,
-        "confidence": 0.514
+        "trapRisk": "high",
+        "editorialScore": 0.645,
+        "confidence": 0.699
       },
       "editorialQa": {
         "source": "deadline-fallback",
@@ -292,7 +292,7 @@
       "slug": "2026-12-30-basketball-detroit-pistons-vs-new-orleans-pelicans",
       "date": "2026-12-30",
       "time": "00:10",
-      "publishedAt": "2026-12-30T22:45:32Z",
+      "publishedAt": "2026-12-30T23:41:13Z",
       "sport": "basketball",
       "league": "NBA",
       "home": "Detroit Pistons",
@@ -427,7 +427,7 @@
       "slug": "2026-12-30-basketball-alba-berlin-vs-rostock-seawolves",
       "date": "2026-12-30",
       "time": "13:00",
-      "publishedAt": "2026-12-30T22:45:32Z",
+      "publishedAt": "2026-12-30T23:41:13Z",
       "sport": "basketball",
       "league": "Germany - Bundesliga",
       "home": "Alba Berlin",
@@ -499,8 +499,11 @@
         "confidence": 0.411
       },
       "editorialQa": {
-        "source": "deadline-fallback",
-        "publishReady": true
+        "source": "gemini-decision-1",
+        "approved": false,
+        "factualProb": 0.585,
+        "toneProb": 0.418,
+        "qualityTier": "solid"
       },
       "modelPick": {
         "grade": "B",
@@ -519,7 +522,7 @@
       "slug": "2026-12-30-basketball-chicago-bulls-vs-boston-celtics",
       "date": "2026-12-30",
       "time": "01:10",
-      "publishedAt": "2026-12-30T22:45:32Z",
+      "publishedAt": "2026-12-30T23:41:13Z",
       "sport": "basketball",
       "league": "NBA",
       "home": "Chicago Bulls",
@@ -640,7 +643,7 @@
       "slug": "2026-12-30-hockey-tampa-bay-lightning-vs-montreal-canadiens",
       "date": "2026-12-30",
       "time": "19:07",
-      "publishedAt": "2026-12-30T22:45:32Z",
+      "publishedAt": "2026-12-30T23:41:13Z",
       "sport": "hockey",
       "league": "NHL",
       "home": "Tampa Bay Lightning",
@@ -782,7 +785,7 @@
       "slug": "2026-12-30-hockey-utah-mammoth-vs-colorado-avalanche",
       "date": "2026-12-30",
       "time": "23:07",
-      "publishedAt": "2026-12-30T22:45:32Z",
+      "publishedAt": "2026-12-30T23:41:13Z",
       "sport": "hockey",
       "league": "NHL",
       "home": "Utah Mammoth",
@@ -904,7 +907,7 @@
       "slug": "2026-12-30-hockey-detroit-red-wings-vs-carolina-hurricanes",
       "date": "2026-12-30",
       "time": "19:07",
-      "publishedAt": "2026-12-30T22:45:32Z",
+      "publishedAt": "2026-12-30T23:41:13Z",
       "sport": "hockey",
       "league": "NHL",
       "home": "Detroit Red Wings",
@@ -1017,7 +1020,7 @@
       "slug": "2026-12-30-football-al-buqaa-vs-shabab-al-ordon",
       "date": "2026-12-30",
       "time": "30.12.2026 13:00",
-      "publishedAt": "2026-12-30T22:45:32Z",
+      "publishedAt": "2026-12-30T23:41:13Z",
       "sport": "football",
       "league": "Premier League",
       "home": "Al Buqaa",
@@ -1109,7 +1112,7 @@
       "slug": "2026-12-30-basketball-golden-state-warriors-vs-houston-rockets",
       "date": "2026-12-30",
       "time": "03:10",
-      "publishedAt": "2026-12-30T22:45:32Z",
+      "publishedAt": "2026-12-30T23:41:13Z",
       "sport": "basketball",
       "league": "NBA",
       "home": "Golden State Warriors",
