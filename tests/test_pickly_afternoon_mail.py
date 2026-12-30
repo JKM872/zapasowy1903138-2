@@ -66,7 +66,20 @@ def _mk_match(
         'h2h': {'total': 3, 'homeWins': 2, 'awayWins': 1, 'lastDate': '2026-09-10', 'lastScore': '2-1'},
         'sofascore': {'found': True, 'votes': 1200, 'homeProb': 65, 'awayProb': 35},
         'ai': {'prediction': 'Home edge', 'confidence': 70, 'recommendation': 'HIGH', 'reasoning': 'Solid form', 'provider': 'gemini'},
-        'picklyEngine': {'version': 'pickly_v2', 'competition_type': comp_type},
+        'picklyEngine': {
+            'version': 'pickly_v2',
+            'competition_type': comp_type,
+            'model': 'poisson_dixon_coles' if sport == 'football' else 'cricket_format',
+            'sos': {
+                'home': {'n': 6, 'perf_elo': 1565.0, 'avg_opp_elo': 1530.0},
+                'away': {'n': 6, 'perf_elo': 1490.0, 'avg_opp_elo': 1480.0},
+            },
+            'sport_factors': (
+                {'football_deep': {'sos_adj_home': 1.03, 'sos_adj_away': 0.98, 'home_clean_sheet_rate': 0.4, 'away_clean_sheet_rate': 0.1}}
+                if sport == 'football'
+                else {'cricket_deep': {'format': 'T20', 'home_avg_runs': 176.0, 'away_avg_runs': 152.0, 'home_dominance': 0.48, 'away_dominance': -0.22}}
+            ),
+        },
     }
 
 
@@ -193,6 +206,19 @@ def test_build_afternoon_emails_master_and_safe_chunks_no_manifest(monkeypatch, 
     assert 'Skład / Kontuzje' in fb_html
     assert 'Fair bez marży' in fb_html
     assert 'Profesjonalna analiza składów' in fb_html
+    assert '🔬' in fb_html
+    assert 'SOS: 1565 vs 1490 Elo' in fb_html
+    assert 'Czyste konta: 40% vs 10%' in fb_html
+    for vendor in ('Livesport', 'Flashscore', 'SofaScore', 'Forebet'):
+        assert vendor.lower() not in fb_html.lower() or vendor == 'SofaScore'
+
+    # Main email_notifier card also renders SOS & sport factors cleanly without extra 🗳
+    main_html = en.create_html_email([rows[0]], day)
+    assert 'Czynniki sportu i SOS' in main_html
+    assert 'Siła rywali (SOS): 1565 vs 1490 Elo' in main_html
+    assert '\U0001F5F3' not in main_html.replace('🗳️ SofaScore Fan Vote', '')
+    for vendor in ('livesport', 'flashscore', 'forebet'):
+        assert vendor not in main_html.split('Czynniki sportu i SOS')[1].split('</div>')[0].lower()
     # Verify extended sport grouped into Pozostałe sporty
     assert any('Pozostałe sporty' in e['subject'] for e in emails)
     # Verify NO mailed_manifest created (no double-counting in check_results)

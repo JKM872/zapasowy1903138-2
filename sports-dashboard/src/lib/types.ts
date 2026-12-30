@@ -381,6 +381,42 @@ export interface MediaInfo {
   attributionUrl?: string | null
 }
 
+export interface PicklySosSide {
+  n?: number | null
+  perf_elo?: number | null
+  avg_opp_elo?: number | null
+  games_won_pct?: number | null
+  game_margin_per_set?: number | null
+  tiebreak_win_rate?: number | null
+  dominant_set_rate?: number | null
+  court_minutes_4d?: number | null
+  five_set_recent?: boolean | null
+  [key: string]: unknown
+}
+
+export interface PicklyEngineData {
+  version?: string | null
+  model?: string | null
+  competition_type?: string | null
+  signals_used?: string[] | null
+  sos?: {
+    home?: PicklySosSide | null
+    away?: PicklySosSide | null
+  } | null
+  sport_factors?: Record<string, Record<string, unknown>> | null
+  fatigue?: {
+    home_days_rest?: number | null
+    away_days_rest?: number | null
+    home_matches_7d?: number | null
+    away_matches_7d?: number | null
+  } | null
+  standings?: {
+    home?: PicklyStandingSummary | null
+    away?: PicklyStandingSummary | null
+  } | null
+  [key: string]: unknown
+}
+
 export interface Match {
   id: string | number
   homeTeam: string
@@ -405,13 +441,7 @@ export interface Match {
   standingsTableId?: string | null
   homeLeagueTableId?: string | null
   awayLeagueTableId?: string | null
-  picklyEngine?: {
-    standings?: {
-      home?: PicklyStandingSummary | null
-      away?: PicklyStandingSummary | null
-    } | null
-    [key: string]: unknown
-  } | null
+  picklyEngine?: PicklyEngineData | null
   qualifies: boolean
   forebet: ForebetData | null
   sofascore: SofascoreData | null

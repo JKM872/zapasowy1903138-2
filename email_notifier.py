@@ -1087,6 +1087,186 @@ def _odds_move_html(match, day, home, away, focus_team=None) -> str:
     )
 
 
+def format_sport_factors_items(row: Dict[str, Any], compact: bool = False) -> List[str]:
+    """Return concise Polish bullets summarizing SOS and sport-specific model factors."""
+    if not isinstance(row, dict):
+        return []
+    pe = row.get('pickly_engine') if isinstance(row.get('pickly_engine'), dict) else row.get('picklyEngine')
+    if not isinstance(pe, dict):
+        return []
+
+    def _fnum(v: Any) -> Optional[float]:
+        if isinstance(v, bool) or v is None:
+            return None
+        try:
+            f = float(v)
+            return f if (f == f and abs(f) != float('inf')) else None
+        except (TypeError, ValueError):
+            return None
+
+    items: List[str] = []
+    sos = pe.get('sos') if isinstance(pe.get('sos'), dict) else {}
+    sh = sos.get('home') if isinstance(sos.get('home'), dict) else {}
+    sa = sos.get('away') if isinstance(sos.get('away'), dict) else {}
+    hp, ap = _fnum(sh.get('perf_elo')), _fnum(sa.get('perf_elo'))
+    hn, an = _fnum(sh.get('n')), _fnum(sa.get('n'))
+    ho, ao = _fnum(sh.get('avg_opp_elo')), _fnum(sa.get('avg_opp_elo'))
+    if hp is not None and ap is not None and (hn is None or hn >= 2) and (an is None or an >= 2):
+        if compact:
+            txt = f'SOS: {hp:.0f} vs {ap:.0f} Elo'
+            if ho is not None and ao is not None and abs(ho - ao) >= 25:
+                txt += f' (rywal {ho:.0f}/{ao:.0f})'
+        else:
+            if ho is not None and ao is not None:
+                txt = f'Siła rywali (SOS): {hp:.0f} vs {ap:.0f} Elo (śr. rywal {ho:.0f} vs {ao:.0f})'
+            else:
+                txt = f'Siła rywali (SOS): {hp:.0f} vs {ap:.0f} Elo'
+        items.append(txt)
+
+    sf = pe.get('sport_factors') if isinstance(pe.get('sport_factors'), dict) else {}
+
+    def _side_label(h_flag: Any, a_flag: Any) -> str:
+        if h_flag and a_flag:
+            return 'obie strony'
+        if h_flag:
+            return 'gospodarz'
+        if a_flag:
+            return 'gość'
+        return ''
+
+    td = sf.get('tennis_deep') if isinstance(sf.get('tennis_deep'), dict) else None
+    if td:
+        hg, ag = _fnum(td.get('home_games_pct')), _fnum(td.get('away_games_pct'))
+        if hg is not None and ag is not None:
+            items.append(f'Gemy: {hg * 100:.1f}% vs {ag * 100:.1f}%')
+        hm, am = _fnum(td.get('home_game_margin_set')), _fnum(td.get('away_game_margin_set'))
+        if hm is not None and am is not None:
+            items.append(f'Marża/set: {hm:+.1f} vs {am:+.1f}')
+        ht, at = _fnum(td.get('home_tiebreak_rate')), _fnum(td.get('away_tiebreak_rate'))
+        if ht is not None and at is not None:
+            items.append(f'Tie-breaki: {ht * 100:.0f}% vs {at * 100:.0f}%')
+        hc, ac = _fnum(td.get('home_court_min_4d')), _fnum(td.get('away_court_min_4d'))
+        if (hc or 0) > 0 or (ac or 0) > 0:
+            items.append(f'Kort 4d: {hc or 0:.0f}m vs {ac or 0:.0f}m')
+        eg, el = _fnum(td.get('expected_games')), _fnum(td.get('expected_games_line'))
+        if eg is not None and el is not None:
+            items.append(f'Prognoza gemów: ~{eg:.1f} (linia {el:.1f})')
+
+    hd = sf.get('hockey_deep') if isinstance(sf.get('hockey_deep'), dict) else None
+    if hd:
+        if hd.get('reg_scores_used'):
+            items.append('Gole 60-min')
+        kto = _side_label(hd.get('b2b_home'), hd.get('b2b_away'))
+        if kto:
+            items.append(f'B2B: {kto}')
+        ot_d = _fnum(hd.get('ot_luck_diff'))
+        if ot_d is not None and ot_d != 0:
+            items.append(f'OT/SO luck: {int(round(ot_d)):+d}')
+
+    bd = sf.get('basketball_deep') if isinstance(sf.get('basketball_deep'), dict) else None
+    if bd:
+        kto = _side_label(bd.get('b2b_home'), bd.get('b2b_away'))
+        if kto:
+            items.append(f'B2B: {kto}')
+        rm = _fnum(bd.get('rest_margin_shift'))
+        if rm is not None and rm != 0:
+            items.append(f'Zmęczenie: {rm:+.1f} pkt')
+        sm = _fnum(bd.get('sos_margin_shift'))
+        if sm is not None and abs(sm) >= 0.3:
+            items.append(f'Korekta SOS: {sm:+.1f} pkt')
+
+    vd = sf.get('volleyball_deep') if isinstance(sf.get('volleyball_deep'), dict) else None
+    if vd:
+        hr, ar = _fnum(vd.get('home_rally_pts_pct')), _fnum(vd.get('away_rally_pts_pct'))
+        if hr is not None and ar is not None:
+            items.append(f'Małe pkt akcji: {hr * 100:.1f}% vs {ar * 100:.1f}%')
+        kto = _side_label(vd.get('home_five_set_recent'), vd.get('away_five_set_recent'))
+        if kto:
+            items.append(f'5-setowiec: {kto}')
+
+    hbd = sf.get('handball_deep') if isinstance(sf.get('handball_deep'), dict) else None
+    if hbd:
+        sm = _fnum(hbd.get('sos_margin_shift'))
+        if sm is not None and abs(sm) >= 0.1:
+            items.append(f'Korekta SOS: {sm:+.2f} br.')
+        pdw = _fnum(hbd.get('pace_draw_width'))
+        if pdw is not None:
+            items.append(f'Tempo remisu: {pdw:.2f}')
+
+    fd = sf.get('football_deep') if isinstance(sf.get('football_deep'), dict) else None
+    if fd:
+        hc, ac = _fnum(fd.get('home_clean_sheet_rate')), _fnum(fd.get('away_clean_sheet_rate'))
+        if hc is not None and ac is not None:
+            items.append(f'Czyste konta: {hc * 100:.0f}% vs {ac * 100:.0f}%')
+        s_h, s_a = _fnum(fd.get('sos_adj_home')), _fnum(fd.get('sos_adj_away'))
+        if s_h is not None and s_a is not None and abs(s_h - s_a) >= 0.01:
+            items.append(f'Wsp. SOS: {s_h:.2f} vs {s_a:.2f}')
+
+    bad = sf.get('baseball_deep') if isinstance(sf.get('baseball_deep'), dict) else None
+    if bad:
+        bp = _fnum(bad.get('bullpen_adj'))
+        if bp is not None and bp != 0:
+            items.append(f'Zmęczenie bullpenu: {bp * 100:+.1f}%')
+        s_adj = _fnum(bad.get('sos_prob_adj'))
+        if s_adj is not None and abs(s_adj) >= 0.005:
+            items.append(f'Korekta SOS: {s_adj * 100:+.1f}%')
+
+    cd = sf.get('combat_deep') if isinstance(sf.get('combat_deep'), dict) else None
+    if cd:
+        ch = cd.get('home') if isinstance(cd.get('home'), dict) else {}
+        ca = cd.get('away') if isinstance(cd.get('away'), dict) else {}
+        method = str(cd.get('expected_method') or '').strip()
+        fp = _fnum(cd.get('finish_prob_pct'))
+        if method:
+            items.append(
+                f'Typ zakończenia: {method}' + (f' ({fp:.0f}% przed czasem)' if fp is not None else '')
+            )
+        hko, hsub = _fnum(ch.get('ko_rate')), _fnum(ch.get('sub_rate'))
+        ako, asub = _fnum(ca.get('ko_rate')), _fnum(ca.get('sub_rate'))
+        if hko is not None and hsub is not None and ako is not None and asub is not None:
+            items.append(f'KO/Sub: {hko * 100:.0f}%/{hsub * 100:.0f}% vs {ako * 100:.0f}%/{asub * 100:.0f}%')
+        if (_fnum(ch.get('chin_pen')) or 0) > 0 or (_fnum(ca.get('chin_pen')) or 0) > 0:
+            items.append('Ryzyko KO (chin)')
+        hl, al = _fnum(ch.get('layoff_days')), _fnum(ca.get('layoff_days'))
+        if hl is not None and al is not None and (max(hl, al) > 180 or min(hl, al) < 45):
+            items.append(f'Przerwa: {hl:.0f}d vs {al:.0f}d')
+
+    crd = sf.get('cricket_deep') if isinstance(sf.get('cricket_deep'), dict) else None
+    if crd:
+        fmt = str(crd.get('format') or '').strip()
+        if fmt:
+            items.append(f'Format: {fmt}')
+        hr, ar = _fnum(crd.get('home_avg_runs')), _fnum(crd.get('away_avg_runs'))
+        if hr is not None and ar is not None:
+            items.append(f'Śr. runy: {hr:.0f} vs {ar:.0f}')
+        hd_v, ad_v = _fnum(crd.get('home_dominance')), _fnum(crd.get('away_dominance'))
+        if hd_v is not None and ad_v is not None:
+            items.append(f'Dominacja: {hd_v:+.2f} vs {ad_v:+.2f}')
+
+    md = sf.get('margin_deep') if isinstance(sf.get('margin_deep'), dict) else None
+    if md:
+        sm = _fnum(md.get('sos_margin_shift'))
+        if sm is not None and abs(sm) >= 0.2:
+            items.append(f'Korekta SOS: {sm:+.2f} pkt')
+
+    return items
+
+
+def _sport_factors_html(match: Dict[str, Any]) -> str:
+    """Compact inline-styled sport-specific factor summary block for email cards."""
+    from html import escape as _esc
+    items = format_sport_factors_items(match, compact=False)
+    if not items:
+        return ''
+    joined = ' · '.join(_esc(x) for x in items)
+    return (
+        '<div style="margin-top: 8px; padding: 7px 10px; background: #eef2ff; '
+        'border-left: 3px solid #6366f1; border-radius: 6px; font-size: 11px; '
+        'color: #312e81; text-align: left;">'
+        f'🔬 <b>Czynniki sportu i SOS:</b> {joined}</div>'
+    )
+
+
 def _squad_analysis_html(match, day, home, away, focus_team=None) -> str:
     """Two-column professional squad & lineup breakdown card for PicklyPro Engine emails."""
     from html import escape as _esc
@@ -2146,6 +2326,7 @@ def create_html_email(matches: List[Dict[str, Any]], date: str, sort_by: str = '
                     {_odds_move_html(match, date, home, away, focus_team)}
                     {_availability_html(match, date, home, away, focus_team) if show_availability else ''}
                     {_squad_analysis_html(match, date, home, away, focus_team) if (forebet_layout and not is_tennis) else ''}
+                    {_sport_factors_html(match)}
                 </div>
                 
                 <!-- DANE MECZU - GRID -->

@@ -719,6 +719,14 @@ def _compact_squad_html(squad: Optional[Dict[str, Any]], home: str, away: str) -
     )
 
 
+def _compact_factors_html(r: Dict[str, Any]) -> str:
+    items = en.format_sport_factors_items(r, compact=True)
+    if not items:
+        return ''
+    joined = ' · '.join(_esc(_scrub(x)) for x in items[:5])
+    return f'<div class="sf">🔬 <b>Czynniki:</b> {joined}</div>'
+
+
 def _compact_card_html(r: Dict[str, Any], tables: Dict[str, Any]) -> str:
     meta = r.get('_meta') or {}
     mv = meta.get('odds_move') or {}
@@ -813,6 +821,7 @@ def _compact_card_html(r: Dict[str, Any], tables: Dict[str, Any]) -> str:
         f'{prob_txt}{ev_txt}{be_html}<br><span class="mu">{_esc(odds_line)}</span>{link_html}</div>'
         f'<div class="mv {mv_cls}">{mv_txt}{fair_txt}{cause_html}</div>'
         f'{_compact_squad_html(meta.get("squad"), home, away)}'
+        f'{_compact_factors_html(r)}'
         f'<div class="ft">{" | ".join(meta_bits)}</div>'
         f'{_standings_oneline(r, tables)}'
         f'{ai_html}'
@@ -868,6 +877,7 @@ def build_sport_cards_html(
         '.ssb,.swb,.smb,.snb{float:right;padding:0 5px;border-radius:4px;font-size:9px;color:#fff}'
         '.ssb{background:#16a34a}.swb{background:#dc2626}.smb{background:#2563eb}.snb{background:#64748b}'
         '.ft,.st,.ai{font-size:10px;color:#475569;margin-top:3px}.st{color:#1e3a8a}.ai{color:#334155;font-style:italic}'
+        '.sf{background:#eef2ff;border-left:3px solid #6366f1;padding:3px 6px;margin:3px 0;font-size:10px;color:#312e81;border-radius:3px}'
         '.mu{color:#64748b;font-size:10px}.lk{color:#1d4ed8;text-decoration:none;font-weight:700;float:right}'
         '</style></head><body>'
         f'<div class="hd"><h1>{_esc(title)}</h1>'

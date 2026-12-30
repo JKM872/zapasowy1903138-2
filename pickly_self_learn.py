@@ -33,47 +33,84 @@ import elo_ratings as er
 import pickly_prediction_engine as ppe
 
 OUTCOMES = ('home', 'draw', 'away')
-TWO_WAY_SPORTS = frozenset({'tennis', 'basketball', 'volleyball', 'baseball', 'table_tennis'})
+TWO_WAY_SPORTS = frozenset({
+    'tennis', 'basketball', 'volleyball', 'baseball', 'table_tennis',
+    'mma', 'boxing', 'cricket',
+})
 SUPPORTED_SPORTS = (
     'football', 'tennis', 'basketball', 'hockey',
     'volleyball', 'handball', 'table_tennis', 'baseball', 'rugby',
+    'mma', 'boxing', 'cricket',
 )
 
 POISSON_SPORTS = frozenset({'football', 'hockey'})
 GAUSSIAN_SPORTS = frozenset({'basketball', 'handball', 'rugby'})
 SET_SPORTS = frozenset({'tennis', 'volleyball', 'table_tennis'})
+COMBAT_SPORTS = frozenset({'mma', 'boxing'})
+WINRATE_CORE_SPORTS = frozenset({'mma', 'boxing', 'cricket'})
 
 MAX_SOFASCORE_WEIGHT = 0.10
 MIN_FINAL_TEMP = 0.95
 
 DEFAULT_PRIOR_WEIGHTS: Dict[str, Dict[str, float]] = {
     'default': {
-        'market': 0.34,
-        'stat_model': 0.20,
-        'season_form': 0.12,
-        'form10': 0.08,
+        'market': 0.32,
+        'stat_model': 0.19,
+        'season_form': 0.11,
+        'form10': 0.07,
         'standings': 0.06,
         'h2h': 0.05,
-        'elo': 0.09,
+        'elo': 0.08,
+        'sos': 0.06,
         'sofascore': 0.03,
         'sofascore_rating': 0.03,
     },
     'tennis': {
-        'market': 0.36,
-        'stat_model': 0.20,
-        'season_form': 0.10,
-        'form10': 0.09,
-        'h2h': 0.07,
-        'elo': 0.10,
+        'market': 0.32,
+        'stat_model': 0.18,
+        'sos': 0.14,
+        'season_form': 0.08,
+        'form10': 0.07,
+        'h2h': 0.06,
+        'elo': 0.08,
         'sofascore': 0.03,
-        'sofascore_rating': 0.05,
+        'sofascore_rating': 0.04,
     },
     'baseball': {
-        'market': 0.44,
-        'stat_model': 0.18,
-        'season_form': 0.12,
+        'market': 0.41,
+        'stat_model': 0.17,
+        'sos': 0.06,
+        'season_form': 0.11,
         'standings': 0.08,
-        'elo': 0.10,
+        'elo': 0.09,
+        'h2h': 0.05,
+        'sofascore': 0.03,
+    },
+    'mma': {
+        'market': 0.36,
+        'stat_model': 0.22,
+        'sos': 0.18,
+        'form10': 0.08,
+        'elo': 0.08,
+        'h2h': 0.05,
+        'sofascore': 0.03,
+    },
+    'boxing': {
+        'market': 0.36,
+        'stat_model': 0.22,
+        'sos': 0.18,
+        'form10': 0.08,
+        'elo': 0.08,
+        'h2h': 0.05,
+        'sofascore': 0.03,
+    },
+    'cricket': {
+        'market': 0.36,
+        'stat_model': 0.20,
+        'sos': 0.12,
+        'season_form': 0.09,
+        'form10': 0.08,
+        'elo': 0.07,
         'h2h': 0.05,
         'sofascore': 0.03,
     },
@@ -221,13 +258,17 @@ def load_result_store(path: str) -> Tuple[Dict[str, List[Dict[str, Any]]], Dict[
             continue
         sh, sa = v.get('score_home'), v.get('score_away')
         if sh is None or sa is None:
-            continue
-        try:
-            sh_f, sa_f = float(sh), float(sa)
-        except (TypeError, ValueError):
-            continue
-        if sh_f < 0 or sa_f < 0:
-            continue
+            if sp in COMBAT_SPORTS and w in ('home', 'away'):
+                sh_f, sa_f = (1.0, 0.0) if w == 'home' else (0.0, 1.0)
+            else:
+                continue
+        else:
+            try:
+                sh_f, sa_f = float(sh), float(sa)
+            except (TypeError, ValueError):
+                continue
+            if sh_f < 0 or sa_f < 0:
+                continue
         d = str(v.get('date') or v.get('match_date') or v.get('checked_at') or '')[:10]
         h = str(v.get('home_team') or '').strip()
         a = str(v.get('away_team') or '').strip()
@@ -397,7 +438,7 @@ def _eval_elo(games: List[Dict[str, Any]], cutoff: str, k: float, ha: float, ds:
 
 def optimize_elo(games: List[Dict[str, Any]], cutoff: str, sport: str, two_way: bool, has_draws_in_data: bool) -> Dict[str, Any]:
     use_two_way = two_way or (not has_draws_in_data)
-    ha_grid = [0.0] if sport in ('tennis', 'table_tennis') else ([0.0, 20.0, 40.0, 60.0, 80.0])
+    ha_grid = [0.0] if sport in ('tennis', 'table_tennis', 'mma', 'boxing') else ([0.0, 20.0, 40.0, 60.0, 80.0])
     ds_grid = [0.0] if use_two_way else [0.12, 0.18, 0.24, 0.28]
     if sport == 'handball' and not use_two_way:
         ds_grid = [0.05, 0.08, 0.11, 0.14]
@@ -405,7 +446,7 @@ def optimize_elo(games: List[Dict[str, Any]], cutoff: str, sport: str, two_way: 
 
     n_teams, encoded = _encode_elo_games(games, cutoff, use_two_way)
     # Coordinate refinement + local neighborhood check: mathematically grounded & ~5x faster than 100 full passes
-    best_k, best_ha = 24.0, (0.0 if sport in ('tennis', 'table_tennis') else 40.0)
+    best_k, best_ha = 24.0, (0.0 if sport in ('tennis', 'table_tennis', 'mma', 'boxing') else 40.0)
     best_ds = 0.0 if use_two_way else ds_grid[len(ds_grid) // 2]
     best_tr, best_te = _eval_elo_indexed(n_teams, encoded, best_k, best_ha, best_ds, use_two_way)
     for _ in range(2):
@@ -522,6 +563,14 @@ def _core_predict_snap(sport: str, s: Dict[str, Any], cfg: Dict[str, float], use
         ph, _ = ppe._bo_n_dist(p_set, sets_to_win)
         return _norm_p(ph, 0.0, 1.0 - ph, True)
 
+    if sport in WINRATE_CORE_SPORTS:
+        wr_scale = cfg.get('wr_scale', 0.65)
+        ha = 0.0 if sport in COMBAT_SPORTS else cfg.get('home_adv', 0.025)
+        h_wr = _rate(s['h_wr10'], s['h_n10'], s['h_wrse'], s['h_nse'], None, 0, 0.5)
+        a_wr = _rate(s['a_wr10'], s['a_n10'], s['a_wrse'], s['a_nse'], None, 0, 0.5)
+        ph = _clamp(0.5 + (h_wr - a_wr) * wr_scale + ha, 0.15, 0.85)
+        return _norm_p(ph, 0.0, 1.0 - ph, True)
+
     # Pythagorean baseball
     exp = cfg.get('pyth_exp', 1.83)
     ha = cfg.get('home_adv', 0.03)
@@ -587,6 +636,20 @@ def optimize_core(sport: str, snaps: List[Dict[str, Any]], cutoff: str, two_way:
                 ('season_blend', [0.25, 0.45, 0.65])]
         if sport == 'volleyball':
             grid.append(('home_adv', [0.0, 0.03, 0.06, 0.09]))
+    elif sport in WINRATE_CORE_SPORTS:
+        cfg = {
+            'wr_scale': 0.65,
+            'home_adv': 0.0 if sport in COMBAT_SPORTS else 0.025,
+            'm0': 6.0,
+            'season_blend': 0.50,
+        }
+        grid = [
+            ('wr_scale', [0.45, 0.65, 0.85]),
+            ('m0', [4.0, 8.0, 12.0]),
+            ('season_blend', [0.25, 0.50, 0.75]),
+        ]
+        if sport not in COMBAT_SPORTS:
+            grid.append(('home_adv', [0.0, 0.025, 0.05]))
     else:
         cfg = {'pyth_exp': 1.83, 'home_adv': 0.03, 'm0': 6.0, 'season_blend': 0.50}
         grid = [('pyth_exp', [1.4, 1.83, 2.2]),
@@ -700,6 +763,15 @@ def load_ensemble_rows(
                 )
             elif snap and snap['h_n10'] >= 2 and snap['a_n10'] >= 2:
                 signals['stat_model'] = _core_predict_snap(sport, snap, core_cfgs.get(sport) or {}, two_way)
+
+            if isinstance(pe_sub.get('sos'), dict):
+                sp_sos = pe_sub['sos']
+                signals['sos'] = _norm_p(
+                    float(sp_sos.get('home') or 50) / 100.0,
+                    float(sp_sos.get('draw') or 0) / 100.0,
+                    float(sp_sos.get('away') or 50) / 100.0,
+                    two_way,
+                )
 
             ep = (elo_maps.get(sport) or {}).get((day, hk, ak))
             if ep is not None:

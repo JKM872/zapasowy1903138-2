@@ -55,7 +55,7 @@ LIVESPORT_SPORTS: Dict[str, Dict[str, Any]] = {
     'floorball':         {'sid': 9,  'two_way': False, 'model': 'poisson',        'sofascore': 'floorball',         'pinnacle': None, 'group': 'extended_team'},
     'bandy':             {'sid': 10, 'two_way': False, 'model': 'poisson',        'sofascore': 'bandy',             'pinnacle': None, 'group': 'extended_team'},
     'futsal':            {'sid': 11, 'two_way': False, 'model': 'poisson',        'sofascore': 'futsal',            'pinnacle': None, 'group': 'extended_team'},
-    'cricket':           {'sid': 13, 'two_way': True,  'model': 'winrate',        'sofascore': 'cricket',           'pinnacle': None, 'group': 'extended_team'},
+    'cricket':           {'sid': 13, 'two_way': True,  'model': 'cricket',        'sofascore': 'cricket',           'pinnacle': None, 'group': 'extended_team'},
     'darts':             {'sid': 14, 'two_way': True,  'model': 'set_generic',    'sofascore': 'darts',             'pinnacle': None, 'group': 'extended_individual'},
     'snooker':           {'sid': 15, 'two_way': True,  'model': 'set_generic',    'sofascore': 'snooker',           'pinnacle': None, 'group': 'extended_individual'},
     'boxing':            {'sid': 16, 'two_way': True,  'model': 'combat',         'sofascore': 'boxing',            'pinnacle': 6,    'group': 'extended_individual'},
@@ -467,6 +467,26 @@ def _parse_combat_finish(kl: str, kr: str = '') -> Tuple[Optional[str], Optional
     return method, round_num
 
 
+def _parse_cricket_aq(aq_raw: Optional[str]) -> Tuple[Optional[str], Optional[int]]:
+    """Parse cricket win-margin text from AQ÷ (e.g. 'won by 7 wickets.' / 'won by 42 runs.')."""
+    s = str(aq_raw or '').strip().lower()
+    if not s:
+        return None, None
+    m_w = re.search(r'(?:by|o)\s+(\d+)\s+wicket', s)
+    if m_w:
+        try:
+            return 'wickets', int(m_w.group(1))
+        except ValueError:
+            return None, None
+    m_r = re.search(r'(?:by|o)\s+(\d+)\s+run', s)
+    if m_r:
+        try:
+            return 'runs', int(m_r.group(1))
+        except ValueError:
+            return None, None
+    return None, None
+
+
 def parse_period_summary_feed(text: str) -> Dict[str, Any]:
     """Parse df_su_1_{event_id} set/period game scores and match duration."""
     empty: Dict[str, Any] = {'sets': [], 'duration_min': None}
@@ -612,6 +632,10 @@ def _parse_team_row(
         row_out['finish_method'] = finish_method
         row_out['finish_round'] = finish_round
         row_out['raw_result_desc'] = raw_result_desc
+    if sport_l == 'cricket':
+        margin_type, margin_val = _parse_cricket_aq(d.get('AQ'))
+        row_out['margin_type'] = margin_type
+        row_out['margin_val'] = margin_val
     return row_out
 
 

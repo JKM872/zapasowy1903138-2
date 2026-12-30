@@ -1037,6 +1037,8 @@ def apply_paywall(match: dict, is_subscriber: bool) -> dict:
     match['forebet'] = None
     match['oddsMove'] = None
     match['teamNews'] = None
+    match['squadAnalysis'] = None
+    match['picklyEngine'] = None
     match['availability'] = None
     match['availabilityInfo'] = None
     match['confidence'] = 0

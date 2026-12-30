@@ -171,3 +171,56 @@ class TestPromotionGate:
         )
         assert out_p.exists() and rep_p.exists()
         assert 'tennis' in res['payload']['sports']
+
+
+def test_sos_signal_loaded_and_combat_cricket_supported(tmp_path):
+    assert 'mma' in psl.SUPPORTED_SPORTS
+    assert 'boxing' in psl.SUPPORTED_SPORTS
+    assert 'cricket' in psl.SUPPORTED_SPORTS
+    assert 'sos' in psl.DEFAULT_PRIOR_WEIGHTS['default']
+    assert 'sos' in psl.DEFAULT_PRIOR_WEIGHTS['tennis']
+
+    # Winner-only MMA result_store records (no numeric score) must be accepted
+    rs_mma = {}
+    for i in range(180):
+        day = f'2026-{(i // 28) + 1:02d}-{(i % 28) + 1:02d}'
+        w = 'home' if i % 3 != 0 else 'away'
+        rs_mma[f'https://example.com/mma/{i}'] = {
+            'status': 'finished', 'sport': 'mma',
+            'date': day, 'home_team': f'FighterH{i % 6}', 'away_team': f'FighterA{(i + 1) % 6}',
+            'score_home': None, 'score_away': None, 'winner': w,
+        }
+    rs_path = tmp_path / 'result_store.json'
+    rs_path.write_text(json.dumps(rs_mma), encoding='utf-8')
+    res_dir = tmp_path / 'results'
+    res_dir.mkdir()
+
+    # Synthetic pickly_engine rows with sub_models.sos for MMA
+    rows = []
+    for i in range(180):
+        day = f'2026-{(i // 28) + 1:02d}-{(i % 28) + 1:02d}'
+        w = 'home' if i % 3 != 0 else 'away'
+        sos_h = 74.0 if w == 'home' else 26.0
+        rows.append({
+            'homeTeam': f'FighterH{i % 6}', 'awayTeam': f'FighterA{(i + 1) % 6}',
+            'matchUrl': f'https://example.com/mma/{i}',
+            'source': 'pickly_engine',
+            'odds': {'home': 1.45 if w == 'home' else 2.85, 'away': 2.85 if w == 'home' else 1.45},
+            'picklyEngine': {
+                'sub_models': {
+                    'stat_model': {'home': 52.0, 'away': 48.0},
+                    'sos': {'home': sos_h, 'away': 100.0 - sos_h},
+                }
+            },
+        })
+    (res_dir / 'matches_2026-01-01_mma_pickly.json').write_text(
+        json.dumps({'source': 'pickly_engine', 'matches': rows}), encoding='utf-8'
+    )
+    by_sport, by_url, by_key = psl.load_result_store(str(rs_path))
+    assert len(by_sport['mma']) == 180
+    ens = psl.load_ensemble_rows(str(res_dir), by_url, by_key, {}, {}, {})
+    assert len(ens['mma']) == 180
+    assert 'sos' in ens['mma'][0]['signals']
+    opt = psl.optimize_ensemble('mma', ens['mma'])
+    assert opt is not None and 'sos' in opt['weights'] and opt['weights']['sos'] > 0
+

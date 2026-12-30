@@ -2,12 +2,13 @@
 
 Pure Python stdlib + repository modules (`competition_classifier`, `elo_ratings`,
 `recency`). Combines:
-  1. Sport-specific statistical core models:
-       - Poisson + Dixon-Coles matrix (football, hockey OT, futsal, floorball, bandy, field_hockey)
+  1. Sport-specific statistical core models (24/24 sports, zero generic fallbacks):
+       - Poisson + Dixon-Coles matrix (football, hockey OT 60-min, futsal, floorball, bandy, field_hockey)
        - Gaussian score-margin model (basketball, handball, rugby, rugby_league, american_football, water_polo)
-       - Best-of-N Markov set/frame/map model (tennis w/ real surface, volleyball FIVB, table_tennis, badminton, beach_volleyball, darts, snooker, esports)
+       - Best-of-N Markov set/frame/map model (tennis w/ real surface & games, volleyball FIVB, table_tennis, badminton, beach_volleyball, darts, snooker, esports)
        - Pythagorean log5 run model (baseball)
-       - Time-decayed win-rate model (cricket, mma, boxing)
+       - Combat MMA / Boxing model (promotion tier/SOS, finish rates, chin fragility & layoff)
+       - Format-aware Cricket model (T20 / ODI / Test with wickets & runs dominance from AQ)
   2. Sharp market probabilities (vig-removed Pinnacle / Livesport / Superbet) + steam tracking
   3. Last-10 competition-weighted form (league vs international cup vs domestic cup vs local cup vs friendly)
   4. Live league standings (rank percentile & PPG delta)
@@ -1094,10 +1095,17 @@ def _gaussian_margin_model(
     else:
         sport_factors['margin_deep'] = {'sos_margin_shift': round(sos_shift, 2)}
 
+    rh, ra = int(round(mu_h)), int(round(mu_a))
+    if (not has_draw) and rh == ra:
+        if p_home >= p_away:
+            rh += 1
+        else:
+            ra += 1
+
     return {
         'model': 'gaussian_margin',
         'probs': (p_home, p_draw, p_away),
-        'exact_score': f'{int(round(mu_h))}-{int(round(mu_a))}',
+        'exact_score': f'{rh}-{ra}',
         'avg_goals': round(total_est, 1),
         'over_under': ou_label,
         'over_under_prob': round(max(p_over, 1.0 - p_over) * 100.0, 1),
@@ -1348,10 +1356,17 @@ def _pythagorean_baseball_model(
     line = 8.5
     p_over = 1.0 - _norm_cdf((line - total) / 3.4)
 
+    rh, ra = int(round(max(0.0, mu_h))), int(round(max(0.0, mu_a)))
+    if rh == ra:
+        if p_home >= p_away:
+            rh += 1
+        else:
+            ra += 1
+
     return {
         'model': 'pythagorean_log5',
         'probs': (p_home, 0.0, p_away),
-        'exact_score': f'{int(round(max(0.0, mu_h)))}-{int(round(max(0.0, mu_a)))}',
+        'exact_score': f'{rh}-{ra}',
         'avg_goals': round(total, 2),
         'over_under': f'Over {line}' if p_over >= 0.5 else f'Under {line}',
         'over_under_prob': round(max(p_over, 1.0 - p_over) * 100.0, 1),
@@ -1483,6 +1498,180 @@ def _combat_sports_model(
                 'expected_method': exp_method,
                 'finish_prob_pct': round(p_finish * 100.0, 1),
                 'title_or_long': is_title,
+            }
+        },
+    }
+
+
+def _detect_cricket_format(comp_name: str, runs_hint: Optional[float] = None) -> str:
+    """Classify a cricket match/competition into T20, ODI, or Test."""
+    low = (comp_name or '').lower()
+    if any(k in low for k in (
+        't20', 'twenty20', 'ipl', 'big bash', 'bbl', 'psl', 'cpl', 'sa20', 'ilt20',
+        'super smash', 'vitality blast', 't20 blast', 'bpl', 'lpl', 'mlc',
+        'the hundred', 't10', 'wpl', 'wbbl',
+    )):
+        return 'T20'
+    if any(k in low for k in (
+        'test', 'first-class', 'first class', 'plunket shield', 'sheffield shield',
+        'county championship', 'ranji', 'ashes', '4-day', 'four-day',
+        'logan cup', 'quaid-e-azam',
+    )):
+        return 'Test'
+    if any(k in low for k in (
+        'odi', 'one-day', 'one day', 'list a', '50 overs', 'ford trophy',
+        'vijay hazare', 'champions trophy', 'marsh cup', 'royal london',
+    )) or ('world cup' in low and 't20' not in low):
+        return 'ODI'
+    if runs_hint is not None:
+        if runs_hint > 300:
+            return 'Test'
+        if runs_hint >= 215:
+            return 'ODI'
+    return 'T20'
+
+
+def _cricket_model(
+    h_ov: Dict[str, Any], a_ov: Dict[str, Any],
+    h_vn: Dict[str, Any], a_vn: Dict[str, Any],
+    h_raw: List[Dict[str, Any]], a_raw: List[Dict[str, Any]],
+    h_sos: Optional[Dict[str, Any]], a_sos: Optional[Dict[str, Any]],
+    h2h_prob_home: Optional[float],
+    league: str = '',
+) -> Dict[str, Any]:
+    """Format-aware cricket model (T20 / ODI / Test) with wickets/runs dominance from AQ÷."""
+    fmt = _detect_cricket_format(league)
+    fmt_cfg = {
+        'T20':  (0.025, 165.0,  38.0, 325.5,  34.0),
+        'ODI':  (0.045, 265.0,  65.0, 520.5,  55.0),
+        'Test': (0.070, 360.0, 120.0, None,  110.0),
+    }
+    home_adv, base_runs, run_scale, line, total_sigma = fmt_cfg[fmt]
+
+    def _team_cricket_profile(
+        rows: List[Dict[str, Any]],
+        ov: Dict[str, Any],
+        sos: Optional[Dict[str, Any]],
+    ) -> Dict[str, Any]:
+        wr_num = wr_den = 0.0
+        dom_num = dom_den = 0.0
+        runs_vals: List[float] = []
+        used_idx = 0
+        for m in (rows or [])[:12]:
+            if not isinstance(m, dict):
+                continue
+            res = m.get('result')
+            if res not in ('W', 'L', 'D') or m.get('comp_type') == 'friendly':
+                continue
+            gf, ga = m.get('gf'), m.get('ga')
+            runs_hint = None
+            if gf is not None and ga is not None:
+                try:
+                    runs_hint = max(float(gf), float(ga))
+                except (TypeError, ValueError):
+                    runs_hint = None
+            m_fmt = _detect_cricket_format(str(m.get('competition') or ''), runs_hint=runs_hint)
+            same_fmt = (m_fmt == fmt)
+            w = (1.0 if same_fmt else 0.35) * (0.92 ** used_idx)
+            used_idx += 1
+
+            pts = 1.0 if res == 'W' else (0.45 if res == 'D' else 0.0)
+            wr_num += w * pts
+            wr_den += w
+
+            sgn = 1.0 if res == 'W' else (-1.0 if res == 'L' else 0.0)
+            m_type = m.get('margin_type')
+            m_val = m.get('margin_val')
+            if m_type == 'wickets' and m_val is not None:
+                dom = sgn * min(1.0, float(m_val) / 8.0)
+            elif m_type == 'runs' and m_val is not None:
+                dom = sgn * min(1.0, float(m_val) / run_scale)
+            elif same_fmt and gf is not None and ga is not None and float(gf) != float(ga):
+                dom = _clamp((float(gf) - float(ga)) / run_scale, -1.0, 1.0)
+            else:
+                dom = sgn * 0.45
+            dom_num += w * dom
+            dom_den += w
+
+            if same_fmt and gf is not None:
+                try:
+                    gf_f = float(gf)
+                    if gf_f > 0:
+                        runs_vals.append(gf_f)
+                except (TypeError, ValueError):
+                    pass
+
+        win_rate = (wr_num / wr_den) if wr_den > 0 else float(ov.get('weighted_win_rate', 0.5))
+        dominance = (dom_num / dom_den) if dom_den > 0 else 0.0
+        same_fmt_n = len(runs_vals)
+        raw_avg_runs = (sum(runs_vals) / same_fmt_n) if same_fmt_n else None
+        avg_runs = _shrink(raw_avg_runs, same_fmt_n, base_runs, m0=3.0)
+        perf_elo = float((sos or {}).get('perf_elo') or 1500.0)
+        return {
+            'win_rate': win_rate,
+            'dominance': dominance,
+            'avg_runs': avg_runs,
+            'same_fmt_n': same_fmt_n,
+            'perf_elo': perf_elo,
+        }
+
+    hp = _team_cricket_profile(h_raw, h_ov, h_sos)
+    ap = _team_cricket_profile(a_raw, a_ov, a_sos)
+
+    wr_diff = hp['win_rate'] - ap['win_rate']
+    dom_diff = hp['dominance'] - ap['dominance']
+    has_sos = bool(h_sos and a_sos and (h_sos.get('n') or 0) >= 2 and (a_sos.get('n') or 0) >= 2)
+    sos_diff = ((hp['perf_elo'] - ap['perf_elo']) / 400.0) if has_sos else 0.0
+    vn_diff = (
+        float(h_vn.get('weighted_win_rate', 0.5)) - float(a_vn.get('weighted_win_rate', 0.5))
+        if (h_vn.get('comp_count', 0) >= 2 and a_vn.get('comp_count', 0) >= 2)
+        else 0.0
+    )
+    mom_diff = float(h_ov.get('momentum', 0.0)) - float(a_ov.get('momentum', 0.0))
+    h2h_adj = (h2h_prob_home - 0.5) * 0.12 if h2h_prob_home is not None else 0.0
+
+    edge = (
+        0.35 * wr_diff
+        + 0.25 * dom_diff
+        + 0.28 * sos_diff
+        + 0.07 * vn_diff
+        + 0.04 * mom_diff
+        + h2h_adj
+        + home_adv
+    )
+    p_home = _clamp(0.5 + edge * 0.70, 0.16, 0.84)
+    p_home, _, p_away = _norm_probs(p_home, 0.0, 1.0 - p_home, two_way=True)
+
+    exp_total = None
+    ou_label = None
+    ou_prob = None
+    if line is not None:
+        exp_total = round(hp['avg_runs'] + ap['avg_runs'], 1)
+        p_over = 1.0 - _norm_cdf((line - exp_total) / total_sigma)
+        ou_label = f'Over {line}' if p_over >= 0.5 else f'Under {line}'
+        ou_prob = round(max(p_over, 1.0 - p_over) * 100.0, 1)
+
+    return {
+        'model': 'cricket_format',
+        'probs': (p_home, 0.0, p_away),
+        'exact_score': None,
+        'avg_goals': exp_total if line is not None else None,
+        'over_under': ou_label,
+        'over_under_prob': ou_prob,
+        'btts': None,
+        'btts_prob': None,
+        'sport_factors': {
+            'cricket_deep': {
+                'format': fmt,
+                'home_avg_runs': round(hp['avg_runs'], 1),
+                'away_avg_runs': round(ap['avg_runs'], 1),
+                'home_dominance': round(hp['dominance'], 3),
+                'away_dominance': round(ap['dominance'], 3),
+                'home_same_fmt_n': hp['same_fmt_n'],
+                'away_same_fmt_n': ap['same_fmt_n'],
+                'home_perf_elo': round(hp['perf_elo'], 1),
+                'away_perf_elo': round(ap['perf_elo'], 1),
+                'home_adv': home_adv,
             }
         },
     }
@@ -1646,6 +1835,11 @@ def predict_match(
             h_se=h_se, a_se=a_se, core_cfg=core_cfg,
             h_sos=h_sos, a_sos=a_sos,
         )
+    elif sport == 'cricket':
+        stat = _cricket_model(
+            h_ov, a_ov, h_vn, a_vn, h_raw_ov, a_raw_ov,
+            h_sos, a_sos, h2h_prob_home, league=league,
+        )
     else:
         stat = _winrate_form_model(h_ov, a_ov, h2h_prob_home)
 
@@ -1781,7 +1975,12 @@ def predict_match(
     if 'stat_model' not in w_map:
         w_map['stat_model'] = 0.22 if sport in ('tennis', 'mma', 'boxing') else 0.15
     if 'sos' not in w_map:
-        w_map['sos'] = 0.16 if sport in ('tennis', 'mma', 'boxing') else 0.05
+        if sport in ('tennis', 'mma', 'boxing'):
+            w_map['sos'] = 0.16
+        elif sport == 'cricket':
+            w_map['sos'] = 0.12
+        else:
+            w_map['sos'] = 0.05
 
     eh = ed = ea = w_tot = 0.0
     for sig_name, probs in signals.items():

@@ -38,6 +38,7 @@ import { MatchStandingsPanel } from './MatchStandingsPanel'
 import { LiveMatchPanel } from './LiveMatchPanel'
 import { OddsMoveLine, TeamNewsLine, TeamNewsPanel } from './PickSignals'
 import { OddsCompareTable } from './OddsCompareTable'
+import { SportFactorsCard } from './SportFactorsCard'
 import type { LiveScore, Match } from '@/lib/types'
 
 const OUTDOOR_SPORTS = new Set(['football', 'baseball', 'rugby'])
@@ -468,6 +469,10 @@ export function MatchDetailView({
                 </div>
               )}
             </div>
+
+            <SafeBoundary compact fallbackTitle="Sport factors unavailable">
+              <SportFactorsCard match={match} />
+            </SafeBoundary>
 
             {SHOW_FAN_VOTE && match.sofascore?.home != null && (
               <div className="rounded-xl border bg-card p-3 sm:p-4 space-y-3">

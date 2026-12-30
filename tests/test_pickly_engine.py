@@ -872,3 +872,94 @@ def test_combat_mma_boxing_empty_ka_finish_method_and_model():
     assert SPORT_BET_TYPES['darts']['betType'] == 'HOME_AWAY'
 
 
+def test_cricket_format_model_t20_vs_first_class_and_wickets_dominance():
+    ts1 = int(datetime(2026, 12, 27, 6, 0, tzinfo=timezone.utc).timestamp())
+    raw_cricket = (
+        'SA÷13¬~KA÷Overall¬~KB÷Last matches: Canterbury Kings¬~'
+        f'KC÷{ts1}¬KP÷c1¬KF÷Super Smash¬KH÷New Zealand¬KI÷SS¬KJ÷Otago Volts¬KK÷*Canterbury Kings¬KL÷176:177¬KU÷176¬KT÷177¬AQ÷Canterbury Kings won by 7 wickets.¬WIS÷w¬KS÷away¬~'
+        f'KC÷{ts1 - 12 * 86400}¬KP÷c2¬KF÷Plunket Shield¬KH÷New Zealand¬KI÷PLS¬KJ÷*Canterbury Kings¬KK÷Wellington Firebirds¬KL÷375:374¬KU÷375¬KT÷374¬AQ÷Canterbury Kings won by 9 wickets.¬WIS÷w¬KS÷home¬~'
+        f'KC÷{ts1 - 20 * 86400}¬KP÷c3¬KF÷Super Smash¬KH÷New Zealand¬KI÷SS¬KJ÷*Canterbury Kings¬KK÷Central Stags¬KL÷188:146¬KU÷188¬KT÷146¬AQ÷Canterbury Kings won by 42 runs.¬WIS÷w¬KS÷home¬~'
+        'KB÷Last matches: Auckland Aces¬~'
+        f'KC÷{ts1 - 2 * 86400}¬KP÷c4¬KF÷Super Smash¬KH÷New Zealand¬KI÷SS¬KJ÷*Northern Brave¬KK÷Auckland Aces¬KL÷180:140¬KU÷180¬KT÷140¬AQ÷Northern Brave won by 40 runs.¬WIS÷l¬KS÷away¬~'
+        f'KC÷{ts1 - 6 * 86400}¬KP÷c5¬KF÷Super Smash¬KH÷New Zealand¬KI÷SS¬KJ÷Auckland Aces¬KK÷*Otago Volts¬KL÷155:156¬KU÷155¬KT÷156¬AQ÷Otago Volts won by 6 wickets.¬WIS÷l¬KS÷home¬~'
+        'KB÷Head-to-head matches¬~'
+    )
+    hb = lfc.parse_h2h_feed(raw_cricket, 'Canterbury Kings', 'Auckland Aces', 'cricket')
+    assert hb['home_overall'][0]['margin_type'] == 'wickets'
+    assert hb['home_overall'][0]['margin_val'] == 7
+    assert hb['home_overall'][2]['margin_type'] == 'runs'
+    assert hb['home_overall'][2]['margin_val'] == 42
+
+    res = ppe.predict_match(
+        {'sport': 'cricket', 'home_team': 'Canterbury Kings', 'away_team': 'Auckland Aces', 'league': 'Super Smash', 'kickoff_ts': ts1 + 3 * 86400},
+        hb,
+        today_date=date(2026, 12, 30),
+    )
+    assert res['pickly_engine']['model'] == 'cricket_format'
+    cd = res['pickly_engine']['sport_factors']['cricket_deep']
+    assert cd['format'] == 'T20'
+    # First-class 375-run match must NOT inflate T20 average runs
+    assert 140.0 <= cd['home_avg_runs'] <= 210.0
+    assert cd['home_dominance'] > cd['away_dominance']
+    assert res['home_prob'] > res['away_prob']
+    assert '325.5' in (res['over_under'] or '')
+
+
+def test_2way_exact_score_never_ties_basketball_and_baseball():
+    ref_ts = int(datetime(2026, 12, 30, 18, 0, tzinfo=timezone.utc).timestamp())
+    bb_rows = [{'result': 'W' if i % 2 == 0 else 'L', 'gf': 72, 'ga': 72, 'comp_type': 'league', 'timestamp': ref_ts - (i + 2) * 86400} for i in range(6)]
+    res_bb = ppe.predict_match(
+        {'sport': 'basketball', 'home_team': 'Even Home', 'away_team': 'Even Away', 'league': 'NCAA', 'kickoff_ts': ref_ts},
+        {'home_overall': bb_rows, 'away_overall': bb_rows},
+        today_date=date(2026, 12, 30),
+    )
+    hs, as_ = [int(x) for x in res_bb['exact_score'].split('-')]
+    assert hs != as_
+
+    bs_rows = [{'result': 'W' if i % 2 == 0 else 'L', 'gf': 4, 'ga': 4, 'comp_type': 'league', 'timestamp': ref_ts - (i + 2) * 86400} for i in range(6)]
+    res_bs = ppe.predict_match(
+        {'sport': 'baseball', 'home_team': 'Even Bat H', 'away_team': 'Even Bat A', 'league': 'MLB', 'kickoff_ts': ref_ts},
+        {'home_overall': bs_rows, 'away_overall': bs_rows},
+        today_date=date(2026, 12, 30),
+    )
+    bh, ba = [int(x) for x in res_bs['exact_score'].split('-')]
+    assert bh != ba
+
+
+def test_all_24_sports_use_dedicated_models_no_winrate_fallback():
+    ref_ts = int(datetime(2026, 12, 30, 18, 0, tzinfo=timezone.utc).timestamp())
+    assert len(lfc.LIVESPORT_SPORTS) == 24
+    sample = [{'result': 'W', 'gf': 2, 'ga': 1, 'comp_type': 'league', 'timestamp': ref_ts - 3 * 86400}]
+    for sp in lfc.LIVESPORT_SPORTS:
+        res = ppe.predict_match(
+            {'sport': sp, 'home_team': 'Team A', 'away_team': 'Team B', 'league': 'Top League', 'kickoff_ts': ref_ts},
+            {'home_overall': sample, 'away_overall': sample},
+            today_date=date(2026, 12, 30),
+        )
+        assert res['pickly_engine']['model'] != 'winrate_form', f'{sp} still uses generic winrate_form'
+
+
+def test_paywall_strips_pickly_engine_on_locked_grade_a():
+    import api_server
+    base = {
+        'id': 'm1', 'date': '2026-12-30', 'sport': 'football', 'league': 'PL', 'time': '18:00',
+        'homeTeam': 'Arsenal', 'awayTeam': 'Chelsea', 'predictionGrade': 'A',
+        'picklyEngine': {'model': 'poisson_dixon_coles', 'sos': {'home': {'perf_elo': 1600}}},
+        'squadAnalysis': {'hasData': True, 'summaryPl': 'Secret info'},
+    }
+    locked = api_server.apply_paywall(dict(base), is_subscriber=False)
+    assert locked['locked'] is True
+    assert locked['picklyEngine'] is None
+    assert locked['squadAnalysis'] is None
+
+    sub = api_server.apply_paywall(dict(base), is_subscriber=True)
+    assert sub['picklyEngine'] is not None
+    assert sub['squadAnalysis'] is not None
+
+    grade_b = dict(base, predictionGrade='B')
+    free_b = api_server.apply_paywall(grade_b, is_subscriber=False)
+    assert free_b['picklyEngine'] is not None
+    assert free_b['squadAnalysis'] is not None
+
+
+
