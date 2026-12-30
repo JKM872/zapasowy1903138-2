@@ -79,10 +79,11 @@
     "eid": 17776683
    }
   },
-  "signals": [],
-  "status": "no_key_absence",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-30T12:40:32.880124+00:00|False"
+  "aiSummarySig": "2026-12-30T12:40:32.880124+00:00|False",
+  "lastFailAt": "2026-12-30T14:02:11.087050+00:00",
+  "signals": [],
+  "status": "no_key_absence"
  },
  "volleyball|Tours|Poitiers": {
   "checkedAt": "2026-12-30T12:40:32.880124+00:00",
@@ -627,7 +628,7 @@
   "aiSummarySig": "2026-12-30T12:40:32.880124+00:00|False"
  },
  "cricket||": {
-  "checkedAt": "2026-12-30T13:14:37.102118+00:00",
+  "checkedAt": "2026-12-30T14:02:11.087050+00:00",
   "source": null,
   "confirmed": false,
   "side": "away",
@@ -639,7 +640,7 @@
   "signals": [],
   "status": "unknown",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-30T13:14:37.102118+00:00|False"
+  "aiSummarySig": "2026-12-30T14:02:11.087050+00:00|False"
  },
  "hockey||": {
   "checkedAt": "2026-12-30T13:14:37.102118+00:00",
@@ -1083,5 +1084,393 @@
   "status": "unknown",
   "aiSummary": "No confirmed team news yet",
   "aiSummarySig": "2026-12-30T13:14:37.102118+00:00|False"
+ },
+ "hockey|Mlada Boleslav|Plzen": {
+  "checkedAt": "2026-12-30T14:02:11.087050+00:00",
+  "source": "llm",
+  "confirmed": false,
+  "side": "away",
+  "home": [],
+  "away": [
+   {
+    "name": "Ville Petman",
+    "importance": "star",
+    "status": "out",
+    "reason": "injured after collision, required stretcher"
+   }
+  ],
+  "sources": [
+   "https://www.monitoruji.cz/sport/2426658/desive-chvilky-v-plzni-do-akce-musela-nositka-v-prvnim-ctvrtfinale-se-poradne-jiskrilo",
+   "https://www.eliteprospects.com/team/699/bk-mlada-boleslav/lines",
+   "https://www.eliteprospects.com/league/czechia",
+   "https://czechleague.com/club/mlada-boleslav",
+   "https://www.nhl.cz/zapas/2928476/preview"
+  ],
+  "lineup": null,
+  "board": "downgrade",
+  "top_block": true,
+  "netStars": 1,
+  "netKey": 1,
+  "llmAt": "2026-12-30T14:02:11.087050+00:00",
+  "sport": "hockey",
+  "eventId": 16310757,
+  "teams": {
+   "home": 22219,
+   "away": 3867
+  },
+  "competition": {
+   "name": "Extraliga",
+   "ts": 1798648200,
+   "tier": 1
+  },
+  "keyPlayers": {
+   "away": [
+    {
+     "id": 996451,
+     "name": "C. Lalancette",
+     "goalie": false,
+     "apps": 5,
+     "starts": 5,
+     "avg": 1.8,
+     "last": 2.0,
+     "share": 0.237,
+     "minutes": 0.0,
+     "unit": "pts"
+    },
+    {
+     "id": 1177166,
+     "name": "A. Mechura",
+     "goalie": false,
+     "apps": 4,
+     "starts": 4,
+     "avg": 1.5,
+     "last": 1.0,
+     "share": 0.158,
+     "minutes": 0.0,
+     "unit": "pts"
+    },
+    {
+     "id": 906933,
+     "name": "M. Teply",
+     "goalie": false,
+     "apps": 3,
+     "starts": 3,
+     "avg": 1.7,
+     "last": 0.0,
+     "share": 0.132,
+     "minutes": 0.0,
+     "unit": "pts"
+    },
+    {
+     "id": 978744,
+     "name": "N. Malik",
+     "goalie": true,
+     "apps": 5,
+     "starts": 5,
+     "avg": 21.4,
+     "last": 29.0,
+     "share": 0.964,
+     "minutes": 0.0,
+     "unit": "saves"
+    }
+   ]
+  },
+  "nextFixture": {
+   "away": {
+    "ts": 1798990200,
+    "tournament": "Extraliga",
+    "round": "",
+    "tier": 1,
+    "eid": 16310767
+   }
+  },
+  "signals": [],
+  "status": "no_key_absence",
+  "aiSummary": "Plzen is missing star player Ville Petman due to a serious injury, while Mlada Boleslav has no reported absences. This absence weakens our pick.",
+  "aiSummarySig": "2026-12-30T14:02:11.087050+00:00|False"
+ },
+ "volleyball|Odolena Voda|Kladno": {
+  "checkedAt": "2026-12-30T14:02:11.087050+00:00",
+  "source": "llm",
+  "confirmed": false,
+  "side": "away",
+  "home": [],
+  "away": [],
+  "sources": [
+   "https://www.cvf.cz/extraliga/extraliga-muzi/program?gameId=923863",
+   "https://www.cvf.cz/extraliga/extraliga-muzi/program",
+   "https://volleyweek.bg/en/article/29156-Georgi-Petrov-scores-7-points-in-Kladnos-second-loss-in-the-Czech-Republic",
+   "https://www.betclan.com/volleyball/predictionsdetails/206627236/Odolena-Voda-vs-Kladno-prediction-h2h-tip-and-match-preview/",
+   "https://scanodds.com/cs/volejbal/cesko/extraliga/odolena-voda-vs-kladno-volejbal-cz-r22j3jkg/"
+  ],
+  "lineup": null,
+  "board": "ok",
+  "top_block": false,
+  "netStars": 0,
+  "netKey": 0,
+  "llmAt": "2026-12-30T14:02:11.087050+00:00",
+  "sport": "volleyball",
+  "eventId": 16442746,
+  "teams": {
+   "home": 43384,
+   "away": 43385
+  },
+  "competition": {
+   "name": "Extraliga",
+   "ts": 1798650000,
+   "tier": 1
+  },
+  "keyPlayers": {
+   "away": []
+  },
+  "nextFixture": {
+   "away": {
+    "ts": 1799514000,
+    "tournament": "Extraliga",
+    "round": "",
+    "tier": 1,
+    "eid": 16442754
+   }
+  },
+  "signals": [],
+  "status": "no_key_absence",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-30T14:02:11.087050+00:00|False"
+ },
+ "volleyball|Narbonne|Toulouse": {
+  "checkedAt": "2026-12-30T14:02:11.087050+00:00",
+  "source": "search",
+  "confirmed": false,
+  "side": "away",
+  "home": [
+   {
+    "name": "Michael Czerwinski",
+    "importance": "key",
+    "status": "doubtful",
+    "reason": "Hospitalized with gastroenteritis",
+    "url": "https://volleytimes.com/2026/01/22/france-toulouse-sweep-narbonne-in-advance-of-round-17"
+   },
+   {
+    "name": "Liam Patte",
+    "importance": "other",
+    "status": "doubtful",
+    "reason": "Knee pain",
+    "url": "https://volleytimes.com/2026/01/22/france-toulouse-sweep-narbonne-in-advance-of-round-17"
+   },
+   {
+    "name": "Thibaut Thoral",
+    "importance": "other",
+    "status": "doubtful",
+    "reason": "Health issues",
+    "url": "https://volleytimes.com/2026/01/22/france-toulouse-sweep-narbonne-in-advance-of-round-17"
+   }
+  ],
+  "away": [],
+  "sources": [
+   "https://volleytimes.com/2026/01/22/france-toulouse-sweep-narbonne-in-advance-of-round-17"
+  ],
+  "lineup": null,
+  "board": "ok",
+  "top_block": false,
+  "netStars": 0,
+  "netKey": 0,
+  "llmAt": "2026-12-30T14:02:11.087050+00:00",
+  "sport": "volleyball",
+  "eventId": 16898338,
+  "teams": {
+   "home": 53085,
+   "away": 44674
+  },
+  "competition": {
+   "name": "Ligue A",
+   "ts": 1798653600,
+   "tier": 1
+  },
+  "keyPlayers": {
+   "away": []
+  },
+  "nextFixture": {
+   "away": {
+    "ts": 1799515800,
+    "tournament": "Ligue A",
+    "round": "",
+    "tier": 1,
+    "eid": 16898348
+   }
+  },
+  "signals": [],
+  "status": "no_key_absence",
+  "aiSummary": "Narbonne faces significant absences with key player Michael Czerwinski and others doubtful, while Toulouse has no reported absences. This strengthens our pick for Toulouse.",
+  "aiSummarySig": "2026-12-30T14:02:11.087050+00:00|False"
+ },
+ "volleyball|Foinikas Syroy|Panionios": {
+  "checkedAt": "2026-12-30T14:02:11.087050+00:00",
+  "source": "llm",
+  "confirmed": false,
+  "side": "away",
+  "home": [],
+  "away": [],
+  "sources": [
+   "https://volleybox.net/ao-foinikas-syros-panionios-gss-c402081",
+   "https://volleyballtv.net/en/match/panionios-g-s-s-a-o-foinikas-sirou-9afc691fb498c5c2",
+   "https://www.flashscore.gr/match/volleyball/foinikas-syroy-pKEFygs1/panionios-OKMYx0en/",
+   "https://www.sydpedap.gr/definitions",
+   "https://www.sportcyclades.gr/apochaireta-to-2026-kontra-ston-panionio-o-foinikas-syrou/"
+  ],
+  "lineup": null,
+  "board": "ok",
+  "top_block": false,
+  "netStars": 0,
+  "netKey": 0,
+  "llmAt": "2026-12-30T14:02:11.087050+00:00",
+  "sport": "volleyball",
+  "eventId": 17059803,
+  "teams": {
+   "home": 32397,
+   "away": 267235
+  },
+  "competition": {
+   "name": "Novibet Volley League",
+   "ts": 1798651800,
+   "tier": 1
+  },
+  "keyPlayers": {
+   "away": []
+  },
+  "nextFixture": {
+   "away": {
+    "ts": 1798988400,
+    "tournament": "Novibet Volley League",
+    "round": "",
+    "tier": 1,
+    "eid": 17059811
+   }
+  },
+  "signals": [],
+  "status": "no_key_absence",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-30T14:02:11.087050+00:00|False"
+ },
+ "basketball|Karhu Basket|Salon Vilpas": {
+  "checkedAt": "2026-12-30T14:02:11.087050+00:00",
+  "source": "search",
+  "confirmed": false,
+  "side": "home",
+  "home": [],
+  "away": [
+   {
+    "name": "Eero Henrik Johannes Innamaa",
+    "importance": "other",
+    "status": "out",
+    "reason": "Injury",
+    "url": "https://basketnews.com/teams/3497-salon-vilpas/injuries.html"
+   },
+   {
+    "name": "Aamos Matti Albert Laavainen",
+    "importance": "other",
+    "status": "out",
+    "reason": "Injury",
+    "url": "https://basketnews.com/teams/3497-salon-vilpas/injuries.html"
+   }
+  ],
+  "sources": [
+   "https://basketnews.com/teams/3497-salon-vilpas/injuries.html"
+  ],
+  "lineup": null,
+  "board": "ok",
+  "top_block": false,
+  "netStars": 0,
+  "netKey": 0,
+  "llmAt": "2026-12-30T14:02:11.087050+00:00",
+  "sport": "basketball",
+  "eventId": 16310260,
+  "teams": {
+   "home": 7976,
+   "away": 394010
+  },
+  "competition": {
+   "name": "Swedish Basketball League",
+   "ts": 1798653840,
+   "tier": 1
+  },
+  "keyPlayers": {
+   "home": [
+    {
+     "id": 1184920,
+     "name": "J. Ivy-Curry",
+     "goalie": false,
+     "apps": 5,
+     "starts": 5,
+     "avg": 19.6,
+     "last": 31.0,
+     "share": 0.224,
+     "minutes": 27.9,
+     "unit": "pts"
+    },
+    {
+     "id": 1178043,
+     "name": "J. Lake",
+     "goalie": false,
+     "apps": 5,
+     "starts": 4,
+     "avg": 17.8,
+     "last": 7.0,
+     "share": 0.204,
+     "minutes": 27.1,
+     "unit": "pts"
+    },
+    {
+     "id": 1179781,
+     "name": "J. Martinez",
+     "goalie": false,
+     "apps": 5,
+     "starts": 5,
+     "avg": 15.0,
+     "last": 8.0,
+     "share": 0.172,
+     "minutes": 28.7,
+     "unit": "pts"
+    }
+   ]
+  },
+  "nextFixture": {
+   "home": {
+    "ts": 1799172240,
+    "tournament": "Swedish Basketball League",
+    "round": "",
+    "tier": 1,
+    "eid": 16310263
+   }
+  },
+  "signals": [],
+  "status": "no_key_absence",
+  "aiSummary": "Salon Vilpas is missing Eero Henrik Johannes Innamaa and Aamos Matti Albert Laavainen due to injuries, while Karhu Basket has no reported absences. This absence list only affects the away team, so it does not weaken our pick.",
+  "aiSummarySig": "2026-12-30T14:02:11.087050+00:00|False"
+ },
+ "basketball|Holy Cross|Army": {
+  "checkedAt": "2026-12-30T14:02:11.087050+00:00",
+  "source": "llm",
+  "confirmed": false,
+  "side": "away",
+  "home": [],
+  "away": [],
+  "sources": [
+   "https://www.foxsports.com/articles/cbk/curry-and-the-army-black-knights-take-on-conference-foe-holy-cross",
+   "https://wtop.com/college-sports/2026/12/holy-cross-hosts-army-in-conference-showdown/",
+   "https://goarmywestpoint.com/news/2026/12/29/mens-basketball-mens-basketball-opens-patriot-league-play-on-the-road-at-holy-cross",
+   "https://goholycross.com/news/2026/12/29/mens-basketball-mens-basketball-begins-patriot-league-action-at-home-versus-army-west-point",
+   "https://www.covers.com/sport/basketball/ncaab/teams/main/holy-cross-crusaders/injuries"
+  ],
+  "lineup": null,
+  "board": "ok",
+  "top_block": false,
+  "netStars": 0,
+  "netKey": 0,
+  "llmAt": "2026-12-30T14:02:11.087050+00:00",
+  "sport": "basketball",
+  "signals": [],
+  "status": "no_key_absence",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-30T14:02:11.087050+00:00|False"
  }
 }
