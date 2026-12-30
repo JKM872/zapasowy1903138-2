@@ -1146,7 +1146,7 @@
   },
   "aiSummary": "St. John's is missing key player Zsombor Maronka due to a foot stress fracture, while Providence is without Clyde Walters due to a knee injury.",
   "aiSummarySig": "2026-12-30T20:26:32.682143+00:00|False",
-  "lastFailAt": "2026-12-30T21:02:35.910021+00:00",
+  "lastFailAt": "2026-12-30T21:41:37.501874+00:00",
   "signals": [],
   "status": "no_key_absence"
  },
@@ -4020,7 +4020,7 @@
   },
   "aiSummary": "Purdue (home) faces USC (away) in a basketball match.",
   "aiSummarySig": "2026-12-30T20:37:24.269158+00:00|False",
-  "lastFailAt": "2026-12-30T21:02:35.910021+00:00",
+  "lastFailAt": "2026-12-30T21:41:37.501874+00:00",
   "signals": [],
   "status": "no_key_absence"
  },
@@ -4718,7 +4718,7 @@
   "aiSummarySig": "2026-12-30T20:37:24.269158+00:00|False"
  },
  "football|Treze PB (Bra)|Palmeira da Una (Bra)": {
-  "checkedAt": "2026-12-30T21:02:35.910021+00:00",
+  "checkedAt": "2026-12-30T21:41:37.501874+00:00",
   "source": null,
   "confirmed": false,
   "side": "away",
@@ -4734,7 +4734,7 @@
   },
   "competition": {
    "name": "Eccellenza Toscana",
-   "ts": 1798637400,
+   "ts": 1798637436,
    "tier": 1
   },
   "keyPlayers": {
@@ -4746,7 +4746,7 @@
   "signals": [],
   "status": "unknown",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-30T21:02:35.910021+00:00|False"
+  "aiSummarySig": "2026-12-30T21:41:37.501874+00:00|False"
  },
  "football|Ypiranga FC (Bra)|Sao Luiz (Bra)": {
   "checkedAt": "2026-12-30T21:02:35.910021+00:00",
@@ -4871,7 +4871,7 @@
   "sport": "hockey",
   "aiSummary": "Iowa Wild vs Texas Stars (hockey) match. Our pick: Iowa Wild (home).",
   "aiSummarySig": "2026-12-30T20:37:24.269158+00:00|False",
-  "lastFailAt": "2026-12-30T21:02:35.910021+00:00",
+  "lastFailAt": "2026-12-30T21:41:37.501874+00:00",
   "eventId": 16500243,
   "teams": {
    "home": 45164,
@@ -6367,13 +6367,51 @@
   "aiSummarySig": "2026-12-30T21:02:35.910021+00:00|False"
  },
  "hockey|Lehigh Valley Phantoms|Rochester Americans": {
-  "checkedAt": "2026-12-30T21:02:35.910021+00:00",
-  "source": null,
+  "checkedAt": "2026-12-30T21:41:37.501874+00:00",
+  "source": "llm",
   "confirmed": false,
   "side": "away",
+  "home": [
+   {
+    "name": "Carson Bjarnason",
+    "importance": "key",
+    "status": "out",
+    "reason": "Unavailable due to injury"
+   }
+  ],
+  "away": [
+   {
+    "name": "Thomas Bordeleau",
+    "importance": "star",
+    "status": "doubtful",
+    "reason": "Week‑to‑week lower‑body injury"
+   },
+   {
+    "name": "Carson Meyer",
+    "importance": "key",
+    "status": "out",
+    "reason": "Did not return after staying behind for further evaluation"
+   },
+   {
+    "name": "Caleb Jones",
+    "importance": "key",
+    "status": "out",
+    "reason": "Injury sustained on Dec 21; missed second straight game"
+   }
+  ],
+  "sources": [
+   "https://www.amerks.com/news/detail/game-preview-amerks-travel-to-allentown-for-last-meeting-with-phantoms",
+   "https://www.fingerlakes1.com/2026/12/29/amerks-seek-sixth-straight-win-at-lehigh-valley/",
+   "https://www.phantomshockey.com/blog/2026/12/12/preview-phantoms-vs-charlotte-game-26/",
+   "https://www.phantomshockey.com/blog/2026/12/11/preview-phantoms-vs-hershey-game-25/",
+   "https://www.nbcsportsphiladelphia.com/nhl/philadelphia-flyers/flyers-make-trade-with-kings-acquire-goaltender-erik-portillo/774041/"
+  ],
+  "lineup": null,
   "board": "ok",
-  "top_block": false,
-  "unknown": true,
+  "top_block": true,
+  "netStars": 0,
+  "netKey": 1,
+  "llmAt": "2026-12-30T21:41:37.501874+00:00",
   "sport": "hockey",
   "eventId": 16500247,
   "teams": {
@@ -6397,10 +6435,19 @@
     "eid": 16500252
    }
   },
-  "signals": [],
-  "status": "unknown",
-  "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-30T21:02:35.910021+00:00|False"
+  "signals": [
+   {
+    "kind": "star_doubtful",
+    "name": "Thomas Bordeleau",
+    "share": null,
+    "basis": "market value",
+    "reason": "Week‑to‑week lower‑body injury",
+    "source": "llm"
+   }
+  ],
+  "status": "star_doubtful",
+  "aiSummary": "Rochester's absences include star Thomas Bordeleau (doubtful) and key players Carson Meyer and Caleb Jones (out), which significantly impacts their roster depth. These missing pieces weaken our pick for the away team.",
+  "aiSummarySig": "2026-12-30T21:41:37.501874+00:00|False"
  },
  "table_tennis|Chumak V.|Hainiuk V.": {
   "checkedAt": "2026-12-30T21:02:35.910021+00:00",
@@ -6499,5 +6546,721 @@
   "status": "unknown",
   "aiSummary": "No confirmed team news yet",
   "aiSummarySig": "2026-12-30T21:02:35.910021+00:00|False"
+ },
+ "table_tennis|Semenets S.|Kondratenko V.": {
+  "checkedAt": "2026-12-30T21:41:37.501874+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "away",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "llmAt": "2026-12-30T21:41:37.501874+00:00",
+  "sport": "table_tennis",
+  "signals": [],
+  "status": "unknown",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-30T21:41:37.501874+00:00|False"
+ },
+ "table_tennis|Levytskyi O.|Honcharenko S.": {
+  "checkedAt": "2026-12-30T21:41:37.501874+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "home",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "llmAt": "2026-12-30T21:41:37.501874+00:00",
+  "sport": "table_tennis",
+  "signals": [],
+  "status": "unknown",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-30T21:41:37.501874+00:00|False"
+ },
+ "table_tennis|Jachym Juppa|Bertho T.": {
+  "checkedAt": "2026-12-30T21:41:37.501874+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "home",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "llmAt": "2026-12-30T21:41:37.501874+00:00",
+  "sport": "table_tennis",
+  "signals": [],
+  "status": "unknown",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-30T21:41:37.501874+00:00|False"
+ },
+ "table_tennis|Azarov A.|Hainiuk V.": {
+  "checkedAt": "2026-12-30T21:41:37.501874+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "away",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "llmAt": "2026-12-30T21:41:37.501874+00:00",
+  "sport": "table_tennis",
+  "signals": [],
+  "status": "unknown",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-30T21:41:37.501874+00:00|False"
+ },
+ "table_tennis|Kolesnykov V.|Leonenko O.": {
+  "checkedAt": "2026-12-30T21:41:37.501874+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "home",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "llmAt": "2026-12-30T21:41:37.501874+00:00",
+  "sport": "table_tennis",
+  "signals": [],
+  "status": "unknown",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-30T21:41:37.501874+00:00|False"
+ },
+ "table_tennis|Bertho T.|Herrmann V.": {
+  "checkedAt": "2026-12-30T21:41:37.501874+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "home",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "llmAt": "2026-12-30T21:41:37.501874+00:00",
+  "sport": "table_tennis",
+  "signals": [],
+  "status": "unknown",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-30T21:41:37.501874+00:00|False"
+ },
+ "table_tennis|Zaika B.|Lipeiko O.": {
+  "checkedAt": "2026-12-30T21:41:37.501874+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "home",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "llmAt": "2026-12-30T21:41:37.501874+00:00",
+  "sport": "table_tennis",
+  "signals": [],
+  "status": "unknown",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-30T21:41:37.501874+00:00|False"
+ },
+ "table_tennis|Coubal V.|Cuba M.": {
+  "checkedAt": "2026-12-30T21:41:37.501874+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "home",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "llmAt": "2026-12-30T21:41:37.501874+00:00",
+  "sport": "table_tennis",
+  "signals": [],
+  "status": "unknown",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-30T21:41:37.501874+00:00|False"
+ },
+ "table_tennis|Iurii Hrekh|Vitalii Zharskiy": {
+  "checkedAt": "2026-12-30T21:41:37.501874+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "home",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "llmAt": "2026-12-30T21:41:37.501874+00:00",
+  "sport": "table_tennis",
+  "signals": [],
+  "status": "unknown",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-30T21:41:37.501874+00:00|False"
+ },
+ "table_tennis|Hainiuk V.|Boltnekov D.": {
+  "checkedAt": "2026-12-30T21:41:37.501874+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "home",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "llmAt": "2026-12-30T21:41:37.501874+00:00",
+  "sport": "table_tennis",
+  "signals": [],
+  "status": "unknown",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-30T21:41:37.501874+00:00|False"
+ },
+ "table_tennis|Provaznik L.|Hajek Miroslav": {
+  "checkedAt": "2026-12-30T21:41:37.501874+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "away",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "llmAt": "2026-12-30T21:41:37.501874+00:00",
+  "sport": "table_tennis",
+  "signals": [],
+  "status": "unknown",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-30T21:41:37.501874+00:00|False"
+ },
+ "table_tennis|Kaganovych V.|Boltnekov D.": {
+  "checkedAt": "2026-12-30T21:41:37.501874+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "home",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "llmAt": "2026-12-30T21:41:37.501874+00:00",
+  "sport": "table_tennis",
+  "signals": [],
+  "status": "unknown",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-30T21:41:37.501874+00:00|False"
+ },
+ "table_tennis|Azarov A.|Boltnekov D.": {
+  "checkedAt": "2026-12-30T21:41:37.501874+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "away",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "llmAt": "2026-12-30T21:41:37.501874+00:00",
+  "sport": "table_tennis",
+  "signals": [],
+  "status": "unknown",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-30T21:41:37.501874+00:00|False"
+ },
+ "table_tennis|Vladyslav Kovalchuk|Shchegelskyi D.": {
+  "checkedAt": "2026-12-30T21:41:37.501874+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "away",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "llmAt": "2026-12-30T21:41:37.501874+00:00",
+  "sport": "table_tennis",
+  "signals": [],
+  "status": "unknown",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-30T21:41:37.501874+00:00|False"
+ },
+ "table_tennis|Dufek J.|Plyska O.": {
+  "checkedAt": "2026-12-30T21:41:37.501874+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "home",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "llmAt": "2026-12-30T21:41:37.501874+00:00",
+  "sport": "table_tennis",
+  "signals": [],
+  "status": "unknown",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-30T21:41:37.501874+00:00|False"
+ },
+ "table_tennis|Kuzyshyn O.|Habrelyan D.": {
+  "checkedAt": "2026-12-30T21:41:37.501874+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "home",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "llmAt": "2026-12-30T21:41:37.501874+00:00",
+  "sport": "table_tennis",
+  "signals": [],
+  "status": "unknown",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-30T21:41:37.501874+00:00|False"
+ },
+ "table_tennis|Ihor Sukovatyi|Vitalii Zharskiy": {
+  "checkedAt": "2026-12-30T21:41:37.501874+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "home",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "llmAt": "2026-12-30T21:41:37.501874+00:00",
+  "sport": "table_tennis",
+  "signals": [],
+  "status": "unknown",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-30T21:41:37.501874+00:00|False"
+ },
+ "table_tennis|Provaznik L.|Marek V.": {
+  "checkedAt": "2026-12-30T21:41:37.501874+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "away",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "llmAt": "2026-12-30T21:41:37.501874+00:00",
+  "sport": "table_tennis",
+  "signals": [],
+  "status": "unknown",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-30T21:41:37.501874+00:00|False"
+ },
+ "table_tennis|Zaika B.|Solomko S.": {
+  "checkedAt": "2026-12-30T21:41:37.501874+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "home",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "llmAt": "2026-12-30T21:41:37.501874+00:00",
+  "sport": "table_tennis",
+  "signals": [],
+  "status": "unknown",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-30T21:41:37.501874+00:00|False"
+ },
+ "table_tennis|Kucala V.|Cuba M.": {
+  "checkedAt": "2026-12-30T21:41:37.501874+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "home",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "llmAt": "2026-12-30T21:41:37.501874+00:00",
+  "sport": "table_tennis",
+  "signals": [],
+  "status": "unknown",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-30T21:41:37.501874+00:00|False"
+ },
+ "table_tennis|Aldayev D.|Ivnytskyi V.": {
+  "checkedAt": "2026-12-30T21:41:37.501874+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "away",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "llmAt": "2026-12-30T21:41:37.501874+00:00",
+  "sport": "table_tennis",
+  "signals": [],
+  "status": "unknown",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-30T21:41:37.501874+00:00|False"
+ },
+ "table_tennis|Ivnytskyi V.|Boklah R.": {
+  "checkedAt": "2026-12-30T21:41:37.501874+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "away",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "llmAt": "2026-12-30T21:41:37.501874+00:00",
+  "sport": "table_tennis",
+  "signals": [],
+  "status": "unknown",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-30T21:41:37.501874+00:00|False"
+ },
+ "table_tennis|Mares J.|Coubal V.": {
+  "checkedAt": "2026-12-30T21:41:37.501874+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "away",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "llmAt": "2026-12-30T21:41:37.501874+00:00",
+  "sport": "table_tennis",
+  "signals": [],
+  "status": "unknown",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-30T21:41:37.501874+00:00|False"
+ },
+ "table_tennis|Kuzmenko G.|Ihor Sukovatyi": {
+  "checkedAt": "2026-12-30T21:41:37.501874+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "away",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "llmAt": "2026-12-30T21:41:37.501874+00:00",
+  "sport": "table_tennis",
+  "signals": [],
+  "status": "unknown",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-30T21:41:37.501874+00:00|False"
+ },
+ "table_tennis|Aldayev D.|Priadko S.": {
+  "checkedAt": "2026-12-30T21:41:37.501874+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "home",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "llmAt": "2026-12-30T21:41:37.501874+00:00",
+  "sport": "table_tennis",
+  "signals": [],
+  "status": "unknown",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-30T21:41:37.501874+00:00|False"
+ },
+ "table_tennis|Moshovskyi V.|Volodymyr Korobko": {
+  "checkedAt": "2026-12-30T21:41:37.501874+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "away",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "llmAt": "2026-12-30T21:41:37.501874+00:00",
+  "sport": "table_tennis",
+  "signals": [],
+  "status": "unknown",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-30T21:41:37.501874+00:00|False"
+ },
+ "tennis|Visaya A.|Peliwo F.": {
+  "checkedAt": "2026-12-30T21:41:37.501874+00:00",
+  "source": "llm",
+  "confirmed": false,
+  "side": "away",
+  "home": [],
+  "away": [
+   {
+    "name": "Filip Peliwo",
+    "importance": "star",
+    "status": "out",
+    "reason": "Retired during the match (Bali M25) on 30 Dec 2026"
+   }
+  ],
+  "sources": [
+   "https://scores24.live/en/tennis/m-30-12-2026-a-visaya-f-peliwo",
+   "https://tennistrading.com/news/tennis-injury-report.html",
+   "https://kalshi.com/markets/kxitfmatch/visaya-vs-peliwo/kxitfmatch-26dec29vispel",
+   "https://winwin.bet/statistic-app/en/statisticpopup/game/tennis/6b3247cacdd963bcfc7b4090/main",
+   "https://tennistrading.com/tennis-retirements.html"
+  ],
+  "lineup": null,
+  "board": "downgrade",
+  "top_block": true,
+  "netStars": 1,
+  "netKey": 1,
+  "llmAt": "2026-12-30T21:41:37.501874+00:00",
+  "sport": "tennis",
+  "signals": [
+   {
+    "kind": "star_out",
+    "name": "Filip Peliwo",
+    "share": null,
+    "basis": "market value",
+    "reason": "Retired during the match (Bali M25) on 30 Dec 2026",
+    "source": "llm"
+   }
+  ],
+  "status": "star_out",
+  "aiSummary": "Peliwo F. is missing star player Filip Peliwo, who retired during a recent match, while Visaya A.",
+  "aiSummarySig": "2026-12-30T21:41:37.501874+00:00|False"
+ },
+ "tennis|Barki N. A.|Trismuwantara G.": {
+  "checkedAt": "2026-12-30T21:41:37.501874+00:00",
+  "source": "llm",
+  "confirmed": false,
+  "side": "home",
+  "home": [],
+  "away": [],
+  "sources": [
+   "https://www.sportanews.com/raket/35515885887/gunawan-trismuwantara-dan-tegar-abdi-satrio-wibowo-terhenti-di-babak-pertama-seri-vii-m-25",
+   "https://www.liputan6.com/olympic/read/8361325/5-petenis-indonesia-tampil-di-babak-utama-itf-world-tennis-tour-m-25-bali",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC5125509/",
+   "https://gostanford.com/sports/mens-tennis/roster/player/nathan-barki",
+   "https://sport.detik.com/raket/d-8647457/mens-world-tennis-championship-nathan-barki-ke-perempatfinal"
+  ],
+  "lineup": null,
+  "board": "ok",
+  "top_block": false,
+  "netStars": 0,
+  "netKey": 0,
+  "llmAt": "2026-12-30T21:41:37.501874+00:00",
+  "sport": "tennis",
+  "signals": [],
+  "status": "no_key_absence",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-30T21:41:37.501874+00:00|False"
+ },
+ "tennis|Dzhavakian Y.|Takahata R.": {
+  "checkedAt": "2026-12-30T21:41:37.501874+00:00",
+  "source": "llm",
+  "confirmed": false,
+  "side": "home",
+  "home": [],
+  "away": [],
+  "sources": [
+   "https://winwin.bet/statistic-app/en/statisticpopup/game/tennis/6b3247cacdd963bcfc7b4093/main",
+   "https://www.flashscore.com/match/tennis/dzhavakian-yurii-ATs6urG2/takahata-riku-v9MWjHKS/",
+   "https://www.livesport.com/en/tennis/itf-men-singles/m25-bali/",
+   "https://www.tennis24.com/itf-men-singles/m25-bali/draw/",
+   "https://tennissimo.it/diretta-tennis/"
+  ],
+  "lineup": null,
+  "board": "ok",
+  "top_block": false,
+  "netStars": 0,
+  "netKey": 0,
+  "llmAt": "2026-12-30T21:41:37.501874+00:00",
+  "sport": "tennis",
+  "signals": [],
+  "status": "no_key_absence",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-30T21:41:37.501874+00:00|False"
+ },
+ "basketball|VMI|Furman": {
+  "checkedAt": "2026-12-30T21:41:37.501874+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "away",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "infoOnly": true,
+  "infoVerdict": "ok",
+  "sport": "basketball",
+  "signals": [],
+  "status": "unknown"
+ },
+ "basketball|VCU W|St. Bonaventure W": {
+  "checkedAt": "2026-12-30T21:41:37.501874+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "home",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "infoOnly": true,
+  "infoVerdict": "ok",
+  "sport": "basketball",
+  "eventId": 17275320,
+  "teams": {
+   "home": 271258,
+   "away": 216406
+  },
+  "competition": {
+   "name": "NCAA Women's Division I",
+   "ts": 1798671600,
+   "tier": 1
+  },
+  "keyPlayers": {
+   "home": [
+    {
+     "id": 1604000,
+     "name": "M. Spencer",
+     "goalie": false,
+     "apps": 5,
+     "starts": 0,
+     "avg": 18.2,
+     "last": 31.0,
+     "share": 0.282,
+     "minutes": 38.4,
+     "unit": "pts"
+    },
+    {
+     "id": 2825632,
+     "name": "N. Toresani",
+     "goalie": false,
+     "apps": 5,
+     "starts": 0,
+     "avg": 16.8,
+     "last": 12.0,
+     "share": 0.26,
+     "minutes": 37.4,
+     "unit": "pts"
+    },
+    {
+     "id": 2825627,
+     "name": "A. T. Saez",
+     "goalie": false,
+     "apps": 5,
+     "starts": 0,
+     "avg": 10.8,
+     "last": 10.0,
+     "share": 0.167,
+     "minutes": 32.6,
+     "unit": "pts"
+    }
+   ]
+  },
+  "nextFixture": {
+   "home": {
+    "ts": 1798916400,
+    "tournament": "NCAA Women's Division I",
+    "round": "",
+    "tier": 1,
+    "eid": 17275324
+   }
+  },
+  "signals": [],
+  "status": "unknown"
+ },
+ "basketball|Army W|Holy Cross W": {
+  "checkedAt": "2026-12-30T21:41:37.501874+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "home",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "infoOnly": true,
+  "infoVerdict": "ok",
+  "sport": "basketball",
+  "eventId": 17010959,
+  "teams": {
+   "home": 216389,
+   "away": 271162
+  },
+  "competition": {
+   "name": "NCAA Women's Division I",
+   "ts": 1798671600,
+   "tier": 1
+  },
+  "keyPlayers": {
+   "home": [
+    {
+     "id": 2403710,
+     "name": "R. Reardon",
+     "goalie": false,
+     "apps": 5,
+     "starts": 0,
+     "avg": 13.2,
+     "last": 5.0,
+     "share": 0.208,
+     "minutes": 25.6,
+     "unit": "pts"
+    },
+    {
+     "id": 1599892,
+     "name": "C. Tade",
+     "goalie": false,
+     "apps": 5,
+     "starts": 0,
+     "avg": 12.6,
+     "last": 10.0,
+     "share": 0.199,
+     "minutes": 36.4,
+     "unit": "pts"
+    },
+    {
+     "id": 1599872,
+     "name": "F. Hastick",
+     "goalie": false,
+     "apps": 5,
+     "starts": 0,
+     "avg": 12.4,
+     "last": 17.0,
+     "share": 0.196,
+     "minutes": 35.4,
+     "unit": "pts"
+    }
+   ]
+  },
+  "nextFixture": {
+   "home": {
+    "ts": 1798912800,
+    "tournament": "NCAA Women's Division I",
+    "round": "",
+    "tier": 1,
+    "eid": 17010960
+   }
+  },
+  "signals": [],
+  "status": "unknown"
+ },
+ "hockey|Wilkes-Barre/Scranton|Providence Bruins": {
+  "checkedAt": "2026-12-30T21:41:37.501874+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "home",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "infoOnly": true,
+  "infoVerdict": "ok",
+  "sport": "hockey",
+  "eventId": 16500250,
+  "teams": {
+   "home": 45179,
+   "away": 45172
+  },
+  "competition": {
+   "name": "AHL",
+   "ts": 1798673700,
+   "tier": 1
+  },
+  "keyPlayers": {
+   "home": []
+  },
+  "nextFixture": {
+   "home": {
+    "ts": 1798848300,
+    "tournament": "AHL",
+    "round": "",
+    "tier": 1,
+    "eid": 16500266
+   }
+  },
+  "signals": [],
+  "status": "unknown"
+ },
+ "volleyball|Minnesota W|Salt Lake W": {
+  "checkedAt": "2026-12-30T21:41:37.501874+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "home",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "infoOnly": true,
+  "infoVerdict": "ok",
+  "sport": "volleyball",
+  "eventId": 17639817,
+  "teams": {
+   "home": 1318466,
+   "away": 1044705
+  },
+  "competition": {
+   "name": "LOVB Pro",
+   "ts": 1798671600,
+   "tier": 1
+  },
+  "keyPlayers": {
+   "home": []
+  },
+  "nextFixture": {
+   "home": {
+    "ts": 1799454600,
+    "tournament": "LOVB Pro",
+    "round": "",
+    "tier": 1,
+    "eid": 17639824
+   }
+  },
+  "signals": [],
+  "status": "unknown"
  }
 }
