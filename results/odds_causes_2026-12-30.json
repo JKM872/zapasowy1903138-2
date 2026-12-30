@@ -1,18 +1,19 @@
 {
  "date": "2026-12-30",
- "generatedAt": "2026-12-30T12:40:15Z",
+ "generatedAt": "2026-12-30T14:03:15Z",
  "minPct": 5.0,
  "searchesUsed": 25,
  "summary": {
-  "total": 119,
-  "drops": 105,
+  "total": 120,
+  "drops": 106,
   "rises": 14,
-  "withCause": 106,
+  "withCause": 108,
   "byCategory": {
-   "sharp_money": 86,
-   "lineup_injury": 17,
-   "market_unknown": 13,
-   "confirmed_xi": 3
+   "sharp_money": 96,
+   "lineup_injury": 9,
+   "market_unknown": 12,
+   "motivation_context": 1,
+   "confirmed_xi": 2
   }
  },
  "movers": {
@@ -61,7 +62,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T12:39:53Z"
+    "checkedAt": "2026-12-30T14:02:50Z"
    }
   },
   "basketball|OSE Lions vs Szolnoki Olaj": {
@@ -102,14 +103,14 @@
    ],
    "otherSide": null,
    "cause": {
-    "category": "sharp_money",
-    "label": "Sharp Market Move",
-    "confidence": "medium",
-    "summary": "Sharp drop (-19.4%) with no confirmed injury or lineup news — consistent with sharp market repricing.",
+    "category": "lineup_injury",
+    "label": "Lineup / Injury News",
+    "confidence": "high",
+    "summary": "Szolnoki Olaj missing Alexander Madsen (expected return in January, currently unavailable), Krnjajski Boris (expected return in February, currently unavailable), Khalil Brantley (expected return in February, currently unavailable) — backing",
     "signals": [
-     "Velocity: sharp_steam"
+     "3 notable absences for Szolnoki Olaj"
     ],
-    "checkedAt": "2026-12-30T12:39:54Z"
+    "checkedAt": "2026-12-30T14:02:51Z"
    }
   },
   "volleyball|Cannes vs Nice": {
@@ -136,8 +137,8 @@
    "direction": "up",
    "velocity": "sharp_drift",
    "firstTs": "2026-12-30T10:42:48Z",
-   "lastTs": "2026-12-30T12:33:23Z",
-   "snapshots": 2,
+   "lastTs": "2026-12-30T13:08:38Z",
+   "snapshots": 4,
    "trajectory": [
     {
      "ts": "2026-12-30T10:42:48Z",
@@ -146,18 +147,26 @@
     {
      "ts": "2026-12-30T12:33:23Z",
      "price": 2.59
+    },
+    {
+     "ts": "2026-12-30T12:45:12Z",
+     "price": 2.59
+    },
+    {
+     "ts": "2026-12-30T13:08:38Z",
+     "price": 2.59
     }
    ],
    "otherSide": null,
    "cause": {
-    "category": "lineup_injury",
-    "label": "Lineup / Injury News",
-    "confidence": "high",
-    "summary": "Nice missing Laurent Abergel (OUT), Moise Bombito (OUT), Antoine Mendy (OUT) — price drifted against Nice.",
+    "category": "sharp_money",
+    "label": "Sharp Market Move",
+    "confidence": "medium",
+    "summary": "Sharp rise (+15.1%) with no confirmed injury or lineup news — consistent with sharp market repricing.",
     "signals": [
-     "3 notable absences for Nice"
+     "Velocity: sharp_drift"
     ],
-    "checkedAt": "2026-12-30T12:39:55Z"
+    "checkedAt": "2026-12-30T14:02:51Z"
    }
   },
   "basketball|Nitra Blue Wings vs Slovan Bratislava": {
@@ -198,14 +207,14 @@
    ],
    "otherSide": null,
    "cause": {
-    "category": "lineup_injury",
-    "label": "Lineup / Injury News",
-    "confidence": "high",
-    "summary": "Slovan Bratislava missing Alen Mustafic (QUES), Andraz Sporar (QUES), Alasana Yirajang (QUES) — backing shifted toward Nitra Blue Wings.",
+    "category": "sharp_money",
+    "label": "Sharp Market Move",
+    "confidence": "medium",
+    "summary": "Sharp drop (-13.5%) with no confirmed injury or lineup news — consistent with sharp market repricing.",
     "signals": [
-     "3 notable absences for Slovan Bratislava"
+     "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T12:39:55Z"
+    "checkedAt": "2026-12-30T14:02:52Z"
    }
   },
   "volleyball|Tours vs Poitiers": {
@@ -232,8 +241,8 @@
    "direction": "up",
    "velocity": "steady_rise",
    "firstTs": "2026-12-30T10:42:48Z",
-   "lastTs": "2026-12-30T12:33:23Z",
-   "snapshots": 2,
+   "lastTs": "2026-12-30T13:08:38Z",
+   "snapshots": 4,
    "trajectory": [
     {
      "ts": "2026-12-30T10:42:48Z",
@@ -241,6 +250,14 @@
     },
     {
      "ts": "2026-12-30T12:33:23Z",
+     "price": 3.02
+    },
+    {
+     "ts": "2026-12-30T12:45:12Z",
+     "price": 3.02
+    },
+    {
+     "ts": "2026-12-30T13:08:38Z",
      "price": 3.02
     }
    ],
@@ -253,7 +270,7 @@
     "signals": [
      "Monitoring pre-match lineups and news"
     ],
-    "checkedAt": "2026-12-30T12:39:55Z"
+    "checkedAt": "2026-12-30T14:02:55Z"
    }
   },
   "basketball|Antranik Beirut vs Atlas": {
@@ -280,8 +297,8 @@
    "direction": "down",
    "velocity": "steady_drop",
    "firstTs": "2026-12-30T10:42:48Z",
-   "lastTs": "2026-12-30T12:36:05Z",
-   "snapshots": 2,
+   "lastTs": "2026-12-30T13:08:38Z",
+   "snapshots": 4,
    "trajectory": [
     {
      "ts": "2026-12-30T10:42:48Z",
@@ -289,6 +306,14 @@
     },
     {
      "ts": "2026-12-30T12:36:05Z",
+     "price": 1.559
+    },
+    {
+     "ts": "2026-12-30T12:45:12Z",
+     "price": 1.559
+    },
+    {
+     "ts": "2026-12-30T13:08:38Z",
      "price": 1.559
     }
    ],
@@ -301,7 +326,7 @@
     "signals": [
      "Monitoring pre-match lineups and news"
     ],
-    "checkedAt": "2026-12-30T12:39:56Z"
+    "checkedAt": "2026-12-30T14:02:58Z"
    }
   },
   "basketball|Sichuan Blue Whales vs Shandong": {
@@ -349,7 +374,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T12:39:58Z"
+    "checkedAt": "2026-12-30T14:02:59Z"
    }
   },
   "hockey|Dunaujvarosi vs DEAC": {
@@ -397,7 +422,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T12:39:58Z"
+    "checkedAt": "2026-12-30T14:02:59Z"
    }
   },
   "esports|Lynn Vision vs WXM": {
@@ -445,7 +470,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T12:39:59Z"
+    "checkedAt": "2026-12-30T14:03:00Z"
    }
   },
   "football|Kuching City vs Penang": {
@@ -493,7 +518,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T12:40:00Z"
+    "checkedAt": "2026-12-30T14:03:00Z"
    }
   },
   "basketball|Dinamo Sassari vs Fortitudo Bologna": {
@@ -534,14 +559,14 @@
    ],
    "otherSide": null,
    "cause": {
-    "category": "lineup_injury",
-    "label": "Lineup / Injury News",
-    "confidence": "high",
-    "summary": "Dinamo Sassari's Michele Vitali is out long-term with a knee injury, while Fortitudo Bologna's coach and key player Paulius Sorokas returned to training.",
+    "category": "sharp_money",
+    "label": "Sharp Market Move",
+    "confidence": "medium",
+    "summary": "Sharp drop (-36.2%) with no confirmed injury or lineup news — consistent with sharp market repricing.",
     "signals": [
-     "Verified pre-match news"
+     "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T12:40:01Z"
+    "checkedAt": "2026-12-30T14:03:01Z"
    }
   },
   "hockey|Spisska Nova Ves vs Poprad": {
@@ -568,8 +593,8 @@
    "direction": "down",
    "velocity": "sharp_steam",
    "firstTs": "2026-12-30T11:50:24Z",
-   "lastTs": "2026-12-30T12:36:45Z",
-   "snapshots": 2,
+   "lastTs": "2026-12-30T12:45:12Z",
+   "snapshots": 3,
    "trajectory": [
     {
      "ts": "2026-12-30T11:50:24Z",
@@ -577,6 +602,10 @@
     },
     {
      "ts": "2026-12-30T12:36:45Z",
+     "price": 2.15
+    },
+    {
+     "ts": "2026-12-30T12:45:12Z",
      "price": 2.15
     }
    ],
@@ -595,7 +624,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T12:40:01Z"
+    "checkedAt": "2026-12-30T14:03:02Z"
    }
   },
   "basketball|Botas SK vs Emlak Konut": {
@@ -643,7 +672,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T12:40:03Z"
+    "checkedAt": "2026-12-30T14:03:03Z"
    }
   },
   "basketball|Sporting Lisbon vs Benfica": {
@@ -691,7 +720,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T12:40:03Z"
+    "checkedAt": "2026-12-30T14:03:03Z"
    }
   },
   "volleyball|Pas Gorgan vs Esteghlal Gonbad": {
@@ -739,7 +768,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T12:40:04Z"
+    "checkedAt": "2026-12-30T14:03:04Z"
    }
   },
   "basketball|Guangzhou Loong Lions vs Beijing Ducks": {
@@ -780,14 +809,14 @@
    ],
    "otherSide": null,
    "cause": {
-    "category": "confirmed_xi",
-    "label": "Confirmed Lineup / Goalie",
-    "confidence": "high",
-    "summary": "Beijing Ducks confirmed starting lineup for the match against Guangzhou Loong Lions on December 30, 2026.",
+    "category": "sharp_money",
+    "label": "Sharp Market Move",
+    "confidence": "medium",
+    "summary": "Sharp drop (-27.5%) with no confirmed injury or lineup news — consistent with sharp market repricing.",
     "signals": [
-     "Verified pre-match news"
+     "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T12:40:04Z"
+    "checkedAt": "2026-12-30T14:03:05Z"
    }
   },
   "hockey|Lulea vs Timra": {
@@ -814,8 +843,8 @@
    "direction": "down",
    "velocity": "sharp_steam",
    "firstTs": "2026-12-30T10:42:48Z",
-   "lastTs": "2026-12-30T12:36:45Z",
-   "snapshots": 2,
+   "lastTs": "2026-12-30T12:45:12Z",
+   "snapshots": 3,
    "trajectory": [
     {
      "ts": "2026-12-30T10:42:48Z",
@@ -823,6 +852,10 @@
     },
     {
      "ts": "2026-12-30T12:36:45Z",
+     "price": 2.34
+    },
+    {
+     "ts": "2026-12-30T12:45:12Z",
      "price": 2.34
     }
    ],
@@ -834,14 +867,14 @@
     "direction": "down"
    },
    "cause": {
-    "category": "sharp_money",
-    "label": "Sharp Market Move",
-    "confidence": "medium",
-    "summary": "Sharp drop (-26.9%) with no confirmed injury or lineup news — consistent with sharp market repricing.",
+    "category": "motivation_context",
+    "label": "Table / Motivation Context",
+    "confidence": "high",
+    "summary": "Timra is in poor form with three consecutive losses and five defeats in their last six games, while Lulea is chasing a fifth straight win.",
     "signals": [
-     "Velocity: sharp_steam"
+     "Verified pre-match news"
     ],
-    "checkedAt": "2026-12-30T12:40:04Z"
+    "checkedAt": "2026-12-30T14:03:08Z"
    }
   },
   "handball|Sporting La Rioja vs Elda Prestigio": {
@@ -882,14 +915,14 @@
    ],
    "otherSide": null,
    "cause": {
-    "category": "lineup_injury",
-    "label": "Lineup / Injury News",
-    "confidence": "high",
-    "summary": "Sporting La Rioja missing Nuno Santos (QUES), Fotis Ioannidis (QUES) — backing shifted toward Elda Prestigio.",
+    "category": "sharp_money",
+    "label": "Sharp Market Move",
+    "confidence": "medium",
+    "summary": "Sharp drop (-26.9%) with no confirmed injury or lineup news — consistent with sharp market repricing.",
     "signals": [
-     "2 notable absences for Sporting La Rioja"
+     "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T12:40:06Z"
+    "checkedAt": "2026-12-30T14:03:08Z"
    }
   },
   "hockey|Milano vs Bolzano": {
@@ -916,8 +949,8 @@
    "direction": "down",
    "velocity": "sharp_steam",
    "firstTs": "2026-12-30T11:50:24Z",
-   "lastTs": "2026-12-30T12:36:45Z",
-   "snapshots": 2,
+   "lastTs": "2026-12-30T12:45:12Z",
+   "snapshots": 3,
    "trajectory": [
     {
      "ts": "2026-12-30T11:50:24Z",
@@ -925,6 +958,10 @@
     },
     {
      "ts": "2026-12-30T12:36:45Z",
+     "price": 2.53
+    },
+    {
+     "ts": "2026-12-30T12:45:12Z",
      "price": 2.53
     }
    ],
@@ -943,7 +980,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T12:40:06Z"
+    "checkedAt": "2026-12-30T14:03:08Z"
    }
   },
   "hockey|SaiPa vs Lukko": {
@@ -970,8 +1007,8 @@
    "direction": "down",
    "velocity": "sharp_steam",
    "firstTs": "2026-12-30T10:42:48Z",
-   "lastTs": "2026-12-30T12:36:45Z",
-   "snapshots": 2,
+   "lastTs": "2026-12-30T12:45:12Z",
+   "snapshots": 3,
    "trajectory": [
     {
      "ts": "2026-12-30T10:42:48Z",
@@ -979,6 +1016,10 @@
     },
     {
      "ts": "2026-12-30T12:36:45Z",
+     "price": 2.43
+    },
+    {
+     "ts": "2026-12-30T12:45:12Z",
      "price": 2.43
     }
    ],
@@ -997,7 +1038,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T12:40:08Z"
+    "checkedAt": "2026-12-30T14:03:10Z"
    }
   },
   "volleyball|Usti Nad Labem vs VK Pribram": {
@@ -1045,7 +1086,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T12:40:09Z"
+    "checkedAt": "2026-12-30T14:03:11Z"
    }
   },
   "hockey|Sweden U20 vs Germany U20": {
@@ -1093,7 +1134,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T12:40:10Z"
+    "checkedAt": "2026-12-30T14:03:11Z"
    }
   },
   "basketball|KTP vs Kataja": {
@@ -1141,7 +1182,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T12:40:10Z"
+    "checkedAt": "2026-12-30T14:03:12Z"
    }
   },
   "hockey|FW Komets vs Wheeling Nailers": {
@@ -1189,7 +1230,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T12:40:11Z"
+    "checkedAt": "2026-12-30T14:03:12Z"
    }
   },
   "hockey|HV 71 vs Orebro": {
@@ -1216,8 +1257,8 @@
    "direction": "down",
    "velocity": "sharp_steam",
    "firstTs": "2026-12-30T10:42:48Z",
-   "lastTs": "2026-12-30T12:36:45Z",
-   "snapshots": 2,
+   "lastTs": "2026-12-30T12:45:12Z",
+   "snapshots": 3,
    "trajectory": [
     {
      "ts": "2026-12-30T10:42:48Z",
@@ -1225,6 +1266,10 @@
     },
     {
      "ts": "2026-12-30T12:36:45Z",
+     "price": 1.943
+    },
+    {
+     "ts": "2026-12-30T12:45:12Z",
      "price": 1.943
     }
    ],
@@ -1243,7 +1288,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T12:40:12Z"
+    "checkedAt": "2026-12-30T14:03:13Z"
    }
   },
   "hockey|Cergy-Pontoise vs Angers": {
@@ -1284,14 +1329,14 @@
    ],
    "otherSide": null,
    "cause": {
-    "category": "lineup_injury",
-    "label": "Lineup / Injury News",
-    "confidence": "high",
-    "summary": "Angers missing Emmanuel Biumla (QUES), Bane Diatta (QUES), Mael Gernigon (QUES) — backing shifted toward Cergy-Pontoise.",
+    "category": "sharp_money",
+    "label": "Sharp Market Move",
+    "confidence": "medium",
+    "summary": "Sharp drop (-21.9%) with no confirmed injury or lineup news — consistent with sharp market repricing.",
     "signals": [
-     "3 notable absences for Angers"
+     "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T12:40:13Z"
+    "checkedAt": "2026-12-30T14:03:14Z"
    }
   },
   "hockey|MoDo Hockey vs Brynas": {
@@ -1339,7 +1384,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T12:40:13Z"
+    "checkedAt": "2026-12-30T14:03:15Z"
    }
   },
   "hockey|EC KAC II vs RB Salzburg II": {
@@ -1387,7 +1432,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T12:40:14Z"
+    "checkedAt": "2026-12-30T14:03:15Z"
    }
   },
   "hockey|New York Islanders vs Washington Capitals": {
@@ -1414,8 +1459,8 @@
    "direction": "down",
    "velocity": "sharp_steam",
    "firstTs": "2026-12-30T11:50:24Z",
-   "lastTs": "2026-12-30T12:36:45Z",
-   "snapshots": 2,
+   "lastTs": "2026-12-30T12:45:12Z",
+   "snapshots": 3,
    "trajectory": [
     {
      "ts": "2026-12-30T11:50:24Z",
@@ -1423,6 +1468,10 @@
     },
     {
      "ts": "2026-12-30T12:36:45Z",
+     "price": 2.27
+    },
+    {
+     "ts": "2026-12-30T12:45:12Z",
      "price": 2.27
     }
    ],
@@ -1437,11 +1486,11 @@
     "category": "lineup_injury",
     "label": "Lineup / Injury News",
     "confidence": "high",
-    "summary": "Washington Capitals missing Jordan Kyrou (Day-To-Day (day-to-day)), Boone Jenner (Injured Reserve (ir)) — backing shifted toward New York Islanders.",
+    "summary": "Washington Capitals missing Jordan Kyrou (Upper Body (Day-to-Day), Boone Jenner (Finger (IR. Expected to be out until at least Jan 12) — backing shifted toward New York Islanders.",
     "signals": [
      "2 notable absences for Washington Capitals"
     ],
-    "checkedAt": "2026-12-30T12:40:14Z"
+    "checkedAt": "2026-12-30T14:03:15Z"
    }
   },
   "hockey|Tingsryds vs Tyringe": {
@@ -1482,14 +1531,14 @@
    ],
    "otherSide": null,
    "cause": {
-    "category": "lineup_injury",
-    "label": "Lineup / Injury News",
+    "category": "sharp_money",
+    "label": "Sharp Market Move",
     "confidence": "medium",
-    "summary": "Tingsryds AIF defender Kevin Ekman Larsson is listed as injured on the team roster, which may impact their defensive stability and draw probability.",
+    "summary": "Sharp drop (-21.7%) with no confirmed injury or lineup news — consistent with sharp market repricing.",
     "signals": [
-     "Verified pre-match news"
+     "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T12:40:15Z"
+    "checkedAt": "2026-12-30T14:03:15Z"
    }
   },
   "hockey|Morrum vs Karlskrona": {
@@ -1537,7 +1586,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T12:40:15Z"
+    "checkedAt": "2026-12-30T14:03:15Z"
    }
   },
   "hockey|Briancon vs Bordeaux": {
@@ -1585,7 +1634,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T12:40:15Z"
+    "checkedAt": "2026-12-30T14:03:15Z"
    }
   },
   "basketball|Galatasaray vs Istanbul Genclik Spor": {
@@ -1626,14 +1675,14 @@
    ],
    "otherSide": null,
    "cause": {
-    "category": "lineup_injury",
-    "label": "Lineup / Injury News",
-    "confidence": "high",
-    "summary": "Galatasaray missing Rafael Leao (QUES), Victor Osimhen (QUES), Baris Yilmaz (SUS) — backing shifted toward Istanbul Genclik Spor.",
+    "category": "sharp_money",
+    "label": "Sharp Market Move",
+    "confidence": "medium",
+    "summary": "Sharp drop (-20.0%) with no confirmed injury or lineup news — consistent with sharp market repricing.",
     "signals": [
-     "3 notable absences for Galatasaray"
+     "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T12:40:15Z"
+    "checkedAt": "2026-12-30T14:03:15Z"
    }
   },
   "basketball|Hercegovac vs OKK Sloboda Tuzla": {
@@ -1681,7 +1730,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T12:40:15Z"
+    "checkedAt": "2026-12-30T14:03:15Z"
    }
   },
   "basketball|Mobis Phoebus vs Daegu Pegasus": {
@@ -1729,7 +1778,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T12:40:15Z"
+    "checkedAt": "2026-12-30T14:03:15Z"
    }
   },
   "hockey|Vienna Capitals vs EC KAC": {
@@ -1777,7 +1826,7 @@
     "signals": [
      "2 notable absences for Vienna Capitals"
     ],
-    "checkedAt": "2026-12-30T12:40:15Z"
+    "checkedAt": "2026-12-30T14:03:15Z"
    }
   },
   "basketball|Perth Lynx vs Geelong Venom": {
@@ -1825,7 +1874,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T12:40:15Z"
+    "checkedAt": "2026-12-30T14:03:15Z"
    }
   },
   "basketball|Taipei Taishin Mars vs Hsinchu Lioneers": {
@@ -1873,7 +1922,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T12:40:15Z"
+    "checkedAt": "2026-12-30T14:03:15Z"
    }
   },
   "hockey|Dukla Trencin vs Zilina": {
@@ -1921,7 +1970,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T12:40:15Z"
+    "checkedAt": "2026-12-30T14:03:15Z"
    }
   },
   "basketball|Decin vs Slavia Praha ERA NBK": {
@@ -1969,7 +2018,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T12:40:15Z"
+    "checkedAt": "2026-12-30T14:03:15Z"
    }
   },
   "football|Maccabi Tel Aviv vs Hapoel Beer Sheva": {
@@ -2017,7 +2066,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T12:40:15Z"
+    "checkedAt": "2026-12-30T14:03:15Z"
    }
   },
   "basketball|Bonn vs Phoenix Hagen": {
@@ -2065,7 +2114,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T12:40:15Z"
+    "checkedAt": "2026-12-30T14:03:15Z"
    }
   },
   "hockey|Corona Brasov vs Haromszeki Agyusok": {
@@ -2113,7 +2162,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T12:40:15Z"
+    "checkedAt": "2026-12-30T14:03:15Z"
    }
   },
   "football|PWD Bamenda vs Victoria Utd": {
@@ -2161,7 +2210,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T12:40:15Z"
+    "checkedAt": "2026-12-30T14:03:15Z"
    }
   },
   "basketball|Bilbao vs Lleida": {
@@ -2209,7 +2258,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T12:40:15Z"
+    "checkedAt": "2026-12-30T14:03:15Z"
    }
   },
   "hockey|Norway U20 vs Latvia U20": {
@@ -2257,7 +2306,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T12:40:15Z"
+    "checkedAt": "2026-12-30T14:03:15Z"
    }
   },
   "volleyball|Paykan vs Shahrdari Urmia": {
@@ -2305,7 +2354,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T12:40:15Z"
+    "checkedAt": "2026-12-30T14:03:15Z"
    }
   },
   "hockey|ANA Ducks vs TOR Maple Leafs": {
@@ -2353,7 +2402,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T12:40:15Z"
+    "checkedAt": "2026-12-30T14:03:15Z"
    }
   },
   "hockey|Blue Devils Weiden vs Memmingen Indians": {
@@ -2401,7 +2450,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T12:40:15Z"
+    "checkedAt": "2026-12-30T14:03:15Z"
    }
   },
   "hockey|SEA Kraken vs PHI Flyers": {
@@ -2449,7 +2498,7 @@
     "signals": [
      "3 notable absences for SEA Kraken"
     ],
-    "checkedAt": "2026-12-30T12:40:15Z"
+    "checkedAt": "2026-12-30T14:03:15Z"
    }
   },
   "football|Mufulira Wanderers vs Red Arrows": {
@@ -2497,7 +2546,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T12:40:15Z"
+    "checkedAt": "2026-12-30T14:03:15Z"
    }
   },
   "basketball|Koping Stars vs Sloga Uppsala": {
@@ -2545,7 +2594,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T12:40:15Z"
+    "checkedAt": "2026-12-30T14:03:15Z"
    }
   },
   "hockey|Spartiates Marseille vs Nice": {
@@ -2586,14 +2635,14 @@
    ],
    "otherSide": null,
    "cause": {
-    "category": "lineup_injury",
-    "label": "Lineup / Injury News",
-    "confidence": "high",
-    "summary": "Nice missing Laurent Abergel (OUT), Moise Bombito (OUT), Antoine Mendy (OUT) — backing shifted toward Spartiates Marseille.",
+    "category": "sharp_money",
+    "label": "Sharp Market Move",
+    "confidence": "medium",
+    "summary": "Sharp drop (-16.2%) with no confirmed injury or lineup news — consistent with sharp market repricing.",
     "signals": [
-     "3 notable absences for Nice"
+     "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T12:40:15Z"
+    "checkedAt": "2026-12-30T14:03:15Z"
    }
   },
   "hockey|Regina Pats vs Brandon Wheat Kings": {
@@ -2641,7 +2690,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T12:40:15Z"
+    "checkedAt": "2026-12-30T14:03:15Z"
    }
   },
   "hockey|Spokane Chiefs vs Wenatchee Wild": {
@@ -2689,7 +2738,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T12:40:15Z"
+    "checkedAt": "2026-12-30T14:03:15Z"
    }
   },
   "hockey|CHI Blackhawks vs VGS Golden Knights": {
@@ -2737,7 +2786,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T12:40:15Z"
+    "checkedAt": "2026-12-30T14:03:15Z"
    }
   },
   "basketball|Phoenix Mt Fot vs Szombathely": {
@@ -2785,7 +2834,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T12:40:15Z"
+    "checkedAt": "2026-12-30T14:03:15Z"
    }
   },
   "football|Masar vs Haras El Hodood": {
@@ -2812,8 +2861,8 @@
    "direction": "up",
    "velocity": "sharp_drift",
    "firstTs": "2026-12-30T10:42:48Z",
-   "lastTs": "2026-12-30T12:35:54Z",
-   "snapshots": 2,
+   "lastTs": "2026-12-30T12:45:12Z",
+   "snapshots": 3,
    "trajectory": [
     {
      "ts": "2026-12-30T10:42:48Z",
@@ -2821,6 +2870,10 @@
     },
     {
      "ts": "2026-12-30T12:35:54Z",
+     "price": 4.2
+    },
+    {
+     "ts": "2026-12-30T12:45:12Z",
      "price": 4.2
     }
    ],
@@ -2833,7 +2886,7 @@
     "signals": [
      "Velocity: sharp_drift"
     ],
-    "checkedAt": "2026-12-30T12:40:15Z"
+    "checkedAt": "2026-12-30T14:03:15Z"
    }
   },
   "hockey|Moose Jaw Warriors vs Red Deer Rebels": {
@@ -2881,7 +2934,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T12:40:15Z"
+    "checkedAt": "2026-12-30T14:03:15Z"
    }
   },
   "basketball|Dabrowa Gornicza vs Szczecin": {
@@ -2929,7 +2982,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T12:40:15Z"
+    "checkedAt": "2026-12-30T14:03:15Z"
    }
   },
   "football|Al Faisaly Amman vs Al Salt": {
@@ -2977,7 +3030,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T12:40:15Z"
+    "checkedAt": "2026-12-30T14:03:15Z"
    }
   },
   "volleyball|Sepahan vs Chadormalu": {
@@ -3025,7 +3078,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T12:40:15Z"
+    "checkedAt": "2026-12-30T14:03:15Z"
    }
   },
   "hockey|EHC Chur vs ECH Arosa": {
@@ -3073,7 +3126,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T12:40:15Z"
+    "checkedAt": "2026-12-30T14:03:15Z"
    }
   },
   "football|Young Africans vs Azam": {
@@ -3121,7 +3174,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T12:40:15Z"
+    "checkedAt": "2026-12-30T14:03:15Z"
    }
   },
   "volleyball|DevelopRes Rzeszow vs Bydgoszcz": {
@@ -3169,7 +3222,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T12:40:15Z"
+    "checkedAt": "2026-12-30T14:03:15Z"
    }
   },
   "basketball|Swans Gmunden vs Kufstein": {
@@ -3217,7 +3270,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T12:40:15Z"
+    "checkedAt": "2026-12-30T14:03:15Z"
    }
   },
   "basketball|Usti Nad Labem vs NH Ostrava": {
@@ -3265,7 +3318,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T12:40:15Z"
+    "checkedAt": "2026-12-30T14:03:15Z"
    }
   },
   "basketball|Sodertalje vs Nassjo": {
@@ -3292,8 +3345,8 @@
    "direction": "down",
    "velocity": "sharp_steam",
    "firstTs": "2026-12-30T11:50:24Z",
-   "lastTs": "2026-12-30T12:36:05Z",
-   "snapshots": 2,
+   "lastTs": "2026-12-30T12:45:12Z",
+   "snapshots": 3,
    "trajectory": [
     {
      "ts": "2026-12-30T11:50:24Z",
@@ -3301,6 +3354,10 @@
     },
     {
      "ts": "2026-12-30T12:36:05Z",
+     "price": 2.33
+    },
+    {
+     "ts": "2026-12-30T12:45:12Z",
      "price": 2.33
     }
    ],
@@ -3313,7 +3370,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T12:40:15Z"
+    "checkedAt": "2026-12-30T14:03:15Z"
    }
   },
   "basketball|Ulm vs Lietkabelis": {
@@ -3361,7 +3418,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T12:40:15Z"
+    "checkedAt": "2026-12-30T14:03:15Z"
    }
   },
   "football|Aston Villa vs Liverpool": {
@@ -3409,7 +3466,7 @@
     "signals": [
      "3 notable absences for Liverpool"
     ],
-    "checkedAt": "2026-12-30T12:40:15Z"
+    "checkedAt": "2026-12-30T14:03:15Z"
    }
   },
   "volleyball|Razin Polymer vs Foolad Sirjan": {
@@ -3457,7 +3514,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T12:40:15Z"
+    "checkedAt": "2026-12-30T14:03:15Z"
    }
   },
   "football|El Daklyeh vs El Mansoura": {
@@ -3505,7 +3562,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T12:40:15Z"
+    "checkedAt": "2026-12-30T14:03:15Z"
    }
   },
   "basketball|Breogan vs CB Coruna": {
@@ -3553,7 +3610,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T12:40:15Z"
+    "checkedAt": "2026-12-30T14:03:15Z"
    }
   },
   "basketball|Podgorica vs TFT Skopje": {
@@ -3601,7 +3658,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T12:40:15Z"
+    "checkedAt": "2026-12-30T14:03:15Z"
    }
   },
   "basketball|Basket Mestre vs Urania Milano": {
@@ -3649,7 +3706,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T12:40:15Z"
+    "checkedAt": "2026-12-30T14:03:15Z"
    }
   },
   "football|Hibernian vs St. Mirren": {
@@ -3697,7 +3754,7 @@
     "signals": [
      "3 notable absences for Hibernian"
     ],
-    "checkedAt": "2026-12-30T12:40:15Z"
+    "checkedAt": "2026-12-30T14:03:15Z"
    }
   },
   "basketball|Malaga vs Obradoiro": {
@@ -3738,14 +3795,14 @@
    ],
    "otherSide": null,
    "cause": {
-    "category": "lineup_injury",
-    "label": "Lineup / Injury News",
-    "confidence": "high",
-    "summary": "Malaga missing Carlos Dotor (QUES), Dani Lorenzo (QUES), Jose Salinas (QUES) — backing shifted toward Obradoiro.",
+    "category": "sharp_money",
+    "label": "Sharp Market Move",
+    "confidence": "medium",
+    "summary": "Sharp drop (-13.0%) with no confirmed injury or lineup news — consistent with sharp market repricing.",
     "signals": [
-     "3 notable absences for Malaga"
+     "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T12:40:15Z"
+    "checkedAt": "2026-12-30T14:03:15Z"
    }
   },
   "hockey|OTT Senators vs DAL Stars": {
@@ -3793,7 +3850,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T12:40:15Z"
+    "checkedAt": "2026-12-30T14:03:15Z"
    }
   },
   "hockey|UTA Mammoth vs NJ Devils": {
@@ -3841,7 +3898,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T12:40:15Z"
+    "checkedAt": "2026-12-30T14:03:15Z"
    }
   },
   "basketball|Keflavik vs Njardvik": {
@@ -3889,7 +3946,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T12:40:15Z"
+    "checkedAt": "2026-12-30T14:03:15Z"
    }
   },
   "football|Oman Club vs Ibri Club": {
@@ -3937,7 +3994,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T12:40:15Z"
+    "checkedAt": "2026-12-30T14:03:15Z"
    }
   },
   "basketball|Kalev vs VEF Riga": {
@@ -3985,7 +4042,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T12:40:15Z"
+    "checkedAt": "2026-12-30T14:03:15Z"
    }
   },
   "volleyball|AC Oulu vs VaLePa": {
@@ -4033,7 +4090,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T12:40:15Z"
+    "checkedAt": "2026-12-30T14:03:15Z"
    }
   },
   "hockey|Lulea vs Timra IK": {
@@ -4081,7 +4138,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T12:40:15Z"
+    "checkedAt": "2026-12-30T14:03:15Z"
    }
   },
   "handball|Malmo vs Savehof": {
@@ -4135,7 +4192,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T12:40:15Z"
+    "checkedAt": "2026-12-30T14:03:15Z"
    }
   },
   "basketball|Patrioti Levice vs BC Prievidza": {
@@ -4183,7 +4240,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T12:40:15Z"
+    "checkedAt": "2026-12-30T14:03:15Z"
    }
   },
   "hockey|Cape Breton Eagles vs Halifax Mooseheads": {
@@ -4231,7 +4288,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T12:40:15Z"
+    "checkedAt": "2026-12-30T14:03:15Z"
    }
   },
   "volleyball|Mes Rafsanjan vs Shahdab Yazd": {
@@ -4279,7 +4336,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T12:40:15Z"
+    "checkedAt": "2026-12-30T14:03:15Z"
    }
   },
   "hockey|Linkoping vs Farjestad": {
@@ -4327,7 +4384,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T12:40:15Z"
+    "checkedAt": "2026-12-30T14:03:15Z"
    }
   },
   "basketball|Busan BNK Sum vs Incheon": {
@@ -4375,7 +4432,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T12:40:15Z"
+    "checkedAt": "2026-12-30T14:03:15Z"
    }
   },
   "volleyball|Paris vs Plessis Robinson": {
@@ -4402,8 +4459,8 @@
    "direction": "up",
    "velocity": "sharp_drift",
    "firstTs": "2026-12-30T10:42:48Z",
-   "lastTs": "2026-12-30T12:33:23Z",
-   "snapshots": 2,
+   "lastTs": "2026-12-30T12:45:12Z",
+   "snapshots": 3,
    "trajectory": [
     {
      "ts": "2026-12-30T10:42:48Z",
@@ -4411,6 +4468,10 @@
     },
     {
      "ts": "2026-12-30T12:33:23Z",
+     "price": 2.85
+    },
+    {
+     "ts": "2026-12-30T12:45:12Z",
      "price": 2.85
     }
    ],
@@ -4423,7 +4484,7 @@
     "signals": [
      "Velocity: sharp_drift"
     ],
-    "checkedAt": "2026-12-30T12:40:15Z"
+    "checkedAt": "2026-12-30T14:03:15Z"
    }
   },
   "basketball|Toyama Grouses vs NeoPhoenix": {
@@ -4471,7 +4532,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T12:40:15Z"
+    "checkedAt": "2026-12-30T14:03:15Z"
    }
   },
   "football|Chemal vs Armee": {
@@ -4498,8 +4559,8 @@
    "direction": "down",
    "velocity": "sharp_steam",
    "firstTs": "2026-12-30T10:42:48Z",
-   "lastTs": "2026-12-30T12:35:54Z",
-   "snapshots": 2,
+   "lastTs": "2026-12-30T12:45:12Z",
+   "snapshots": 3,
    "trajectory": [
     {
      "ts": "2026-12-30T10:42:48Z",
@@ -4507,6 +4568,10 @@
     },
     {
      "ts": "2026-12-30T12:35:54Z",
+     "price": 5.0
+    },
+    {
+     "ts": "2026-12-30T12:45:12Z",
      "price": 5.0
     }
    ],
@@ -4519,7 +4584,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T12:40:15Z"
+    "checkedAt": "2026-12-30T14:03:15Z"
    }
   },
   "basketball|Sporting CP vs Benfica": {
@@ -4546,8 +4611,8 @@
    "direction": "down",
    "velocity": "sharp_steam",
    "firstTs": "2026-12-30T11:50:24Z",
-   "lastTs": "2026-12-30T12:36:05Z",
-   "snapshots": 2,
+   "lastTs": "2026-12-30T12:45:12Z",
+   "snapshots": 3,
    "trajectory": [
     {
      "ts": "2026-12-30T11:50:24Z",
@@ -4556,18 +4621,22 @@
     {
      "ts": "2026-12-30T12:36:05Z",
      "price": 1.459
+    },
+    {
+     "ts": "2026-12-30T12:45:12Z",
+     "price": 1.459
     }
    ],
    "otherSide": null,
    "cause": {
-    "category": "lineup_injury",
-    "label": "Lineup / Injury News",
-    "confidence": "high",
-    "summary": "Sporting CP missing Nuno Santos (QUES), Fotis Ioannidis (QUES) — backing shifted toward Benfica.",
+    "category": "sharp_money",
+    "label": "Sharp Market Move",
+    "confidence": "medium",
+    "summary": "Sharp drop (-11.6%) with no confirmed injury or lineup news — consistent with sharp market repricing.",
     "signals": [
-     "2 notable absences for Sporting CP"
+     "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T12:40:15Z"
+    "checkedAt": "2026-12-30T14:03:15Z"
    }
   },
   "basketball|Vienna vs Flyers Wels": {
@@ -4615,7 +4684,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T12:40:15Z"
+    "checkedAt": "2026-12-30T14:03:15Z"
    }
   },
   "football|Jordan U20 vs Lebanon U20": {
@@ -4663,7 +4732,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T12:40:15Z"
+    "checkedAt": "2026-12-30T14:03:15Z"
    }
   },
   "basketball|Cedevita Olimpija vs Aris Salonika": {
@@ -4711,7 +4780,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T12:40:15Z"
+    "checkedAt": "2026-12-30T14:03:15Z"
    }
   },
   "basketball|Klosterneuburg vs Kapfenberg Bulls": {
@@ -4752,14 +4821,14 @@
    ],
    "otherSide": null,
    "cause": {
-    "category": "lineup_injury",
-    "label": "Lineup / Injury News",
+    "category": "sharp_money",
+    "label": "Sharp Market Move",
     "confidence": "medium",
-    "summary": "Kapfenberg Bulls lists Jalen Smith as out (Out).",
+    "summary": "Sharp drop (-11.1%) with no confirmed injury or lineup news — consistent with sharp market repricing.",
     "signals": [
-     "Single key absence reported for Kapfenberg Bulls"
+     "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T12:40:15Z"
+    "checkedAt": "2026-12-30T14:03:15Z"
    }
   },
   "basketball|Nagasaki Velca vs Akita Northern Happinets": {
@@ -4807,7 +4876,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T12:40:15Z"
+    "checkedAt": "2026-12-30T14:03:15Z"
    }
   },
   "volleyball|Mes Songon vs Tabiaat": {
@@ -4855,7 +4924,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T12:40:15Z"
+    "checkedAt": "2026-12-30T14:03:15Z"
    }
   },
   "hockey|Karpat Oulu vs Tappara": {
@@ -4903,7 +4972,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T12:40:15Z"
+    "checkedAt": "2026-12-30T14:03:15Z"
    }
   },
   "hockey|Kitzbuhel vs Unterland Cavaliers": {
@@ -4951,7 +5020,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T12:40:15Z"
+    "checkedAt": "2026-12-30T14:03:15Z"
    }
   },
   "basketball|Rigas Zelli vs Burgos": {
@@ -4999,7 +5068,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T12:40:15Z"
+    "checkedAt": "2026-12-30T14:03:15Z"
    }
   },
   "football|Al-Saqer vs Hajer": {
@@ -5047,7 +5116,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T12:40:15Z"
+    "checkedAt": "2026-12-30T14:03:15Z"
    }
   },
   "basketball|Shanxi Loongs vs Beijing Royal Fighters": {
@@ -5095,7 +5164,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-30T12:40:15Z"
+    "checkedAt": "2026-12-30T14:03:15Z"
    }
   },
   "tennis|Alcaraz C. vs Zverev A.": {
@@ -5122,8 +5191,8 @@
    "direction": "up",
    "velocity": "steady_rise",
    "firstTs": "2026-12-30T10:42:48Z",
-   "lastTs": "2026-12-30T12:31:15Z",
-   "snapshots": 2,
+   "lastTs": "2026-12-30T12:45:12Z",
+   "snapshots": 3,
    "trajectory": [
     {
      "ts": "2026-12-30T10:42:48Z",
@@ -5131,6 +5200,10 @@
     },
     {
      "ts": "2026-12-30T12:31:15Z",
+     "price": 3.1
+    },
+    {
+     "ts": "2026-12-30T12:45:12Z",
      "price": 3.1
     }
    ],
@@ -5143,7 +5216,7 @@
     "signals": [
      "Monitoring pre-match lineups and news"
     ],
-    "checkedAt": "2026-12-30T12:40:15Z"
+    "checkedAt": "2026-12-30T14:03:15Z"
    }
   },
   "basketball|Hottur vs Sindri": {
@@ -5170,8 +5243,8 @@
    "direction": "down",
    "velocity": "steady_drop",
    "firstTs": "2026-12-30T10:42:48Z",
-   "lastTs": "2026-12-30T12:36:05Z",
-   "snapshots": 2,
+   "lastTs": "2026-12-30T12:45:12Z",
+   "snapshots": 3,
    "trajectory": [
     {
      "ts": "2026-12-30T10:42:48Z",
@@ -5179,6 +5252,10 @@
     },
     {
      "ts": "2026-12-30T12:36:05Z",
+     "price": 1.353
+    },
+    {
+     "ts": "2026-12-30T12:45:12Z",
      "price": 1.353
     }
    ],
@@ -5191,7 +5268,7 @@
     "signals": [
      "Monitoring pre-match lineups and news"
     ],
-    "checkedAt": "2026-12-30T12:40:15Z"
+    "checkedAt": "2026-12-30T14:03:15Z"
    }
   },
   "basketball|Breogan vs Leyma Coruna": {
@@ -5232,14 +5309,14 @@
    ],
    "otherSide": null,
    "cause": {
-    "category": "market_unknown",
-    "label": "Unconfirmed Market Move",
-    "confidence": "low",
-    "summary": "Line moved +8.3% with no verified public catalyst yet.",
+    "category": "lineup_injury",
+    "label": "Lineup / Injury News",
+    "confidence": "high",
+    "summary": "Leyma Coruna missing Tomas Dimsa (8-10 weeks of absence) — price drifted against Leyma Coruna.",
     "signals": [
-     "Monitoring pre-match lineups and news"
+     "1 notable absence for Leyma Coruna"
     ],
-    "checkedAt": "2026-12-30T12:40:15Z"
+    "checkedAt": "2026-12-30T14:03:15Z"
    }
   },
   "basketball|Bisons Loimaa vs Honka": {
@@ -5266,8 +5343,8 @@
    "direction": "down",
    "velocity": "steady_drop",
    "firstTs": "2026-12-30T10:42:48Z",
-   "lastTs": "2026-12-30T12:36:05Z",
-   "snapshots": 2,
+   "lastTs": "2026-12-30T12:45:12Z",
+   "snapshots": 3,
    "trajectory": [
     {
      "ts": "2026-12-30T10:42:48Z",
@@ -5275,6 +5352,10 @@
     },
     {
      "ts": "2026-12-30T12:36:05Z",
+     "price": 1.704
+    },
+    {
+     "ts": "2026-12-30T12:45:12Z",
      "price": 1.704
     }
    ],
@@ -5287,7 +5368,7 @@
     "signals": [
      "Monitoring pre-match lineups and news"
     ],
-    "checkedAt": "2026-12-30T12:40:15Z"
+    "checkedAt": "2026-12-30T14:03:15Z"
    }
   },
   "basketball|Cividale vs JuVi Cremona": {
@@ -5314,8 +5395,8 @@
    "direction": "up",
    "velocity": "steady_rise",
    "firstTs": "2026-12-30T10:42:48Z",
-   "lastTs": "2026-12-30T12:36:05Z",
-   "snapshots": 2,
+   "lastTs": "2026-12-30T12:45:12Z",
+   "snapshots": 3,
    "trajectory": [
     {
      "ts": "2026-12-30T10:42:48Z",
@@ -5323,6 +5404,10 @@
     },
     {
      "ts": "2026-12-30T12:36:05Z",
+     "price": 3.07
+    },
+    {
+     "ts": "2026-12-30T12:45:12Z",
      "price": 3.07
     }
    ],
@@ -5334,14 +5419,14 @@
     "direction": "down"
    },
    "cause": {
-    "category": "market_unknown",
-    "label": "Unconfirmed Market Move",
-    "confidence": "low",
-    "summary": "Line moved +7.7% with no verified public catalyst yet.",
+    "category": "lineup_injury",
+    "label": "Lineup / Injury News",
+    "confidence": "high",
+    "summary": "JuVi Cremona missing Barbante (influenza), Anumba (influenza), Restelli (influenza) — price drifted against JuVi Cremona.",
     "signals": [
-     "Monitoring pre-match lineups and news"
+     "3 notable absences for JuVi Cremona"
     ],
-    "checkedAt": "2026-12-30T12:40:15Z"
+    "checkedAt": "2026-12-30T14:03:15Z"
    }
   },
   "football|Newcastle vs Nottingham": {
@@ -5368,8 +5453,8 @@
    "direction": "up",
    "velocity": "steady_rise",
    "firstTs": "2026-12-30T10:42:48Z",
-   "lastTs": "2026-12-30T12:35:54Z",
-   "snapshots": 2,
+   "lastTs": "2026-12-30T12:45:12Z",
+   "snapshots": 3,
    "trajectory": [
     {
      "ts": "2026-12-30T10:42:48Z",
@@ -5378,6 +5463,10 @@
     {
      "ts": "2026-12-30T12:35:54Z",
      "price": 3.82
+    },
+    {
+     "ts": "2026-12-30T12:45:12Z",
+     "price": 3.82
     }
    ],
    "otherSide": null,
@@ -5385,11 +5474,11 @@
     "category": "lineup_injury",
     "label": "Lineup / Injury News",
     "confidence": "high",
-    "summary": "Nottingham missing Jair Cunha (QUES), Daniel Munoz (QUES), Xaver Schlager (QUES) — price drifted against Nottingham.",
+    "summary": "Nottingham missing C. Wood (kontuzja), N. Savona (kontuzja), D. Muñoz (wątpliwy) — price drifted against Nottingham.",
     "signals": [
      "3 notable absences for Nottingham"
     ],
-    "checkedAt": "2026-12-30T12:40:15Z"
+    "checkedAt": "2026-12-30T14:03:15Z"
    }
   },
   "handball|Karlskrona vs Helsingborg": {
@@ -5416,8 +5505,8 @@
    "direction": "down",
    "velocity": "steady_drop",
    "firstTs": "2026-12-30T10:42:48Z",
-   "lastTs": "2026-12-30T12:30:27Z",
-   "snapshots": 2,
+   "lastTs": "2026-12-30T12:45:12Z",
+   "snapshots": 3,
    "trajectory": [
     {
      "ts": "2026-12-30T10:42:48Z",
@@ -5425,6 +5514,10 @@
     },
     {
      "ts": "2026-12-30T12:30:27Z",
+     "price": 1.578
+    },
+    {
+     "ts": "2026-12-30T12:45:12Z",
      "price": 1.578
     }
    ],
@@ -5437,7 +5530,7 @@
     "signals": [
      "Monitoring pre-match lineups and news"
     ],
-    "checkedAt": "2026-12-30T12:40:15Z"
+    "checkedAt": "2026-12-30T14:03:15Z"
    }
   },
   "football|Difaa El Jadidi vs Maghreb Fez": {
@@ -5464,8 +5557,8 @@
    "direction": "up",
    "velocity": "steady_rise",
    "firstTs": "2026-12-30T11:50:24Z",
-   "lastTs": "2026-12-30T12:35:54Z",
-   "snapshots": 2,
+   "lastTs": "2026-12-30T12:45:12Z",
+   "snapshots": 3,
    "trajectory": [
     {
      "ts": "2026-12-30T11:50:24Z",
@@ -5473,6 +5566,10 @@
     },
     {
      "ts": "2026-12-30T12:35:54Z",
+     "price": 2.3
+    },
+    {
+     "ts": "2026-12-30T12:45:12Z",
      "price": 2.3
     }
    ],
@@ -5491,7 +5588,7 @@
     "signals": [
      "3 notable absences for Maghreb Fez"
     ],
-    "checkedAt": "2026-12-30T12:40:15Z"
+    "checkedAt": "2026-12-30T14:03:15Z"
    }
   },
   "football|Makeni All Stars vs Trident": {
@@ -5518,8 +5615,8 @@
    "direction": "up",
    "velocity": "steady_rise",
    "firstTs": "2026-12-30T11:50:24Z",
-   "lastTs": "2026-12-30T12:35:54Z",
-   "snapshots": 2,
+   "lastTs": "2026-12-30T12:45:12Z",
+   "snapshots": 3,
    "trajectory": [
     {
      "ts": "2026-12-30T11:50:24Z",
@@ -5527,6 +5624,10 @@
     },
     {
      "ts": "2026-12-30T12:35:54Z",
+     "price": 4.06
+    },
+    {
+     "ts": "2026-12-30T12:45:12Z",
      "price": 4.06
     }
    ],
@@ -5539,7 +5640,7 @@
     "signals": [
      "Monitoring pre-match lineups and news"
     ],
-    "checkedAt": "2026-12-30T12:40:15Z"
+    "checkedAt": "2026-12-30T14:03:15Z"
    }
   },
   "football|Newroz vs Erbil": {
@@ -5587,7 +5688,7 @@
     "signals": [
      "Monitoring pre-match lineups and news"
     ],
-    "checkedAt": "2026-12-30T12:40:15Z"
+    "checkedAt": "2026-12-30T14:03:15Z"
    }
   },
   "tennis|Kadiri Hassani Y. vs Missoum A.": {
@@ -5614,8 +5715,8 @@
    "direction": "up",
    "velocity": "steady_rise",
    "firstTs": "2026-12-30T10:42:48Z",
-   "lastTs": "2026-12-30T12:31:15Z",
-   "snapshots": 2,
+   "lastTs": "2026-12-30T12:45:12Z",
+   "snapshots": 3,
    "trajectory": [
     {
      "ts": "2026-12-30T10:42:48Z",
@@ -5623,6 +5724,10 @@
     },
     {
      "ts": "2026-12-30T12:31:15Z",
+     "price": 1.521
+    },
+    {
+     "ts": "2026-12-30T12:45:12Z",
      "price": 1.521
     }
    ],
@@ -5635,7 +5740,7 @@
     "signals": [
      "Monitoring pre-match lineups and news"
     ],
-    "checkedAt": "2026-12-30T12:40:15Z"
+    "checkedAt": "2026-12-30T14:03:15Z"
    }
   },
   "football|Manchester Utd vs Sunderland": {
@@ -5662,8 +5767,8 @@
    "direction": "up",
    "velocity": "steady_rise",
    "firstTs": "2026-12-30T10:42:48Z",
-   "lastTs": "2026-12-30T12:35:54Z",
-   "snapshots": 2,
+   "lastTs": "2026-12-30T12:45:12Z",
+   "snapshots": 3,
    "trajectory": [
     {
      "ts": "2026-12-30T10:42:48Z",
@@ -5671,6 +5776,10 @@
     },
     {
      "ts": "2026-12-30T12:35:54Z",
+     "price": 4.44
+    },
+    {
+     "ts": "2026-12-30T12:45:12Z",
      "price": 4.44
     }
    ],
@@ -5683,7 +5792,55 @@
     "signals": [
      "3 notable absences for Manchester Utd"
     ],
-    "checkedAt": "2026-12-30T12:40:15Z"
+    "checkedAt": "2026-12-30T14:03:15Z"
+   }
+  },
+  "hockey|TPS Turku vs Hämeenlinna": {
+   "sport": "hockey",
+   "homeTeam": "TPS Turku",
+   "awayTeam": "Hämeenlinna",
+   "match": "TPS Turku vs Hämeenlinna",
+   "league": "",
+   "eventDate": "2026-12-30",
+   "eventTime": "",
+   "kickoffUtc": null,
+   "predictionGrade": "",
+   "qualifies": false,
+   "isTopPick": false,
+   "competitionType": "",
+   "source": "snapshots",
+   "side": "away",
+   "openOdds": 2.85,
+   "morningOdds": null,
+   "afternoonOdds": 2.7,
+   "currentOdds": 2.7,
+   "changePct": -5.3,
+   "morningToAfternoonPct": null,
+   "direction": "down",
+   "velocity": "steady_drop",
+   "firstTs": "2026-12-30T10:42:48Z",
+   "lastTs": "2026-12-30T13:59:05Z",
+   "snapshots": 2,
+   "trajectory": [
+    {
+     "ts": "2026-12-30T10:42:48Z",
+     "price": 2.85
+    },
+    {
+     "ts": "2026-12-30T13:59:05Z",
+     "price": 2.7
+    }
+   ],
+   "otherSide": null,
+   "cause": {
+    "category": "market_unknown",
+    "label": "Unconfirmed Market Move",
+    "confidence": "low",
+    "summary": "Line moved -5.3% with no verified public catalyst yet.",
+    "signals": [
+     "Monitoring pre-match lineups and news"
+    ],
+    "checkedAt": "2026-12-30T14:03:15Z"
    }
   },
   "volleyball|Chaumont vs Tourcoing": {
@@ -5710,8 +5867,8 @@
    "direction": "up",
    "velocity": "steady_rise",
    "firstTs": "2026-12-30T11:50:24Z",
-   "lastTs": "2026-12-30T12:33:23Z",
-   "snapshots": 2,
+   "lastTs": "2026-12-30T12:45:12Z",
+   "snapshots": 3,
    "trajectory": [
     {
      "ts": "2026-12-30T11:50:24Z",
@@ -5719,6 +5876,10 @@
     },
     {
      "ts": "2026-12-30T12:33:23Z",
+     "price": 1.61
+    },
+    {
+     "ts": "2026-12-30T12:45:12Z",
      "price": 1.61
     }
    ],
@@ -5731,7 +5892,7 @@
     "signals": [
      "Monitoring pre-match lineups and news"
     ],
-    "checkedAt": "2026-12-30T12:40:15Z"
+    "checkedAt": "2026-12-30T14:03:15Z"
    }
   },
   "basketball|BC Kalev vs VEF Riga": {
@@ -5779,7 +5940,7 @@
     "signals": [
      "Monitoring pre-match lineups and news"
     ],
-    "checkedAt": "2026-12-30T12:40:15Z"
+    "checkedAt": "2026-12-30T14:03:15Z"
    }
   }
  }
