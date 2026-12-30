@@ -80,6 +80,8 @@ class TestOptimizers:
         res = psl.optimize_ensemble('tennis', rows)
         assert res is not None
         assert res['weights']['market'] > res['weights']['form10']
+        assert res['weights']['sofascore'] <= psl.MAX_SOFASCORE_WEIGHT
+        assert res['temperature'] >= psl.MIN_FINAL_TEMP
         assert res['sofascore_temp'] >= 2.5
         assert res['metrics']['challenger']['log_loss'] <= res['metrics']['default']['log_loss']
 

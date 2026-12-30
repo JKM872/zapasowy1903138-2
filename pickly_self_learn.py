@@ -43,6 +43,9 @@ POISSON_SPORTS = frozenset({'football', 'hockey'})
 GAUSSIAN_SPORTS = frozenset({'basketball', 'handball', 'rugby'})
 SET_SPORTS = frozenset({'tennis', 'volleyball', 'table_tennis'})
 
+MAX_SOFASCORE_WEIGHT = 0.10
+MIN_FINAL_TEMP = 0.95
+
 DEFAULT_PRIOR_WEIGHTS: Dict[str, Dict[str, float]] = {
     'default': {
         'market': 0.34,
@@ -455,12 +458,30 @@ def _core_predict_snap(sport: str, s: Dict[str, Any], cfg: Dict[str, float], use
         ba = cfg.get('base_away', 1.15 if sport == 'football' else 2.55)
         avg = max(0.2, (bh + ba) / 2.0)
         rho = cfg.get('rho_dc', -0.08 if sport == 'football' else -0.02)
-        h_att = _rate(s['h_gf10'], s['h_n10'], s['h_gfse'], s['h_nse'], s['h_v_gf'], s['h_v_n'], bh)
-        h_def = _rate(s['h_ga10'], s['h_n10'], s['h_gase'], s['h_nse'], s['h_v_ga'], s['h_v_n'], ba)
-        a_att = _rate(s['a_gf10'], s['a_n10'], s['a_gfse'], s['a_nse'], s['a_v_gf'], s['a_v_n'], ba)
-        a_def = _rate(s['a_ga10'], s['a_n10'], s['a_gase'], s['a_nse'], s['a_v_ga'], s['a_v_n'], bh)
-        lh = _clamp(bh * (h_att / avg) * (a_def / avg), 0.25, 6.5 if sport == 'football' else 8.0)
-        la = _clamp(ba * (a_att / avg) * (h_def / avg), 0.20, 6.5 if sport == 'football' else 8.0)
+
+        def _rel(gf10, n10, gfse, nse, vgf, vn, vn_base):
+            vb = max(0.2, vn_base)
+            num = den = 0.0
+            if gfse is not None and nse > 0:
+                w = sb * min(1.0, nse / 12.0)
+                num += w * (gfse / avg); den += w
+            if gf10 is not None and n10 > 0:
+                w = (1.0 - sb) * 0.70 * min(1.0, n10 / 6.0)
+                num += w * (gf10 / avg); den += w
+            if vgf is not None and vn > 0:
+                w = (1.0 - sb) * 0.30 * min(1.0, vn / 4.0)
+                num += w * (vgf / vb); den += w
+            if den <= 0:
+                return 1.0
+            eff_n = min(18.0, nse * 0.45 + n10 * 0.55 + vn * 0.30)
+            return ((num / den) * eff_n + 1.0 * m0) / (eff_n + m0)
+
+        h_att = _rel(s['h_gf10'], s['h_n10'], s['h_gfse'], s['h_nse'], s['h_v_gf'], s['h_v_n'], bh)
+        h_def = _rel(s['h_ga10'], s['h_n10'], s['h_gase'], s['h_nse'], s['h_v_ga'], s['h_v_n'], ba)
+        a_att = _rel(s['a_gf10'], s['a_n10'], s['a_gfse'], s['a_nse'], s['a_v_gf'], s['a_v_n'], ba)
+        a_def = _rel(s['a_ga10'], s['a_n10'], s['a_gase'], s['a_nse'], s['a_v_ga'], s['a_v_n'], bh)
+        lh = _clamp(bh * h_att * a_def, 0.25, 6.5 if sport == 'football' else 8.0)
+        la = _clamp(ba * a_att * h_def, 0.20, 6.5 if sport == 'football' else 8.0)
         ph, pd, pa = _poisson_probs(lh, la, rho, max_g=8 if sport == 'football' else 10)
         if use_two_way:
             return _norm_p(ph + 0.5 * pd, 0.0, pa + 0.5 * pd, True)
@@ -829,8 +850,21 @@ def optimize_ensemble(
     def _norm_w(wm: Dict[str, float]) -> Dict[str, float]:
         tot = sum(max(0.0, wm.get(k, 0.0)) for k in present_keys)
         if tot <= 0:
-            return {k: 1.0 / len(present_keys) for k in present_keys}
-        return {k: round(max(0.0, wm.get(k, 0.0)) / tot, 4) for k in present_keys}
+            raw = {k: 1.0 / len(present_keys) for k in present_keys}
+        else:
+            raw = {k: max(0.0, wm.get(k, 0.0)) / tot for k in present_keys}
+        if 'sofascore' in raw and len(present_keys) > 1 and raw['sofascore'] > MAX_SOFASCORE_WEIGHT:
+            raw['sofascore'] = MAX_SOFASCORE_WEIGHT
+            rest_keys = [k for k in present_keys if k != 'sofascore']
+            rest_tot = sum(raw[k] for k in rest_keys)
+            rem = 1.0 - MAX_SOFASCORE_WEIGHT
+            if rest_tot > 0:
+                for k in rest_keys:
+                    raw[k] = raw[k] / rest_tot * rem
+            else:
+                for k in rest_keys:
+                    raw[k] = rem / len(rest_keys)
+        return {k: round(raw[k], 4) for k in present_keys}
 
     weights = _norm_w(prior_w)
 
@@ -858,10 +892,10 @@ def optimize_ensemble(
                         weights = cand
                         improved = True
 
-    # 3. Fit final probability temperature T on train
+    # 3. Fit final probability temperature T on train (never over-sharpen below 0.95)
     best_temp = 1.0
     best_t_ll = 9.9
-    for cand_t in [round(0.70 + 0.05 * i, 2) for i in range(23)]:  # 0.70 .. 1.80
+    for cand_t in [round(MIN_FINAL_TEMP + 0.05 * i, 2) for i in range(18)]:  # 0.95 .. 1.80
         ll = sum(-math.log(max(1e-6, _blend_row(r, weights, best_ss_temp, cand_t, eval_two_way)[r['target']])) for r in train) / len(train)
         if ll < best_t_ll:
             best_t_ll = ll

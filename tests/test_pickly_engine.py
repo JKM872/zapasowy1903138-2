@@ -616,3 +616,90 @@ def test_score_row_sets_focus_team_for_home_and_away_favorites():
     assert home_row['focus_team'] == 'home'
 
 
+def test_poisson_average_teams_no_triple_home_advantage():
+    empty = {'weighted_scored': None, 'weighted_conceded': None, 'comp_count': 0}
+    cfg = {'base_home': 1.729, 'base_away': 1.421, 'rho_dc': -0.04, 'm0': 7.0}
+    res = ppe._poisson_dixon_coles_model(
+        'football', empty, empty, empty, empty, None, None, [], 'Home', 'Away', core_cfg=cfg
+    )
+    assert res['lambda_home'] == pytest.approx(1.729, abs=0.02)
+    assert res['lambda_away'] == pytest.approx(1.421, abs=0.02)
+
+
+def test_three_way_sport_missing_draw_odds_projects_draw_prob():
+    match = {
+        'sport': 'handball',
+        'home_team': 'Hamburg',
+        'away_team': 'Hannover-Burgdorf',
+        'league': 'Bundesliga',
+        'competition_type': 'league',
+    }
+    res = ppe.predict_match(
+        match,
+        {},
+        odds={'home_odds': 2.59, 'draw_odds': None, 'away_odds': 1.49},
+        today_date=date(2026, 12, 29),
+    )
+    mkt = res['pickly_engine']['sub_models']['market']
+    assert mkt['draw'] is not None and mkt['draw'] > 0.0
+    assert mkt['home'] + mkt['draw'] + mkt['away'] == pytest.approx(100.0, abs=0.3)
+
+
+def test_predict_match_guards_oversharpening_and_crowd_cap():
+    match = {
+        'sport': 'basketball',
+        'home_team': 'Alpha',
+        'away_team': 'Beta',
+        'league': 'EuroLeague',
+        'competition_type': 'league',
+    }
+    ss = {'sofascore_found': True, 'sofascore_home_win_prob': 95, 'sofascore_away_win_prob': 5}
+    lp = {
+        'sports': {
+            'basketball': {
+                'temperature': 0.75,
+                'sofascore_temp': 3.0,
+                'weights': {'market': 0.5, 'sofascore': 0.5},
+                'version': 'test-guard',
+            }
+        }
+    }
+    res = ppe.predict_match(
+        match,
+        {},
+        odds={'home_odds': 2.10, 'away_odds': 1.80},
+        sofascore=ss,
+        learned_params=lp,
+        today_date=date(2026, 12, 29),
+    )
+    assert res['pickly_engine']['temperature'] >= ppe.MIN_FINAL_TEMP
+    # Capped crowd vote (<=0.10) vs market (0.50) keeps home prob close to market (~45%), not crowd
+    assert res['home_prob'] < 55
+
+
+def test_score_row_no_three_way_inflation_and_friendly_rejected():
+    row = {
+        'sport': 'football',
+        'competition_type': 'friendly',
+        'favorite': 'home',
+        'forebet_prediction': '1',
+        'forebet_fav_prob': 41.0,
+        'forebet_draw_prob': 27.0,
+        'home_odds': 2.35,
+        'draw_odds': 3.30,
+        'away_odds': 3.00,
+        'home_form': list('WWWWW'),
+        'away_form': list('LLLLL'),
+        'h2h_count': 2,
+        'home_wins_in_h2h_last5': 2,
+        'sofascore_home_win_prob': 90.0,
+        'sofascore_away_win_prob': 5.0,
+        'sofascore_draw_prob': 5.0,
+    }
+    pep.score_row(row)
+    assert row['scoring_prob'] <= 52.0
+    pep.apply_qualification(row, min_score=0.0, min_sources=2)
+    assert row['qualifies'] is False
+    assert 'towarzyski' in row['skip_reasons']
+
+

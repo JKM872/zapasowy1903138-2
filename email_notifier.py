@@ -1020,11 +1020,22 @@ def _odds_move_html(match, day, home, away, focus_team=None) -> str:
     if not mv:
         if not pick_o:
             return ''
+        try:
+            from zoneinfo import ZoneInfo
+            _warsaw_hour = datetime.now(ZoneInfo('Europe/Warsaw')).hour
+        except Exception:
+            from datetime import timezone, timedelta
+            _warsaw_hour = datetime.now(timezone(timedelta(hours=1))).hour
+        _hint = (
+            '— kurs stabilny (brak zarejestrowanego ruchu ≥2%)'
+            if _warsaw_hour >= 15
+            else '— pełne porównanie ruchu o 15:00'
+        )
         return (
             '<div style="margin-top: 8px; padding: 8px 10px; background: #f4f6f9; '
             'border: 1px solid #e1e6ed; border-radius: 8px; font-size: 11px; color: #455a64; text-align: left;">'
             f'📌 <b>Kurs bazowy (otwarcie):</b> {pick_o:.2f}{fair_txt}'
-            ' <span style="color: #78909c;">— pełne porównanie ruchu o 15:00</span>'
+            f' <span style="color: #78909c;">{_hint}</span>'
             '</div>'
         )
 

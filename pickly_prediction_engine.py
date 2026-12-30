@@ -127,6 +127,8 @@ _ENSEMBLE_WEIGHTS_BASEBALL: Dict[str, float] = {
     'sofascore': 0.03,
 }
 _DEFAULT_SOFASCORE_TEMP = 2.6
+MIN_FINAL_TEMP = 0.95
+MAX_SOFASCORE_WEIGHT = 0.10
 
 _GRAND_SLAM_RE_WORDS = (
     'australian open', 'french open', 'roland garros', 'wimbledon', 'us open',
@@ -386,6 +388,7 @@ def _market_probs(
     draw_odds: Optional[float],
     away_odds: Optional[float],
     two_way: bool,
+    base_draw: Optional[float] = None,
 ) -> Optional[Tuple[float, float, float]]:
     try:
         ho = float(home_odds) if home_odds else 0.0
@@ -401,7 +404,10 @@ def _market_probs(
         return ih / tot, idr / tot, ia / tot
     ih, ia = 1.0 / ho, 1.0 / ao
     tot = ih + ia
-    return ih / tot, 0.0, ia / tot
+    ph2, pa2 = ih / tot, ia / tot
+    if not two_way and base_draw is not None and 0.0 < base_draw < 0.6:
+        return _norm_probs(ph2 * (1.0 - base_draw), base_draw, pa2 * (1.0 - base_draw), two_way=False)
+    return ph2, 0.0, pa2
 
 
 # ---------------------------------------------------------------------------
@@ -547,37 +553,54 @@ def _poisson_dixon_coles_model(
     m0 = float(cfg.get('m0', 4.0))
     avg_base = max(0.2, (bh + ba) / 2.0)
 
-    h_att = _blend_weighted_score(
+    def _rel_factor(
+        ov_val: Optional[float], ov_n: int,
+        vn_val: Optional[float], vn_n: int,
+        st_val: Optional[float], st_n: int,
+        se_val: Optional[float], se_n: int,
+        ov_base: float, vn_base: float,
+    ) -> float:
+        ob = max(0.2, float(ov_base))
+        vb = max(0.2, float(vn_base))
+        return _blend_weighted_score(
+            (float(ov_val) / ob) if ov_val is not None else None, ov_n,
+            (float(vn_val) / vb) if vn_val is not None else None, vn_n,
+            (float(st_val) / ob) if st_val is not None else None, st_n,
+            prior=1.0, m0=m0,
+            se_val=(float(se_val) / ob) if se_val is not None else None, se_n=se_n,
+        )
+
+    h_att_rel = _rel_factor(
         h_ov.get('weighted_scored'), h_ov.get('comp_count', 0),
         h_vn.get('weighted_scored'), h_vn.get('comp_count', 0),
         (h_st or {}).get('gf_pg'), (h_st or {}).get('played', 0),
-        prior=bh, m0=m0,
-        se_val=(h_se or {}).get('weighted_scored'), se_n=(h_se or {}).get('comp_count', 0),
+        (h_se or {}).get('weighted_scored'), (h_se or {}).get('comp_count', 0),
+        ov_base=avg_base, vn_base=bh,
     )
-    h_def = _blend_weighted_score(
+    h_def_rel = _rel_factor(
         h_ov.get('weighted_conceded'), h_ov.get('comp_count', 0),
         h_vn.get('weighted_conceded'), h_vn.get('comp_count', 0),
         (h_st or {}).get('ga_pg'), (h_st or {}).get('played', 0),
-        prior=ba, m0=m0,
-        se_val=(h_se or {}).get('weighted_conceded'), se_n=(h_se or {}).get('comp_count', 0),
+        (h_se or {}).get('weighted_conceded'), (h_se or {}).get('comp_count', 0),
+        ov_base=avg_base, vn_base=ba,
     )
-    a_att = _blend_weighted_score(
+    a_att_rel = _rel_factor(
         a_ov.get('weighted_scored'), a_ov.get('comp_count', 0),
         a_vn.get('weighted_scored'), a_vn.get('comp_count', 0),
         (a_st or {}).get('gf_pg'), (a_st or {}).get('played', 0),
-        prior=ba, m0=m0,
-        se_val=(a_se or {}).get('weighted_scored'), se_n=(a_se or {}).get('comp_count', 0),
+        (a_se or {}).get('weighted_scored'), (a_se or {}).get('comp_count', 0),
+        ov_base=avg_base, vn_base=ba,
     )
-    a_def = _blend_weighted_score(
+    a_def_rel = _rel_factor(
         a_ov.get('weighted_conceded'), a_ov.get('comp_count', 0),
         a_vn.get('weighted_conceded'), a_vn.get('comp_count', 0),
         (a_st or {}).get('ga_pg'), (a_st or {}).get('played', 0),
-        prior=bh, m0=m0,
-        se_val=(a_se or {}).get('weighted_conceded'), se_n=(a_se or {}).get('comp_count', 0),
+        (a_se or {}).get('weighted_conceded'), (a_se or {}).get('comp_count', 0),
+        ov_base=avg_base, vn_base=bh,
     )
 
-    lh = bh * (h_att / avg_base) * (a_def / avg_base)
-    la = ba * (a_att / avg_base) * (h_def / avg_base)
+    lh = bh * h_att_rel * a_def_rel
+    la = ba * a_att_rel * h_def_rel
 
     # Blend in H2H scoring rate when >= 3 H2H meetings exist (up to 15%)
     hh_h, hh_a, hh_n = _h2h_scoring_avg(h2h_rows, home_team, away_team)
@@ -1050,6 +1073,7 @@ def predict_match(
     mkt = _market_probs(
         odds_d.get('home_odds'), odds_d.get('draw_odds'), odds_d.get('away_odds'),
         two_way=two_way,
+        base_draw=base_draw if not two_way else None,
     )
     if mkt is not None:
         signals['market'] = mkt
@@ -1057,6 +1081,7 @@ def predict_match(
     open_mkt = _market_probs(
         odds_d.get('opening_home'), odds_d.get('opening_draw'), odds_d.get('opening_away'),
         two_way=two_way,
+        base_draw=base_draw if not two_way else None,
     )
     if mkt is not None and open_mkt is not None:
         steam_pct = round((mkt[0] - open_mkt[0]) * 100.0, 2)
@@ -1155,11 +1180,15 @@ def predict_match(
         if 'sofascore_rating' not in w_map:
             w_map['sofascore_rating'] = 0.04
     elif sport == 'tennis':
-        w_map = _ENSEMBLE_WEIGHTS_TENNIS
+        w_map = dict(_ENSEMBLE_WEIGHTS_TENNIS)
     elif sport == 'baseball':
-        w_map = _ENSEMBLE_WEIGHTS_BASEBALL
+        w_map = dict(_ENSEMBLE_WEIGHTS_BASEBALL)
     else:
-        w_map = _ENSEMBLE_WEIGHTS_DEFAULT
+        w_map = dict(_ENSEMBLE_WEIGHTS_DEFAULT)
+
+    # Cap crowd Fan Vote influence so noisy sentiment cannot overpower statistical/market signals
+    if 'sofascore' in w_map and w_map['sofascore'] > MAX_SOFASCORE_WEIGHT:
+        w_map['sofascore'] = MAX_SOFASCORE_WEIGHT
 
     eh = ed = ea = w_tot = 0.0
     for sig_name, probs in signals.items():
@@ -1201,8 +1230,8 @@ def predict_match(
         ea = unc * ea + (1.0 - unc) * prior_a
         eh, ed, ea = _norm_probs(eh, ed, ea, two_way=two_way)
 
-    # Final learned temperature calibration
-    final_temp = float(sp_lp.get('temperature', 1.0))
+    # Final learned temperature calibration (guarded against over-sharpening T < 0.95)
+    final_temp = max(MIN_FINAL_TEMP, float(sp_lp.get('temperature', 1.0)))
     eh, ed, ea = _apply_temperature((eh, ed, ea), final_temp, two_way=two_way)
 
     hp_i, dp_i, ap_i = _round_int_probs(eh, ed, ea, two_way=two_way)

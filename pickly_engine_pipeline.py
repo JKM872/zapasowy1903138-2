@@ -48,22 +48,24 @@ LIVESPORT_FALLBACK_BOOKMAKERS = [
     b.strip() for b in os.getenv('PICKLY_LS_BOOKMAKERS', 'bet365,william_hill,unibet').split(',') if b.strip()
 ]
 
-# Scoring weights (sum = 1.0; normalized over available components)
+# Scoring weights (sum = 1.0; normalized over available components).
+# pickly_v2 ('forebet' slot) is the primary calibrated model; secondary signals
+# act as light confirmation without double-counting or inflating 3-way probabilities.
 WEIGHTS: Dict[str, float] = {
-    'forebet': 0.34,      # PicklyPro Engine core statistical probability
-    'h2h': 0.22,
-    'form': 0.18,
-    'sofascore': 0.14,
-    'odds': 0.12,
+    'forebet': 0.62,
+    'odds': 0.14,
+    'form': 0.10,
+    'h2h': 0.08,
+    'sofascore': 0.06,
 }
 TENNIS_WEIGHTS: Dict[str, float] = {
-    'form': 0.30,
-    'surface': 0.20,
-    'opponent': 0.14,
-    'forebet': 0.14,
-    'odds': 0.10,
-    'h2h': 0.07,
-    'sofascore': 0.05,
+    'forebet': 0.48,
+    'form': 0.16,
+    'surface': 0.14,
+    'opponent': 0.08,
+    'odds': 0.07,
+    'h2h': 0.04,
+    'sofascore': 0.03,
 }
 H2H_MIN_MATCHES = 2
 
@@ -680,6 +682,15 @@ def score_row(row: Dict[str, Any]) -> Dict[str, Any]:
     tennis = row.get('sport') == 'tennis'
     weights = TENNIS_WEIGHTS if tennis else WEIGHTS
     parts: Dict[str, float] = {}
+    side_key = 'home' if fav_home else 'away'
+    pe_sub = ((row.get('pickly_engine') or {}).get('sub_models')) or {}
+
+    draw_raw = row.get('forebet_draw_prob')
+    try:
+        draw_pct = float(draw_raw) if draw_raw is not None else 0.0
+    except (TypeError, ValueError):
+        draw_pct = 0.0
+    non_draw_scale = max(0.45, min(1.0, 1.0 - draw_pct / 100.0)) if draw_pct > 0.0 else 1.0
 
     fav_prob = row.get('forebet_fav_prob')
     if fav_prob is not None:
@@ -690,12 +701,13 @@ def score_row(row: Dict[str, Any]) -> Dict[str, Any]:
         fresh = row.get('h2h_fresh_count')
         n_ok = (fresh if fresh is not None else eff) >= H2H_MIN_MATCHES
         if eff > 0 and n_ok:
-            parts['h2h'] = (row.get('h2h_effective_fav_wins') or 0) / eff
+            fav_wins = float(row.get('h2h_effective_fav_wins') or 0)
+            parts['h2h'] = ((fav_wins + 1.0) / (eff + 2.0)) * non_draw_scale
     else:
-        h2h_total = row.get('h2h_count') or 0
+        h2h_total = float(row.get('h2h_count') or 0)
         if h2h_total >= H2H_MIN_MATCHES:
-            fav_wins = (row.get('home_wins_in_h2h_last5') if fav_home else row.get('away_wins_in_h2h_last5')) or 0
-            parts['h2h'] = fav_wins / h2h_total
+            fav_wins = float((row.get('home_wins_in_h2h_last5') if fav_home else row.get('away_wins_in_h2h_last5')) or 0)
+            parts['h2h'] = ((fav_wins + 1.0) / (h2h_total + 2.0)) * non_draw_scale
 
     fav_form = (row.get('home_form') if fav_home else row.get('away_form')) or []
     dog_form = (row.get('away_form') if fav_home else row.get('home_form')) or []
@@ -706,7 +718,7 @@ def score_row(row: Dict[str, Any]) -> Dict[str, Any]:
                 parts['form'] = fp
                 parts['opponent'] = 1.0 - dp
             else:
-                parts['form'] = max(0.0, min(1.0, 0.5 + (fp - dp) / 2.0))
+                parts['form'] = max(0.0, min(1.0, (0.5 + (fp - dp) / 2.0) * non_draw_scale))
 
     if tennis and not row.get('surface_form_is_proxy'):
         sf = (row.get('home_surface_form') if fav_home else row.get('away_surface_form')) or []
@@ -714,17 +726,34 @@ def score_row(row: Dict[str, Any]) -> Dict[str, Any]:
         if sp is not None:
             parts['surface'] = sp
 
-    ss_h, ss_a = row.get('sofascore_home_win_prob'), row.get('sofascore_away_win_prob')
-    if ss_h is not None and ss_a is not None:
+    ss_sub = pe_sub.get('sofascore') if isinstance(pe_sub.get('sofascore'), dict) else None
+    if ss_sub and ss_sub.get(side_key) is not None:
         try:
-            fv = float(ss_h) if fav_home else float(ss_a)
-            parts['sofascore'] = max(0.0, min(1.0, fv / 100.0))
+            parts['sofascore'] = max(0.0, min(1.0, float(ss_sub[side_key]) / 100.0))
         except (TypeError, ValueError):
             pass
+    else:
+        ss_h, ss_a = row.get('sofascore_home_win_prob'), row.get('sofascore_away_win_prob')
+        ss_d = row.get('sofascore_draw_prob')
+        if ss_h is not None and ss_a is not None:
+            try:
+                two_way = (draw_pct <= 0.0) and (ss_d is None or float(ss_d or 0) <= 0.0)
+                raw_ss = ppe._norm_probs(float(ss_h) / 100.0, float(ss_d or 0.0) / 100.0, float(ss_a) / 100.0, two_way=two_way)
+                cal_ss = ppe._apply_temperature(raw_ss, 2.6, two_way=two_way)
+                parts['sofascore'] = max(0.0, min(1.0, cal_ss[0] if fav_home else cal_ss[2]))
+            except (TypeError, ValueError):
+                pass
 
     fav_odds = row.get('home_odds') if fav_home else row.get('away_odds')
     imp = _implied_prob(fav_odds)
-    if imp is not None:
+    mkt_sub = pe_sub.get('market') if isinstance(pe_sub.get('market'), dict) else None
+    if mkt_sub and mkt_sub.get(side_key) is not None:
+        try:
+            parts['odds'] = max(0.0, min(1.0, float(mkt_sub[side_key]) / 100.0))
+        except (TypeError, ValueError):
+            if imp is not None:
+                parts['odds'] = max(0.0, min(1.0, imp / 100.0))
+    elif imp is not None:
         parts['odds'] = max(0.0, min(1.0, imp / 100.0))
 
     w_tot = sum(weights.get(k, 0.0) for k in parts)
@@ -753,6 +782,8 @@ def score_row(row: Dict[str, Any]) -> Dict[str, Any]:
 
 def apply_qualification(row: Dict[str, Any], min_score: float, min_sources: int) -> Dict[str, Any]:
     reasons: List[str] = []
+    if str(row.get('competition_type') or '').lower() == 'friendly':
+        reasons.append('towarzyski')
     if row.get('forebet_prediction') == 'X':
         reasons.append('remis')
     if row.get('skip_reason'):

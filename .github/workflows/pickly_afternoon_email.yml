@@ -1,0 +1,123 @@
+name: PicklyPro Engine — Final 16:45 Mail (Drops, Rises & Squads)
+
+on:
+  schedule:
+    # DST-safe 16:45 Europe/Warsaw (14:45 UTC in CEST, 15:45 UTC in CET)
+    - cron: '45 14 * * *'
+    - cron: '45 15 * * *'
+  workflow_dispatch:
+    inputs:
+      date:
+        description: 'Date YYYY-MM-DD (empty = today Europe/Warsaw)'
+        required: false
+        default: ''
+        type: string
+      dry_run:
+        description: 'Preview email subjects & sizes without sending SMTP'
+        required: false
+        default: false
+        type: boolean
+      force:
+        description: 'Send even if already sent today'
+        required: false
+        default: true
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pickly-afternoon-email
+  cancel-in-progress: false
+
+jobs:
+  send-afternoon:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PYTHONUNBUFFERED: '1'
+      PYTHONIOENCODING: utf-8
+    steps:
+      - name: Gate DST-paired Warsaw 16:45 slot
+        id: gate
+        run: |
+          if [ "${{ github.event_name }}" != "schedule" ]; then
+            echo "proceed=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          LOCAL_HOUR=$(TZ='Europe/Warsaw' date +%H)
+          if [ "$LOCAL_HOUR" = "16" ]; then
+            echo "proceed=true" >> "$GITHUB_OUTPUT"
+            echo "Running 16:45 Warsaw final PicklyPro Engine email (local hour=$LOCAL_HOUR)"
+          else
+            echo "proceed=false" >> "$GITHUB_OUTPUT"
+            echo "Skipping duplicate DST fire (Europe/Warsaw hour=$LOCAL_HOUR)"
+          fi
+
+      - uses: actions/checkout@v6
+        if: steps.gate.outputs.proceed == 'true'
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v6
+        if: steps.gate.outputs.proceed == 'true'
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install dependencies
+        if: steps.gate.outputs.proceed == 'true'
+        run: pip install -q -r requirements.txt
+
+      - name: Ensure odds causes snapshot exists (zero-search fallback only)
+        if: steps.gate.outputs.proceed == 'true'
+        run: |
+          DAY="${{ github.event.inputs.date }}"
+          [ -z "$DAY" ] && DAY=$(TZ='Europe/Warsaw' date +%F)
+          echo "DAY=$DAY" >> "$GITHUB_ENV"
+          if [ ! -f "results/odds_causes_${DAY}.json" ]; then
+            echo "No odds_causes_${DAY}.json yet — running zero-search cause analyzer fallback"
+            python -u tools/odds_cause_analyzer.py "$DAY" || true
+          else
+            echo "Using existing results/odds_causes_${DAY}.json"
+          fi
+
+      - name: Build and send 16:45 PicklyPro Engine emails
+        if: steps.gate.outputs.proceed == 'true'
+        env:
+          EMAIL_RECIPIENT: ${{ secrets.EMAIL_RECIPIENT }}
+          EMAIL_SENDER: ${{ secrets.EMAIL_SENDER }}
+          EMAIL_PASSWORD: ${{ secrets.EMAIL_PASSWORD }}
+        run: |
+          ARGS=(--date "$DAY" --provider gmail)
+          if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
+            ARGS+=(--dry-run)
+          fi
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ github.event.inputs.force }}" = "true" ]; then
+            ARGS+=(--force)
+          fi
+          python -u tools/pickly_afternoon_mail.py "${ARGS[@]}"
+
+      - name: Commit afternoon email ledger
+        if: steps.gate.outputs.proceed == 'true' && github.event.inputs.dry_run != 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -f outputs/pickly_afternoon_sent_*.json 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo "No afternoon mail ledger changes to commit."
+            exit 0
+          fi
+          git commit -q -m "data: afternoon 16:45 mail ledger ${DAY:-$(date -u +%F)} [skip ci]"
+          pushed=false
+          for attempt in 1 2 3 4; do
+            if git push origin HEAD:main; then
+              pushed=true
+              break
+            fi
+            git stash push --include-untracked -m "auto-rebase-afternoon-mail" >/dev/null 2>&1 || true
+            git pull --rebase -X theirs origin main || git rebase --abort 2>/dev/null || true
+            git stash pop >/dev/null 2>&1 || true
+            sleep $(( attempt * 3 ))
+          done
+          [ "$pushed" = "true" ] || exit 1
