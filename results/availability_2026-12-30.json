@@ -4433,7 +4433,7 @@
   "aiSummarySig": "2026-12-30T20:26:32.682143+00:00|False"
  },
  "basketball|Navy|Lafayette": {
-  "checkedAt": "2026-12-30T20:26:32.682143+00:00",
+  "checkedAt": "2026-12-30T20:37:24.269158+00:00",
   "source": null,
   "confirmed": false,
   "side": "home",
@@ -4503,16 +4503,35 @@
   "signals": [],
   "status": "unknown",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-30T20:26:32.682143+00:00|False"
+  "aiSummarySig": "2026-12-30T20:37:24.269158+00:00|False"
  },
  "basketball|Merrimack Warriors|Iona": {
-  "checkedAt": "2026-12-30T20:26:32.682143+00:00",
-  "source": null,
+  "checkedAt": "2026-12-30T20:37:24.269158+00:00",
+  "source": "llm",
   "confirmed": false,
   "side": "home",
+  "home": [
+   {
+    "name": "Todd Brogna",
+    "importance": "key",
+    "status": "doubtful",
+    "reason": "undisclosed injury"
+   }
+  ],
+  "away": [],
+  "sources": [
+   "https://www.covers.com/sport/basketball/ncaab/teams/main/merrimack-warriors/injuries",
+   "https://www.covers.com/sport/basketball/ncaab/teams/main/iona-gaels/injuries",
+   "https://www.espn.com/mens-college-basketball/boxscore/_/gameId/401921196",
+   "https://ionagaels.com/sidearmstats/mbball/print-stats",
+   "https://www.ncaa.com/game/6654812/boxscore"
+  ],
+  "lineup": null,
   "board": "ok",
   "top_block": false,
-  "unknown": true,
+  "netStars": 0,
+  "netKey": 0,
+  "llmAt": "2026-12-30T20:37:24.269158+00:00",
   "lineupInfo": {
    "confirmed": true,
    "lineup": {
@@ -4677,17 +4696,309 @@
    }
   ],
   "status": "lineups_ok",
-  "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-30T20:26:32.682143+00:00|False"
+  "aiSummary": "Merrimack Warriors are missing key player Todd Brogna due to an undisclosed injury, while Iona has no reported absences. This absence slightly weakens our pick for the home team.",
+  "aiSummarySig": "2026-12-30T20:37:24.269158+00:00|False"
+ },
+ "basketball|Lehigh|American University": {
+  "checkedAt": "2026-12-30T20:37:24.269158+00:00",
+  "source": "search",
+  "confirmed": false,
+  "side": "home",
+  "home": [],
+  "away": [
+   {
+    "name": "Greg Jones",
+    "importance": "other",
+    "status": "out",
+    "reason": "recurring back injury",
+    "url": "https://bvmsports.com/2026/12/29/american-basketball-opens-patriot-league-play-at-lehigh/"
+   }
+  ],
+  "sources": [
+   "https://bvmsports.com/2026/12/29/american-basketball-opens-patriot-league-play-at-lehigh/"
+  ],
+  "lineup": null,
+  "board": "ok",
+  "top_block": false,
+  "netStars": 0,
+  "netKey": 0,
+  "llmAt": "2026-12-30T20:37:24.269158+00:00",
+  "sport": "basketball",
+  "eventId": 17461218,
+  "teams": {
+   "home": 41213,
+   "away": 34619
+  },
+  "competition": {
+   "name": "NCAA Men's Division I",
+   "ts": 1798666200,
+   "tier": 1
+  },
+  "keyPlayers": {
+   "home": [
+    {
+     "id": 1899841,
+     "name": "H. Alvey",
+     "goalie": false,
+     "apps": 5,
+     "starts": 0,
+     "avg": 14.6,
+     "last": 16.0,
+     "share": 0.176,
+     "minutes": 26.0,
+     "unit": "pts"
+    },
+    {
+     "id": 1600508,
+     "name": "J. Ingram",
+     "goalie": false,
+     "apps": 5,
+     "starts": 0,
+     "avg": 13.2,
+     "last": 4.0,
+     "share": 0.159,
+     "minutes": 27.8,
+     "unit": "pts"
+    },
+    {
+     "id": 1899843,
+     "name": "E. Benoit",
+     "goalie": false,
+     "apps": 5,
+     "starts": 0,
+     "avg": 12.6,
+     "last": 10.0,
+     "share": 0.152,
+     "minutes": 24.4,
+     "unit": "pts"
+    }
+   ]
+  },
+  "nextFixture": {
+   "home": {
+    "ts": 1798916400,
+    "tournament": "NCAA Men's Division I",
+    "round": "",
+    "tier": 1,
+    "eid": 17461379
+   }
+  },
+  "signals": [],
+  "status": "no_key_absence",
+  "aiSummary": "Lehigh has no reported absences, while American University is missing Greg Jones due to a recurring back injury. This absence does not weaken our pick.",
+  "aiSummarySig": "2026-12-30T20:37:24.269158+00:00|False"
+ },
+ "basketball|Purdue|USC": {
+  "checkedAt": "2026-12-30T20:37:24.269158+00:00",
+  "source": "search",
+  "confirmed": false,
+  "side": "home",
+  "home": [],
+  "away": [
+   {
+    "name": "Alijah Arenas",
+    "importance": "star",
+    "status": "doubtful",
+    "reason": "shoulder injury",
+    "url": "https://www.si.com/college/purdue/basketball/purdue-vs-usc-injury-report-what-we-know-alijah-arenas-college-basketball"
+   },
+   {
+    "name": "Rodney Rice",
+    "importance": "star",
+    "status": "doubtful",
+    "reason": "bone bruise",
+    "url": "https://www.si.com/college/purdue/basketball/purdue-vs-usc-injury-report-what-we-know-alijah-arenas-college-basketball"
+   }
+  ],
+  "sources": [
+   "https://www.si.com/college/purdue/basketball/purdue-vs-usc-injury-report-what-we-know-alijah-arenas-college-basketball"
+  ],
+  "lineup": null,
+  "board": "ok",
+  "top_block": false,
+  "netStars": 0,
+  "netKey": 0,
+  "llmAt": "2026-12-30T20:37:24.269158+00:00",
+  "sport": "basketball",
+  "eventId": 17461226,
+  "teams": {
+   "home": 34606,
+   "away": 34647
+  },
+  "competition": {
+   "name": "NCAA Men's Division I",
+   "ts": 1798671600,
+   "tier": 1
+  },
+  "keyPlayers": {
+   "home": [
+    {
+     "id": 2801721,
+     "name": "L. Ertel",
+     "goalie": false,
+     "apps": 4,
+     "starts": 0,
+     "avg": 16.8,
+     "last": 0.0,
+     "share": 0.175,
+     "minutes": 28.5,
+     "unit": "pts"
+    },
+    {
+     "id": 1910250,
+     "name": "D. Jacobsen",
+     "goalie": false,
+     "apps": 5,
+     "starts": 0,
+     "avg": 11.8,
+     "last": 12.0,
+     "share": 0.154,
+     "minutes": 29.6,
+     "unit": "pts"
+    },
+    {
+     "id": 1942573,
+     "name": "C. Cox",
+     "goalie": false,
+     "apps": 5,
+     "starts": 0,
+     "avg": 10.2,
+     "last": 32.0,
+     "share": 0.133,
+     "minutes": 24.8,
+     "unit": "pts"
+    }
+   ]
+  },
+  "nextFixture": {
+   "home": {
+    "ts": 1798909200,
+    "tournament": "NCAA Men's Division I",
+    "round": "",
+    "tier": 1,
+    "eid": 17461345
+   }
+  },
+  "signals": [],
+  "status": "no_key_absence",
+  "aiSummary": "Purdue (home) faces USC (away) in a basketball match.",
+  "aiSummarySig": "2026-12-30T20:37:24.269158+00:00|False"
+ },
+ "basketball|North Carolina|California": {
+  "checkedAt": "2026-12-30T20:37:24.269158+00:00",
+  "source": "search",
+  "confirmed": false,
+  "side": "home",
+  "home": [
+   {
+    "name": "Neo Avdalas",
+    "importance": "star",
+    "status": "out",
+    "reason": "wrist injury",
+    "url": "https://keepingitheel.com/unc-basketball-vs-cal-acc-availability-report-ahead-of-the-conference-opener"
+   },
+   {
+    "name": "Malloy Smith",
+    "importance": "other",
+    "status": "out",
+    "reason": "undisclosed injury",
+    "url": "https://www.on3.com/teams/north-carolina-tar-heels/news/unc-basketball-injury-update-first-report-for-california-game/"
+   }
+  ],
+  "away": [
+   {
+    "name": "Nojus Indrusaitis",
+    "importance": "key",
+    "status": "doubtful",
+    "reason": "lower body injury",
+    "url": "https://knup.com/sports/cbb/predictions/north-carolina-vs-california-prediction-betting-tips-12-30-2026/"
+   }
+  ],
+  "sources": [
+   "https://keepingitheel.com/unc-basketball-vs-cal-acc-availability-report-ahead-of-the-conference-opener",
+   "https://www.on3.com/teams/north-carolina-tar-heels/news/unc-basketball-injury-update-first-report-for-california-game/",
+   "https://knup.com/sports/cbb/predictions/north-carolina-vs-california-prediction-betting-tips-12-30-2026/"
+  ],
+  "lineup": null,
+  "board": "downgrade",
+  "top_block": true,
+  "netStars": 1,
+  "netKey": 1,
+  "llmAt": "2026-12-30T20:37:24.269158+00:00",
+  "sport": "basketball",
+  "eventId": 17461205,
+  "teams": {
+   "home": 34608,
+   "away": 34610
+  },
+  "competition": {
+   "name": "NCAA Men's Division I",
+   "ts": 1798664400,
+   "tier": 1
+  },
+  "keyPlayers": {
+   "home": [
+    {
+     "id": 1600717,
+     "name": "T. Brown",
+     "goalie": false,
+     "apps": 5,
+     "starts": 0,
+     "avg": 23.8,
+     "last": 18.0,
+     "share": 0.292,
+     "minutes": 31.6,
+     "unit": "pts"
+    },
+    {
+     "id": 2342071,
+     "name": "M. Able",
+     "goalie": false,
+     "apps": 5,
+     "starts": 0,
+     "avg": 12.8,
+     "last": 8.0,
+     "share": 0.157,
+     "minutes": 29.4,
+     "unit": "pts"
+    },
+    {
+     "id": 2880946,
+     "name": "M. Adams",
+     "goalie": false,
+     "apps": 5,
+     "starts": 0,
+     "avg": 11.8,
+     "last": 16.0,
+     "share": 0.145,
+     "minutes": 23.4,
+     "unit": "pts"
+    }
+   ]
+  },
+  "nextFixture": {
+   "home": {
+    "ts": 1798923600,
+    "tournament": "NCAA Men's Division I",
+    "round": "",
+    "tier": 1,
+    "eid": 17461431
+   }
+  },
+  "signals": [],
+  "status": "no_key_absence",
+  "aiSummary": "North Carolina (home) face California (away) in a basketball match.",
+  "aiSummarySig": "2026-12-30T20:37:24.269158+00:00|False"
  },
  "football|Treze PB (Bra)|Palmeira da Una (Bra)": {
-  "checkedAt": "2026-12-30T20:26:32.682143+00:00",
+  "checkedAt": "2026-12-30T20:37:24.269158+00:00",
   "source": null,
   "confirmed": false,
   "side": "away",
   "board": "ok",
   "top_block": false,
   "unknown": true,
+  "llmAt": "2026-12-30T20:37:24.269158+00:00",
   "sport": "football",
   "eventId": 17844926,
   "teams": {
@@ -4708,16 +5019,17 @@
   "signals": [],
   "status": "unknown",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-30T20:26:32.682143+00:00|False"
+  "aiSummarySig": "2026-12-30T20:37:24.269158+00:00|False"
  },
  "football|Ypiranga FC (Bra)|Sao Luiz (Bra)": {
-  "checkedAt": "2026-12-30T20:26:32.682143+00:00",
+  "checkedAt": "2026-12-30T20:37:24.269158+00:00",
   "source": null,
   "confirmed": false,
   "side": "home",
   "board": "ok",
   "top_block": false,
   "unknown": true,
+  "llmAt": "2026-12-30T20:37:24.269158+00:00",
   "sport": "football",
   "eventId": 17861743,
   "teams": {
@@ -4744,16 +5056,32 @@
   "signals": [],
   "status": "unknown",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-30T20:26:32.682143+00:00|False"
+  "aiSummarySig": "2026-12-30T20:37:24.269158+00:00|False"
  },
  "football|ABC (Bra)|Campinense (Bra)": {
-  "checkedAt": "2026-12-30T20:26:32.682143+00:00",
-  "source": null,
+  "checkedAt": "2026-12-30T20:37:24.269158+00:00",
+  "source": "search",
   "confirmed": false,
   "side": "home",
+  "home": [
+   {
+    "name": "Edson",
+    "importance": "other",
+    "status": "out",
+    "reason": "injury",
+    "url": "https://thethao247.vn/395-nhan-dinh-abc-vs-campinense-suc-bat-tu-frasqueirao-0500-ngay-31-12-2026-c369-d454054.html"
+   }
+  ],
+  "away": [],
+  "sources": [
+   "https://thethao247.vn/395-nhan-dinh-abc-vs-campinense-suc-bat-tu-frasqueirao-0500-ngay-31-12-2026-c369-d454054.html"
+  ],
+  "lineup": null,
   "board": "ok",
   "top_block": false,
-  "unknown": true,
+  "netStars": 0,
+  "netKey": 0,
+  "llmAt": "2026-12-30T20:37:24.269158+00:00",
   "sport": "football",
   "eventId": 17864201,
   "teams": {
@@ -4778,22 +5106,45 @@
    }
   },
   "signals": [],
-  "status": "unknown",
-  "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-30T20:26:32.682143+00:00|False"
+  "status": "no_key_absence",
+  "aiSummary": "ABC (Bra) vs Campinense (Bra) football match. Our pick: ABC (Bra) (home).",
+  "aiSummarySig": "2026-12-30T20:37:24.269158+00:00|False"
  },
  "hockey|Iowa Wild|Texas Stars": {
-  "checkedAt": "2026-12-30T20:26:32.682143+00:00",
-  "source": null,
+  "checkedAt": "2026-12-30T20:37:24.269158+00:00",
+  "source": "search",
   "confirmed": false,
   "side": "home",
+  "home": [],
+  "away": [
+   {
+    "name": "Shlaine",
+    "importance": "key",
+    "status": "doubtful",
+    "reason": "scratch",
+    "url": "https://www.100degreehockey.com/2026/12/cal-petersen-secures-stars-first-point.html"
+   },
+   {
+    "name": "Anderson",
+    "importance": "other",
+    "status": "doubtful",
+    "reason": "scratch",
+    "url": "https://www.100degreehockey.com/2026/12/cal-petersen-secures-stars-first-point.html"
+   }
+  ],
+  "sources": [
+   "https://www.100degreehockey.com/2026/12/cal-petersen-secures-stars-first-point.html"
+  ],
+  "lineup": null,
   "board": "ok",
   "top_block": false,
-  "unknown": true,
+  "netStars": 0,
+  "netKey": 0,
+  "llmAt": "2026-12-30T20:37:24.269158+00:00",
   "sport": "hockey",
   "signals": [],
-  "status": "unknown",
-  "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-30T20:26:32.682143+00:00|False"
+  "status": "no_key_absence",
+  "aiSummary": "Iowa Wild vs Texas Stars (hockey) match. Our pick: Iowa Wild (home).",
+  "aiSummarySig": "2026-12-30T20:37:24.269158+00:00|False"
  }
 }
