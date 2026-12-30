@@ -91,21 +91,30 @@ jobs:
             echo "slot=manual" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          LOCAL_HOUR=$(TZ='Europe/Warsaw' date +%H)
-          case "$LOCAL_HOUR" in
-            04) SLOT=early; PROCEED=true ;;
-            08) SLOT=morning; PROCEED=true ;;
-            15) SLOT=afternoon; PROCEED=true ;;
-            19) SLOT=evening; PROCEED=true ;;
-            *)
-              echo "Skipping duplicate DST fire (Europe/Warsaw hour=$LOCAL_HOUR)"
-              SLOT=skip
-              PROCEED=false
-              ;;
-          esac
+          TZ_OFF=$(TZ='Europe/Warsaw' date +%z)
+          SCHED="${{ github.event.schedule }}"
+          PROCEED=false
+          SLOT=skip
+          if [ "$TZ_OFF" = "+0100" ]; then
+            # Winter CET (UTC+1): 04:07, 08:07, 15:07, 19:07 Warsaw
+            case "$SCHED" in
+              '7 3 * * *')  SLOT=early; PROCEED=true ;;
+              '7 7 * * *')  SLOT=morning; PROCEED=true ;;
+              '7 14 * * *') SLOT=afternoon; PROCEED=true ;;
+              '7 18 * * *') SLOT=evening; PROCEED=true ;;
+            esac
+          else
+            # Summer CEST (UTC+2): 04:07, 08:07, 15:07, 19:07 Warsaw
+            case "$SCHED" in
+              '7 2 * * *')  SLOT=early; PROCEED=true ;;
+              '7 6 * * *')  SLOT=morning; PROCEED=true ;;
+              '7 13 * * *') SLOT=afternoon; PROCEED=true ;;
+              '7 17 * * *') SLOT=evening; PROCEED=true ;;
+            esac
+          fi
           echo "proceed=$PROCEED" >> "$GITHUB_OUTPUT"
           echo "slot=$SLOT" >> "$GITHUB_OUTPUT"
-          echo "Schedule gate: Warsaw hour=$LOCAL_HOUR -> slot=$SLOT proceed=$PROCEED"
+          echo "Schedule gate: tz=$TZ_OFF cron='$SCHED' (actual Warsaw=$(TZ='Europe/Warsaw' date +%H:%M)) -> slot=$SLOT proceed=$PROCEED"
 
   run-engine:
     needs: schedule-gate

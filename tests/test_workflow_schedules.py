@@ -96,3 +96,30 @@ def test_scraper_chain_order_forebet_then_home_then_away():
 
     _, om_on = wf_docs['odds_movement_intel.yml']
     assert p_name in (om_on.get('workflow_run', {}).get('workflows') or [])
+
+
+def test_dst_gates_are_immune_to_cron_delay():
+    """DST-paired scheduled workflows must gate on TZ offset + github.event.schedule, not wall-clock LOCAL_HOUR."""
+    dst_workflows = (
+        'pickly_engine.yml',
+        'pickly_afternoon_email.yml',
+        'odds_movement_intel.yml',
+        'oddssafari_upcoming.yml',
+    )
+    cron_re = re.compile(r"['\"](\d+\s+[\d,*/-]+\s+\*\s+\*\s+\*)['\"]")
+    for name in dst_workflows:
+        text, crons = _load(os.path.join(WF, name))
+        assert 'github.event.schedule' in text, f'{name} missing github.event.schedule'
+        assert 'date +%z' in text, f'{name} missing date +%z'
+        for m in cron_re.finditer(text):
+            assert m.group(1) in crons, f'{name}: gate references cron {m.group(1)!r} not in on.schedule {crons}'
+
+    for path in FILES:
+        text, _ = _load(path)
+        base = os.path.basename(path)
+        if 'Skipping duplicate DST fire' in text:
+            assert 'LOCAL_HOUR' not in text, f'{base} uses fragile LOCAL_HOUR with duplicate DST skip'
+            assert 'date +%z' in text and 'github.event.schedule' in text, (
+                f'{base} must gate DST skips on TZ offset + github.event.schedule'
+            )
+        assert 'not 09 or 15' not in text, f'{base} still uses wall-clock LOCAL_HOUR schedule skip'

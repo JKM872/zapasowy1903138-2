@@ -6,7 +6,8 @@ on:
     types: [completed]
   schedule:
     # DST-safe Warsaw safety checkpoints: 08:45, 12:45, 15:45, 19:45 Warsaw
-    - cron: '45 6,7,10,11,13,14,17,18 * * *'
+    - cron: '45 6,10,13,17 * * *'   # Summer CEST (UTC+2)
+    - cron: '45 7,11,14,18 * * *'   # Winter CET  (UTC+1)
   workflow_dispatch:
     inputs:
       date:
@@ -41,17 +42,16 @@ jobs:
             echo "proceed=true" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          LOCAL_HOUR=$(TZ='Europe/Warsaw' date +%H)
-          case "$LOCAL_HOUR" in
-            08|12|15|19)
-              echo "proceed=true" >> "$GITHUB_OUTPUT"
-              echo "Running odds movement intel at Warsaw hour=$LOCAL_HOUR"
-              ;;
-            *)
-              echo "proceed=false" >> "$GITHUB_OUTPUT"
-              echo "Skipping duplicate DST fire (Europe/Warsaw hour=$LOCAL_HOUR)"
-              ;;
-          esac
+          TZ_OFF=$(TZ='Europe/Warsaw' date +%z)
+          SCHED="${{ github.event.schedule }}"
+          if { [ "$TZ_OFF" = "+0100" ] && [ "$SCHED" = "45 7,11,14,18 * * *" ]; } || \
+             { [ "$TZ_OFF" = "+0200" ] && [ "$SCHED" = "45 6,10,13,17 * * *" ]; }; then
+            echo "proceed=true" >> "$GITHUB_OUTPUT"
+            echo "Running odds movement intel (tz=$TZ_OFF, cron='$SCHED', actual=$(TZ='Europe/Warsaw' date +%H:%M))"
+          else
+            echo "proceed=false" >> "$GITHUB_OUTPUT"
+            echo "Skipping duplicate DST fire (tz=$TZ_OFF, cron='$SCHED')"
+          fi
 
       - uses: actions/checkout@v6
         if: steps.gate.outputs.proceed == 'true'

@@ -135,23 +135,35 @@ jobs:
           REQUESTED_BLOCK="${{ github.event.inputs.block || 'auto' }}"
           PROCEED=true
 
-          # Resolve the block. On a schedule the local hour decides, and any
-          # other hour is a duplicate DST fire that must not run.
+          # Resolve the block. On a schedule, match TZ offset + cron string so
+          # GitHub Actions cron backlog delays never skip a real slot.
           if [ "$REQUESTED_BLOCK" = "auto" ]; then
-            case "$LOCAL_HOUR" in
-              09) BLOCK=morning ;;
-              15) BLOCK=evening ;;
-              *)
-                if [ "${{ github.event_name }}" = "schedule" ]; then
-                  echo "Skipping: local hour is $LOCAL_HOUR, not 09 or 15"
-                  PROCEED=false
-                  BLOCK=none
-                else
-                  # Manual run outside the slots: report the rest of the day.
-                  BLOCK=all-day
-                fi
-                ;;
-            esac
+            if [ "${{ github.event_name }}" = "schedule" ]; then
+              TZ_OFF=$(TZ='Europe/Warsaw' date +%z)
+              SCHED="${{ github.event.schedule }}"
+              PROCEED=false
+              BLOCK=none
+              if [ "$TZ_OFF" = "+0100" ]; then
+                # Winter CET (UTC+1): 09:07 and 15:07 Warsaw
+                case "$SCHED" in
+                  '7 8 * * *')  BLOCK=morning; PROCEED=true ;;
+                  '7 14 * * *') BLOCK=evening; PROCEED=true ;;
+                esac
+              elif [ "$TZ_OFF" = "+0200" ]; then
+                # Summer CEST (UTC+2): 09:07 and 15:07 Warsaw
+                case "$SCHED" in
+                  '7 7 * * *')  BLOCK=morning; PROCEED=true ;;
+                  '7 13 * * *') BLOCK=evening; PROCEED=true ;;
+                esac
+              fi
+              echo "Schedule gate: tz=$TZ_OFF cron='$SCHED' (actual Warsaw=$(TZ='Europe/Warsaw' date +%H:%M)) -> block=$BLOCK proceed=$PROCEED"
+            else
+              case "$LOCAL_HOUR" in
+                09) BLOCK=morning ;;
+                15) BLOCK=evening ;;
+                *)  BLOCK=all-day ;;
+              esac
+            fi
           else
             BLOCK="$REQUESTED_BLOCK"
           fi
