@@ -45,8 +45,9 @@ SOURCE = 'pickly_engine'
 ENGINE_VERSION = 'pickly_v2'
 PRIMARY_BOOKMAKER = 'pinnacle'
 LIVESPORT_FALLBACK_BOOKMAKERS = [
-    b.strip() for b in os.getenv('PICKLY_LS_BOOKMAKERS', 'bet365,william_hill,unibet').split(',') if b.strip()
+    b.strip() for b in os.getenv('PICKLY_LS_BOOKMAKERS', 'nordic_bet,bet365,william_hill,unibet,1xbet').split(',') if b.strip()
 ]
+EMAIL_ENABLED_SPORTS = lfc.CORE_FOREBET_COMPAT_SPORTS | frozenset({'mma', 'boxing'})
 
 # Scoring weights (sum = 1.0; normalized over available components).
 # pickly_v2 ('forebet' slot) is the primary calibrated model; secondary signals
@@ -851,6 +852,35 @@ def run_ai_analysis(row: Dict[str, Any]) -> Dict[str, Any]:
     a_se = pe.get('away_season') or {}
     elo = pe.get('elo') or {}
     ss_deep = pe.get('sofascore_deep') or {}
+    sos_d = pe.get('sos') or {}
+    sf_d = pe.get('sport_factors') or {}
+    sp_extra = ''
+    if isinstance(sos_d.get('home'), dict) and isinstance(sos_d.get('away'), dict):
+        sp_extra += (
+            f" Opponent-adj Perf Elo: H={sos_d['home'].get('perf_elo')}(opp {sos_d['home'].get('avg_opp_elo')}) "
+            f"A={sos_d['away'].get('perf_elo')}(opp {sos_d['away'].get('avg_opp_elo')})."
+        )
+    if isinstance(sf_d.get('tennis_deep'), dict):
+        td = sf_d['tennis_deep']
+        sp_extra += (
+            f" Tennis: games% H={td.get('home_games_pct')} A={td.get('away_games_pct')}, "
+            f"TB H={td.get('home_tiebreak_rate')} A={td.get('away_tiebreak_rate')}, "
+            f"courtMin4d H={td.get('home_court_min_4d')} A={td.get('away_court_min_4d')}."
+        )
+    elif isinstance(sf_d.get('combat_deep'), dict):
+        cd = sf_d['combat_deep']
+        ch_d, ca_d = cd.get('home') or {}, cd.get('away') or {}
+        sp_extra += (
+            f" Combat: expMethod={cd.get('expected_method')}, "
+            f"KO/Sub H={ch_d.get('ko_rate')}/{ch_d.get('sub_rate')} A={ca_d.get('ko_rate')}/{ca_d.get('sub_rate')}, "
+            f"layoffDays H={ch_d.get('layoff_days')} A={ca_d.get('layoff_days')}."
+        )
+    elif isinstance(sf_d.get('hockey_deep'), dict):
+        hd = sf_d['hockey_deep']
+        sp_extra += f" Hockey: regScores={hd.get('reg_scores_used')}, b2b H={hd.get('b2b_home')} A={hd.get('b2b_away')}."
+    elif isinstance(sf_d.get('basketball_deep'), dict):
+        bd = sf_d['basketball_deep']
+        sp_extra += f" Basketball: b2b H={bd.get('b2b_home')} A={bd.get('b2b_away')}, restShift={bd.get('rest_margin_shift')}."
     fav = 'home' if row.get('favorite') == 'home' else 'away'
     h2h_data = {
         'home_wins': row.get('home_wins_in_h2h_last5', 0),
@@ -870,7 +900,7 @@ def run_ai_analysis(row: Dict[str, Any]) -> Dict[str, Any]:
         f"missing H={ss_deep.get('missing_home', 0)}(key={ss_deep.get('key_missing_home', 0)}) "
         f"A={ss_deep.get('missing_away', 0)}(key={ss_deep.get('key_missing_away', 0)}). "
         f"Fan Vote: {row.get('sofascore_home_win_prob')}%/{row.get('sofascore_away_win_prob')}% "
-        f"({row.get('sofascore_total_votes') or 0} votes)."
+        f"({row.get('sofascore_total_votes') or 0} votes).{sp_extra}"
     )
     try:
         res = analyze_match(
@@ -1212,10 +1242,16 @@ def _fetch_match_bundle(
     sport: str,
     tables_out: Optional[Dict[str, Dict[str, Any]]] = None,
     tables_lock: Optional[threading.Lock] = None,
+    enrich_periods: bool = True,
 ) -> Tuple[Dict[str, Any], Dict[str, Any], Optional[Dict[str, Any]], Optional[Dict[str, Any]]]:
     eid = match['event_id']
     home, away = match['home_team'], match['away_team']
     h2h = client.fetch_h2h(eid, home, away, sport, current_surface=match.get('surface'), limit=50)
+    if enrich_periods and sport in ('tennis', 'volleyball') and hasattr(client, 'enrich_bundle_period_scores'):
+        try:
+            client.enrich_bundle_period_scores(h2h, sport, max_per_side=8 if sport == 'tennis' else 6)
+        except Exception:
+            pass
     h_st = a_st = None
     if sport not in INDIVIDUAL_SPORTS:
         table = client.fetch_standings(eid, stage_id=match.get('stage_id'))
@@ -1388,7 +1424,8 @@ def run_sport(
                 print(f"   ⏳ Limit czasu przed batchem {start}/{len(queue)} — zapisuję to, co już mam")
                 break
             batch = queue[start:start + batch_size]
-            futs = [ex.submit(_fetch_match_bundle, client, m, sport, standings_tables, tables_lock) for m in batch]
+            allow_periods = (deadline - time.time()) > 600
+            futs = [ex.submit(_fetch_match_bundle, client, m, sport, standings_tables, tables_lock, allow_periods) for m in batch]
             for fut in as_completed(futs):
                 try:
                     fetched.append(fut.result())
@@ -1666,7 +1703,7 @@ def run_sport(
     # ── STAGE 5: Notifications ──
     print('\n[5/5] Powiadomienia')
     qualified = sum(1 for r in rows if r.get('qualifies'))
-    if send_email and email_cfg and email_cfg.get('to') and email_cfg.get('from') and sport in lfc.CORE_FOREBET_COMPAT_SPORTS:
+    if send_email and email_cfg and email_cfg.get('to') and email_cfg.get('from') and sport in EMAIL_ENABLED_SPORTS:
         from email_notifier import send_email_notification
         ledger_path = os.path.join('outputs', f'pickly_mailed_{date_str}_{sport}.json')
         ledger = _load_ledger(ledger_path)

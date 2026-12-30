@@ -531,7 +531,232 @@ class EloLookup:
 
 
 # ---------------------------------------------------------------------------
-# 5 Sport-Specific Core Statistical Models
+# Universal Competition-Tier & Opponent-Strength (SOS) Engine
+# ---------------------------------------------------------------------------
+
+def _competition_tier_elo(league: str, sport: str, comp_type: str = 'league') -> float:
+    """Baseline opponent Elo from competition/tour tier when opponent rating is cold."""
+    low = str(league or '').lower()
+    sp = (sport or 'football').lower()
+    if sp == 'tennis':
+        if any(w in low for w in _GRAND_SLAM_RE_WORDS):
+            return 1760.0
+        if any(w in low for w in ('atp 1000', 'wta 1000', 'atp finals', 'wta finals', 'indian wells', 'miami open', 'madrid open', 'rome', 'cincinnati', 'shanghai', 'paris masters', 'montreal', 'toronto', 'beijing', 'wuhan', 'doha')):
+            return 1720.0
+        if any(w in low for w in ('atp 500', 'wta 500', 'barcelona', 'queens', 'halle', 'vienna', 'basel', 'dubai', 'rotterdam', 'rio open', 'tokyo')):
+            return 1675.0
+        if any(w in low for w in ('united cup', 'davis cup', 'billie jean king', 'atp 250', 'wta 250', 'atp ', 'wta ')):
+            if '125' in low:
+                return 1560.0
+            return 1630.0
+        if 'challenger' in low:
+            if any(k in low for k in ('125', '175')):
+                return 1560.0
+            return 1520.0
+        if any(k in low for k in ('m25', 'w50', 'w75', 'w100', 'w60', 'w40')):
+            return 1470.0
+        if any(k in low for k in ('m15', 'w15', 'w35', 'w25', 'itf')):
+            return 1410.0
+        return 1500.0
+    if sp in ('mma', 'boxing'):
+        if any(k in low for k in ('ufc', 'wbc', 'wba', 'ibf', 'wbo', 'the ring', 'ring magazine', 'pbc', 'undisputed')):
+            return 1680.0
+        if any(k in low for k in ('pfl', 'bellator', 'one championship', 'one fc', 'ksw', 'oktagon', 'matchroom', 'top rank', 'queensberry', 'golden boy', 'dazn')):
+            return 1580.0
+        if any(k in low for k in ('aca', 'rizin', 'cage warriors', 'lfa', 'rfa', 'fen', 'babilon', 'invicta', 'fury fc')):
+            return 1500.0
+        return 1430.0
+    base = 1500.0
+    if comp_type == 'international_cup':
+        base += 45.0
+    elif comp_type == 'local_cup':
+        base -= 40.0
+    return base
+
+
+def _margin_scale_for_sport(sport: str) -> float:
+    return {
+        'football': 1.6,
+        'hockey': 2.2,
+        'handball': 5.0,
+        'basketball': 12.0,
+        'rugby': 13.0,
+        'rugby_league': 12.0,
+        'american_football': 13.0,
+        'baseball': 3.2,
+        'futsal': 3.0,
+        'floorball': 4.0,
+        'bandy': 4.0,
+        'water_polo': 3.8,
+        'field_hockey': 2.5,
+    }.get((sport or '').lower(), 2.0)
+
+
+def _opponent_adjusted_profile(
+    matches: List[Dict[str, Any]],
+    sport: str,
+    elo_lookup: Optional['EloLookup'],
+    max_n: int = 12,
+    target_surface: Optional[str] = None,
+    ref_ts: Optional[int] = None,
+) -> Dict[str, Any]:
+    """Compute Opponent-Strength (SOS) performance Elo & sport-specific micro-stats."""
+    sport_l = (sport or 'football').lower()
+    raw = [m for m in (matches or []) if isinstance(m, dict)][:max(1, max_n)]
+    comp = [m for m in raw if m.get('comp_type') != 'friendly']
+    used = comp if comp else raw
+
+    w_perf_sum = w_opp_sum = w_tot = 0.0
+    used_n = 0
+    g_for_tot = g_ag_tot = sets_tot = 0
+    tb_w = tb_l = dom_sets = blown_sets = 0
+    court_min_4d = 0
+    five_set_recent = False
+
+    scale = _margin_scale_for_sport(sport_l)
+    ts_low = (target_surface or '').lower().strip()
+
+    for i, m in enumerate(used):
+        res = str(m.get('result') or '').upper()[:1]
+        if res not in ('W', 'D', 'L'):
+            continue
+        res_pts = 1.0 if res == 'W' else (0.5 if res == 'D' else 0.0)
+        comp_name = str(m.get('competition') or m.get('event') or '')
+        ct = str(m.get('comp_type') or 'league')
+        tier_elo = _competition_tier_elo(comp_name, sport_l, ct)
+
+        opp_name = str(m.get('opponent') or '').strip()
+        opp_elo = tier_elo
+        if elo_lookup is not None and elo_lookup.model is not None and opp_name:
+            ok = elo_lookup._resolve(opp_name)
+            played = elo_lookup.model.matches_played(ok)
+            if played >= 2:
+                r_opp = float(elo_lookup.model.rating(ok))
+                if sport_l in ('tennis', 'mma', 'boxing') and played < 5:
+                    opp_elo = 0.75 * r_opp + 0.25 * tier_elo
+                else:
+                    opp_elo = r_opp
+
+        gf, ga = m.get('gf'), m.get('ga')
+        g_f, g_a = m.get('games_for'), m.get('games_against')
+
+        if sport_l == 'tennis':
+            s_share = (float(gf) / (float(gf) + float(ga))) if (gf is not None and ga is not None and (float(gf) + float(ga)) > 0) else res_pts
+            if g_f is not None and g_a is not None and (float(g_f) + float(g_a)) > 0:
+                g_share = float(g_f) / (float(g_f) + float(g_a))
+                perf = 0.65 * g_share + 0.20 * s_share + 0.15 * res_pts
+                g_for_tot += int(g_f)
+                g_ag_tot += int(g_a)
+                sets_tot += len(m.get('sets_detail') or [])
+                tb_w += int(m.get('tiebreaks_won') or 0)
+                tb_l += int(m.get('tiebreaks_lost') or 0)
+                dom_sets += int(m.get('dominant_sets') or 0)
+                blown_sets += int(m.get('blown_sets') or 0)
+            else:
+                perf = 0.55 * s_share + 0.45 * res_pts
+            dur = m.get('duration_min')
+            m_ts = m.get('timestamp')
+            if dur and ref_ts and m_ts:
+                try:
+                    delta_d = (float(ref_ts) - float(m_ts)) / 86400.0
+                    if 0.0 <= delta_d <= 4.0:
+                        court_min_4d += int(dur)
+                except (TypeError, ValueError):
+                    pass
+        elif sport_l == 'volleyball':
+            fivb_r = _set_ratio([m], max_n=1, fivb_weight=True)
+            fv = fivb_r if fivb_r is not None else res_pts
+            if g_f is not None and g_a is not None and (float(g_f) + float(g_a)) > 0:
+                p_share = float(g_f) / (float(g_f) + float(g_a))
+                perf = 0.50 * p_share + 0.30 * fv + 0.20 * res_pts
+                g_for_tot += int(g_f)
+                g_ag_tot += int(g_a)
+                sets_tot += len(m.get('sets_detail') or [])
+                dom_sets += int(m.get('dominant_sets') or 0)
+            else:
+                perf = 0.65 * fv + 0.35 * res_pts
+            if m.get('five_setter') and ref_ts and m.get('timestamp'):
+                try:
+                    delta_d = (float(ref_ts) - float(m['timestamp'])) / 86400.0
+                    if 0.0 <= delta_d <= 2.5:
+                        five_set_recent = True
+                except (TypeError, ValueError):
+                    pass
+        elif sport_l in ('mma', 'boxing'):
+            method = str(m.get('finish_method') or '').lower()
+            if res == 'W':
+                perf = 0.80 if method in ('ko_tko', 'submission') else (0.66 if method == 'decision' else 0.70)
+            elif res == 'L':
+                perf = 0.20 if method in ('ko_tko', 'submission') else (0.34 if method == 'decision' else 0.30)
+            else:
+                perf = 0.50
+        else:
+            use_gf = m.get('reg_gf') if (sport_l == 'hockey' and m.get('reg_gf') is not None) else gf
+            use_ga = m.get('reg_ga') if (sport_l == 'hockey' and m.get('reg_ga') is not None) else ga
+            if use_gf is not None and use_ga is not None:
+                margin = float(use_gf) - float(use_ga)
+                m_sig = 1.0 / (1.0 + math.exp(-_clamp(margin / scale, -6.0, 6.0)))
+                perf = 0.60 * m_sig + 0.40 * res_pts
+            else:
+                perf = res_pts
+
+        perf = _clamp(perf, 0.10, 0.90)
+        perf_elo = opp_elo + _clamp(400.0 * math.log10(perf / (1.0 - perf)), -260.0, 260.0)
+        w = 0.88 ** i
+        if sport_l == 'tennis' and ts_low:
+            ms = str(m.get('match_surface') or '').lower()
+            if ms and (ms == ts_low or ts_low in ms):
+                w *= 1.25
+        w_perf_sum += perf_elo * w
+        w_opp_sum += opp_elo * w
+        w_tot += w
+        used_n += 1
+
+    m0 = 3.0
+    if w_tot > 0:
+        avg_opp = w_opp_sum / w_tot
+        shrunk_perf = (w_perf_sum + 1500.0 * m0) / (w_tot + m0)
+    else:
+        avg_opp = 1500.0
+        shrunk_perf = 1500.0
+
+    tb_n = tb_w + tb_l
+    g_tot = g_for_tot + g_ag_tot
+    return {
+        'perf_elo': round(shrunk_perf, 1),
+        'avg_opp_elo': round(avg_opp, 1),
+        'n': used_n,
+        'eff_n': round(w_tot, 2),
+        'games_won_pct': round(g_for_tot / g_tot, 4) if g_tot > 0 else None,
+        'game_margin_per_set': round((g_for_tot - g_ag_tot) / sets_tot, 2) if sets_tot > 0 else None,
+        'tiebreak_win_rate': round(tb_w / tb_n, 3) if tb_n > 0 else None,
+        'tiebreaks_n': tb_n,
+        'dominant_set_rate': round(dom_sets / sets_tot, 3) if sets_tot > 0 else None,
+        'blown_set_rate': round(blown_sets / sets_tot, 3) if (sport_l == 'tennis' and sets_tot > 0) else None,
+        'court_minutes_4d': court_min_4d,
+        'five_set_recent': five_set_recent,
+    }
+
+
+def _sos_elo_probs(
+    h_prof: Dict[str, Any],
+    a_prof: Dict[str, Any],
+    two_way: bool,
+    base_draw: float,
+    home_adv_elo: float = 0.0,
+) -> Optional[Tuple[float, float, float]]:
+    if (h_prof.get('n') or 0) < 2 or (a_prof.get('n') or 0) < 2:
+        return None
+    diff = float(h_prof['perf_elo']) - float(a_prof['perf_elo']) + home_adv_elo
+    p_h = _clamp(1.0 / (1.0 + 10.0 ** (-diff / 400.0)), 0.08, 0.92)
+    if two_way:
+        return _norm_probs(p_h, 0.0, 1.0 - p_h, two_way=True)
+    rem = max(0.35, 1.0 - base_draw)
+    return _norm_probs(p_h * rem, base_draw, (1.0 - p_h) * rem, two_way=False)
+
+
+# ---------------------------------------------------------------------------
+# 6 Sport-Specific Core Statistical Models
 # ---------------------------------------------------------------------------
 
 def _poisson_dixon_coles_model(
@@ -544,6 +769,10 @@ def _poisson_dixon_coles_model(
     h_se: Optional[Dict[str, Any]] = None,
     a_se: Optional[Dict[str, Any]] = None,
     core_cfg: Optional[Dict[str, Any]] = None,
+    h_sos: Optional[Dict[str, Any]] = None,
+    a_sos: Optional[Dict[str, Any]] = None,
+    h_raw: Optional[List[Dict[str, Any]]] = None,
+    a_raw: Optional[List[Dict[str, Any]]] = None,
 ) -> Dict[str, Any]:
     bh, ba, max_g, total_line, rho = _POISSON_PARAMS.get(sport, _POISSON_PARAMS['football'])
     cfg = core_cfg or {}
@@ -552,6 +781,25 @@ def _poisson_dixon_coles_model(
     rho = float(cfg.get('rho_dc', rho))
     m0 = float(cfg.get('m0', 4.0))
     avg_base = max(0.2, (bh + ba) / 2.0)
+
+    # For hockey, compute regulation 60-min goal averages from reg_gf/reg_ga when present
+    h_ov_use, a_ov_use = h_ov, a_ov
+    reg_used = False
+    if sport == 'hockey' and (h_raw or a_raw):
+        def _reg_avgs(rows: Optional[List[Dict[str, Any]]]) -> Tuple[Optional[float], Optional[float]]:
+            vals = [(float(m['reg_gf']), float(m['reg_ga'])) for m in (rows or [])[:10]
+                    if m.get('comp_type') != 'friendly' and m.get('reg_gf') is not None and m.get('reg_ga') is not None]
+            if len(vals) < 3:
+                return None, None
+            return sum(v[0] for v in vals) / len(vals), sum(v[1] for v in vals) / len(vals)
+        hgf, hga = _reg_avgs(h_raw)
+        agf, aga = _reg_avgs(a_raw)
+        if hgf is not None:
+            h_ov_use = {**h_ov, 'weighted_scored': round(hgf, 3), 'weighted_conceded': round(hga or avg_base, 3)}
+            reg_used = True
+        if agf is not None:
+            a_ov_use = {**a_ov, 'weighted_scored': round(agf, 3), 'weighted_conceded': round(aga or avg_base, 3)}
+            reg_used = True
 
     def _rel_factor(
         ov_val: Optional[float], ov_n: int,
@@ -571,28 +819,28 @@ def _poisson_dixon_coles_model(
         )
 
     h_att_rel = _rel_factor(
-        h_ov.get('weighted_scored'), h_ov.get('comp_count', 0),
+        h_ov_use.get('weighted_scored'), h_ov_use.get('comp_count', 0),
         h_vn.get('weighted_scored'), h_vn.get('comp_count', 0),
         (h_st or {}).get('gf_pg'), (h_st or {}).get('played', 0),
         (h_se or {}).get('weighted_scored'), (h_se or {}).get('comp_count', 0),
         ov_base=avg_base, vn_base=bh,
     )
     h_def_rel = _rel_factor(
-        h_ov.get('weighted_conceded'), h_ov.get('comp_count', 0),
+        h_ov_use.get('weighted_conceded'), h_ov_use.get('comp_count', 0),
         h_vn.get('weighted_conceded'), h_vn.get('comp_count', 0),
         (h_st or {}).get('ga_pg'), (h_st or {}).get('played', 0),
         (h_se or {}).get('weighted_conceded'), (h_se or {}).get('comp_count', 0),
         ov_base=avg_base, vn_base=ba,
     )
     a_att_rel = _rel_factor(
-        a_ov.get('weighted_scored'), a_ov.get('comp_count', 0),
+        a_ov_use.get('weighted_scored'), a_ov_use.get('comp_count', 0),
         a_vn.get('weighted_scored'), a_vn.get('comp_count', 0),
         (a_st or {}).get('gf_pg'), (a_st or {}).get('played', 0),
         (a_se or {}).get('weighted_scored'), (a_se or {}).get('comp_count', 0),
         ov_base=avg_base, vn_base=ba,
     )
     a_def_rel = _rel_factor(
-        a_ov.get('weighted_conceded'), a_ov.get('comp_count', 0),
+        a_ov_use.get('weighted_conceded'), a_ov_use.get('comp_count', 0),
         a_vn.get('weighted_conceded'), a_vn.get('comp_count', 0),
         (a_st or {}).get('ga_pg'), (a_st or {}).get('played', 0),
         (a_se or {}).get('weighted_conceded'), (a_se or {}).get('comp_count', 0),
@@ -601,6 +849,42 @@ def _poisson_dixon_coles_model(
 
     lh = bh * h_att_rel * a_def_rel
     la = ba * a_att_rel * h_def_rel
+
+    # Opponent-Strength (SOS) scaling
+    sos_adj_h = sos_adj_a = 1.0
+    if h_sos and a_sos and (h_sos.get('n') or 0) >= 2 and (a_sos.get('n') or 0) >= 2:
+        if sport == 'hockey':
+            sos_delta = float(h_sos['perf_elo']) - float(a_sos['perf_elo'])
+            sos_adj_h = _clamp(1.0 + sos_delta / 1600.0, 0.88, 1.12)
+            sos_adj_a = _clamp(1.0 - sos_delta / 1600.0, 0.88, 1.12)
+            lh *= sos_adj_h
+            la *= sos_adj_a
+        elif sport == 'football':
+            h_opp_f = _clamp(1.0 + (float(h_sos['avg_opp_elo']) - 1500.0) / 1800.0, 0.92, 1.08)
+            a_opp_f = _clamp(1.0 + (float(a_sos['avg_opp_elo']) - 1500.0) / 1800.0, 0.92, 1.08)
+            sos_adj_h, sos_adj_a = h_opp_f, a_opp_f
+            lh *= h_opp_f / max(0.92, a_opp_f ** 0.5)
+            la *= a_opp_f / max(0.92, h_opp_f ** 0.5)
+
+    # Hockey-specific back-to-back & OT luck regression
+    b2b_home = b2b_away = False
+    ot_luck_diff = 0
+    if sport == 'hockey':
+        hr = h_ov.get('days_since_last')
+        ar = a_ov.get('days_since_last')
+        if hr is not None and hr < 1.5:
+            lh *= 0.96
+            b2b_home = True
+        if ar is not None and ar < 1.5:
+            la *= 0.96
+            b2b_away = True
+        h_luck = int(h_ov.get('ot_wins') or 0) - int(h_ov.get('ot_losses') or 0)
+        a_luck = int(a_ov.get('ot_wins') or 0) - int(a_ov.get('ot_losses') or 0)
+        ot_luck_diff = h_luck - a_luck
+        if h_luck >= 2:
+            lh *= 0.98
+        if a_luck >= 2:
+            la *= 0.98
 
     # Blend in H2H scoring rate when >= 3 H2H meetings exist (up to 15%)
     hh_h, hh_a, hh_n = _h2h_scoring_avg(h2h_rows, home_team, away_team)
@@ -655,6 +939,24 @@ def _poisson_dixon_coles_model(
         btts_label = 'Yes' if p_btts >= 0.5 else 'No'
         btts_prob = round(max(p_btts, 1.0 - p_btts) * 100.0, 1)
 
+    sport_factors: Dict[str, Any] = {}
+    if sport == 'hockey':
+        sport_factors['hockey_deep'] = {
+            'reg_scores_used': reg_used,
+            'sos_adj_home': round(sos_adj_h, 3),
+            'sos_adj_away': round(sos_adj_a, 3),
+            'b2b_home': b2b_home,
+            'b2b_away': b2b_away,
+            'ot_luck_diff': ot_luck_diff,
+        }
+    elif sport == 'football':
+        sport_factors['football_deep'] = {
+            'sos_adj_home': round(sos_adj_h, 3),
+            'sos_adj_away': round(sos_adj_a, 3),
+            'home_clean_sheet_rate': h_ov.get('clean_sheet_rate'),
+            'away_clean_sheet_rate': a_ov.get('clean_sheet_rate'),
+        }
+
     return {
         'model': 'poisson_ot' if sport == 'hockey' else 'poisson_dixon_coles',
         'probs': (p_home, p_draw, p_away),
@@ -666,6 +968,7 @@ def _poisson_dixon_coles_model(
         'over_under_prob': ou_prob,
         'btts': btts_label,
         'btts_prob': btts_prob,
+        'sport_factors': sport_factors,
     }
 
 
@@ -677,6 +980,8 @@ def _gaussian_margin_model(
     h_se: Optional[Dict[str, Any]] = None,
     a_se: Optional[Dict[str, Any]] = None,
     core_cfg: Optional[Dict[str, Any]] = None,
+    h_sos: Optional[Dict[str, Any]] = None,
+    a_sos: Optional[Dict[str, Any]] = None,
 ) -> Dict[str, Any]:
     base_pts, home_adv, sigma, has_draw, default_line = _GAUSSIAN_PARAMS.get(
         sport, _GAUSSIAN_PARAMS['basketball']
@@ -719,11 +1024,46 @@ def _gaussian_margin_model(
 
     mu_h = max(0.5, ((h_att + a_def) / 2.0) + home_adv / 2.0)
     mu_a = max(0.5, ((a_att + h_def) / 2.0) - home_adv / 2.0)
+
+    # Bounded Opponent-Elo SOS margin shift
+    sos_shift = 0.0
+    if h_sos and a_sos and (h_sos.get('n') or 0) >= 2 and (a_sos.get('n') or 0) >= 2:
+        sos_delta = float(h_sos['perf_elo']) - float(a_sos['perf_elo'])
+        sos_shift = _clamp((sos_delta / 400.0) * 0.35 * sigma, -0.35 * sigma, 0.35 * sigma)
+
+    # Basketball back-to-back & 3-in-4 schedule penalty
+    b2b_h = b2b_a = False
+    rest_shift = 0.0
+    if sport == 'basketball':
+        hr = h_ov.get('days_since_last')
+        ar = a_ov.get('days_since_last')
+        if hr is not None and hr < 1.4:
+            rest_shift -= 2.5
+            b2b_h = True
+        elif (h_ov.get('matches_7d') or 0) >= 4:
+            rest_shift -= 1.2
+        if ar is not None and ar < 1.4:
+            rest_shift += 2.5
+            b2b_a = True
+        elif (a_ov.get('matches_7d') or 0) >= 4:
+            rest_shift += 1.2
+
+    mu_h = max(0.5, mu_h + (sos_shift + rest_shift) / 2.0)
+    mu_a = max(0.5, mu_a - (sos_shift + rest_shift) / 2.0)
     margin = mu_h - mu_a
+    total_est = mu_h + mu_a
+
+    # Handball pace-aware draw width
+    eff_draw_width = draw_width
+    if sport == 'handball':
+        if total_est < 52.0:
+            eff_draw_width = draw_width * 1.18
+        elif total_est > 62.0:
+            eff_draw_width = max(0.25, draw_width * 0.85)
 
     if has_draw:
-        p_away = _norm_cdf((-draw_width - margin) / sigma)
-        p_home = 1.0 - _norm_cdf((draw_width - margin) / sigma)
+        p_away = _norm_cdf((-eff_draw_width - margin) / sigma)
+        p_home = 1.0 - _norm_cdf((eff_draw_width - margin) / sigma)
         p_draw = max(0.01, 1.0 - p_home - p_away)
         p_home, p_draw, p_away = _norm_probs(p_home, p_draw, p_away, two_way=False)
     else:
@@ -732,12 +1072,27 @@ def _gaussian_margin_model(
         p_away = 1.0 - p_home
         p_home, p_draw, p_away = _norm_probs(p_home, p_draw, p_away, two_way=True)
 
-    total_est = mu_h + mu_a
     # Compare estimated total against baseline line (rounded .5)
     line = default_line
     total_sigma = sigma * 1.15
     p_over = 1.0 - _norm_cdf((line - total_est) / total_sigma)
     ou_label = f'Over {line}' if p_over >= 0.5 else f'Under {line}'
+
+    sport_factors: Dict[str, Any] = {}
+    if sport == 'basketball':
+        sport_factors['basketball_deep'] = {
+            'sos_margin_shift': round(sos_shift, 2),
+            'rest_margin_shift': round(rest_shift, 2),
+            'b2b_home': b2b_h,
+            'b2b_away': b2b_a,
+        }
+    elif sport == 'handball':
+        sport_factors['handball_deep'] = {
+            'sos_margin_shift': round(sos_shift, 2),
+            'pace_draw_width': round(eff_draw_width, 3),
+        }
+    else:
+        sport_factors['margin_deep'] = {'sos_margin_shift': round(sos_shift, 2)}
 
     return {
         'model': 'gaussian_margin',
@@ -748,6 +1103,7 @@ def _gaussian_margin_model(
         'over_under_prob': round(max(p_over, 1.0 - p_over) * 100.0, 1),
         'btts': None,
         'btts_prob': None,
+        'sport_factors': sport_factors,
     }
 
 
@@ -761,17 +1117,31 @@ def _set_markov_model(
     h2h_prob_home: Optional[float],
     league: str = '',
     core_cfg: Optional[Dict[str, Any]] = None,
+    h_sos: Optional[Dict[str, Any]] = None,
+    a_sos: Optional[Dict[str, Any]] = None,
+    h_surf_sos: Optional[Dict[str, Any]] = None,
+    a_surf_sos: Optional[Dict[str, Any]] = None,
 ) -> Dict[str, Any]:
     cfg = core_cfg or {}
     sr_w = float(cfg.get('sr_weight', 0.45))
+    sport_factors: Dict[str, Any] = {}
+    has_sos = bool(h_sos and a_sos and (h_sos.get('n') or 0) >= 2 and (a_sos.get('n') or 0) >= 2)
+    sos_diff = ((float(h_sos['perf_elo']) - float(a_sos['perf_elo'])) / 400.0) if has_sos else 0.0  # type: ignore[index]
+
     if sport == 'tennis':
         sets_to_win = 3 if _is_grand_slam(league) else 2
         h_sr = _set_ratio(h_raw, 15)
         a_sr = _set_ratio(a_raw, 15)
         h_wr = h_ov.get('weighted_win_rate', 0.5)
         a_wr = a_ov.get('weighted_win_rate', 0.5)
-        h_ov_str = (1.0 - sr_w) * h_wr + sr_w * (h_sr if h_sr is not None else h_wr)
-        a_ov_str = (1.0 - sr_w) * a_wr + sr_w * (a_sr if a_sr is not None else a_wr)
+        h_gp = (h_sos or {}).get('games_won_pct')
+        a_gp = (a_sos or {}).get('games_won_pct')
+
+        # Blend games won % (0.55) with set ratio (0.45) when game-level df_su_1_ data is available
+        h_dom = (0.55 * float(h_gp) + 0.45 * (h_sr if h_sr is not None else h_wr)) if h_gp is not None else (h_sr if h_sr is not None else h_wr)
+        a_dom = (0.55 * float(a_gp) + 0.45 * (a_sr if a_sr is not None else a_wr)) if a_gp is not None else (a_sr if a_sr is not None else a_wr)
+        h_ov_str = (1.0 - sr_w) * h_wr + sr_w * h_dom
+        a_ov_str = (1.0 - sr_w) * a_wr + sr_w * a_dom
 
         hs_sr = _set_ratio(h_surf_raw, 20)
         as_sr = _set_ratio(a_surf_raw, 20)
@@ -779,46 +1149,107 @@ def _set_markov_model(
         as_n = len(a_surf_raw)
         has_surf = hs_n >= 3 and as_n >= 3 and hs_sr is not None and as_sr is not None
 
-        h_mom_adj = (h_ov.get('momentum', 0.0) - a_ov.get('momentum', 0.0)) * 0.04
+        h_mom_adj = (h_ov.get('momentum', 0.0) - a_ov.get('momentum', 0.0)) * 0.03
         ret_adj = (-0.06 if h_ov.get('retirement_flag') else 0.0) + (0.06 if a_ov.get('retirement_flag') else 0.0)
 
+        # Tiebreak clutch edge (bounded ±0.03 when both players have >= 2 tiebreaks)
+        tb_adj = 0.0
+        h_tbn = int((h_sos or {}).get('tiebreaks_n') or 0)
+        a_tbn = int((a_sos or {}).get('tiebreaks_n') or 0)
+        if h_tbn >= 2 and a_tbn >= 2:
+            tb_adj = _clamp(((float((h_sos or {}).get('tiebreak_win_rate') or 0.5)) - float((a_sos or {}).get('tiebreak_win_rate') or 0.5)) * 0.06, -0.03, 0.03)
+
+        # Court-time fatigue penalty (4-day cumulative minutes)
+        def _ct_pen(mins: int) -> float:
+            if mins >= 360:
+                return 0.045
+            if mins >= 240:
+                return 0.025
+            return 0.0
+        h_cm = int((h_sos or {}).get('court_minutes_4d') or 0)
+        a_cm = int((a_sos or {}).get('court_minutes_4d') or 0)
+        court_adj = _ct_pen(a_cm) - _ct_pen(h_cm)
+
         diff_ov = h_ov_str - a_ov_str
-        num = 0.35 * diff_ov
-        den = 0.35
+        num = (0.12 if has_sos else 0.28) * diff_ov
+        den = 0.12 if has_sos else 0.28
+        if has_sos:
+            # Put SOS on the same [-1, 1] scale as form/win-rate so "6:0 vs weak"
+            # cannot drown out "6:7 vs GOAT" on opponent-adjusted performance Elo.
+            sos_scaled = _clamp((float(h_sos['perf_elo']) - float(a_sos['perf_elo'])) / 180.0, -0.95, 0.95)  # type: ignore[index]
+            num += 0.62 * sos_scaled
+            den += 0.62
         if has_surf:
             hs_wr = sum(1 for m in h_surf_raw[:15] if m.get('result') == 'W') / max(1, len(h_surf_raw[:15]))
             as_wr = sum(1 for m in a_surf_raw[:15] if m.get('result') == 'W') / max(1, len(a_surf_raw[:15]))
-            diff_sf = (0.55 * hs_wr + 0.45 * hs_sr) - (0.55 * as_wr + 0.45 * as_sr)  # type: ignore[operator]
-            num += 0.45 * diff_sf
-            den += 0.45
+            hs_gp = (h_surf_sos or {}).get('games_won_pct')
+            as_gp = (a_surf_sos or {}).get('games_won_pct')
+            if hs_gp is not None and as_gp is not None:
+                diff_sf = (0.35 * hs_wr + 0.25 * float(hs_sr) + 0.40 * float(hs_gp)) - (0.35 * as_wr + 0.25 * float(as_sr) + 0.40 * float(as_gp))
+            else:
+                diff_sf = (0.55 * hs_wr + 0.45 * float(hs_sr)) - (0.55 * as_wr + 0.45 * float(as_sr))
+            num += 0.34 * diff_sf
+            den += 0.34
         if h2h_prob_home is not None:
-            num += 0.12 * (h2h_prob_home - 0.5)
-            den += 0.12
-        diff = (num / den) + h_mom_adj + ret_adj
+            num += 0.10 * (h2h_prob_home - 0.5)
+            den += 0.10
+        diff = (num / den) + h_mom_adj + ret_adj + tb_adj + court_adj
         set_scale = float(cfg.get('set_scale', 0.65))
         p_set = _clamp(0.5 + diff * set_scale, 0.18, 0.82)
         p_home, dist = _bo_n_dist(p_set, sets_to_win)
         model_name = 'set_tennis_markov'
         line = 2.5 if sets_to_win == 2 else 3.5
+        exp_sets_t = sum((s[0] + s[1]) * pr for s, pr in dist.items())
+        sport_factors['tennis_deep'] = {
+            'home_perf_elo': (h_sos or {}).get('perf_elo'),
+            'away_perf_elo': (a_sos or {}).get('perf_elo'),
+            'home_avg_opp_elo': (h_sos or {}).get('avg_opp_elo'),
+            'away_avg_opp_elo': (a_sos or {}).get('avg_opp_elo'),
+            'home_games_pct': h_gp,
+            'away_games_pct': a_gp,
+            'home_game_margin_set': (h_sos or {}).get('game_margin_per_set'),
+            'away_game_margin_set': (a_sos or {}).get('game_margin_per_set'),
+            'home_tiebreak_rate': (h_sos or {}).get('tiebreak_win_rate'),
+            'away_tiebreak_rate': (a_sos or {}).get('tiebreak_win_rate'),
+            'home_dominant_set_rate': (h_sos or {}).get('dominant_set_rate'),
+            'away_dominant_set_rate': (a_sos or {}).get('dominant_set_rate'),
+            'home_court_min_4d': h_cm,
+            'away_court_min_4d': a_cm,
+            'expected_games': round(exp_sets_t * (9.7 if sets_to_win == 2 else 10.1), 1),
+            'expected_games_line': 21.5 if sets_to_win == 2 else 36.5,
+        }
 
     elif sport == 'volleyball':
         sets_to_win = 3
         h_sr = _set_ratio(h_raw, 15, fivb_weight=True)
         a_sr = _set_ratio(a_raw, 15, fivb_weight=True)
+        h_pp = (h_sos or {}).get('games_won_pct')
+        a_pp = (a_sos or {}).get('games_won_pct')
         v_sr_w = float(cfg.get('sr_weight', 0.60))
-        h_str = v_sr_w * (h_sr if h_sr is not None else h_ov.get('weighted_win_rate', 0.5)) + (1.0 - v_sr_w) * h_ov.get('weighted_win_rate', 0.5)
-        a_str = v_sr_w * (a_sr if a_sr is not None else a_ov.get('weighted_win_rate', 0.5)) + (1.0 - v_sr_w) * a_ov.get('weighted_win_rate', 0.5)
+        h_dom = (0.50 * float(h_pp) + 0.50 * (h_sr if h_sr is not None else h_ov.get('weighted_win_rate', 0.5))) if h_pp is not None else (h_sr if h_sr is not None else h_ov.get('weighted_win_rate', 0.5))
+        a_dom = (0.50 * float(a_pp) + 0.50 * (a_sr if a_sr is not None else a_ov.get('weighted_win_rate', 0.5))) if a_pp is not None else (a_sr if a_sr is not None else a_ov.get('weighted_win_rate', 0.5))
+        h_str = v_sr_w * h_dom + (1.0 - v_sr_w) * h_ov.get('weighted_win_rate', 0.5)
+        a_str = v_sr_w * a_dom + (1.0 - v_sr_w) * a_ov.get('weighted_win_rate', 0.5)
         if h_st and a_st and h_st.get('ppg') is not None and a_st.get('ppg') is not None:
             sp_diff = (float(h_st['ppg']) - float(a_st['ppg'])) / 3.0
         else:
             sp_diff = 0.0
         ha = float(cfg.get('home_adv', 0.05))
         set_scale = float(cfg.get('set_scale', 0.65))
-        diff = (h_str - a_str) * 0.75 + sp_diff * 0.25 + ha
+        five_adj = (0.03 if (a_sos or {}).get('five_set_recent') else 0.0) - (0.03 if (h_sos or {}).get('five_set_recent') else 0.0)
+        diff = (h_str - a_str) * 0.55 + sp_diff * 0.20 + sos_diff * 0.25 + ha + five_adj
         p_set = _clamp(0.5 + diff * set_scale, 0.18, 0.82)
         p_home, dist = _bo_n_dist(p_set, sets_to_win)
         model_name = 'set_volleyball_fivb'
         line = 3.5
+        sport_factors['volleyball_deep'] = {
+            'home_rally_pts_pct': h_pp,
+            'away_rally_pts_pct': a_pp,
+            'home_five_set_recent': bool((h_sos or {}).get('five_set_recent')),
+            'away_five_set_recent': bool((a_sos or {}).get('five_set_recent')),
+            'home_perf_elo': (h_sos or {}).get('perf_elo'),
+            'away_perf_elo': (a_sos or {}).get('perf_elo'),
+        }
 
     else:
         sets_to_win = 3 if sport == 'table_tennis' else 2
@@ -828,7 +1259,9 @@ def _set_markov_model(
         a_str = (1.0 - sr_w) * a_ov.get('weighted_win_rate', 0.5) + sr_w * (a_sr if a_sr is not None else a_ov.get('weighted_win_rate', 0.5))
         ha = float(cfg.get('home_adv', 0.0))
         set_scale = float(cfg.get('set_scale', 0.60))
-        diff = (h_str - a_str) + (h_ov.get('momentum', 0.0) - a_ov.get('momentum', 0.0)) * 0.05 + ha
+        sd_pen = (0.025 if ((a_ov.get('days_since_last') or 9.0) < 0.25 and (a_ov.get('matches_7d') or 0) >= 6) else 0.0) - \
+                 (0.025 if ((h_ov.get('days_since_last') or 9.0) < 0.25 and (h_ov.get('matches_7d') or 0) >= 6) else 0.0)
+        diff = (h_str - a_str) * (0.65 if has_sos else 1.0) + (sos_diff * 0.35 if has_sos else 0.0) + (h_ov.get('momentum', 0.0) - a_ov.get('momentum', 0.0)) * 0.05 + ha + sd_pen
         p_set = _clamp(0.5 + diff * set_scale, 0.18, 0.82)
         p_home, dist = _bo_n_dist(p_set, sets_to_win)
         model_name = 'set_generic_markov'
@@ -849,6 +1282,7 @@ def _set_markov_model(
         'over_under_prob': round(max(p_over, 1.0 - p_over) * 100.0, 1),
         'btts': None,
         'btts_prob': None,
+        'sport_factors': sport_factors,
     }
 
 
@@ -859,6 +1293,8 @@ def _pythagorean_baseball_model(
     h_se: Optional[Dict[str, Any]] = None,
     a_se: Optional[Dict[str, Any]] = None,
     core_cfg: Optional[Dict[str, Any]] = None,
+    h_sos: Optional[Dict[str, Any]] = None,
+    a_sos: Optional[Dict[str, Any]] = None,
 ) -> Dict[str, Any]:
     cfg = core_cfg or {}
     exp = float(cfg.get('pyth_exp', 1.83))
@@ -896,10 +1332,14 @@ def _pythagorean_baseball_model(
 
     sh = (h_rs ** exp) / max(1e-6, (h_rs ** exp) + (h_ra ** exp))
     sa = (a_rs ** exp) / max(1e-6, (a_rs ** exp) + (a_ra ** exp))
-    # Log5 head-to-head formula + MLB home-field edge
+    # Log5 head-to-head formula + MLB home-field edge + SOS + bullpen fatigue
     denom = sh * (1.0 - sa) + sa * (1.0 - sh)
     p_home = (sh * (1.0 - sa)) / denom if denom > 0 else 0.5
-    p_home = _clamp(p_home + ha, 0.15, 0.85)
+    sos_adj = 0.0
+    if h_sos and a_sos and (h_sos.get('n') or 0) >= 2 and (a_sos.get('n') or 0) >= 2:
+        sos_adj = _clamp(((float(h_sos['perf_elo']) - float(a_sos['perf_elo'])) / 400.0) * 0.12, -0.08, 0.08)
+    bp_adj = (0.02 if (a_ov.get('matches_7d') or 0) >= 6 else 0.0) - (0.02 if (h_ov.get('matches_7d') or 0) >= 6 else 0.0)
+    p_home = _clamp(p_home + ha + sos_adj + bp_adj, 0.15, 0.85)
     p_home, _, p_away = _norm_probs(p_home, 0.0, 1.0 - p_home, two_way=True)
 
     mu_h = ((h_rs + a_ra) / 2.0) + 0.15
@@ -917,6 +1357,134 @@ def _pythagorean_baseball_model(
         'over_under_prob': round(max(p_over, 1.0 - p_over) * 100.0, 1),
         'btts': None,
         'btts_prob': None,
+        'sport_factors': {'baseball_deep': {'sos_prob_adj': round(sos_adj, 3), 'bullpen_adj': round(bp_adj, 3)}},
+    }
+
+
+def _combat_sports_model(
+    sport: str,
+    h_ov: Dict[str, Any], a_ov: Dict[str, Any],
+    h_raw: List[Dict[str, Any]], a_raw: List[Dict[str, Any]],
+    h_sos: Optional[Dict[str, Any]], a_sos: Optional[Dict[str, Any]],
+    h2h_prob_home: Optional[float],
+    league: str = '',
+    ref_ts: Optional[int] = None,
+) -> Dict[str, Any]:
+    """Dedicated MMA & Boxing model: tier/SOS, finish rates, chin fragility & layoff."""
+    is_boxing = (sport == 'boxing')
+    is_title = any(k in (league or '').lower() for k in ('title', 'championship', 'belt', 'main event'))
+
+    def _fighter_profile(rows: List[Dict[str, Any]], ov: Dict[str, Any], sos: Optional[Dict[str, Any]]) -> Dict[str, Any]:
+        used = [m for m in (rows or [])[:10] if isinstance(m, dict) and m.get('result') in ('W', 'D', 'L')]
+        n = len(used)
+        wins = [m for m in used if m.get('result') == 'W']
+        ko_w = sum(1 for m in wins if m.get('finish_method') == 'ko_tko')
+        sub_w = sum(1 for m in wins if m.get('finish_method') == 'submission')
+        dec_w = sum(1 for m in wins if m.get('finish_method') == 'decision')
+        fin_w = ko_w + sub_w
+        fin_rate = (fin_w / len(wins)) if wins else 0.0
+        ko_rate = (ko_w / len(wins)) if wins else 0.0
+        sub_rate = (sub_w / len(wins)) if wins else 0.0
+        dec_rate = (dec_w / len(wins)) if wins else 0.0
+
+        # Chin / KO-loss fragility in last 2 bouts
+        chin_pen = 0.0
+        last2 = used[:2]
+        for idx, m in enumerate(last2):
+            if m.get('result') == 'L' and m.get('finish_method') == 'ko_tko':
+                delta_d = None
+                if ref_ts and m.get('timestamp'):
+                    try:
+                        delta_d = (float(ref_ts) - float(m['timestamp'])) / 86400.0
+                    except (TypeError, ValueError):
+                        delta_d = None
+                if idx == 0 and delta_d is not None and delta_d < 120.0:
+                    chin_pen = max(chin_pen, 0.07)
+                else:
+                    chin_pen = max(chin_pen, 0.04)
+
+        # Ring rust / short turnaround
+        layoff_days = ov.get('days_since_last')
+        layoff_pen = 0.0
+        if layoff_days is not None:
+            if layoff_days > 540:
+                layoff_pen = 0.06
+            elif layoff_days > 365:
+                layoff_pen = 0.035
+            elif layoff_days < 45:
+                layoff_pen = 0.03
+
+        # Distance cardio (relevant for title / 5-rd MMA / 12-rd Boxing)
+        dist_exp = sum(1 for m in used if m.get('finish_method') == 'decision' or (m.get('finish_round') or 0) >= 3)
+        cardio_score = (dist_exp / n) if n > 0 else 0.0
+
+        perf_elo = float((sos or {}).get('perf_elo') or 1500.0)
+        return {
+            'n': n,
+            'win_rate': ov.get('weighted_win_rate', 0.5),
+            'perf_elo': perf_elo,
+            'ko_rate': round(ko_rate, 3),
+            'sub_rate': round(sub_rate, 3),
+            'dec_rate': round(dec_rate, 3),
+            'finish_rate': round(fin_rate, 3),
+            'chin_pen': round(chin_pen, 3),
+            'layoff_days': layoff_days,
+            'layoff_pen': round(layoff_pen, 3),
+            'cardio_score': round(cardio_score, 3),
+        }
+
+    hp = _fighter_profile(h_raw, h_ov, h_sos)
+    ap = _fighter_profile(a_raw, a_ov, a_sos)
+
+    sos_diff = (hp['perf_elo'] - ap['perf_elo']) / 400.0
+    wr_diff = hp['win_rate'] - ap['win_rate']
+    fin_diff = hp['finish_rate'] - ap['finish_rate']
+    cardio_diff = (hp['cardio_score'] - ap['cardio_score']) if is_title else 0.0
+
+    # Combine promotion-tier/SOS Elo + win rate + finish edge + cardio - chin fragility - layoff
+    edge = 0.45 * sos_diff + 0.25 * wr_diff + 0.08 * fin_diff + 0.06 * cardio_diff
+    edge += (ap['chin_pen'] - hp['chin_pen']) + (ap['layoff_pen'] - hp['layoff_pen'])
+    if h2h_prob_home is not None:
+        edge += 0.10 * (h2h_prob_home - 0.5)
+
+    p_home = _clamp(0.5 + edge * 0.65, 0.15, 0.85)
+    p_home, _, p_away = _norm_probs(p_home, 0.0, 1.0 - p_home, two_way=True)
+
+    # Expected method & rounds Over/Under
+    fav_p = hp if p_home >= 0.5 else ap
+    avg_fin = (hp['finish_rate'] + ap['finish_rate']) / 2.0
+    avg_chin = max(hp['chin_pen'], ap['chin_pen'])
+    p_finish = _clamp(0.45 * avg_fin + 0.25 * (1.0 if avg_chin > 0 else 0.0) + (0.15 if not is_boxing else 0.05), 0.20, 0.85)
+    if p_finish >= 0.55:
+        if (not is_boxing) and fav_p['sub_rate'] > fav_p['ko_rate'] and fav_p['sub_rate'] >= 0.25:
+            exp_method = 'Submission'
+        else:
+            exp_method = 'KO/TKO'
+    else:
+        exp_method = 'Decision'
+
+    line = 8.5 if is_boxing else 2.5
+    p_over = _clamp(1.0 - p_finish * (0.72 if is_boxing else 0.78), 0.20, 0.80)
+    ou_label = f'Over {line} Rds' if p_over >= 0.5 else f'Under {line} Rds'
+
+    return {
+        'model': 'combat_mma_boxing',
+        'probs': (p_home, 0.0, p_away),
+        'exact_score': exp_method,
+        'avg_goals': line,
+        'over_under': ou_label,
+        'over_under_prob': round(max(p_over, 1.0 - p_over) * 100.0, 1),
+        'btts': None,
+        'btts_prob': None,
+        'sport_factors': {
+            'combat_deep': {
+                'home': hp,
+                'away': ap,
+                'expected_method': exp_method,
+                'finish_prob_pct': round(p_finish * 100.0, 1),
+                'title_or_long': is_title,
+            }
+        },
     }
 
 
@@ -1038,35 +1606,54 @@ def predict_match(
             h2h_eff = max(h2h_eff, dtot * 0.7)
     h2h_prob_home = h2h_probs[0] if h2h_probs else None
 
+    # Opponent-Strength (SOS) profiles (solves "6:0 vs weak opponent" vs "6:7 vs GOAT")
+    cur_surface = match.get('surface')
+    h_sos = _opponent_adjusted_profile(h_raw_ov, sport, elo_lookup, max_n=12, target_surface=cur_surface, ref_ts=ref_ts)
+    a_sos = _opponent_adjusted_profile(a_raw_ov, sport, elo_lookup, max_n=12, target_surface=cur_surface, ref_ts=ref_ts)
+    h_surf_sos = _opponent_adjusted_profile(h_raw_sf, sport, elo_lookup, max_n=12, target_surface=cur_surface, ref_ts=ref_ts) if (sport == 'tennis' and h_raw_sf) else None
+    a_surf_sos = _opponent_adjusted_profile(a_raw_sf, sport, elo_lookup, max_n=12, target_surface=cur_surface, ref_ts=ref_ts) if (sport == 'tennis' and a_raw_sf) else None
+
     # 1. Core sport-specific statistical model
     if sport in _POISSON_PARAMS:
         stat = _poisson_dixon_coles_model(
             sport, h_ov, a_ov, h_vn, a_vn,
             home_standing, away_standing, h2h_rows, home_team, away_team,
             h_se=h_se, a_se=a_se, core_cfg=core_cfg,
+            h_sos=h_sos, a_sos=a_sos, h_raw=h_raw_ov, a_raw=a_raw_ov,
         )
     elif sport in _GAUSSIAN_PARAMS:
         stat = _gaussian_margin_model(
             sport, h_ov, a_ov, h_vn, a_vn, home_standing, away_standing,
             h_se=h_se, a_se=a_se, core_cfg=core_cfg,
+            h_sos=h_sos, a_sos=a_sos,
         )
     elif sport in _SET_SPORTS:
         stat = _set_markov_model(
             sport, h_ov, a_ov, h_vn, a_vn,
             h_raw_ov, a_raw_ov, h_raw_sf, a_raw_sf,
             home_standing, away_standing, h2h_prob_home, league=league,
-            core_cfg=core_cfg,
+            core_cfg=core_cfg, h_sos=h_sos, a_sos=a_sos,
+            h_surf_sos=h_surf_sos, a_surf_sos=a_surf_sos,
+        )
+    elif sport in ('mma', 'boxing'):
+        stat = _combat_sports_model(
+            sport, h_ov, a_ov, h_raw_ov, a_raw_ov,
+            h_sos, a_sos, h2h_prob_home, league=league, ref_ts=ref_ts,
         )
     elif sport == 'baseball':
         stat = _pythagorean_baseball_model(
             h_ov, a_ov, h_vn, a_vn, home_standing, away_standing,
             h_se=h_se, a_se=a_se, core_cfg=core_cfg,
+            h_sos=h_sos, a_sos=a_sos,
         )
     else:
         stat = _winrate_form_model(h_ov, a_ov, h2h_prob_home)
 
     signals: Dict[str, Tuple[float, float, float]] = {'stat_model': stat['probs']}
     base_draw = stat['probs'][1] if not two_way else 0.0
+    sos_probs = _sos_elo_probs(h_sos, a_sos, two_way=two_way, base_draw=base_draw)
+    if sos_probs is not None:
+        signals['sos'] = sos_probs
 
     # 2. Sharp market signal + steam line movement
     odds_d = odds or {}
@@ -1189,6 +1776,12 @@ def predict_match(
     # Cap crowd Fan Vote influence so noisy sentiment cannot overpower statistical/market signals
     if 'sofascore' in w_map and w_map['sofascore'] > MAX_SOFASCORE_WEIGHT:
         w_map['sofascore'] = MAX_SOFASCORE_WEIGHT
+    # Older learned weight sets (e.g. tennis) omitted stat_model; restore a modest floor
+    # so the upgraded sport-specific model & SOS always participate in production.
+    if 'stat_model' not in w_map:
+        w_map['stat_model'] = 0.22 if sport in ('tennis', 'mma', 'boxing') else 0.15
+    if 'sos' not in w_map:
+        w_map['sos'] = 0.16 if sport in ('tennis', 'mma', 'boxing') else 0.05
 
     eh = ed = ea = w_tot = 0.0
     for sig_name, probs in signals.items():
@@ -1292,6 +1885,8 @@ def predict_match(
             'sub_models': sub_models,
             'steam_pct': steam_pct,
             'elo': elo_meta,
+            'sos': {'home': h_sos, 'away': a_sos},
+            'sport_factors': stat.get('sport_factors') or {},
             'h2h_effective_n': round(h2h_eff, 2),
             'h2h_full': h2h_full,
             'home_10': h_ov,

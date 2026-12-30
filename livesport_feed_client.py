@@ -58,13 +58,13 @@ LIVESPORT_SPORTS: Dict[str, Dict[str, Any]] = {
     'cricket':           {'sid': 13, 'two_way': True,  'model': 'winrate',        'sofascore': 'cricket',           'pinnacle': None, 'group': 'extended_team'},
     'darts':             {'sid': 14, 'two_way': True,  'model': 'set_generic',    'sofascore': 'darts',             'pinnacle': None, 'group': 'extended_individual'},
     'snooker':           {'sid': 15, 'two_way': True,  'model': 'set_generic',    'sofascore': 'snooker',           'pinnacle': None, 'group': 'extended_individual'},
-    'boxing':            {'sid': 16, 'two_way': True,  'model': 'winrate',        'sofascore': 'boxing',            'pinnacle': None, 'group': 'extended_individual'},
+    'boxing':            {'sid': 16, 'two_way': True,  'model': 'combat',         'sofascore': 'boxing',            'pinnacle': 6,    'group': 'extended_individual'},
     'beach_volleyball':  {'sid': 17, 'two_way': True,  'model': 'set_generic',    'sofascore': 'beach-volleyball',  'pinnacle': None, 'group': 'extended_individual'},
     'rugby_league':      {'sid': 19, 'two_way': False, 'model': 'gaussian',       'sofascore': 'rugby',             'pinnacle': None, 'group': 'extended_team'},
     'badminton':         {'sid': 21, 'two_way': True,  'model': 'set_generic',    'sofascore': 'badminton',         'pinnacle': None, 'group': 'extended_individual'},
     'water_polo':        {'sid': 22, 'two_way': False, 'model': 'gaussian',       'sofascore': 'water-polo',        'pinnacle': None, 'group': 'extended_team'},
     'field_hockey':      {'sid': 24, 'two_way': False, 'model': 'poisson',        'sofascore': 'field-hockey',      'pinnacle': None, 'group': 'extended_team'},
-    'mma':               {'sid': 28, 'two_way': True,  'model': 'winrate',        'sofascore': 'mma',               'pinnacle': None, 'group': 'extended_individual'},
+    'mma':               {'sid': 28, 'two_way': True,  'model': 'combat',         'sofascore': 'mma',               'pinnacle': 22,   'group': 'extended_individual'},
     'esports':           {'sid': 36, 'two_way': True,  'model': 'set_generic',    'sofascore': 'esports',           'pinnacle': None, 'group': 'extended_individual'},
 }
 
@@ -442,6 +442,59 @@ def _empty_h2h_bundle() -> Dict[str, Any]:
     }
 
 
+def _parse_combat_finish(kl: str, kr: str = '') -> Tuple[Optional[str], Optional[int]]:
+    """Parse MMA/Boxing finish method and round from Livesport KL/KR tags."""
+    raw = f'{kl or ""} | {kr or ""}'.strip()
+    low = raw.lower()
+    if not low or low == '|':
+        return None, None
+    round_num: Optional[int] = None
+    m_rd = re.search(r'round\s*(\d+)', low)
+    if m_rd:
+        try:
+            round_num = int(m_rd.group(1))
+        except ValueError:
+            round_num = None
+    method: Optional[str] = None
+    if any(k in low for k in ('no contest', 'disqual', ' dq', 'dq ')):
+        method = 'dq_nc'
+    elif any(k in low for k in ('technical ko', 'tko', ' ko', 'ko ', 'knockout', 'ko/tko', 'corner stoppage', 'doctor stoppage')):
+        method = 'ko_tko'
+    elif any(k in low for k in ('submission', 'sub -', 'sub ')):
+        method = 'submission'
+    elif any(k in low for k in ('points', 'decision', 'unanimous', 'split', 'majority', 'draw')):
+        method = 'decision'
+    return method, round_num
+
+
+def parse_period_summary_feed(text: str) -> Dict[str, Any]:
+    """Parse df_su_1_{event_id} set/period game scores and match duration."""
+    empty: Dict[str, Any] = {'sets': [], 'duration_min': None}
+    if not text:
+        return empty
+    sets: List[Tuple[int, int]] = []
+    duration_min: Optional[int] = None
+    # Collect key/values across all ~ blocks
+    merged: Dict[str, str] = {}
+    for tok in text.split('~'):
+        if not tok:
+            continue
+        for k, v in _kv_dict(tok).items():
+            merged.setdefault(k, v)
+    for hk, ak in (('BA', 'BB'), ('BC', 'BD'), ('BE', 'BF'), ('BG', 'BH'), ('BI', 'BJ')):
+        hp, ap = _safe_int(merged.get(hk)), _safe_int(merged.get(ak))
+        if hp is not None and ap is not None:
+            sets.append((hp, ap))
+    rb = str(merged.get('RB') or '').strip()
+    if rb:
+        m_hm = re.match(r'^(\d+):(\d+)$', rb)
+        if m_hm:
+            duration_min = int(m_hm.group(1)) * 60 + int(m_hm.group(2))
+        else:
+            duration_min = _safe_int(rb)
+    return {'sets': sets, 'duration_min': duration_min}
+
+
 def _parse_team_row(
     d: Dict[str, str],
     tracked_team: str,
@@ -510,7 +563,28 @@ def _parse_team_row(
     comp_type = classify_competition(comp_name, country=country, comp_code=comp_code, sport=sport_l)
     opponent = row_away if at_home else row_home
 
-    return {
+    # Per-match surface (already present in KD/KE tags at zero extra HTTP cost)
+    match_surface = None
+    if sport_l == 'tennis':
+        match_surface = _parse_surface(f"{d.get('KD', '')} {d.get('KE', '')}")
+
+    # Regulation 60-min score for hockey (already present in KX/KY tags at zero extra HTTP cost)
+    reg_gf: Optional[int] = None
+    reg_ga: Optional[int] = None
+    kx, ky = _safe_int(d.get('KX')), _safe_int(d.get('KY'))
+    if kx is not None and ky is not None:
+        reg_gf, reg_ga = (kx, ky) if at_home else (ky, kx)
+    elif sport_l == 'hockey' and not is_ot and gf is not None and ga is not None:
+        reg_gf, reg_ga = gf, ga
+
+    finish_method: Optional[str] = None
+    finish_round: Optional[int] = None
+    raw_result_desc = ''
+    if sport_l in ('mma', 'boxing'):
+        raw_result_desc = str(d.get('KL') or '').strip()
+        finish_method, finish_round = _parse_combat_finish(raw_result_desc, str(d.get('KR') or ''))
+
+    row_out: Dict[str, Any] = {
         'event_id': (d.get('KP') or '').strip() or None,
         'date': date_ddmmyyyy,
         'date_iso': date_iso,
@@ -525,12 +599,20 @@ def _parse_team_row(
         'score': score_str,
         'gf': gf,
         'ga': ga,
+        'reg_gf': reg_gf,
+        'reg_ga': reg_ga,
+        'match_surface': match_surface,
         'competition': comp_name,
         'event': comp_name,
         'country': country,
         'comp_code': comp_code,
         'comp_type': comp_type,
     }
+    if sport_l in ('mma', 'boxing'):
+        row_out['finish_method'] = finish_method
+        row_out['finish_round'] = finish_round
+        row_out['raw_result_desc'] = raw_result_desc
+    return row_out
 
 
 def _parse_h2h_row(d: Dict[str, str], sport_l: str) -> Optional[Dict[str, Any]]:
@@ -617,8 +699,8 @@ def parse_h2h_feed(
         if not (is_h2h or is_last):
             return None
 
-        # Overall (or All surfaces for tennis)
-        if ka_l in ('overall', 'all surfaces', 'all'):
+        # Overall (or All surfaces for tennis; empty KA for MMA/Boxing)
+        if ka_l in ('', 'overall', 'all surfaces', 'all'):
             if is_h2h:
                 return 'h2h_overall'
             idx = last_matches_idx_by_ka.get(ka_l, 0)
@@ -1371,7 +1453,8 @@ class LivesportFeedClient:
         self._lock = threading.Lock()
         self._last_req_ts = 0.0
         self._standings_cache: Dict[str, Dict[str, Dict[str, Any]]] = {}
-        self.stats: Dict[str, int] = {'requests': 0, 'errors': 0, 'retries': 0, 'standings_hits': 0}
+        self._period_cache: Dict[str, Dict[str, Any]] = {}
+        self.stats: Dict[str, int] = {'requests': 0, 'errors': 0, 'retries': 0, 'standings_hits': 0, 'period_hits': 0}
 
     def _session(self) -> requests.Session:
         sess = getattr(self._local, 'session', None)
@@ -1516,6 +1599,78 @@ class LivesportFeedClient:
         return parse_h2h_feed(raw, home_team, away_team, sport,
                               current_surface=current_surface, limit=limit)
 
+    def fetch_period_summary(self, event_id: str) -> Dict[str, Any]:
+        """Fetch and cache df_su_1_{event_id} set/period game scores & duration."""
+        eid = (event_id or '').strip()
+        if not eid:
+            return {'sets': [], 'duration_min': None}
+        with self._lock:
+            cached = self._period_cache.get(eid)
+            if cached is not None:
+                self.stats['period_hits'] += 1
+                return cached
+        raw = self._fetch_text(f'df_su_1_{eid}')
+        parsed = parse_period_summary_feed(raw)
+        with self._lock:
+            self._period_cache[eid] = parsed
+            if len(self._period_cache) > 6000:
+                oldest = next(iter(self._period_cache))
+                self._period_cache.pop(oldest, None)
+        return parsed
+
+    def enrich_bundle_period_scores(
+        self,
+        bundle: Dict[str, Any],
+        sport: str,
+        max_per_side: int = 8,
+    ) -> Dict[str, Any]:
+        """Attach oriented per-set games/rally-points and duration to recent Tennis/Volleyball rows."""
+        sport_l = (sport or '').lower()
+        if sport_l not in ('tennis', 'volleyball') or not isinstance(bundle, dict):
+            return bundle
+
+        target_ids: List[str] = []
+        seen_ids: set = set()
+        lists_to_scan = ('home_overall', 'away_overall', 'home_surface', 'away_surface')
+        for slot in lists_to_scan:
+            cap = max_per_side if slot.endswith('_overall') else min(5, max_per_side)
+            for row in (bundle.get(slot) or [])[:cap]:
+                eid = str(row.get('event_id') or '').strip() if isinstance(row, dict) else ''
+                if eid and eid not in seen_ids:
+                    seen_ids.add(eid)
+                    target_ids.append(eid)
+
+        if not target_ids:
+            return bundle
+
+        summaries: Dict[str, Dict[str, Any]] = {}
+        for eid in target_ids:
+            summaries[eid] = self.fetch_period_summary(eid)
+
+        for slot in ('home_overall', 'away_overall', 'home_surface', 'away_surface', 'home_venue', 'away_venue'):
+            for row in (bundle.get(slot) or []):
+                if not isinstance(row, dict):
+                    continue
+                eid = str(row.get('event_id') or '').strip()
+                summ = summaries.get(eid)
+                if not summ or not summ.get('sets'):
+                    continue
+                at_home = bool(row.get('at_home', True))
+                oriented = [(h, a) if at_home else (a, h) for h, a in summ['sets']]
+                row['sets_detail'] = oriented
+                row['games_for'] = sum(x[0] for x in oriented)
+                row['games_against'] = sum(x[1] for x in oriented)
+                row['duration_min'] = summ.get('duration_min')
+                if sport_l == 'tennis':
+                    row['tiebreaks_won'] = sum(1 for own, opp in oriented if own == 7 and opp == 6)
+                    row['tiebreaks_lost'] = sum(1 for own, opp in oriented if own == 6 and opp == 7)
+                    row['dominant_sets'] = sum(1 for own, opp in oriented if own >= 6 and opp <= 2)
+                    row['blown_sets'] = sum(1 for own, opp in oriented if opp >= 6 and own <= 2)
+                elif sport_l == 'volleyball':
+                    row['five_setter'] = len(oriented) >= 5
+                    row['dominant_sets'] = sum(1 for own, opp in oriented if own >= 25 and (own - opp) >= 7)
+        return bundle
+
     def fetch_standings(
         self,
         event_id: str,
@@ -1617,6 +1772,7 @@ __all__ = [
     'parse_live_events_feed',
     'parse_live_lineups_feed',
     'parse_live_stats_feed',
+    'parse_period_summary_feed',
     'parse_play_by_play_feed',
     'parse_standings_feed',
     'resolve_sport_list',

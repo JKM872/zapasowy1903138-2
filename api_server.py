@@ -2647,7 +2647,7 @@ def stripe_webhook():
 
 import threading as _live_threading
 
-_LIVE_ALL_SPORTS = ('football', 'basketball', 'hockey', 'volleyball', 'handball', 'tennis', 'baseball', 'table_tennis')
+_LIVE_ALL_SPORTS = ('football', 'basketball', 'hockey', 'volleyball', 'handball', 'tennis', 'baseball', 'table_tennis', 'mma', 'boxing')
 _LIVE_SCORES_TTL = 20
 _LIVE_MATCH_DETAIL_TTL = 18
 _LIVE_HOT_TTL = 35

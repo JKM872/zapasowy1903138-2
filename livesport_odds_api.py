@@ -53,6 +53,15 @@ SPORT_BET_TYPES = {
     'tennis': {'betType': 'HOME_AWAY', 'has_draw': False},
     'badminton': {'betType': 'HOME_AWAY', 'has_draw': False},
     'table_tennis': {'betType': 'HOME_AWAY', 'has_draw': False},
+    'baseball': {'betType': 'HOME_AWAY', 'has_draw': False},
+    'american_football': {'betType': 'HOME_AWAY', 'has_draw': False},
+    'cricket': {'betType': 'HOME_AWAY', 'has_draw': False},
+    'darts': {'betType': 'HOME_AWAY', 'has_draw': False},
+    'snooker': {'betType': 'HOME_AWAY', 'has_draw': False},
+    'beach_volleyball': {'betType': 'HOME_AWAY', 'has_draw': False},
+    'esports': {'betType': 'HOME_AWAY', 'has_draw': False},
+    'mma': {'betType': 'HOME_AWAY', 'has_draw': False},
+    'boxing': {'betType': 'HOME_AWAY', 'has_draw': False},
 }
 
 
@@ -252,8 +261,31 @@ class LivesportOddsAPI:
         except Exception as e:
             print(f"   ⚠️ Livesport API parsing error: {e}")
         
+        # Boxing fallback: some books price bouts 3-way (1/X/2) when HOME_AWAY is empty
+        if sport.lower() == 'boxing' and not result['success']:
+            try:
+                fb_params = {
+                    '_hash': 'ope2',
+                    'eventId': event_id,
+                    'bookmakerId': self.bookmaker_id,
+                    'betType': 'HOME_DRAW_AWAY',
+                    'betScope': 'FULL_TIME',
+                }
+                fb_resp = self.session.get(self.api_url, params=fb_params, timeout=10)
+                if fb_resp.status_code == 200:
+                    fb_data = fb_resp.json()
+                    od = ((fb_data.get('data') or {}).get('findPrematchOddsForBookmaker')) or {}
+                    if od.get('home') and od.get('away'):
+                        result['home_odds'] = float(od['home']['value'])
+                        result['away_odds'] = float(od['away']['value'])
+                        if od.get('draw'):
+                            result['draw_odds'] = float(od['draw']['value'])
+                        result['success'] = True
+            except Exception:
+                pass
+
         # 🔧 Zawsze ustaw draw_odds na None dla sportów bez remisu
-        if not has_draw:
+        if not has_draw and not result.get('draw_odds'):
             result['draw_odds'] = None
         
         # Debug logging dla volleyball/tennis gdy brak kursów

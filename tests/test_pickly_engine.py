@@ -703,3 +703,172 @@ def test_score_row_no_three_way_inflation_and_friendly_rejected():
     assert 'towarzyski' in row['skip_reasons']
 
 
+def test_tennis_goat_vs_weak_opponent_and_game_level_scores():
+    # 1. Verify df_su_1_ period summary parsing (games + duration)
+    su = lfc.parse_period_summary_feed('AC÷3¬BA÷6¬BB÷2¬RC÷0:28¬~BC÷7¬BD÷6¬RD÷0:40¬~RB÷1:08¬~PSPH÷6¬A1÷¬~')
+    assert su['sets'] == [(6, 2), (7, 6)]
+    assert su['duration_min'] == 68
+
+    # 2. Fake Elo pool: WeakOpp = 1380, GOAT = 1900
+    from collections import defaultdict
+    import elo_ratings as er
+    elo_model = er.EloModel(sport='tennis', k=24.0, home_advantage=0.0, draw_share=0.0)
+    elo_model.ratings = {'weak opp': 1380.0, 'goat rival': 1900.0}
+    elo_model.played = defaultdict(int, {'weak opp': 10, 'goat rival': 20})
+    lookup = ppe.EloLookup('tennis', model=elo_model)
+
+    ref_ts = int(datetime(2026, 12, 30, 12, 0, tzinfo=timezone.utc).timestamp())
+    # Player A beats Weak Opp 6-0, 6-1 (looks flashy in raw W-L / sets!)
+    a_rows = [
+        {
+            'date': '28.12.2026', 'timestamp': ref_ts - 2 * 86400,
+            'result': 'W', 'ot': False, 'retirement': False, 'at_home': True,
+            'opponent': 'Weak Opp', 'score': '2-0', 'gf': 2, 'ga': 0,
+            'games_for': 12, 'games_against': 1, 'sets_detail': [(6, 0), (6, 1)],
+            'tiebreaks_won': 0, 'tiebreaks_lost': 0, 'dominant_sets': 2, 'blown_sets': 0,
+            'duration_min': 55, 'match_surface': 'hard',
+            'competition': 'M15 Monastir', 'comp_type': 'league',
+        }
+        for _ in range(4)
+    ]
+    # Player B loses closely 6-7, 6-7 to GOAT Rival (0-4 raw W-L, yet ~46% games vs 1900 Elo!)
+    b_rows = [
+        {
+            'date': '28.12.2026', 'timestamp': ref_ts - 2 * 86400,
+            'result': 'L', 'ot': False, 'retirement': False, 'at_home': False,
+            'opponent': 'GOAT Rival', 'score': '0-2', 'gf': 0, 'ga': 2,
+            'games_for': 12, 'games_against': 14, 'sets_detail': [(6, 7), (6, 7)],
+            'tiebreaks_won': 0, 'tiebreaks_lost': 2, 'dominant_sets': 0, 'blown_sets': 0,
+            'duration_min': 95, 'match_surface': 'hard',
+            'competition': 'Australian Open', 'comp_type': 'league',
+        }
+        for _ in range(4)
+    ]
+
+    match = {'sport': 'tennis', 'home_team': 'Player A', 'away_team': 'Player B',
+             'league': 'ATP 250 Brisbane', 'surface': 'hard', 'kickoff_ts': ref_ts}
+    res = ppe.predict_match(
+        match,
+        {'home_overall': a_rows, 'away_overall': b_rows},
+        elo_lookup=lookup,
+        today_date=date(2026, 12, 30),
+    )
+    pe = res['pickly_engine']
+    assert pe['sos']['away']['perf_elo'] > pe['sos']['home']['perf_elo']
+    assert pe['sport_factors']['tennis_deep']['home_games_pct'] == pytest.approx(12 / 13, abs=0.01)
+    assert pe['sport_factors']['tennis_deep']['away_games_pct'] == pytest.approx(12 / 26, abs=0.01)
+    assert pe['sport_factors']['tennis_deep']['expected_games'] > 0
+    assert res['away_prob'] >= 40
+
+
+def test_hockey_regulation_score_kx_ky_and_ot_luck():
+    ts1 = int(datetime(2026, 12, 28, 18, 0, tzinfo=timezone.utc).timestamp())
+    raw = (
+        'SA÷4¬~KA÷Overall¬~KB÷Last matches: HomeHC¬~'
+        f'KC÷{ts1}¬KF÷NHL¬KH÷USA¬KI÷NHL¬KJ÷HomeHC¬KK÷OppA¬KL÷4:3¬KU÷4¬KT÷3¬KX÷3¬KY÷3¬WIS÷wo¬KS÷home¬~'
+        f'KC÷{ts1 - 2 * 86400}¬KF÷NHL¬KH÷USA¬KI÷NHL¬KJ÷*HomeHC¬KK÷OppB¬KL÷5:2¬KU÷5¬KT÷2¬WIS÷w¬KS÷home¬~'
+        f'KC÷{ts1 - 4 * 86400}¬KF÷NHL¬KH÷USA¬KI÷NHL¬KJ÷HomeHC¬KK÷OppC¬KL÷2:1¬KU÷2¬KT÷1¬KX÷1¬KY÷1¬WIS÷wo¬KS÷home¬~'
+        'KB÷Last matches: AwayHC¬~'
+        f'KC÷{ts1}¬KF÷NHL¬KH÷USA¬KI÷NHL¬KJ÷AwayHC¬KK÷OppD¬KL÷1:4¬KU÷1¬KT÷4¬WIS÷l¬KS÷home¬~'
+        f'KC÷{ts1 - 2 * 86400}¬KF÷NHL¬KH÷USA¬KI÷NHL¬KJ÷AwayHC¬KK÷OppE¬KL÷2:3¬KU÷2¬KT÷3¬KX÷2¬KY÷2¬WIS÷lo¬KS÷home¬~'
+        f'KC÷{ts1 - 4 * 86400}¬KF÷NHL¬KH÷USA¬KI÷NHL¬KJ÷AwayHC¬KK÷OppF¬KL÷1:3¬KU÷1¬KT÷3¬WIS÷l¬KS÷home¬~'
+    )
+    hb = lfc.parse_h2h_feed(raw, 'HomeHC', 'AwayHC', 'hockey')
+    assert hb['home_overall'][0]['reg_gf'] == 3 and hb['home_overall'][0]['reg_ga'] == 3
+    assert hb['home_overall'][1]['reg_gf'] == 5 and hb['home_overall'][1]['reg_ga'] == 2
+    assert hb['away_overall'][1]['reg_gf'] == 2 and hb['away_overall'][1]['reg_ga'] == 2
+
+    res = ppe.predict_match(
+        {'sport': 'hockey', 'home_team': 'HomeHC', 'away_team': 'AwayHC', 'league': 'NHL', 'kickoff_ts': ts1 + 86400},
+        hb,
+        today_date=date(2026, 12, 29),
+    )
+    hd = res['pickly_engine']['sport_factors']['hockey_deep']
+    assert hd['reg_scores_used'] is True
+    assert hd['b2b_home'] is True
+    assert hd['ot_luck_diff'] > 0
+
+
+def test_basketball_b2b_fatigue_and_volleyball_rally_points():
+    ref_ts = int(datetime(2026, 12, 30, 19, 0, tzinfo=timezone.utc).timestamp())
+    # Basketball: identical teams, except Home is on Back-to-Back (1.0d rest) vs Away (4.0d rest)
+    h_b = _mk_rows(6, 'W', 90, 82, ref_ts=ref_ts)
+    h_b[0]['timestamp'] = ref_ts - int(1.0 * 86400)
+    a_b = _mk_rows(6, 'W', 90, 82, ref_ts=ref_ts)
+    a_b[0]['timestamp'] = ref_ts - int(4.0 * 86400)
+    res_bb = ppe.predict_match(
+        {'sport': 'basketball', 'home_team': 'H', 'away_team': 'A', 'league': 'NBA', 'kickoff_ts': ref_ts},
+        {'home_overall': h_b, 'away_overall': a_b},
+        today_date=date(2026, 12, 30),
+    )
+    bd = res_bb['pickly_engine']['sport_factors']['basketball_deep']
+    assert bd['b2b_home'] is True and bd['b2b_away'] is False
+    assert bd['rest_margin_shift'] < 0
+
+    # Volleyball: rally-point dominance (25-14 vs 25-23) + 5-set fatigue
+    h_v = _mk_rows(5, 'W', 3, 0, ref_ts=ref_ts)
+    for r in h_v:
+        r.update({'games_for': 75, 'games_against': 42, 'sets_detail': [(25, 14), (25, 14), (25, 14)], 'dominant_sets': 3, 'five_setter': False})
+    a_v = _mk_rows(5, 'W', 3, 2, ref_ts=ref_ts)
+    for r in a_v:
+        r.update({'games_for': 108, 'games_against': 106, 'sets_detail': [(25, 23), (22, 25), (25, 23), (21, 25), (15, 10)], 'dominant_sets': 0, 'five_setter': True})
+    a_v[0]['timestamp'] = ref_ts - int(1.5 * 86400)
+    res_vb = ppe.predict_match(
+        {'sport': 'volleyball', 'home_team': 'VH', 'away_team': 'VA', 'league': 'PlusLiga', 'kickoff_ts': ref_ts},
+        {'home_overall': h_v, 'away_overall': a_v},
+        today_date=date(2026, 12, 30),
+    )
+    vd = res_vb['pickly_engine']['sport_factors']['volleyball_deep']
+    assert vd['away_five_set_recent'] is True
+    assert vd['home_rally_pts_pct'] > vd['away_rally_pts_pct']
+    assert res_vb['home_prob'] > 60
+
+
+def test_combat_mma_boxing_empty_ka_finish_method_and_model():
+    ts1 = int(datetime(2026, 11, 20, 21, 0, tzinfo=timezone.utc).timestamp())
+    ts_old = int(datetime(2024, 10, 1, 21, 0, tzinfo=timezone.utc).timestamp())
+    raw_mma = (
+        'SA÷28¬~KA÷¬IS÷¬~KB÷Last matches: Finisher A.¬~'
+        f'KC÷{ts1}¬KF÷UFC¬KH÷World¬KI÷UFC¬KJ÷*Finisher A.¬KK÷Opp1¬KL÷Technical KO - Round 2¬KU÷Technical KO - Round 2¬KT÷Technical KO - Round 2¬WIS÷w¬KS÷home¬~'
+        f'KC÷{ts1 - 90 * 86400}¬KF÷UFC¬KH÷World¬KI÷UFC¬KJ÷*Finisher A.¬KK÷Opp2¬KL÷Submission - Round 1¬WIS÷w¬KS÷home¬~'
+        f'KC÷{ts1 - 180 * 86400}¬KF÷Oktagon¬KH÷Europe¬KI÷OKT¬KJ÷*Finisher A.¬KK÷Opp3¬KL÷KO - Round 1¬WIS÷w¬KS÷home¬~'
+        'KB÷Last matches: Rusty B.¬~'
+        f'KC÷{ts_old}¬KF÷Regional MMA¬KH÷Europe¬KI÷REG¬KJ÷*Opp4¬KK÷Rusty B.¬KL÷Technical KO - Round 1¬WIS÷l¬KS÷away¬~'
+        f'KC÷{ts_old - 150 * 86400}¬KF÷Regional MMA¬KH÷Europe¬KI÷REG¬KJ÷*Rusty B.¬KK÷Opp5¬KL÷Points - Round 3¬WIS÷w¬KS÷home¬~'
+        'KB÷Head-to-head matches¬~'
+    )
+    hb = lfc.parse_h2h_feed(raw_mma, 'Finisher A.', 'Rusty B.', 'mma')
+    assert len(hb['home_overall']) == 3
+    assert len(hb['away_overall']) == 2
+    assert hb['home_overall'][0]['finish_method'] == 'ko_tko'
+    assert hb['home_overall'][0]['finish_round'] == 2
+    assert hb['home_overall'][1]['finish_method'] == 'submission'
+    assert hb['away_overall'][0]['finish_method'] == 'ko_tko' and hb['away_overall'][0]['result'] == 'L'
+
+    res_mma = ppe.predict_match(
+        {'sport': 'mma', 'home_team': 'Finisher A.', 'away_team': 'Rusty B.', 'league': 'UFC', 'kickoff_ts': ts1 + 40 * 86400},
+        hb,
+        today_date=date(2026, 12, 30),
+    )
+    assert res_mma['pickly_engine']['model'] == 'combat_mma_boxing'
+    assert res_mma['home_prob'] > res_mma['away_prob']
+    assert res_mma['exact_score'] in ('KO/TKO', 'Submission', 'Decision')
+    assert '2.5 Rds' in (res_mma['over_under'] or '')
+    cd = res_mma['pickly_engine']['sport_factors']['combat_deep']
+    assert cd['away']['chin_pen'] > 0 and cd['away']['layoff_pen'] > 0
+
+    # Boxing check: 8.5 Rds line + LivesportOddsAPI HOME_AWAY mapping
+    res_box = ppe.predict_match(
+        {'sport': 'boxing', 'home_team': 'Finisher A.', 'away_team': 'Rusty B.', 'league': 'WBC Title', 'kickoff_ts': ts1 + 40 * 86400},
+        hb,
+        today_date=date(2026, 12, 30),
+    )
+    assert '8.5 Rds' in (res_box['over_under'] or '')
+
+    from livesport_odds_api import SPORT_BET_TYPES
+    assert SPORT_BET_TYPES['mma']['betType'] == 'HOME_AWAY'
+    assert SPORT_BET_TYPES['boxing']['betType'] == 'HOME_AWAY'
+    assert SPORT_BET_TYPES['baseball']['betType'] == 'HOME_AWAY'
+    assert SPORT_BET_TYPES['darts']['betType'] == 'HOME_AWAY'
+
+
