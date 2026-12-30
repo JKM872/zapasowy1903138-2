@@ -51,8 +51,8 @@ def test_team_matching_is_strict():
 
 def test_registry_routes_by_sport_and_league_and_skips_disabled():
     assert src.sources_for('basketball', 'NBA') == ['sofascore', 'espn_nba', 'rotowire_nba', 'cbssports_nba']
-    assert src.sources_for('basketball', 'EUR') == ['sofascore', 'rotowire_euroleague', 'sportsgambler_basketball']
-    assert src.sources_for('basketball', 'NCAA') == ['sofascore', 'rotowire_ncaab', 'sportsgambler_basketball']
+    assert src.sources_for('basketball', 'EUR') == ['sofascore', 'rotowire_euroleague']
+    assert src.sources_for('basketball', 'NCAA') == ['sofascore', 'rotowire_ncaab']
     assert src.sources_for('hockey', 'NHL') == ['sofascore', 'espn_nhl', 'rotowire_nhl', 'dailyfaceoff_goalies', 'cbssports_nhl']
     assert src.sources_for('football', 'Premier League', 'England') == ['sofascore', 'rotowire_soccer_epl', 'transfermarkt_gb1', 'sportsgambler_football']
     assert src.sources_for('football', 'Champions League') == ['sofascore', 'rotowire_soccer_ucl', 'sportsgambler_football']
@@ -111,7 +111,7 @@ def test_rotowire_soccer_euroleague_ncaab_sportsgambler_and_cbssports_parsers():
       </tr>
     </div>'''
     cbs = src.parse_cbssports_injuries(cbs_html)
-    assert 'atlanta' in cbs and cbs['atlanta'][0]['name'] == 'Trae Young' and cbs['atlanta'][0]['status'] == 'out'
+    assert 'atlanta hawks' in cbs and cbs['atlanta hawks'][0]['name'] == 'Trae Young' and cbs['atlanta hawks'][0]['status'] == 'out'
 
 
 @pytest.fixture

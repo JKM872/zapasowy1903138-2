@@ -32,7 +32,7 @@ import time
 import unicodedata
 import urllib.robotparser
 from datetime import datetime, timezone
-from typing import Any, Callable, Dict, List, Optional
+from typing import Any, Callable, Dict, List, Optional, Tuple
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REGISTRY_PATH = os.path.join(ROOT, 'config', 'availability_sources.json')
@@ -90,11 +90,217 @@ def source_meta(name: str) -> Dict[str, Any]:
 
 _STOP = {'fc', 'cf', 'afc', 'sc', 'ac', 'fk', 'sk', 'cd', 'ud', 'sv', 'the', 'club', 'de', 'cp', 'bk', 'hc'}
 
+_WOMEN_TOKENS = frozenset({
+    'women', 'woman', 'ladies', 'fem', 'femenino', 'feminine',
+    'frauen', 'donne', 'damer', 'kvinner', 'kobiety', 'wnba', 'wbbl', 'wpl',
+})
+_YOUTH_TOKENS = frozenset({
+    'u17', 'u18', 'u19', 'u20', 'u21', 'u23', 'ii', 'iii',
+    'reserves', 'youth', 'primavera', 'castilla', 'jong',
+})
+_PRO_NICKNAMES = frozenset({
+    'thunder', 'bucks', 'flyers', 'celtics', 'lakers', 'clippers', 'pistons',
+    'pelicans', 'wizards', 'raptors', 'nuggets', 'hawks', 'bulls', 'heat',
+    'knicks', 'nets', 'magic', 'pacers', 'suns', 'spurs', 'grizzlies',
+    'mavericks', 'rockets', 'warriors', 'timberwolves', 'blazers', 'kings',
+    'jazz', 'hornets', 'cavaliers', 'sixers', '76ers',
+    'bruins', 'leafs', 'rangers', 'islanders', 'devils', 'penguins', 'capitals',
+    'hurricanes', 'panthers', 'lightning', 'blackhawks', 'blues', 'wild',
+    'stars', 'avalanche', 'oilers', 'flames', 'canucks', 'kraken', 'ducks',
+    'sharks', 'knights', 'predators', 'jets', 'senators', 'canadiens', 'sabres',
+    'mammoth',
+    'yankees', 'dodgers', 'mets', 'cubs', 'astros', 'braves', 'phillies',
+    'padres', 'orioles', 'guardians', 'twins', 'mariners', 'royals', 'tigers',
+    'brewers', 'diamondbacks', 'rockies', 'marlins', 'nationals', 'pirates',
+    'reds', 'cardinals', 'angels', 'athletics', 'rays',
+})
+_BENIGN_CLUB_EXTRAS = frozenset({
+    'basketball', 'baloncesto', 'basket', 'bc', 'kk', 'kb', 'cb', 'bbc',
+    'as', 'olimpia', 'olympique', 'eintracht', 'borussia', 'sporting',
+    'atletico', 'united', 'city', 'hotspur', 'albion', 'athletic',
+    'mozzart', 'bet', 'mts', 'meridianbet', 'beko', 'ldlc', 'munich',
+    'munchen', 'madrid', 'kaunas', 'tel', 'aviv', 'bologna', 'berlin',
+    'fc', 'cf', 'sc', 'ac', 'fk', 'sk', 'hc', 'hk', 'ok', 'vc',
+})
+_EUROLEAGUE_EXCLUDE_RE = re.compile(
+    r'\b(?:nba|wnba|ncaa|cba|wcba|nbl|kbl|b\.league|pba|g\s+league|lnbp|nbb)\b',
+    re.IGNORECASE,
+)
+
+_CBS_NBA_TEAMS: Dict[str, str] = {
+    'ATL': 'Atlanta Hawks', 'BOS': 'Boston Celtics', 'BKN': 'Brooklyn Nets',
+    'CHA': 'Charlotte Hornets', 'CHI': 'Chicago Bulls', 'CLE': 'Cleveland Cavaliers',
+    'DAL': 'Dallas Mavericks', 'DEN': 'Denver Nuggets', 'DET': 'Detroit Pistons',
+    'GS': 'Golden State Warriors', 'GSW': 'Golden State Warriors',
+    'HOU': 'Houston Rockets', 'IND': 'Indiana Pacers',
+    'LAC': 'Los Angeles Clippers', 'LAL': 'Los Angeles Lakers',
+    'MEM': 'Memphis Grizzlies', 'MIA': 'Miami Heat', 'MIL': 'Milwaukee Bucks',
+    'MIN': 'Minnesota Timberwolves',
+    'NO': 'New Orleans Pelicans', 'NOP': 'New Orleans Pelicans',
+    'NY': 'New York Knicks', 'NYK': 'New York Knicks',
+    'OKC': 'Oklahoma City Thunder', 'ORL': 'Orlando Magic',
+    'PHI': 'Philadelphia 76ers', 'PHO': 'Phoenix Suns', 'PHX': 'Phoenix Suns',
+    'POR': 'Portland Trail Blazers',
+    'SA': 'San Antonio Spurs', 'SAS': 'San Antonio Spurs',
+    'SAC': 'Sacramento Kings', 'TOR': 'Toronto Raptors',
+    'UTA': 'Utah Jazz', 'WAS': 'Washington Wizards',
+}
+_CBS_NHL_TEAMS: Dict[str, str] = {
+    'ANA': 'Anaheim Ducks', 'BOS': 'Boston Bruins', 'BUF': 'Buffalo Sabres',
+    'CGY': 'Calgary Flames', 'CAR': 'Carolina Hurricanes', 'CHI': 'Chicago Blackhawks',
+    'COL': 'Colorado Avalanche', 'CBJ': 'Columbus Blue Jackets', 'DAL': 'Dallas Stars',
+    'DET': 'Detroit Red Wings', 'EDM': 'Edmonton Oilers', 'FLA': 'Florida Panthers',
+    'LA': 'Los Angeles Kings', 'LAK': 'Los Angeles Kings',
+    'MIN': 'Minnesota Wild', 'MTL': 'Montreal Canadiens', 'MON': 'Montreal Canadiens',
+    'NSH': 'Nashville Predators', 'NJ': 'New Jersey Devils', 'NJD': 'New Jersey Devils',
+    'NYI': 'New York Islanders', 'NYR': 'New York Rangers', 'OTT': 'Ottawa Senators',
+    'PHI': 'Philadelphia Flyers', 'PIT': 'Pittsburgh Penguins',
+    'SJ': 'San Jose Sharks', 'SJS': 'San Jose Sharks',
+    'SEA': 'Seattle Kraken', 'STL': 'St Louis Blues',
+    'TB': 'Tampa Bay Lightning', 'TBL': 'Tampa Bay Lightning',
+    'TOR': 'Toronto Maple Leafs', 'UTA': 'Utah Hockey Club',
+    'VAN': 'Vancouver Canucks', 'VGK': 'Vegas Golden Knights', 'LV': 'Vegas Golden Knights',
+    'WSH': 'Washington Capitals', 'WAS': 'Washington Capitals', 'WPG': 'Winnipeg Jets',
+}
+
 
 def norm(name: Any) -> str:
     s = unicodedata.normalize('NFKD', str(name or '')).encode('ascii', 'ignore').decode().lower()
     s = re.sub(r'[^a-z0-9 ]+', ' ', s)
     return ' '.join(t for t in s.split() if t not in _STOP)
+
+
+def _raw_tokens(name: Any) -> List[str]:
+    s = unicodedata.normalize('NFKD', str(name or '')).encode('ascii', 'ignore').decode().lower()
+    return re.findall(r'[a-z0-9]+', s)
+
+
+def _is_women_team(name: Any) -> bool:
+    toks = _raw_tokens(name)
+    if not toks:
+        return False
+    if any(t in _WOMEN_TOKENS for t in toks):
+        return True
+    return len(toks) >= 2 and toks[-1] in ('w', 'k')
+
+
+def _youth_tag(name: Any) -> Optional[str]:
+    toks = _raw_tokens(name)
+    if not toks:
+        return None
+    for t in toks:
+        if t in _YOUTH_TOKENS:
+            return t
+    if len(toks) >= 2 and toks[-1] == 'b' and len(toks[-2]) > 1:
+        return 'b'
+    return None
+
+
+def source_sport_and_scope(source_name: str, meta: Optional[Dict[str, Any]] = None) -> Tuple[Optional[str], Optional[str]]:
+    """Map a registry source name (and optional meta) to (sport, leagueScope)."""
+    sn = str(source_name or '').strip().lower()
+    if sn.startswith('rotowire_soccer_') or sn.startswith('transfermarkt_') or sn == 'sportsgambler_football':
+        return 'football', 'football'
+    if sn in ('rotowire_nba', 'espn_nba', 'cbssports_nba'):
+        return 'basketball', 'nba'
+    if sn == 'espn_wnba':
+        return 'basketball', 'wnba'
+    if sn == 'rotowire_euroleague':
+        return 'basketball', 'euroleague'
+    if sn == 'rotowire_ncaab':
+        return 'basketball', 'ncaab'
+    if sn in ('rotowire_nhl', 'espn_nhl', 'cbssports_nhl', 'dailyfaceoff_goalies'):
+        return 'hockey', 'nhl'
+    if sn in ('rotowire_mlb', 'espn_mlb'):
+        return 'baseball', 'mlb'
+    if sn == 'espn_nfl':
+        return 'american_football', 'nfl'
+    if isinstance(meta, dict):
+        url = str(meta.get('url') or '').lower()
+        path = str(meta.get('path') or '').lower()
+        sp = infer_row_sport({'url': url or path, 'source': sn})
+        sc = infer_row_league_scope({'url': url or path, 'source': sn})
+        return sp, sc
+    return None, None
+
+
+def infer_row_sport(row: Dict[str, Any]) -> Optional[str]:
+    """Infer sport for a lineup/injury row; returns None only for untagged synthetic rows."""
+    if not isinstance(row, dict):
+        return None
+    exp = str(row.get('sport') or '').strip().lower()
+    if exp:
+        return exp
+    url = str(row.get('url') or '').lower()
+    src = str(row.get('source') or '').lower()
+    if '/soccer/' in url or '/injuries/football' in url or 'transfermarkt' in url or src == 'transfermarkt':
+        return 'football'
+    if any(p in url for p in ('/basketball/', '/nba/', '/wnba/', '/euro/', '/cbasketball/')):
+        return 'basketball'
+    if '/hockey/' in url or '/nhl/' in url or 'dailyfaceoff' in url or src == 'dailyfaceoff':
+        return 'hockey'
+    if '/baseball/' in url or '/mlb/' in url:
+        return 'baseball'
+    if '/nfl/' in url:
+        return 'american_football'
+    return None
+
+
+def infer_row_league_scope(row: Dict[str, Any]) -> Optional[str]:
+    """Infer leagueScope for a lineup/injury row; returns None when untagged."""
+    if not isinstance(row, dict):
+        return None
+    exp = str(row.get('leagueScope') or '').strip().lower()
+    if exp:
+        return exp
+    url = str(row.get('url') or '').lower()
+    src = str(row.get('source') or '').lower()
+    if '/wnba' in url:
+        return 'wnba'
+    if '/nba' in url:
+        return 'nba'
+    if '/euro/' in url:
+        return 'euroleague'
+    if '/cbasketball/' in url:
+        return 'ncaab'
+    if '/nhl' in url or 'dailyfaceoff' in url or src == 'dailyfaceoff':
+        return 'nhl'
+    if '/mlb' in url or '/baseball/' in url:
+        return 'mlb'
+    if '/nfl' in url:
+        return 'nfl'
+    if '/soccer/' in url or 'transfermarkt' in url or '/injuries/football' in url or src == 'transfermarkt':
+        return 'football'
+    return None
+
+
+def _league_scope_compatible(
+    row_scope: Optional[str],
+    sport: str,
+    league: str,
+    team_is_women: bool,
+) -> bool:
+    if not row_scope:
+        return True
+    lg = str(league or '').lower()
+    if row_scope == 'wnba':
+        return team_is_women or ('wnba' in lg)
+    if team_is_women and row_scope in ('nba', 'nhl', 'mlb', 'nfl', 'ncaab', 'euroleague', 'football'):
+        return False
+    if lg:
+        if row_scope == 'nba':
+            return 'nba' in lg and 'wnba' not in lg and 'g league' not in lg
+        if row_scope == 'nhl':
+            return 'nhl' in lg
+        if row_scope == 'mlb':
+            return 'mlb' in lg
+        if row_scope == 'nfl':
+            return 'nfl' in lg
+        if row_scope == 'ncaab':
+            return 'ncaa' in lg
+        if row_scope == 'euroleague':
+            return not _EUROLEAGUE_EXCLUDE_RE.search(lg)
+    return True
 
 
 def surname(name: Any) -> str:
@@ -103,16 +309,82 @@ def surname(name: Any) -> str:
 
 
 def match_team(team: str, table: Dict[str, Any]) -> Optional[str]:
-    """Key of ``table`` naming the same team: exact, else one name's tokens all
-    inside the other's ('Thunder' ~ 'Oklahoma City Thunder'). Ambiguous -> None."""
+    """Strict team match: exact first, else guarded token-subset matching.
+
+    Blocks cross-gender ('Jiangsu Phoenix K' vs 'phoenix suns'), cross-youth
+    ('Barcelona B' vs 'barcelona'), ambiguous matches, and bare single-city
+    overmatches ('Newcastle Eagles' vs 'newcastle', 'Lyon-Villeurbanne' vs 'lyon').
+    """
     t = norm(team)
     if not t or not table:
         return None
-    if t in table:
+    t_w = _is_women_team(team)
+    t_y = _youth_tag(team)
+    if t in table and _is_women_team(t) == t_w and _youth_tag(t) == t_y:
         return t
     tt = set(t.split())
-    hits = [k for k in table if k and (set(k.split()) <= tt or tt <= set(k.split()))]
+    hits: List[str] = []
+    for k in table:
+        if not k:
+            continue
+        if _is_women_team(k) != t_w or _youth_tag(k) != t_y:
+            continue
+        kt = set(k.split())
+        if not kt:
+            continue
+        if kt <= tt or tt <= kt:
+            if min(len(kt), len(tt)) == 1:
+                shorter = kt if len(kt) <= len(tt) else tt
+                extra = tt ^ kt
+                if next(iter(shorter)) not in _PRO_NICKNAMES and not (extra <= _BENIGN_CLUB_EXTRAS):
+                    continue
+            hits.append(k)
     return hits[0] if len(hits) == 1 else None
+
+
+def lookup_team_rows(
+    snapshot_or_teams: Any,
+    sport: str,
+    team: str,
+    league: str = '',
+) -> Tuple[Optional[str], List[Dict[str, Any]]]:
+    """Sport- and league-isolated team lookup across snapshots or plain team dicts."""
+    if not isinstance(snapshot_or_teams, dict) or not team:
+        return None, []
+    sp = str(sport or '').strip().lower()
+    if isinstance(snapshot_or_teams.get('bySport'), dict) and sp:
+        base_table = snapshot_or_teams['bySport'].get(sp) or {}
+        if not isinstance(base_table, dict) or not base_table:
+            return None, []
+    elif isinstance(snapshot_or_teams.get('teams'), dict):
+        base_table = snapshot_or_teams['teams']
+    else:
+        base_table = snapshot_or_teams
+
+    team_w = _is_women_team(team)
+    filtered: Dict[str, List[Dict[str, Any]]] = {}
+    for tk, rows in base_table.items():
+        if not isinstance(rows, list):
+            continue
+        kept = []
+        for r in rows:
+            if not isinstance(r, dict):
+                continue
+            r_sp = infer_row_sport(r)
+            if sp and r_sp is not None and r_sp != sp:
+                continue
+            r_scope = infer_row_league_scope(r)
+            if not _league_scope_compatible(r_scope, sp, league, team_w):
+                continue
+            kept.append(r)
+        if kept:
+            filtered[tk] = kept
+    if not filtered:
+        return None, []
+    k = match_team(team, filtered)
+    if not k:
+        return None, []
+    return k, filtered[k]
 
 
 # ── fetching ──────────────────────────────────────────────────────────────────
@@ -380,8 +652,18 @@ def parse_cbssports_injuries(
         return out
     sections = re.split(r'<div class="TableBaseWrapper"', page)[1:]
     for sec in sections:
-        tm = re.search(r'class="TeamName"[^>]*>.*?<a[^>]*>([^<]+)<', sec, re.S)
-        team = norm(_strip(tm.group(1))) if tm else ''
+        tm = re.search(r'class="TeamName"[^>]*>(.*?)</span>', sec, re.S)
+        raw_tm = tm.group(1) if tm else ''
+        code_m = re.search(r'href="[^"]*/(nba|nhl)/teams/([A-Z0-9]+)/', raw_tm, re.I)
+        mapped_name = ''
+        if code_m:
+            lg_code, tm_code = code_m.group(1).lower(), code_m.group(2).upper()
+            mapped_name = (_CBS_NBA_TEAMS if lg_code == 'nba' else _CBS_NHL_TEAMS).get(tm_code, '')
+        if mapped_name:
+            team = norm(mapped_name)
+        else:
+            a_m = re.search(r'<a[^>]*>([^<]+)<', raw_tm, re.S)
+            team = norm(_strip(a_m.group(1))) if a_m else ''
         if not team:
             continue
         rows: List[Dict[str, Any]] = []
@@ -632,11 +914,16 @@ def rows_for_match(sport: str, league: Any, country: Any, home: str, away: str,
                    day: Optional[str] = None) -> Dict[str, Any]:
     """{'home': rows, 'away': rows, 'sources': [names that matched a team]} from
     every enabled non-SofaScore source for this sport/league. Never raises."""
+    sp = str(sport or '').strip().lower()
+    lg = str(league or '')
     res: Dict[str, Any] = {'home': [], 'away': [], 'sources': []}
     for name in sources_for(sport, league, country):
         if name == 'sofascore':
             continue
         meta = source_meta(name)
+        src_sp, src_scope = source_sport_and_scope(name, meta)
+        if sp and src_sp and src_sp != sp:
+            continue
         try:
             table = FETCHERS[meta['fetcher']](meta, day) or {}
         except Exception:
@@ -644,11 +931,21 @@ def rows_for_match(sport: str, league: Any, country: Any, home: str, away: str,
             continue
         hit = False
         for side, team in (('home', home), ('away', away)):
+            if not _league_scope_compatible(src_scope, sp, lg, _is_women_team(team)):
+                continue
             k = match_team(team, table)
             if k:
                 hit = True
                 have = {surname(r['name']) for r in res[side]}
-                res[side].extend(r for r in table[k] if surname(r['name']) not in have)
+                for r in table[k]:
+                    if surname(r['name']) not in have:
+                        item = dict(r)
+                        if src_sp:
+                            item['sport'] = src_sp
+                        if src_scope:
+                            item['leagueScope'] = src_scope
+                        res[side].append(item)
+                        have.add(surname(r['name']))
         if hit:
             res['sources'].append(name)
             _stat(f'{name}_match')

@@ -1167,29 +1167,29 @@ def _load_daily_matches(day: str, results_dir: Path = RESULTS_DIR) -> List[Dict[
     return list(merged.values())
 
 
-def _load_lineups_snapshot(path: Path = LINEUPS_SNAPSHOT_PATH) -> Dict[str, List[Dict[str, Any]]]:
+def _load_lineups_snapshot(path: Path = LINEUPS_SNAPSHOT_PATH) -> Dict[str, Any]:
     if not path.exists():
         return {}
     try:
         raw = json.loads(path.read_text(encoding='utf-8'))
-        return raw.get('teams') or {}
+        return raw if isinstance(raw, dict) else {}
     except Exception:
         return {}
 
 
 def _lineup_context_fast(
     match: Dict[str, Any],
-    lineups_table: Dict[str, List[Dict[str, Any]]],
+    lineups_table: Dict[str, Any],
 ) -> Optional[Dict[str, Any]]:
-    """O(1) lineup/injury lookup from pre-fetched `outputs/lineups_latest.json`."""
+    """O(1) sport/league-isolated lineup lookup from `outputs/lineups_latest.json`."""
     if not lineups_table:
         return None
     try:
         from tools import availability_sources as avs
-        hk = avs.match_team(match['home'], lineups_table)
-        ak = avs.match_team(match['away'], lineups_table)
-        hrows = lineups_table.get(hk, []) if hk else []
-        arows = lineups_table.get(ak, []) if ak else []
+        sp = str(match.get('sport') or '').lower()
+        lg = str(match.get('league') or '')
+        _hk, hrows = avs.lookup_team_rows(lineups_table, sp, match['home'], league=lg)
+        _ak, arows = avs.lookup_team_rows(lineups_table, sp, match['away'], league=lg)
         if not hrows and not arows:
             return None
         home_out = [r['name'] for r in hrows if r.get('status') == 'out']

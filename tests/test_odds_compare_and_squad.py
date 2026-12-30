@@ -180,3 +180,82 @@ def test_email_renders_checkpoints_cause_fair_and_squad_analysis(tmp_path, monke
     assert 'Profesjonalna analiza składów' in sq_html
     assert 'Star Striker' in sq_html
     assert 'Przewaga kadrowa za typem' in sq_html
+
+
+def test_squad_analysis_strict_sport_league_gender_and_no_basketball_goalie():
+    snap = {
+        'bySport': {
+            'football': {
+                'real madrid': [
+                    {'name': 'Thibaut Courtois', 'status': 'plays', 'reason': 'confirmed line-up', 'position': 'GK', 'sport': 'football', 'leagueScope': 'football'},
+                ],
+                'newcastle': [
+                    {'name': 'Joelinton', 'status': 'out', 'reason': 'knee', 'sport': 'football', 'leagueScope': 'football'},
+                ],
+                'lyon': [
+                    {'name': 'Dominik Greif', 'status': 'plays', 'reason': 'expected line-up', 'position': 'GK', 'sport': 'football', 'leagueScope': 'football'},
+                ],
+            },
+            'basketball': {
+                'real madrid': [
+                    {'name': 'Alberto Abalde', 'status': 'out', 'reason': 'Foot', 'position': 'G', 'sport': 'basketball', 'leagueScope': 'euroleague'},
+                ],
+                'phoenix suns': [
+                    {'name': 'Dillon Brooks', 'status': 'out', 'reason': 'Knee', 'position': 'SF', 'sport': 'basketball', 'leagueScope': 'nba'},
+                ],
+            },
+            'hockey': {
+                'los angeles kings': [
+                    {'name': 'Darcy Kuemper', 'status': 'out', 'reason': 'IR', 'position': 'G', 'sport': 'hockey', 'leagueScope': 'nhl'},
+                ],
+            },
+        },
+        'teams': {},
+    }
+
+    # EuroLeague Basketball Real Madrid gets Alberto Abalde (NO Courtois, NO goalie badge!)
+    b_rm = sa.analyze_squads(
+        {'league': 'EuroLeague'}, '2026-12-30', 'basketball', 'Real Madrid', 'Fenerbahce',
+        lineups_teams=snap, avail_store={},
+    )
+    assert b_rm['hasData'] is True
+    assert b_rm['home']['goalie'] is None
+    assert [p['name'] for p in b_rm['home']['keyOut']] == ['Alberto Abalde']
+    assert 'courtois' not in json.dumps(b_rm).lower()
+
+    # Football Real Madrid gets Thibaut Courtois (NO Abalde!)
+    f_rm = sa.analyze_squads(
+        {'league': 'LaLiga'}, '2026-12-30', 'football', 'Real Madrid', 'Sevilla',
+        lineups_teams=snap, avail_store={},
+    )
+    assert f_rm['hasData'] is True
+    assert f_rm['home']['goalie']['name'] == 'Thibaut Courtois'
+    assert 'abalde' not in json.dumps(f_rm).lower()
+
+    # Chinese Women's Basketball 'Jiangsu Phoenix K' must NEVER match NBA 'phoenix suns'
+    wcba = sa.analyze_squads(
+        {'league': 'WCBA'}, '2026-12-30', 'basketball', 'Jiangsu Phoenix K', 'Shanghai K',
+        lineups_teams=snap, avail_store={},
+    )
+    assert wcba['hasData'] is False
+
+    # NBA 'Los Angeles Clippers' must NEVER match NHL 'los angeles kings'
+    lac = sa.analyze_squads(
+        {'league': 'NBA'}, '2026-12-30', 'basketball', 'Los Angeles Clippers', 'Utah Jazz',
+        lineups_teams=snap, avail_store={},
+    )
+    assert lac['hasData'] is False
+
+    # BBL 'Newcastle Eagles' must NEVER match Football 'newcastle'
+    ne = sa.analyze_squads(
+        {'league': 'SLB'}, '2026-12-30', 'basketball', 'Newcastle Eagles', 'Cheshire Phoenix',
+        lineups_teams=snap, avail_store={},
+    )
+    assert ne['hasData'] is False
+
+    # EuroLeague 'Lyon-Villeurbanne' must NEVER match Football 'lyon'
+    asvel = sa.analyze_squads(
+        {'league': 'EuroLeague'}, '2026-12-30', 'basketball', 'Lyon-Villeurbanne', 'Anadolu Efes',
+        lineups_teams=snap, avail_store={},
+    )
+    assert asvel['hasData'] is False

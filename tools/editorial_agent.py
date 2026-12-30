@@ -198,19 +198,32 @@ def _load_json(path: Path) -> Any:
 
 
 def _load_lineups_map() -> Dict[Tuple[str, str], List[Dict[str, Any]]]:
-    """Index RotoWire/Transfermarkt/CBS/SportsGambler records by (sport, folded_team)."""
+    """Index RotoWire/Transfermarkt/CBS/SportsGambler records strictly by (sport, folded_team)."""
     raw = _load_json(LINEUPS_PATH) or {}
     out: Dict[Tuple[str, str], List[Dict[str, Any]]] = {}
+    by_sport = raw.get('bySport')
+    if isinstance(by_sport, dict) and by_sport:
+        for sp_raw, teams in by_sport.items():
+            sp = str(sp_raw or '').lower()
+            if not sp or not isinstance(teams, dict):
+                continue
+            for tname, rows in teams.items():
+                if not isinstance(rows, list):
+                    continue
+                fk = fold(tname, sp)
+                if fk:
+                    out.setdefault((sp, fk), []).extend(rows[:8])
+        return out
     for _src, bucket in (raw.get('sources') or {}).items():
         if not isinstance(bucket, dict):
             continue
         sp = str(bucket.get('sport') or '').lower()
         teams = bucket.get('teams') or {}
-        if isinstance(teams, dict):
+        if sp and isinstance(teams, dict):
             for tname, rows in teams.items():
                 if not isinstance(rows, list):
                     continue
-                fk = fold(tname, sp or 'football')
+                fk = fold(tname, sp)
                 if fk:
                     out.setdefault((sp, fk), []).extend(rows[:8])
     return out
@@ -586,8 +599,8 @@ def collect_story_candidates(
     # 4. Attach lineups/injuries + confirmed availability + dropping odds + free RSS news
     out: List[Dict[str, Any]] = []
     for (sp, fh, fa), d in dossiers.items():
-        h_inj = lineups_map.get((sp, fh), []) or lineups_map.get(('', fh), [])
-        a_inj = lineups_map.get((sp, fa), []) or lineups_map.get(('', fa), [])
+        h_inj = lineups_map.get((sp, fh), [])
+        a_inj = lineups_map.get((sp, fa), [])
         av_rec = avail_map.get((sp, fh, fa))
         if h_inj or a_inj or av_rec:
             d['availability'] = {

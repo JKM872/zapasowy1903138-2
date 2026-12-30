@@ -3305,24 +3305,20 @@ def get_live_match():
             try:
                 with open(snap_path, 'r', encoding='utf-8') as fh:
                     snap = json.load(fh)
-                teams_map = snap.get('teams') or {}
-                h_norm = _normalize_team_name(home_arg)
-                a_norm = _normalize_team_name(away_arg)
-                def _snap_xi(target_norm: str):
-                    for tname, rows in teams_map.items():
-                        if _normalize_team_name(tname) == target_norm and isinstance(rows, list):
-                            return [
-                                {
-                                    'name': str(p.get('name') or '').strip(),
-                                    'number': str(p.get('jersey') or p.get('number') or '').strip(),
-                                    'position': str(p.get('position') or '').strip(),
-                                }
-                                for p in rows
-                                if isinstance(p, dict) and p.get('name') and str(p.get('status') or '').lower() in ('starter', 'confirmed', 'expected', 'active', 'xi')
-                            ]
-                    return []
-                hs = _snap_xi(h_norm)
-                aws = _snap_xi(a_norm)
+                from tools import availability_sources as avs
+                def _snap_xi(target_name: str):
+                    _k, rows = avs.lookup_team_rows(snap, sport, target_name)
+                    return [
+                        {
+                            'name': str(p.get('name') or '').strip(),
+                            'number': str(p.get('jersey') or p.get('number') or '').strip(),
+                            'position': str(p.get('position') or '').strip(),
+                        }
+                        for p in rows
+                        if isinstance(p, dict) and p.get('name') and str(p.get('status') or '').lower() in ('plays', 'starter', 'confirmed', 'expected', 'active', 'xi')
+                    ]
+                hs = _snap_xi(home_arg)
+                aws = _snap_xi(away_arg)
                 if hs or aws:
                     lineups = {
                         'homeFormation': '',
@@ -5097,15 +5093,22 @@ def get_lineups_snapshot():
         with open(path, 'r', encoding='utf-8') as fh:
             data = json.load(fh)
         team_q = (request.args.get('team') or '').strip().lower()
+        sport_q = (request.args.get('sport') or '').strip().lower()
+        league_q = (request.args.get('league') or '').strip()
         if team_q:
             from tools import availability_sources as avs
-            teams = data.get('teams') or {}
-            key = avs.match_team(team_q, teams)
+            if sport_q:
+                key, players = avs.lookup_team_rows(data, sport_q, team_q, league=league_q)
+            else:
+                teams = data.get('teams') or {}
+                key = avs.match_team(team_q, teams)
+                players = teams.get(key, []) if key else []
             return jsonify({
                 'date': data.get('date'),
                 'updatedAt': data.get('updatedAt'),
+                'sport': sport_q or None,
                 'team': key,
-                'players': teams.get(key, []) if key else [],
+                'players': players,
             })
         return jsonify({
             'date': data.get('date'),

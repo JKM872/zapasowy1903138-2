@@ -146,8 +146,7 @@
     },
     "basketball": {
       "default": [
-        "sofascore",
-        "sportsgambler_basketball"
+        "sofascore"
       ],
       "leagues": {
         "nba": [
@@ -159,23 +158,19 @@
         ],
         "eur": [
           "sofascore",
-          "rotowire_euroleague",
-          "sportsgambler_basketball"
+          "rotowire_euroleague"
         ],
         "euroleague": [
           "sofascore",
-          "rotowire_euroleague",
-          "sportsgambler_basketball"
+          "rotowire_euroleague"
         ],
         "ncaa": [
           "sofascore",
-          "rotowire_ncaab",
-          "sportsgambler_basketball"
+          "rotowire_ncaab"
         ],
         "ncaab": [
           "sofascore",
-          "rotowire_ncaab",
-          "sportsgambler_basketball"
+          "rotowire_ncaab"
         ],
         "wnba": [
           "sofascore",
@@ -185,8 +180,7 @@
     },
     "hockey": {
       "default": [
-        "sofascore",
-        "sportsgambler_hockey"
+        "sofascore"
       ],
       "leagues": {
         "nhl": [
@@ -383,8 +377,8 @@
       "url": "https://www.sportsgambler.com/injuries/basketball/",
       "timeout": 10,
       "provides": ["injuries"],
-      "enabled": true,
-      "note": "200 OK, robots.txt allowed; global basketball injuries."
+      "enabled": false,
+      "note": "Disabled: endpoint redirects/returns Premier League football injury table instead of basketball teams."
     },
     "sportsgambler_hockey": {
       "fetcher": "sportsgambler_injuries",
@@ -392,8 +386,8 @@
       "url": "https://www.sportsgambler.com/injuries/hockey/",
       "timeout": 10,
       "provides": ["injuries"],
-      "enabled": true,
-      "note": "200 OK, robots.txt allowed; global hockey injuries."
+      "enabled": false,
+      "note": "Disabled: endpoint redirects/returns Premier League football injury table instead of hockey teams."
     },
     "cbssports_nba": {
       "fetcher": "cbssports_injuries",

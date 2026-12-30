@@ -58,6 +58,10 @@ NEWS_CATEGORIES = {
 }
 
 ALL_CATEGORIES = NEWS_CATEGORIES | {'sharp_money', 'market_unknown'}
+_GOALIE_SPORTS = frozenset({
+    'football', 'hockey', 'handball', 'futsal', 'floorball',
+    'bandy', 'water_polo', 'field_hockey',
+})
 
 _PROVIDER_PAT = re.compile(
     r'\b(livesport|flashscore|sofascore|forebet|espn|thesportsdb|oddssafari|rotowire|'
@@ -471,18 +475,20 @@ def _find_avail_record(avail_store: Dict[str, Any], sport: str, home: str, away:
     return None
 
 
-def _lookup_lineup_absences(lineups_teams: Dict[str, Any], team: str) -> List[Dict[str, Any]]:
-    if not isinstance(lineups_teams, dict) or not team:
+def _lookup_lineup_absences(
+    lineups_store: Dict[str, Any],
+    sport: str,
+    team: str,
+    league: str = '',
+) -> List[Dict[str, Any]]:
+    if not isinstance(lineups_store, dict) or not team:
         return []
     try:
         from tools import availability_sources as avs
-        key = avs.match_team(team, lineups_teams)
+        _key, rows = avs.lookup_team_rows(lineups_store, sport, team, league=league)
     except Exception:
-        t = _h2h_norm(team)
-        key = t if t in lineups_teams else None
-    if not key:
         return []
-    rows = lineups_teams.get(key) or []
+    has_goalie_role = str(sport or '').lower() in _GOALIE_SPORTS
     out = []
     for p in rows:
         if not isinstance(p, dict) or not p.get('name'):
@@ -490,7 +496,11 @@ def _lookup_lineup_absences(lineups_teams: Dict[str, Any], team: str) -> List[Di
         st = str(p.get('status') or '').lower()
         if st in ('out', 'doubtful', 'bench', 'backup'):
             reason = str(p.get('reason') or st)
-            is_goalie = 'goalie' in reason.lower() or str(p.get('position') or '').upper() in ('G', 'GK')
+            is_goalie = has_goalie_role and (
+                'goalie' in reason.lower()
+                or 'goalkeeper' in reason.lower()
+                or str(p.get('position') or '').upper() in ('G', 'GK')
+            )
             out.append({
                 'name': str(p['name'])[:60],
                 'importance': 'star' if is_goalie else 'key',
@@ -572,6 +582,8 @@ def diagnose_mover(
     pe = (match_meta.get('picklyEngine') or {}) if isinstance(match_meta, dict) else {}
     ss_inj = ((pe.get('sofascore_deep') or {}).get('injuries') or {}) if isinstance(pe, dict) else {}
 
+    has_goalie_role = sport.lower() in _GOALIE_SPORTS
+    league = str(mover.get('league') or (match_meta.get('league') if isinstance(match_meta, dict) else '') or '')
     side_absences: Dict[str, List[Dict[str, Any]]] = {'home': [], 'away': []}
     for s, team in (('home', home), ('away', away)):
         rows: List[Dict[str, Any]] = []
@@ -582,14 +594,15 @@ def diagnose_mover(
                 sig = nm.lower()
                 if sig not in seen:
                     seen.add(sig)
+                    r_txt = str(p.get('reason') or p.get('status') or 'out')[:80]
                     rows.append({
                         'name': nm[:60],
                         'importance': p.get('importance') or 'other',
                         'status': p.get('status') or 'out',
-                        'reason': str(p.get('reason') or p.get('status') or 'out')[:80],
-                        'isGoalie': 'goalie' in str(p.get('reason') or '').lower(),
+                        'reason': r_txt,
+                        'isGoalie': has_goalie_role and ('goalie' in r_txt.lower() or 'goalkeeper' in r_txt.lower()),
                     })
-        for p in _lookup_lineup_absences(lineups_teams, team):
+        for p in _lookup_lineup_absences(lineups_teams, sport, team, league=league):
             sig = p['name'].lower()
             if sig not in seen:
                 seen.add(sig)
@@ -687,7 +700,7 @@ def diagnose_mover(
                 chat_fn = None
         if chat_fn is not None:
             q_override = (
-                f'"{home}" "{away}" injury OR lineup OR squad OR rested OR coach OR suspension OR odds {day}'
+                f'"{home}" "{away}" {sport} injury OR lineup OR squad OR rested OR coach OR suspension OR odds {day}'
             )
             try:
                 results, _prov = search_fn(
@@ -780,7 +793,7 @@ def analyze_day(
     meta = _load_match_meta(day, root)
     avail_store = _read_json(os.path.join(root, 'results', f'availability_{day}.json')) or {}
     lineups_raw = _read_json(os.path.join(root, 'outputs', 'lineups_latest.json')) or {}
-    lineups_teams = lineups_raw.get('teams') if isinstance(lineups_raw, dict) else {}
+    lineups_teams = lineups_raw if isinstance(lineups_raw, dict) else {}
 
     search_counter = {'used': 0}
     out_movers: Dict[str, Dict[str, Any]] = {}

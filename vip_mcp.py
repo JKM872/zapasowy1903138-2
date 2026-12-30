@@ -971,17 +971,26 @@ def register_routes(
                     teams_to_check.append((hp.strip(), sp_t))
                     teams_to_check.append((ap.strip(), sp_t))
 
-            lineups_map = (_load_lineups_snapshot().get('teams') or {})
+            lineups_snap = _load_lineups_snapshot()
             lineup_entries: Dict[str, Any] = {}
             try:
                 from tools import availability_sources as avs
-                lookup_names = [t for t, _ in teams_to_check] or [str(args.get('match_query') or '').strip()]
-                for tname in lookup_names[:2]:
-                    matched_key = avs.match_team(tname.lower(), lineups_map) if lineups_map else None
+                lookup_pairs = teams_to_check[:2] or [(str(args.get('match_query') or '').strip(), sport_f)]
+                for tname, tsp in lookup_pairs:
+                    if not tname:
+                        continue
+                    eff_sp = str(tsp or sport_f or '').strip().lower()
+                    if eff_sp and eff_sp != 'all':
+                        matched_key, players = avs.lookup_team_rows(lineups_snap, eff_sp, tname)
+                    else:
+                        teams_map = lineups_snap.get('teams') or {}
+                        matched_key = avs.match_team(tname.lower(), teams_map) if teams_map else None
+                        players = teams_map.get(matched_key, []) if matched_key else []
                     if matched_key:
                         lineup_entries[tname] = {
                             'matchedTeam': matched_key,
-                            'players': lineups_map.get(matched_key, []),
+                            'sport': eff_sp or None,
+                            'players': players,
                         }
             except Exception:
                 pass
@@ -1177,14 +1186,19 @@ def register_routes(
                 'sources': snap.get('sources', {}),
             }
             if team_q:
-                teams_map = snap.get('teams') or {}
                 try:
                     from tools import availability_sources as avs
-                    matched_key = avs.match_team(team_q.lower(), teams_map) if teams_map else None
+                    if sport_f and sport_f != 'all':
+                        matched_key, players = avs.lookup_team_rows(snap, sport_f, team_q)
+                    else:
+                        teams_map = snap.get('teams') or {}
+                        matched_key = avs.match_team(team_q.lower(), teams_map) if teams_map else None
+                        players = teams_map.get(matched_key, []) if matched_key else []
                 except Exception:
-                    matched_key = None
+                    matched_key, players = None, []
                 lineups_out['team'] = matched_key
-                lineups_out['players'] = teams_map.get(matched_key, []) if matched_key else []
+                lineups_out['sport'] = sport_f if (sport_f and sport_f != 'all') else None
+                lineups_out['players'] = players
 
             avail_raw = _load_results_json(f'availability_{req_date}.json')
             lineups_out['availabilityAlerts'] = _extract_availability_alerts(avail_raw, sport_f, team_q, cap=25)

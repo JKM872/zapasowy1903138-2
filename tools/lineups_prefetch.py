@@ -38,6 +38,7 @@ def build_lineups_snapshot(
     reg = avs.registry()
     sources_cfg = reg.get('sources') or {}
     summary: Dict[str, Dict[str, int]] = {}
+    by_sport: Dict[str, Dict[str, List[Dict[str, Any]]]] = {}
     teams: Dict[str, List[Dict[str, Any]]] = {}
 
     for name, meta in sources_cfg.items():
@@ -48,29 +49,46 @@ def build_lineups_snapshot(
             continue
         if not include_transfermarkt and fetcher_name == 'transfermarkt_injuries':
             continue
+        sp, scope = avs.source_sport_and_scope(name, meta)
+        if not sp:
+            continue
         try:
             table = avs.FETCHERS[fetcher_name](meta, day) or {}
         except Exception:
             table = {}
         team_count = len(table)
         row_count = sum(len(v) for v in table.values())
-        summary[name] = {'teams': team_count, 'players': row_count}
+        summary[name] = {'teams': team_count, 'players': row_count, 'sport': sp}
+        sp_bucket = by_sport.setdefault(sp, {})
         for team_key, rows in table.items():
-            existing = teams.setdefault(team_key, [])
-            seen = {(avs.surname(r.get('name')), r.get('status')) for r in existing}
+            sp_existing = sp_bucket.setdefault(team_key, [])
+            sp_seen = {(avs.surname(r.get('name')), r.get('status')) for r in sp_existing}
+            flat_existing = teams.setdefault(team_key, [])
+            flat_seen = {(r.get('sport'), avs.surname(r.get('name')), r.get('status')) for r in flat_existing}
             for r in rows:
-                sig = (avs.surname(r.get('name')), r.get('status'))
-                if sig not in seen:
-                    seen.add(sig)
-                    existing.append(r)
+                if not isinstance(r, dict):
+                    continue
+                stamped = dict(r)
+                stamped['sport'] = sp
+                if scope:
+                    stamped['leagueScope'] = scope
+                sig = (avs.surname(stamped.get('name')), stamped.get('status'))
+                if sig not in sp_seen:
+                    sp_seen.add(sig)
+                    sp_existing.append(stamped)
+                flat_sig = (sp, sig[0], sig[1])
+                if flat_sig not in flat_seen:
+                    flat_seen.add(flat_sig)
+                    flat_existing.append(stamped)
 
     snapshot = {
         'date': day,
         'updatedAt': datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
         'sourcesCount': sum(1 for v in summary.values() if v['teams'] > 0),
-        'teamsCount': len(teams),
-        'playersCount': sum(len(v) for v in teams.values()),
+        'teamsCount': sum(len(v) for v in by_sport.values()),
+        'playersCount': sum(len(rows) for sp_map in by_sport.values() for rows in sp_map.values()),
         'sources': summary,
+        'bySport': by_sport,
         'teams': teams,
     }
     output_path.parent.mkdir(parents=True, exist_ok=True)

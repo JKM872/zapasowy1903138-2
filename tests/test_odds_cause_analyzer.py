@@ -225,3 +225,44 @@ def test_api_odds_movements_and_dropping_odds_glass_wall(tmp_path, monkeypatch):
     for lr in locked_rows:
         assert 'homeTeam' not in lr and 'awayTeam' not in lr and 'cause' not in lr
         assert lr['causeLabel'] in ('Lineup / Injury News', 'Sharp Market Move')
+
+
+def test_odds_cause_analyzer_never_mixes_sports_and_includes_sport_in_search():
+    snap = {
+        'bySport': {
+            'football': {
+                'real madrid': [
+                    {'name': 'Thibaut Courtois', 'status': 'out', 'reason': 'knee', 'position': 'GK', 'sport': 'football', 'leagueScope': 'football'},
+                ],
+            },
+            'basketball': {
+                'real madrid': [
+                    {'name': 'Alberto Abalde', 'status': 'out', 'reason': 'foot', 'position': 'G', 'sport': 'basketball', 'leagueScope': 'euroleague'},
+                ],
+            },
+        },
+        'teams': {},
+    }
+    mv = {
+        'sport': 'basketball', 'homeTeam': 'Real Madrid', 'awayTeam': 'Monaco',
+        'league': 'EuroLeague', 'side': 'home', 'direction': 'up', 'changePct': 11.0,
+        'openOdds': 1.70, 'currentOdds': 1.89,
+    }
+    c = oca.diagnose_mover(mv, {}, snap, {'league': 'EuroLeague'}, '2026-12-30')
+    assert c['category'] == 'lineup_injury'
+    assert 'Alberto Abalde' in c['summary']
+    assert 'courtois' not in c['summary'].lower()
+
+    # Verify Layer 3 search query includes exact sport
+    captured = {}
+
+    def fake_search(*args, **kwargs):
+        captured['q'] = kwargs.get('query_override', '')
+        return [], 'none'
+
+    mv_no_lu = dict(mv, homeTeam='Unlisted Basket', awayTeam='Other Basket')
+    oca.diagnose_mover(
+        mv_no_lu, {}, snap, {'league': 'Liga ACB'}, '2026-12-30',
+        use_search=True, search_fn=fake_search, chat_fn=lambda p: None,
+    )
+    assert 'basketball' in captured['q'].lower()

@@ -29,7 +29,11 @@ _VENDOR_PAT = re.compile(
 )
 
 _AVAIL_CACHE: Dict[str, Tuple[Optional[float], Dict[str, Any]]] = {}
-_LINEUPS_CACHE: Dict[str, Any] = {'mtime': None, 'teams': {}}
+_LINEUPS_CACHE: Dict[str, Any] = {'mtime': None, 'data': {}}
+_GOALIE_SPORTS = frozenset({
+    'football', 'hockey', 'handball', 'futsal', 'floorball',
+    'bandy', 'water_polo', 'field_hockey',
+})
 
 _STATUS_PL = {
     'confirmed_xi': 'Potwierdzony skład',
@@ -86,15 +90,14 @@ def _load_lineups(root: str) -> Dict[str, Any]:
     except OSError:
         return {}
     if _LINEUPS_CACHE.get('path') == path and _LINEUPS_CACHE.get('mtime') == mtime:
-        return _LINEUPS_CACHE.get('teams') or {}
+        return _LINEUPS_CACHE.get('data') or {}
     try:
         raw = json.load(open(path, encoding='utf-8-sig'))
-        teams = raw.get('teams') if isinstance(raw, dict) else {}
-        teams = teams if isinstance(teams, dict) else {}
+        data = raw if isinstance(raw, dict) else {}
     except Exception:
-        teams = {}
-    _LINEUPS_CACHE.update(path=path, mtime=mtime, teams=teams)
-    return teams
+        data = {}
+    _LINEUPS_CACHE.update(path=path, mtime=mtime, data=data)
+    return data
 
 
 def _find_avail(store: Dict[str, Any], sport: str, home: str, away: str) -> Optional[Dict[str, Any]]:
@@ -113,19 +116,20 @@ def _find_avail(store: Dict[str, Any], sport: str, home: str, away: str) -> Opti
     return None
 
 
-def _lookup_lineup_rows(teams: Dict[str, Any], team: str) -> List[Dict[str, Any]]:
-    if not isinstance(teams, dict) or not team:
+def _lookup_lineup_rows(
+    lineups_store: Dict[str, Any],
+    sport: str,
+    team: str,
+    league: str = '',
+) -> List[Dict[str, Any]]:
+    if not isinstance(lineups_store, dict) or not team:
         return []
     try:
         from tools import availability_sources as avs
-        k = avs.match_team(team, teams)
+        _k, rows = avs.lookup_team_rows(lineups_store, sport, team, league=league)
     except Exception:
-        nt = _norm(team)
-        k = nt if nt in teams else None
-    if not k:
         return []
-    rows = teams.get(k)
-    return [r for r in rows if isinstance(r, dict) and r.get('name')] if isinstance(rows, list) else []
+    return [r for r in rows if isinstance(r, dict) and r.get('name')]
 
 
 def _num(x: Any) -> float:
@@ -139,11 +143,13 @@ def _num(x: Any) -> float:
 def _build_side(
     team: str,
     side: str,
+    sport: str,
     avail: Dict[str, Any],
     lineup_rows: List[Dict[str, Any]],
     deep_injuries: List[Dict[str, Any]],
     season_block: Dict[str, Any],
 ) -> Dict[str, Any]:
+    has_goalie_role = str(sport or '').lower() in _GOALIE_SPORTS
     starters: List[str] = []
     starter_seen = set()
     goalie: Optional[Dict[str, Any]] = None
@@ -198,7 +204,7 @@ def _build_side(
                 str(p.get('importance') or 'other'),
                 str(p.get('status') or 'out'),
                 reason,
-                is_goalie='goalie' in reason.lower(),
+                is_goalie=has_goalie_role and ('goalie' in reason.lower() or 'goalkeeper' in reason.lower()),
             )
 
     # 2. Expected lineups & goalies from outputs/lineups_latest.json
@@ -208,7 +214,7 @@ def _build_side(
         st = str(r.get('status') or '').lower()
         reason = str(r.get('reason') or st)
         pos = str(r.get('position') or '').upper()
-        is_g = pos in ('G', 'GK') or 'goalie' in reason.lower()
+        is_g = has_goalie_role and (pos in ('G', 'GK') or 'goalie' in reason.lower() or 'goalkeeper' in reason.lower())
         if st == 'plays':
             has_expected_xi = True
             if is_g and goalie is None:
@@ -305,12 +311,13 @@ def analyze_squads(
     h_season = pe.get('home_season') if isinstance(pe.get('home_season'), dict) else {}
     a_season = pe.get('away_season') if isinstance(pe.get('away_season'), dict) else {}
 
+    league = str(match.get('league') or '')
     home_rep = _build_side(
-        home, 'home', avail, _lookup_lineup_rows(l_teams, home),
+        home, 'home', sp, avail, _lookup_lineup_rows(l_teams, sp, home, league=league),
         deep_inj.get('home') if isinstance(deep_inj.get('home'), list) else [], h_season,
     )
     away_rep = _build_side(
-        away, 'away', avail, _lookup_lineup_rows(l_teams, away),
+        away, 'away', sp, avail, _lookup_lineup_rows(l_teams, sp, away, league=league),
         deep_inj.get('away') if isinstance(deep_inj.get('away'), list) else [], a_season,
     )
 
