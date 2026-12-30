@@ -24,7 +24,7 @@ on:
         description: 'Email daily X, Reddit & Shorts copy-paste pack to owner'
         required: false
         type: boolean
-        default: true
+        default: false
       dry_run:
         description: 'Preview all outputs in logs without sending emails or Telegram'
         required: false
@@ -141,7 +141,7 @@ jobs:
             if [ "${{ github.event.inputs.post_telegram }}" != "false" ]; then
               FLAGS="$FLAGS --post-telegram"
             fi
-            if [ "${{ github.event.inputs.send_social_pack }}" != "false" ]; then
+            if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ github.event.inputs.send_social_pack }}" = "true" ]; then
               FLAGS="$FLAGS --send-social-pack"
             fi
           fi

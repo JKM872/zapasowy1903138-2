@@ -12,6 +12,11 @@ on:
         description: 'Data YYYY-MM-DD (puste = dziś UTC)'
         required: false
         default: ''
+      send_email:
+        description: 'Wyślij osobny e-mail alarmowy (poza digestem 06/13/16)'
+        required: false
+        default: false
+        type: boolean
 permissions:
   contents: write
   actions: read
@@ -42,7 +47,11 @@ jobs:
         run: |
           D="${{ github.event.inputs.date }}"; [ -z "$D" ] && D=$(date -u +%F)
           echo "DAY=$D" >> "$GITHUB_ENV"
-          python tools/watchdog.py "$D" --email
+          EM=""
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ github.event.inputs.send_email }}" = "true" ]; then
+            EM="--email"
+          fi
+          python tools/watchdog.py "$D" $EM
       - name: Commit raport
         run: |
           git config user.name "github-actions[bot]"

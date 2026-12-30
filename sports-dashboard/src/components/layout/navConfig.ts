@@ -6,6 +6,7 @@ import {
   BookOpen,
   Bot,
   Calculator,
+  Crown,
   Layers,
   LayoutGrid,
   Newspaper,
@@ -38,6 +39,7 @@ export const NAV_GROUPS: NavGroup[] = [
     items: [
       { href: '/',         label: 'Matches',        pageTitle: 'Daily Matches & Odds',         icon: LayoutGrid },
       { href: '/live',     label: 'Live',           pageTitle: 'Live Match Centre & Momentum', icon: Radio, liveDot: true },
+      { href: '/grade-a',  label: 'Grade A',        pageTitle: 'Grade A Exclusive & Odds Analysis', icon: Crown, badge: 'PRO' },
       { href: '/top',      label: 'Top Picks',      pageTitle: 'Top Picks',                icon: Star,      badge: 'PRO' },
       { href: '/standings',label: 'Tables',         pageTitle: 'League & Cup Tables',      icon: Trophy },
       { href: '/totals',   label: 'Lines & Totals', pageTitle: 'Lines & Totals',           icon: Layers },
@@ -77,6 +79,7 @@ const EXTRA_TITLES: Record<string, string> = {
   '/match': 'Match Details & Live Stats',
   '/standings': 'League & Cup Tables',
   '/live': 'Live Match Centre & Momentum',
+  '/grade-a': 'Grade A Exclusive & Odds Analysis',
   '/leaderboard': 'Leaderboard',
   '/responsible-gambling': 'Responsible Gambling',
   '/privacy': 'Privacy Policy',

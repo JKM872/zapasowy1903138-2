@@ -15,6 +15,11 @@ on:
         description: 'Date to check (YYYY-MM-DD). Default: today'
         required: false
         type: string
+      send_email:
+        description: 'Send accuracy report email'
+        required: false
+        default: false
+        type: boolean
 
 env:
   PYTHONIOENCODING: utf-8
@@ -107,14 +112,11 @@ jobs:
           # 2026-07-28 the API settled 119 of 136 where the browser path had
           # settled none, because three quarters of the card were AiScore URLs
           # the Livesport parser cannot read.
-          python check_results.py \
-            --date $TARGET_DATE \
-            --headless \
-            --send-email \
-            --to "${{ secrets.EMAIL_RECIPIENT }}" \
-            --from-email "${{ secrets.EMAIL_SENDER }}" \
-            --password "${{ secrets.EMAIL_PASSWORD }}" \
-            --provider gmail
+          ARGS=(--date "$TARGET_DATE" --headless)
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ github.event.inputs.send_email }}" = "true" ]; then
+            ARGS+=(--send-email --to "${{ secrets.EMAIL_RECIPIENT }}" --from-email "${{ secrets.EMAIL_SENDER }}" --password "${{ secrets.EMAIL_PASSWORD }}" --provider gmail)
+          fi
+          python check_results.py "${ARGS[@]}"
 
       # 6b. Check Telegram-only subset (accuracy of picks actually sent to Telegram).
       # Runs only when a telegram manifest exists for the target date; skips mailing

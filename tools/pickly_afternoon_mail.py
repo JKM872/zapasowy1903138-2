@@ -49,6 +49,11 @@ GMAIL_SAFE_BYTES = 94_000
 MAX_MASTER_MOVERS = 25
 MOVER_MIN_ABS_PCT = 3.0
 GRADE_ORDER: Dict[str, int] = {'A': 0, 'B': 1, 'C': 2, 'D': 3, 'F': 4, '-': 5}
+SLOT_META: Dict[str, Tuple[str, str, str]] = {
+    '06': ('🌅', '06:00 Poranny', 'Przegląd poranny · Grade A + ruchy kursów + wyniki wczoraj'),
+    '13': ('☀️', '13:00 Weekendowy', 'Przegląd weekendowy · Grade A + południowe ruchy kursów'),
+    '16': ('⚡', '16:00 Popołudniowy', 'Przegląd główny 16:00 · Grade A + pełna analiza kursów 08:00→15:00 i składów'),
+}
 _VENDOR_SCRUB_RE = re.compile(
     r'\b(livesport|flashscore|sofascore|forebet|oddssafari|rotowire|sportsgambler|'
     r'dailyfaceoff|transfermarkt|espn|thesportsdb|aiscore)\b',
@@ -1019,38 +1024,488 @@ def _send_emails_smtp(
     return sent
 
 
+def _infer_warsaw_slot() -> str:
+    try:
+        hour = datetime.now(WARSAW_TZ).hour
+    except Exception:
+        hour = (datetime.now(timezone.utc).hour + 1) % 24
+    if hour < 11:
+        return '06'
+    if hour < 15:
+        return '13'
+    return '16'
+
+
+def _load_yesterday_recap(day: str, root: str = ROOT) -> Optional[Dict[str, Any]]:
+    try:
+        prev_day = (datetime.strptime(day, '%Y-%m-%d') - timedelta(days=1)).strftime('%Y-%m-%d')
+    except ValueError:
+        return None
+    for candidate in (
+        os.path.join(root, 'outputs', f'results_summary_{prev_day}.json'),
+        os.path.join(root, 'results', f'results_summary_{prev_day}.json'),
+    ):
+        if os.path.isfile(candidate):
+            try:
+                doc = json.load(open(candidate, encoding='utf-8'))
+                if isinstance(doc, dict):
+                    doc.setdefault('date', prev_day)
+                    return doc
+            except (OSError, ValueError):
+                continue
+    return None
+
+
+def _load_top_picks_today(day: str, root: str = ROOT) -> List[Dict[str, Any]]:
+    raw: Any = None
+    vault_path = os.path.join(root, 'results', 'vault', f'top_{day}.enc')
+    if os.path.isfile(vault_path) and os.environ.get('PICKLY_DATA_KEY'):
+        try:
+            from tools import pro_vault
+            raw = pro_vault.read_vault(vault_path)
+        except Exception:
+            raw = None
+    if raw is None:
+        pub_path = os.path.join(root, 'results', f'top_{day}.json')
+        if os.path.isfile(pub_path):
+            try:
+                raw = json.load(open(pub_path, encoding='utf-8'))
+            except (OSError, ValueError):
+                raw = None
+    picks = raw.get('picks', []) if isinstance(raw, dict) else (raw if isinstance(raw, list) else [])
+    return [p for p in picks if isinstance(p, dict) and not p.get('vaultLocked') and p.get('match')]
+
+
+def _load_watchdog_alerts(day: str, root: str = ROOT) -> List[str]:
+    path = os.path.join(root, 'results', f'watchdog_{day}.json')
+    if not os.path.isfile(path):
+        return []
+    try:
+        doc = json.load(open(path, encoding='utf-8'))
+    except (OSError, ValueError):
+        return []
+    issues = doc.get('issues') if isinstance(doc, dict) else []
+    if not isinstance(issues, list):
+        return []
+    alerts: List[str] = []
+    for iss in issues:
+        if not isinstance(iss, dict):
+            continue
+        sev = str(iss.get('severity') or iss.get('level') or '').upper()
+        if sev in ('ALERT', 'ERROR', 'CRITICAL'):
+            msg = _scrub(iss.get('detail') or iss.get('message') or iss.get('kind') or 'Alert systemowy')
+            if msg:
+                alerts.append(msg[:120])
+    return alerts[:5]
+
+
+def _sport_from_any_filename(filename: str, day: str) -> Optional[str]:
+    m = re.match(
+        rf'^matches_{re.escape(day)}_([a-z0-9_]+?)(?:_forebet|_pickly|_aiscore_home|_aiscore_away|_aiscore)?\.json$',
+        filename,
+    )
+    return m.group(1) if m else None
+
+
+def _collect_all_grade_a_rows(
+    day: str,
+    engine_rows: List[Dict[str, Any]],
+    root: str = ROOT,
+    standings_by_sport: Optional[Dict[str, Dict[str, Any]]] = None,
+) -> Tuple[List[Dict[str, Any]], int]:
+    """Merge qualifying Grade A picks from engine rows + all daily match files.
+
+    Caps bulk `table_tennis_aiscore_*` Grade A rows at 5 in the digest so they
+    don't bury team sports, returning `(rows, omitted_table_tennis_count)`.
+    """
+    results_dir = os.path.join(root, 'results')
+    seen: set = set()
+    grade_a: List[Dict[str, Any]] = []
+    tt_aiscore_kept = 0
+    tt_aiscore_omitted = 0
+
+    for r in engine_rows:
+        if str(r.get('prediction_grade') or '').strip().upper() != 'A':
+            continue
+        key = (r['sport'], om._h2h_norm(r['home_team']), om._h2h_norm(r['away_team']))
+        if key in seen:
+            continue
+        seen.add(key)
+        grade_a.append(r)
+
+    daily_files = sorted(glob.glob(os.path.join(results_dir, f'matches_{day}_*.json')))
+    for path in daily_files:
+        fname = os.path.basename(path)
+        sp = _sport_from_any_filename(fname, day)
+        if not sp:
+            continue
+        is_tt_aiscore = ('table_tennis_aiscore' in fname)
+        try:
+            doc = json.load(open(path, encoding='utf-8-sig'))
+        except (OSError, ValueError):
+            continue
+        matches = doc.get('matches', doc) if isinstance(doc, dict) else doc
+        if not isinstance(matches, list):
+            continue
+        for m in matches:
+            if not isinstance(m, dict):
+                continue
+            g = str(m.get('predictionGrade') or m.get('prediction_grade') or '').strip().upper()
+            if g != 'A':
+                continue
+            if m.get('nationalFriendly') is True:
+                continue
+            comp_t = str(m.get('competitionType') or (m.get('picklyEngine') or {}).get('competition_type') or '').lower()
+            if comp_t == 'friendly':
+                continue
+            row = json_match_to_email_row(m, sp, day)
+            ho = _safe_float(row.get('home_odds'))
+            ao = _safe_float(row.get('away_odds'))
+            if not (ho and ho >= 1.35 and ao and ao >= 1.35):
+                continue
+            key = (sp, om._h2h_norm(row['home_team']), om._h2h_norm(row['away_team']))
+            if key in seen:
+                continue
+            if is_tt_aiscore:
+                if tt_aiscore_kept >= 5:
+                    tt_aiscore_omitted += 1
+                    continue
+                tt_aiscore_kept += 1
+            seen.add(key)
+
+            if standings_by_sport is not None and sp not in standings_by_sport:
+                st = _load_standings(results_dir, day, sp)
+                if st:
+                    standings_by_sport[sp] = st
+
+            is_ten = en._is_tennis_match(row)
+            pick = en._model_pick_code(row, is_ten)[0] or om.displayed_pick(row)
+            side = om.side_of_pick(pick, row['home_team'], row['away_team']) or row['focus_team']
+            item: Dict[str, Any] = {}
+            try:
+                om.enrich(item, day, sp, row['home_team'], row['away_team'], side, root=root)
+            except Exception:
+                pass
+            mv = item.get('oddsMove') if isinstance(item.get('oddsMove'), dict) else {}
+            pick_o, fair_o, vig = en._match_fair_info(row, side)
+            squad_rep: Optional[Dict[str, Any]] = None
+            if not is_ten:
+                try:
+                    squad_rep = sa.analyze_squads(
+                        row, day, sp, row['home_team'], row['away_team'], pick_side=side, root=root
+                    )
+                except Exception:
+                    squad_rep = None
+            row['_meta'] = {
+                'side': side,
+                'pick_code': pick,
+                'pick_odds': pick_o,
+                'fair_odds': fair_o,
+                'vig': vig,
+                'odds_move': mv,
+                'squad': squad_rep,
+            }
+            grade_a.append(row)
+
+    grade_a.sort(
+        key=lambda r: (
+            0 if ((r.get('_meta') or {}).get('odds_move') or {}).get('pick') else 1,
+            str(r.get('match_time') or '99:99'),
+            r['sport'],
+        )
+    )
+    return grade_a, tt_aiscore_omitted
+
+
+def build_scheduled_digest_emails(
+    day: str,
+    rows: List[Dict[str, Any]],
+    standings_by_sport: Dict[str, Dict[str, Any]],
+    slot: str = '16',
+    root: str = ROOT,
+) -> List[Dict[str, Any]]:
+    """Build ONE clean consolidated scheduled digest email (< 94 KB) for 06/13/16 PL."""
+    slot_key = slot if slot in SLOT_META else '16'
+    emoji, slot_label, slot_subtitle = SLOT_META[slot_key]
+    merged_standings = dict(standings_by_sport or {})
+    grade_a_rows, omitted_tt = _collect_all_grade_a_rows(day, rows, root=root, standings_by_sport=merged_standings)
+    grade_b_rows = [r for r in rows if str(r.get('prediction_grade') or '').strip().upper() == 'B']
+    top_picks = _load_top_picks_today(day, root=root)
+    yesterday_recap = _load_yesterday_recap(day, root=root) if slot_key == '06' else None
+    watchdog_alerts = _load_watchdog_alerts(day, root=root)
+
+    if not grade_a_rows and not rows and not top_picks and not yesterday_recap:
+        return []
+
+    # KPI metrics across union of Grade A + engine rows (deduped)
+    seen_kpi: set = set()
+    all_for_kpi: List[Dict[str, Any]] = []
+    for r in grade_a_rows + rows:
+        k = (r['sport'], om._h2h_norm(r['home_team']), om._h2h_norm(r['away_team']))
+        if k not in seen_kpi:
+            seen_kpi.add(k)
+            all_for_kpi.append(r)
+
+    drops_n = 0
+    rises_n = 0
+    with_cause_n = 0
+    movers: List[Tuple[float, Dict[str, Any]]] = []
+    sport_counts: Dict[str, int] = {}
+    for r in all_for_kpi:
+        sport_counts[r['sport']] = sport_counts.get(r['sport'], 0) + 1
+        mv = (r.get('_meta') or {}).get('odds_move') or {}
+        p_mv = mv.get('pick') if isinstance(mv.get('pick'), dict) else None
+        if p_mv:
+            pct = _safe_float(p_mv.get('changePct')) or 0.0
+            d = str(p_mv.get('direction') or '')
+            if d == 'down':
+                drops_n += 1
+            elif d == 'up':
+                rises_n += 1
+            if abs(pct) >= MOVER_MIN_ABS_PCT:
+                movers.append((abs(pct), r))
+        if isinstance(mv.get('cause'), dict) and mv['cause'].get('category') not in (None, '', 'market_unknown'):
+            with_cause_n += 1
+    movers.sort(key=lambda x: -x[0])
+
+    # Optional alert strip (only when real ALERT issues exist)
+    alert_html = ''
+    if watchdog_alerts:
+        alert_text = ' · '.join(_esc(a) for a in watchdog_alerts[:3])
+        alert_html = f'<div class="al">⚠️ <b>Uwaga systemowa ({len(watchdog_alerts)}):</b> {alert_text}</div>'
+
+    # Optional TOP picks block
+    top_html = ''
+    if top_picks:
+        t_items = []
+        for p in top_picks[:8]:
+            m_name = _esc(_scrub(p.get('match') or ''))
+            p_pick = _esc(_scrub(p.get('pick') or ''))
+            p_odds = _safe_float(p.get('odds2') or p.get('odds'))
+            p_grade = _esc(str(p.get('grade') or '-').upper())
+            sp_em = en.SPORT_EMOJI.get(str(p.get('sport') or ''), '🏅')
+            odds_str = f' @ <b>{p_odds:.2f}</b>' if p_odds else ''
+            t_items.append(f'<li>{sp_em} <span class="g g{p_grade}">{p_grade}</span> <b>{m_name}</b> → {p_pick}{odds_str}</li>')
+        top_html = f'<h2>⭐ TOP Picks dnia ({len(top_picks)})</h2><ul class="tp">{"".join(t_items)}</ul>'
+
+    # Optional yesterday recap (06:00 slot only)
+    recap_html = ''
+    if isinstance(yesterday_recap, dict):
+        y_day = _esc(str(yesterday_recap.get('date') or ''))
+        stats = yesterday_recap.get('stats') if isinstance(yesterday_recap.get('stats'), dict) else yesterday_recap
+        won = stats.get('won')
+        lost = stats.get('lost')
+        acc = _safe_float(stats.get('accuracy'))
+        roi = _safe_float(stats.get('roi'))
+        bits = []
+        if won is not None and lost is not None:
+            bits.append(f'<b>{won}W / {lost}L</b>')
+        if acc is not None:
+            bits.append(f'Trafność: <b>{acc:.1f}%</b>')
+        if roi is not None:
+            bits.append(f'ROI: <b>{roi:+.1f}%</b>')
+        if bits:
+            recap_html = f'<div class="rc">📊 <b>Wyniki wczoraj ({y_day}):</b> {" · ".join(bits)}</div>'
+
+    # Top movers section
+    movers_rows = [_master_row_html(r, include_cause_summary=True) for _, r in movers[:15]]
+    if movers_rows:
+        movers_html = (
+            f'<h2>⚡ Największe ruchy kursów (≥{MOVER_MIN_ABS_PCT:.0f}%)</h2>'
+            '<table class="t"><tr><th>Godz.</th><th>Mecz</th><th class="c">Typ</th>'
+            '<th class="r">Open→08→15→Teraz</th><th class="r">Fair</th><th>Przyczyna / Skład</th></tr>'
+            f'{"".join(movers_rows)}</table>'
+        )
+    else:
+        movers_html = (
+            '<h2>⚡ Największe ruchy kursów</h2>'
+            '<p class="mu">Brak zarejestrowanych ruchów ≥3% na wytypowaną stronę w tym oknie.</p>'
+        )
+
+    sport_summary_line = ' · '.join(
+        f"{en.SPORT_EMOJI.get(sp, '🏅')} {_esc(en.SPORT_LABEL.get(sp, sp.replace('_', ' ').title()))} {cnt}"
+        for sp, cnt in sorted(sport_counts.items(), key=lambda x: -x[1])
+    )
+    omitted_tt_note = (
+        f'<p class="mu">Ponadto {omitted_tt} dodatkowych typów Grade A z tenisa stołowego dostępnych w aplikacji.</p>'
+        if omitted_tt > 0 else ''
+    )
+
+    subject = (
+        f'{emoji} [{slot_label}] PicklyPro — Grade A ({len(grade_a_rows)}), '
+        f'Ruchy kursów (▼{drops_n}/▲{rises_n}) — {day}'
+    )
+
+    def _render(ga_slice: List[Dict[str, Any]], gb_limit: int, movers_limit: int, part_label: str = '') -> str:
+        if ga_slice:
+            ga_html = ''.join(_compact_card_html(r, merged_standings.get(r['sport']) or {}) for r in ga_slice)
+        else:
+            ga_html = '<div class="mv mvf">Brak gotowych typów Grade A na ten moment — sprawdź poniżej najsilniejsze typy Grade B lub otwórz panel na żywo.</div>'
+            if grade_b_rows and not part_label:
+                ga_html += ''.join(_compact_card_html(r, merged_standings.get(r['sport']) or {}) for r in grade_b_rows[:5])
+
+        m_html = movers_html
+        if movers_limit < len(movers_rows):
+            if movers_limit > 0:
+                m_html = (
+                    f'<h2>⚡ Największe ruchy kursów (≥{MOVER_MIN_ABS_PCT:.0f}%)</h2>'
+                    '<table class="t"><tr><th>Godz.</th><th>Mecz</th><th class="c">Typ</th>'
+                    '<th class="r">Open→08→15→Teraz</th><th class="r">Fair</th><th>Przyczyna / Skład</th></tr>'
+                    f'{"".join(movers_rows[:movers_limit])}</table>'
+                )
+            else:
+                m_html = ''
+
+        gb_html = ''
+        if gb_limit > 0 and grade_b_rows:
+            b_body = ''.join(_master_row_html(r, include_cause_summary=False) for r in grade_b_rows[:gb_limit])
+            more_b = (
+                f'<div class="mu" style="margin-top:4px;">Pokazano {min(gb_limit, len(grade_b_rows))} z {len(grade_b_rows)} typów Grade B. Pełna lista na picklypro.com.</div>'
+                if len(grade_b_rows) > gb_limit else ''
+            )
+            gb_html = (
+                f'<h2>📋 Skrót Grade B ({len(grade_b_rows)})</h2>'
+                '<table class="t"><tr><th>Godz.</th><th>Mecz</th><th class="c">Typ</th>'
+                '<th class="r">Kurs</th><th class="r">Fair</th><th>Ruch / Skład</th></tr>'
+                f'{b_body}</table>{more_b}'
+            )
+
+        return (
+            '<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><style>'
+            'body{font-family:Arial,sans-serif;font-size:12px;color:#1e293b;margin:0;padding:10px;background:#f1f5f9}'
+            '.hd{background:linear-gradient(135deg,#0f172a,#1e3a8a);color:#fff;padding:14px 16px;border-radius:10px;margin-bottom:10px}'
+            '.hd h1{margin:0;font-size:17px}.hd p{margin:4px 0 10px;font-size:11px;color:#cbd5e1}'
+            '.cta{display:inline-block;background:#f59e0b;color:#0f172a!important;text-decoration:none;font-weight:700;padding:8px 14px;border-radius:7px;font-size:12px}'
+            '.al{background:#fef2f2;border:1px solid #fca5a5;color:#991b1b;border-radius:7px;padding:7px 10px;margin-bottom:8px;font-size:11px}'
+            '.rc{background:#eef2ff;border:1px solid #c7d2fe;color:#1e3a8a;border-radius:7px;padding:7px 10px;margin-bottom:8px;font-size:11px}'
+            '.kpi{width:100%;border-collapse:separate;border-spacing:5px;margin:0 -5px 8px}'
+            '.kpi td{background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:7px;text-align:center;width:20%}'
+            '.kpi b{display:block;font-size:17px;color:#0f172a}.kpi span{font-size:10px;color:#64748b}'
+            'h2{font-size:13px;color:#0f172a;margin:12px 0 6px;border-bottom:2px solid #cbd5e1;padding-bottom:2px}'
+            '.cd{background:#fff;border:1px solid #cbd5e1;border-radius:8px;padding:8px 10px;margin-bottom:7px}'
+            '.ch{font-size:13px;margin-bottom:4px}.tm{background:#ea580c;color:#fff;padding:1px 5px;border-radius:4px;font-size:10px;font-weight:700}'
+            '.lg{float:right;font-size:10px;color:#64748b}'
+            '.g{display:inline-block;padding:0 5px;border-radius:4px;font-weight:700;font-size:10px;color:#fff;margin-left:3px}'
+            '.gA{background:#16a34a}.gB{background:#2563eb}.gC{background:#d97706}.gD{background:#64748b}.gF,.g-{background:#94a3b8}'
+            '.pk{background:#ecfdf5;border-left:3px solid #16a34a;padding:4px 7px;margin:4px 0;font-size:11px;border-radius:3px}'
+            '.mv{padding:4px 7px;margin:4px 0;border-radius:4px;font-size:11px}'
+            '.mvd{background:#f0fdf4;border:1px solid #86efac;color:#14532d}'
+            '.mvu{background:#fef2f2;border:1px solid #fca5a5;color:#7f1d1d}'
+            '.mvf{background:#f8fafc;border:1px solid #e2e8f0;color:#475569}'
+            '.dn{color:#15803d;font-weight:700}.up{color:#b91c1c;font-weight:700}.fl{color:#94a3b8}'
+            '.cs{margin-top:2px;font-size:10px;color:#334155}'
+            '.sq{border:1px solid #e2e8f0;border-radius:5px;padding:4px 6px;margin:4px 0;font-size:10px;background:#fff}'
+            '.sqh{font-weight:700;margin-bottom:2px;color:#1e3a8a}'
+            '.sqt{width:100%;border-collapse:collapse}.sqt td{width:50%;vertical-align:top;padding:1px 4px;font-size:10px;border-right:1px solid #f1f5f9}'
+            '.ssb,.swb,.smb,.snb{float:right;padding:0 5px;border-radius:4px;font-size:9px;color:#fff}'
+            '.ssb{background:#16a34a}.swb{background:#dc2626}.smb{background:#2563eb}.snb{background:#64748b}'
+            '.sf{background:#eef2ff;border-left:3px solid #6366f1;padding:3px 6px;margin:3px 0;font-size:10px;color:#312e81;border-radius:3px}'
+            '.ft,.st,.ai{font-size:10px;color:#475569;margin-top:3px}.st{color:#1e3a8a}.ai{color:#334155;font-style:italic}'
+            '.t{width:100%;border-collapse:collapse;background:#fff;border:1px solid #e2e8f0;font-size:11px;margin-bottom:6px}'
+            '.t th{background:#f1f5f9;color:#334155;text-align:left;padding:4px 5px;border-bottom:1px solid #cbd5e1;font-size:10px}'
+            '.t td{padding:3px 5px;border-bottom:1px solid #f1f5f9;vertical-align:top}'
+            '.tp{margin:4px 0 8px;padding-left:18px;font-size:11px;line-height:1.5}'
+            '.c{text-align:center;white-space:nowrap}.r{text-align:right;white-space:nowrap}.n{font-size:10px;color:#475569}'
+            '.mu{color:#64748b;font-size:10px}.lk{color:#1d4ed8;text-decoration:none;font-weight:700;float:right}'
+            '.ss{color:#15803d;font-weight:700}.sw{color:#b91c1c;font-weight:700}.sm{color:#1d4ed8}'
+            '</style></head><body>'
+            f'<div class="hd"><h1>{emoji} PicklyPro — {_esc(slot_label)}{_esc(part_label)} ({_esc(day)})</h1>'
+            f'<p>{_esc(slot_subtitle)} · Brak spamu: maile tylko 06:00 i 16:00 (weekend +13:00)</p>'
+            '<a class="cta" href="https://picklypro.com/grade-a">👑 Otwórz panel Grade A + Analizę Kursów w aplikacji →</a></div>'
+            f'{alert_html}{recap_html}'
+            '<table class="kpi"><tr>'
+            f'<td><b style="color:#16a34a">{len(grade_a_rows)}</b><span>Grade A</span></td>'
+            f'<td><b style="color:#2563eb">{len(grade_b_rows)}</b><span>Grade B</span></td>'
+            f'<td><b style="color:#15803d">{drops_n}</b><span>Spadki ▼ (za)</span></td>'
+            f'<td><b style="color:#b91c1c">{rises_n}</b><span>Wzrosty ▲ (przeciw)</span></td>'
+            f'<td><b style="color:#1d4ed8">{with_cause_n}</b><span>Z przyczyną</span></td>'
+            '</tr></table>'
+            f'<h2>👑 Grade A Exclusive — pełna analiza kursów i składów ({len(grade_a_rows)})</h2>'
+            f'{ga_html}{omitted_tt_note}'
+            f'{"" if part_label else m_html}'
+            f'{"" if part_label else top_html}'
+            f'{"" if part_label else gb_html}'
+            + (f'<p class="mu">Sporty w raporcie: {sport_summary_line}</p>' if sport_summary_line else '')
+            + '<p class="mu" style="text-align:center;margin-top:12px;">Wszystkie workflow pracują normalnie w tle · Pełna oferta, tabele i ruchy kursów na <a href="https://picklypro.com">picklypro.com</a></p>'
+            '</body></html>'
+        )
+
+    # First try fitting everything into ONE single email (< 94 KB) by trimming Grade B / movers if needed.
+    for gb_lim, mv_lim in ((20, 15), (10, 15), (5, 10), (0, 10), (0, 5), (0, 0)):
+        html = _render(grade_a_rows, gb_lim, mv_lim)
+        sz = len(html.encode('utf-8'))
+        if sz <= GMAIL_SAFE_BYTES:
+            return [{
+                'subject': subject,
+                'html': html,
+                'count': len(grade_a_rows) or len(all_for_kpi),
+                'bytes': sz,
+            }]
+
+    # Fallback: only if Grade A cards ALONE exceed 94 KB, split Grade A cleanly.
+    def _split_ga(chunk: List[Dict[str, Any]]) -> List[Tuple[List[Dict[str, Any]], str]]:
+        h = _render(chunk, 0, 0, part_label=' ')
+        if len(h.encode('utf-8')) <= GMAIL_SAFE_BYTES or len(chunk) <= 1:
+            return [(chunk, h)]
+        mid = len(chunk) // 2
+        return _split_ga(chunk[:mid]) + _split_ga(chunk[mid:])
+
+    parts = _split_ga(grade_a_rows)
+    out: List[Dict[str, Any]] = []
+    for idx, (chunk, html) in enumerate(parts, 1):
+        out.append({
+            'subject': f'{subject} (cz. {idx}/{len(parts)})',
+            'html': html,
+            'count': len(chunk),
+            'bytes': len(html.encode('utf-8')),
+        })
+    return out
+
+
 def main() -> int:
-    ap = argparse.ArgumentParser(description='Final 16:45 Warsaw PicklyPro Engine email digest')
+    ap = argparse.ArgumentParser(description='PicklyPro scheduled digest & final afternoon emailer')
     ap.add_argument('--date', default='', help='Target date YYYY-MM-DD (default: today Europe/Warsaw)')
+    ap.add_argument('--slot', default='auto', choices=['auto', '06', '13', '16'], help='Digest window slot')
+    ap.add_argument('--digest-only', action='store_true', help='Send ONE consolidated Grade A + odds-movement digest email')
     ap.add_argument('--to', default=os.getenv('EMAIL_RECIPIENT', ''))
     ap.add_argument('--from-email', default=os.getenv('EMAIL_SENDER', ''))
     ap.add_argument('--password', default=os.getenv('EMAIL_PASSWORD', ''))
     ap.add_argument('--provider', default='gmail', choices=['gmail', 'outlook', 'yahoo'])
     ap.add_argument('--dry-run', action='store_true')
-    ap.add_argument('--force', action='store_true', help='Send even if afternoon ledger exists for this date')
+    ap.add_argument('--force', action='store_true', help='Send even if ledger already exists for this date/slot')
     ap.add_argument('--out-dir', default='', help='Optional directory to write preview HTML files')
     args = ap.parse_args()
 
     day = args.date.strip() or _today_warsaw()
-    ledger_path = os.path.join(ROOT, 'outputs', f'pickly_afternoon_sent_{day}.json')
+    slot = _infer_warsaw_slot() if args.slot == 'auto' else args.slot
+    ledger_name = f'pickly_digest_sent_{day}_{slot}.json' if args.digest_only else f'pickly_afternoon_sent_{day}.json'
+    ledger_path = os.path.join(ROOT, 'outputs', ledger_name)
     if os.path.isfile(ledger_path) and not args.force and not args.dry_run:
-        print(f'ℹ️ Afternoon 16:45 digest already sent for {day} ({ledger_path}) — skipping (use --force to resend).')
+        print(f'ℹ️ Digest already sent for {day} ({ledger_name}) — skipping (use --force to resend).')
         return 0
 
     rows, standings_by_sport = collect_afternoon_data(day, root=ROOT)
-    if not rows:
-        print(f'ℹ️ Brak zakwalifikowanych zdarzeń PicklyPro Engine z kursami dla {day}.')
-        return 0
+    if args.digest_only:
+        emails = build_scheduled_digest_emails(day, rows, standings_by_sport, slot=slot, root=ROOT)
+        if not emails:
+            print(f'ℹ️ Brak danych do wysłania w oknie {slot}:00 dla {day}.')
+            return 0
+        print(f'📧 [Digest {slot}:00] {day}: {len(rows)} zdarzeń silnika → {len(emails)} mail(i)')
+    else:
+        if not rows:
+            print(f'ℹ️ Brak zakwalifikowanych zdarzeń PicklyPro Engine z kursami dla {day}.')
+            return 0
+        emails = build_afternoon_emails(day, rows, standings_by_sport)
+        print(f'📧 [16:45 Finał] {day}: {len(rows)} zdarzeń → {len(emails)} maili')
 
-    emails = build_afternoon_emails(day, rows, standings_by_sport)
-    print(f'📧 [16:45 Finał] {day}: {len(rows)} zdarzeń → {len(emails)} maili')
     for i, item in enumerate(emails, 1):
         print(f"   [{i}] {item['bytes'] / 1024:5.1f} KB | {item['count']:3d} meczów | {item['subject']}")
 
     if args.out_dir:
         os.makedirs(args.out_dir, exist_ok=True)
         for i, item in enumerate(emails, 1):
-            p = os.path.join(args.out_dir, f'afternoon_{day}_{i:02d}.html')
+            prefix = f'digest_{day}_{slot}' if args.digest_only else f'afternoon_{day}'
+            p = os.path.join(args.out_dir, f'{prefix}_{i:02d}.html')
             with open(p, 'w', encoding='utf-8') as fh:
                 fh.write(item['html'])
         print(f'   💾 Zapisano podglądy HTML w {args.out_dir}')
@@ -1068,6 +1523,8 @@ def main() -> int:
         json.dump(
             {
                 'date': day,
+                'slot': slot if args.digest_only else 'afternoon',
+                'digest_only': bool(args.digest_only),
                 'sent_at': datetime.now(timezone.utc).isoformat(),
                 'email_count': sent,
                 'total_matches': len(rows),

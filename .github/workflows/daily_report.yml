@@ -90,6 +90,7 @@ jobs:
           fi
       
       - name: Run Email Scheduler
+        if: github.event_name == 'workflow_dispatch'
         env:
           EMAIL_SENDER: ${{ secrets.EMAIL_SENDER }}
           EMAIL_PASSWORD: ${{ secrets.EMAIL_PASSWORD }}

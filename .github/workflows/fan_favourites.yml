@@ -17,7 +17,7 @@ on:
       email:
         description: 'Wyślij mail SofaScore Fan Favourites'
         type: boolean
-        default: true
+        default: false
       force_email:
         description: 'Wyślij mail nawet bez nowych typów'
         type: boolean
@@ -94,7 +94,7 @@ jobs:
           [ -d fan_parts ] && python tools/fan_favourites.py --merge fan_parts
           python tools/fan_favourites.py --settle --days 3
       - name: Mail Fan Favourites
-        if: github.event.inputs.email != 'false'
+        if: github.event_name == 'workflow_dispatch' && github.event.inputs.email == 'true'
         env:
           EMAIL_RECIPIENT: ${{ secrets.EMAIL_RECIPIENT }}
           EMAIL_SENDER: ${{ secrets.EMAIL_SENDER }}

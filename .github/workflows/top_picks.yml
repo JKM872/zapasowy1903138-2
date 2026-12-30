@@ -132,6 +132,7 @@ jobs:
           git stash pop -q || true
           [ "$ok" = 1 ] || exit 1
       - name: Mail TOP
+        if: github.event_name == 'workflow_dispatch' && github.event.inputs.force_email == 'true'
         env:
           GEMINI_API_KEYS: ${{ secrets.GEMINI_API_KEYS }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}

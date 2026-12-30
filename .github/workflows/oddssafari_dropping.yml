@@ -71,7 +71,7 @@ on:
       send_email:
         description: 'Send email with dropping odds results'
         required: false
-        default: true
+        default: false
         type: boolean
 
 env:
@@ -194,7 +194,7 @@ jobs:
             $EXTRA
 
       - name: Send Dropping Odds email (${{ matrix.sport }})
-        if: steps.skip-check.outputs.skip != 'true' && success() && github.event.inputs.send_email != 'false'
+        if: steps.skip-check.outputs.skip != 'true' && success() && github.event_name == 'workflow_dispatch' && github.event.inputs.send_email == 'true'
         env:
           EMAIL_RECIPIENT: ${{ secrets.EMAIL_RECIPIENT }}
           EMAIL_SENDER: ${{ secrets.EMAIL_SENDER }}

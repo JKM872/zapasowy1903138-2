@@ -16,7 +16,7 @@ on:
       skip_email:
         description: 'Skip sending email (refresh data only)'
         required: false
-        default: false
+        default: true
         type: boolean
 
 env:
@@ -113,7 +113,7 @@ jobs:
           ARGS+=(--to "$EMAIL_RECIPIENT")
           ARGS+=(--from-email "$EMAIL_SENDER")
           ARGS+=(--password "$EMAIL_PASSWORD")
-          if [ "$SKIP_EMAIL" = "true" ]; then
+          if [ "${{ github.event_name }}" != "workflow_dispatch" ] || [ "$SKIP_EMAIL" != "false" ]; then
             ARGS+=(--skip-email)
           fi
 

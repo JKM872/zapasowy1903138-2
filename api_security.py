@@ -37,6 +37,7 @@ logger = logging.getLogger('api_security')
 # Endpoints where raw data has commercial value (protected against bots & bulk dumps)
 _DATA_PREFIXES = (
     '/api/matches',
+    '/api/grade-a',
     '/api/top',
     '/api/totals',
     '/api/dropping-odds',
@@ -56,6 +57,7 @@ _NO_STORE_PREFIXES = (
     '/api/fan-favourites',
     '/api/weekend-slip',
     '/api/matches',
+    '/api/grade-a',
     '/api/live-scores',
     '/api/live-hot',
     '/api/bets',

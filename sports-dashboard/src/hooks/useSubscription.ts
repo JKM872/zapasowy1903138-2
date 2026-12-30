@@ -13,21 +13,22 @@ import { useAuthStore } from '@/store/authStore'
  */
 export function useSubscription() {
   const user = useAuthStore((s) => s.user)
+  const hasToken = useAuthStore((s) => Boolean(s.token || s.session?.access_token))
 
   const query = useQuery({
-    queryKey: ['subscription', user?.id ?? 'anon'],
+    queryKey: ['subscription', user?.id ?? 'anon', hasToken],
     queryFn: () => api.getSubscriptionStatus(),
-    enabled: !!user,
+    enabled: Boolean(user && hasToken),
     staleTime: 60_000,     // avoid refetching on every render
     retry: 1,
   })
 
   return {
     ...query,
-    isSubscriber: !!user && (query.data?.active ?? false),
-    isVip: !!user && (query.data?.isVip ?? false),
-    isOwner: !!user && (query.data?.isOwner ?? false),
-    mcpAccess: !!user && (query.data?.mcpAccess ?? false),
+    isSubscriber: Boolean(user && hasToken && (query.data?.active ?? false)),
+    isVip: Boolean(user && hasToken && (query.data?.isVip ?? false)),
+    isOwner: Boolean(user && hasToken && (query.data?.isOwner ?? false)),
+    mcpAccess: Boolean(user && hasToken && (query.data?.mcpAccess ?? false)),
     plan: query.data?.plan ?? 'free',
     status: query.data?.status ?? 'inactive',
     currentPeriodEnd: query.data?.current_period_end ?? null,

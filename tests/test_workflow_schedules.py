@@ -106,7 +106,7 @@ def test_dst_gates_are_immune_to_cron_delay():
         'odds_movement_intel.yml',
         'oddssafari_upcoming.yml',
     )
-    cron_re = re.compile(r"['\"](\d+\s+[\d,*/-]+\s+\*\s+\*\s+\*)['\"]")
+    cron_re = re.compile(r"['\"](\d+\s+[\d,*/-]+\s+\*\s+\*\s+[\d,*/-]+)['\"]")
     for name in dst_workflows:
         text, crons = _load(os.path.join(WF, name))
         assert 'github.event.schedule' in text, f'{name} missing github.event.schedule'
@@ -123,3 +123,51 @@ def test_dst_gates_are_immune_to_cron_delay():
                 f'{base} must gate DST skips on TZ offset + github.event.schedule'
             )
         assert 'not 09 or 15' not in text, f'{base} still uses wall-clock LOCAL_HOUR schedule skip'
+
+
+def test_only_scheduled_digest_sends_automatic_owner_emails():
+    """Only pickly_afternoon_email.yml fires automatic owner emails (06/13wknd/16 PL); others stay muted on schedule."""
+    digest_text, digest_crons = _load(os.path.join(WF, 'pickly_afternoon_email.yml'))
+    assert digest_crons == [
+        '5 4 * * *',
+        '5 5 * * *',
+        '5 11 * * 6,0',
+        '5 12 * * 6,0',
+        '5 14 * * *',
+        '5 15 * * *',
+    ]
+    assert '--digest-only' in digest_text
+
+    # Workflows using email_notifier.py must set PICKLY_SUPPRESS_SMTP on scheduled runs
+    suppress_wfs = (
+        'pickly_engine.yml',
+        'scrape.yml',
+        'scrape_away.yml',
+        'scrape_baseball.yml',
+        'scrape_forebet.yml',
+        'scrape_table_tennis_aiscore_home.yml',
+        'scrape_table_tennis_aiscore_away.yml',
+    )
+    for name in suppress_wfs:
+        text, _ = _load(os.path.join(WF, name))
+        assert 'PICKLY_SUPPRESS_SMTP' in text, f'{name} missing PICKLY_SUPPRESS_SMTP guard'
+
+    # Workflows with separate mail steps must gate SMTP on explicit workflow_dispatch
+    dispatch_gated_wfs = (
+        'oddssafari_dropping.yml',
+        'oddssafari_upcoming.yml',
+        'fan_favourites.yml',
+        'top_picks.yml',
+        'daily_digest.yml',
+        'daily_report.yml',
+        'check_results.yml',
+        'refresh_qualified_noon.yml',
+        'watchdog.yml',
+        'failure_alert.yml',
+    )
+    for name in dispatch_gated_wfs:
+        text, _ = _load(os.path.join(WF, name))
+        assert 'workflow_dispatch' in text, f'{name} missing workflow_dispatch gate'
+
+    _, worth_crons = _load(os.path.join(WF, 'dropping_odds_worth_email.yml'))
+    assert not worth_crons, 'dropping_odds_worth_email.yml must not run on schedule'

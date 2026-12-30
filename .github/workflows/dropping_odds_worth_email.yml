@@ -7,10 +7,6 @@ name: "Dropping Odds - mail 'zarabialo'"
 # Only moves the advisor marks "warto" go out, each one once (a per-day ledger
 # in outputs/ remembers what was sent), and a run with nothing new sends nothing.
 on:
-  schedule:
-    - cron: '37 11 * * *'
-    - cron: '37 14 * * *'
-    - cron: '37 17 * * *'
   workflow_dispatch:
     inputs:
       dry_run:

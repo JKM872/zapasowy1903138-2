@@ -90,7 +90,7 @@ on:
       send_email:
         description: 'E-mail the new/changed fixtures'
         required: false
-        default: true
+        default: false
         type: boolean
       min_score:
         description: 'Only e-mail fixtures scoring at least this (0 = no floor)'
@@ -279,7 +279,7 @@ jobs:
       # repository history. Keys are unique per run and read back by prefix,
       # since a cache entry cannot be overwritten.
       - name: Restore mail state (${{ matrix.sport }})
-        if: github.event.inputs.send_email != 'false' && github.event.inputs.dry_run != 'true'
+        if: github.event_name == 'workflow_dispatch' && github.event.inputs.send_email == 'true' && github.event.inputs.dry_run != 'true'
         uses: actions/cache/restore@v4
         with:
           path: outputs/upcoming_mailed_*.json
@@ -289,7 +289,7 @@ jobs:
 
       - name: E-mail the digest (${{ matrix.sport }})
         id: mail
-        if: success() && github.event.inputs.send_email != 'false' && github.event.inputs.dry_run != 'true'
+        if: success() && github.event_name == 'workflow_dispatch' && github.event.inputs.send_email == 'true' && github.event.inputs.dry_run != 'true'
         env:
           EMAIL_RECIPIENT: ${{ secrets.EMAIL_RECIPIENT }}
           EMAIL_SENDER: ${{ secrets.EMAIL_SENDER }}

@@ -7,19 +7,31 @@ import { format } from 'date-fns'
 import * as api from '@/lib/api'
 import { useFilterStore } from '@/store/filterStore'
 import { useAuthStore } from '@/store/authStore'
+import { useSubscription } from '@/hooks/useSubscription'
 
 export function useMatches() {
-  const { sport, date, search } = useFilterStore()
+  const { sport, date, search, gradeFilter } = useFilterStore()
+  const initialized = useAuthStore((s) => s.initialized)
   const userId = useAuthStore((s) => s.user?.id ?? 'anon')
+  const hasToken = useAuthStore((s) => Boolean(s.token || s.session?.access_token))
   // No date picked = the "Today" tab the carousel highlights. Asking the API
   // for "latest" returned tomorrow's still-empty day ("No events").
   const dateStr = format(date ?? new Date(), 'yyyy-MM-dd')
 
   const q = useInfiniteQuery({
-    // userId in the key so matches refetch after login/logout - the server
-    // unlocks Grade A for active subscribers based on the auth token.
-    queryKey: ['matches', sport, dateStr ?? 'latest', search, userId],
-    queryFn: ({ pageParam }) => api.getMatches({ sport, date: dateStr, search, page: pageParam, per_page: 200, sort: 'board' }),
+    // userId + hasToken in the key and enabled: initialized so matches never fire
+    // an anonymous request before Firebase/Supabase finishes hydrating the session.
+    queryKey: ['matches', sport, dateStr ?? 'latest', search, gradeFilter ?? 'all', userId, hasToken],
+    queryFn: ({ pageParam }) => api.getMatches({
+      sport,
+      date: dateStr,
+      search,
+      grade: gradeFilter === 'A' ? 'A' : undefined,
+      page: pageParam,
+      per_page: 200,
+      sort: 'board',
+    }),
+    enabled: initialized,
     initialPageParam: 1,
     getNextPageParam: (last) => {
       const m = last.meta
@@ -34,7 +46,7 @@ export function useMatches() {
   return {
     data: first ? { ...first, data: rows } : undefined,
     total: first?.meta?.total ?? rows.length,
-    isLoading: q.isLoading,
+    isLoading: !initialized || q.isLoading,
     isError: q.isError,
     error: q.error,
     fetchNextPage: q.fetchNextPage,
@@ -42,11 +54,29 @@ export function useMatches() {
     isFetchingNextPage: q.isFetchingNextPage,
   }
 }
-export function useMatchDetail(id: string) {
+
+export function useGradeAMatches(params?: { date?: string; sport?: string }) {
+  const initialized = useAuthStore((s) => s.initialized)
+  const userId = useAuthStore((s) => s.user?.id ?? 'anon')
+  const hasToken = useAuthStore((s) => Boolean(s.token || s.session?.access_token))
+  const { isSubscriber: subActive } = useSubscription()
   return useQuery({
-    queryKey: ['match', id],
+    queryKey: ['grade-a', params?.date ?? 'latest', params?.sport ?? 'all', userId, hasToken, subActive ? 'pro' : 'free'],
+    queryFn: () => api.getGradeAMatches(params),
+    enabled: initialized,
+    staleTime: 60_000,
+    refetchInterval: 180_000,
+  })
+}
+
+export function useMatchDetail(id: string) {
+  const initialized = useAuthStore((s) => s.initialized)
+  const userId = useAuthStore((s) => s.user?.id ?? 'anon')
+  const hasToken = useAuthStore((s) => Boolean(s.token || s.session?.access_token))
+  return useQuery({
+    queryKey: ['match', id, userId, hasToken],
     queryFn: () => api.getMatch(id),
-    enabled: !!id,
+    enabled: initialized && !!id,
   })
 }
 
@@ -61,7 +91,9 @@ export function useMatchLookup(
   },
   enabled = true,
 ) {
+  const initialized = useAuthStore((s) => s.initialized)
   const userId = useAuthStore((s) => s.user?.id ?? 'anon')
+  const hasToken = useAuthStore((s) => Boolean(s.token || s.session?.access_token))
   const hasKey = Boolean(params.id || params.eventId || (params.home && params.away))
   return useQuery({
     queryKey: [
@@ -73,9 +105,10 @@ export function useMatchLookup(
       params.home ?? '',
       params.away ?? '',
       userId,
+      hasToken,
     ],
     queryFn: () => api.lookupMatch(params),
-    enabled: enabled && hasKey,
+    enabled: initialized && enabled && hasKey,
     staleTime: 60_000,
     retry: 1,
   })
@@ -98,10 +131,13 @@ export function useAvailableDates() {
 }
 
 export function useLiveScores(sport: string = 'all') {
+  const initialized = useAuthStore((s) => s.initialized)
   const userId = useAuthStore((s) => s.user?.id ?? 'anon')
+  const hasToken = useAuthStore((s) => Boolean(s.token || s.session?.access_token))
   return useQuery({
-    queryKey: ['live-scores', sport || 'all', userId],
+    queryKey: ['live-scores', sport || 'all', userId, hasToken],
     queryFn: () => api.getLiveScores(sport || 'all'),
+    enabled: initialized,
     staleTime: 10_000,            // 10s stale
     refetchInterval: 20_000,      // Poll every 20s
     refetchIntervalInBackground: false,  // Stop when tab is inactive
@@ -109,11 +145,13 @@ export function useLiveScores(sport: string = 'all') {
 }
 
 export function useLiveHotMatches(sport: string = 'all', enabled = true) {
+  const initialized = useAuthStore((s) => s.initialized)
   const userId = useAuthStore((s) => s.user?.id ?? 'anon')
+  const hasToken = useAuthStore((s) => Boolean(s.token || s.session?.access_token))
   return useQuery({
-    queryKey: ['live-hot', sport || 'all', userId],
+    queryKey: ['live-hot', sport || 'all', userId, hasToken],
     queryFn: () => api.getLiveHotMatches(sport || 'all'),
-    enabled,
+    enabled: initialized && enabled,
     staleTime: 20_000,
     refetchInterval: enabled ? 45_000 : false,
     refetchIntervalInBackground: false,

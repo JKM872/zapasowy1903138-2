@@ -14,7 +14,7 @@ on:
         description: 'Send the e-mail'
         type: boolean
         required: false
-        default: true
+        default: false
 permissions:
   contents: write
 jobs:
@@ -49,7 +49,10 @@ jobs:
         run: |
           D="${{ github.event.inputs.date }}"; [ -z "$D" ] && D=$(date -u +%F)
           echo "DAY=$D" >> "$GITHUB_ENV"
-          EM="--email"; [ "${{ github.event.inputs.email }}" = "false" ] && EM=""
+          EM=""
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ github.event.inputs.email }}" = "true" ]; then
+            EM="--email"
+          fi
           python tools/daily_digest.py "$D" $EM
       - name: Commit digest
         run: |

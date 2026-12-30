@@ -35,6 +35,7 @@ const requiredFiles = [
   'my-bets.html',
   'leaderboard.html',
   'top.html',
+  'grade-a.html',
   'fan-favourites.html',
   'how-to-use.html',
   'team.html',

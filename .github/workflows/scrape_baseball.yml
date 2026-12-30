@@ -8,6 +8,12 @@ on:
 
   # Allow manual trigger
   workflow_dispatch:
+    inputs:
+      send_email:
+        description: 'Send email notification'
+        required: false
+        default: false
+        type: boolean
 
 env:
   PYTHONIOENCODING: utf-8
@@ -83,6 +89,7 @@ jobs:
           SOFASCORE_COOKIES: ${{ secrets.SOFASCORE_COOKIES }}
           SOFASCORE_RELAY: ${{ secrets.SOFASCORE_RELAY }}
           SOFASCORE_LISTING_CACHE_DIR: /tmp/sofa_listing
+          PICKLY_SUPPRESS_SMTP: ${{ (github.event_name == 'workflow_dispatch' && github.event.inputs.send_email == 'true') && '0' || '1' }}
         run: |
           echo "⚾ Scraping baseball..."
           TODAY=$(date +%Y-%m-%d)

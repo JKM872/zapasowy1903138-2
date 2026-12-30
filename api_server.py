@@ -1039,6 +1039,8 @@ def apply_paywall(match: dict, is_subscriber: bool) -> dict:
     match['teamNews'] = None
     match['squadAnalysis'] = None
     match['picklyEngine'] = None
+    match['fairOdds'] = None
+    match['bookmakerVigPct'] = None
     match['availability'] = None
     match['availabilityInfo'] = None
     match['confidence'] = 0
@@ -1148,7 +1150,7 @@ def _apply_odds_and_news(matches: list, date_str) -> None:
             h, a = m.get('homeTeam') or '', m.get('awayTeam') or ''
             # Same pick the row shows (MatchRow.tsx): engine, Forebet, SofaScore vote.
             side = om.side_of_pick(om.displayed_pick(m), h, a)
-            om.enrich(m, date_str, m.get('sport') or '', h, a, side or 'home')
+            om.enrich(m, date_str, m.get('sport') or '', h, a, side or 'home', root=om.ROOT)
             mv = m.get('oddsMove')
             if mv and not side:
                 # No pick on this match: report home/away moves, no verdict.
@@ -1158,11 +1160,105 @@ def _apply_odds_and_news(matches: list, date_str) -> None:
                         f"away {om.arrow(mv['opponent'])}" if mv.get('opponent') else '']
                 mv['line'] = 'Odds move: ' + ', '.join(b for b in bits if b)
             if sa is not None:
-                sq = sa.analyze_squads(m, date_str, m.get('sport') or '', h, a, pick_side=side)
+                sq = sa.analyze_squads(m, date_str, m.get('sport') or '', h, a, pick_side=side, root=sa.ROOT)
                 if sq.get('hasData'):
                     m['squadAnalysis'] = sq
         except Exception as e:
             logger.debug('odds/news enrich failed: %s', e)
+
+
+def _attach_fair_odds(m: dict) -> None:
+    """Attach de-vigged fair odds and bookmaker margin % for the picked side."""
+    od = m.get('odds')
+    if not isinstance(od, dict):
+        return
+    ho = _valid_odd(od.get('home'))
+    do = _valid_odd(od.get('draw'))
+    ao = _valid_odd(od.get('away'))
+    vals = [v for v in (ho, do, ao) if v and v > 1.0]
+    if len(vals) < 2:
+        return
+    inv_sum = sum(1.0 / v for v in vals)
+    if inv_sum <= 0:
+        return
+    vig_pct = (inv_sum - 1.0) * 100.0
+    m['bookmakerVigPct'] = round(vig_pct, 2)
+    pick_raw = (
+        (m.get('scoring') or {}).get('pick')
+        or (m.get('forebet') or {}).get('prediction')
+        or ''
+    )
+    try:
+        import odds_movement as om
+        side = om.side_of_pick(str(pick_raw), m.get('homeTeam') or '', m.get('awayTeam') or '')
+    except Exception:
+        side = None
+    if side is None:
+        ps = str(pick_raw).strip().upper()
+        if ps in ('1', 'A', 'HOME'):
+            side = 'home'
+        elif ps in ('2', 'B', 'AWAY'):
+            side = 'away'
+        elif ps in ('X', 'DRAW'):
+            side = 'draw'
+    pick_o = ho if side == 'home' else (ao if side == 'away' else (do if side == 'draw' else None))
+    if pick_o and pick_o > 1.0:
+        fair_prob = (1.0 / pick_o) / inv_sum
+        if fair_prob > 0:
+            m['fairOdds'] = round(1.0 / fair_prob, 2)
+
+
+def _available_local_dates(limit: int = 14) -> list[str]:
+    """Return newest local match dates (YYYY-MM-DD), descending."""
+    import re
+    pattern = re.compile(r'(\d{4}-\d{2}-\d{2})')
+    dates = set()
+    for f in glob.glob(os.path.join(RESULTS_DIR, '*.json')):
+        if _sport_from_filename(f) is None:
+            continue
+        mm = pattern.search(os.path.basename(f))
+        if mm:
+            dates.add(mm.group(1))
+    return sorted(dates, reverse=True)[:limit]
+
+
+def _load_and_dedup_local_matches(date_str: str, sport: str = 'all') -> list[dict]:
+    """Load, normalize, and deduplicate local result matches for one date."""
+    out: list[dict] = []
+    files = find_result_files(date_str, sport if sport != 'all' else None)
+    for f in files:
+        file_sport = _sport_from_filename(f)
+        if file_sport is None:
+            continue
+        for m in load_matches_from_file(f):
+            if not isinstance(m, dict):
+                continue
+            if not m.get('sport'):
+                m = {**m, 'sport': file_sport}
+            normalized = normalize_match(m)
+            if not (normalized.get('homeTeam') and normalized.get('awayTeam')):
+                continue
+            if sport != 'all' and normalized['sport'] != sport:
+                continue
+            out.append(normalized)
+    seen = {}
+    for m in out:
+        key = (m.get('sport'), (m.get('homeTeam') or '').strip().lower(),
+               (m.get('awayTeam') or '').strip().lower(), m.get('time') or '')
+        prev = seen.get(key)
+        if prev is None:
+            seen[key] = m
+            continue
+        keep, other = (m, prev) if _richness(m) > _richness(prev) else (prev, m)
+        if not keep.get('sofascoreEventId') and other.get('sofascoreEventId'):
+            keep = {**keep, 'sofascoreEventId': other['sofascoreEventId']}
+            o_url = (other.get('sofascore') or {}).get('url') if isinstance(other.get('sofascore'), dict) else None
+            if o_url:
+                ks = keep.get('sofascore') if isinstance(keep.get('sofascore'), dict) else {}
+                if not ks.get('url'):
+                    keep['sofascore'] = {**ks, 'url': o_url}
+        seen[key] = keep
+    return list(seen.values())
 
 
 @app.route('/api/matches', methods=['GET'])
@@ -1173,6 +1269,7 @@ def get_matches():
     date_str = user_date
     sport = request.args.get('sport', 'all')
     search = request.args.get('search', '').strip().lower()
+    grade_arg = (request.args.get('grade') or '').strip().upper()
     only_qualifying = request.args.get('qualifying', 'false').lower() == 'true'
     include_no_odds = request.args.get('include_no_odds', 'false').lower() == 'true'
     page = request.args.get('page', 1, type=int)
@@ -1284,8 +1381,12 @@ def get_matches():
     all_matches = list(seen.values())
     all_matches.sort(key=lambda m: (_SPORT_ORDER.get(m.get('sport'), 50), m.get('time') or ''))
     if sort_mode == 'board':
-        all_matches.sort(key=lambda m: (0 if m.get('qualifies') else 1 if (m.get('odds') or {}).get('home') else 2,
-                                        _SPORT_ORDER.get(m.get('sport'), 50), m.get('time') or ''))
+        all_matches.sort(key=lambda m: (
+            0 if m.get('qualifies') else 1 if (m.get('odds') or {}).get('home') else 2,
+            0 if (m.get('predictionGrade') or '').upper() == 'A' else 1,
+            _SPORT_ORDER.get(m.get('sport'), 50),
+            m.get('time') or '',
+        ))
     _apply_availability(all_matches, date_str)
     _apply_odds_and_news(all_matches, date_str)
 
@@ -1305,6 +1406,21 @@ def get_matches():
         ]
         logger.debug('Per-sport odds filter: %d -> %d matches', before, len(all_matches))
 
+    # Calculate grade counts BEFORE applying optional grade filter
+    grade_counts: dict[str, int] = {}
+    for m in all_matches:
+        g = (m.get('predictionGrade') or '').strip().upper()
+        if g:
+            grade_counts[g] = grade_counts.get(g, 0) + 1
+
+    if grade_arg:
+        allowed_grades = {g.strip() for g in grade_arg.split(',') if g.strip()}
+        if allowed_grades:
+            all_matches = [
+                m for m in all_matches
+                if (m.get('predictionGrade') or '').strip().upper() in allowed_grades
+            ]
+
     # Calculate stats
     qualifying_count = sum(1 for m in all_matches if m['qualifies'])
     form_adv_count = sum(1 for m in all_matches if m.get('formAdvantage'))
@@ -1319,7 +1435,11 @@ def get_matches():
     start = (page - 1) * per_page
     end = start + per_page
 
-    page_matches = [apply_paywall(dict(m), is_subscriber) for m in all_matches[start:end]]
+    page_matches = []
+    for m in all_matches[start:end]:
+        mc = dict(m)
+        _attach_fair_odds(mc)
+        page_matches.append(apply_paywall(mc, is_subscriber))
     resolve_logos_for_page(page_matches)
 
     return jsonify({
@@ -1339,7 +1459,92 @@ def get_matches():
             'qualifying': qualifying_count,
             'formAdvantage': form_adv_count
         },
-        'sportCounts': sport_counts
+        'sportCounts': sport_counts,
+        'gradeCounts': grade_counts,
+    })
+
+
+@app.route('/api/grade-a', methods=['GET'])
+@optional_auth
+def get_grade_a():
+    """Exclusive Grade A picks enriched with odds movement checkpoints, cause analysis & fair odds."""
+    user_date = (request.args.get('date') or '').strip()
+    date_str = user_date or _latest_local_date() or datetime.now().strftime('%Y-%m-%d')
+    sport = (request.args.get('sport') or 'all').strip().lower()
+    is_subscriber = _current_user_is_subscriber()
+    available_dates = _available_local_dates(limit=14)
+
+    all_matches = _load_and_dedup_local_matches(date_str, 'all')
+    _apply_availability(all_matches, date_str)
+    all_matches = [
+        m for m in all_matches
+        if _has_odds(m)
+        and (m.get('predictionGrade') or '').strip().upper() == 'A'
+        and str(m.get('competitionType') or '').strip().lower() != 'friendly'
+        and not m.get('nationalFriendly')
+    ]
+    _apply_odds_and_news(all_matches, date_str)
+
+    sport_counts: dict[str, int] = {}
+    for m in all_matches:
+        sp = m.get('sport') or 'other'
+        sport_counts[sp] = sport_counts.get(sp, 0) + 1
+
+    if sport and sport != 'all':
+        all_matches = [m for m in all_matches if (m.get('sport') or '').lower() == sport]
+
+    all_matches.sort(key=lambda m: (
+        _SPORT_ORDER.get(m.get('sport'), 50),
+        0 if (m.get('oddsMove') or {}).get('pick') else 1,
+        m.get('time') or '',
+    ))
+
+    with_odds_move = 0
+    drops_for_pick = 0
+    rises_against_pick = 0
+    with_cause = 0
+    with_squad_data = 0
+    out_matches = []
+    for m in all_matches:
+        mv = m.get('oddsMove') if isinstance(m.get('oddsMove'), dict) else {}
+        p_mv = mv.get('pick') if isinstance(mv.get('pick'), dict) else None
+        if p_mv:
+            try:
+                if abs(float(p_mv.get('changePct') or 0.0)) >= 2.0:
+                    with_odds_move += 1
+            except (TypeError, ValueError):
+                pass
+        if mv.get('stance') == 'with':
+            drops_for_pick += 1
+        elif mv.get('stance') == 'against':
+            rises_against_pick += 1
+        cause = mv.get('cause') if isinstance(mv.get('cause'), dict) else None
+        if cause and cause.get('category') not in (None, '', 'market_unknown'):
+            with_cause += 1
+        sq = m.get('squadAnalysis') if isinstance(m.get('squadAnalysis'), dict) else None
+        if sq and sq.get('hasData'):
+            with_squad_data += 1
+        mc = dict(m)
+        _attach_fair_odds(mc)
+        out_matches.append(apply_paywall(mc, is_subscriber))
+
+    resolve_logos_for_page(out_matches)
+
+    return jsonify({
+        'date': date_str,
+        'sport': sport,
+        'isSubscriber': is_subscriber,
+        'availableDates': available_dates,
+        'sportCounts': sport_counts,
+        'summary': {
+            'total': len(out_matches),
+            'withOddsMove': with_odds_move,
+            'dropsForPick': drops_for_pick,
+            'risesAgainstPick': rises_against_pick,
+            'withCause': with_cause,
+            'withSquadData': with_squad_data,
+        },
+        'matches': out_matches,
     })
 
 

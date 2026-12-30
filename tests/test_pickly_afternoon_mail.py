@@ -239,3 +239,138 @@ def test_real_dec29_dry_run_sizes_under_102kb():
     assert len(emails) <= 18, f"Too many emails ({len(emails)}) — risk of inbox flooding!"
     for item in emails:
         assert item['bytes'] < 96_000, f"Oversized email ({item['bytes']} B): {item['subject']}"
+
+
+def test_scheduled_digest_single_email_all_slots(monkeypatch, tmp_path):
+    day = '2026-12-30'
+    prev_day = '2026-12-29'
+    res_dir = tmp_path / 'results'
+    out_dir = tmp_path / 'outputs'
+    res_dir.mkdir()
+    out_dir.mkdir()
+
+    matches = [
+        _mk_match('Alpha FC', 'Beta FC', grade='A', ho=1.80, ao=4.20, pick='1', time_str='17:30'),
+        _mk_match('Gamma FC', 'Delta FC', grade='B', ho=2.00, ao=3.50, pick='1', time_str='19:00'),
+    ]
+    (res_dir / f'matches_{day}_football_forebet.json').write_text(
+        json.dumps({'date': day, 'sport': 'football', 'source': 'pickly_engine', 'matches': matches}),
+        encoding='utf-8',
+    )
+    (res_dir / f'odds_snapshots_{day}_engine.json').write_text(
+        json.dumps({
+            'football|Alpha FC vs Beta FC': [
+                {'ts': f'{day}T07:05:00Z', 'home': 2.05, 'draw': 3.30, 'away': 3.70},
+                {'ts': f'{day}T14:10:00Z', 'home': 1.80, 'draw': 3.45, 'away': 4.20},
+            ],
+        }),
+        encoding='utf-8',
+    )
+    (res_dir / f'odds_causes_{day}.json').write_text(
+        json.dumps({
+            'date': day,
+            'movers': {
+                'football|Alpha FC vs Beta FC': {
+                    'sport': 'football',
+                    'homeTeam': 'Alpha FC',
+                    'awayTeam': 'Beta FC',
+                    'side': 'home',
+                    'morningOdds': 2.05,
+                    'afternoonOdds': 1.80,
+                    'cause': {'category': 'confirmed_xi', 'summary': 'Star forward confirmed.'},
+                }
+            },
+        }),
+        encoding='utf-8',
+    )
+    (out_dir / f'results_summary_{prev_day}.json').write_text(
+        json.dumps({'stats': {'won': 14, 'lost': 6, 'accuracy': 70.0, 'roi': 12.4}}),
+        encoding='utf-8',
+    )
+    (res_dir / f'top_{day}.json').write_text(
+        json.dumps([{'sport': 'football', 'match': 'Alpha FC vs Beta FC', 'pick': 'Alpha FC', 'odds': 1.80, 'grade': 'A'}]),
+        encoding='utf-8',
+    )
+
+    monkeypatch.setattr(om, 'ROOT', str(tmp_path))
+    monkeypatch.setattr(sa, 'ROOT', str(tmp_path))
+    om._CTX.clear()
+    en._AVAIL_CACHE.clear()
+
+    rows, standings = pam.collect_afternoon_data(day, root=str(tmp_path))
+    for slot, expected_label in (('06', '06:00 Poranny'), ('13', '13:00 Weekendowy'), ('16', '16:00 Popołudniowy')):
+        emails = pam.build_scheduled_digest_emails(day, rows, standings, slot=slot, root=str(tmp_path))
+        assert len(emails) == 1
+        item = emails[0]
+        assert expected_label in item['subject']
+        assert item['bytes'] < 94_000
+        assert 'https://picklypro.com/grade-a' in item['html']
+        assert 'Alpha FC' in item['html']
+        assert '▼' in item['html']
+        assert 'Potwierdzony skład' in item['html']
+        assert 'TOP Picks dnia' in item['html']
+        if slot == '06':
+            assert 'Wyniki wczoraj' in item['html']
+            assert '14W / 6L' in item['html']
+        else:
+            assert 'Wyniki wczoraj' not in item['html']
+        low = item['html'].lower()
+        for vendor in ('livesport', 'flashscore', 'forebet', 'oddssafari', 'espn'):
+            assert vendor not in low, f'Vendor leak {vendor!r} in digest slot {slot}'
+    assert not list(out_dir.glob('mailed_manifest_*.json'))
+
+
+def test_smtp_suppressed_still_writes_mailed_manifest(monkeypatch, tmp_path):
+    import pandas as pd
+    import smtplib
+
+    csv_path = tmp_path / 'sample.csv'
+    pd.DataFrame([{
+        'sport': 'football',
+        'home_team': 'Alpha FC',
+        'away_team': 'Beta FC',
+        'match_date': '2026-12-30',
+        'match_time': '18:00',
+        'home_odds': 1.90,
+        'draw_odds': 3.40,
+        'away_odds': 3.90,
+        'qualifies': True,
+        'email_qualifies': True,
+        'prediction_grade': 'A',
+        'scoring_pick': '1',
+        'scoring_prob': 56.0,
+        'scoring_ev': 0.06,
+    }]).to_csv(csv_path, index=False)
+
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setenv('PICKLY_SUPPRESS_SMTP', '1')
+
+    def _boom(*_a, **_kw):
+        raise AssertionError('SMTP must NOT be called when PICKLY_SUPPRESS_SMTP=1')
+
+    monkeypatch.setattr(smtplib, 'SMTP', _boom)
+
+    sent_keys: List[str] = []
+    ok = en.send_email_notification(
+        csv_file=str(csv_path),
+        to_email='owner@example.com',
+        from_email='sender@example.com',
+        password='secret',
+        date='2026-12-30',
+        manifest_tag='pickly_football_AB',
+        sent_keys_out=sent_keys,
+    )
+    assert ok is True
+    assert sent_keys == ['alpha fc|beta fc']
+    assert (tmp_path / 'outputs' / 'mailed_manifest_2026-12-30_pickly_football_AB.json').is_file()
+
+    ret = en.send_split_emails_by_sport(
+        csv_file=str(csv_path),
+        to_email='owner@example.com',
+        from_email='sender@example.com',
+        password='secret',
+        date='2026-12-30',
+        grade_filter={'A', 'B'},
+    )
+    assert ret == 0
+    assert (tmp_path / 'outputs' / 'mailed_manifest_2026-12-30_football_faworyt.json').is_file()

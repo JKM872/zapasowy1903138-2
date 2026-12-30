@@ -59,7 +59,7 @@ on:
       send_email:
         description: 'Wysłać e-mail?'
         required: false
-        default: true
+        default: false
         type: boolean
       resend:
         description: 'Wysłać ponownie mecze już wysłane dziś?'
@@ -246,6 +246,9 @@ jobs:
           fi
 
           EMAIL_ARGS=""
+          if [ "${{ github.event_name }}" != "workflow_dispatch" ] || [ "${{ github.event.inputs.send_email }}" != "true" ]; then
+            export PICKLY_SUPPRESS_SMTP=1
+          fi
           if [ "${{ github.event.inputs.send_email }}" = "false" ]; then
             EMAIL_ARGS="--no-email"
           fi

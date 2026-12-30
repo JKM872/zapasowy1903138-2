@@ -21,7 +21,7 @@ import { marketLayout } from './marketGrid'
 import { RadialProgress } from '@/components/charts/RadialProgress'
 import { FormTimeline } from '@/components/charts/FormTimeline'
 import type { Match, LiveScore } from '@/lib/types'
-import { OddsMoveBadge, TeamNewsBadge } from './PickSignals'
+import { MovementCausePill, OddsMoveBadge, TeamNewsBadge } from './PickSignals'
 import { MatchStandingsPanel } from './MatchStandingsPanel'
 import { useWatchlistStore, watchlistKey } from '@/store/watchlistStore'
 import { useLiveWatchStore } from '@/store/liveWatchStore'
@@ -358,6 +358,9 @@ export function MatchRow({
             </span>
           )}
           <OddsMoveBadge move={match.oddsMove} />
+          {match.oddsMove?.cause && match.oddsMove.cause.category !== 'market_unknown' && (
+            <MovementCausePill cause={match.oddsMove.cause} className="hidden md:inline-flex py-0 text-[9px]" />
+          )}
           <TeamNewsBadge news={match.teamNews} className="hidden sm:inline-flex" />
           {match.value_bet && (
             <Badge

@@ -309,4 +309,5 @@ export const DEFAULT_FILTERS = {
   sortBy: 'time' as const,
   sortOrder: 'asc' as const,
   geminiRecommendation: 'all' as const,
+  gradeFilter: 'all' as const,
 }

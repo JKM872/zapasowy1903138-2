@@ -134,11 +134,11 @@ export function TopHero() {
             )}
             {isPro && (
               <Link
-                href="/pricing"
+                href="/grade-a"
                 className="inline-flex items-center gap-1 rounded border border-gold-solid bg-gold-solid px-2 py-0.5 text-[11px] font-bold text-white hover:opacity-90"
               >
                 <Crown className="h-3 w-3" />
-                Pro Unlocked{openToday.length > 0 ? ` · ${openToday.length} live` : ''}
+                Grade A Hub · Unlocked{openToday.length > 0 ? ` · ${openToday.length} live` : ''}
               </Link>
             )}
           </div>

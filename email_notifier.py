@@ -45,6 +45,11 @@ def ensure_ai_prediction_dict(val: Any) -> Dict[str, Any]:
     return {}
 
 
+def _is_smtp_suppressed() -> bool:
+    """Return True when scheduled runs silence SMTP while preserving manifests."""
+    return os.environ.get('PICKLY_SUPPRESS_SMTP', '').strip().lower() in ('1', 'true', 'yes')
+
+
 def is_nan_or_none(val: Any) -> bool:
     """
     Sprawdza czy wartość jest NaN, None lub pustym stringiem.
@@ -2802,6 +2807,12 @@ def send_email_notification(
     # Zapisz manifest meczów wysłanych mailem (źródło prawdy dla rozliczenia)
     if matches:
         _save_mailed_manifest(list(matches), date, manifest_tag)  # type: ignore[arg-type]
+
+    if _is_smtp_suppressed():
+        print("🔇 PICKLY_SUPPRESS_SMTP=1 — pomijam wysyłkę SMTP (manifest zapisany dla rozliczeń; wysyłka skonsolidowana w digest 06/13/16).")
+        if sent_keys_out is not None:
+            sent_keys_out.extend(f"{m.get('home_team')}|{m.get('away_team')}".lower() for m in matches)
+        return True
     
     if subject is None:
         subject_parts: List[str] = []
@@ -3416,6 +3427,10 @@ def send_split_emails_by_sport(
     # / `dummy`, więc próba SMTP jest gwarantowanym błędem. Manifest jest już
     # zapisany powyżej, więc po prostu nie próbujemy logować się i raportujemy
     # to jasno w logach.
+    if _is_smtp_suppressed():
+        print("   🔇 PICKLY_SUPPRESS_SMTP=1 — pomijam wysyłkę SMTP (manifesty zapisane dla rozliczeń; wysyłka skonsolidowana w digest 06/13/16).")
+        return 0
+
     is_dummy_smtp = (
         not from_email
         or 'noreply@localhost' in str(from_email).lower()

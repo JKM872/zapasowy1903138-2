@@ -11,6 +11,7 @@ import {
   Sparkles,
   Zap,
   Target,
+  Crown,
   ArrowUpDown,
   X,
 } from 'lucide-react'
@@ -29,6 +30,16 @@ import { useFilterStore } from '@/store/filterStore'
 import { FilterBar } from './FilterBar'
 
 const QUICK_CHIPS = [
+  {
+    id: 'grade-a',
+    label: 'Grade A',
+    icon: Crown,
+    activeColor: 'bg-gold-solid text-white border-gold-solid font-bold',
+    filter: { gradeFilter: 'A' as const },
+    clear: { gradeFilter: 'all' as const },
+    check: (f: ReturnType<typeof useFilterStore.getState>) =>
+      f.gradeFilter === 'A',
+  },
   {
     id: 'ai-picks',
     label: 'Model picks',

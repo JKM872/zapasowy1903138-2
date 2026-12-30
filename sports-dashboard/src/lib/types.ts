@@ -476,14 +476,34 @@ export interface Match {
     keyPlayers: string[]
   } | null
   oddsMove?: OddsMove | null
+  fairOdds?: number | null
+  bookmakerVigPct?: number | null
   teamNews?: TeamNews | null
   squadAnalysis?: SquadAnalysis | null
   /** Set by the backend paywall when premium (Grade A) data is masked for non-subscribers. */
   locked?: boolean
 }
 
+export interface GradeAResponse {
+  date: string
+  sport: string
+  isSubscriber: boolean
+  availableDates: string[]
+  sportCounts: Record<string, number>
+  summary: {
+    total: number
+    withOddsMove: number
+    dropsForPick: number
+    risesAgainstPick: number
+    withCause: number
+    withSquadData: number
+  }
+  matches: Match[]
+}
+
 export interface MatchFilters {
   geminiRecommendation?: GeminiRecommendation | 'all'
+  gradeFilter?: 'all' | 'A'
   sport: Sport | 'all'
   /** Exact league name, set by the sidebar tree. Null means every league. */
   league: string | null

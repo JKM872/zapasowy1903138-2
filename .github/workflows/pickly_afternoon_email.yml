@@ -1,10 +1,16 @@
-name: PicklyPro Engine — Final 16:45 Mail (Drops, Rises & Squads)
+name: PicklyPro Scheduled Email Digest (06 / 13 wknd / 16 PL)
 
 on:
   schedule:
-    # DST-safe 16:45 Europe/Warsaw (14:45 UTC in CEST, 15:45 UTC in CET)
-    - cron: '45 14 * * *'
-    - cron: '45 15 * * *'
+    # 06:05 Europe/Warsaw daily (Mon-Sun): 04:05 UTC CEST / 05:05 UTC CET
+    - cron: '5 4 * * *'
+    - cron: '5 5 * * *'
+    # 13:05 Europe/Warsaw weekends only (Sat-Sun): 11:05 UTC CEST / 12:05 UTC CET
+    - cron: '5 11 * * 6,0'
+    - cron: '5 12 * * 6,0'
+    # 16:05 Europe/Warsaw daily (Mon-Sun): 14:05 UTC CEST / 15:05 UTC CET
+    - cron: '5 14 * * *'
+    - cron: '5 15 * * *'
   workflow_dispatch:
     inputs:
       date:
@@ -12,13 +18,23 @@ on:
         required: false
         default: ''
         type: string
+      slot:
+        description: 'Digest slot (auto, 06, 13, 16)'
+        required: false
+        default: 'auto'
+        type: choice
+        options:
+          - auto
+          - '06'
+          - '13'
+          - '16'
       dry_run:
         description: 'Preview email subjects & sizes without sending SMTP'
         required: false
         default: false
         type: boolean
       force:
-        description: 'Send even if already sent today'
+        description: 'Send even if already sent for this slot today'
         required: false
         default: true
         type: boolean
@@ -38,19 +54,34 @@ jobs:
       PYTHONUNBUFFERED: '1'
       PYTHONIOENCODING: utf-8
     steps:
-      - name: Gate DST-paired Warsaw 16:45 slot
+      - name: Gate DST-paired Warsaw 06 / 13(wknd) / 16 slots
         id: gate
         run: |
           if [ "${{ github.event_name }}" != "schedule" ]; then
             echo "proceed=true" >> "$GITHUB_OUTPUT"
+            echo "slot=${{ github.event.inputs.slot || 'auto' }}" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           TZ_OFF=$(TZ='Europe/Warsaw' date +%z)
           SCHED="${{ github.event.schedule }}"
-          if { [ "$TZ_OFF" = "+0100" ] && [ "$SCHED" = "45 15 * * *" ]; } || \
-             { [ "$TZ_OFF" = "+0200" ] && [ "$SCHED" = "45 14 * * *" ]; }; then
+          SLOT=""
+          if [ "$TZ_OFF" = "+0200" ]; then
+            case "$SCHED" in
+              '5 4 * * *') SLOT="06" ;;
+              '5 11 * * 6,0') SLOT="13" ;;
+              '5 14 * * *') SLOT="16" ;;
+            esac
+          elif [ "$TZ_OFF" = "+0100" ]; then
+            case "$SCHED" in
+              '5 5 * * *') SLOT="06" ;;
+              '5 12 * * 6,0') SLOT="13" ;;
+              '5 15 * * *') SLOT="16" ;;
+            esac
+          fi
+          if [ -n "$SLOT" ]; then
             echo "proceed=true" >> "$GITHUB_OUTPUT"
-            echo "Running 16:45 Warsaw final PicklyPro Engine email (tz=$TZ_OFF, cron='$SCHED', actual=$(TZ='Europe/Warsaw' date +%H:%M))"
+            echo "slot=$SLOT" >> "$GITHUB_OUTPUT"
+            echo "Running Warsaw digest slot=$SLOT (tz=$TZ_OFF, cron='$SCHED', actual=$(TZ='Europe/Warsaw' date +%H:%M))"
           else
             echo "proceed=false" >> "$GITHUB_OUTPUT"
             echo "Skipping duplicate DST fire (tz=$TZ_OFF, cron='$SCHED')"
@@ -84,40 +115,41 @@ jobs:
             echo "Using existing results/odds_causes_${DAY}.json"
           fi
 
-      - name: Build and send 16:45 PicklyPro Engine emails
+      - name: Build and send consolidated PicklyPro digest email
         if: steps.gate.outputs.proceed == 'true'
         env:
           EMAIL_RECIPIENT: ${{ secrets.EMAIL_RECIPIENT }}
           EMAIL_SENDER: ${{ secrets.EMAIL_SENDER }}
           EMAIL_PASSWORD: ${{ secrets.EMAIL_PASSWORD }}
+          PICKLY_DATA_KEY: ${{ secrets.PICKLY_DATA_KEY }}
         run: |
-          ARGS=(--date "$DAY" --provider gmail)
+          ARGS=(--date "$DAY" --slot "${{ steps.gate.outputs.slot }}" --digest-only --provider gmail)
           if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
             ARGS+=(--dry-run)
           fi
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ github.event.inputs.force }}" = "true" ]; then
+          if [ "${{ github.event.name }}" = "workflow_dispatch" ] && [ "${{ github.event.inputs.force }}" = "true" ]; then
             ARGS+=(--force)
           fi
           python -u tools/pickly_afternoon_mail.py "${ARGS[@]}"
 
-      - name: Commit afternoon email ledger
+      - name: Commit digest email ledger
         if: steps.gate.outputs.proceed == 'true' && github.event.inputs.dry_run != 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add -f outputs/pickly_afternoon_sent_*.json 2>/dev/null || true
+          git add -f outputs/pickly_digest_sent_*.json outputs/pickly_afternoon_sent_*.json 2>/dev/null || true
           if git diff --cached --quiet; then
-            echo "No afternoon mail ledger changes to commit."
+            echo "No digest mail ledger changes to commit."
             exit 0
           fi
-          git commit -q -m "data: afternoon 16:45 mail ledger ${DAY:-$(date -u +%F)} [skip ci]"
+          git commit -q -m "data: scheduled digest ledger ${DAY:-$(date -u +%F)} [skip ci]"
           pushed=false
           for attempt in 1 2 3 4; do
             if git push origin HEAD:main; then
               pushed=true
               break
             fi
-            git stash push --include-untracked -m "auto-rebase-afternoon-mail" >/dev/null 2>&1 || true
+            git stash push --include-untracked -m "auto-rebase-digest-mail" >/dev/null 2>&1 || true
             git pull --rebase -X theirs origin main || git rebase --abort 2>/dev/null || true
             git stash pop >/dev/null 2>&1 || true
             sleep $(( attempt * 3 ))

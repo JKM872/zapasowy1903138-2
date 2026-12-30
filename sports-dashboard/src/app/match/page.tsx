@@ -96,7 +96,7 @@ function MatchPageContent() {
     return null
   }, [storeMatch, sessionSnap, urlKey])
 
-  const shouldLookup = !cachedMatch || isLockedParam
+  const shouldLookup = !cachedMatch || Boolean(cachedMatch.locked) || isLockedParam
   const { data: fetchedMatch, isLoading: lookupLoading } = useMatchLookup(
     {
       id: id || undefined,
@@ -136,13 +136,19 @@ function MatchPageContent() {
 
   const backLabel = from === 'live'
     ? 'Back to Live'
-    : backSport
-      ? `Back to ${getSportConfig(backSport).name}`
-      : 'Back to Matches'
+    : from === 'grade-a'
+      ? 'Back to Grade A'
+      : backSport
+        ? `Back to ${getSportConfig(backSport).name}`
+        : 'Back to Matches'
 
   const handleBack = () => {
     if (from === 'live') {
       router.push('/live')
+      return
+    }
+    if (from === 'grade-a') {
+      router.push('/grade-a')
       return
     }
     if (storeFrom === '/' && typeof window !== 'undefined' && window.history.length > 1) {

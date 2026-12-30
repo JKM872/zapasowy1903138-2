@@ -17,6 +17,7 @@ import type {
   LiveMatchDetail,
   LiveHotResponse,
   DataHubStatus,
+  GradeAResponse,
 } from './types'
 
 /** Get auth token from zustand store (lazy import to avoid circular deps) */
@@ -61,6 +62,7 @@ export async function getMatches(params: {
   date?: string
   sport?: string
   search?: string
+  grade?: string
   page?: number
   per_page?: number
   sort?: string
@@ -69,12 +71,24 @@ export async function getMatches(params: {
   if (params.date) searchParams.set('date', params.date)
   if (params.sport && params.sport !== 'all') searchParams.set('sport', params.sport)
   if (params.search) searchParams.set('search', params.search)
+  if (params.grade && params.grade !== 'all') searchParams.set('grade', params.grade)
   if (params.page) searchParams.set('page', String(params.page))
   if (params.per_page) searchParams.set('per_page', String(params.per_page))
   if (params.sort) searchParams.set('sort', params.sort)
 
   const qs = searchParams.toString()
   return fetchApi<ApiResponse<Match[]>>(`/api/matches${qs ? '?' + qs : ''}`)
+}
+
+export async function getGradeAMatches(params?: {
+  date?: string
+  sport?: string
+}): Promise<GradeAResponse> {
+  const sp = new URLSearchParams()
+  if (params?.date) sp.set('date', params.date)
+  if (params?.sport && params.sport !== 'all') sp.set('sport', params.sport)
+  const qs = sp.toString()
+  return fetchApi<GradeAResponse>(`/api/grade-a${qs ? '?' + qs : ''}`)
 }
 
 export async function getMatch(id: string): Promise<Match> {

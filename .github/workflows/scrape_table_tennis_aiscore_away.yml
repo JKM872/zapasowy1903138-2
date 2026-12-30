@@ -17,6 +17,11 @@ on:
         required: false
         default: ''
         type: string
+      send_email:
+        description: 'Send email notification'
+        required: false
+        default: false
+        type: boolean
 
 env:
   PYTHONIOENCODING: utf-8
@@ -94,6 +99,7 @@ jobs:
           SOFASCORE_PROXY: "socks5h://localhost:9050"
           SOFASCORE_RELAY: ${{ secrets.SOFASCORE_RELAY }}
           SOFASCORE_PROXY_PRIMARY: "1"
+          PICKLY_SUPPRESS_SMTP: ${{ (github.event_name == 'workflow_dispatch' && github.event.inputs.send_email == 'true') && '0' || '1' }}
         run: |
           echo "🏓 Scraping table tennis (AiScore AWAY focus)..."
           DATE_INPUT="${{ github.event.inputs.date }}"

@@ -190,24 +190,39 @@ def _find_stripe_customer_id(
         except Exception as exc:
             logger.debug('Stripe Customer.search unavailable: %s', exc)
 
-    # 2. Fallback: Customer.list by email, matching metadata user_id first
+    # 2. Fallback: Customer.list by email — priority: exact user_id > unowned > active/trialing sub
     if email:
         try:
-            res = stripe_mod.Customer.list(email=email, limit=5)
+            res = stripe_mod.Customer.list(email=email, limit=10)
             data = getattr(res, 'data', None) or _to_dict(res).get('data') or []
             fallback_cid = None
+            other_cids: list[str] = []
             for raw in data:
                 c = _to_dict(raw)
                 cid = c.get('id')
                 if not cid:
                     continue
+                cid_str = str(cid)
                 meta_uid = (c.get('metadata') or {}).get('user_id')
                 if meta_uid == user_id:
-                    return str(cid)
-                if fallback_cid is None and not meta_uid:
-                    fallback_cid = str(cid)
+                    return cid_str
+                if not meta_uid:
+                    if fallback_cid is None:
+                        fallback_cid = cid_str
+                else:
+                    other_cids.append(cid_str)
             if fallback_cid:
                 return fallback_cid
+            # Priority 3: cross-provider login using the same verified email with an active subscription
+            for cid_str in other_cids:
+                for sub_status in ('active', 'trialing'):
+                    try:
+                        s_res = stripe_mod.Subscription.list(customer=cid_str, status=sub_status, limit=1)
+                        s_data = getattr(s_res, 'data', None) or _to_dict(s_res).get('data') or []
+                        if s_data:
+                            return cid_str
+                    except Exception:
+                        continue
         except Exception as exc:
             logger.debug('Stripe Customer.list by email failed: %s', exc)
 

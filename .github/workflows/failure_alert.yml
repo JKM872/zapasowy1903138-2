@@ -4,6 +4,13 @@ name: Alert o nieudanym workflow
 # Strażnik (watchdog) łapie "ciche" awarie zielonych runów; ten plik łapie czerwone runy.
 
 on:
+  workflow_dispatch:
+    inputs:
+      send_email:
+        description: 'Send test alert email'
+        required: false
+        default: false
+        type: boolean
   workflow_run:
     workflows:
       - "Backfill Historical Results"
@@ -60,8 +67,15 @@ jobs:
           WF_STARTED: ${{ github.event.workflow_run.run_started_at }}
           WF_UPDATED: ${{ github.event.workflow_run.updated_at }}
         run: echo "alert=$(python tools/alert_filter.py)" >> "$GITHUB_OUTPUT"
-      - name: Wyślij e-mail
+      - name: Log alert to summary
         if: steps.decide.outputs.alert == 'true'
+        run: |
+          echo "### ⚠️ Workflow Failure Recorded" >> "$GITHUB_STEP_SUMMARY"
+          echo "- **Workflow:** ${{ github.event.workflow_run.name }}" >> "$GITHUB_STEP_SUMMARY"
+          echo "- **Conclusion:** ${{ github.event.workflow_run.conclusion }}" >> "$GITHUB_STEP_SUMMARY"
+          echo "- **Logs:** ${{ github.event.workflow_run.html_url }}" >> "$GITHUB_STEP_SUMMARY"
+      - name: Wyślij e-mail
+        if: steps.decide.outputs.alert == 'true' && github.event_name == 'workflow_dispatch' && github.event.inputs.send_email == 'true'
         env:
           EMAIL_RECIPIENT: ${{ secrets.EMAIL_RECIPIENT }}
           EMAIL_SENDER: ${{ secrets.EMAIL_SENDER }}

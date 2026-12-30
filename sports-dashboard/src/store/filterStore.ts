@@ -20,6 +20,7 @@ interface FilterState extends MatchFilters {
   setHasSofascore: (v: boolean) => void
   setSearch: (q: string) => void
   setGeminiRecommendation: (r: GeminiRecommendation | 'all') => void
+  setGradeFilter: (g: 'all' | 'A') => void
   setSortBy: (s: MatchFilters['sortBy']) => void
   toggleSortOrder: () => void
   resetFilters: () => void
@@ -37,6 +38,7 @@ function countActive(s: MatchFilters): number {
   if (s.hasSofascore) c++
   if (s.search) c++
   if (s.geminiRecommendation && s.geminiRecommendation !== 'all') c++
+  if (s.gradeFilter && s.gradeFilter !== 'all') c++
   return c
 }
 
@@ -85,6 +87,10 @@ export const useFilterStore = create<FilterState>((set) => ({
   }),
   setGeminiRecommendation: (geminiRecommendation) => set((s) => {
     const next = { ...s, geminiRecommendation }
+    return { ...next, activeFilterCount: countActive(next) }
+  }),
+  setGradeFilter: (gradeFilter) => set((s) => {
+    const next = { ...s, gradeFilter }
     return { ...next, activeFilterCount: countActive(next) }
   }),
   setSortBy: (sortBy) => set({ sortBy }),

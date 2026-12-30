@@ -65,6 +65,10 @@ export function applyLocalFilters(
   // Keep priced events and server-masked Grade A teasers; work on a shallow copy.
   let result = matches.filter(isBoardVisibleMatch)
 
+  if (filters.gradeFilter === 'A') {
+    result = result.filter((m) => (m.predictionGrade ?? '').toUpperCase() === 'A')
+  }
+
   // "Model picks" filter (mapped via geminiRecommendation === 'HIGH')
   if (filters.geminiRecommendation && filters.geminiRecommendation !== 'all') {
     if (filters.geminiRecommendation === 'HIGH') {

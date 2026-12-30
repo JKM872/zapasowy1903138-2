@@ -30,7 +30,7 @@ on:
       send_email:
         description: 'Send email notification'
         required: false
-        default: true
+        default: false
         type: boolean
 
 concurrency:
@@ -121,6 +121,7 @@ jobs:
           SOFASCORE_COOKIES: ${{ secrets.SOFASCORE_COOKIES }}
           SOFASCORE_RELAY: ${{ secrets.SOFASCORE_RELAY }}
           SOFASCORE_LISTING_CACHE_DIR: /tmp/sofa_listing
+          PICKLY_SUPPRESS_SMTP: ${{ (github.event_name == 'workflow_dispatch' && github.event.inputs.send_email == 'true') && '0' || '1' }}
         run: |
           echo "🏃 Scraping ${{ matrix.sport }}..."
           TODAY=$(date +%Y-%m-%d)
