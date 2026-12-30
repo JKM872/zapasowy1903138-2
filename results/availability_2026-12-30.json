@@ -205,45 +205,38 @@
   "aiSummarySig": "2026-12-30T12:40:32.880124+00:00|False"
  },
  "basketball|Providence|St. Johns": {
-  "checkedAt": "2026-12-30T12:40:32.880124+00:00",
+  "checkedAt": "2026-12-30T20:13:47.892792+00:00",
   "source": "llm",
   "confirmed": false,
   "side": "away",
-  "home": [
-   {
-    "name": "Clyde Walters",
-    "importance": "other",
-    "status": "out",
-    "reason": "injury"
-   }
-  ],
+  "home": [],
   "away": [
+   {
+    "name": "Ian Jackson",
+    "importance": "key",
+    "status": "out",
+    "reason": "out indefinitely with an undisclosed injury"
+   },
    {
     "name": "Zsombor Maronka",
     "importance": "key",
     "status": "out",
-    "reason": "stress fracture in left foot"
-   },
-   {
-    "name": "Donnie Freeman",
-    "importance": "star",
-    "status": "out",
-    "reason": "injury"
+    "reason": "still out with a stress fracture in his foot and expected to miss about another "
    }
   ],
   "sources": [
-   "https://dfs.studio/projections/cbb/injuries",
-   "https://stormthepaint.com/ian-jackson-expected-to-return-for-st-johns-basketball-matchup-against-providence-after-bone-bruise",
-   "https://www.rumbleinthegarden.com/st-johns-red-storm-mens-basketball/30126/ian-jackson-set-to-return-from-bone-bruise-for-st-johns-mens-basketball-matchup-at-providence",
+   "https://tipoffstatus.com/teams/st-john-s/",
    "https://tipoffstatus.com/injury-notes/",
-   "https://picksandparlays.net/free-picks/ncaab/st-johns-at-providence-predictions-and-picks-for-wednesday-december-30-2026"
+   "https://www.rotowire.com/daily/ncaab/lineups.php",
+   "https://stormthepaint.com/ian-jackson-expected-to-return-for-st-johns-basketball-matchup-against-providence-after-bone-bruise",
+   "https://dfs.studio/projections/cbb/injuries"
   ],
   "lineup": null,
   "board": "downgrade",
   "top_block": true,
-  "netStars": 1,
+  "netStars": 0,
   "netKey": 2,
-  "llmAt": "2026-12-30T12:40:32.880124+00:00",
+  "llmAt": "2026-12-30T20:13:47.892792+00:00",
   "sport": "basketball",
   "eventId": 17461225,
   "teams": {
@@ -306,8 +299,8 @@
   },
   "signals": [],
   "status": "no_key_absence",
-  "aiSummary": "St. Johns is missing key player Zsombor Maronka and star Donnie Freeman, while Providence is only missing Clyde Walters.",
-  "aiSummarySig": "2026-12-30T12:40:32.880124+00:00|False"
+  "aiSummary": "St. Johns is missing key players Ian Jackson and Zsombor Maronka due to injuries, while Providence has no reported absences.",
+  "aiSummarySig": "2026-12-30T20:13:47.892792+00:00|False"
  },
  "basketball|Hottur|Sindri": {
   "checkedAt": "2026-12-30T12:40:32.880124+00:00",
@@ -582,17 +575,17 @@
   "aiSummarySig": "2026-12-30T12:40:32.880124+00:00|False"
  },
  "basketball|Obera TC|La Union": {
-  "checkedAt": "2026-12-30T12:40:32.880124+00:00",
+  "checkedAt": "2026-12-30T20:13:47.892792+00:00",
   "source": "llm",
   "confirmed": false,
   "side": "home",
   "home": [],
   "away": [],
   "sources": [
-   "https://radioup.com.ar/otc-quiere-cerrar-2026-victoria-la-union-de-formosa/",
    "https://www.laliganacional.com.ar/laligaargentina/partido/v2mdzv-CDYcPSR98i_zaxrT9NeliCVdfPzhDEQGbfmBlVaE7DSp1uE4Q==/obera-vs-la-union-fsa",
-   "https://www.xscores.com/basketball/match/obera-tc-vs-la-union/30-12-2026/3039904",
-   "https://basquetplus.com/lnb-liga-nacional-obera-tc-la-union-formosa-resumen-victor-fernandez-santiago-barrales-ty-prince",
+   "https://basketball.realgm.com/international/boxscore/2026-12-29/La-Union-de-Formosa-at-Obera-Tenis-Club/545833",
+   "https://www.ole.com.ar/basquet/obera-hundio-union-sexta-derrota-consecutiva-ultimo-liga-nacional-basquet-lnb_0_zK3AXiXWb0.html",
+   "https://www.elpatagonico.com/obera-se-despidio-del-2026-un-triunfo-n6361119",
    "https://www.canal12misiones.com/noticias-de-misiones/deportes-2/otc-vencio-a-la-union-en-un-cierre-parejo-y-despidio-2026-con-una-sonrisa"
   ],
   "lineup": null,
@@ -600,12 +593,71 @@
   "top_block": false,
   "netStars": 0,
   "netKey": 0,
-  "llmAt": "2026-12-30T12:40:32.880124+00:00",
+  "llmAt": "2026-12-30T20:13:47.892792+00:00",
   "sport": "basketball",
+  "eventId": 17815599,
+  "teams": {
+   "home": 333736,
+   "away": 125880
+  },
+  "competition": {
+   "name": "Argentina Liga Nacional",
+   "ts": 1798588800,
+   "tier": 1
+  },
+  "keyPlayers": {
+   "home": [
+    {
+     "id": 1205826,
+     "name": "W. Vorhees",
+     "goalie": false,
+     "apps": 5,
+     "starts": 5,
+     "avg": 12.4,
+     "last": 7.0,
+     "share": 0.149,
+     "minutes": 24.7,
+     "unit": "pts"
+    },
+    {
+     "id": 1580287,
+     "name": "J. Torresi",
+     "goalie": false,
+     "apps": 5,
+     "starts": 0,
+     "avg": 11.6,
+     "last": 9.0,
+     "share": 0.139,
+     "minutes": 21.7,
+     "unit": "pts"
+    },
+    {
+     "id": 1584805,
+     "name": "A. Brocal",
+     "goalie": false,
+     "apps": 5,
+     "starts": 5,
+     "avg": 11.4,
+     "last": 7.0,
+     "share": 0.137,
+     "minutes": 28.4,
+     "unit": "pts"
+    }
+   ]
+  },
+  "nextFixture": {
+   "home": {
+    "ts": 1800064800,
+    "tournament": "Argentina Liga Nacional",
+    "round": "",
+    "tier": 1,
+    "eid": 17282977
+   }
+  },
   "signals": [],
   "status": "no_key_absence",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-30T12:40:32.880124+00:00|False"
+  "aiSummarySig": "2026-12-30T20:13:47.892792+00:00|False"
  },
  "cricket||": {
   "checkedAt": "2026-12-30T15:33:54.784966+00:00",
@@ -997,13 +1049,38 @@
   "status": "no_key_absence"
  },
  "basketball|Providence|St. John's (N.Y.)": {
-  "checkedAt": "2026-12-30T13:14:37.102118+00:00",
-  "source": null,
+  "checkedAt": "2026-12-30T20:13:47.892792+00:00",
+  "source": "llm",
   "confirmed": false,
   "side": "away",
+  "home": [],
+  "away": [
+   {
+    "name": "Ian Jackson",
+    "importance": "key",
+    "status": "out",
+    "reason": "out indefinitely due to undisclosed injury (bone bruise)【3†L28-L30】"
+   },
+   {
+    "name": "Zsombor Maronka",
+    "importance": "other",
+    "status": "out",
+    "reason": "out due to stress fracture in foot, expected to miss at least another month【3†L4"
+   }
+  ],
+  "sources": [
+   "https://tipoffstatus.com/teams/st-john-s/",
+   "https://tipoffstatus.com/teams/providence/",
+   "https://www.teamrankings.com/ncaa-basketball/matchup/red-storm-friars-2026-12-30/injuries",
+   "https://www.providencejournal.com/story/sports/college/providence-college/basketball/2026/12/23/court-rules-derek-simpson-can-suit-up-for-friars-for-st-johns-game/93365395007/",
+   "https://fieldlevelmedia.com/ncaab/providence-endures-woeful-second-half-but-fights-off-stonehill/"
+  ],
+  "lineup": null,
   "board": "ok",
   "top_block": false,
-  "unknown": true,
+  "netStars": 0,
+  "netKey": 1,
+  "llmAt": "2026-12-30T20:13:47.892792+00:00",
   "sport": "basketball",
   "eventId": 17461225,
   "teams": {
@@ -1065,9 +1142,9 @@
    }
   },
   "signals": [],
-  "status": "unknown",
-  "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2026-12-30T13:14:37.102118+00:00|False"
+  "status": "no_key_absence",
+  "aiSummary": "St. John's is missing key player Ian Jackson and Zsombor Maronka, while Providence has no reported absences.",
+  "aiSummarySig": "2026-12-30T20:13:47.892792+00:00|False"
  },
  "hockey|Mlada Boleslav|Plzen": {
   "checkedAt": "2026-12-30T14:02:11.087050+00:00",
@@ -3650,5 +3727,105 @@
   "status": "no_key_absence",
   "aiSummary": "Forli has no reported absences, while Basket Torino is missing Francesco Scandiuzzi due to a finger fracture. This absence does not weaken our pick.",
   "aiSummarySig": "2026-12-30T18:43:04.931418+00:00|False"
+ },
+ "basketball|Siu Edwardsville W|Lindenwood W": {
+  "checkedAt": "2026-12-30T20:13:47.892792+00:00",
+  "source": "llm",
+  "confirmed": false,
+  "side": "home",
+  "home": [],
+  "away": [],
+  "sources": [
+   "https://siuecougars.com/news/2026/12/29/womens-basketball-hosts-lindenwood-for-ovc-home-opener-wednesday.aspx",
+   "https://lindenwoodlions.com/news/2026/12/29/womens-basketball-begins-conference-play-with-road-matchup-at-siue.aspx",
+   "https://www.cbssports.com/womens-college-basketball/teams/SIUE/siue-cougars/injuries/",
+   "https://soonersports.com/documents/download/2026/12/9/SIUE_Notes.pdf",
+   "https://www.collinsvilledailynews.com/sports/college/siue-women-unable-to-overcome-loss-of-kyioko-proctor/article_07bf186f-502e-4ffa-a9f9-2306bf98a188.html"
+  ],
+  "lineup": null,
+  "board": "ok",
+  "top_block": false,
+  "netStars": 0,
+  "netKey": 0,
+  "llmAt": "2026-12-30T20:13:47.892792+00:00",
+  "sport": "basketball",
+  "eventId": 16759167,
+  "teams": {
+   "home": 87184,
+   "away": 303199
+  },
+  "competition": {
+   "name": "NCAA Men's Division I",
+   "ts": 1798682400,
+   "tier": 1
+  },
+  "keyPlayers": {
+   "home": [
+    {
+     "id": 1203175,
+     "name": "T. King",
+     "goalie": false,
+     "apps": 5,
+     "starts": 0,
+     "avg": 15.6,
+     "last": 16.0,
+     "share": 0.211,
+     "minutes": 28.6,
+     "unit": "pts"
+    },
+    {
+     "id": 1909843,
+     "name": "G. Cobb",
+     "goalie": false,
+     "apps": 5,
+     "starts": 0,
+     "avg": 11.6,
+     "last": 13.0,
+     "share": 0.157,
+     "minutes": 26.2,
+     "unit": "pts"
+    },
+    {
+     "id": 1599067,
+     "name": "J. Pickett",
+     "goalie": false,
+     "apps": 5,
+     "starts": 0,
+     "avg": 9.8,
+     "last": 0.0,
+     "share": 0.133,
+     "minutes": 28.0,
+     "unit": "pts"
+    }
+   ]
+  },
+  "nextFixture": {
+   "home": {
+    "ts": 1798925400,
+    "tournament": "NCAA Men's Division I",
+    "round": "",
+    "tier": 1,
+    "eid": 16759171
+   }
+  },
+  "signals": [],
+  "status": "no_key_absence",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-30T20:13:47.892792+00:00|False"
+ },
+ "basketball|Navy|Lafayette": {
+  "checkedAt": "2026-12-30T20:13:47.892792+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "home",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "llmAt": "2026-12-30T20:13:47.892792+00:00",
+  "sport": "basketball",
+  "signals": [],
+  "status": "unknown",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2026-12-30T20:13:47.892792+00:00|False"
  }
 }
