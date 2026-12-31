@@ -1,0 +1,2601 @@
+{
+  "date": "2026-12-31",
+  "sport": "bandy",
+  "source": "pickly_engine",
+  "engine": "pickly_v2",
+  "generatedAt": "2026-12-31T10:42:39.370513+00:00",
+  "matches": [
+    {
+      "homeTeam": "Hammarby",
+      "awayTeam": "Vasteras SK",
+      "time": "13:15",
+      "kickoffUtc": "2026-12-31T12:15:00Z",
+      "kickoffSource": "pinnacle",
+      "league": "Elitserien",
+      "country": "Sweden",
+      "eventId": "CfDySjod",
+      "competitionType": "league",
+      "competitionCategory": "league",
+      "standingsTableId": "bandy:ptkA7ds0",
+      "homeLeagueTableId": null,
+      "awayLeagueTableId": null,
+      "source": "pickly_engine",
+      "matchUrl": "https://www.livesport.com/pl/mecz/CfDySjod/",
+      "forebetUrl": null,
+      "qualifies": false,
+      "channelQualifies": false,
+      "emailQualifies": false,
+      "skipReasons": [
+        "kurs_ponizej_progu"
+      ],
+      "forebet": {
+        "prediction": "2",
+        "probability": 63.0,
+        "homeProb": 26,
+        "drawProb": 11,
+        "awayProb": 63,
+        "exactScore": "3-5",
+        "avgGoals": 9.75,
+        "overUnder": "Over 8.5",
+        "btts": null,
+        "favorite": "away",
+        "gap": 37,
+        "engine": "pickly_v2"
+      },
+      "picklyEngine": {
+        "version": "pickly_v2",
+        "learned_version": null,
+        "temperature": 1.0,
+        "sofascore_temp": 2.6,
+        "model": "poisson_dixon_coles",
+        "competition_type": "league",
+        "uncertainty_factor": 1.0,
+        "signals_used": [
+          "form10",
+          "h2h",
+          "market",
+          "season_form",
+          "sos",
+          "standings",
+          "stat_model"
+        ],
+        "sub_models": {
+          "stat_model": {
+            "home": 21.8,
+            "draw": 10.8,
+            "away": 67.3
+          },
+          "sos": {
+            "home": 29.5,
+            "draw": 10.8,
+            "away": 59.7
+          },
+          "market": {
+            "home": 20.3,
+            "draw": 12.3,
+            "away": 67.3
+          },
+          "season_form": {
+            "home": 31.8,
+            "draw": 10.8,
+            "away": 57.4
+          },
+          "form10": {
+            "home": 34.9,
+            "draw": 10.8,
+            "away": 54.3
+          },
+          "standings": {
+            "home": 24.3,
+            "draw": 10.8,
+            "away": 64.8
+          },
+          "h2h": {
+            "home": 43.0,
+            "draw": 8.0,
+            "away": 49.0
+          }
+        },
+        "steam_pct": null,
+        "elo": {},
+        "sos": {
+          "home": {
+            "perf_elo": 1486.3,
+            "avg_opp_elo": 1500.0,
+            "n": 12,
+            "eff_n": 6.54,
+            "games_won_pct": null,
+            "game_margin_per_set": null,
+            "tiebreak_win_rate": null,
+            "tiebreaks_n": 0,
+            "dominant_set_rate": null,
+            "blown_set_rate": null,
+            "court_minutes_4d": 0,
+            "five_set_recent": false
+          },
+          "away": {
+            "perf_elo": 1608.7,
+            "avg_opp_elo": 1500.0,
+            "n": 12,
+            "eff_n": 6.54,
+            "games_won_pct": null,
+            "game_margin_per_set": null,
+            "tiebreak_win_rate": null,
+            "tiebreaks_n": 0,
+            "dominant_set_rate": null,
+            "blown_set_rate": null,
+            "court_minutes_4d": 0,
+            "five_set_recent": false
+          }
+        },
+        "sport_factors": {},
+        "h2h_effective_n": 3.0,
+        "h2h_full": {
+          "total": 25,
+          "home_wins": 5,
+          "away_wins": 19,
+          "draws": 1,
+          "avg_home_goals": 3.48,
+          "avg_away_goals": 5.52,
+          "avg_total_goals": 9.0,
+          "venue_total": 15,
+          "venue_home_wins": 4,
+          "venue_away_wins": 10,
+          "surface_total": 0,
+          "surface_home_wins": 0,
+          "surface_away_wins": 0,
+          "home_streak": 0,
+          "away_streak": 19,
+          "last_date": "05.12.2026",
+          "last_score": "7-5"
+        },
+        "home_10": {
+          "count": 10,
+          "comp_count": 10,
+          "friendlies_excluded": 0,
+          "wins": 4,
+          "draws": 1,
+          "losses": 5,
+          "ot_wins": 0,
+          "ot_losses": 0,
+          "weighted_win_rate": 0.4987,
+          "weighted_scored": 3.726,
+          "weighted_conceded": 3.473,
+          "avg_scored": 3.9,
+          "avg_conceded": 3.8,
+          "goal_diff": 1,
+          "clean_sheet_rate": 0.0,
+          "btts_rate": 0.9,
+          "over25_rate": 1.0,
+          "momentum": 0.0,
+          "retirement_flag": false,
+          "days_since_last": 5.0,
+          "matches_7d": 1,
+          "matches_14d": 2,
+          "fatigue_penalty": 0.0,
+          "by_comp_type": {
+            "league": {
+              "n": 10,
+              "w": 4,
+              "d": 1,
+              "l": 5,
+              "gf": 39,
+              "ga": 38,
+              "form": [
+                "D",
+                "W",
+                "W",
+                "L",
+                "L",
+                "W",
+                "L",
+                "L",
+                "L",
+                "W"
+              ]
+            },
+            "domestic_cup": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            },
+            "local_cup": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            },
+            "international_cup": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            },
+            "friendly": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            },
+            "national_official": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            }
+          }
+        },
+        "away_10": {
+          "count": 10,
+          "comp_count": 10,
+          "friendlies_excluded": 0,
+          "wins": 7,
+          "draws": 0,
+          "losses": 3,
+          "ot_wins": 0,
+          "ot_losses": 0,
+          "weighted_win_rate": 0.7998,
+          "weighted_scored": 7.688,
+          "weighted_conceded": 4.094,
+          "avg_scored": 6.9,
+          "avg_conceded": 4.4,
+          "goal_diff": 25,
+          "clean_sheet_rate": 0.0,
+          "btts_rate": 1.0,
+          "over25_rate": 1.0,
+          "momentum": 1.0,
+          "retirement_flag": false,
+          "days_since_last": 4.9,
+          "matches_7d": 1,
+          "matches_14d": 2,
+          "fatigue_penalty": 0.0,
+          "by_comp_type": {
+            "league": {
+              "n": 10,
+              "w": 7,
+              "d": 0,
+              "l": 3,
+              "gf": 69,
+              "ga": 44,
+              "form": [
+                "W",
+                "W",
+                "W",
+                "W",
+                "W",
+                "L",
+                "W",
+                "W",
+                "L",
+                "L"
+              ]
+            },
+            "domestic_cup": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            },
+            "local_cup": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            },
+            "international_cup": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            },
+            "friendly": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            },
+            "national_official": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            }
+          }
+        },
+        "home_season": {
+          "season_start": "2026-08-28",
+          "season_fallback": false,
+          "count": 21,
+          "comp_count": 21,
+          "friendlies_excluded": 0,
+          "wins": 8,
+          "draws": 1,
+          "losses": 12,
+          "ppg": 1.19,
+          "win_rate": 0.4048,
+          "weighted_win_rate": 0.4055,
+          "avg_scored": 4.19,
+          "avg_conceded": 4.81,
+          "weighted_scored": 4.066,
+          "weighted_conceded": 4.549,
+          "goal_diff": -13,
+          "scoring_std": 2.316,
+          "clean_sheet_rate": 0.0,
+          "btts_rate": 0.952,
+          "over25_rate": 1.0,
+          "by_comp_type": {
+            "league": {
+              "n": 15,
+              "w": 5,
+              "d": 1,
+              "l": 9,
+              "gf": 62,
+              "ga": 71,
+              "form": [
+                "D",
+                "W",
+                "W",
+                "L",
+                "L",
+                "W",
+                "L",
+                "L",
+                "L",
+                "W",
+                "L",
+                "L",
+                "W",
+                "L",
+                "L"
+              ]
+            },
+            "domestic_cup": {
+              "n": 6,
+              "w": 3,
+              "d": 0,
+              "l": 3,
+              "gf": 26,
+              "ga": 30,
+              "form": [
+                "L",
+                "W",
+                "L",
+                "W",
+                "L",
+                "W"
+              ]
+            },
+            "local_cup": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            },
+            "international_cup": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            },
+            "friendly": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            },
+            "national_official": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            }
+          },
+          "home_split": {
+            "n": 10,
+            "w": 6,
+            "d": 0,
+            "l": 4,
+            "gf": 40.0,
+            "ga": 39.0,
+            "avg_scored": 4.0,
+            "avg_conceded": 3.9,
+            "win_rate": 0.6
+          },
+          "away_split": {
+            "n": 11,
+            "w": 2,
+            "d": 1,
+            "l": 8,
+            "gf": 48.0,
+            "ga": 62.0,
+            "avg_scored": 4.364,
+            "avg_conceded": 5.636,
+            "win_rate": 0.2273
+          },
+          "trend_5_vs_season": 0.0952,
+          "trend_10_vs_season": 0.0452
+        },
+        "away_season": {
+          "season_start": "2026-08-28",
+          "season_fallback": false,
+          "count": 21,
+          "comp_count": 21,
+          "friendlies_excluded": 0,
+          "wins": 15,
+          "draws": 1,
+          "losses": 5,
+          "ppg": 2.19,
+          "win_rate": 0.7381,
+          "weighted_win_rate": 0.7738,
+          "avg_scored": 6.619,
+          "avg_conceded": 3.571,
+          "weighted_scored": 6.945,
+          "weighted_conceded": 3.59,
+          "goal_diff": 64,
+          "scoring_std": 2.974,
+          "clean_sheet_rate": 0.048,
+          "btts_rate": 0.952,
+          "over25_rate": 1.0,
+          "by_comp_type": {
+            "league": {
+              "n": 15,
+              "w": 12,
+              "d": 0,
+              "l": 3,
+              "gf": 106,
+              "ga": 51,
+              "form": [
+                "W",
+                "W",
+                "W",
+                "W",
+                "W",
+                "L",
+                "W",
+                "W",
+                "L",
+                "L",
+                "W",
+                "W",
+                "W",
+                "W",
+                "W"
+              ]
+            },
+            "domestic_cup": {
+              "n": 6,
+              "w": 3,
+              "d": 1,
+              "l": 2,
+              "gf": 33,
+              "ga": 24,
+              "form": [
+                "L",
+                "L",
+                "W",
+                "D",
+                "W",
+                "W"
+              ]
+            },
+            "local_cup": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            },
+            "international_cup": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            },
+            "friendly": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            },
+            "national_official": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            }
+          },
+          "home_split": {
+            "n": 11,
+            "w": 9,
+            "d": 0,
+            "l": 2,
+            "gf": 82.0,
+            "ga": 37.0,
+            "avg_scored": 7.455,
+            "avg_conceded": 3.364,
+            "win_rate": 0.8182
+          },
+          "away_split": {
+            "n": 10,
+            "w": 6,
+            "d": 1,
+            "l": 3,
+            "gf": 57.0,
+            "ga": 38.0,
+            "avg_scored": 5.7,
+            "avg_conceded": 3.8,
+            "win_rate": 0.65
+          },
+          "trend_5_vs_season": 0.2619,
+          "trend_10_vs_season": -0.0381
+        },
+        "home_venue_10": {
+          "count": 10,
+          "comp_count": 10,
+          "friendlies_excluded": 0,
+          "wins": 6,
+          "draws": 0,
+          "losses": 4,
+          "ot_wins": 0,
+          "ot_losses": 0,
+          "weighted_win_rate": 0.5967,
+          "weighted_scored": 3.809,
+          "weighted_conceded": 3.46,
+          "avg_scored": 4.0,
+          "avg_conceded": 3.9,
+          "goal_diff": 1,
+          "clean_sheet_rate": 0.0,
+          "btts_rate": 0.9,
+          "over25_rate": 1.0,
+          "momentum": 0.6,
+          "retirement_flag": false,
+          "days_since_last": 12.7,
+          "matches_7d": 0,
+          "matches_14d": 1,
+          "fatigue_penalty": 0.0,
+          "by_comp_type": {
+            "league": {
+              "n": 7,
+              "w": 4,
+              "d": 0,
+              "l": 3,
+              "gf": 28,
+              "ga": 24,
+              "form": [
+                "W",
+                "W",
+                "L",
+                "L",
+                "L",
+                "W",
+                "W"
+              ]
+            },
+            "domestic_cup": {
+              "n": 3,
+              "w": 2,
+              "d": 0,
+              "l": 1,
+              "gf": 12,
+              "ga": 15,
+              "form": [
+                "W",
+                "W",
+                "L"
+              ]
+            },
+            "local_cup": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            },
+            "international_cup": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            },
+            "friendly": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            },
+            "national_official": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            }
+          }
+        },
+        "away_venue_10": {
+          "count": 10,
+          "comp_count": 10,
+          "friendlies_excluded": 0,
+          "wins": 6,
+          "draws": 1,
+          "losses": 3,
+          "ot_wins": 0,
+          "ot_losses": 0,
+          "weighted_win_rate": 0.692,
+          "weighted_scored": 5.905,
+          "weighted_conceded": 3.525,
+          "avg_scored": 5.7,
+          "avg_conceded": 3.8,
+          "goal_diff": 19,
+          "clean_sheet_rate": 0.1,
+          "btts_rate": 0.9,
+          "over25_rate": 1.0,
+          "momentum": 0.6,
+          "retirement_flag": false,
+          "days_since_last": 19.8,
+          "matches_7d": 0,
+          "matches_14d": 0,
+          "fatigue_penalty": 0.0,
+          "by_comp_type": {
+            "league": {
+              "n": 7,
+              "w": 5,
+              "d": 0,
+              "l": 2,
+              "gf": 44,
+              "ga": 22,
+              "form": [
+                "W",
+                "W",
+                "L",
+                "W",
+                "L",
+                "W",
+                "W"
+              ]
+            },
+            "domestic_cup": {
+              "n": 3,
+              "w": 1,
+              "d": 1,
+              "l": 1,
+              "gf": 13,
+              "ga": 16,
+              "form": [
+                "L",
+                "D",
+                "W"
+              ]
+            },
+            "local_cup": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            },
+            "international_cup": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            },
+            "friendly": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            },
+            "national_official": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            }
+          }
+        },
+        "standings": {
+          "home": {
+            "rank": 10,
+            "name": "Hammarby",
+            "team_id": "UL99ETAm",
+            "played": 15,
+            "wins": 5,
+            "wins_reg": 5,
+            "wins_ot": 0,
+            "draws": 1,
+            "losses": 9,
+            "losses_reg": 9,
+            "losses_ot": 0,
+            "gf": 62,
+            "ga": 71,
+            "gf_pg": 4.133,
+            "ga_pg": 4.733,
+            "points": 11,
+            "ppg": 0.73,
+            "total_teams": 14,
+            "rank_pct": 0.3077
+          },
+          "away": {
+            "rank": 3,
+            "name": "Vasteras SK",
+            "team_id": "pbVQiVco",
+            "played": 15,
+            "wins": 12,
+            "wins_reg": 12,
+            "wins_ot": 0,
+            "draws": 0,
+            "losses": 3,
+            "losses_reg": 3,
+            "losses_ot": 0,
+            "gf": 106,
+            "ga": 51,
+            "gf_pg": 7.067,
+            "ga_pg": 3.4,
+            "points": 24,
+            "ppg": 1.6,
+            "total_teams": 14,
+            "rank_pct": 0.8462
+          }
+        },
+        "sofascore_deep": null,
+        "injury_impact": 0.0,
+        "fatigue": {
+          "home_days_rest": 5.0,
+          "away_days_rest": 4.9,
+          "home_matches_7d": 1,
+          "away_matches_7d": 1,
+          "home_penalty": 0.0,
+          "away_penalty": 0.0
+        },
+        "over_under": "Over 8.5",
+        "over_under_prob": 63.9,
+        "btts": null,
+        "btts_prob": null,
+        "fair_odds": {
+          "home": 3.85,
+          "draw": 9.09,
+          "away": 1.59
+        }
+      },
+      "h2h": {
+        "total": 10,
+        "homeWins": 4,
+        "awayWins": 5,
+        "lastDate": "05.12.2026",
+        "lastScore": "7-5",
+        "effectiveTotal": 3.5,
+        "homeWinsEff": 2.0,
+        "awayWinsEff": 1.5,
+        "allStale": false,
+        "meetings": [
+          {
+            "date": "2026-12-05",
+            "home": "Vasteras SK",
+            "away": "Hammarby",
+            "score": "7-5",
+            "winner": "Vasteras SK"
+          },
+          {
+            "date": "2025-12-31",
+            "home": "Vasteras SK",
+            "away": "Hammarby",
+            "score": "4-5",
+            "winner": "Hammarby"
+          },
+          {
+            "date": "2025-12-16",
+            "home": "Hammarby",
+            "away": "Vasteras SK",
+            "score": "3-6",
+            "winner": "Vasteras SK"
+          },
+          {
+            "date": "2025-09-05",
+            "home": "Hammarby",
+            "away": "Vasteras SK",
+            "score": "6-2",
+            "winner": "Hammarby"
+          },
+          {
+            "date": "2025-01-10",
+            "home": "Vasteras SK",
+            "away": "Hammarby",
+            "score": "3-4",
+            "winner": "Hammarby"
+          },
+          {
+            "date": "2024-11-29",
+            "home": "Hammarby",
+            "away": "Vasteras SK",
+            "score": "4-13",
+            "winner": "Vasteras SK"
+          },
+          {
+            "date": "2024-01-13",
+            "home": "Vasteras SK",
+            "away": "Hammarby",
+            "score": "9-3",
+            "winner": "Vasteras SK"
+          },
+          {
+            "date": "2023-12-01",
+            "home": "Hammarby",
+            "away": "Vasteras SK",
+            "score": "4-4",
+            "winner": "draw"
+          },
+          {
+            "date": "2023-01-10",
+            "home": "Hammarby",
+            "away": "Vasteras SK",
+            "score": "8-6",
+            "winner": "Hammarby"
+          },
+          {
+            "date": "2022-11-30",
+            "home": "Vasteras SK",
+            "away": "Hammarby",
+            "score": "7-4",
+            "winner": "Vasteras SK"
+          }
+        ],
+        "last": {
+          "date": "2026-12-05",
+          "score": "7-5",
+          "winner": "Vasteras SK",
+          "home": "Vasteras SK",
+          "away": "Hammarby"
+        },
+        "edge": {
+          "team": "Vasteras SK",
+          "wins": 4,
+          "draws": 1,
+          "losses": 5,
+          "record": "4-1-5",
+          "even": false
+        },
+        "line": "H2H: Vasteras SK 5-1-4 (last: 2026-12-05 Vasteras SK 7-5 Hammarby)"
+      },
+      "form": {
+        "home": [
+          "D",
+          "W",
+          "W",
+          "L",
+          "L",
+          "W",
+          "L",
+          "L",
+          "L",
+          "W"
+        ],
+        "away": [
+          "W",
+          "W",
+          "W",
+          "W",
+          "W",
+          "L",
+          "W",
+          "W",
+          "L",
+          "L"
+        ],
+        "homeAtHome": [
+          "W",
+          "W",
+          "L",
+          "L",
+          "L",
+          "W",
+          "W",
+          "W",
+          "W",
+          "L"
+        ],
+        "awayAtAway": [
+          "W",
+          "W",
+          "L",
+          "W",
+          "L",
+          "W",
+          "W",
+          "L",
+          "D",
+          "W"
+        ],
+        "homeDated": [
+          {
+            "date": "26.12.2026",
+            "result": "D",
+            "score": "2-2",
+            "event": "Elitserien",
+            "opponent": "Sirius",
+            "at_home": false,
+            "comp_type": "league"
+          },
+          {
+            "date": "18.12.2026",
+            "result": "W",
+            "score": "2-1",
+            "event": "Elitserien",
+            "opponent": "Broberg/Soderhamn",
+            "at_home": true,
+            "comp_type": "league"
+          },
+          {
+            "date": "11.12.2026",
+            "result": "W",
+            "score": "5-2",
+            "event": "Elitserien",
+            "opponent": "Villa Lidkoping",
+            "at_home": true,
+            "comp_type": "league"
+          },
+          {
+            "date": "05.12.2026",
+            "result": "L",
+            "score": "7-5",
+            "event": "Elitserien",
+            "opponent": "Vasteras SK",
+            "at_home": false,
+            "comp_type": "league"
+          },
+          {
+            "date": "02.12.2026",
+            "result": "L",
+            "score": "4-6",
+            "event": "Elitserien",
+            "opponent": "Bollnas",
+            "at_home": true,
+            "comp_type": "league"
+          },
+          {
+            "date": "27.11.2026",
+            "result": "W",
+            "score": "2-8",
+            "event": "Elitserien",
+            "opponent": "TB Vasteras",
+            "at_home": false,
+            "comp_type": "league"
+          },
+          {
+            "date": "24.11.2026",
+            "result": "L",
+            "score": "3-5",
+            "event": "Elitserien",
+            "opponent": "Vetlanda",
+            "at_home": true,
+            "comp_type": "league"
+          },
+          {
+            "date": "20.11.2026",
+            "result": "L",
+            "score": "5-2",
+            "event": "Elitserien",
+            "opponent": "Broberg/Soderhamn",
+            "at_home": false,
+            "comp_type": "league"
+          },
+          {
+            "date": "17.11.2026",
+            "result": "L",
+            "score": "0-3",
+            "event": "Elitserien",
+            "opponent": "Sirius",
+            "at_home": true,
+            "comp_type": "league"
+          },
+          {
+            "date": "13.11.2026",
+            "result": "W",
+            "score": "8-5",
+            "event": "Elitserien",
+            "opponent": "Frillesas",
+            "at_home": true,
+            "comp_type": "league"
+          }
+        ],
+        "awayDated": [
+          {
+            "date": "26.12.2026",
+            "result": "W",
+            "score": "12-4",
+            "event": "Elitserien",
+            "opponent": "TB Vasteras",
+            "at_home": true,
+            "comp_type": "league"
+          },
+          {
+            "date": "19.12.2026",
+            "result": "W",
+            "score": "10-3",
+            "event": "Elitserien",
+            "opponent": "Vetlanda",
+            "at_home": true,
+            "comp_type": "league"
+          },
+          {
+            "date": "11.12.2026",
+            "result": "W",
+            "score": "2-8",
+            "event": "Elitserien",
+            "opponent": "Sirius",
+            "at_home": false,
+            "comp_type": "league"
+          },
+          {
+            "date": "05.12.2026",
+            "result": "W",
+            "score": "7-5",
+            "event": "Elitserien",
+            "opponent": "Hammarby",
+            "at_home": true,
+            "comp_type": "league"
+          },
+          {
+            "date": "01.12.2026",
+            "result": "W",
+            "score": "4-6",
+            "event": "Elitserien",
+            "opponent": "Sandviken",
+            "at_home": false,
+            "comp_type": "league"
+          },
+          {
+            "date": "27.11.2026",
+            "result": "L",
+            "score": "6-3",
+            "event": "Elitserien",
+            "opponent": "Vetlanda",
+            "at_home": false,
+            "comp_type": "league"
+          },
+          {
+            "date": "24.11.2026",
+            "result": "W",
+            "score": "8-4",
+            "event": "Elitserien",
+            "opponent": "Vanersborg",
+            "at_home": true,
+            "comp_type": "league"
+          },
+          {
+            "date": "20.11.2026",
+            "result": "W",
+            "score": "2-6",
+            "event": "Elitserien",
+            "opponent": "Frillesas",
+            "at_home": false,
+            "comp_type": "league"
+          },
+          {
+            "date": "17.11.2026",
+            "result": "L",
+            "score": "6-8",
+            "event": "Elitserien",
+            "opponent": "Edsbyns",
+            "at_home": true,
+            "comp_type": "league"
+          },
+          {
+            "date": "13.11.2026",
+            "result": "L",
+            "score": "6-3",
+            "event": "Elitserien",
+            "opponent": "Villa Lidkoping",
+            "at_home": false,
+            "comp_type": "league"
+          }
+        ],
+        "surface": null,
+        "homeSurface": [],
+        "awaySurface": [],
+        "surfaceIsProxy": null,
+        "source": "livesport_feed",
+        "homeSeason": [
+          "D",
+          "W",
+          "W",
+          "L",
+          "L",
+          "W",
+          "L",
+          "L",
+          "L",
+          "W"
+        ],
+        "awaySeason": [
+          "W",
+          "W",
+          "W",
+          "W",
+          "W",
+          "L",
+          "W",
+          "W",
+          "L",
+          "L"
+        ],
+        "homeAtHomeSeason": [
+          "W",
+          "W",
+          "L",
+          "L",
+          "L",
+          "W"
+        ],
+        "awayAtAwaySeason": [
+          "W",
+          "W",
+          "L",
+          "W",
+          "L",
+          "W"
+        ],
+        "homeSeasonMatches": 10,
+        "awaySeasonMatches": 10,
+        "homeSeasonStart": "2026-11-01",
+        "awaySeasonStart": "2026-11-01",
+        "homeClean": [
+          "D",
+          "W",
+          "W",
+          "L",
+          "L",
+          "W",
+          "L",
+          "L",
+          "L",
+          "W"
+        ],
+        "awayClean": [
+          "W",
+          "W",
+          "W",
+          "W",
+          "W",
+          "L",
+          "W",
+          "W",
+          "L",
+          "L"
+        ],
+        "homeAtHomeClean": [
+          "W",
+          "W",
+          "L",
+          "L",
+          "L",
+          "W",
+          "W",
+          "W",
+          "W",
+          "L"
+        ],
+        "awayAtAwayClean": [
+          "W",
+          "W",
+          "L",
+          "W",
+          "L",
+          "W",
+          "W",
+          "L",
+          "D",
+          "W"
+        ],
+        "homeCup": [],
+        "awayCup": [],
+        "homeCupCompetitions": [],
+        "awayCupCompetitions": [],
+        "homeCompetitions": [
+          "Elitserien"
+        ],
+        "awayCompetitions": [
+          "Elitserien"
+        ],
+        "friendliesExcluded": 0
+      },
+      "category": null,
+      "nationalFriendly": false,
+      "seasonMatchCount": 10,
+      "earlySeason": false,
+      "seasonFormConflict": false,
+      "staleModel": false,
+      "marketGapPp": -4.3,
+      "predictionGradeRaw": null,
+      "sofascore": {
+        "found": null,
+        "votes": null,
+        "homeProb": null,
+        "awayProb": null,
+        "url": null,
+        "orientation": null,
+        "unavailable": null,
+        "skipReason": null
+      },
+      "odds": {
+        "home": 4.4,
+        "draw": 7.25,
+        "away": 1.33,
+        "source": "pinnacle",
+        "bookmaker": "Pinnacle",
+        "note": null,
+        "forebet": {
+          "home": null,
+          "draw": null,
+          "away": null
+        }
+      },
+      "ai": {
+        "prediction": null,
+        "confidence": null,
+        "recommendation": null,
+        "reasoning": null,
+        "provider": null
+      },
+      "aiDecision": null,
+      "injuries": null,
+      "injuryCounts": null,
+      "scoring": {
+        "pick": "2",
+        "prob": 61.0,
+        "ev": -0.188,
+        "edge": -14.2,
+        "sources": 4,
+        "components": {
+          "forebet": 0.63,
+          "h2h": 0.405,
+          "form": 0.564,
+          "odds": 0.673
+        }
+      },
+      "predictionGrade": "D",
+      "dataQuality": {
+        "sources_available": 2,
+        "quality_score": 0.8,
+        "h2h_available": true,
+        "h2h_neutral": false,
+        "forebet_available": true,
+        "sofascore_available": false,
+        "gemini_available": false,
+        "odds_available": true,
+        "form_available": true,
+        "h2h_count": 3,
+        "consensus_strength": "weak",
+        "market_model_gap": -14.188,
+        "skip_reason": null
+      },
+      "sidesReversed": false,
+      "oddsOrientationUnknown": false
+    },
+    {
+      "homeTeam": "Motala",
+      "awayTeam": "Djurgarden",
+      "time": "13:15",
+      "kickoffUtc": "2026-12-31T12:15:00Z",
+      "kickoffSource": "pinnacle",
+      "league": "Allsvenskan",
+      "country": "Sweden",
+      "eventId": "EcpFN7Y7",
+      "competitionType": "league",
+      "competitionCategory": "league",
+      "standingsTableId": "bandy:YcNg9ICm",
+      "homeLeagueTableId": null,
+      "awayLeagueTableId": null,
+      "source": "pickly_engine",
+      "matchUrl": "https://www.livesport.com/pl/mecz/EcpFN7Y7/",
+      "forebetUrl": null,
+      "qualifies": true,
+      "channelQualifies": false,
+      "emailQualifies": true,
+      "skipReasons": [],
+      "forebet": {
+        "prediction": "1",
+        "probability": 64.0,
+        "homeProb": 64,
+        "drawProb": 10,
+        "awayProb": 26,
+        "exactScore": "6-3",
+        "avgGoals": 9.98,
+        "overUnder": "Over 8.5",
+        "btts": null,
+        "favorite": "home",
+        "gap": 38,
+        "engine": "pickly_v2"
+      },
+      "picklyEngine": {
+        "version": "pickly_v2",
+        "learned_version": null,
+        "temperature": 1.0,
+        "sofascore_temp": 2.6,
+        "model": "poisson_dixon_coles",
+        "competition_type": "league",
+        "uncertainty_factor": 1.0,
+        "signals_used": [
+          "form10",
+          "market",
+          "season_form",
+          "sos",
+          "standings",
+          "stat_model"
+        ],
+        "sub_models": {
+          "stat_model": {
+            "home": 77.5,
+            "draw": 8.6,
+            "away": 13.9
+          },
+          "sos": {
+            "home": 56.2,
+            "draw": 8.6,
+            "away": 35.3
+          },
+          "market": {
+            "home": 63.6,
+            "draw": 12.3,
+            "away": 24.1
+          },
+          "season_form": {
+            "home": 53.0,
+            "draw": 8.6,
+            "away": 38.4
+          },
+          "form10": {
+            "home": 54.1,
+            "draw": 8.6,
+            "away": 37.3
+          },
+          "standings": {
+            "home": 62.0,
+            "draw": 8.6,
+            "away": 29.4
+          }
+        },
+        "steam_pct": null,
+        "elo": {},
+        "sos": {
+          "home": {
+            "perf_elo": 1514.2,
+            "avg_opp_elo": 1500.0,
+            "n": 12,
+            "eff_n": 6.54,
+            "games_won_pct": null,
+            "game_margin_per_set": null,
+            "tiebreak_win_rate": null,
+            "tiebreaks_n": 0,
+            "dominant_set_rate": null,
+            "blown_set_rate": null,
+            "court_minutes_4d": 0,
+            "five_set_recent": false
+          },
+          "away": {
+            "perf_elo": 1433.4,
+            "avg_opp_elo": 1500.0,
+            "n": 12,
+            "eff_n": 6.54,
+            "games_won_pct": null,
+            "game_margin_per_set": null,
+            "tiebreak_win_rate": null,
+            "tiebreaks_n": 0,
+            "dominant_set_rate": null,
+            "blown_set_rate": null,
+            "court_minutes_4d": 0,
+            "five_set_recent": false
+          }
+        },
+        "sport_factors": {},
+        "h2h_effective_n": 1.0,
+        "h2h_full": {
+          "total": 1,
+          "home_wins": 0,
+          "away_wins": 0,
+          "draws": 1,
+          "avg_home_goals": 3.0,
+          "avg_away_goals": 3.0,
+          "avg_total_goals": 6.0,
+          "venue_total": 0,
+          "venue_home_wins": 0,
+          "venue_away_wins": 0,
+          "surface_total": 0,
+          "surface_home_wins": 0,
+          "surface_away_wins": 0,
+          "home_streak": 0,
+          "away_streak": 0,
+          "last_date": "24.11.2026",
+          "last_score": "3-3"
+        },
+        "home_10": {
+          "count": 10,
+          "comp_count": 10,
+          "friendlies_excluded": 0,
+          "wins": 4,
+          "draws": 4,
+          "losses": 2,
+          "ot_wins": 0,
+          "ot_losses": 0,
+          "weighted_win_rate": 0.5758,
+          "weighted_scored": 4.685,
+          "weighted_conceded": 3.709,
+          "avg_scored": 4.6,
+          "avg_conceded": 3.4,
+          "goal_diff": 12,
+          "clean_sheet_rate": 0.2,
+          "btts_rate": 0.8,
+          "over25_rate": 1.0,
+          "momentum": 0.0,
+          "retirement_flag": false,
+          "days_since_last": 4.9,
+          "matches_7d": 1,
+          "matches_14d": 2,
+          "fatigue_penalty": 0.0,
+          "by_comp_type": {
+            "league": {
+              "n": 10,
+              "w": 4,
+              "d": 4,
+              "l": 2,
+              "gf": 46,
+              "ga": 34,
+              "form": [
+                "D",
+                "D",
+                "D",
+                "W",
+                "L",
+                "D",
+                "W",
+                "W",
+                "L",
+                "W"
+              ]
+            },
+            "domestic_cup": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            },
+            "local_cup": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            },
+            "international_cup": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            },
+            "friendly": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            },
+            "national_official": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            }
+          }
+        },
+        "away_10": {
+          "count": 10,
+          "comp_count": 10,
+          "friendlies_excluded": 0,
+          "wins": 2,
+          "draws": 1,
+          "losses": 7,
+          "ot_wins": 0,
+          "ot_losses": 0,
+          "weighted_win_rate": 0.2874,
+          "weighted_scored": 4.357,
+          "weighted_conceded": 6.523,
+          "avg_scored": 4.1,
+          "avg_conceded": 7.0,
+          "goal_diff": -29,
+          "clean_sheet_rate": 0.0,
+          "btts_rate": 1.0,
+          "over25_rate": 1.0,
+          "momentum": 0.3,
+          "retirement_flag": false,
+          "days_since_last": 4.8,
+          "matches_7d": 1,
+          "matches_14d": 2,
+          "fatigue_penalty": 0.0,
+          "by_comp_type": {
+            "league": {
+              "n": 10,
+              "w": 2,
+              "d": 1,
+              "l": 7,
+              "gf": 41,
+              "ga": 70,
+              "form": [
+                "W",
+                "L",
+                "L",
+                "L",
+                "L",
+                "D",
+                "W",
+                "L",
+                "L",
+                "L"
+              ]
+            },
+            "domestic_cup": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            },
+            "local_cup": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            },
+            "international_cup": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            },
+            "friendly": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            },
+            "national_official": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            }
+          }
+        },
+        "home_season": {
+          "season_start": "2026-10-17",
+          "season_fallback": false,
+          "count": 13,
+          "comp_count": 13,
+          "friendlies_excluded": 0,
+          "wins": 4,
+          "draws": 4,
+          "losses": 5,
+          "ppg": 1.231,
+          "win_rate": 0.4615,
+          "weighted_win_rate": 0.4818,
+          "avg_scored": 3.846,
+          "avg_conceded": 4.077,
+          "weighted_scored": 4.012,
+          "weighted_conceded": 4.034,
+          "goal_diff": -3,
+          "scoring_std": 2.375,
+          "clean_sheet_rate": 0.154,
+          "btts_rate": 0.769,
+          "over25_rate": 1.0,
+          "by_comp_type": {
+            "league": {
+              "n": 13,
+              "w": 4,
+              "d": 4,
+              "l": 5,
+              "gf": 50,
+              "ga": 53,
+              "form": [
+                "D",
+                "D",
+                "D",
+                "W",
+                "L",
+                "D",
+                "W",
+                "W",
+                "L",
+                "W",
+                "L",
+                "L",
+                "L"
+              ]
+            },
+            "domestic_cup": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            },
+            "local_cup": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            },
+            "international_cup": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            },
+            "friendly": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            },
+            "national_official": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            }
+          },
+          "home_split": {
+            "n": 6,
+            "w": 2,
+            "d": 2,
+            "l": 2,
+            "gf": 22.0,
+            "ga": 20.0,
+            "avg_scored": 3.667,
+            "avg_conceded": 3.333,
+            "win_rate": 0.5
+          },
+          "away_split": {
+            "n": 7,
+            "w": 2,
+            "d": 2,
+            "l": 3,
+            "gf": 28.0,
+            "ga": 33.0,
+            "avg_scored": 4.0,
+            "avg_conceded": 4.714,
+            "win_rate": 0.4286
+          },
+          "trend_5_vs_season": 0.0385,
+          "trend_10_vs_season": 0.1385
+        },
+        "away_season": {
+          "season_start": "2026-10-16",
+          "season_fallback": false,
+          "count": 13,
+          "comp_count": 13,
+          "friendlies_excluded": 0,
+          "wins": 3,
+          "draws": 1,
+          "losses": 9,
+          "ppg": 0.769,
+          "win_rate": 0.2692,
+          "weighted_win_rate": 0.2773,
+          "avg_scored": 4.0,
+          "avg_conceded": 6.692,
+          "weighted_scored": 4.084,
+          "weighted_conceded": 6.609,
+          "goal_diff": -35,
+          "scoring_std": 2.345,
+          "clean_sheet_rate": 0.0,
+          "btts_rate": 1.0,
+          "over25_rate": 1.0,
+          "by_comp_type": {
+            "league": {
+              "n": 13,
+              "w": 3,
+              "d": 1,
+              "l": 9,
+              "gf": 52,
+              "ga": 87,
+              "form": [
+                "W",
+                "L",
+                "L",
+                "L",
+                "L",
+                "D",
+                "W",
+                "L",
+                "L",
+                "L",
+                "W",
+                "L",
+                "L"
+              ]
+            },
+            "domestic_cup": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            },
+            "local_cup": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            },
+            "international_cup": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            },
+            "friendly": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            },
+            "national_official": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            }
+          },
+          "home_split": {
+            "n": 6,
+            "w": 1,
+            "d": 1,
+            "l": 4,
+            "gf": 26.0,
+            "ga": 45.0,
+            "avg_scored": 4.333,
+            "avg_conceded": 7.5,
+            "win_rate": 0.25
+          },
+          "away_split": {
+            "n": 7,
+            "w": 2,
+            "d": 0,
+            "l": 5,
+            "gf": 26.0,
+            "ga": 42.0,
+            "avg_scored": 3.714,
+            "avg_conceded": 6.0,
+            "win_rate": 0.2857
+          },
+          "trend_5_vs_season": -0.0692,
+          "trend_10_vs_season": -0.0192
+        },
+        "home_venue_10": {
+          "count": 10,
+          "comp_count": 10,
+          "friendlies_excluded": 0,
+          "wins": 5,
+          "draws": 3,
+          "losses": 2,
+          "ot_wins": 0,
+          "ot_losses": 0,
+          "weighted_win_rate": 0.5823,
+          "weighted_scored": 4.365,
+          "weighted_conceded": 3.238,
+          "avg_scored": 4.8,
+          "avg_conceded": 3.1,
+          "goal_diff": 17,
+          "clean_sheet_rate": 0.1,
+          "btts_rate": 0.9,
+          "over25_rate": 1.0,
+          "momentum": 0.0,
+          "retirement_flag": false,
+          "days_since_last": 11.9,
+          "matches_7d": 0,
+          "matches_14d": 1,
+          "fatigue_penalty": 0.0,
+          "by_comp_type": {
+            "league": {
+              "n": 10,
+              "w": 5,
+              "d": 3,
+              "l": 2,
+              "gf": 48,
+              "ga": 31,
+              "form": [
+                "D",
+                "D",
+                "L",
+                "W",
+                "L",
+                "W",
+                "W",
+                "W",
+                "D",
+                "W"
+              ]
+            },
+            "domestic_cup": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            },
+            "local_cup": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            },
+            "international_cup": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            },
+            "friendly": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            },
+            "national_official": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            }
+          }
+        },
+        "away_venue_10": {
+          "count": 10,
+          "comp_count": 10,
+          "friendlies_excluded": 0,
+          "wins": 4,
+          "draws": 0,
+          "losses": 6,
+          "ot_wins": 0,
+          "ot_losses": 0,
+          "weighted_win_rate": 0.3136,
+          "weighted_scored": 3.953,
+          "weighted_conceded": 5.717,
+          "avg_scored": 4.3,
+          "avg_conceded": 5.4,
+          "goal_diff": -11,
+          "clean_sheet_rate": 0.0,
+          "btts_rate": 1.0,
+          "over25_rate": 1.0,
+          "momentum": -0.9,
+          "retirement_flag": false,
+          "days_since_last": 11.9,
+          "matches_7d": 0,
+          "matches_14d": 1,
+          "fatigue_penalty": 0.0,
+          "by_comp_type": {
+            "league": {
+              "n": 10,
+              "w": 4,
+              "d": 0,
+              "l": 6,
+              "gf": 43,
+              "ga": 54,
+              "form": [
+                "L",
+                "L",
+                "L",
+                "W",
+                "L",
+                "W",
+                "L",
+                "L",
+                "W",
+                "W"
+              ]
+            },
+            "domestic_cup": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            },
+            "local_cup": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            },
+            "international_cup": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            },
+            "friendly": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            },
+            "national_official": {
+              "n": 0,
+              "w": 0,
+              "d": 0,
+              "l": 0,
+              "gf": 0,
+              "ga": 0,
+              "form": []
+            }
+          }
+        },
+        "standings": {
+          "home": {
+            "rank": 8,
+            "name": "Motala",
+            "team_id": "dnQZ17u0",
+            "played": 13,
+            "wins": 4,
+            "wins_reg": 4,
+            "wins_ot": 0,
+            "draws": 4,
+            "losses": 5,
+            "losses_reg": 5,
+            "losses_ot": 0,
+            "gf": 50,
+            "ga": 53,
+            "gf_pg": 3.846,
+            "ga_pg": 4.077,
+            "points": 12,
+            "ppg": 0.92,
+            "total_teams": 14,
+            "rank_pct": 0.4615
+          },
+          "away": {
+            "rank": 14,
+            "name": "Djurgarden",
+            "team_id": "CIf2Hw3P",
+            "played": 13,
+            "wins": 3,
+            "wins_reg": 3,
+            "wins_ot": 0,
+            "draws": 1,
+            "losses": 9,
+            "losses_reg": 9,
+            "losses_ot": 0,
+            "gf": 52,
+            "ga": 87,
+            "gf_pg": 4.0,
+            "ga_pg": 6.692,
+            "points": 7,
+            "ppg": 0.54,
+            "total_teams": 14,
+            "rank_pct": 0.0
+          }
+        },
+        "sofascore_deep": null,
+        "injury_impact": 0.0,
+        "fatigue": {
+          "home_days_rest": 4.9,
+          "away_days_rest": 4.8,
+          "home_matches_7d": 1,
+          "away_matches_7d": 1,
+          "home_penalty": 0.0,
+          "away_penalty": 0.0
+        },
+        "over_under": "Over 8.5",
+        "over_under_prob": 66.5,
+        "btts": null,
+        "btts_prob": null,
+        "fair_odds": {
+          "home": 1.56,
+          "draw": 10.0,
+          "away": 3.85
+        }
+      },
+      "h2h": {
+        "total": 1,
+        "homeWins": 0,
+        "awayWins": 0,
+        "lastDate": "24.11.2026",
+        "lastScore": "3-3",
+        "effectiveTotal": 1.0,
+        "homeWinsEff": 0.0,
+        "awayWinsEff": 0.0,
+        "allStale": false,
+        "meetings": [
+          {
+            "date": "2026-11-24",
+            "home": "Djurgarden",
+            "away": "Motala",
+            "score": "3-3",
+            "winner": "draw"
+          }
+        ],
+        "last": {
+          "date": "2026-11-24",
+          "score": "3-3",
+          "winner": "draw",
+          "home": "Djurgarden",
+          "away": "Motala"
+        },
+        "edge": {
+          "team": "even",
+          "wins": 0,
+          "draws": 1,
+          "losses": 0,
+          "record": "0-1-0",
+          "even": true
+        },
+        "line": "H2H: Motala 0-1-0 (even) (last: 2026-11-24 Djurgarden 3-3 Motala)"
+      },
+      "form": {
+        "home": [
+          "D",
+          "D",
+          "D",
+          "W",
+          "L",
+          "D",
+          "W",
+          "W",
+          "L",
+          "W"
+        ],
+        "away": [
+          "W",
+          "L",
+          "L",
+          "L",
+          "L",
+          "D",
+          "W",
+          "L",
+          "L",
+          "L"
+        ],
+        "homeAtHome": [
+          "D",
+          "D",
+          "L",
+          "W",
+          "L",
+          "W",
+          "W",
+          "W",
+          "D",
+          "W"
+        ],
+        "awayAtAway": [
+          "L",
+          "L",
+          "L",
+          "W",
+          "L",
+          "W",
+          "L",
+          "L",
+          "W",
+          "W"
+        ],
+        "homeDated": [
+          {
+            "date": "26.12.2026",
+            "result": "D",
+            "score": "5-5",
+            "event": "Allsvenskan",
+            "opponent": "Ljusdal",
+            "at_home": false,
+            "comp_type": "league"
+          },
+          {
+            "date": "19.12.2026",
+            "result": "D",
+            "score": "4-4",
+            "event": "Allsvenskan",
+            "opponent": "Boltic",
+            "at_home": true,
+            "comp_type": "league"
+          },
+          {
+            "date": "09.12.2026",
+            "result": "D",
+            "score": "3-3",
+            "event": "Allsvenskan",
+            "opponent": "Falu",
+            "at_home": true,
+            "comp_type": "league"
+          },
+          {
+            "date": "04.12.2026",
+            "result": "W",
+            "score": "6-10",
+            "event": "Allsvenskan",
+            "opponent": "Orebro",
+            "at_home": false,
+            "comp_type": "league"
+          },
+          {
+            "date": "28.11.2026",
+            "result": "L",
+            "score": "3-4",
+            "event": "Allsvenskan",
+            "opponent": "Tranas BoIS",
+            "at_home": true,
+            "comp_type": "league"
+          },
+          {
+            "date": "24.11.2026",
+            "result": "D",
+            "score": "3-3",
+            "event": "Allsvenskan",
+            "opponent": "Djurgarden",
+            "at_home": false,
+            "comp_type": "league"
+          },
+          {
+            "date": "21.11.2026",
+            "result": "W",
+            "score": "0-6",
+            "event": "Allsvenskan",
+            "opponent": "Molndal Bandy",
+            "at_home": false,
+            "comp_type": "league"
+          },
+          {
+            "date": "18.11.2026",
+            "result": "W",
+            "score": "4-3",
+            "event": "Allsvenskan",
+            "opponent": "Katrineholm",
+            "at_home": true,
+            "comp_type": "league"
+          },
+          {
+            "date": "14.11.2026",
+            "result": "L",
+            "score": "4-6",
+            "event": "Allsvenskan",
+            "opponent": "Nassjo",
+            "at_home": true,
+            "comp_type": "league"
+          },
+          {
+            "date": "11.11.2026",
+            "result": "W",
+            "score": "4-0",
+            "event": "Allsvenskan",
+            "opponent": "Lidkopings",
+            "at_home": true,
+            "comp_type": "league"
+          }
+        ],
+        "awayDated": [
+          {
+            "date": "26.12.2026",
+            "result": "W",
+            "score": "8-3",
+            "event": "Allsvenskan",
+            "opponent": "Tellus",
+            "at_home": true,
+            "comp_type": "league"
+          },
+          {
+            "date": "19.12.2026",
+            "result": "L",
+            "score": "5-3",
+            "event": "Allsvenskan",
+            "opponent": "Falu",
+            "at_home": false,
+            "comp_type": "league"
+          },
+          {
+            "date": "09.12.2026",
+            "result": "L",
+            "score": "7-1",
+            "event": "Allsvenskan",
+            "opponent": "Ljusdal",
+            "at_home": false,
+            "comp_type": "league"
+          },
+          {
+            "date": "05.12.2026",
+            "result": "L",
+            "score": "6-12",
+            "event": "Allsvenskan",
+            "opponent": "Lidkopings",
+            "at_home": true,
+            "comp_type": "league"
+          },
+          {
+            "date": "28.11.2026",
+            "result": "L",
+            "score": "8-4",
+            "event": "Allsvenskan",
+            "opponent": "Nassjo",
+            "at_home": false,
+            "comp_type": "league"
+          },
+          {
+            "date": "24.11.2026",
+            "result": "D",
+            "score": "3-3",
+            "event": "Allsvenskan",
+            "opponent": "Motala",
+            "at_home": true,
+            "comp_type": "league"
+          },
+          {
+            "date": "21.11.2026",
+            "result": "W",
+            "score": "7-9",
+            "event": "Allsvenskan",
+            "opponent": "Katrineholm",
+            "at_home": false,
+            "comp_type": "league"
+          },
+          {
+            "date": "17.11.2026",
+            "result": "L",
+            "score": "5-2",
+            "event": "Allsvenskan",
+            "opponent": "Tranas BoIS",
+            "at_home": false,
+            "comp_type": "league"
+          },
+          {
+            "date": "14.11.2026",
+            "result": "L",
+            "score": "3-5",
+            "event": "Allsvenskan",
+            "opponent": "Kungalv",
+            "at_home": true,
+            "comp_type": "league"
+          },
+          {
+            "date": "10.11.2026",
+            "result": "L",
+            "score": "2-15",
+            "event": "Allsvenskan",
+            "opponent": "Rattvik",
+            "at_home": true,
+            "comp_type": "league"
+          }
+        ],
+        "surface": null,
+        "homeSurface": [],
+        "awaySurface": [],
+        "surfaceIsProxy": null,
+        "source": "livesport_feed",
+        "homeSeason": [
+          "D",
+          "D",
+          "D",
+          "W",
+          "L",
+          "D",
+          "W",
+          "W",
+          "L",
+          "W"
+        ],
+        "awaySeason": [
+          "W",
+          "L",
+          "L",
+          "L",
+          "L",
+          "D",
+          "W",
+          "L",
+          "L",
+          "L"
+        ],
+        "homeAtHomeSeason": [
+          "D",
+          "D",
+          "L",
+          "W",
+          "L",
+          "W"
+        ],
+        "awayAtAwaySeason": [
+          "L",
+          "L",
+          "L",
+          "W",
+          "L",
+          "W"
+        ],
+        "homeSeasonMatches": 10,
+        "awaySeasonMatches": 10,
+        "homeSeasonStart": "2026-11-01",
+        "awaySeasonStart": "2026-11-01",
+        "homeClean": [
+          "D",
+          "D",
+          "D",
+          "W",
+          "L",
+          "D",
+          "W",
+          "W",
+          "L",
+          "W"
+        ],
+        "awayClean": [
+          "W",
+          "L",
+          "L",
+          "L",
+          "L",
+          "D",
+          "W",
+          "L",
+          "L",
+          "L"
+        ],
+        "homeAtHomeClean": [
+          "D",
+          "D",
+          "L",
+          "W",
+          "L",
+          "W",
+          "W",
+          "W",
+          "D",
+          "W"
+        ],
+        "awayAtAwayClean": [
+          "L",
+          "L",
+          "L",
+          "W",
+          "L",
+          "W",
+          "L",
+          "L",
+          "W",
+          "W"
+        ],
+        "homeCup": [],
+        "awayCup": [],
+        "homeCupCompetitions": [],
+        "awayCupCompetitions": [],
+        "homeCompetitions": [
+          "Allsvenskan"
+        ],
+        "awayCompetitions": [
+          "Allsvenskan"
+        ],
+        "friendliesExcluded": 0
+      },
+      "category": null,
+      "nationalFriendly": false,
+      "seasonMatchCount": 10,
+      "earlySeason": false,
+      "seasonFormConflict": false,
+      "staleModel": false,
+      "marketGapPp": 0.4,
+      "predictionGradeRaw": null,
+      "sofascore": {
+        "found": false,
+        "votes": null,
+        "homeProb": null,
+        "awayProb": null,
+        "url": "https://www.sofascore.com/football/match/17865356",
+        "orientation": "mismatch",
+        "unavailable": false,
+        "skipReason": "zly_mecz"
+      },
+      "odds": {
+        "home": 1.4,
+        "draw": 7.25,
+        "away": 3.7,
+        "source": "pinnacle",
+        "bookmaker": "Pinnacle",
+        "note": null,
+        "forebet": {
+          "home": null,
+          "draw": null,
+          "away": null
+        }
+      },
+      "ai": {
+        "prediction": "Motala is expected to leverage their superior home form and opponent-adjusted Elo ratings to secure a victory against Djurgarden. The mathematical models heavily favor the home side with a 64% win probability.",
+        "confidence": 78,
+        "recommendation": "HIGH",
+        "reasoning": "The statistical data points strongly toward a home victory in this Allsvenskan matchup. Motala holds an opponent-adjusted performance Elo of 1514.2 compared to Djurgarden's 1433.4, highlighting a clear qualitative edge. Looking at recent form, Motala has been much more consistent (D-D-D-W-L-D-W-W-L-W) relative to Djurgarden's struggling away trend (L-L-L-W-L-W-L-L-W-W). Furthermore, the bookmaker odds of 1.4 for a Motala win align closely with the PicklyPro model's 64.0% win probability, indicating solid market consensus. Overall risk is moderated by Motala's decent home record (4-4-5) against Djurgarden's poor away campaign (3-1-9).",
+        "provider": "gemini:gemini-3.5-flash-lite"
+      },
+      "aiDecision": null,
+      "injuries": null,
+      "injuryCounts": null,
+      "scoring": {
+        "pick": "1",
+        "prob": 63.3,
+        "ev": -0.114,
+        "edge": -8.1,
+        "sources": 3,
+        "components": {
+          "forebet": 0.64,
+          "form": 0.585,
+          "odds": 0.636
+        }
+      },
+      "predictionGrade": "C",
+      "dataQuality": {
+        "sources_available": 3,
+        "quality_score": 0.85,
+        "h2h_available": true,
+        "h2h_neutral": false,
+        "forebet_available": true,
+        "sofascore_available": false,
+        "gemini_available": true,
+        "odds_available": true,
+        "form_available": true,
+        "h2h_count": 1,
+        "consensus_strength": "moderate",
+        "market_model_gap": -8.129,
+        "skip_reason": null
+      },
+      "sidesReversed": false,
+      "oddsOrientationUnknown": false
+    }
+  ]
+}
