@@ -32828,7 +32828,9 @@
       "qualifies": true,
       "channelQualifies": false,
       "emailQualifies": true,
-      "skipReasons": [],
+      "skipReasons": [
+        "brak_kursow"
+      ],
       "forebet": {
         "prediction": "2",
         "probability": 61.0,
@@ -51533,7 +51535,9 @@
       "qualifies": true,
       "channelQualifies": true,
       "emailQualifies": true,
-      "skipReasons": [],
+      "skipReasons": [
+        "kurs_ponizej_progu"
+      ],
       "forebet": {
         "prediction": "1",
         "probability": 68.0,
@@ -54098,9 +54102,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 286,
-        "homeProb": 84,
-        "awayProb": 16,
+        "votes": 442,
+        "homeProb": 81,
+        "awayProb": 19,
         "url": "https://www.sofascore.com/basketball/match/16748054",
         "orientation": "direct",
         "unavailable": false,
@@ -56700,13 +56704,13 @@
       "marketGapPp": 0.8,
       "predictionGradeRaw": null,
       "sofascore": {
-        "found": null,
-        "votes": null,
-        "homeProb": null,
-        "awayProb": null,
-        "url": null,
-        "orientation": null,
-        "unavailable": null,
+        "found": true,
+        "votes": 352,
+        "homeProb": 91,
+        "awayProb": 9,
+        "url": "https://www.sofascore.com/basketball/match/17461284",
+        "orientation": "direct",
+        "unavailable": false,
         "skipReason": null
       },
       "odds": {
@@ -56723,13 +56727,20 @@
         }
       },
       "ai": {
-        "prediction": null,
-        "confidence": null,
-        "recommendation": null,
-        "reasoning": null,
-        "provider": null
+        "prediction": "NC Wilmington will leverage their dominant 9-1 recent form and flawless 13-0-1 home record to defeat Campbell. The advanced Elo metrics and a 61.0% model probability heavily favor the hosts.",
+        "confidence": 78,
+        "recommendation": "HIGH",
+        "reasoning": "NC Wilmington enters this matchup with exceptional momentum, boasting a 9-1 overall streak and a formidable 13-0-1 record at home this season. Their historical dominance in this fixture is clear through an 80% win rate across the last 10 head-to-head meetings. Furthermore, the PicklyPro gaussian margin model projects a 61.0% win probability for the home side, aligning closely with the bookmaker odds of 1.637 that imply roughly a 61.1% implied probability. Campbell struggles on the road with a 6-0-8 away record and a subpar 4-6 recent form trend. Overall, the statistical gap and massive Elo ratings advantage (1643.0 vs 1490.4) provide a secure foundation for a home victory.",
+        "provider": "gemini:gemini-3.5-flash-lite"
       },
-      "aiDecision": null,
+      "aiDecision": {
+        "source": "gemini-decision-1",
+        "approveProb": 0.425,
+        "action": "PUBLISH_STANDARD",
+        "trapRisk": "medium",
+        "editorialScore": 0.142,
+        "confidence": 0.557
+      },
       "injuries": null,
       "injuryCounts": null,
       "scoring": {
@@ -56742,7 +56753,8 @@
           "forebet": 0.77,
           "h2h": 0.667,
           "form": 0.7,
-          "odds": 0.762
+          "odds": 0.762,
+          "sofascore": 0.659
         }
       },
       "predictionGrade": "C",
@@ -66727,7 +66739,7 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 220,
+        "votes": 357,
         "homeProb": 72,
         "awayProb": 28,
         "url": "https://www.sofascore.com/basketball/match/17461287",
@@ -66811,7 +66823,9 @@
       "qualifies": true,
       "channelQualifies": true,
       "emailQualifies": true,
-      "skipReasons": [],
+      "skipReasons": [
+        "kurs_ponizej_progu"
+      ],
       "forebet": {
         "prediction": "1",
         "probability": 68.0,
@@ -74376,9 +74390,9 @@
       "source": "pickly_engine",
       "matchUrl": "https://www.livesport.com/pl/mecz/Wl5lIzKU/",
       "forebetUrl": null,
-      "qualifies": false,
+      "qualifies": true,
       "channelQualifies": false,
-      "emailQualifies": false,
+      "emailQualifies": true,
       "skipReasons": [
         "brak_kursow"
       ],
@@ -75555,24 +75569,24 @@
       "earlySeason": false,
       "seasonFormConflict": false,
       "staleModel": false,
-      "marketGapPp": null,
+      "marketGapPp": 0.2,
       "predictionGradeRaw": null,
       "sofascore": {
-        "found": null,
+        "found": false,
         "votes": null,
         "homeProb": null,
         "awayProb": null,
-        "url": null,
-        "orientation": null,
-        "unavailable": null,
-        "skipReason": null
+        "url": "https://www.sofascore.com/basketball/match/16989275",
+        "orientation": "mismatch",
+        "unavailable": false,
+        "skipReason": "zly_mecz"
       },
       "odds": {
-        "home": null,
+        "home": 2.35,
         "draw": null,
-        "away": null,
-        "source": null,
-        "bookmaker": null,
+        "away": 1.65,
+        "source": "pinnacle",
+        "bookmaker": "Pinnacle",
         "note": "brak_kursow|sofascore_zle_dopasowanie",
         "forebet": {
           "home": null,
@@ -75593,13 +75607,14 @@
       "scoring": {
         "pick": "2",
         "prob": 56.4,
-        "ev": null,
-        "edge": null,
+        "ev": -0.053,
+        "edge": -3.2,
         "sources": 3,
         "components": {
           "forebet": 0.58,
           "h2h": 0.333,
-          "form": 0.65
+          "form": 0.65,
+          "odds": 0.588
         }
       },
       "predictionGrade": "D",
@@ -79172,9 +79187,9 @@
       "source": "pickly_engine",
       "matchUrl": "https://www.livesport.com/pl/mecz/lrseMnWo/",
       "forebetUrl": null,
-      "qualifies": false,
+      "qualifies": true,
       "channelQualifies": false,
-      "emailQualifies": false,
+      "emailQualifies": true,
       "skipReasons": [
         "brak_kursow"
       ],
@@ -80341,24 +80356,24 @@
       "earlySeason": false,
       "seasonFormConflict": false,
       "staleModel": false,
-      "marketGapPp": null,
+      "marketGapPp": 0.4,
       "predictionGradeRaw": null,
       "sofascore": {
-        "found": null,
+        "found": false,
         "votes": null,
         "homeProb": null,
         "awayProb": null,
-        "url": null,
-        "orientation": null,
-        "unavailable": null,
-        "skipReason": null
+        "url": "https://www.sofascore.com/basketball/match/16989278",
+        "orientation": "mismatch",
+        "unavailable": false,
+        "skipReason": "zly_mecz"
       },
       "odds": {
-        "home": null,
+        "home": 1.63,
         "draw": null,
-        "away": null,
-        "source": null,
-        "bookmaker": null,
+        "away": 2.4,
+        "source": "pinnacle",
+        "bookmaker": "Pinnacle",
         "note": "brak_kursow|sofascore_zle_dopasowanie",
         "forebet": {
           "home": null,
@@ -80379,13 +80394,14 @@
       "scoring": {
         "pick": "2",
         "prob": 49.7,
-        "ev": null,
-        "edge": null,
+        "ev": -0.04,
+        "edge": -2.4,
         "sources": 3,
         "components": {
           "forebet": 0.51,
           "h2h": 0.333,
-          "form": 0.55
+          "form": 0.55,
+          "odds": 0.596
         }
       },
       "predictionGrade": "F",
@@ -90754,7 +90770,9 @@
       "qualifies": true,
       "channelQualifies": true,
       "emailQualifies": true,
-      "skipReasons": [],
+      "skipReasons": [
+        "kurs_ponizej_progu"
+      ],
       "forebet": {
         "prediction": "2",
         "probability": 52.0,
@@ -94902,9 +94920,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 174,
-        "homeProb": 68,
-        "awayProb": 32,
+        "votes": 280,
+        "homeProb": 65,
+        "awayProb": 35,
         "url": "https://www.sofascore.com/basketball/match/16748057",
         "orientation": "direct",
         "unavailable": false,
@@ -94924,11 +94942,11 @@
         }
       },
       "ai": {
-        "prediction": null,
-        "confidence": null,
-        "recommendation": null,
-        "reasoning": null,
-        "provider": null
+        "prediction": "Georgia Southern is expected to leverage their historical dominance in this matchup and home-court advantage to secure a victory against a struggling Louisiana Lafayette side. The statistical model and bookmaker odds align in favoring the home team despite both sides' inconsistent recent form.",
+        "confidence": 68,
+        "recommendation": "MEDIUM",
+        "reasoning": "Georgia Southern holds a 60% win rate in the last 10 head-to-head meetings, establishing a clear psychological and tactical edge. While both teams have struggled recently—Georgia Southern is 3-7 and Louisiana Lafayette is 3-7 in their last 10 games—the home team has shown a higher ceiling at their own venue. The bookmaker odds of 1.543 imply a win probability of approximately 64.8%, which aligns closely with the PicklyPro model’s 60% projection. Although the Elo ratings are relatively close (1442.9 for Georgia Southern vs 1460.5 for Louisiana Lafayette), the home-court advantage remains the deciding factor in this matchup. The overall risk is moderate given the poor recent form of both programs, but the historical data supports the home side.",
+        "provider": "gemini:gemini-3.1-flash-lite"
       },
       "aiDecision": null,
       "injuries": null,
@@ -96191,11 +96209,11 @@
         }
       },
       "ai": {
-        "prediction": null,
-        "confidence": null,
-        "recommendation": null,
-        "reasoning": null,
-        "provider": null
+        "prediction": "Northern Arizona is expected to leverage their historical dominance over Weber State and home-court advantage to secure a victory. The data suggests a clear edge for the home side despite recent inconsistent form.",
+        "confidence": 72,
+        "recommendation": "MEDIUM",
+        "reasoning": "Northern Arizona holds a perfect 4-0 record against Weber State in their last four meetings, establishing a clear psychological and tactical advantage. While both teams have struggled with consistency, Weber State’s away form is particularly poor, with a 1-7 record in their last eight road games. The PicklyPro model aligns with this, assigning a 62% win probability to the home side and identifying a 24-percentage-point gap in performance metrics. Bookmaker odds of 1.508 reflect a significant implied probability of roughly 66%, which aligns closely with the model's fair odds of 1.61. Given the head-to-head dominance and the opponent's struggles on the road, Northern Arizona is the statistically sound choice.",
+        "provider": "gemini:gemini-3.1-flash-lite"
       },
       "aiDecision": null,
       "injuries": null,
@@ -98685,9 +98703,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 171,
-        "homeProb": 73,
-        "awayProb": 27,
+        "votes": 261,
+        "homeProb": 69,
+        "awayProb": 31,
         "url": "https://www.sofascore.com/basketball/match/17461292",
         "orientation": "direct",
         "unavailable": false,
@@ -99923,9 +99941,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 175,
-        "homeProb": 70,
-        "awayProb": 30,
+        "votes": 287,
+        "homeProb": 71,
+        "awayProb": 29,
         "url": "https://www.sofascore.com/basketball/match/17461293",
         "orientation": "direct",
         "unavailable": false,
@@ -100006,7 +100024,9 @@
       "qualifies": true,
       "channelQualifies": false,
       "emailQualifies": true,
-      "skipReasons": [],
+      "skipReasons": [
+        "brak_kursow"
+      ],
       "forebet": {
         "prediction": "2",
         "probability": 54.0,
@@ -103736,7 +103756,7 @@
       "earlySeason": false,
       "seasonFormConflict": false,
       "staleModel": false,
-      "marketGapPp": null,
+      "marketGapPp": -4.2,
       "predictionGradeRaw": null,
       "sofascore": {
         "found": null,
@@ -103749,11 +103769,11 @@
         "skipReason": null
       },
       "odds": {
-        "home": null,
+        "home": 20.0,
         "draw": null,
-        "away": null,
-        "source": null,
-        "bookmaker": null,
+        "away": 1.01,
+        "source": "pinnacle",
+        "bookmaker": "Pinnacle",
         "note": "brak_kursow|sofascore_zle_dopasowanie",
         "forebet": {
           "home": null,
@@ -103774,13 +103794,14 @@
       "scoring": {
         "pick": "2",
         "prob": 56.8,
-        "ev": null,
-        "edge": null,
+        "ev": -0.149,
+        "edge": -14.7,
         "sources": 3,
         "components": {
           "forebet": 0.58,
           "h2h": 0.5,
-          "form": 0.55
+          "form": 0.55,
+          "odds": 0.952
         }
       },
       "predictionGrade": "D",
@@ -107515,11 +107536,11 @@
         }
       },
       "ai": {
-        "prediction": null,
-        "confidence": null,
-        "recommendation": null,
-        "reasoning": null,
-        "provider": null
+        "prediction": "Despite the model's projection, Alabama State’s dominant home record and Mississippi Valley State’s winless season make the home underdog a high-value play. Alabama State is positioned to capitalize on their opponent's total lack of momentum.",
+        "confidence": 65,
+        "recommendation": "MEDIUM",
+        "reasoning": "Alabama State holds a 3-1 advantage in the last four head-to-head meetings, demonstrating a clear historical edge. While the PicklyPro model favors the away side at 67%, this contradicts the actual season records, where Alabama State is 4-8 compared to Mississippi Valley State’s abysmal 0-14. Alabama State’s home form is significantly stronger than their overall record suggests, having won 7 of their last 10 games at home. Conversely, Mississippi Valley State is currently on a 10-game losing streak and has failed to secure a single win on the road this season. The bookmaker odds of 3.15 for a home win offer substantial value given the disparity in venue-specific performance.",
+        "provider": "gemini:gemini-3.1-flash-lite"
       },
       "aiDecision": null,
       "injuries": null,
@@ -108735,11 +108756,11 @@
         }
       },
       "ai": {
-        "prediction": null,
-        "confidence": null,
-        "recommendation": null,
-        "reasoning": null,
-        "provider": null
+        "prediction": "Despite the bookmaker favoring the home side, Sacramento State holds a superior Elo rating and better opponent-adjusted performance metrics, making them the value play. I expect the visitors to leverage their higher efficiency to secure a road victory.",
+        "confidence": 58,
+        "recommendation": "MEDIUM",
+        "reasoning": "While CS Northridge holds a 53% win probability according to the Forebet model, the underlying data suggests Sacramento State is the stronger team. Sacramento State boasts a higher Elo rating (1540.6 vs 1515.3) and a significantly better opponent-adjusted performance Elo (1557.4 vs 1491.6). Although CS Northridge has a decent home record (5-5), Sacramento State has demonstrated a stronger overall season performance with an 8-4 away record compared to Northridge's 5-5 home mark. The bookmaker odds of 2.08 for the away win offer significant value compared to the fair odds of 2.13, suggesting the market may be overvaluing the home court advantage. Given the lack of head-to-head history, the statistical edge in efficiency metrics for the visitors outweighs the home-court bias.",
+        "provider": "gemini:gemini-3.1-flash-lite"
       },
       "aiDecision": null,
       "injuries": null,
@@ -114047,9 +114068,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 10352,
-        "homeProb": 50,
-        "awayProb": 50,
+        "votes": 17400,
+        "homeProb": 49,
+        "awayProb": 51,
         "url": "https://www.sofascore.com/basketball/match/16822625",
         "orientation": "direct",
         "unavailable": false,
@@ -114069,11 +114090,11 @@
         }
       },
       "ai": {
-        "prediction": null,
-        "confidence": null,
-        "recommendation": null,
-        "reasoning": null,
-        "provider": null
+        "prediction": "The Denver Nuggets are positioned to secure a road victory, supported by superior Elo ratings and a strong statistical edge from the PicklyPro model. Despite Minnesota's historical H2H success, Denver’s current performance metrics and adjusted Elo suggest they are the more reliable side in this matchup.",
+        "confidence": 68,
+        "recommendation": "MEDIUM",
+        "reasoning": "While Minnesota holds a 6-4 advantage in the last 10 head-to-head meetings, their recent form is inconsistent, with a 4-6 record over their last ten games and a shaky 4-6 home record in their most recent outings. Conversely, Denver maintains a higher opponent-adjusted performance Elo of 1566.2 compared to Minnesota’s 1474.0, signaling a higher level of sustained execution. The PicklyPro model identifies a significant 14-percentage-point gap, favoring the Nuggets with a 57% win probability. Bookmaker odds of 1.787 for Denver align closely with the fair odds calculation of 1.75, suggesting the market has accurately priced the Nuggets as the favorites. Given Minnesota's struggles with key player absences (6 missing, 3 key) and Denver's superior efficiency metrics, the away win is the most statistically sound outcome.",
+        "provider": "gemini:gemini-3.1-flash-lite"
       },
       "aiDecision": null,
       "injuries": {
@@ -116706,9 +116727,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 175,
-        "homeProb": 47,
-        "awayProb": 53,
+        "votes": 303,
+        "homeProb": 46,
+        "awayProb": 54,
         "url": "https://www.sofascore.com/basketball/match/17461296",
         "orientation": "direct",
         "unavailable": false,
@@ -116728,11 +116749,11 @@
         }
       },
       "ai": {
-        "prediction": null,
-        "confidence": null,
-        "recommendation": null,
-        "reasoning": null,
-        "provider": null
+        "prediction": "New Mexico State leverages their significant home-court advantage to overcome Florida International in a tightly contested matchup. Despite FIU's superior Elo rating, the Aggies' historical performance at home makes them the value play.",
+        "confidence": 58,
+        "recommendation": "MEDIUM",
+        "reasoning": "The head-to-head record is perfectly balanced at 3-3, indicating no clear historical dominance for either side. While Florida International holds a higher Opponent-adjusted Elo of 1561.0 compared to New Mexico State's 1516.1, the Aggies maintain a strong 7-3 record in their last ten home games. The bookmaker odds of 1.787 for the home win offer value compared to the model's fair odds of 1.92, suggesting the market may be slightly overvaluing the away side. New Mexico State’s ability to protect their home court is the deciding factor in a game where the PicklyPro engine gives them a 52% win probability. Overall, the risk is moderate given FIU's recent 6-4 form, but the venue-specific trends favor the Aggies.",
+        "provider": "gemini:gemini-3.1-flash-lite"
       },
       "aiDecision": null,
       "injuries": null,
@@ -117946,9 +117967,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 184,
-        "homeProb": 19,
-        "awayProb": 81,
+        "votes": 286,
+        "homeProb": 21,
+        "awayProb": 79,
         "url": "https://www.sofascore.com/basketball/match/17461301",
         "orientation": "direct",
         "unavailable": false,
@@ -117968,13 +117989,20 @@
         }
       },
       "ai": {
-        "prediction": null,
-        "confidence": null,
-        "recommendation": null,
-        "reasoning": null,
-        "provider": null
+        "prediction": "CS Northridge is positioned to secure an away victory due to their superior recent form and higher Elo rating compared to a struggling Sacramento State side. The statistical gap in performance metrics suggests the visitors are the clear favorites to cover the bookmaker's implied probability.",
+        "confidence": 78,
+        "recommendation": "HIGH",
+        "reasoning": "CS Northridge enters this matchup with a significantly stronger overall form, winning 7 of their last 10 games compared to Sacramento State’s dismal 2-8 record. The Elo ratings further validate this disparity, with Northridge holding a 1473.6 rating against Sacramento State’s 1402.8, and an opponent-adjusted performance Elo of 1560.5 versus 1430.6. While the head-to-head record is split at 2-2, the current momentum heavily favors the visitors, who have shown better consistency on the road than Sacramento State has at home. Bookmaker odds of 1.787 align closely with the PicklyPro fair odds of 1.79, indicating the market has accurately priced the away team's advantage. With a 12 percentage point gap between the model's 56% win probability and the implied odds, there is a clear value proposition in backing the away side.",
+        "provider": "gemini:gemini-3.1-flash-lite"
       },
-      "aiDecision": null,
+      "aiDecision": {
+        "source": "gemini-decision-1",
+        "approveProb": 0.678,
+        "action": "PUBLISH_STANDARD",
+        "trapRisk": "medium",
+        "editorialScore": 0.102,
+        "confidence": 0.544
+      },
       "injuries": null,
       "injuryCounts": null,
       "scoring": {
@@ -121746,9 +121774,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 136,
-        "homeProb": 65,
-        "awayProb": 35,
+        "votes": 219,
+        "homeProb": 68,
+        "awayProb": 32,
         "url": "https://www.sofascore.com/basketball/match/17461302",
         "orientation": "direct",
         "unavailable": false,
@@ -123071,9 +123099,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 197,
-        "homeProb": 66,
-        "awayProb": 34,
+        "votes": 293,
+        "homeProb": 61,
+        "awayProb": 39,
         "url": "https://www.sofascore.com/basketball/match/17461300",
         "orientation": "direct",
         "unavailable": false,
@@ -123155,7 +123183,9 @@
       "qualifies": true,
       "channelQualifies": true,
       "emailQualifies": true,
-      "skipReasons": [],
+      "skipReasons": [
+        "kurs_ponizej_progu"
+      ],
       "forebet": {
         "prediction": "1",
         "probability": 68.0,
@@ -126731,9 +126761,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 92,
-        "homeProb": 17,
-        "awayProb": 83,
+        "votes": 174,
+        "homeProb": 21,
+        "awayProb": 79,
         "url": "https://www.sofascore.com/basketball/match/16679836",
         "orientation": "direct",
         "unavailable": false,
@@ -131650,7 +131680,7 @@
       "earlySeason": false,
       "seasonFormConflict": false,
       "staleModel": false,
-      "marketGapPp": null,
+      "marketGapPp": -0.7,
       "predictionGradeRaw": null,
       "sofascore": {
         "found": null,
@@ -131663,11 +131693,11 @@
         "skipReason": null
       },
       "odds": {
-        "home": null,
+        "home": 3.65,
         "draw": null,
-        "away": null,
-        "source": null,
-        "bookmaker": null,
+        "away": 1.3,
+        "source": "pinnacle",
+        "bookmaker": "Pinnacle",
         "note": "brak_kursow|sofascore_zle_dopasowanie",
         "forebet": {
           "home": null,
@@ -131688,13 +131718,14 @@
       "scoring": {
         "pick": "2",
         "prob": 59.8,
-        "ev": null,
-        "edge": null,
+        "ev": -0.093,
+        "edge": -7.2,
         "sources": 3,
         "components": {
           "forebet": 0.61,
           "h2h": 0.375,
-          "form": 0.7
+          "form": 0.7,
+          "odds": 0.737
         }
       },
       "predictionGrade": "D",
@@ -132978,9 +133009,9 @@
       "source": "pickly_engine",
       "matchUrl": "https://www.livesport.com/pl/mecz/Imfx80Xp/",
       "forebetUrl": null,
-      "qualifies": false,
+      "qualifies": true,
       "channelQualifies": false,
-      "emailQualifies": false,
+      "emailQualifies": true,
       "skipReasons": [
         "brak_kursow"
       ],
@@ -134139,24 +134170,24 @@
       "earlySeason": false,
       "seasonFormConflict": false,
       "staleModel": false,
-      "marketGapPp": null,
+      "marketGapPp": -0.2,
       "predictionGradeRaw": null,
       "sofascore": {
-        "found": null,
+        "found": false,
         "votes": null,
         "homeProb": null,
         "awayProb": null,
-        "url": null,
-        "orientation": null,
-        "unavailable": null,
-        "skipReason": null
+        "url": "https://www.sofascore.com/basketball/match/16979522",
+        "orientation": "mismatch",
+        "unavailable": false,
+        "skipReason": "zly_mecz"
       },
       "odds": {
-        "home": null,
+        "home": 2.05,
         "draw": null,
-        "away": null,
-        "source": null,
-        "bookmaker": null,
+        "away": 1.8,
+        "source": "pinnacle",
+        "bookmaker": "Pinnacle",
         "note": "brak_kursow|sofascore_zle_dopasowanie",
         "forebet": {
           "home": null,
@@ -134177,13 +134208,14 @@
       "scoring": {
         "pick": "1",
         "prob": 48.7,
-        "ev": null,
-        "edge": null,
+        "ev": -0.0,
+        "edge": -0.0,
         "sources": 3,
         "components": {
           "forebet": 0.53,
           "h2h": 0.2,
-          "form": 0.45
+          "form": 0.45,
+          "odds": 0.532
         }
       },
       "predictionGrade": "F",
@@ -135472,9 +135504,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 149,
-        "homeProb": 8,
-        "awayProb": 92,
+        "votes": 230,
+        "homeProb": 13,
+        "awayProb": 87,
         "url": "https://www.sofascore.com/basketball/match/16759173",
         "orientation": "direct",
         "unavailable": false,
@@ -136792,9 +136824,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 121,
-        "homeProb": 56,
-        "awayProb": 44,
+        "votes": 193,
+        "homeProb": 62,
+        "awayProb": 38,
         "url": "https://www.sofascore.com/basketball/match/17461306",
         "orientation": "direct",
         "unavailable": false,
@@ -138124,9 +138156,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 206,
-        "homeProb": 46,
-        "awayProb": 54,
+        "votes": 317,
+        "homeProb": 48,
+        "awayProb": 52,
         "url": "https://www.sofascore.com/basketball/match/17461308",
         "orientation": "direct",
         "unavailable": false,
@@ -139445,7 +139477,7 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 150,
+        "votes": 217,
         "homeProb": 90,
         "awayProb": 10,
         "url": "https://www.sofascore.com/basketball/match/17461318",
@@ -140767,9 +140799,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 161,
-        "homeProb": 79,
-        "awayProb": 21,
+        "votes": 220,
+        "homeProb": 75,
+        "awayProb": 25,
         "url": "https://www.sofascore.com/basketball/match/17461307",
         "orientation": "direct",
         "unavailable": false,
@@ -144562,9 +144594,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 132,
-        "homeProb": 81,
-        "awayProb": 19,
+        "votes": 212,
+        "homeProb": 83,
+        "awayProb": 17,
         "url": "https://www.sofascore.com/basketball/match/17461304",
         "orientation": "direct",
         "unavailable": false,
@@ -155713,9 +155745,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 128,
-        "homeProb": 41,
-        "awayProb": 59,
+        "votes": 222,
+        "homeProb": 39,
+        "awayProb": 61,
         "url": "https://www.sofascore.com/basketball/match/17461314",
         "orientation": "direct",
         "unavailable": false,
@@ -157007,9 +157039,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 128,
-        "homeProb": 78,
-        "awayProb": 22,
+        "votes": 214,
+        "homeProb": 71,
+        "awayProb": 29,
         "url": "https://www.sofascore.com/basketball/match/17461311",
         "orientation": "direct",
         "unavailable": false,
@@ -159646,7 +159678,7 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 70,
+        "votes": 151,
         "homeProb": 83,
         "awayProb": 17,
         "url": "https://www.sofascore.com/basketball/match/17461312",
@@ -162426,7 +162458,7 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 5528,
+        "votes": 9179,
         "homeProb": 24,
         "awayProb": 76,
         "url": "https://www.sofascore.com/basketball/match/16822627",
@@ -163713,14 +163745,14 @@
       "marketGapPp": -3.2,
       "predictionGradeRaw": null,
       "sofascore": {
-        "found": null,
+        "found": false,
         "votes": null,
         "homeProb": null,
         "awayProb": null,
-        "url": null,
-        "orientation": null,
-        "unavailable": null,
-        "skipReason": null
+        "url": "https://www.sofascore.com/basketball/match/16989277",
+        "orientation": "mismatch",
+        "unavailable": false,
+        "skipReason": "zly_mecz"
       },
       "odds": {
         "home": 3.45,
