@@ -106326,7 +106326,9 @@
       "qualifies": true,
       "channelQualifies": false,
       "emailQualifies": true,
-      "skipReasons": [],
+      "skipReasons": [
+        "brak_kursow"
+      ],
       "forebet": {
         "prediction": "2",
         "probability": 66.0,
@@ -119267,14 +119269,14 @@
       "marketGapPp": 0.6,
       "predictionGradeRaw": null,
       "sofascore": {
-        "found": null,
+        "found": false,
         "votes": null,
         "homeProb": null,
         "awayProb": null,
-        "url": null,
-        "orientation": null,
-        "unavailable": null,
-        "skipReason": null
+        "url": "https://www.sofascore.com/basketball/match/16872973",
+        "orientation": "mismatch",
+        "unavailable": false,
+        "skipReason": "zly_mecz"
       },
       "odds": {
         "home": 3.62,
@@ -119290,11 +119292,11 @@
         }
       },
       "ai": {
-        "prediction": null,
-        "confidence": null,
-        "recommendation": null,
-        "reasoning": null,
-        "provider": null
+        "prediction": "Montana State W is expected to secure a comfortable victory, leveraging their superior Elo rating and dominant head-to-head history against a struggling Portland State side. The statistical gap between the two teams suggests the visitors will cover the implied probability of 61.0%.",
+        "confidence": 82,
+        "recommendation": "HIGH",
+        "reasoning": "Montana State holds a perfect 4-0 record in the last four head-to-head meetings, highlighting a clear tactical advantage over Portland State. While Portland State has struggled significantly with an 8-loss streak in their last ten games, Montana State enters with a much stronger 7-3 record in their recent outings. The Elo rating disparity of 1312.0 for the home side versus 1563.6 for the visitors confirms a significant gap in overall team quality. Furthermore, Montana State’s away performance (8-3 season record) is vastly superior to Portland State’s home record (2-12). The bookmaker odds of 1.649 align closely with our model's fair odds of 1.64, indicating that the market correctly identifies the visitors as the clear favorites.",
+        "provider": "gemini:gemini-3.1-flash-lite"
       },
       "aiDecision": null,
       "injuries": null,
@@ -126761,9 +126763,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 174,
-        "homeProb": 21,
-        "awayProb": 79,
+        "votes": 214,
+        "homeProb": 23,
+        "awayProb": 77,
         "url": "https://www.sofascore.com/basketball/match/16679836",
         "orientation": "direct",
         "unavailable": false,
@@ -135504,7 +135506,7 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 230,
+        "votes": 250,
         "homeProb": 13,
         "awayProb": 87,
         "url": "https://www.sofascore.com/basketball/match/16759173",
@@ -135526,13 +135528,20 @@
         }
       },
       "ai": {
-        "prediction": null,
-        "confidence": null,
-        "recommendation": null,
-        "reasoning": null,
-        "provider": null
+        "prediction": "Southeast Missouri State is positioned to capitalize on their historical dominance and superior Elo rating to secure a road victory. Despite recent struggles, their 80% win rate in the last 10 head-to-head meetings provides a significant psychological and tactical edge.",
+        "confidence": 78,
+        "recommendation": "HIGH",
+        "reasoning": "Southeast Missouri State holds a commanding 8-2 record in the last 10 meetings against Eastern Illinois, establishing a clear historical advantage. The PicklyPro model reinforces this with a 62% win probability for the visitors and a 24 percentage point gap in expected performance. While both teams have struggled recently, Southeast Missouri State’s Elo rating of 1450.2 is superior to Eastern Illinois’ 1410.1, suggesting a higher baseline of quality. Bookmaker odds of 1.58 align well with the fair odds calculation of 1.61, indicating the market correctly identifies the visitors as the favorites. Although Eastern Illinois has a home record of 4-11, their inconsistency makes them a risky proposition against a team that has historically dominated this matchup.",
+        "provider": "gemini:gemini-3.1-flash-lite"
       },
-      "aiDecision": null,
+      "aiDecision": {
+        "source": "gemini-decision-1",
+        "approveProb": 0.14,
+        "action": "SKIP_TRAP",
+        "trapRisk": "medium",
+        "editorialScore": 0.09,
+        "confidence": 0.859
+      },
       "injuries": null,
       "injuryCounts": null,
       "scoring": {
@@ -136824,9 +136833,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 193,
-        "homeProb": 62,
-        "awayProb": 38,
+        "votes": 239,
+        "homeProb": 65,
+        "awayProb": 35,
         "url": "https://www.sofascore.com/basketball/match/17461306",
         "orientation": "direct",
         "unavailable": false,
@@ -136846,11 +136855,11 @@
         }
       },
       "ai": {
-        "prediction": null,
-        "confidence": null,
-        "recommendation": null,
-        "reasoning": null,
-        "provider": null
+        "prediction": "Cal State Fullerton is positioned to secure a comfortable home victory given their superior recent form and UC San Diego’s dismal performance on the road. The statistical gap in Elo ratings and the 38-percentage-point model advantage strongly favor the home side.",
+        "confidence": 82,
+        "recommendation": "HIGH",
+        "reasoning": "Cal State Fullerton enters this matchup with a dominant 8-2 record in their last ten games, bolstered by an impressive 8-2 home record. Conversely, UC San Diego has struggled significantly away from home, losing eight of their last ten road games. While UC San Diego holds a slight 6-4 edge in the historical head-to-head, current momentum and the Elo rating gap (1560.4 vs 1485.1) indicate that Fullerton is the significantly stronger team at this stage of the season. The bookmaker odds of 1.4 align closely with the model's fair odds of 1.45, suggesting the market accurately reflects the high probability of a home win. With no rest-shift disadvantages for either side, Fullerton’s consistency at home makes them a reliable selection.",
+        "provider": "gemini:gemini-3.1-flash-lite"
       },
       "aiDecision": {
         "source": "gemini-decision-1",
@@ -138156,9 +138165,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 317,
-        "homeProb": 48,
-        "awayProb": 52,
+        "votes": 400,
+        "homeProb": 51,
+        "awayProb": 49,
         "url": "https://www.sofascore.com/basketball/match/17461308",
         "orientation": "direct",
         "unavailable": false,
@@ -138178,11 +138187,11 @@
         }
       },
       "ai": {
-        "prediction": null,
-        "confidence": null,
-        "recommendation": null,
-        "reasoning": null,
-        "provider": null
+        "prediction": "Creighton leverages their dominant home-court advantage and superior venue-specific consistency to edge out Marquette in a tightly contested matchup.",
+        "confidence": 62,
+        "recommendation": "MEDIUM",
+        "reasoning": "The head-to-head record is perfectly balanced at 5-5, indicating a high level of parity between these two programs. While Marquette has shown strong overall form with 8 wins in their last 10, their away performance is significantly concerning, having lost 5 of their last 7 road games. Conversely, Creighton maintains a robust home record, winning 8 of their last 10 games at their own venue. The PicklyPro model aligns with this, assigning a 52% win probability to the home side, which provides a slight edge over the bookmaker's implied probability of 54%. Given the Elo ratings are nearly identical (1552.3 vs 1545.7), the game will likely be decided by the comfort of the home environment and Creighton's ability to execute in front of their crowd.",
+        "provider": "gemini:gemini-3.1-flash-lite"
       },
       "aiDecision": null,
       "injuries": null,
@@ -138240,7 +138249,9 @@
       "qualifies": true,
       "channelQualifies": true,
       "emailQualifies": true,
-      "skipReasons": [],
+      "skipReasons": [
+        "kurs_ponizej_progu"
+      ],
       "forebet": {
         "prediction": "1",
         "probability": 68.0,
@@ -140799,9 +140810,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 220,
-        "homeProb": 75,
-        "awayProb": 25,
+        "votes": 266,
+        "homeProb": 74,
+        "awayProb": 26,
         "url": "https://www.sofascore.com/basketball/match/17461307",
         "orientation": "direct",
         "unavailable": false,
@@ -140821,11 +140832,11 @@
         }
       },
       "ai": {
-        "prediction": null,
-        "confidence": null,
-        "recommendation": null,
-        "reasoning": null,
-        "provider": null
+        "prediction": "UC Riverside (Home) vs. Cal Poly (Away).\nBasketball (NCAA).\n\n        *   H2H: UCR 7 wins, Cal Poly 3 wins (UCR 70% win rate).\n        *   UCR Recent Form: L-L-L-L-L-W-L-L-L-W (Poor overall).\n        *",
+        "confidence": 50,
+        "recommendation": "MEDIUM",
+        "reasoning": "UC Riverside (Home) vs. Cal Poly (Away).\nBasketball (NCAA).\n\n        *   H2H: UCR 7 wins, Cal Poly 3 wins (UCR 70% win rate).\n        *   UCR Recent Form: L-L-L-L-L-W-L-L-L-W (Poor overall).\n        *   Cal Poly Recent Form: L-L-L-L-L-W-L-W-L-L (Poor overall).\n        *   UCR Home Form: L-L-W-L-W-W-W-L-W-L (Relatively decent/mixed).\n        *   Cal Poly Away Form: L-L-L-L-L-W-L-L-L-L (Very poor).\n        *   Forebet: 54% Home win.\n        *   Odds: UCR 1.85, Cal Poly 2.1.\n        *   PicklyPro: 54% Home (gap 8pp), Fair Odds: Home 1.85, Away 2.17.\n        *   Elo: UCR 1457.7, Cal Poly 1471.4 (Cal Poly slightly higher).\n        *   Fan Vote: 74% UCR.\n        *   Opponent-adj Perf Elo: UCR 1428.6, Cal Poly 1422.4 (UCR slightly higher).\n\n    *   *H2H:* UCR has a clear historical advantage (70% win rate).\n    *   *Form:* Both teams are struggling significantly in their recent overall form. However, the venue-specific form is the differentiator. UCR is much more stable at home (mixed but winning some), whereas Cal Poly is abysmal on the road (only 1 win in their last 10 away games).\n    *   *Odds/Probability:* Forebet and PicklyPro both lean towards UCR (54%). The bookmaker odds (1.85) align perfectly with the fair odds (1.85) provided by the model, suggesting no immediate value/arbitrage, but a clear favorite.\n    *   *Elo:* Cal Poly has a slightly higher overall Elo (1471.4 vs 1457.7), but UCR has a slightly higher Opponent-adjusted Performance Elo (1428.6 vs 1422.4). This suggests UCR performs better relative to the strength of their competition.\n    *   *Fan Sentiment:* 74% favor UCR, which is a strong indicator of public perception.\n\n    *   *Pick:* 1 (UC Riverside win).\n    *   *Prediction:* UC Riverside is favored due to their significantly better performance in home settings compared to Cal Poly's struggles on the road. While both teams are in poor overall form, the venue advantage is the deciding factor.\n    *   *Confidence:* The signals are somewhat conflicting (Elo vs. Venue Form). The 54% prediction is not \"high confidence.\" I'll place it around 58-62%.\n    *   *Reasoning:*",
+        "provider": "gemini:gemma-4-26b-a4b-it"
       },
       "aiDecision": null,
       "injuries": null,
@@ -142129,7 +142140,9 @@
       "qualifies": true,
       "channelQualifies": false,
       "emailQualifies": true,
-      "skipReasons": [],
+      "skipReasons": [
+        "kurs_ponizej_progu"
+      ],
       "forebet": {
         "prediction": "2",
         "probability": 66.0,
@@ -144594,9 +144607,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 212,
-        "homeProb": 83,
-        "awayProb": 17,
+        "votes": 258,
+        "homeProb": 82,
+        "awayProb": 18,
         "url": "https://www.sofascore.com/basketball/match/17461304",
         "orientation": "direct",
         "unavailable": false,
@@ -144616,11 +144629,11 @@
         }
       },
       "ai": {
-        "prediction": null,
-        "confidence": null,
-        "recommendation": null,
-        "reasoning": null,
-        "provider": null
+        "prediction": "Middle Tennessee State is favored by the predictive models and Elo ratings to overcome Jacksonville State's home-court advantage. Despite Jacksonville State's historical H2H edge, the current performance metrics and superior Elo rating point toward an away victory.",
+        "confidence": 62,
+        "recommendation": "MEDIUM",
+        "reasoning": "Middle Tennessee State holds a higher Elo rating of 1552.2 compared to Jacksonville State's 1491.8, suggesting a higher baseline of team quality. While Jacksonville State has won 4 of the last 6 head-to-head meetings, the PicklyPro engine identifies a significant 10 percentage point gap in favor of the visitors. The bookmaker odds of 1.649 for Middle Tennessee State reflect an implied probability of approximately 60.6%, aligning closely with the model's 55% win projection. Jacksonville State’s home form is inconsistent, with a 9-5 record that mirrors their opponent's away performance, making the superior Elo rating the deciding factor. The risk remains moderate given the historical H2H dominance of the home side, but the statistical indicators favor the away team.",
+        "provider": "gemini:gemini-3.1-flash-lite"
       },
       "aiDecision": null,
       "injuries": null,
@@ -151974,7 +151987,7 @@
       "earlySeason": false,
       "seasonFormConflict": false,
       "staleModel": false,
-      "marketGapPp": null,
+      "marketGapPp": -0.1,
       "predictionGradeRaw": null,
       "sofascore": {
         "found": null,
@@ -151987,11 +152000,11 @@
         "skipReason": null
       },
       "odds": {
-        "home": null,
+        "home": 1.25,
         "draw": null,
-        "away": null,
-        "source": null,
-        "bookmaker": null,
+        "away": 4.2,
+        "source": "livesport",
+        "bookmaker": "1Xbet",
         "note": "brak_kursow|sofascore_zle_dopasowanie",
         "forebet": {
           "home": null,
@@ -152012,13 +152025,14 @@
       "scoring": {
         "pick": "1",
         "prob": 67.4,
-        "ev": null,
-        "edge": null,
+        "ev": -0.081,
+        "edge": -6.5,
         "sources": 3,
         "components": {
           "forebet": 0.7,
           "h2h": 0.444,
-          "form": 0.7
+          "form": 0.7,
+          "odds": 0.771
         }
       },
       "predictionGrade": "D",
@@ -155745,9 +155759,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 222,
-        "homeProb": 39,
-        "awayProb": 61,
+        "votes": 320,
+        "homeProb": 37,
+        "awayProb": 63,
         "url": "https://www.sofascore.com/basketball/match/17461314",
         "orientation": "direct",
         "unavailable": false,
@@ -155767,13 +155781,20 @@
         }
       },
       "ai": {
-        "prediction": null,
-        "confidence": null,
-        "recommendation": null,
-        "reasoning": null,
-        "provider": null
+        "prediction": "Charlotte is currently playing at a superior level compared to Florida Atlantic, and their dominant 10-game winning streak outweighs FAU's historical head-to-head advantage.",
+        "confidence": 78,
+        "recommendation": "HIGH",
+        "reasoning": "While Florida Atlantic holds an 80% win rate in the last 10 head-to-head meetings, their recent form is inconsistent at 5-5, whereas Charlotte enters this matchup on an impressive 10-game winning streak. Charlotte’s opponent-adjusted performance Elo of 1673.0 significantly outclasses FAU’s 1528.5, indicating a higher quality of play this season. Although FAU has a strong home record, Charlotte’s current momentum and the PicklyPro model’s 63% win probability for the visitors suggest the market odds of 1.524 are justified. The 26-percentage-point gap between the model's prediction and the implied probability of the odds highlights a clear edge for the away side. Overall, the disparity in current form and advanced metrics makes Charlotte the statistically sound choice despite the historical H2H trend.",
+        "provider": "gemini:gemini-3.1-flash-lite"
       },
-      "aiDecision": null,
+      "aiDecision": {
+        "source": "gemini-decision-1",
+        "approveProb": 0.133,
+        "action": "SKIP_TRAP",
+        "trapRisk": "high",
+        "editorialScore": 0.294,
+        "confidence": 0.916
+      },
       "injuries": null,
       "injuryCounts": null,
       "scoring": {
@@ -157039,7 +157060,7 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 214,
+        "votes": 309,
         "homeProb": 71,
         "awayProb": 29,
         "url": "https://www.sofascore.com/basketball/match/17461311",
@@ -159678,9 +159699,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 151,
-        "homeProb": 83,
-        "awayProb": 17,
+        "votes": 229,
+        "homeProb": 82,
+        "awayProb": 18,
         "url": "https://www.sofascore.com/basketball/match/17461312",
         "orientation": "direct",
         "unavailable": false,
@@ -159700,13 +159721,20 @@
         }
       },
       "ai": {
-        "prediction": null,
-        "confidence": null,
-        "recommendation": null,
-        "reasoning": null,
-        "provider": null
+        "prediction": "Montana leverages their superior home-court advantage and historical dominance in this matchup to secure a victory over Northern Colorado. The data suggests Montana is significantly undervalued by the bookmakers relative to the model's win probability.",
+        "confidence": 78,
+        "recommendation": "HIGH",
+        "reasoning": "Montana holds a 60% win rate in the last 10 head-to-head meetings, establishing a clear psychological and tactical edge. While both teams have inconsistent overall form, Montana’s home-court performance (6-4 in their last 10 at home) is markedly superior to Northern Colorado’s struggles on the road (3-7 in their last 10 away). The PicklyPro model assigns a 66% win probability to Montana, which creates a strong value proposition given the bookmaker odds of 1.426 (implied probability ~70%). Furthermore, Montana’s opponent-adjusted Elo of 1512.0 slightly edges out Northern Colorado’s 1501.3, confirming they are the more stable side in this context. The risk remains moderate due to Montana's recent inconsistent form, but the statistical gap of 32 percentage points between the model and the market provides a solid margin of safety.",
+        "provider": "gemini:gemini-3.1-flash-lite"
       },
-      "aiDecision": null,
+      "aiDecision": {
+        "source": "gemini-decision-1",
+        "approveProb": 0.059,
+        "action": "SKIP_TRAP",
+        "trapRisk": "high",
+        "editorialScore": 0.091,
+        "confidence": 0.938
+      },
       "injuries": null,
       "injuryCounts": null,
       "scoring": {
@@ -163768,11 +163796,11 @@
         }
       },
       "ai": {
-        "prediction": null,
-        "confidence": null,
-        "recommendation": null,
-        "reasoning": null,
-        "provider": null
+        "prediction": "Syracuse W (Home) vs. North Carolina W (Away).\nNCAA Women's Basketball.\n\n        *   H2H: UNC has won the last 2 meetings (Syracuse 0%, UNC 100%).\n        *   Recent Form (Overall): Syracuse (8W-2L), ",
+        "confidence": 50,
+        "recommendation": "MEDIUM",
+        "reasoning": "Syracuse W (Home) vs. North Carolina W (Away).\nNCAA Women's Basketball.\n\n        *   H2H: UNC has won the last 2 meetings (Syracuse 0%, UNC 100%).\n        *   Recent Form (Overall): Syracuse (8W-2L), UNC (9W-1L). Both are very strong.\n        *   Venue Form: Syracuse at HOME is perfect (10W-0L). UNC AWAY is mixed (6W-4L).\n        *   Forebet Prediction: 67.0% away win.\n        *   Bookmaker Odds: Syracuse (3.1), UNC (1.38).\n        *   PicklyPro Engine: 67.0% away win, fair odds for away is 1.49 (current 1.38 is slightly lower/tighter).\n        *   Elo: Syracuse (1645.3), UNC (1624.1).\n        *   Opponent-adj Perf Elo: Syracuse (1617.4), UNC (1672.5).\n        *   O/U: Under 160.5.\n\n    *   *H2H:* UNC has the psychological edge (2-0).\n    *   *Form:* Both teams are elite. Syracuse is on a hot streak (8 wins in last 10), but UNC is even more consistent (9 wins in last 10).\n    *   *Home/Away:* This is the biggest conflict. Syracuse is *unbeatable* at home (10-0). UNC is inconsistent on the road (6-4).\n    *   *Elo/Advanced Stats:* While Syracuse has a higher base Elo (1645 vs 1624), UNC has a significantly higher Opponent-adjusted Performance Elo (1672.5 vs 1617.4), suggesting UNC plays against tougher competition or performs better relative to strength of schedule.\n    *   *Odds/Probability:* The market and Forebet heavily favor UNC (1.38 odds, 67% probability). The fair odds (1.49) suggest the current 1.38 is a bit \"expensive\" but still points to UNC.\n\n    *   Syracuse's home dominance (10-0) is a massive factor.\n    *   UNC's road record (6-4) is not dominant.\n    *   However, the advanced metrics (Opponent-adj Elo) and H2H favor UNC.\n    *   The model (PicklyPro) gives a 67% edge to the away team.\n    *   In women's college basketball, home-court advantage is often significant, but the Elo gap and H2H suggest UNC is the superior side.\n\n    *   *Decision:* The data points to UNC (2), but the home form of Syracuse is a major red flag for a \"high confidence\" play. However, the model and H2H strongly lean toward UNC. I will go with **2**.\n\n    *   *PICK:* 2\n    *   *PREDICTION:* North Carolina W is expected to overcome Syracuse's home dominance due",
+        "provider": "gemini:gemma-4-26b-a4b-it"
       },
       "aiDecision": null,
       "injuries": null,
