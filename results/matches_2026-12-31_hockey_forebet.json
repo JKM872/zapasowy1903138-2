@@ -6910,13 +6910,13 @@
       "marketGapPp": null,
       "predictionGradeRaw": null,
       "sofascore": {
-        "found": null,
-        "votes": null,
-        "homeProb": null,
-        "awayProb": null,
-        "url": null,
-        "orientation": null,
-        "unavailable": null,
+        "found": true,
+        "votes": 183,
+        "homeProb": 90,
+        "awayProb": 10,
+        "url": "https://www.sofascore.com/ice-hockey/match/16501044",
+        "orientation": "direct",
+        "unavailable": false,
         "skipReason": null
       },
       "odds": {
@@ -6933,11 +6933,11 @@
         }
       },
       "ai": {
-        "prediction": null,
-        "confidence": null,
-        "recommendation": null,
-        "reasoning": null,
-        "provider": null
+        "prediction": "Nottingham is favored to leverage their home ice advantage and superior historical head-to-head record to defeat Coventry in regulation. Statistical models and market odds both point toward a home victory, with a projected tight, low-scoring affair.",
+        "confidence": 64,
+        "recommendation": "MEDIUM",
+        "reasoning": "Nottingham holds a solid 60% win rate across the last 10 head-to-head meetings against Coventry, establishing a clear psychological edge in this matchup. While Nottingham's recent overall form has been volatile (W-L-L-W-W-W-L-L-L-L), their home-specific splits reflect a more stable baseline when playing on familiar ice. Coventry enters this fixture struggling mightily on the road, boasting a poor away sequence (L-L-L-L-L-L-W-L-L-W) and a lower opponent-adjusted performance Elo of 1439.0 compared to Nottingham's 1490.5. Bookmaker odds price Nottingham at 1.599 (implying roughly a 62.5% win probability), which aligns closely with the PicklyPro Poisson model projecting a 54.0% home win likelihood. Overall risk is moderate due to Nottingham's inconsistent recent streaks, but the underlying matchup metrics heavily favor the hosts.",
+        "provider": "gemini:gemini-3.5-flash-lite"
       },
       "aiDecision": null,
       "injuries": null,
@@ -6952,7 +6952,8 @@
           "forebet": 0.57,
           "h2h": 0.486,
           "form": 0.516,
-          "odds": 0.544
+          "odds": 0.544,
+          "sofascore": 0.573
         }
       },
       "predictionGrade": "D",
@@ -8356,9 +8357,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 54,
-        "homeProb": 93,
-        "awayProb": 7,
+        "votes": 65,
+        "homeProb": 91,
+        "awayProb": 9,
         "url": "https://www.sofascore.com/ice-hockey/match/16356472",
         "orientation": "direct",
         "unavailable": false,
@@ -15139,9 +15140,9 @@
       "source": "pickly_engine",
       "matchUrl": "https://www.livesport.com/pl/mecz/KxWbfm7d/",
       "forebetUrl": null,
-      "qualifies": false,
-      "channelQualifies": false,
-      "emailQualifies": false,
+      "qualifies": true,
+      "channelQualifies": true,
+      "emailQualifies": true,
       "skipReasons": [
         "brak_kursow"
       ],
@@ -16334,24 +16335,24 @@
       "earlySeason": false,
       "seasonFormConflict": false,
       "staleModel": false,
-      "marketGapPp": null,
+      "marketGapPp": -1.4,
       "predictionGradeRaw": null,
       "sofascore": {
-        "found": null,
-        "votes": null,
-        "homeProb": null,
-        "awayProb": null,
-        "url": null,
-        "orientation": null,
-        "unavailable": null,
+        "found": true,
+        "votes": 60,
+        "homeProb": 90,
+        "awayProb": 10,
+        "url": "https://www.sofascore.com/ice-hockey/match/16346688",
+        "orientation": "direct",
+        "unavailable": false,
         "skipReason": null
       },
       "odds": {
-        "home": null,
-        "draw": null,
-        "away": null,
-        "source": null,
-        "bookmaker": null,
+        "home": 1.53,
+        "draw": 4.5,
+        "away": 4.1,
+        "source": "pinnacle",
+        "bookmaker": "Pinnacle",
         "note": "brak_kursow|sofascore_bez_kursow",
         "forebet": {
           "home": null,
@@ -16372,13 +16373,15 @@
       "scoring": {
         "pick": "1",
         "prob": 61.2,
-        "ev": null,
-        "edge": null,
+        "ev": -0.117,
+        "edge": -7.7,
         "sources": 3,
         "components": {
           "forebet": 0.61,
           "h2h": 0.522,
-          "form": 0.696
+          "form": 0.696,
+          "sofascore": 0.573,
+          "odds": 0.584
         }
       },
       "predictionGrade": "D",
@@ -19185,7 +19188,7 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 1811,
+        "votes": 2639,
         "homeProb": 20,
         "awayProb": 80,
         "url": "https://www.sofascore.com/ice-hockey/match/16546768",
@@ -20640,9 +20643,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 1682,
-        "homeProb": 84,
-        "awayProb": 16,
+        "votes": 2434,
+        "homeProb": 85,
+        "awayProb": 15,
         "url": "https://www.sofascore.com/ice-hockey/match/16546761",
         "orientation": "direct",
         "unavailable": false,
@@ -20668,7 +20671,14 @@
         "reasoning": "The Ottawa Senators boast a dominant 70% win rate across the last 10 head-to-head meetings against the Pittsburgh Penguins. Ottawa enters this matchup with solid overall momentum (winning 4 of their last 5 games) and a home record of 25-0-20 this season. Furthermore, the Senators hold a superior Elo rating of 1567.0 compared to Pittsburgh's 1443.3, highlighting a clear tier difference in adjusted performance. Bookmakers have priced Ottawa at 1.508, which reflects a strong implied probability, though the PicklyPro model calculates fair odds slightly higher at 1.69. Overall risk is moderate, as Pittsburgh has shown flashes of resilience on the road (17-0-26 away record), but Ottawa's matchup history and venue advantage provide the decisive edge.",
         "provider": "gemini:gemini-3.5-flash-lite"
       },
-      "aiDecision": null,
+      "aiDecision": {
+        "source": "gemini-decision-1",
+        "approveProb": 0.103,
+        "action": "SKIP_TRAP",
+        "trapRisk": "high",
+        "editorialScore": 0.21,
+        "confidence": 0.944
+      },
       "injuries": null,
       "injuryCounts": null,
       "scoring": {
@@ -24857,9 +24867,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 43,
-        "homeProb": 14,
-        "awayProb": 86,
+        "votes": 54,
+        "homeProb": 11,
+        "awayProb": 89,
         "url": "https://www.sofascore.com/ice-hockey/match/16356474",
         "orientation": "direct",
         "unavailable": false,
@@ -26282,9 +26292,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 37,
-        "homeProb": 78,
-        "awayProb": 22,
+        "votes": 44,
+        "homeProb": 80,
+        "awayProb": 20,
         "url": "https://www.sofascore.com/ice-hockey/match/16356477",
         "orientation": "direct",
         "unavailable": false,
@@ -27738,9 +27748,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 1656,
-        "homeProb": 34,
-        "awayProb": 66,
+        "votes": 2337,
+        "homeProb": 33,
+        "awayProb": 67,
         "url": "https://www.sofascore.com/ice-hockey/match/16546770",
         "orientation": "direct",
         "unavailable": false,
@@ -34649,9 +34659,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 50,
-        "homeProb": 86,
-        "awayProb": 14,
+        "votes": 58,
+        "homeProb": 84,
+        "awayProb": 16,
         "url": "https://www.sofascore.com/ice-hockey/match/16356478",
         "orientation": "direct",
         "unavailable": false,
@@ -36082,7 +36092,7 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 1466,
+        "votes": 2038,
         "homeProb": 79,
         "awayProb": 21,
         "url": "https://www.sofascore.com/ice-hockey/match/16546767",
@@ -37502,9 +37512,9 @@
       "source": "pickly_engine",
       "matchUrl": "https://www.livesport.com/pl/mecz/U5hJsANj/",
       "forebetUrl": null,
-      "qualifies": false,
-      "channelQualifies": false,
-      "emailQualifies": false,
+      "qualifies": true,
+      "channelQualifies": true,
+      "emailQualifies": true,
       "skipReasons": [
         "brak_kursow"
       ],
@@ -38794,24 +38804,24 @@
       "earlySeason": false,
       "seasonFormConflict": false,
       "staleModel": false,
-      "marketGapPp": null,
+      "marketGapPp": -4.1,
       "predictionGradeRaw": null,
       "sofascore": {
-        "found": null,
-        "votes": null,
-        "homeProb": null,
-        "awayProb": null,
-        "url": null,
-        "orientation": null,
-        "unavailable": null,
+        "found": true,
+        "votes": 59,
+        "homeProb": 92,
+        "awayProb": 8,
+        "url": "https://www.sofascore.com/ice-hockey/match/16346686",
+        "orientation": "direct",
+        "unavailable": false,
         "skipReason": null
       },
       "odds": {
-        "home": null,
-        "draw": null,
-        "away": null,
-        "source": null,
-        "bookmaker": null,
+        "home": 1.78,
+        "draw": 4.3,
+        "away": 3.05,
+        "source": "pinnacle",
+        "bookmaker": "Pinnacle",
         "note": "brak_kursow|sofascore_bez_kursow",
         "forebet": {
           "home": null,
@@ -38832,13 +38842,15 @@
       "scoring": {
         "pick": "1",
         "prob": 48.6,
-        "ev": null,
-        "edge": null,
+        "ev": -0.134,
+        "edge": -7.5,
         "sources": 3,
         "components": {
           "forebet": 0.47,
           "h2h": 0.535,
-          "form": 0.546
+          "form": 0.546,
+          "sofascore": 0.584,
+          "odds": 0.501
         }
       },
       "predictionGrade": "F",
@@ -44191,9 +44203,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 158,
-        "homeProb": 32,
-        "awayProb": 68,
+        "votes": 210,
+        "homeProb": 35,
+        "awayProb": 65,
         "url": "https://www.sofascore.com/ice-hockey/match/16500258",
         "orientation": "direct",
         "unavailable": false,
@@ -46917,7 +46929,7 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 113,
+        "votes": 182,
         "homeProb": 25,
         "awayProb": 75,
         "url": "https://www.sofascore.com/ice-hockey/match/16500259",
@@ -53629,9 +53641,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 39,
-        "homeProb": 13,
-        "awayProb": 87,
+        "votes": 50,
+        "homeProb": 12,
+        "awayProb": 88,
         "url": "https://www.sofascore.com/ice-hockey/match/16355850",
         "orientation": "direct",
         "unavailable": false,
@@ -55062,9 +55074,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 77,
-        "homeProb": 44,
-        "awayProb": 56,
+        "votes": 151,
+        "homeProb": 50,
+        "awayProb": 50,
         "url": "https://www.sofascore.com/ice-hockey/match/16500261",
         "orientation": "direct",
         "unavailable": false,
@@ -57838,9 +57850,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 69,
-        "homeProb": 51,
-        "awayProb": 49,
+        "votes": 132,
+        "homeProb": 63,
+        "awayProb": 37,
         "url": "https://www.sofascore.com/ice-hockey/match/16500260",
         "orientation": "direct",
         "unavailable": false,
@@ -59268,7 +59280,7 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 1055,
+        "votes": 1464,
         "homeProb": 21,
         "awayProb": 79,
         "url": "https://www.sofascore.com/ice-hockey/match/16546771",
@@ -66086,9 +66098,9 @@
       "source": "pickly_engine",
       "matchUrl": "https://www.livesport.com/pl/mecz/nqOpIja3/",
       "forebetUrl": null,
-      "qualifies": false,
-      "channelQualifies": false,
-      "emailQualifies": false,
+      "qualifies": true,
+      "channelQualifies": true,
+      "emailQualifies": true,
       "skipReasons": [
         "brak_kursow"
       ],
@@ -67294,24 +67306,24 @@
       "earlySeason": false,
       "seasonFormConflict": false,
       "staleModel": false,
-      "marketGapPp": null,
+      "marketGapPp": 1.8,
       "predictionGradeRaw": null,
       "sofascore": {
-        "found": null,
-        "votes": null,
-        "homeProb": null,
-        "awayProb": null,
-        "url": null,
-        "orientation": null,
-        "unavailable": null,
+        "found": true,
+        "votes": 30,
+        "homeProb": 80,
+        "awayProb": 20,
+        "url": "https://www.sofascore.com/ice-hockey/match/16346687",
+        "orientation": "direct",
+        "unavailable": false,
         "skipReason": null
       },
       "odds": {
-        "home": null,
-        "draw": null,
-        "away": null,
-        "source": null,
-        "bookmaker": null,
+        "home": 2.55,
+        "draw": 4.2,
+        "away": 2.0,
+        "source": "pinnacle",
+        "bookmaker": "Pinnacle",
         "note": "brak_kursow|sofascore_bez_kursow",
         "forebet": {
           "home": null,
@@ -67332,13 +67344,15 @@
       "scoring": {
         "pick": "2",
         "prob": 47.0,
-        "ev": null,
-        "edge": null,
+        "ev": -0.103,
+        "edge": -5.2,
         "sources": 3,
         "components": {
           "forebet": 0.48,
           "h2h": 0.458,
-          "form": 0.42
+          "form": 0.42,
+          "sofascore": 0.393,
+          "odds": 0.442
         }
       },
       "predictionGrade": "F",
