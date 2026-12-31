@@ -1,20 +1,70 @@
 {
  "date": "2026-12-31",
- "generatedAt": "2026-12-31T09:16:38Z",
+ "generatedAt": "2026-12-31T10:50:49Z",
  "minPct": 5.0,
  "searchesUsed": 25,
  "summary": {
-  "total": 31,
-  "drops": 31,
-  "rises": 0,
-  "withCause": 31,
+  "total": 43,
+  "drops": 36,
+  "rises": 7,
+  "withCause": 40,
   "byCategory": {
-   "sharp_money": 26,
-   "lineup_injury": 4,
-   "confirmed_xi": 1
+   "sharp_money": 27,
+   "confirmed_xi": 6,
+   "lineup_injury": 6,
+   "fatigue_schedule": 1,
+   "market_unknown": 3
   }
  },
  "movers": {
+  "football|Al Gharraf vs Al Karma": {
+   "sport": "football",
+   "homeTeam": "Al Gharraf",
+   "awayTeam": "Al Karma",
+   "match": "Al Gharraf vs Al Karma",
+   "league": "Stars League",
+   "eventDate": "2026-12-31",
+   "eventTime": "14:30",
+   "kickoffUtc": "2026-12-31T13:30:00Z",
+   "predictionGrade": "B",
+   "qualifies": true,
+   "isTopPick": false,
+   "competitionType": "league",
+   "source": "snapshots",
+   "side": "home",
+   "openOdds": 4.3,
+   "morningOdds": null,
+   "afternoonOdds": null,
+   "currentOdds": 4.75,
+   "changePct": 10.5,
+   "morningToAfternoonPct": null,
+   "direction": "up",
+   "velocity": "sharp_drift",
+   "firstTs": "2026-12-31T01:09:39Z",
+   "lastTs": "2026-12-31T10:44:24Z",
+   "snapshots": 2,
+   "trajectory": [
+    {
+     "ts": "2026-12-31T01:09:39Z",
+     "price": 4.3
+    },
+    {
+     "ts": "2026-12-31T10:44:24Z",
+     "price": 4.75
+    }
+   ],
+   "otherSide": null,
+   "cause": {
+    "category": "sharp_money",
+    "label": "Sharp Market Move",
+    "confidence": "medium",
+    "summary": "Sharp rise (+10.5%) with no confirmed injury or lineup news — consistent with sharp market repricing.",
+    "signals": [
+     "Velocity: sharp_drift"
+    ],
+    "checkedAt": "2026-12-31T10:50:23Z"
+   }
+  },
   "basketball|Raad Padafand Havaei vs Pal. Naft Abadan": {
    "sport": "basketball",
    "homeTeam": "Raad Padafand Havaei",
@@ -60,7 +110,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-31T09:16:17Z"
+    "checkedAt": "2026-12-31T10:50:25Z"
    }
   },
   "basketball|Guangdong Southern Tigers vs Liaoning": {
@@ -68,14 +118,14 @@
    "homeTeam": "Guangdong Southern Tigers",
    "awayTeam": "Liaoning",
    "match": "Guangdong Southern Tigers vs Liaoning",
-   "league": "",
+   "league": "CBA",
    "eventDate": "2026-12-31",
-   "eventTime": "",
-   "kickoffUtc": null,
-   "predictionGrade": "",
-   "qualifies": false,
+   "eventTime": "13:00",
+   "kickoffUtc": "2026-12-31T12:00:00Z",
+   "predictionGrade": "C",
+   "qualifies": true,
    "isTopPick": false,
-   "competitionType": "",
+   "competitionType": "league",
    "source": "archive",
    "side": "home",
    "openOdds": 2.75,
@@ -108,7 +158,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-31T09:16:18Z"
+    "checkedAt": "2026-12-31T10:50:26Z"
    }
   },
   "hockey|Finland U20 vs Slovakia U20": {
@@ -116,14 +166,14 @@
    "homeTeam": "Finland U20",
    "awayTeam": "Slovakia U20",
    "match": "Finland U20 vs Slovakia U20",
-   "league": "",
+   "league": "WCH U20",
    "eventDate": "2026-12-31",
-   "eventTime": "",
-   "kickoffUtc": null,
-   "predictionGrade": "",
+   "eventTime": "21:30",
+   "kickoffUtc": "2026-12-31T20:30:00Z",
+   "predictionGrade": "D",
    "qualifies": false,
    "isTopPick": false,
-   "competitionType": "",
+   "competitionType": "league",
    "source": "archive",
    "side": "draw",
    "openOdds": 8.5,
@@ -156,7 +206,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-31T09:16:19Z"
+    "checkedAt": "2026-12-31T10:50:26Z"
    }
   },
   "football|Polisi Tanzania vs Simba SC": {
@@ -164,14 +214,14 @@
    "homeTeam": "Polisi Tanzania",
    "awayTeam": "Simba SC",
    "match": "Polisi Tanzania vs Simba SC",
-   "league": "",
+   "league": "Ligi Kuu Bara",
    "eventDate": "2026-12-31",
-   "eventTime": "",
-   "kickoffUtc": null,
-   "predictionGrade": "",
+   "eventTime": "14:00",
+   "kickoffUtc": "2026-12-31T13:00:00Z",
+   "predictionGrade": "C",
    "qualifies": false,
    "isTopPick": false,
-   "competitionType": "",
+   "competitionType": "league",
    "source": "archive",
    "side": "home",
    "openOdds": 16.5,
@@ -204,7 +254,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-31T09:16:19Z"
+    "checkedAt": "2026-12-31T10:50:27Z"
    }
   },
   "hockey|Niagara Icedogs vs Guelph Storm": {
@@ -212,14 +262,14 @@
    "homeTeam": "Niagara Icedogs",
    "awayTeam": "Guelph Storm",
    "match": "Niagara Icedogs vs Guelph Storm",
-   "league": "",
+   "league": "OHL",
    "eventDate": "2026-12-31",
-   "eventTime": "",
-   "kickoffUtc": null,
-   "predictionGrade": "",
+   "eventTime": "00:00",
+   "kickoffUtc": "2026-12-31T23:00:00Z",
+   "predictionGrade": "D",
    "qualifies": false,
    "isTopPick": false,
-   "competitionType": "",
+   "competitionType": "league",
    "source": "archive",
    "side": "home",
    "openOdds": 10.0,
@@ -252,7 +302,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-31T09:16:20Z"
+    "checkedAt": "2026-12-31T10:50:28Z"
    }
   },
   "hockey|Latvia U20 vs Switzerland U20": {
@@ -260,14 +310,14 @@
    "homeTeam": "Latvia U20",
    "awayTeam": "Switzerland U20",
    "match": "Latvia U20 vs Switzerland U20",
-   "league": "",
+   "league": "WCH U20",
    "eventDate": "2026-12-31",
-   "eventTime": "",
-   "kickoffUtc": null,
-   "predictionGrade": "",
+   "eventTime": "19:00",
+   "kickoffUtc": "2026-12-31T18:00:00Z",
+   "predictionGrade": "D",
    "qualifies": false,
    "isTopPick": false,
-   "competitionType": "",
+   "competitionType": "league",
    "source": "archive",
    "side": "draw",
    "openOdds": 6.6,
@@ -300,7 +350,61 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-31T09:16:21Z"
+    "checkedAt": "2026-12-31T10:50:28Z"
+   }
+  },
+  "hockey|Utah Mammoth vs Colorado Avalanche": {
+   "sport": "hockey",
+   "homeTeam": "Utah Mammoth",
+   "awayTeam": "Colorado Avalanche",
+   "match": "Utah Mammoth vs Colorado Avalanche",
+   "league": "NHL",
+   "eventDate": "2026-12-31",
+   "eventTime": "00:00",
+   "kickoffUtc": "2026-12-31T23:07:00Z",
+   "predictionGrade": "C",
+   "qualifies": true,
+   "isTopPick": false,
+   "competitionType": "league",
+   "source": "snapshots",
+   "side": "home",
+   "openOdds": 2.75,
+   "morningOdds": null,
+   "afternoonOdds": null,
+   "currentOdds": 2.12,
+   "changePct": -22.9,
+   "morningToAfternoonPct": null,
+   "direction": "down",
+   "velocity": "sharp_steam",
+   "firstTs": "2026-12-31T09:48:40Z",
+   "lastTs": "2026-12-31T10:44:10Z",
+   "snapshots": 2,
+   "trajectory": [
+    {
+     "ts": "2026-12-31T09:48:40Z",
+     "price": 2.75
+    },
+    {
+     "ts": "2026-12-31T10:44:10Z",
+     "price": 2.12
+    }
+   ],
+   "otherSide": {
+    "side": "away",
+    "openOdds": 2.25,
+    "currentOdds": 1.806,
+    "changePct": -19.7,
+    "direction": "down"
+   },
+   "cause": {
+    "category": "confirmed_xi",
+    "label": "Confirmed Lineup / Goalie",
+    "confidence": "high",
+    "summary": "Colorado Avalanche missing MacKenzie Blackwood (Ankle (IR. Expected to be out until at least Jan 16), Trent Miner (Out (out)) — backing shifted toward Utah Mammoth.",
+    "signals": [
+     "2 notable absences for Colorado Avalanche"
+    ],
+    "checkedAt": "2026-12-31T10:50:28Z"
    }
   },
   "hockey|Kamloops Blazers vs Victoria Royals": {
@@ -348,7 +452,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-31T09:16:21Z"
+    "checkedAt": "2026-12-31T10:50:28Z"
    }
   },
   "football|Al Karkh vs Zakho": {
@@ -356,14 +460,14 @@
    "homeTeam": "Al Karkh",
    "awayTeam": "Zakho",
    "match": "Al Karkh vs Zakho",
-   "league": "",
+   "league": "Stars League",
    "eventDate": "2026-12-31",
-   "eventTime": "",
-   "kickoffUtc": null,
-   "predictionGrade": "",
-   "qualifies": false,
+   "eventTime": "12:15",
+   "kickoffUtc": "2026-12-31T11:15:00Z",
+   "predictionGrade": "C",
+   "qualifies": true,
    "isTopPick": false,
-   "competitionType": "",
+   "competitionType": "league",
    "source": "archive",
    "side": "away",
    "openOdds": 2.55,
@@ -396,7 +500,223 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-31T09:16:22Z"
+    "checkedAt": "2026-12-31T10:50:29Z"
+   }
+  },
+  "hockey|Columbus Blue Jackets vs Washington Capitals": {
+   "sport": "hockey",
+   "homeTeam": "Columbus Blue Jackets",
+   "awayTeam": "Washington Capitals",
+   "match": "Columbus Blue Jackets vs Washington Capitals",
+   "league": "NHL",
+   "eventDate": "2026-12-31",
+   "eventTime": "20:00",
+   "kickoffUtc": "2026-12-31T19:07:00Z",
+   "predictionGrade": "C",
+   "qualifies": true,
+   "isTopPick": false,
+   "competitionType": "league",
+   "source": "snapshots",
+   "side": "away",
+   "openOdds": 2.4,
+   "morningOdds": null,
+   "afternoonOdds": null,
+   "currentOdds": 1.885,
+   "changePct": -21.5,
+   "morningToAfternoonPct": null,
+   "direction": "down",
+   "velocity": "sharp_steam",
+   "firstTs": "2026-12-31T01:09:39Z",
+   "lastTs": "2026-12-31T10:44:10Z",
+   "snapshots": 2,
+   "trajectory": [
+    {
+     "ts": "2026-12-31T01:09:39Z",
+     "price": 2.4
+    },
+    {
+     "ts": "2026-12-31T10:44:10Z",
+     "price": 1.885
+    }
+   ],
+   "otherSide": {
+    "side": "home",
+    "openOdds": 2.55,
+    "currentOdds": 2.03,
+    "changePct": -20.4,
+    "direction": "down"
+   },
+   "cause": {
+    "category": "confirmed_xi",
+    "label": "Confirmed Lineup / Goalie",
+    "confidence": "high",
+    "summary": "Columbus Blue Jackets missing Jet Greaves (starting goalie (unconfirmed)), Dmitri Voronkov (Out (out)) — backing shifted toward Washington Capitals.",
+    "signals": [
+     "2 notable absences for Columbus Blue Jackets"
+    ],
+    "checkedAt": "2026-12-31T10:50:29Z"
+   }
+  },
+  "hockey|Ottawa Senators vs Pittsburgh Penguins": {
+   "sport": "hockey",
+   "homeTeam": "Ottawa Senators",
+   "awayTeam": "Pittsburgh Penguins",
+   "match": "Ottawa Senators vs Pittsburgh Penguins",
+   "league": "NHL",
+   "eventDate": "2026-12-31",
+   "eventTime": "20:00",
+   "kickoffUtc": "2026-12-31T19:07:00Z",
+   "predictionGrade": "C",
+   "qualifies": true,
+   "isTopPick": false,
+   "competitionType": "league",
+   "source": "snapshots",
+   "side": "away",
+   "openOdds": 3.5,
+   "morningOdds": null,
+   "afternoonOdds": null,
+   "currentOdds": 2.75,
+   "changePct": -21.4,
+   "morningToAfternoonPct": null,
+   "direction": "down",
+   "velocity": "sharp_steam",
+   "firstTs": "2026-12-31T09:48:40Z",
+   "lastTs": "2026-12-31T10:44:10Z",
+   "snapshots": 2,
+   "trajectory": [
+    {
+     "ts": "2026-12-31T09:48:40Z",
+     "price": 3.5
+    },
+    {
+     "ts": "2026-12-31T10:44:10Z",
+     "price": 2.75
+    }
+   ],
+   "otherSide": {
+    "side": "home",
+    "openOdds": 1.85,
+    "currentOdds": 1.508,
+    "changePct": -18.5,
+    "direction": "down"
+   },
+   "cause": {
+    "category": "confirmed_xi",
+    "label": "Confirmed Lineup / Goalie",
+    "confidence": "high",
+    "summary": "Ottawa Senators missing William Eklund (Ankle (IR. Expected to be out until at least Jan 12), Warren Foegele (Jaw (IR. Expected to be out until at least Jan 18), Linus Ullmark (starting goalie (unconfirmed)) — backing shifted toward Pittsbu",
+    "signals": [
+     "3 notable absences for Ottawa Senators"
+    ],
+    "checkedAt": "2026-12-31T10:50:29Z"
+   }
+  },
+  "hockey|Rockford IceHogs vs Chicago Wolves": {
+   "sport": "hockey",
+   "homeTeam": "Rockford IceHogs",
+   "awayTeam": "Chicago Wolves",
+   "match": "Rockford IceHogs vs Chicago Wolves",
+   "league": "AHL",
+   "eventDate": "2026-12-31",
+   "eventTime": "23:00",
+   "kickoffUtc": "2026-12-31T22:00:00Z",
+   "predictionGrade": "C",
+   "qualifies": true,
+   "isTopPick": false,
+   "competitionType": "league",
+   "source": "snapshots",
+   "side": "home",
+   "openOdds": 2.8,
+   "morningOdds": null,
+   "afternoonOdds": null,
+   "currentOdds": 2.21,
+   "changePct": -21.1,
+   "morningToAfternoonPct": null,
+   "direction": "down",
+   "velocity": "sharp_steam",
+   "firstTs": "2026-12-31T09:48:40Z",
+   "lastTs": "2026-12-31T10:44:10Z",
+   "snapshots": 2,
+   "trajectory": [
+    {
+     "ts": "2026-12-31T09:48:40Z",
+     "price": 2.8
+    },
+    {
+     "ts": "2026-12-31T10:44:10Z",
+     "price": 2.21
+    }
+   ],
+   "otherSide": {
+    "side": "away",
+    "openOdds": 2.0,
+    "currentOdds": 1.676,
+    "changePct": -16.2,
+    "direction": "down"
+   },
+   "cause": {
+    "category": "sharp_money",
+    "label": "Sharp Market Move",
+    "confidence": "medium",
+    "summary": "Sharp drop (-21.1%) with no confirmed injury or lineup news — consistent with sharp market repricing.",
+    "signals": [
+     "Velocity: sharp_steam"
+    ],
+    "checkedAt": "2026-12-31T10:50:29Z"
+   }
+  },
+  "hockey|Vegas Golden Knights vs St. Louis Blues": {
+   "sport": "hockey",
+   "homeTeam": "Vegas Golden Knights",
+   "awayTeam": "St. Louis Blues",
+   "match": "Vegas Golden Knights vs St. Louis Blues",
+   "league": "NHL",
+   "eventDate": "2026-12-31",
+   "eventTime": "21:00",
+   "kickoffUtc": "2026-12-31T20:07:00Z",
+   "predictionGrade": "C",
+   "qualifies": true,
+   "isTopPick": false,
+   "competitionType": "league",
+   "source": "snapshots",
+   "side": "away",
+   "openOdds": 2.95,
+   "morningOdds": null,
+   "afternoonOdds": null,
+   "currentOdds": 2.33,
+   "changePct": -21.0,
+   "morningToAfternoonPct": null,
+   "direction": "down",
+   "velocity": "sharp_steam",
+   "firstTs": "2026-12-31T09:48:40Z",
+   "lastTs": "2026-12-31T10:44:10Z",
+   "snapshots": 2,
+   "trajectory": [
+    {
+     "ts": "2026-12-31T09:48:40Z",
+     "price": 2.95
+    },
+    {
+     "ts": "2026-12-31T10:44:10Z",
+     "price": 2.33
+    }
+   ],
+   "otherSide": {
+    "side": "home",
+    "openOdds": 2.1,
+    "currentOdds": 1.676,
+    "changePct": -20.2,
+    "direction": "down"
+   },
+   "cause": {
+    "category": "confirmed_xi",
+    "label": "Confirmed Lineup / Goalie",
+    "confidence": "high",
+    "summary": "Vegas Golden Knights missing Victor Olofsson (Undisclosed (Day-to-Day), Rasmus Andersson (Lower Body (Day-to-Day), Brett Howden (Arm (IR. Expected to be out until at least Jan 7) — backing shifted toward St. Louis Blues.",
+    "signals": [
+     "3 notable absences for Vegas Golden Knights"
+    ],
+    "checkedAt": "2026-12-31T10:50:32Z"
    }
   },
   "basketball|GS Warriors vs HOU Rockets": {
@@ -437,14 +757,14 @@
    ],
    "otherSide": null,
    "cause": {
-    "category": "lineup_injury",
-    "label": "Lineup / Injury News",
-    "confidence": "high",
-    "summary": "HOU Rockets missing Alperen Sengun (Ques), Kevin Durant (Out), Tari Eason (Out) — backing shifted toward GS Warriors.",
+    "category": "sharp_money",
+    "label": "Sharp Market Move",
+    "confidence": "medium",
+    "summary": "Sharp drop (-17.7%) with no confirmed injury or lineup news — consistent with sharp market repricing.",
     "signals": [
-     "3 notable absences for HOU Rockets"
+     "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-31T09:16:24Z"
+    "checkedAt": "2026-12-31T10:50:32Z"
    }
   },
   "football|Duhok vs Al Kahrabaa": {
@@ -452,14 +772,14 @@
    "homeTeam": "Duhok",
    "awayTeam": "Al Kahrabaa",
    "match": "Duhok vs Al Kahrabaa",
-   "league": "",
+   "league": "Stars League",
    "eventDate": "2026-12-31",
-   "eventTime": "",
-   "kickoffUtc": null,
-   "predictionGrade": "",
-   "qualifies": false,
+   "eventTime": "12:15",
+   "kickoffUtc": "2026-12-31T11:15:00Z",
+   "predictionGrade": "C",
+   "qualifies": true,
    "isTopPick": false,
-   "competitionType": "",
+   "competitionType": "league",
    "source": "archive",
    "side": "away",
    "openOdds": 4.57,
@@ -492,7 +812,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-31T09:16:24Z"
+    "checkedAt": "2026-12-31T10:50:35Z"
    }
   },
   "basketball|New Mexico Lobos vs UTEP": {
@@ -540,7 +860,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-31T09:16:24Z"
+    "checkedAt": "2026-12-31T10:50:36Z"
    }
   },
   "hockey|MIL Admirals vs CHI Wolves": {
@@ -588,7 +908,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-31T09:16:25Z"
+    "checkedAt": "2026-12-31T10:50:36Z"
    }
   },
   "hockey|LA Kings vs TOR Maple Leafs": {
@@ -629,14 +949,14 @@
    ],
    "otherSide": null,
    "cause": {
-    "category": "confirmed_xi",
-    "label": "Confirmed Lineup / Goalie",
-    "confidence": "high",
-    "summary": "LA Kings missing Mikey Anderson (IR), Darcy Kuemper (IR) — backing shifted toward TOR Maple Leafs.",
+    "category": "sharp_money",
+    "label": "Sharp Market Move",
+    "confidence": "medium",
+    "summary": "Sharp drop (-16.1%) with no confirmed injury or lineup news — consistent with sharp market repricing.",
     "signals": [
-     "2 notable absences for LA Kings"
+     "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-31T09:16:25Z"
+    "checkedAt": "2026-12-31T10:50:37Z"
    }
   },
   "hockey|CAL Wranglers vs HND Silver Knights": {
@@ -684,7 +1004,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-31T09:16:25Z"
+    "checkedAt": "2026-12-31T10:50:39Z"
    }
   },
   "basketball|CHA Hornets vs SA Spurs": {
@@ -725,14 +1045,14 @@
    ],
    "otherSide": null,
    "cause": {
-    "category": "sharp_money",
-    "label": "Sharp Market Move",
-    "confidence": "medium",
-    "summary": "Sharp drop (-14.8%) with no confirmed injury or lineup news — consistent with sharp market repricing.",
+    "category": "lineup_injury",
+    "label": "Lineup / Injury News",
+    "confidence": "high",
+    "summary": "CHA Hornets missing Kon Knueppel (Out), Coby White (Out) — backing shifted toward SA Spurs.",
     "signals": [
-     "Velocity: sharp_steam"
+     "2 notable absences for CHA Hornets"
     ],
-    "checkedAt": "2026-12-31T09:16:26Z"
+    "checkedAt": "2026-12-31T10:50:39Z"
    }
   },
   "football|Naft Maysan vs Karbala": {
@@ -780,7 +1100,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-31T09:16:27Z"
+    "checkedAt": "2026-12-31T10:50:39Z"
    }
   },
   "hockey|TB Lightning vs MTL Canadiens": {
@@ -821,14 +1141,68 @@
    ],
    "otherSide": null,
    "cause": {
+    "category": "confirmed_xi",
+    "label": "Confirmed Lineup / Goalie",
+    "confidence": "high",
+    "summary": "TB Lightning missing A. Vasilevskiy (starting goalie (expected)), Jake Guentzel (DTD), Charle-Edouard D'Astous (DTD) — backing shifted toward MTL Canadiens.",
+    "signals": [
+     "3 notable absences for TB Lightning"
+    ],
+    "checkedAt": "2026-12-31T10:50:40Z"
+   }
+  },
+  "football|Ards vs Ballinamallard": {
+   "sport": "football",
+   "homeTeam": "Ards",
+   "awayTeam": "Ballinamallard",
+   "match": "Ards vs Ballinamallard",
+   "league": "NIFL Championship",
+   "eventDate": "2026-12-31",
+   "eventTime": "16:00",
+   "kickoffUtc": "2026-12-31T15:00:00Z",
+   "predictionGrade": "C",
+   "qualifies": true,
+   "isTopPick": false,
+   "competitionType": "league",
+   "source": "snapshots",
+   "side": "away",
+   "openOdds": 2.95,
+   "morningOdds": null,
+   "afternoonOdds": null,
+   "currentOdds": 3.38,
+   "changePct": 14.6,
+   "morningToAfternoonPct": null,
+   "direction": "up",
+   "velocity": "sharp_drift",
+   "firstTs": "2026-12-31T09:48:40Z",
+   "lastTs": "2026-12-31T10:44:24Z",
+   "snapshots": 2,
+   "trajectory": [
+    {
+     "ts": "2026-12-31T09:48:40Z",
+     "price": 2.95
+    },
+    {
+     "ts": "2026-12-31T10:44:24Z",
+     "price": 3.38
+    }
+   ],
+   "otherSide": {
+    "side": "home",
+    "openOdds": 2.1,
+    "currentOdds": 1.885,
+    "changePct": -10.2,
+    "direction": "down"
+   },
+   "cause": {
     "category": "sharp_money",
     "label": "Sharp Market Move",
     "confidence": "medium",
-    "summary": "Sharp drop (-14.8%) with no confirmed injury or lineup news — consistent with sharp market repricing.",
+    "summary": "Sharp rise (+14.6%) with no confirmed injury or lineup news — consistent with sharp market repricing.",
     "signals": [
-     "Velocity: sharp_steam"
+     "Velocity: sharp_drift"
     ],
-    "checkedAt": "2026-12-31T09:16:27Z"
+    "checkedAt": "2026-12-31T10:50:40Z"
    }
   },
   "basketball|Qatar SC vs Al Gharafa": {
@@ -836,14 +1210,14 @@
    "homeTeam": "Qatar SC",
    "awayTeam": "Al Gharafa",
    "match": "Qatar SC vs Al Gharafa",
-   "league": "",
+   "league": "QBL - 5th-8th places",
    "eventDate": "2026-12-31",
-   "eventTime": "",
-   "kickoffUtc": null,
-   "predictionGrade": "",
-   "qualifies": false,
+   "eventTime": "18:00",
+   "kickoffUtc": "2026-12-31T17:00:00Z",
+   "predictionGrade": "D",
+   "qualifies": true,
    "isTopPick": false,
-   "competitionType": "",
+   "competitionType": "league",
    "source": "archive",
    "side": "away",
    "openOdds": 2.45,
@@ -876,7 +1250,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-31T09:16:28Z"
+    "checkedAt": "2026-12-31T10:50:42Z"
    }
   },
   "football|Zamalek vs ENPPI": {
@@ -884,14 +1258,14 @@
    "homeTeam": "Zamalek",
    "awayTeam": "ENPPI",
    "match": "Zamalek vs ENPPI",
-   "league": "",
+   "league": "Egypt Cup",
    "eventDate": "2026-12-31",
-   "eventTime": "",
-   "kickoffUtc": null,
-   "predictionGrade": "",
-   "qualifies": false,
+   "eventTime": "14:00",
+   "kickoffUtc": "2026-12-31T13:00:00Z",
+   "predictionGrade": "C",
+   "qualifies": true,
    "isTopPick": false,
-   "competitionType": "",
+   "competitionType": "domestic_cup",
    "source": "archive",
    "side": "away",
    "openOdds": 5.0,
@@ -917,14 +1291,14 @@
    ],
    "otherSide": null,
    "cause": {
-    "category": "sharp_money",
-    "label": "Sharp Market Move",
-    "confidence": "medium",
-    "summary": "Sharp drop (-14.0%) with no confirmed injury or lineup news — consistent with sharp market repricing.",
+    "category": "lineup_injury",
+    "label": "Lineup / Injury News",
+    "confidence": "high",
+    "summary": "Zamalek missing A. Aboul-Fetouh (kontuzja), C. Banza (kontuzja), O. Gaber (kontuzja) — backing shifted toward ENPPI.",
     "signals": [
-     "Velocity: sharp_steam"
+     "3 notable absences for Zamalek"
     ],
-    "checkedAt": "2026-12-31T09:16:28Z"
+    "checkedAt": "2026-12-31T10:50:42Z"
    }
   },
   "football|Sohar SC vs Saham Club": {
@@ -932,14 +1306,14 @@
    "homeTeam": "Sohar SC",
    "awayTeam": "Saham Club",
    "match": "Sohar SC vs Saham Club",
-   "league": "",
+   "league": "Professional League",
    "eventDate": "2026-12-31",
-   "eventTime": "",
-   "kickoffUtc": null,
-   "predictionGrade": "",
-   "qualifies": false,
+   "eventTime": "16:20",
+   "kickoffUtc": "2026-12-31T15:20:00Z",
+   "predictionGrade": "C",
+   "qualifies": true,
    "isTopPick": false,
-   "competitionType": "",
+   "competitionType": "league",
    "source": "archive",
    "side": "away",
    "openOdds": 2.65,
@@ -972,7 +1346,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-31T09:16:29Z"
+    "checkedAt": "2026-12-31T10:50:42Z"
    }
   },
   "basketball|TOR Raptors vs WAS Wizards": {
@@ -1016,11 +1390,11 @@
     "category": "lineup_injury",
     "label": "Lineup / Injury News",
     "confidence": "high",
-    "summary": "TOR Raptors missing Scottie Barnes (Out), Trayce Jackson-Davis (Out), Kawhi Leonard (Out) — backing shifted toward WAS Wizards.",
+    "summary": "The Washington Wizards are missing key players Kristaps Porzingis and Moses Moody, who are listed as out, while Kyshawn George is day-to-day.",
     "signals": [
-     "3 notable absences for TOR Raptors"
+     "Verified pre-match news"
     ],
-    "checkedAt": "2026-12-31T09:16:29Z"
+    "checkedAt": "2026-12-31T10:50:45Z"
    }
   },
   "hockey|Drummondville Voltigeurs vs Gatineau Olympiques": {
@@ -1061,14 +1435,14 @@
    ],
    "otherSide": null,
    "cause": {
-    "category": "sharp_money",
-    "label": "Sharp Market Move",
-    "confidence": "medium",
-    "summary": "Sharp drop (-13.1%) with no confirmed injury or lineup news — consistent with sharp market repricing.",
+    "category": "fatigue_schedule",
+    "label": "Fixture Fatigue / Schedule",
+    "confidence": "high",
+    "summary": "Gatineau Olympiques are playing a back-to-back schedule, facing Drummondville on Dec 31 and Sherbrooke on Jan 1, which may impact their odds.",
     "signals": [
-     "Velocity: sharp_steam"
+     "Verified pre-match news"
     ],
-    "checkedAt": "2026-12-31T09:16:29Z"
+    "checkedAt": "2026-12-31T10:50:45Z"
    }
   },
   "football|Cardiff Metropolitan vs Barry Town": {
@@ -1076,14 +1450,14 @@
    "homeTeam": "Cardiff Metropolitan",
    "awayTeam": "Barry Town",
    "match": "Cardiff Metropolitan vs Barry Town",
-   "league": "",
+   "league": "Cymru Premier",
    "eventDate": "2026-12-31",
-   "eventTime": "",
-   "kickoffUtc": null,
-   "predictionGrade": "",
-   "qualifies": false,
+   "eventTime": "13:30",
+   "kickoffUtc": "2026-12-31T12:30:00Z",
+   "predictionGrade": "C",
+   "qualifies": true,
    "isTopPick": false,
-   "competitionType": "",
+   "competitionType": "league",
    "source": "archive",
    "side": "home",
    "openOdds": 2.15,
@@ -1116,7 +1490,55 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-31T09:16:30Z"
+    "checkedAt": "2026-12-31T10:50:45Z"
+   }
+  },
+  "tennis|Dlimi Y. vs Pereira T.": {
+   "sport": "tennis",
+   "homeTeam": "Dlimi Y.",
+   "awayTeam": "Pereira T.",
+   "match": "Dlimi Y. vs Pereira T.",
+   "league": "M25 Marrakech 2 (Morocco), clay",
+   "eventDate": "2026-12-31",
+   "eventTime": "13:30",
+   "kickoffUtc": "2026-12-31T12:30:00Z",
+   "predictionGrade": "C",
+   "qualifies": true,
+   "isTopPick": false,
+   "competitionType": "league",
+   "source": "snapshots",
+   "side": "away",
+   "openOdds": 1.45,
+   "morningOdds": null,
+   "afternoonOdds": null,
+   "currentOdds": 1.633,
+   "changePct": 12.6,
+   "morningToAfternoonPct": null,
+   "direction": "up",
+   "velocity": "sharp_drift",
+   "firstTs": "2026-12-31T01:09:39Z",
+   "lastTs": "2026-12-31T10:43:34Z",
+   "snapshots": 2,
+   "trajectory": [
+    {
+     "ts": "2026-12-31T01:09:39Z",
+     "price": 1.45
+    },
+    {
+     "ts": "2026-12-31T10:43:34Z",
+     "price": 1.633
+    }
+   ],
+   "otherSide": null,
+   "cause": {
+    "category": "sharp_money",
+    "label": "Sharp Market Move",
+    "confidence": "medium",
+    "summary": "Sharp rise (+12.6%) with no confirmed injury or lineup news — consistent with sharp market repricing.",
+    "signals": [
+     "Velocity: sharp_drift"
+    ],
+    "checkedAt": "2026-12-31T10:50:46Z"
    }
   },
   "hockey|UTA Mammoth vs COL Avalanche": {
@@ -1157,14 +1579,14 @@
    ],
    "otherSide": null,
    "cause": {
-    "category": "sharp_money",
-    "label": "Sharp Market Move",
-    "confidence": "medium",
-    "summary": "Sharp drop (-12.5%) with no confirmed injury or lineup news — consistent with sharp market repricing.",
+    "category": "lineup_injury",
+    "label": "Lineup / Injury News",
+    "confidence": "high",
+    "summary": "UTA Mammoth missing Michael Carcone (IR), Maveric Lamoureux (IR) — backing shifted toward COL Avalanche.",
     "signals": [
-     "Velocity: sharp_steam"
+     "2 notable absences for UTA Mammoth"
     ],
-    "checkedAt": "2026-12-31T09:16:31Z"
+    "checkedAt": "2026-12-31T10:50:48Z"
    }
   },
   "hockey|CLB Blue Jackets vs WAS Capitals": {
@@ -1212,7 +1634,7 @@
     "signals": [
      "Single key absence reported for WAS Capitals"
     ],
-    "checkedAt": "2026-12-31T09:16:31Z"
+    "checkedAt": "2026-12-31T10:50:48Z"
    }
   },
   "football|Ammanford vs Trefelin": {
@@ -1220,14 +1642,14 @@
    "homeTeam": "Ammanford",
    "awayTeam": "Trefelin",
    "match": "Ammanford vs Trefelin",
-   "league": "",
+   "league": "Cymru Premier",
    "eventDate": "2026-12-31",
-   "eventTime": "",
-   "kickoffUtc": null,
-   "predictionGrade": "",
-   "qualifies": false,
+   "eventTime": "15:30",
+   "kickoffUtc": "2026-12-31T14:30:00Z",
+   "predictionGrade": "C",
+   "qualifies": true,
    "isTopPick": false,
-   "competitionType": "",
+   "competitionType": "league",
    "source": "archive",
    "side": "away",
    "openOdds": 2.5,
@@ -1260,7 +1682,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-31T09:16:31Z"
+    "checkedAt": "2026-12-31T10:50:48Z"
    }
   },
   "basketball|Nuwaidrad vs Samaheej": {
@@ -1268,14 +1690,14 @@
    "homeTeam": "Nuwaidrad",
    "awayTeam": "Samaheej",
    "match": "Nuwaidrad vs Samaheej",
-   "league": "",
+   "league": "Premier League",
    "eventDate": "2026-12-31",
-   "eventTime": "",
-   "kickoffUtc": null,
-   "predictionGrade": "",
+   "eventTime": "16:00",
+   "kickoffUtc": "2026-12-31T15:00:00Z",
+   "predictionGrade": "D",
    "qualifies": false,
    "isTopPick": false,
-   "competitionType": "",
+   "competitionType": "league",
    "source": "archive",
    "side": "away",
    "openOdds": 7.5,
@@ -1308,7 +1730,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-31T09:16:32Z"
+    "checkedAt": "2026-12-31T10:50:49Z"
    }
   },
   "hockey|HER Bears vs ROC Americans": {
@@ -1356,7 +1778,55 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-31T09:16:32Z"
+    "checkedAt": "2026-12-31T10:50:49Z"
+   }
+  },
+  "football|Cavalier vs Mount Pleasant": {
+   "sport": "football",
+   "homeTeam": "Cavalier",
+   "awayTeam": "Mount Pleasant",
+   "match": "Cavalier vs Mount Pleasant",
+   "league": "Premier League",
+   "eventDate": "2026-12-31",
+   "eventTime": "21:00",
+   "kickoffUtc": "2026-12-31T20:00:00Z",
+   "predictionGrade": "C",
+   "qualifies": true,
+   "isTopPick": false,
+   "competitionType": "league",
+   "source": "snapshots",
+   "side": "home",
+   "openOdds": 4.5,
+   "morningOdds": null,
+   "afternoonOdds": null,
+   "currentOdds": 5.0,
+   "changePct": 11.1,
+   "morningToAfternoonPct": null,
+   "direction": "up",
+   "velocity": "sharp_drift",
+   "firstTs": "2026-12-31T01:09:39Z",
+   "lastTs": "2026-12-31T10:44:24Z",
+   "snapshots": 2,
+   "trajectory": [
+    {
+     "ts": "2026-12-31T01:09:39Z",
+     "price": 4.5
+    },
+    {
+     "ts": "2026-12-31T10:44:24Z",
+     "price": 5.0
+    }
+   ],
+   "otherSide": null,
+   "cause": {
+    "category": "sharp_money",
+    "label": "Sharp Market Move",
+    "confidence": "medium",
+    "summary": "Sharp rise (+11.1%) with no confirmed injury or lineup news — consistent with sharp market repricing.",
+    "signals": [
+     "Velocity: sharp_drift"
+    ],
+    "checkedAt": "2026-12-31T10:50:49Z"
    }
   },
   "hockey|VGS Golden Knights vs STL Blues": {
@@ -1397,14 +1867,14 @@
    ],
    "otherSide": null,
    "cause": {
-    "category": "lineup_injury",
-    "label": "Lineup / Injury News",
-    "confidence": "medium",
-    "summary": "St. Louis Blues have key players Dillon Dube and Torey Krug on Injured Reserve, contributing to the drop in away odds.",
+    "category": "confirmed_xi",
+    "label": "Confirmed Lineup / Goalie",
+    "confidence": "high",
+    "summary": "VGS Golden Knights missing Carter Hart (starting goalie (expected)), Rasmus Andersson (DTD), Victor Olofsson (DTD) — backing shifted toward STL Blues.",
     "signals": [
-     "Verified pre-match news"
+     "3 notable absences for VGS Golden Knights"
     ],
-    "checkedAt": "2026-12-31T09:16:38Z"
+    "checkedAt": "2026-12-31T10:50:49Z"
    }
   },
   "basketball|Creighton vs Marquette": {
@@ -1412,14 +1882,14 @@
    "homeTeam": "Creighton",
    "awayTeam": "Marquette",
    "match": "Creighton vs Marquette",
-   "league": "",
+   "league": "NCAA",
    "eventDate": "2026-12-31",
-   "eventTime": "",
-   "kickoffUtc": null,
-   "predictionGrade": "",
-   "qualifies": false,
+   "eventTime": "23:00",
+   "kickoffUtc": "2026-12-31T22:00:00Z",
+   "predictionGrade": "D",
+   "qualifies": true,
    "isTopPick": false,
-   "competitionType": "",
+   "competitionType": "league",
    "source": "archive",
    "side": "home",
    "openOdds": 2.0,
@@ -1445,14 +1915,14 @@
    ],
    "otherSide": null,
    "cause": {
-    "category": "sharp_money",
-    "label": "Sharp Market Move",
+    "category": "lineup_injury",
+    "label": "Lineup / Injury News",
     "confidence": "medium",
-    "summary": "Sharp drop (-11.0%) with no confirmed injury or lineup news — consistent with sharp market repricing.",
+    "summary": "Marquette lists Colton Crowdis as out (Out (Undisclosed)).",
     "signals": [
-     "Velocity: sharp_steam"
+     "Single key absence reported for Marquette"
     ],
-    "checkedAt": "2026-12-31T09:16:38Z"
+    "checkedAt": "2026-12-31T10:50:49Z"
    }
   },
   "hockey|Czech Republic U20 vs Canada U20": {
@@ -1460,14 +1930,14 @@
    "homeTeam": "Czech Republic U20",
    "awayTeam": "Canada U20",
    "match": "Czech Republic U20 vs Canada U20",
-   "league": "",
+   "league": "WCH U20",
    "eventDate": "2026-12-31",
-   "eventTime": "",
-   "kickoffUtc": null,
-   "predictionGrade": "",
+   "eventTime": "00:00",
+   "kickoffUtc": "2026-12-31T23:00:00Z",
+   "predictionGrade": "D",
    "qualifies": false,
    "isTopPick": false,
-   "competitionType": "",
+   "competitionType": "league",
    "source": "archive",
    "side": "away",
    "openOdds": 1.63,
@@ -1500,7 +1970,151 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2026-12-31T09:16:38Z"
+    "checkedAt": "2026-12-31T10:50:49Z"
+   }
+  },
+  "football|SC Dimona vs M. Ironi Ashdod": {
+   "sport": "football",
+   "homeTeam": "SC Dimona",
+   "awayTeam": "M. Ironi Ashdod",
+   "match": "SC Dimona vs M. Ironi Ashdod",
+   "league": "Liga Alef South",
+   "eventDate": "2026-12-31",
+   "eventTime": "17:00",
+   "kickoffUtc": "2026-12-31T16:00:00Z",
+   "predictionGrade": "C",
+   "qualifies": true,
+   "isTopPick": false,
+   "competitionType": "league",
+   "source": "snapshots",
+   "side": "away",
+   "openOdds": 4.6,
+   "morningOdds": null,
+   "afternoonOdds": null,
+   "currentOdds": 5.04,
+   "changePct": 9.6,
+   "morningToAfternoonPct": null,
+   "direction": "up",
+   "velocity": "steady_rise",
+   "firstTs": "2026-12-31T09:48:40Z",
+   "lastTs": "2026-12-31T10:44:24Z",
+   "snapshots": 2,
+   "trajectory": [
+    {
+     "ts": "2026-12-31T09:48:40Z",
+     "price": 4.6
+    },
+    {
+     "ts": "2026-12-31T10:44:24Z",
+     "price": 5.04
+    }
+   ],
+   "otherSide": null,
+   "cause": {
+    "category": "market_unknown",
+    "label": "Unconfirmed Market Move",
+    "confidence": "low",
+    "summary": "Line moved +9.6% with no verified public catalyst yet.",
+    "signals": [
+     "Monitoring pre-match lineups and news"
+    ],
+    "checkedAt": "2026-12-31T10:50:49Z"
+   }
+  },
+  "football|Nahariya vs Maccabi Nujeidat Ahmad": {
+   "sport": "football",
+   "homeTeam": "Nahariya",
+   "awayTeam": "Maccabi Nujeidat Ahmad",
+   "match": "Nahariya vs Maccabi Nujeidat Ahmad",
+   "league": "Liga Alef North",
+   "eventDate": "2026-12-31",
+   "eventTime": "18:00",
+   "kickoffUtc": "2026-12-31T17:00:00Z",
+   "predictionGrade": "C",
+   "qualifies": true,
+   "isTopPick": false,
+   "competitionType": "league",
+   "source": "snapshots",
+   "side": "away",
+   "openOdds": 3.75,
+   "morningOdds": null,
+   "afternoonOdds": null,
+   "currentOdds": 4.08,
+   "changePct": 8.8,
+   "morningToAfternoonPct": null,
+   "direction": "up",
+   "velocity": "steady_rise",
+   "firstTs": "2026-12-31T09:48:40Z",
+   "lastTs": "2026-12-31T10:44:24Z",
+   "snapshots": 2,
+   "trajectory": [
+    {
+     "ts": "2026-12-31T09:48:40Z",
+     "price": 3.75
+    },
+    {
+     "ts": "2026-12-31T10:44:24Z",
+     "price": 4.08
+    }
+   ],
+   "otherSide": null,
+   "cause": {
+    "category": "market_unknown",
+    "label": "Unconfirmed Market Move",
+    "confidence": "low",
+    "summary": "Line moved +8.8% with no verified public catalyst yet.",
+    "signals": [
+     "Monitoring pre-match lineups and news"
+    ],
+    "checkedAt": "2026-12-31T10:50:49Z"
+   }
+  },
+  "football|Portmore vs Arnett Gardens": {
+   "sport": "football",
+   "homeTeam": "Portmore",
+   "awayTeam": "Arnett Gardens",
+   "match": "Portmore vs Arnett Gardens",
+   "league": "Premier League",
+   "eventDate": "2026-12-31",
+   "eventTime": "21:00",
+   "kickoffUtc": "2026-12-31T20:30:00Z",
+   "predictionGrade": "C",
+   "qualifies": true,
+   "isTopPick": false,
+   "competitionType": "league",
+   "source": "snapshots",
+   "side": "away",
+   "openOdds": 3.8,
+   "morningOdds": null,
+   "afternoonOdds": null,
+   "currentOdds": 4.06,
+   "changePct": 6.8,
+   "morningToAfternoonPct": null,
+   "direction": "up",
+   "velocity": "steady_rise",
+   "firstTs": "2026-12-31T09:48:40Z",
+   "lastTs": "2026-12-31T10:44:24Z",
+   "snapshots": 2,
+   "trajectory": [
+    {
+     "ts": "2026-12-31T09:48:40Z",
+     "price": 3.8
+    },
+    {
+     "ts": "2026-12-31T10:44:24Z",
+     "price": 4.06
+    }
+   ],
+   "otherSide": null,
+   "cause": {
+    "category": "market_unknown",
+    "label": "Unconfirmed Market Move",
+    "confidence": "low",
+    "summary": "Line moved +6.8% with no verified public catalyst yet.",
+    "signals": [
+     "Monitoring pre-match lineups and news"
+    ],
+    "checkedAt": "2026-12-31T10:50:49Z"
    }
   }
  }
