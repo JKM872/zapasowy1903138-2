@@ -1,0 +1,91 @@
+{
+  "meta": {
+    "generated_at": "2027-01-01T01:18:36.958998+01:00",
+    "target_date": "2027-01-01",
+    "filter": {
+      "min_odds": 1.35,
+      "max_odds": 2.5,
+      "per_sport_range": true
+    },
+    "totals": {
+      "events": 2,
+      "qualified": 0
+    },
+    "enrichment_status_counts": {
+      "enriched": 0,
+      "resolve_failed": 0,
+      "process_match_error": 0
+    },
+    "skip_reason_counts": {
+      "odds_out_of_range": 2
+    },
+    "odds_change_counts": {
+      "down": 1,
+      "up": 0,
+      "flat": 0,
+      "new": 1
+    },
+    "elapsed_seconds": 0.6,
+    "dry_run": false
+  },
+  "events": [
+    {
+      "league": "LOL - LEC",
+      "match_url": "https://www.oddssafari.com/matches/e-sports/lol-lec/shifters-vs-navi/36572011?MarketTypeID=1201",
+      "match_id": "36572011",
+      "sport_slug": "e-sports",
+      "sport": "esports",
+      "home_team": "Shifters",
+      "away_team": "NAVI",
+      "event_date": "16/01",
+      "event_time": "16:00",
+      "outcome": "1",
+      "open_odds": 5.55,
+      "current_odds": 4.13,
+      "drop_pct": 26.0,
+      "max_odds": 4.2,
+      "sport_page_id": "120",
+      "notes": [],
+      "qualifies": false,
+      "skip_reason": "odds_out_of_range",
+      "dropped_outcome": "1",
+      "focus_team": "home",
+      "away_team_focus": false,
+      "odds_change": {
+        "prev_odds": 4.41,
+        "prev_seen_at": "2026-12-27T07:04:46+00:00",
+        "current_odds": 4.13,
+        "change_pct": -6.35,
+        "direction": "down",
+        "runs_seen": 5,
+        "first_odds": 4.78,
+        "first_seen_at": "2026-12-23T02:10:07+00:00",
+        "change_from_first_pct": -13.6
+      }
+    },
+    {
+      "league": "LOL - LEC",
+      "match_url": "https://www.oddssafari.com/matches/e-sports/lol-lec/g2-esports-vs-team-heretics/58211266?MarketTypeID=1201",
+      "match_id": "58211266",
+      "sport_slug": "e-sports",
+      "sport": "esports",
+      "home_team": "G2 Esports",
+      "away_team": "Team Heretics",
+      "event_date": "16/01",
+      "event_time": "18:15",
+      "outcome": "2",
+      "open_odds": 3.95,
+      "current_odds": 3.53,
+      "drop_pct": 11.0,
+      "max_odds": 3.65,
+      "sport_page_id": "120",
+      "notes": [],
+      "qualifies": false,
+      "skip_reason": "odds_out_of_range",
+      "dropped_outcome": "2",
+      "focus_team": "away",
+      "away_team_focus": true
+    }
+  ],
+  "qualified": []
+}
