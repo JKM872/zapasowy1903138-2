@@ -11952,7 +11952,7 @@
   "aiSummarySig": "2027-01-01T14:51:49.018262+00:00|False"
  },
  "hockey|Manchester|Sheffield": {
-  "checkedAt": "2027-01-01T14:51:49.018262+00:00",
+  "checkedAt": "2027-01-01T16:17:21.207857+00:00",
   "source": null,
   "confirmed": false,
   "side": "away",
@@ -11986,7 +11986,7 @@
   "signals": [],
   "status": "unknown",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2027-01-01T14:51:49.018262+00:00|False"
+  "aiSummarySig": "2027-01-01T16:17:21.207857+00:00|False"
  },
  "hockey|Coachella Valley Firebirds|San Diego Gulls": {
   "checkedAt": "2027-01-01T14:51:49.018262+00:00",
@@ -12026,7 +12026,7 @@
   "aiSummarySig": "2027-01-01T14:51:49.018262+00:00|False"
  },
  "hockey|Vienna Capitals|Fehervar AV19": {
-  "checkedAt": "2027-01-01T15:54:50.460672+00:00",
+  "checkedAt": "2027-01-01T16:17:21.207857+00:00",
   "source": null,
   "confirmed": false,
   "side": "home",
@@ -12060,16 +12060,41 @@
   "signals": [],
   "status": "unknown",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2027-01-01T15:54:50.460672+00:00|False"
+  "aiSummarySig": "2027-01-01T16:17:21.207857+00:00|False"
  },
  "hockey|Klagenfurt|HK Olimpija": {
-  "checkedAt": "2027-01-01T14:51:49.018262+00:00",
-  "source": null,
+  "checkedAt": "2027-01-01T16:17:21.207857+00:00",
+  "source": "llm",
   "confirmed": false,
   "side": "home",
-  "board": "ok",
-  "top_block": false,
-  "unknown": true,
+  "home": [
+   {
+    "name": "Jan Muršak",
+    "importance": "star",
+    "status": "out",
+    "reason": "injured"
+   },
+   {
+    "name": "Nick Petersen",
+    "importance": "key",
+    "status": "out",
+    "reason": "health reasons"
+   }
+  ],
+  "away": [],
+  "sources": [
+   "https://www.hockey-news.info/icehl-kac-empfaengt-an-geschichtstraechtigem-jahrestag-laibach/",
+   "https://www.5min.at/klagenfurt/5202611261958/kac-empfaengt-olimpija-ljubljana-gehen-aufs-eis-um-zu-gewinnen/",
+   "https://www.olbg.com/betting-tips/Ice_Hockey/Other/Austria_EHL/KAC_Klagenfurt_vs_HK_Olimpija_Ljubljana/13?event_id=202665",
+   "https://www.meinbezirk.at/klagenfurt/c-sport/ec-kac-startet-mit-heimspiel-gegen-olimpija-ljubljana-ins-neue-jahr_a9093414",
+   "https://sport.orf.at/stories/3162960/"
+  ],
+  "lineup": null,
+  "board": "downgrade",
+  "top_block": true,
+  "netStars": 1,
+  "netKey": 2,
+  "llmAt": "2027-01-01T16:17:21.207857+00:00",
   "sport": "hockey",
   "eventId": 16665068,
   "teams": {
@@ -12093,10 +12118,19 @@
     "eid": 16665075
    }
   },
-  "signals": [],
-  "status": "unknown",
-  "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2027-01-01T14:51:49.018262+00:00|False"
+  "signals": [
+   {
+    "kind": "star_out",
+    "name": "Jan Muršak",
+    "share": null,
+    "basis": "market value",
+    "reason": "injured",
+    "source": "llm"
+   }
+  ],
+  "status": "star_out",
+  "aiSummary": "Klagenfurt loses star Jan Muršak and key player Nick Petersen, while HK Olimpija has no reported absences.",
+  "aiSummarySig": "2027-01-01T16:17:21.207857+00:00|False"
  },
  "hockey|Nashville Predators|Florida Panthers": {
   "checkedAt": "2027-01-01T14:51:49.018262+00:00",
@@ -13085,5 +13119,232 @@
   },
   "signals": [],
   "status": "unknown"
+ },
+ "basketball|Michigan State W|Iowa Hawkeyes W": {
+  "checkedAt": "2027-01-01T16:17:21.207857+00:00",
+  "source": "llm",
+  "confirmed": false,
+  "side": "away",
+  "home": [],
+  "away": [
+   {
+    "name": "Chit-Chat Wright",
+    "importance": "star",
+    "status": "doubtful",
+    "reason": "Lower‑back injury sustained against NIU; coach uncertain if she will be able to "
+   }
+  ],
+  "sources": [
+   "https://www.hawkcentral.com/story/sports/college/iowa/basketball-women/2026/12/20/iowa-womens-basketball-player-chit-chat-wright-injured-in-niu-game/92788422007/",
+   "https://www.hawkcentral.com/story/sports/college/iowa/basketball-women/2026/12/28/chit-chat-wright-iowa-womens-basketball-availability-injury-report-illinois-game/93401571007/",
+   "https://msuspartans.com/news/2026/12/31/womens-basketball-msu-celebrates-the-new-year-hosting-no-8-9-iowa",
+   "https://azmango.com/ncaaw/games/401922066/",
+   "https://hawkeyesports.com/news/2026/12/30/wbb-notes-no-8-iowa-faces-new-years-day-test-at-michigan-state"
+  ],
+  "lineup": null,
+  "board": "ok",
+  "top_block": true,
+  "netStars": 0,
+  "netKey": 0,
+  "llmAt": "2027-01-01T16:17:21.207857+00:00",
+  "sport": "basketball",
+  "eventId": 17117551,
+  "teams": {
+   "home": 216376,
+   "away": 271077
+  },
+  "competition": {
+   "name": "NCAA Women's Division I",
+   "ts": 1798830000,
+   "tier": 1
+  },
+  "keyPlayers": {
+   "away": [
+    {
+     "id": 1955766,
+     "name": "A. Heiden",
+     "goalie": false,
+     "apps": 5,
+     "starts": 0,
+     "avg": 15.8,
+     "last": 20.0,
+     "share": 0.204,
+     "minutes": 22.6,
+     "unit": "pts"
+    },
+    {
+     "id": 1955738,
+     "name": "D. Carnegie",
+     "goalie": false,
+     "apps": 5,
+     "starts": 0,
+     "avg": 11.8,
+     "last": 10.0,
+     "share": 0.152,
+     "minutes": 26.8,
+     "unit": "pts"
+    },
+    {
+     "id": 2880417,
+     "name": "M. Woliczko",
+     "goalie": false,
+     "apps": 5,
+     "starts": 0,
+     "avg": 11.8,
+     "last": 14.0,
+     "share": 0.152,
+     "minutes": 26.6,
+     "unit": "pts"
+    }
+   ]
+  },
+  "nextFixture": {
+   "away": {
+    "ts": 1799197200,
+    "tournament": "NCAA Women's Division I",
+    "round": "",
+    "tier": 1,
+    "eid": 17117560
+   }
+  },
+  "signals": [],
+  "status": "no_key_absence",
+  "aiSummary": "Iowa’s star Chit‑Chat Wright is absent, which weakens our pick.",
+  "aiSummarySig": "2027-01-01T16:17:21.207857+00:00|False"
+ },
+ "table_tennis|Kozachuk I.|Rak S.": {
+  "checkedAt": "2027-01-01T16:17:21.207857+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "away",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "llmAt": "2027-01-01T16:17:21.207857+00:00",
+  "sport": "table_tennis",
+  "signals": [],
+  "status": "unknown",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2027-01-01T16:17:21.207857+00:00|False"
+ },
+ "table_tennis|Semrad P.|Kolman L.": {
+  "checkedAt": "2027-01-01T16:17:21.207857+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "home",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "llmAt": "2027-01-01T16:17:21.207857+00:00",
+  "sport": "table_tennis",
+  "signals": [],
+  "status": "unknown",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2027-01-01T16:17:21.207857+00:00|False"
+ },
+ "table_tennis|Reznichenko R.|Pysmennyi Y.": {
+  "checkedAt": "2027-01-01T16:17:21.207857+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "away",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "llmAt": "2027-01-01T16:17:21.207857+00:00",
+  "sport": "table_tennis",
+  "signals": [],
+  "status": "unknown",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2027-01-01T16:17:21.207857+00:00|False"
+ },
+ "table_tennis|Artem Yurkov|Kolbasenko O.": {
+  "checkedAt": "2027-01-01T16:17:21.207857+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "away",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "llmAt": "2027-01-01T16:17:21.207857+00:00",
+  "sport": "table_tennis",
+  "signals": [],
+  "status": "unknown",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2027-01-01T16:17:21.207857+00:00|False"
+ },
+ "table_tennis|Semrad P.|Hajek Miroslav": {
+  "checkedAt": "2027-01-01T16:17:21.207857+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "away",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "llmAt": "2027-01-01T16:17:21.207857+00:00",
+  "sport": "table_tennis",
+  "signals": [],
+  "status": "unknown",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2027-01-01T16:17:21.207857+00:00|False"
+ },
+ "table_tennis|Vladyslav Kovalchuk|Kantarevych D.": {
+  "checkedAt": "2027-01-01T16:17:21.207857+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "home",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "llmAt": "2027-01-01T16:17:21.207857+00:00",
+  "sport": "table_tennis",
+  "signals": [],
+  "status": "unknown",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2027-01-01T16:17:21.207857+00:00|False"
+ },
+ "table_tennis|Levshin A.|Kolbasenko O.": {
+  "checkedAt": "2027-01-01T16:17:21.207857+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "away",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "llmAt": "2027-01-01T16:17:21.207857+00:00",
+  "sport": "table_tennis",
+  "signals": [],
+  "status": "unknown",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2027-01-01T16:17:21.207857+00:00|False"
+ },
+ "table_tennis|Maksym Khomenko|Kantarevych D.": {
+  "checkedAt": "2027-01-01T16:17:21.207857+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "away",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "llmAt": "2027-01-01T16:17:21.207857+00:00",
+  "sport": "table_tennis",
+  "signals": [],
+  "status": "unknown",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2027-01-01T16:17:21.207857+00:00|False"
+ },
+ "table_tennis|Fomin M.|Polysynskyi M.": {
+  "checkedAt": "2027-01-01T16:17:21.207857+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "away",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "llmAt": "2027-01-01T16:17:21.207857+00:00",
+  "sport": "table_tennis",
+  "signals": [],
+  "status": "unknown",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2027-01-01T16:17:21.207857+00:00|False"
  }
 }
