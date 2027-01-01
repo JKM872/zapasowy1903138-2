@@ -85,45 +85,25 @@
   "aiSummarySig": "2027-01-01T01:41:02.411302+00:00|False"
  },
  "basketball|Guangzhou|Jiangsu Dragons": {
-  "checkedAt": "2027-01-01T01:41:02.411302+00:00",
+  "checkedAt": "2027-01-01T09:40:09.459465+00:00",
   "source": "llm",
   "confirmed": false,
   "side": "home",
-  "home": [
-   {
-    "name": "Tahjere McCall",
-    "importance": "star",
-    "status": "doubtful",
-    "reason": "Missed the last game injured — availability for Oct 27 not announced"
-   },
-   {
-    "name": "Song Xinhao",
-    "importance": "other",
-    "status": "doubtful",
-    "reason": "No. 1 draft pick rookie; missed the last game injured — availability for Oct 27 "
-   }
-  ],
-  "away": [
-   {
-    "name": "Wu Yujia",
-    "importance": "key",
-    "status": "doubtful",
-    "reason": "Missed previous game vs Shanghai (reason not stated)"
-   }
-  ],
+  "home": [],
+  "away": [],
   "sources": [
    "https://dailyil.com/en/league/cba/",
-   "https://basketball.realgm.com/international/league/40/Chinese-CBA/team/739/Guangzhou-Loong-Lions/home",
    "https://betyoucanwin.com/predictions/basketball/cba/guangzhou-vs-jiangsu-dragons-2027-01-01",
-   "https://www.playsport.cc/livescore/94",
-   "https://mzht.qiumiwu.com/game/119231218257"
+   "https://mzht.qiumiwu.com/game/119231218257",
+   "https://hgwlh.com/football/cba-jiangsu-vs-guangzhou-20270101/",
+   "https://www.playsport.cc/livescore/94"
   ],
   "lineup": null,
   "board": "ok",
-  "top_block": true,
+  "top_block": false,
   "netStars": 0,
   "netKey": 0,
-  "llmAt": "2027-01-01T01:41:02.411302+00:00",
+  "llmAt": "2027-01-01T09:40:09.459465+00:00",
   "sport": "basketball",
   "eventId": 17183825,
   "teams": {
@@ -184,53 +164,63 @@
     "eid": 17183834
    }
   },
-  "signals": [
-   {
-    "kind": "star_doubtful",
-    "name": "T. McCall",
-    "share": 0.225,
-    "unit": "pts",
-    "reason": "Missed the last game injured — availability for Oct 27 not announced",
-    "source": "sofascore"
-   }
-  ],
-  "status": "star_doubtful",
-  "aiSummary": "Guangzhou's star Tahjere McCall and rookie Song Xinhao are doubtful, while Jiangsu's key player Wu Yujia is also uncertain. These absences slightly weaken our pick as the home team loses potential impact players.",
-  "aiSummarySig": "2027-01-01T01:41:02.411302+00:00|False"
+  "signals": [],
+  "status": "no_key_absence",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2027-01-01T09:40:09.459465+00:00|False"
  },
  "basketball|Ningbo Rockets|Xinjiang": {
-  "checkedAt": "2027-01-01T01:41:02.411302+00:00",
+  "checkedAt": "2027-01-01T09:40:09.459465+00:00",
   "source": "llm",
   "confirmed": false,
   "side": "away",
   "home": [
    {
     "name": "王俊杰",
-    "importance": "star",
+    "importance": "key",
     "status": "out",
-    "reason": "右侧膝盖肿胀并转为左侧膝盖肿胀，需休战治疗"
+    "reason": "膝盖肿胀，休战治疗"
    },
    {
     "name": "赵建树",
-    "importance": "key",
+    "importance": "other",
     "status": "out",
-    "reason": "出现荨麻疹，继续休战"
+    "reason": "荨麻疹，继续休战"
    }
   ],
-  "away": [],
+  "away": [
+   {
+    "name": "赵睿",
+    "importance": "star",
+    "status": "out",
+    "reason": "后卫，因伤缺阵"
+   },
+   {
+    "name": "李炎哲",
+    "importance": "key",
+    "status": "out",
+    "reason": "内线，因伤缺阵"
+   },
+   {
+    "name": "齐麟",
+    "importance": "key",
+    "status": "doubtful",
+    "reason": "脚踝受伤，可能无法出战"
+   }
+  ],
   "sources": [
    "http://www.xingkongzhibo.com/lqnews/84294.html",
-   "https://m.qiumiwu.com/game/119052638083",
-   "https://www.sportsgambler.com/betting-tips/basketball/ningbo-rockets-vs-xinjiang-flying-tigers-prediction-odds-2027-01-01/",
+   "http://www.xingkongzhibo.com/lqnews/111906.html",
+   "https://www.dailyil.com/es/league/cba/",
    "https://betyoucanwin.com/predictions/basketball/cba/xinjiang-vs-ningbo-rockets-2026-12-18",
-   "https://www.dailyil.com/es/league/cba/"
+   "https://www.sportsgambler.com/betting-tips/basketball/ningbo-rockets-vs-xinjiang-flying-tigers-prediction-odds-2027-01-01/"
   ],
   "lineup": null,
-  "board": "ok",
-  "top_block": false,
-  "netStars": -1,
-  "netKey": -2,
-  "llmAt": "2027-01-01T01:41:02.411302+00:00",
+  "board": "downgrade",
+  "top_block": true,
+  "netStars": 1,
+  "netKey": 1,
+  "llmAt": "2027-01-01T09:40:09.459465+00:00",
   "sport": "basketball",
   "eventId": 17183827,
   "teams": {
@@ -293,8 +283,8 @@
   },
   "signals": [],
   "status": "no_key_absence",
-  "aiSummary": "Ningbo Rockets are missing star player Wang Junjie and key player Zhao Jianshu, while Xinjiang has no reported absences. This significantly weakens the home team, supporting our pick for Xinjiang.",
-  "aiSummarySig": "2027-01-01T01:41:02.411302+00:00|False"
+  "aiSummary": "Xinjiang’s key star and key players are out, weakening our pick.",
+  "aiSummarySig": "2027-01-01T09:40:09.459465+00:00|False"
  },
  "basketball|Sacramento Kings|Brooklyn Nets": {
   "checkedAt": "2027-01-01T01:41:02.411302+00:00",
@@ -676,25 +666,25 @@
   "aiSummarySig": "2027-01-01T01:41:02.411302+00:00|True"
  },
  "football|Al Ittihad|Al Watan": {
-  "checkedAt": "2027-01-01T01:41:02.411302+00:00",
+  "checkedAt": "2027-01-01T09:40:09.459465+00:00",
   "source": "llm",
   "confirmed": false,
   "side": "home",
   "home": [],
   "away": [],
   "sources": [
+   "https://www.leballonrond.fr/match/2027-01-01-al-ittihad-sc-al-watan-sc/12825509",
+   "https://korascore.net/al-ittihad-vs-al-watan-preview-2027-01-01/",
    "https://betinsider.tips/predictions/match/1649336-al-ittihad-vs-al-watan",
-   "https://www.flashscore.com/match/football/al-ittihad-UuQBkaPm/al-watan-2BDwY7xI/?mid=buHKbrAk",
-   "https://www.esurebet.com/match/1649336-al-ittihad-vs-al-watan",
-   "https://sportra.app/match/al-ittihad-vs-al-watan-2027-01-01-93ec46e7-75ab-4674-bff1-8d60d1e90eb5",
-   "https://footballinfo.net/Fixtures/Details/1649336"
+   "https://scorebob.com/en/match/1649336/al-ittihad-vs-al-watan",
+   "https://www.transfermarkt.co.uk/spielbericht/index/spielbericht/5124948"
   ],
   "lineup": null,
   "board": "ok",
   "top_block": false,
   "netStars": 0,
   "netKey": 0,
-  "llmAt": "2027-01-01T01:41:02.411302+00:00",
+  "llmAt": "2027-01-01T09:40:09.459465+00:00",
   "sport": "football",
   "eventId": 17830823,
   "teams": {
@@ -758,7 +748,7 @@
   "signals": [],
   "status": "no_key_absence",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2027-01-01T01:41:02.411302+00:00|False"
+  "aiSummarySig": "2027-01-01T09:40:09.459465+00:00|False"
  },
  "football|MS Tira|M. Kiryat Ata-Bialik": {
   "checkedAt": "2027-01-01T01:41:02.411302+00:00",
@@ -1129,13 +1119,25 @@
   "aiSummarySig": "2027-01-01T01:41:02.411302+00:00|False"
  },
  "football|H&W Welders|Glenavon": {
-  "checkedAt": "2027-01-01T01:41:02.411302+00:00",
-  "source": null,
+  "checkedAt": "2027-01-01T09:40:09.459465+00:00",
+  "source": "llm",
   "confirmed": false,
   "side": "away",
+  "home": [],
+  "away": [],
+  "sources": [
+   "https://betinsider.tips/predictions/match/1564984-h-and-w-welders-vs-glenavon-fc",
+   "https://oddsconer.com/match/h-w-welders-vs-glenavon-fc-2027-01-01/",
+   "https://www.aiscore.com/match-glenavon-lurgan-hw-welders/34kgmio63d5beko/lineups",
+   "https://elevenmetrics.com/stats/fixtures/184161",
+   "https://www.nifootballleague.com/championship/2026-2027/fixtures/2027-01-01-hw-welders-v-glenavon/"
+  ],
+  "lineup": null,
   "board": "ok",
   "top_block": false,
-  "unknown": true,
+  "netStars": 0,
+  "netKey": 0,
+  "llmAt": "2027-01-01T09:40:09.459465+00:00",
   "sport": "football",
   "eventId": 16397131,
   "teams": {
@@ -1160,8 +1162,705 @@
    }
   },
   "signals": [],
-  "status": "unknown",
+  "status": "no_key_absence",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2027-01-01T01:41:02.411302+00:00|False"
+  "aiSummarySig": "2027-01-01T09:40:09.459465+00:00|False"
+ },
+ "basketball|San Diego Clippers|Austin Toros Spurs": {
+  "checkedAt": "2027-01-01T09:40:09.459465+00:00",
+  "source": "llm",
+  "confirmed": false,
+  "side": "away",
+  "home": [],
+  "away": [],
+  "sources": [
+   "https://www.espn.co.uk/nba-g-league/game/_/gameId/401914751/spurs-clippers",
+   "https://statyx.io/nba-props/injury-report",
+   "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2027-01-01_02_00AM.pdf",
+   "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2027-01-01_03_45AM.pdf",
+   "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2027-01-01_04_15AM.pdf"
+  ],
+  "lineup": null,
+  "board": "ok",
+  "top_block": false,
+  "netStars": 0,
+  "netKey": 0,
+  "llmAt": "2027-01-01T09:40:09.459465+00:00",
+  "lineupInfo": {
+   "confirmed": true,
+   "lineup": {
+    "home": [],
+    "away": []
+   },
+   "squad": {
+    "home": [
+     {
+      "id": 1179828,
+      "name": "D. Williams",
+      "sub": true
+     },
+     {
+      "id": 1181063,
+      "name": "J. Telfort",
+      "sub": true
+     },
+     {
+      "id": 1436564,
+      "name": "N. Martinelli",
+      "sub": true
+     },
+     {
+      "id": 1134008,
+      "name": "J. Preston",
+      "sub": true
+     },
+     {
+      "id": 1457969,
+      "name": "F. Loyer",
+      "sub": true
+     },
+     {
+      "id": 1181398,
+      "name": "H. Sallis",
+      "sub": true
+     },
+     {
+      "id": 1631790,
+      "name": "K. Nolan",
+      "sub": true
+     },
+     {
+      "id": 1183065,
+      "name": "A. Ousmane",
+      "sub": true
+     },
+     {
+      "id": 1178881,
+      "name": "I. Ayo-Faleye",
+      "sub": true
+     }
+    ],
+    "away": [
+     {
+      "id": 1179471,
+      "name": "M. Williams",
+      "sub": true
+     },
+     {
+      "id": 1178847,
+      "name": "R. Davis",
+      "sub": true
+     },
+     {
+      "id": 1182725,
+      "name": "O. Agbaji",
+      "sub": true
+     },
+     {
+      "id": 1629472,
+      "name": "J. Elmore",
+      "sub": true
+     },
+     {
+      "id": 1133928,
+      "name": "T. Taylor",
+      "sub": true
+     },
+     {
+      "id": 1178869,
+      "name": "J. Nunn",
+      "sub": true
+     },
+     {
+      "id": 1909817,
+      "name": "M. Barnstable",
+      "sub": true
+     },
+     {
+      "id": 1178821,
+      "name": "D. Collins",
+      "sub": true
+     }
+    ]
+   }
+  },
+  "sport": "basketball",
+  "eventId": 17079922,
+  "teams": {
+   "home": 270118,
+   "away": 131404
+  },
+  "competition": {
+   "name": "NBA G League",
+   "ts": 1798768800,
+   "tier": 1
+  },
+  "keyPlayers": {
+   "away": [
+    {
+     "id": 1178847,
+     "name": "R. Davis",
+     "goalie": false,
+     "apps": 5,
+     "starts": 0,
+     "avg": 21.8,
+     "last": 25.0,
+     "share": 0.205,
+     "minutes": 32.0,
+     "unit": "pts"
+    },
+    {
+     "id": 1182725,
+     "name": "O. Agbaji",
+     "goalie": false,
+     "apps": 5,
+     "starts": 0,
+     "avg": 19.2,
+     "last": 20.0,
+     "share": 0.18,
+     "minutes": 36.4,
+     "unit": "pts"
+    },
+    {
+     "id": 1178869,
+     "name": "J. Nunn",
+     "goalie": false,
+     "apps": 5,
+     "starts": 0,
+     "avg": 17.2,
+     "last": 32.0,
+     "share": 0.162,
+     "minutes": 28.3,
+     "unit": "pts"
+    }
+   ]
+  },
+  "nextFixture": {
+   "away": {
+    "ts": 1799017200,
+    "tournament": "NBA G League",
+    "round": "",
+    "tier": 1,
+    "eid": 17079946
+   }
+  },
+  "signals": [
+   {
+    "kind": "lineups_ok"
+   }
+  ],
+  "status": "lineups_ok",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2027-01-01T09:40:09.459465+00:00|False"
+ },
+ "football|Neom SC|Al Ahli SC": {
+  "checkedAt": "2027-01-01T09:40:09.459465+00:00",
+  "source": "sofascore",
+  "confirmed": false,
+  "side": "away",
+  "home": [],
+  "away": [],
+  "sources": null,
+  "lineup": null,
+  "board": "ok",
+  "top_block": false,
+  "netStars": 0,
+  "netKey": 0,
+  "sport": "football",
+  "eventId": 17528454,
+  "teams": {
+   "home": 530631,
+   "away": 34469
+  },
+  "competition": {
+   "name": "Saudi Pro League",
+   "ts": 1798812000,
+   "tier": 1
+  },
+  "keyPlayers": {
+   "away": [
+    {
+     "id": 290927,
+     "name": "I. Toney",
+     "goalie": false,
+     "apps": 5,
+     "starts": 5,
+     "avg": 1.4,
+     "last": 1.0,
+     "share": 0.467,
+     "minutes": 90.0,
+     "unit": "G+A"
+    },
+    {
+     "id": 845754,
+     "name": "W. Galeno",
+     "goalie": false,
+     "apps": 5,
+     "starts": 5,
+     "avg": 0.4,
+     "last": 0.0,
+     "share": 0.133,
+     "minutes": 90.0,
+     "unit": "G+A"
+    },
+    {
+     "id": 1398854,
+     "name": "Z. Hawsawi",
+     "goalie": false,
+     "apps": 2,
+     "starts": 1,
+     "avg": 0.5,
+     "last": 0.0,
+     "share": 0.067,
+     "minutes": 46.0,
+     "unit": "G+A"
+    }
+   ]
+  },
+  "nextFixture": {
+   "away": {
+    "ts": 1799427600,
+    "tournament": "Saudi Pro League",
+    "round": "",
+    "tier": 1,
+    "eid": 17528480
+   }
+  },
+  "signals": [],
+  "status": "no_key_absence",
+  "aiSummary": "No absences reported for either side.",
+  "aiSummarySig": "2027-01-01T09:40:09.459465+00:00|False"
+ },
+ "football|Muaither SC|Al Mesaimeer": {
+  "checkedAt": "2027-01-01T09:40:09.459465+00:00",
+  "source": "llm",
+  "confirmed": false,
+  "side": "home",
+  "home": [],
+  "away": [],
+  "sources": [
+   "https://www.chopsoc.com/news/50083165",
+   "https://www.gulf-times.com/article/741190/sport/football/amir-cup-hopefuls-eye-winning-starts-in-preliminary-round",
+   "https://betinsider.tips/predictions/match/1660322-muaither-sc-vs-al-mesaimeer",
+   "https://scorebob.com/en/match/1660322/muaither-sc-vs-al-mesaimeer",
+   "https://www.wincomparator.com/predictions/mu-aidar-al-mesaimeer-9329307/"
+  ],
+  "lineup": null,
+  "board": "ok",
+  "top_block": false,
+  "netStars": 0,
+  "netKey": 0,
+  "llmAt": "2027-01-01T09:40:09.459465+00:00",
+  "sport": "football",
+  "eventId": 17827057,
+  "teams": {
+   "home": 68804,
+   "away": 205470
+  },
+  "competition": {
+   "name": "Amir Cup",
+   "ts": 1798809300,
+   "tier": 1
+  },
+  "keyPlayers": {
+   "home": [
+    {
+     "id": 1213236,
+     "name": "A. Raihani",
+     "goalie": false,
+     "apps": 2,
+     "starts": 2,
+     "avg": 2.5,
+     "last": 2.0,
+     "share": 0.357,
+     "minutes": 0.0,
+     "unit": "G+A"
+    },
+    {
+     "id": 1525558,
+     "name": "M. Balde",
+     "goalie": false,
+     "apps": 2,
+     "starts": 1,
+     "avg": 1.5,
+     "last": 1.0,
+     "share": 0.214,
+     "minutes": 0.0,
+     "unit": "G+A"
+    }
+   ]
+  },
+  "nextFixture": {
+   "home": {
+    "ts": 1799253000,
+    "tournament": "Qatar League 2",
+    "round": "",
+    "tier": 1,
+    "eid": 16675822
+   }
+  },
+  "signals": [],
+  "status": "no_key_absence",
+  "aiSummary": "No confirmed team news yet",
+  "aiSummarySig": "2027-01-01T09:40:09.459465+00:00|False"
+ },
+ "football|Reading|Milton Keynes": {
+  "checkedAt": "2027-01-01T09:40:09.459465+00:00",
+  "source": "llm",
+  "confirmed": false,
+  "side": "home",
+  "home": [
+   {
+    "name": "Jack Marriott",
+    "importance": "star",
+    "status": "out",
+    "reason": "serious knee injury, out until March"
+   },
+   {
+    "name": "Haydon Roberts",
+    "importance": "key",
+    "status": "out",
+    "reason": "calf injury, lengthy spell on the sidelines"
+   },
+   {
+    "name": "Benn Ward",
+    "importance": "other",
+    "status": "out",
+    "reason": "injury, facing a lengthy absence"
+   }
+  ],
+  "away": [
+   {
+    "name": "Alex Gilbey",
+    "importance": "star",
+    "status": "out",
+    "reason": "calf injury, sidelined until late January"
+   },
+   {
+    "name": "Ben Wiles",
+    "importance": "key",
+    "status": "out",
+    "reason": "hamstring injury, could miss eight weeks"
+   }
+  ],
+  "sources": [
+   "https://www.sportsmole.co.uk/football/reading/preview/reading-vs-mk-dons-prediction-team-news-lineups_612107.html",
+   "https://www.readingchronicle.co.uk/sport/26853917.reading-fc-suffer-double-injury-blow-marriott-roberts/",
+   "https://www.miltonkeynes.co.uk/sport/football/mk-dons/wiles-could-be-sidelined-for-months-after-suffering-hamstring-blow-9527864",
+   "https://www.whoscored.com/articles/05yyRGHok0SF3lf1GeaEBg/show/cng111-20270101-reading-vs-mk-dons-prediction-1798788509",
+   "https://starting11.com/fixtures/reading-vs-milton-keynes-dons"
+  ],
+  "lineup": null,
+  "board": "ok",
+  "top_block": false,
+  "netStars": 0,
+  "netKey": 0,
+  "llmAt": "2027-01-01T09:40:09.459465+00:00",
+  "sport": "football",
+  "eventId": 16395664,
+  "teams": {
+   "home": 28,
+   "away": 4
+  },
+  "competition": {
+   "name": "League One",
+   "ts": 1798815600,
+   "tier": 1
+  },
+  "keyPlayers": {
+   "home": [
+    {
+     "id": 1467879,
+     "name": "K. Lisbie",
+     "goalie": false,
+     "apps": 3,
+     "starts": 3,
+     "avg": 1.3,
+     "last": 0.0,
+     "share": 0.2,
+     "minutes": 85.3,
+     "unit": "G+A"
+    },
+    {
+     "id": 1108079,
+     "name": "C. Savage",
+     "goalie": false,
+     "apps": 4,
+     "starts": 4,
+     "avg": 1.0,
+     "last": 1.0,
+     "share": 0.2,
+     "minutes": 85.2,
+     "unit": "G+A"
+    },
+    {
+     "id": 326365,
+     "name": "J. Marriott",
+     "goalie": false,
+     "apps": 2,
+     "starts": 2,
+     "avg": 1.5,
+     "last": 0.0,
+     "share": 0.15,
+     "minutes": 74.0,
+     "unit": "G+A"
+    }
+   ]
+  },
+  "nextFixture": {
+   "home": {
+    "ts": 1799506800,
+    "tournament": "League One",
+    "round": "",
+    "tier": 1,
+    "eid": 16395665
+   }
+  },
+  "signals": [],
+  "status": "no_key_absence"
+ },
+ "football|Southampton|Cardiff": {
+  "checkedAt": "2027-01-01T09:40:09.459465+00:00",
+  "source": "sofascore",
+  "confirmed": false,
+  "side": "home",
+  "home": [
+   {
+    "name": "F. Downes",
+    "importance": "star",
+    "status": "out",
+    "reason": "Broken Foot",
+    "id": 879810,
+    "source": "sofascore"
+   },
+   {
+    "name": "J. Bree",
+    "importance": "other",
+    "status": "out",
+    "reason": "Hamstring Injury",
+    "id": 555406,
+    "source": "sofascore"
+   },
+   {
+    "name": "Welington",
+    "importance": "other",
+    "status": "out",
+    "reason": "Hamstring Injury",
+    "id": 1009920,
+    "source": "sofascore"
+   }
+  ],
+  "away": [
+   {
+    "name": "Y. Salech",
+    "importance": "star",
+    "status": "out",
+    "reason": "red_card_suspension",
+    "id": 1082336,
+    "source": "sofascore"
+   },
+   {
+    "name": "D. Lawlor",
+    "importance": "key",
+    "status": "out",
+    "reason": "Hamstring Injury",
+    "id": 1424627,
+    "source": "sofascore"
+   },
+   {
+    "name": "G. Osho",
+    "importance": "other",
+    "status": "out",
+    "reason": "Muscle Injury",
+    "id": 920680,
+    "source": "sofascore"
+   },
+   {
+    "name": "W. T. Fish",
+    "importance": "other",
+    "status": "out",
+    "reason": "Muscle Injury",
+    "id": 966654,
+    "source": "sofascore"
+   }
+  ],
+  "sources": null,
+  "lineup": null,
+  "board": "ok",
+  "top_block": false,
+  "netStars": 0,
+  "netKey": -1,
+  "sport": "football",
+  "eventId": 16391534,
+  "teams": {
+   "home": 45,
+   "away": 61
+  },
+  "competition": {
+   "name": "Championship",
+   "ts": 1798815600,
+   "tier": 1
+  },
+  "keyPlayers": {
+   "home": [
+    {
+     "id": 790179,
+     "name": "C. Larin",
+     "goalie": false,
+     "apps": 5,
+     "starts": 5,
+     "avg": 0.8,
+     "last": 0.0,
+     "share": 0.444,
+     "minutes": 88.2,
+     "unit": "G+A"
+    },
+    {
+     "id": 1007067,
+     "name": "F. Azaz",
+     "goalie": false,
+     "apps": 5,
+     "starts": 5,
+     "avg": 0.4,
+     "last": 0.0,
+     "share": 0.222,
+     "minutes": 90.0,
+     "unit": "G+A"
+    },
+    {
+     "id": 328701,
+     "name": "R. Manning",
+     "goalie": false,
+     "apps": 4,
+     "starts": 4,
+     "avg": 0.2,
+     "last": 0.0,
+     "share": 0.111,
+     "minutes": 90.0,
+     "unit": "G+A"
+    }
+   ]
+  },
+  "nextFixture": {
+   "home": {
+    "ts": 1799436600,
+    "tournament": "FA Cup",
+    "round": "Round 3",
+    "tier": 1,
+    "eid": 17510437
+   }
+  },
+  "signals": [],
+  "status": "no_key_absence"
+ },
+ "football|Wycombe|Leicester": {
+  "checkedAt": "2027-01-01T09:40:09.459465+00:00",
+  "source": "llm",
+  "confirmed": false,
+  "side": "away",
+  "home": [
+   {
+    "name": "Grimmer",
+    "importance": "other",
+    "status": "out",
+    "reason": "Injured"
+   },
+   {
+    "name": "Ings",
+    "importance": "key",
+    "status": "out",
+    "reason": "Injured"
+   },
+   {
+    "name": "Harvie",
+    "importance": "key",
+    "status": "out",
+    "reason": "Suspended"
+   },
+   {
+    "name": "Quitirna",
+    "importance": "key",
+    "status": "out",
+    "reason": "Injured"
+   },
+   {
+    "name": "Macey",
+    "importance": "key",
+    "status": "out",
+    "reason": "Injured"
+   }
+  ],
+  "away": [
+   {
+    "name": "McCarthy",
+    "importance": "key",
+    "status": "out",
+    "reason": "Injured"
+   },
+   {
+    "name": "De Cordova-Reid",
+    "importance": "key",
+    "status": "out",
+    "reason": "Illness"
+   },
+   {
+    "name": "Stolarczyk",
+    "importance": "key",
+    "status": "out",
+    "reason": "Injured"
+   },
+   {
+    "name": "O’Hora",
+    "importance": "key",
+    "status": "out",
+    "reason": "Injured"
+   },
+   {
+    "name": "Smallbone",
+    "importance": "key",
+    "status": "out",
+    "reason": "Injured"
+   },
+   {
+    "name": "McFarlane",
+    "importance": "key",
+    "status": "out",
+    "reason": "Injured"
+   },
+   {
+    "name": "Thomas",
+    "importance": "key",
+    "status": "out",
+    "reason": "Injured"
+   },
+   {
+    "name": "Nelson",
+    "importance": "key",
+    "status": "out",
+    "reason": "Injured"
+   },
+   {
+    "name": "Burns",
+    "importance": "key",
+    "status": "doubtful",
+    "reason": "Injured"
+   }
+  ],
+  "sources": [
+   "https://www.thestatszone.com/wycombe-vs-leicester-preview-team-news-prediction-257820",
+   "https://starting11.com/fixtures/wycombe-vs-leicester",
+   "https://www.lcfc.com/media-article/wycombe-wanderers-leicester-city-squad-fitness-update-sky-bet-league-one-1-january-2027",
+   "https://www.sportsmole.co.uk/football/wycombe-wanderers/preview/wycombe-vs-leicester-prediction-team-news-lineups_612099.html",
+   "https://www.leicestermercury.co.uk/sport/football/football-news/leicester-city-wycombe-ohora-mccarthy-11298019"
+  ],
+  "lineup": null,
+  "board": "downgrade",
+  "top_block": true,
+  "netStars": 0,
+  "netKey": 4,
+  "llmAt": "2027-01-01T09:40:09.459465+00:00",
+  "sport": "football",
+  "signals": [],
+  "status": "no_key_absence"
  }
 }
