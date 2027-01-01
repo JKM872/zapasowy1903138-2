@@ -13203,14 +13203,25 @@
   "aiSummarySig": "2027-01-01T16:01:58.539072+00:00|False"
  },
  "hockey|Coachella Valley Firebirds|San Diego Gulls": {
-  "checkedAt": "2027-01-01T19:02:04.150705+00:00",
-  "source": null,
+  "checkedAt": "2027-01-01T22:41:43.662609+00:00",
+  "source": "llm",
   "confirmed": false,
   "side": "home",
+  "home": [],
+  "away": [],
+  "sources": [
+   "https://www.eliteprospects.com/league/ahl",
+   "https://unhl.eu/players/injuries?league=AHL&view=all",
+   "https://www.sandiegogulls.com/news/detail/san-diego-gulls-coachella-valley-firebirds-recap-dec-31-2026",
+   "https://www.sandiegogulls.com/news/detail/san-diego-gulls-coachella-valley-firebirds-preview-dec-31-2026",
+   "https://palmspringspost.com/community/firebirds-five-unanswered-gulls-new-years-eve-third-straight-win/"
+  ],
+  "lineup": null,
   "board": "ok",
   "top_block": false,
-  "unknown": true,
-  "llmAt": "2027-01-01T14:51:49.018262+00:00",
+  "netStars": 0,
+  "netKey": 0,
+  "llmAt": "2027-01-01T22:41:43.662609+00:00",
   "sport": "hockey",
   "eventId": 16500264,
   "teams": {
@@ -13235,9 +13246,9 @@
    }
   },
   "signals": [],
-  "status": "unknown",
+  "status": "no_key_absence",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2027-01-01T19:02:04.150705+00:00|False"
+  "aiSummarySig": "2027-01-01T22:41:43.662609+00:00|False"
  },
  "hockey|Vienna Capitals|Fehervar AV19": {
   "checkedAt": "2027-01-01T16:01:58.539072+00:00",
@@ -14447,13 +14458,74 @@
   "aiSummarySig": "2027-01-01T21:00:48.399413+00:00|False"
  },
  "hockey|Ontario Reign|San Jose Barracuda": {
-  "checkedAt": "2027-01-01T19:02:04.150705+00:00",
-  "source": null,
+  "checkedAt": "2027-01-01T22:41:43.662609+00:00",
+  "source": "llm",
   "confirmed": false,
   "side": "away",
+  "home": [
+   {
+    "name": "Carter George",
+    "importance": "star",
+    "status": "out",
+    "reason": "reassigned to AHL"
+   },
+   {
+    "name": "Henry Brzustewicz",
+    "importance": "key",
+    "status": "out",
+    "reason": "playing for Team USA at World Junior Championship"
+   },
+   {
+    "name": "Kenta Isogai",
+    "importance": "key",
+    "status": "out",
+    "reason": "scratched"
+   },
+   {
+    "name": "Lane Pederson",
+    "importance": "key",
+    "status": "out",
+    "reason": "scratched"
+   },
+   {
+    "name": "G. Slukynsky",
+    "importance": "key",
+    "status": "out",
+    "reason": "scratched"
+   },
+   {
+    "name": "Koehn Ziemmer",
+    "importance": "key",
+    "status": "out",
+    "reason": "scratched"
+   },
+   {
+    "name": "Dvorak",
+    "importance": "key",
+    "status": "out",
+    "reason": "scratched"
+   },
+   {
+    "name": "Kirill Kirsanov",
+    "importance": "key",
+    "status": "out",
+    "reason": "recalled by Kings"
+   }
+  ],
+  "away": [],
+  "sources": [
+   "https://mayorsmanor.com/2026/12/reign-projected-lineup-vs-barracuda-notes-on-carter-george-nye-history-plus-how-to-watch/",
+   "https://insidetherink.com/ahl-game-preview-san-jose-barracuda-at-ontario-reign-with-projected-lines-12-31-2026/",
+   "https://sjbarracuda.com/news/gameday-barracuda-at-reign-34",
+   "https://www.rawchili.com/nhl/746428/",
+   "https://hockeyroyalty.com/2027/01/01/the-ontario-reigns-defensive-struggles-continued-in-their-new-years-eve-loss/"
+  ],
+  "lineup": null,
   "board": "ok",
   "top_block": false,
-  "unknown": true,
+  "netStars": -1,
+  "netKey": -8,
+  "llmAt": "2027-01-01T22:41:43.662609+00:00",
   "sport": "hockey",
   "eventId": 16500263,
   "teams": {
@@ -14478,9 +14550,9 @@
    }
   },
   "signals": [],
-  "status": "unknown",
-  "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2027-01-01T19:02:04.150705+00:00|False"
+  "status": "no_key_absence",
+  "aiSummary": "Ontario Reign are missing several key players, which weakens their lineup.",
+  "aiSummarySig": "2027-01-01T22:41:43.662609+00:00|False"
  },
  "tennis|Grabher J.|Ku Y.": {
   "checkedAt": "2027-01-01T21:51:29.027633+00:00",
@@ -14993,7 +15065,7 @@
   "aiSummarySig": "2027-01-01T21:00:48.399413+00:00|False"
  },
  "tennis|Burrage J.|Day K.": {
-  "checkedAt": "2027-01-01T21:00:48.399413+00:00",
+  "checkedAt": "2027-01-01T22:41:43.662609+00:00",
   "source": null,
   "confirmed": false,
   "side": "away",
@@ -15005,7 +15077,7 @@
   "signals": [],
   "status": "unknown",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2027-01-01T21:00:48.399413+00:00|False"
+  "aiSummarySig": "2027-01-01T22:41:43.662609+00:00|False"
  },
  "tennis|Prizmic D.|Szewczenko A.": {
   "checkedAt": "2027-01-01T21:13:37.649271+00:00",
