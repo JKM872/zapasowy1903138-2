@@ -99988,7 +99988,9 @@
       "qualifies": true,
       "channelQualifies": true,
       "emailQualifies": true,
-      "skipReasons": [],
+      "skipReasons": [
+        "kurs_ponizej_progu"
+      ],
       "forebet": {
         "prediction": "1",
         "probability": 60.0,
@@ -102568,13 +102570,13 @@
       "marketGapPp": null,
       "predictionGradeRaw": null,
       "sofascore": {
-        "found": null,
-        "votes": null,
-        "homeProb": null,
-        "awayProb": null,
-        "url": null,
-        "orientation": null,
-        "unavailable": null,
+        "found": true,
+        "votes": 420,
+        "homeProb": 77,
+        "awayProb": 6,
+        "url": "https://www.sofascore.com/football/match/17671794",
+        "orientation": "direct",
+        "unavailable": false,
         "skipReason": null
       },
       "odds": {
@@ -102591,13 +102593,20 @@
         }
       },
       "ai": {
-        "prediction": null,
-        "confidence": null,
-        "recommendation": null,
-        "reasoning": null,
-        "provider": null
+        "prediction": "Pompiers is heavily favored to defeat Kaedi at home, backed by superior league standing, strong home venue performance, and advanced statistical models projecting a 58% win probability. Kaedi's dismal away record of 1-2-7 heavily points toward a routine home victory in this Ligue 1 encounter.",
+        "confidence": 78,
+        "recommendation": "HIGH",
+        "reasoning": "The head-to-head history over the last 6 meetings shows Pompiers leading with 2 wins to Kaedi's 1, alongside 3 draws, reflecting a competitive past that tilts slightly toward the hosts. Pompiers' overall form (W-D-W-D-W) and stellar home record (D-W-W-D-D-D-W-W-D-D, season home record 5-4-2) contrast sharply with Kaedi's dreadful away form (L-L-D-L-L-L-L-W-W-L, season away record 1-2-7). Bookmakers price Pompiers at 1.51, aligning closely with the Dixon-Coles Poisson model output which values the home win at fair odds of 1.72 (58.0% probability) and anticipates a low-scoring affair (Under 2.5 goals, BTTS=No). Furthermore, the Elo ratings heavily favor Pompiers (1552.1 vs 1431.5), minimizing overall risk for a straight home victory.",
+        "provider": "gemini:gemini-3.5-flash-lite"
       },
-      "aiDecision": null,
+      "aiDecision": {
+        "source": "gemini-decision-1",
+        "approveProb": 0.066,
+        "action": "SKIP_TRAP",
+        "trapRisk": "high",
+        "editorialScore": 0.079,
+        "confidence": 0.957
+      },
       "injuries": null,
       "injuryCounts": null,
       "scoring": {
@@ -102610,7 +102619,8 @@
           "forebet": 0.58,
           "h2h": 0.285,
           "form": 0.519,
-          "odds": 0.581
+          "odds": 0.581,
+          "sofascore": 0.469
         }
       },
       "predictionGrade": "D",
@@ -103875,9 +103885,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 655,
-        "homeProb": 58,
-        "awayProb": 19,
+        "votes": 1214,
+        "homeProb": 55,
+        "awayProb": 21,
         "url": "https://www.sofascore.com/football/match/17827058",
         "orientation": "direct",
         "unavailable": false,
@@ -103897,11 +103907,11 @@
         }
       },
       "ai": {
-        "prediction": null,
-        "confidence": null,
-        "recommendation": null,
-        "reasoning": null,
-        "provider": null
+        "prediction": "A closely contested cup tie between evenly matched sides is expected to end in a stalemate, with historical parity and similar season records pointing toward a low-scoring draw.",
+        "confidence": 48,
+        "recommendation": "LOW",
+        "reasoning": "The head-to-head record is remarkably balanced over the last 10 meetings, with Al Kharitiyath and Al Waab claiming 4 wins apiece alongside 2 draws. Both sides show fluctuating recent form—Al Kharitiyath enters with a mixed L-L-L-D-D-D-W-W-D-L sequence, while Al Waab carries an equally inconsistent L-W-D-W-D-L-L-L-D-W pattern. Season records further underline their parity, as Al Kharitiyath holds a 3-6-4 home record compared to Al Waab's 5-4-4 away mark. The Elo ratings are also closely aligned at 1452.1 for the hosts and 1507.1 for the visitors, reinforcing the likelihood of a tight encounter. Bookmaker odds and the Poisson Dixon-Coles model reflect this uncertainty, with Forebet assigning just a 38% probability to the home side and the market offering attractive value on the draw (3.1).",
+        "provider": "gemini:gemini-3.5-flash-lite"
       },
       "aiDecision": null,
       "injuries": null,
@@ -106557,9 +106567,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 330,
+        "votes": 488,
         "homeProb": 16,
-        "awayProb": 61,
+        "awayProb": 58,
         "url": "https://www.sofascore.com/football/match/17474120",
         "orientation": "direct",
         "unavailable": false,
@@ -108005,9 +108015,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 45888,
-        "homeProb": 58,
-        "awayProb": 30,
+        "votes": 59461,
+        "homeProb": 57,
+        "awayProb": 31,
         "url": "https://www.sofascore.com/football/match/17530845",
         "orientation": "direct",
         "unavailable": false,
@@ -108027,11 +108037,11 @@
         }
       },
       "ai": {
-        "prediction": null,
-        "confidence": null,
-        "recommendation": null,
-        "reasoning": null,
-        "provider": null
+        "prediction": "Al Hilal is projected to secure an away victory, supported by superior historical dominance and strong underlying metrics from quantitative models.",
+        "confidence": 68,
+        "recommendation": "MEDIUM",
+        "reasoning": "The head-to-head history heavily favors Al Hilal, who have claimed 6 victories in the last 10 meetings compared to just 1 for Al Nassr, yielding a weak 10% home H2H win rate for Al Nassr. Both teams exhibit strong overall form, but Al Hilal's away profile (W-D-W-D-L-W-W-W-W-W) and higher SofaScore average rating (7.42 vs 7.12) underscore their squad quality. The PicklyPro statistical engine (Poisson-Dixon-Coles) assigns a 51.0% probability to an away win, which aligns with the bookmaker odds pricing Al Hilal as favorites at 1.741. Overall risk is moderate given Al Nassr's formidable home record, but historical trends and model projections lean decisively toward the visitors.",
+        "provider": "gemini:gemini-3.5-flash-lite"
       },
       "aiDecision": null,
       "injuries": {
@@ -110643,8 +110653,8 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 1508,
-        "homeProb": 58,
+        "votes": 2345,
+        "homeProb": 56,
         "awayProb": 22,
         "url": "https://www.sofascore.com/football/match/16435170",
         "orientation": "direct",
@@ -110665,11 +110675,11 @@
         }
       },
       "ai": {
-        "prediction": null,
-        "confidence": null,
-        "recommendation": null,
-        "reasoning": null,
-        "provider": null
+        "prediction": "Colwyn Bay will leverage their formidable home form and higher Elo rating to secure a narrow victory against Caernarfon. The data heavily points toward the hosts, backed by a strong seasonal record and model probabilities.",
+        "confidence": 64,
+        "recommendation": "MEDIUM",
+        "reasoning": "Colwyn Bay enters this fixture with an impressive home record of L-W-W-W-W-D-W-W-W-W and an overall seasonal home record of 16-3-5. Their Elo rating of 1665.2 and opponent-adjusted Perf Elo of 1645.3 surpass Caernarfon's figures of 1577.2 and 1524.9 respectively, signaling a clear performance advantage. Despite Caernarfon holding a historical head-to-head edge with 7 wins in their last 9 meetings, Colwyn Bay's current momentum and home dominance override this past trend. Bookmaker odds price Colwyn Bay at 2.46, offering decent value that aligns closely with the PicklyPro model's 42.0% home win probability (fair odds 2.38). Overall risk is moderate given the historical H2H deficit, but current metrics strongly favor the hosts.",
+        "provider": "gemini:gemini-3.5-flash-lite"
       },
       "aiDecision": null,
       "injuries": null,
@@ -112188,9 +112198,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 11540,
+        "votes": 17519,
         "homeProb": 26,
-        "awayProb": 58,
+        "awayProb": 57,
         "url": "https://www.sofascore.com/football/match/16391518",
         "orientation": "direct",
         "unavailable": false,
@@ -112210,11 +112220,11 @@
         }
       },
       "ai": {
-        "prediction": null,
-        "confidence": null,
-        "recommendation": null,
-        "reasoning": null,
-        "provider": null
+        "prediction": "Sheffield United are favored by both quantitative models and market odds to secure an away victory, supported by superior Elo ratings and squad performance metrics. Despite Burnley's historical H2H dominance, the visitors possess the tactical edge to exploit the hosts' drawing tendencies and heavy injury list.",
+        "confidence": 62,
+        "recommendation": "MEDIUM",
+        "reasoning": "Head-to-head history shows Burnley winning 7 out of the last 10 meetings (70%), but current underlying metrics point strongly toward Sheffield United. The visitors hold a significant Elo advantage (1588.1 vs 1421.2) and a higher opponent-adjusted performance rating (1540.7 vs 1503.3), reflecting a stronger overall campaign where they sit with an away record of 11-9-7 compared to Burnley's turbulent 4-11-11 home record. Bookmakers price Sheffield United as favorites at 2.46 (implied ~40.6%), closely aligning with the Forebet and Dixon-Coles model projection of 44% away win probability. Burnley's severe squad depletion—missing 9 players including 3 key figures—further compounds their home vulnerability against a more robust visiting side. Risk assessment remains moderate due to Sheffield United's inconsistent away form (W-L-D-D-L-W-W-L-L-L) and Burnley's stubborn tendency to draw at home (11 draws overall).",
+        "provider": "gemini:gemini-3.5-flash-lite"
       },
       "aiDecision": null,
       "injuries": {
@@ -115049,9 +115059,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 644,
+        "votes": 983,
         "homeProb": 45,
-        "awayProb": 32,
+        "awayProb": 31,
         "url": "https://www.sofascore.com/football/match/16397132",
         "orientation": "direct",
         "unavailable": false,
@@ -115071,11 +115081,11 @@
         }
       },
       "ai": {
-        "prediction": null,
-        "confidence": null,
-        "recommendation": null,
-        "reasoning": null,
-        "provider": null
+        "prediction": "Queens University will leverage their superior away form and higher Elo rating to secure an away victory against a struggling Loughgall side. Despite bookmaker odds favoring the hosts, the underlying metrics heavily support the visitors.",
+        "confidence": 62,
+        "recommendation": "MEDIUM",
+        "reasoning": "Head-to-head history is closely contested across the last 10 meetings, with Loughgall taking 4 wins, Queens University 3, and 3 draws, yielding a 40% home H2H win rate. However, recent and venue-specific form present a stark contrast: Queens University boasts an impressive away record of 7 wins, 1 draw, and 2 losses in their last 10 matches on the road, whereas Loughgall has struggled mightily at home with a dismal W-D-L-L-L-L-L-W-D-L run. Furthermore, the Elo ratings favor the visitors (1507.3 vs 1461.3), making the bookmaker odds of 3.5 for an away win offering significant value compared to the model's fair odds of 3.03. Overall risk is moderate given Loughgall's historical competitiveness, but the divergent venue form makes the away win the sharpest analytical play.",
+        "provider": "gemini:gemini-3.5-flash-lite"
       },
       "aiDecision": null,
       "injuries": null,
@@ -116496,9 +116506,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 35510,
-        "homeProb": 77,
-        "awayProb": 11,
+        "votes": 46868,
+        "homeProb": 76,
+        "awayProb": 12,
         "url": "https://www.sofascore.com/football/match/16363763",
         "orientation": "direct",
         "unavailable": false,
@@ -116518,13 +116528,20 @@
         }
       },
       "ai": {
-        "prediction": null,
-        "confidence": null,
-        "recommendation": null,
-        "reasoning": null,
-        "provider": null
+        "prediction": "Leeds is heavily favored to secure a victory at home against Everton, driven by dominant Elland Road form and superior underlying metrics. The statistical models and bookmaker odds both align strongly behind the home side.",
+        "confidence": 78,
+        "recommendation": "HIGH",
+        "reasoning": "Leeds boasts an exceptional home record of 7 wins, 2 draws, and 1 loss in their last 10 matches at Elland Road, significantly outperforming Everton's poor away form (1 win, 3 draws, 6 losses). Head-to-head history also favors Leeds slightly with 4 wins in the last 10 meetings compared to Everton's 3. Bookmaker odds of 1.877 roughly translate to a 53% implied probability, perfectly matching the Poisson Dixon-Coles model prediction of 53.0% for a home win. Furthermore, Leeds holds higher Elo (1617.9 vs 1544.4) and SofaScore ratings (7.11 vs 7.01) than Everton. Overall risk is moderate-low, reinforced by overwhelming fan backing (76% of 46,868 votes).",
+        "provider": "gemini:gemini-3.5-flash-lite"
       },
-      "aiDecision": null,
+      "aiDecision": {
+        "source": "gemini-decision-1",
+        "approveProb": 0.139,
+        "action": "SKIP_TRAP",
+        "trapRisk": "medium",
+        "editorialScore": 0.351,
+        "confidence": 0.852
+      },
       "injuries": {
         "home": [
           {
