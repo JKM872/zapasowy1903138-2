@@ -1,6 +1,6 @@
 {
  "day": "2027-01-01",
- "generatedAt": "2027-01-01T20:55:01Z",
+ "generatedAt": "2027-01-01T21:25:42Z",
  "thresholds": {
   "minVotes": 30,
   "minVotesBySport": {
@@ -15,29 +15,31 @@
  },
  "sports": {
   "baseball": {
-   "generatedAt": "2027-01-01T20:52:14Z",
+   "generatedAt": "2027-01-01T21:22:31Z",
    "watch": false,
    "picks": [],
    "stats": {
-    "rows": 0,
-    "withVote": 0,
-    "fanOk": 0,
+    "rows": 2,
+    "withVote": 1,
+    "fanOk": 1,
     "belowLimit": 0,
-    "noOdds": 0,
+    "noOdds": 1,
     "voteRequested": 0,
     "voteFound": 0,
     "wrongEvent": 0,
-    "fanThr": 0,
+    "fanThr": 1,
     "oddsOk": 0,
     "calls": 0,
     "budgetHit": 0,
     "details": 0,
     "picks": 0
    },
-   "evaluated": []
+   "evaluated": [
+    "baseball|2027-01-01|Adelaide|Perth"
+   ]
   },
   "basketball": {
-   "generatedAt": "2027-01-01T20:50:35Z",
+   "generatedAt": "2027-01-01T21:21:58Z",
    "watch": false,
    "picks": [
     {
@@ -340,9 +342,9 @@
      "bestPrice": {
       "price": 1.65,
       "bookmaker": "pinnacle",
-      "pinnacle": 1.541,
+      "pinnacle": 1.532,
       "books": 13,
-      "at": "2027-01-01T20:50:52Z"
+      "at": "2027-01-01T21:22:11Z"
      },
      "impliedPct": 60.6,
      "edgePct": 28.4,
@@ -401,7 +403,7 @@
      "availability": {
       "verdict": "ok",
       "note": "",
-      "checkedAt": "2027-01-01T11:06:45.720892+00:00"
+      "checkedAt": "2027-01-01T20:50:55.212585+00:00"
      },
      "result": null,
      "details": {
@@ -1658,7 +1660,7 @@
       "bookmaker": "livesport",
       "pinnacle": null,
       "books": 1,
-      "at": "2027-01-01T20:50:52Z"
+      "at": "2027-01-01T21:22:18Z"
      },
      "impliedPct": 67.6,
      "edgePct": 10.4,
@@ -1999,6 +2001,82 @@
      }
     },
     {
+     "id": "basketball|2027-01-01|Belmont Bruins K|Illinois (Chi.) K",
+     "sport": "basketball",
+     "date": "2027-01-01",
+     "league": "",
+     "kickoff": "2027-01-01T17:00:00Z",
+     "time": "19:00",
+     "home": "Belmont Bruins K",
+     "away": "Illinois (Chi.) K",
+     "match": "Belmont Bruins K vs Illinois (Chi.) K",
+     "side": "home",
+     "team": "Belmont Bruins K",
+     "fanPct": 77.0,
+     "votes": 533,
+     "band": "70-80",
+     "sofascoreUrl": null,
+     "matchUrl": null,
+     "forebetUrl": null,
+     "eventId": null,
+     "odds": {
+      "home": 1.95,
+      "draw": null,
+      "away": 1.95
+     },
+     "oddsSource": "Pinnacle",
+     "oddsMarket": "2way",
+     "bestPrice": {
+      "price": 1.95,
+      "bookmaker": "Pinnacle",
+      "pinnacle": null,
+      "books": 1,
+      "at": null
+     },
+     "impliedPct": 51.3,
+     "edgePct": 25.7,
+     "limit": {
+      "min": 1.35,
+      "source": "standard"
+     },
+     "status": "pick",
+     "form": {
+      "overall": "WLLWW",
+      "venue": "LWLLL",
+      "opponentOverall": "WWWWL",
+      "opponentVenue": "WLWWW",
+      "season": "",
+      "opponentSeason": "",
+      "venueSeason": ""
+     },
+     "h2h": {
+      "total": 4,
+      "wins": null,
+      "losses": null,
+      "lastScore": null,
+      "lastDate": null,
+      "line": "No previous meetings",
+      "last": "No previous meetings",
+      "edge": null
+     },
+     "lastMatch": {
+      "team": null,
+      "opponent": null
+     },
+     "forebet": {
+      "prob": 49.0,
+      "pick": "2",
+      "exactScore": "73-72"
+     },
+     "modelProb": 0.605,
+     "grade": "D",
+     "availability": {
+      "verdict": "unknown",
+      "note": ""
+     },
+     "result": null
+    },
+    {
      "id": "basketball|2027-01-01|Sacramento Kings|Brooklyn Nets",
      "sport": "basketball",
      "date": "2027-01-01",
@@ -2013,8 +2091,8 @@
      "fanPct": 75.0,
      "votes": 12343,
      "band": "70-80",
-     "sofascoreUrl": "https://www.sofascore.com/basketball/match/16822627",
-     "matchUrl": "https://www.sofascore.com/basketball/match/16822627",
+     "sofascoreUrl": null,
+     "matchUrl": null,
      "forebetUrl": null,
      "eventId": null,
      "odds": {
@@ -2026,10 +2104,10 @@
      "oddsMarket": "2way",
      "bestPrice": {
       "price": 1.5,
-      "bookmaker": "livesport",
+      "bookmaker": "Pinnacle",
       "pinnacle": null,
       "books": 1,
-      "at": "2027-01-01T20:50:52Z"
+      "at": null
      },
      "impliedPct": 66.7,
      "edgePct": 8.3,
@@ -2624,19 +2702,19 @@
    ],
    "stats": {
     "rows": 110,
-    "withVote": 71,
-    "fanOk": 28,
-    "belowLimit": 9,
+    "withVote": 67,
+    "fanOk": 30,
+    "belowLimit": 10,
     "noOdds": 7,
-    "voteRequested": 24,
-    "voteFound": 23,
+    "voteRequested": 18,
+    "voteFound": 17,
     "wrongEvent": 0,
-    "fanThr": 46,
-    "oddsOk": 12,
-    "calls": 24,
+    "fanThr": 44,
+    "oddsOk": 13,
+    "calls": 18,
     "budgetHit": 0,
     "details": 0,
-    "picks": 12
+    "picks": 13
    },
    "evaluated": [
     "basketball|2027-01-01|Nes Ziona|Hapoel Holon",
@@ -2658,10 +2736,7 @@
     "basketball|2027-01-01|Laketown Squadron|Wisconsin Herd",
     "basketball|2027-01-01|Winthrop|Gardner Webb",
     "basketball|2027-01-01|Westchester|Osceola Magic",
-    "basketball|2027-01-01|Murray State|Drake",
     "basketball|2027-01-01|Radford|Presbyterian",
-    "basketball|2027-01-01|Penn State W|Oregon W",
-    "basketball|2027-01-01|Utah State|Westminster UT",
     "basketball|2027-01-01|Longwood|Charleston Southern",
     "basketball|2027-01-01|Washington Wizards|San Antonio Spurs",
     "basketball|2027-01-01|UNC Wilmington W|Monmouth W",
@@ -2708,12 +2783,11 @@
     "basketball|2027-01-01|Fairfield K|Rider Broncs K",
     "basketball|2027-01-01|N. Carolina A&T K|Hampton K",
     "basketball|2027-01-01|Penn State K|Oregon K",
-    "basketball|2027-01-01|St. Peters K|Quinnipiac Bobcats K",
-    "basketball|2027-01-01|UNC Wilmington K|Monmouth K"
+    "basketball|2027-01-01|St. Peters K|Quinnipiac Bobcats K"
    ]
   },
   "football": {
-   "generatedAt": "2027-01-01T20:50:49Z",
+   "generatedAt": "2027-01-01T21:20:12Z",
    "watch": false,
    "picks": [
     {
@@ -2736,31 +2810,31 @@
      "forebetUrl": null,
      "eventId": null,
      "odds": {
-      "home": 1.63,
-      "draw": 3.7,
-      "away": 4.1
+      "home": 1.75,
+      "draw": 3.45,
+      "away": 3.75
      },
      "oddsSource": "Pinnacle",
      "oddsMarket": "3way",
      "bestPrice": {
-      "price": 1.63,
+      "price": 1.75,
       "bookmaker": "Pinnacle",
       "pinnacle": null,
       "books": 1,
       "at": null
      },
-     "impliedPct": 61.3,
-     "edgePct": 20.7,
+     "impliedPct": 57.1,
+     "edgePct": 24.9,
      "limit": {
       "min": 1.5,
       "source": "standard"
      },
      "status": "pick",
      "form": {
-      "overall": "DDWWW",
-      "venue": "WWDWW",
-      "opponentOverall": "DLLWL",
-      "opponentVenue": "LLLLL",
+      "overall": "LDDWW",
+      "venue": "LWWDW",
+      "opponentOverall": "WDLLW",
+      "opponentVenue": "WLLLL",
       "season": "",
       "opponentSeason": "",
       "venueSeason": ""
@@ -2780,12 +2854,12 @@
       "opponent": null
      },
      "forebet": {
-      "prob": 59.0,
+      "prob": 55.0,
       "pick": "1",
       "exactScore": "2-1"
      },
-     "modelProb": 0.644,
-     "grade": "B",
+     "modelProb": 0.55,
+     "grade": "C",
      "availability": {
       "verdict": "ok",
       "note": "",
@@ -5939,7 +6013,7 @@
       "opponent": null
      },
      "forebet": {
-      "prob": 57.0,
+      "prob": 56.0,
       "pick": "1",
       "exactScore": "2-1"
      },
@@ -6535,31 +6609,31 @@
      "forebetUrl": null,
      "eventId": null,
      "odds": {
-      "home": 1.8,
-      "draw": 3.55,
-      "away": 3.8
+      "home": 2.0,
+      "draw": 3.4,
+      "away": 3.25
      },
      "oddsSource": "Pinnacle",
      "oddsMarket": "3way",
      "bestPrice": {
-      "price": 1.8,
+      "price": 2.0,
       "bookmaker": "Pinnacle",
       "pinnacle": null,
       "books": 1,
       "at": null
      },
-     "impliedPct": 55.6,
-     "edgePct": 15.4,
+     "impliedPct": 50.0,
+     "edgePct": 21.0,
      "limit": {
       "min": 1.5,
       "source": "standard"
      },
      "status": "pick",
      "form": {
-      "overall": "LWWWW",
-      "venue": "LWWLL",
-      "opponentOverall": "WWLDW",
-      "opponentVenue": "WLDWD",
+      "overall": "LLWWW",
+      "venue": "LLWWL",
+      "opponentOverall": "WWWLD",
+      "opponentVenue": "WWLDW",
       "season": "",
       "opponentSeason": "",
       "venueSeason": ""
@@ -6583,8 +6657,8 @@
       "pick": null,
       "exactScore": null
      },
-     "modelProb": 0.612,
-     "grade": "B",
+     "modelProb": null,
+     "grade": "D",
      "availability": {
       "verdict": "ok",
       "note": "Key absences: Jack Marriott* (serious knee injury, out until March), Haydon Roberts (calf injury, lengthy spell on the sidelines)",
@@ -8271,14 +8345,14 @@
      "oddsSource": "Pinnacle",
      "oddsMarket": "3way",
      "bestPrice": {
-      "price": 2.05,
-      "bookmaker": "Pinnacle",
+      "price": 2.3,
+      "bookmaker": "livesport",
       "pinnacle": null,
       "books": 1,
-      "at": null
+      "at": "2027-01-01T21:20:30Z"
      },
-     "impliedPct": 48.8,
-     "edgePct": 17.2,
+     "impliedPct": 43.5,
+     "edgePct": 22.5,
      "limit": {
       "min": 1.5,
       "source": "standard"
@@ -9237,10 +9311,10 @@
      },
      "status": "pick",
      "form": {
-      "overall": "DWLWW",
-      "venue": "DWWWD",
-      "opponentOverall": "DWDWW",
-      "opponentVenue": "DWLLD",
+      "overall": "WDWLW",
+      "venue": "WDWWW",
+      "opponentOverall": "LDWDW",
+      "opponentVenue": "LDWLL",
       "season": "",
       "opponentSeason": "",
       "venueSeason": ""
@@ -9260,12 +9334,12 @@
       "opponent": null
      },
      "forebet": {
-      "prob": 55.0,
+      "prob": 54.0,
       "pick": "1",
       "exactScore": "2-1"
      },
-     "modelProb": 0.553,
-     "grade": "C",
+     "modelProb": 0.612,
+     "grade": "B",
      "availability": {
       "verdict": "unknown",
       "note": ""
@@ -9686,10 +9760,10 @@
      "oddsMarket": "3way",
      "bestPrice": {
       "price": 3.42,
-      "bookmaker": "pinnacle",
-      "pinnacle": 3.39,
+      "bookmaker": "livesport",
+      "pinnacle": null,
       "books": 1,
-      "at": "2027-01-01T20:51:12Z"
+      "at": "2027-01-01T21:20:30Z"
      },
      "impliedPct": 29.2,
      "edgePct": 33.8,
@@ -10671,14 +10745,14 @@
    ],
    "stats": {
     "rows": 106,
-    "withVote": 80,
-    "fanOk": 47,
+    "withVote": 81,
+    "fanOk": 48,
     "belowLimit": 4,
-    "noOdds": 1,
+    "noOdds": 2,
     "voteRequested": 2,
     "voteFound": 2,
     "wrongEvent": 0,
-    "fanThr": 47,
+    "fanThr": 48,
     "oddsOk": 42,
     "calls": 2,
     "budgetHit": 0,
@@ -10765,11 +10839,12 @@
     "football|2027-01-01|MS Tira|M. Kiryat Ata-Bialik",
     "football|2027-01-01|Kashima|G-Osaka",
     "football|2027-01-01|Mynavi Sendai K|Albirex Niigata K",
+    "football|2027-01-01|Al-Nasr|Darnes",
     "football|2027-01-01|Sagaing Utd|Yangon Utd"
    ]
   },
   "handball": {
-   "generatedAt": "2027-01-01T20:50:37Z",
+   "generatedAt": "2027-01-01T21:21:19Z",
    "watch": false,
    "picks": [],
    "stats": {
@@ -10791,7 +10866,7 @@
    "evaluated": []
   },
   "hockey": {
-   "generatedAt": "2027-01-01T20:50:39Z",
+   "generatedAt": "2027-01-01T21:21:40Z",
    "watch": false,
    "picks": [
     {
@@ -11212,7 +11287,7 @@
       "bookmaker": "livesport",
       "pinnacle": null,
       "books": 1,
-      "at": "2027-01-01T20:51:05Z"
+      "at": "2027-01-01T21:22:03Z"
      },
      "impliedPct": 59.2,
      "edgePct": 25.8,
@@ -11675,7 +11750,7 @@
       "bookmaker": "livesport",
       "pinnacle": null,
       "books": 1,
-      "at": "2027-01-01T20:51:05Z"
+      "at": "2027-01-01T21:22:03Z"
      },
      "impliedPct": 62.9,
      "edgePct": 21.1,
@@ -11945,7 +12020,7 @@
       "bookmaker": "livesport",
       "pinnacle": null,
       "books": 1,
-      "at": "2027-01-01T20:51:05Z"
+      "at": "2027-01-01T21:22:03Z"
      },
      "impliedPct": 57.3,
      "edgePct": 19.7,
@@ -12118,13 +12193,13 @@
      "oddsMarket": "2way",
      "bestPrice": {
       "price": 1.73,
-      "bookmaker": "pinnacle",
-      "pinnacle": 1.725,
-      "books": 14,
-      "at": "2027-01-01T20:51:03Z"
+      "bookmaker": "Pinnacle",
+      "pinnacle": null,
+      "books": 1,
+      "at": null
      },
-     "impliedPct": 57.8,
-     "edgePct": 18.2,
+     "impliedPct": 58.0,
+     "edgePct": 18.0,
      "limit": {
       "min": 1.5,
       "source": "standard"
@@ -12178,8 +12253,9 @@
      "modelProb": 0.43,
      "grade": "D",
      "availability": {
-      "verdict": "unknown",
-      "note": ""
+      "verdict": "warn",
+      "note": "Key absences: Brett Pesce* (throat injury), Anton Silaev (concussion)",
+      "checkedAt": "2027-01-01T20:50:55.212585+00:00"
      },
      "result": null,
      "details": {
@@ -12490,7 +12566,7 @@
       "bookmaker": "livesport",
       "pinnacle": null,
       "books": 1,
-      "at": "2027-01-01T20:51:05Z"
+      "at": "2027-01-01T21:22:03Z"
      },
      "impliedPct": 49.8,
      "edgePct": 23.2,
@@ -12640,17 +12716,17 @@
     "rows": 74,
     "withVote": 61,
     "fanOk": 16,
-    "belowLimit": 3,
-    "noOdds": 3,
-    "voteRequested": 45,
-    "voteFound": 36,
+    "belowLimit": 5,
+    "noOdds": 2,
+    "voteRequested": 42,
+    "voteFound": 33,
     "wrongEvent": 0,
     "fanThr": 47,
-    "oddsOk": 10,
-    "calls": 45,
+    "oddsOk": 9,
+    "calls": 42,
     "budgetHit": 0,
-    "details": 1,
-    "picks": 10
+    "details": 0,
+    "picks": 9
    },
    "evaluated": [
     "hockey|2027-01-01|Vienna Capitals|Fehervar AV19",
@@ -12677,6 +12753,7 @@
     "hockey|2027-01-01|Utah Mammoth|Colorado Avalanche",
     "hockey|2027-01-01|Calgary Flames|Winnipeg Jets",
     "hockey|2027-01-01|Dallas Stars|New York Rangers",
+    "hockey|2027-01-01|Vienna|Fehervar AV19",
     "hockey|2027-01-01|Erie Otters|Brantford Bulldogs",
     "hockey|2027-01-01|Niagara IceDogs|Guelph Storm",
     "hockey|2027-01-01|Barrie Colts|Owen Sound Attack",
@@ -12684,7 +12761,6 @@
     "hockey|2027-01-01|Wenatchee Wild|Everett Silvertips",
     "hockey|2027-01-01|Tri-City Americans|Spokane Chiefs",
     "hockey|2027-01-01|Czechy U20|Kanada U20",
-    "hockey|2027-01-01|Rockford IceHogs|Chicago Wolves",
     "hockey|2027-01-01|Grand Rapids Griffins|Milwaukee Admirals",
     "hockey|2027-01-01|Tucson Roadrunners|Colorado Eagles",
     "hockey|2027-01-01|Iowa Wild|Texas Stars",
@@ -12717,7 +12793,7 @@
    ]
   },
   "rugby": {
-   "generatedAt": "2027-01-01T20:52:07Z",
+   "generatedAt": "2027-01-01T21:22:37Z",
    "watch": true,
    "picks": [],
    "stats": {
@@ -12741,7 +12817,7 @@
    ]
   },
   "table_tennis": {
-   "generatedAt": "2027-01-01T20:52:27Z",
+   "generatedAt": "2027-01-01T21:23:05Z",
    "watch": false,
    "picks": [
     {
@@ -13129,7 +13205,7 @@
      "side": "home",
      "team": "Cizek M.",
      "fanPct": 97.0,
-     "votes": 37,
+     "votes": 39,
      "band": "90+",
      "sofascoreUrl": "https://www.sofascore.com/table-tennis/match/17873488",
      "matchUrl": "https://www.sofascore.com/table-tennis/match/17873488",
@@ -14988,8 +15064,8 @@
      "match": "Pysmennyi Y. vs Masko Y.",
      "side": "away",
      "team": "Masko Y.",
-     "fanPct": 92.0,
-     "votes": 36,
+     "fanPct": 91.0,
+     "votes": 43,
      "band": "90+",
      "sofascoreUrl": "https://www.sofascore.com/table-tennis/match/17873443",
      "matchUrl": "https://www.sofascore.com/table-tennis/match/17873443",
@@ -15010,7 +15086,7 @@
       "at": null
      },
      "impliedPct": 71.4,
-     "edgePct": 20.6,
+     "edgePct": 19.6,
      "limit": {
       "min": 1.35,
       "source": "standard"
@@ -15535,378 +15611,6 @@
      }
     },
     {
-     "id": "table_tennis|2027-01-01|Hura O.|Kotik A.",
-     "sport": "table_tennis",
-     "date": "2027-01-01",
-     "league": "Ukraine — Setka Cup",
-     "kickoff": null,
-     "time": "01.01.2027 23:30",
-     "home": "Hura O.",
-     "away": "Kotik A.",
-     "match": "Hura O. vs Kotik A.",
-     "side": "away",
-     "team": "Kotik A.",
-     "fanPct": 91.0,
-     "votes": 34,
-     "band": "90+",
-     "sofascoreUrl": "https://www.sofascore.com/table-tennis/match/17873414",
-     "matchUrl": "https://www.sofascore.com/table-tennis/match/17873414",
-     "forebetUrl": null,
-     "eventId": null,
-     "odds": {
-      "home": 2.25,
-      "draw": null,
-      "away": 1.57
-     },
-     "oddsSource": "SofaScore",
-     "oddsMarket": "2way",
-     "bestPrice": {
-      "price": 1.57,
-      "bookmaker": "SofaScore",
-      "pinnacle": null,
-      "books": 1,
-      "at": null
-     },
-     "impliedPct": 63.7,
-     "edgePct": 27.3,
-     "limit": {
-      "min": 1.35,
-      "source": "standard"
-     },
-     "status": "pick",
-     "form": {
-      "overall": "WWWLW",
-      "venue": "",
-      "opponentOverall": "WLLWW",
-      "opponentVenue": "",
-      "season": "",
-      "opponentSeason": "",
-      "venueSeason": ""
-     },
-     "h2h": {
-      "total": 10,
-      "wins": 7,
-      "losses": 3,
-      "lastScore": "",
-      "lastDate": "",
-      "line": "H2H: Kotik A. 7-0-3",
-      "last": "No previous meetings",
-      "edge": null
-     },
-     "lastMatch": {
-      "team": null,
-      "opponent": null
-     },
-     "forebet": {
-      "prob": null,
-      "pick": null,
-      "exactScore": null
-     },
-     "modelProb": null,
-     "grade": "F",
-     "availability": {
-      "verdict": "unknown",
-      "note": ""
-     },
-     "result": null,
-     "details": {
-      "tournament": "Setka Cup",
-      "category": "Ukraine",
-      "round": "",
-      "surface": "",
-      "team": [
-       {
-        "date": "2026-12-30",
-        "opponent": "Neborak D.",
-        "venue": "A",
-        "result": "W",
-        "score": "3-2 (6-11 11-8 5-11 11-9 16-14)",
-        "tournament": "Setka Cup",
-        "round": "",
-        "durationMin": null
-       },
-       {
-        "date": "2026-12-30",
-        "opponent": "Plishylo V.",
-        "venue": "H",
-        "result": "W",
-        "score": "3-0 (11-4 11-6 11-4)",
-        "tournament": "Setka Cup",
-        "round": "",
-        "durationMin": null
-       },
-       {
-        "date": "2026-12-30",
-        "opponent": "Hura O.",
-        "venue": "H",
-        "result": "W",
-        "score": "3-1 (11-6 13-11 3-11 11-4)",
-        "tournament": "Setka Cup",
-        "round": "",
-        "durationMin": null
-       },
-       {
-        "date": "2026-12-30",
-        "opponent": "Ruslan Haiseniuk",
-        "venue": "H",
-        "result": "L",
-        "score": "2-3 (7-11 8-11 11-7 11-6 12-14)",
-        "tournament": "Setka Cup",
-        "round": "",
-        "durationMin": null
-       },
-       {
-        "date": "2026-12-30",
-        "opponent": "Neborak D.",
-        "venue": "H",
-        "result": "W",
-        "score": "3-1 (11-9 5-11 11-6 14-12)",
-        "tournament": "Setka Cup",
-        "round": "",
-        "durationMin": null
-       }
-      ],
-      "opponent": [
-       {
-        "date": "2026-12-30",
-        "opponent": "Ruslan Haiseniuk",
-        "venue": "A",
-        "result": "W",
-        "score": "3-2 (11-9 7-11 4-11 11-2 11-2)",
-        "tournament": "Setka Cup",
-        "round": "",
-        "durationMin": null
-       },
-       {
-        "date": "2026-12-30",
-        "opponent": "Kotik A.",
-        "venue": "A",
-        "result": "L",
-        "score": "1-3 (6-11 11-13 11-3 4-11)",
-        "tournament": "Setka Cup",
-        "round": "",
-        "durationMin": null
-       },
-       {
-        "date": "2026-12-30",
-        "opponent": "Neborak D.",
-        "venue": "H",
-        "result": "L",
-        "score": "0-3 (9-11 8-11 8-11)",
-        "tournament": "Setka Cup",
-        "round": "",
-        "durationMin": null
-       },
-       {
-        "date": "2026-12-30",
-        "opponent": "Plishylo V.",
-        "venue": "A",
-        "result": "W",
-        "score": "3-0 (11-9 11-9 15-13)",
-        "tournament": "Setka Cup",
-        "round": "",
-        "durationMin": null
-       },
-       {
-        "date": "2026-12-30",
-        "opponent": "Ruslan Haiseniuk",
-        "venue": "H",
-        "result": "W",
-        "score": "3-2 (10-12 11-8 6-11 11-3 12-10)",
-        "tournament": "Setka Cup",
-        "round": "",
-        "durationMin": null
-       }
-      ]
-     }
-    },
-    {
-     "id": "table_tennis|2027-01-01|Reznichenko R.|Roman Cherevko",
-     "sport": "table_tennis",
-     "date": "2027-01-01",
-     "league": "Ukraine — Setka Cup",
-     "kickoff": null,
-     "time": "01.01.2027 21:55",
-     "home": "Reznichenko R.",
-     "away": "Roman Cherevko",
-     "match": "Reznichenko R. vs Roman Cherevko",
-     "side": "away",
-     "team": "Roman Cherevko",
-     "fanPct": 90.0,
-     "votes": 49,
-     "band": "90+",
-     "sofascoreUrl": "https://www.sofascore.com/table-tennis/match/17873447",
-     "matchUrl": "https://www.sofascore.com/table-tennis/match/17873447",
-     "forebetUrl": null,
-     "eventId": null,
-     "odds": {
-      "home": 2.75,
-      "draw": null,
-      "away": 1.4
-     },
-     "oddsSource": "SofaScore",
-     "oddsMarket": "2way",
-     "bestPrice": {
-      "price": 1.4,
-      "bookmaker": "SofaScore",
-      "pinnacle": null,
-      "books": 1,
-      "at": null
-     },
-     "impliedPct": 71.4,
-     "edgePct": 18.6,
-     "limit": {
-      "min": 1.35,
-      "source": "standard"
-     },
-     "status": "pick",
-     "form": {
-      "overall": "LLWWL",
-      "venue": "",
-      "opponentOverall": "LLWLL",
-      "opponentVenue": "",
-      "season": "",
-      "opponentSeason": "",
-      "venueSeason": ""
-     },
-     "h2h": {
-      "total": 10,
-      "wins": 8,
-      "losses": 2,
-      "lastScore": "",
-      "lastDate": "",
-      "line": "H2H: Roman Cherevko 8-0-2",
-      "last": "No previous meetings",
-      "edge": null
-     },
-     "lastMatch": {
-      "team": null,
-      "opponent": null
-     },
-     "forebet": {
-      "prob": null,
-      "pick": null,
-      "exactScore": null
-     },
-     "modelProb": null,
-     "grade": "D",
-     "availability": {
-      "verdict": "unknown",
-      "note": ""
-     },
-     "result": null,
-     "details": {
-      "tournament": "Setka Cup",
-      "category": "Ukraine",
-      "round": "",
-      "surface": "",
-      "team": [
-       {
-        "date": "2027-01-01",
-        "opponent": "Melnyk V.",
-        "venue": "A",
-        "result": "W",
-        "score": "3-1 (12-10 6-11 12-10 13-11)",
-        "tournament": "Setka Cup",
-        "round": "",
-        "durationMin": null
-       },
-       {
-        "date": "2027-01-01",
-        "opponent": "Pysmennyi Y.",
-        "venue": "A",
-        "result": "W",
-        "score": "3-2 (8-11 11-7 11-4 8-11 12-10)",
-        "tournament": "Setka Cup",
-        "round": "",
-        "durationMin": null
-       },
-       {
-        "date": "2027-01-01",
-        "opponent": "Tuzhylin O.",
-        "venue": "A",
-        "result": "L",
-        "score": "0-3 (7-11 10-12 7-11)",
-        "tournament": "Setka Cup",
-        "round": "",
-        "durationMin": null
-       },
-       {
-        "date": "2026-12-27",
-        "opponent": "Tuzhylin O.",
-        "venue": "A",
-        "result": "L",
-        "score": "0-3 (9-11 9-11 7-11)",
-        "tournament": "Setka Cup",
-        "round": "",
-        "durationMin": null
-       },
-       {
-        "date": "2026-12-27",
-        "opponent": "Reznichenko R.",
-        "venue": "H",
-        "result": "W",
-        "score": "3-0 (11-9 11-5 11-7)",
-        "tournament": "Setka Cup",
-        "round": "",
-        "durationMin": null
-       }
-      ],
-      "opponent": [
-       {
-        "date": "2027-01-01",
-        "opponent": "Tuzhylin O.",
-        "venue": "A",
-        "result": "L",
-        "score": "1-3 (8-11 11-9 5-11 4-11)",
-        "tournament": "Setka Cup",
-        "round": "",
-        "durationMin": null
-       },
-       {
-        "date": "2027-01-01",
-        "opponent": "Masko Y.",
-        "venue": "H",
-        "result": "W",
-        "score": "3-2 (14-12 9-11 12-10 6-11 11-6)",
-        "tournament": "Setka Cup",
-        "round": "",
-        "durationMin": null
-       },
-       {
-        "date": "2027-01-01",
-        "opponent": "Melnyk V.",
-        "venue": "A",
-        "result": "L",
-        "score": "2-3 (11-4 12-10 4-11 10-12 12-14)",
-        "tournament": "Setka Cup",
-        "round": "",
-        "durationMin": null
-       },
-       {
-        "date": "2027-01-01",
-        "opponent": "Pysmennyi Y.",
-        "venue": "H",
-        "result": "W",
-        "score": "3-2 (14-12 5-11 11-8 7-11 11-5)",
-        "tournament": "Setka Cup",
-        "round": "",
-        "durationMin": null
-       },
-       {
-        "date": "2026-12-27",
-        "opponent": "Pysmennyi Y.",
-        "venue": "A",
-        "result": "L",
-        "score": "1-3 (7-11 5-11 11-7 6-11)",
-        "tournament": "Setka Cup",
-        "round": "",
-        "durationMin": null
-       }
-      ]
-     }
-    },
-    {
      "id": "table_tennis|2027-01-01|Nazarov A.|Deynega M.",
      "sport": "table_tennis",
      "date": "2027-01-01",
@@ -16093,6 +15797,192 @@
      }
     },
     {
+     "id": "table_tennis|2027-01-01|Reznichenko R.|Roman Cherevko",
+     "sport": "table_tennis",
+     "date": "2027-01-01",
+     "league": "Ukraine — Setka Cup",
+     "kickoff": null,
+     "time": "01.01.2027 21:55",
+     "home": "Reznichenko R.",
+     "away": "Roman Cherevko",
+     "match": "Reznichenko R. vs Roman Cherevko",
+     "side": "away",
+     "team": "Roman Cherevko",
+     "fanPct": 89.0,
+     "votes": 53,
+     "band": "80-90",
+     "sofascoreUrl": "https://www.sofascore.com/table-tennis/match/17873447",
+     "matchUrl": "https://www.sofascore.com/table-tennis/match/17873447",
+     "forebetUrl": null,
+     "eventId": null,
+     "odds": {
+      "home": 2.75,
+      "draw": null,
+      "away": 1.4
+     },
+     "oddsSource": "SofaScore",
+     "oddsMarket": "2way",
+     "bestPrice": {
+      "price": 1.4,
+      "bookmaker": "SofaScore",
+      "pinnacle": null,
+      "books": 1,
+      "at": null
+     },
+     "impliedPct": 71.4,
+     "edgePct": 17.6,
+     "limit": {
+      "min": 1.35,
+      "source": "standard"
+     },
+     "status": "pick",
+     "form": {
+      "overall": "LLWWL",
+      "venue": "",
+      "opponentOverall": "LLWLL",
+      "opponentVenue": "",
+      "season": "",
+      "opponentSeason": "",
+      "venueSeason": ""
+     },
+     "h2h": {
+      "total": 10,
+      "wins": 8,
+      "losses": 2,
+      "lastScore": "",
+      "lastDate": "",
+      "line": "H2H: Roman Cherevko 8-0-2",
+      "last": "No previous meetings",
+      "edge": null
+     },
+     "lastMatch": {
+      "team": null,
+      "opponent": null
+     },
+     "forebet": {
+      "prob": null,
+      "pick": null,
+      "exactScore": null
+     },
+     "modelProb": null,
+     "grade": "D",
+     "availability": {
+      "verdict": "unknown",
+      "note": ""
+     },
+     "result": null,
+     "details": {
+      "tournament": "Setka Cup",
+      "category": "Ukraine",
+      "round": "",
+      "surface": "",
+      "team": [
+       {
+        "date": "2027-01-01",
+        "opponent": "Melnyk V.",
+        "venue": "A",
+        "result": "W",
+        "score": "3-1 (12-10 6-11 12-10 13-11)",
+        "tournament": "Setka Cup",
+        "round": "",
+        "durationMin": null
+       },
+       {
+        "date": "2027-01-01",
+        "opponent": "Pysmennyi Y.",
+        "venue": "A",
+        "result": "W",
+        "score": "3-2 (8-11 11-7 11-4 8-11 12-10)",
+        "tournament": "Setka Cup",
+        "round": "",
+        "durationMin": null
+       },
+       {
+        "date": "2027-01-01",
+        "opponent": "Tuzhylin O.",
+        "venue": "A",
+        "result": "L",
+        "score": "0-3 (7-11 10-12 7-11)",
+        "tournament": "Setka Cup",
+        "round": "",
+        "durationMin": null
+       },
+       {
+        "date": "2026-12-27",
+        "opponent": "Tuzhylin O.",
+        "venue": "A",
+        "result": "L",
+        "score": "0-3 (9-11 9-11 7-11)",
+        "tournament": "Setka Cup",
+        "round": "",
+        "durationMin": null
+       },
+       {
+        "date": "2026-12-27",
+        "opponent": "Reznichenko R.",
+        "venue": "H",
+        "result": "W",
+        "score": "3-0 (11-9 11-5 11-7)",
+        "tournament": "Setka Cup",
+        "round": "",
+        "durationMin": null
+       }
+      ],
+      "opponent": [
+       {
+        "date": "2027-01-01",
+        "opponent": "Tuzhylin O.",
+        "venue": "A",
+        "result": "L",
+        "score": "1-3 (8-11 11-9 5-11 4-11)",
+        "tournament": "Setka Cup",
+        "round": "",
+        "durationMin": null
+       },
+       {
+        "date": "2027-01-01",
+        "opponent": "Masko Y.",
+        "venue": "H",
+        "result": "W",
+        "score": "3-2 (14-12 9-11 12-10 6-11 11-6)",
+        "tournament": "Setka Cup",
+        "round": "",
+        "durationMin": null
+       },
+       {
+        "date": "2027-01-01",
+        "opponent": "Melnyk V.",
+        "venue": "A",
+        "result": "L",
+        "score": "2-3 (11-4 12-10 4-11 10-12 12-14)",
+        "tournament": "Setka Cup",
+        "round": "",
+        "durationMin": null
+       },
+       {
+        "date": "2027-01-01",
+        "opponent": "Pysmennyi Y.",
+        "venue": "H",
+        "result": "W",
+        "score": "3-2 (14-12 5-11 11-8 7-11 11-5)",
+        "tournament": "Setka Cup",
+        "round": "",
+        "durationMin": null
+       },
+       {
+        "date": "2026-12-27",
+        "opponent": "Pysmennyi Y.",
+        "venue": "A",
+        "result": "L",
+        "score": "1-3 (7-11 5-11 11-7 6-11)",
+        "tournament": "Setka Cup",
+        "round": "",
+        "durationMin": null
+       }
+      ]
+     }
+    },
+    {
      "id": "table_tennis|2027-01-01|Simchuk V.|Honcharenko S.",
      "sport": "table_tennis",
      "date": "2027-01-01",
@@ -16271,6 +16161,192 @@
         "venue": "A",
         "result": "L",
         "score": "0-3 (10-12 9-11 2-11)",
+        "tournament": "Setka Cup",
+        "round": "",
+        "durationMin": null
+       }
+      ]
+     }
+    },
+    {
+     "id": "table_tennis|2027-01-01|Hura O.|Kotik A.",
+     "sport": "table_tennis",
+     "date": "2027-01-01",
+     "league": "Ukraine — Setka Cup",
+     "kickoff": null,
+     "time": "01.01.2027 23:30",
+     "home": "Hura O.",
+     "away": "Kotik A.",
+     "match": "Hura O. vs Kotik A.",
+     "side": "away",
+     "team": "Kotik A.",
+     "fanPct": 89.0,
+     "votes": 38,
+     "band": "80-90",
+     "sofascoreUrl": "https://www.sofascore.com/table-tennis/match/17873414",
+     "matchUrl": "https://www.sofascore.com/table-tennis/match/17873414",
+     "forebetUrl": null,
+     "eventId": null,
+     "odds": {
+      "home": 2.25,
+      "draw": null,
+      "away": 1.57
+     },
+     "oddsSource": "SofaScore",
+     "oddsMarket": "2way",
+     "bestPrice": {
+      "price": 1.57,
+      "bookmaker": "SofaScore",
+      "pinnacle": null,
+      "books": 1,
+      "at": null
+     },
+     "impliedPct": 63.7,
+     "edgePct": 25.3,
+     "limit": {
+      "min": 1.35,
+      "source": "standard"
+     },
+     "status": "pick",
+     "form": {
+      "overall": "WWWLW",
+      "venue": "",
+      "opponentOverall": "WLLWW",
+      "opponentVenue": "",
+      "season": "",
+      "opponentSeason": "",
+      "venueSeason": ""
+     },
+     "h2h": {
+      "total": 10,
+      "wins": 7,
+      "losses": 3,
+      "lastScore": "",
+      "lastDate": "",
+      "line": "H2H: Kotik A. 7-0-3",
+      "last": "No previous meetings",
+      "edge": null
+     },
+     "lastMatch": {
+      "team": null,
+      "opponent": null
+     },
+     "forebet": {
+      "prob": null,
+      "pick": null,
+      "exactScore": null
+     },
+     "modelProb": null,
+     "grade": "F",
+     "availability": {
+      "verdict": "unknown",
+      "note": ""
+     },
+     "result": null,
+     "details": {
+      "tournament": "Setka Cup",
+      "category": "Ukraine",
+      "round": "",
+      "surface": "",
+      "team": [
+       {
+        "date": "2026-12-30",
+        "opponent": "Neborak D.",
+        "venue": "A",
+        "result": "W",
+        "score": "3-2 (6-11 11-8 5-11 11-9 16-14)",
+        "tournament": "Setka Cup",
+        "round": "",
+        "durationMin": null
+       },
+       {
+        "date": "2026-12-30",
+        "opponent": "Plishylo V.",
+        "venue": "H",
+        "result": "W",
+        "score": "3-0 (11-4 11-6 11-4)",
+        "tournament": "Setka Cup",
+        "round": "",
+        "durationMin": null
+       },
+       {
+        "date": "2026-12-30",
+        "opponent": "Hura O.",
+        "venue": "H",
+        "result": "W",
+        "score": "3-1 (11-6 13-11 3-11 11-4)",
+        "tournament": "Setka Cup",
+        "round": "",
+        "durationMin": null
+       },
+       {
+        "date": "2026-12-30",
+        "opponent": "Ruslan Haiseniuk",
+        "venue": "H",
+        "result": "L",
+        "score": "2-3 (7-11 8-11 11-7 11-6 12-14)",
+        "tournament": "Setka Cup",
+        "round": "",
+        "durationMin": null
+       },
+       {
+        "date": "2026-12-30",
+        "opponent": "Neborak D.",
+        "venue": "H",
+        "result": "W",
+        "score": "3-1 (11-9 5-11 11-6 14-12)",
+        "tournament": "Setka Cup",
+        "round": "",
+        "durationMin": null
+       }
+      ],
+      "opponent": [
+       {
+        "date": "2026-12-30",
+        "opponent": "Ruslan Haiseniuk",
+        "venue": "A",
+        "result": "W",
+        "score": "3-2 (11-9 7-11 4-11 11-2 11-2)",
+        "tournament": "Setka Cup",
+        "round": "",
+        "durationMin": null
+       },
+       {
+        "date": "2026-12-30",
+        "opponent": "Kotik A.",
+        "venue": "A",
+        "result": "L",
+        "score": "1-3 (6-11 11-13 11-3 4-11)",
+        "tournament": "Setka Cup",
+        "round": "",
+        "durationMin": null
+       },
+       {
+        "date": "2026-12-30",
+        "opponent": "Neborak D.",
+        "venue": "H",
+        "result": "L",
+        "score": "0-3 (9-11 8-11 8-11)",
+        "tournament": "Setka Cup",
+        "round": "",
+        "durationMin": null
+       },
+       {
+        "date": "2026-12-30",
+        "opponent": "Plishylo V.",
+        "venue": "A",
+        "result": "W",
+        "score": "3-0 (11-9 11-9 15-13)",
+        "tournament": "Setka Cup",
+        "round": "",
+        "durationMin": null
+       },
+       {
+        "date": "2026-12-30",
+        "opponent": "Ruslan Haiseniuk",
+        "venue": "H",
+        "result": "W",
+        "score": "3-2 (10-12 11-8 6-11 11-3 12-10)",
         "tournament": "Setka Cup",
         "round": "",
         "durationMin": null
@@ -19255,192 +19331,6 @@
      }
     },
     {
-     "id": "table_tennis|2027-01-01|Plishylo V.|Ruslan Haiseniuk",
-     "sport": "table_tennis",
-     "date": "2027-01-01",
-     "league": "Ukraine — Setka Cup",
-     "kickoff": null,
-     "time": "01.01.2027 23:00",
-     "home": "Plishylo V.",
-     "away": "Ruslan Haiseniuk",
-     "match": "Plishylo V. vs Ruslan Haiseniuk",
-     "side": "home",
-     "team": "Plishylo V.",
-     "fanPct": 83.0,
-     "votes": 30,
-     "band": "80-90",
-     "sofascoreUrl": "https://www.sofascore.com/table-tennis/match/17873415",
-     "matchUrl": "https://www.sofascore.com/table-tennis/match/17873415",
-     "forebetUrl": null,
-     "eventId": null,
-     "odds": {
-      "home": 2.62,
-      "draw": null,
-      "away": 1.44
-     },
-     "oddsSource": "SofaScore",
-     "oddsMarket": "2way",
-     "bestPrice": {
-      "price": 2.62,
-      "bookmaker": "SofaScore",
-      "pinnacle": null,
-      "books": 1,
-      "at": null
-     },
-     "impliedPct": 38.2,
-     "edgePct": 44.8,
-     "limit": {
-      "min": 1.35,
-      "source": "standard"
-     },
-     "status": "pick",
-     "form": {
-      "overall": "LWLLW",
-      "venue": "",
-      "opponentOverall": "LWLWL",
-      "opponentVenue": "",
-      "season": "",
-      "opponentSeason": "",
-      "venueSeason": ""
-     },
-     "h2h": {
-      "total": 10,
-      "wins": 6,
-      "losses": 4,
-      "lastScore": "",
-      "lastDate": "",
-      "line": "H2H: Plishylo V. 6-0-4",
-      "last": "No previous meetings",
-      "edge": null
-     },
-     "lastMatch": {
-      "team": null,
-      "opponent": null
-     },
-     "forebet": {
-      "prob": null,
-      "pick": null,
-      "exactScore": null
-     },
-     "modelProb": null,
-     "grade": "B",
-     "availability": {
-      "verdict": "unknown",
-      "note": ""
-     },
-     "result": null,
-     "details": {
-      "tournament": "Setka Cup",
-      "category": "Ukraine",
-      "round": "",
-      "surface": "",
-      "team": [
-       {
-        "date": "2026-12-30",
-        "opponent": "Kotik A.",
-        "venue": "A",
-        "result": "L",
-        "score": "0-3 (4-11 6-11 4-11)",
-        "tournament": "Setka Cup",
-        "round": "",
-        "durationMin": null
-       },
-       {
-        "date": "2026-12-30",
-        "opponent": "Ruslan Haiseniuk",
-        "venue": "H",
-        "result": "W",
-        "score": "3-1 (10-12 12-10 11-3 11-3)",
-        "tournament": "Setka Cup",
-        "round": "",
-        "durationMin": null
-       },
-       {
-        "date": "2026-12-30",
-        "opponent": "Hura O.",
-        "venue": "H",
-        "result": "L",
-        "score": "0-3 (9-11 9-11 13-15)",
-        "tournament": "Setka Cup",
-        "round": "",
-        "durationMin": null
-       },
-       {
-        "date": "2026-12-30",
-        "opponent": "Neborak D.",
-        "venue": "H",
-        "result": "L",
-        "score": "0-3 (9-11 4-11 7-11)",
-        "tournament": "Setka Cup",
-        "round": "",
-        "durationMin": null
-       },
-       {
-        "date": "2026-12-29",
-        "opponent": "Kovalchuk N.",
-        "venue": "H",
-        "result": "W",
-        "score": "3-2 (8-11 6-11 11-7 11-4 11-9)",
-        "tournament": "Setka Cup",
-        "round": "",
-        "durationMin": null
-       }
-      ],
-      "opponent": [
-       {
-        "date": "2026-12-30",
-        "opponent": "Hura O.",
-        "venue": "H",
-        "result": "L",
-        "score": "2-3 (9-11 11-7 11-4 2-11 2-11)",
-        "tournament": "Setka Cup",
-        "round": "",
-        "durationMin": null
-       },
-       {
-        "date": "2026-12-30",
-        "opponent": "Neborak D.",
-        "venue": "H",
-        "result": "W",
-        "score": "3-2 (11-7 11-13 11-1 2-11 11-9)",
-        "tournament": "Setka Cup",
-        "round": "",
-        "durationMin": null
-       },
-       {
-        "date": "2026-12-30",
-        "opponent": "Plishylo V.",
-        "venue": "A",
-        "result": "L",
-        "score": "1-3 (12-10 10-12 3-11 3-11)",
-        "tournament": "Setka Cup",
-        "round": "",
-        "durationMin": null
-       },
-       {
-        "date": "2026-12-30",
-        "opponent": "Kotik A.",
-        "venue": "A",
-        "result": "W",
-        "score": "3-2 (11-7 11-8 7-11 6-11 14-12)",
-        "tournament": "Setka Cup",
-        "round": "",
-        "durationMin": null
-       },
-       {
-        "date": "2026-12-30",
-        "opponent": "Hura O.",
-        "venue": "A",
-        "result": "L",
-        "score": "2-3 (12-10 8-11 11-6 3-11 10-12)",
-        "tournament": "Setka Cup",
-        "round": "",
-        "durationMin": null
-       }
-      ]
-     }
-    },
-    {
      "id": "table_tennis|2027-01-01|Sveshnykov R.|Zvolinskyi Y.",
      "sport": "table_tennis",
      "date": "2027-01-01",
@@ -19619,6 +19509,192 @@
         "venue": "H",
         "result": "W",
         "score": "3-2 (7-11 11-13 11-6 12-10 11-4)",
+        "tournament": "Setka Cup",
+        "round": "",
+        "durationMin": null
+       }
+      ]
+     }
+    },
+    {
+     "id": "table_tennis|2027-01-01|Plishylo V.|Ruslan Haiseniuk",
+     "sport": "table_tennis",
+     "date": "2027-01-01",
+     "league": "Ukraine — Setka Cup",
+     "kickoff": null,
+     "time": "01.01.2027 23:00",
+     "home": "Plishylo V.",
+     "away": "Ruslan Haiseniuk",
+     "match": "Plishylo V. vs Ruslan Haiseniuk",
+     "side": "home",
+     "team": "Plishylo V.",
+     "fanPct": 82.0,
+     "votes": 33,
+     "band": "80-90",
+     "sofascoreUrl": "https://www.sofascore.com/table-tennis/match/17873415",
+     "matchUrl": "https://www.sofascore.com/table-tennis/match/17873415",
+     "forebetUrl": null,
+     "eventId": null,
+     "odds": {
+      "home": 2.62,
+      "draw": null,
+      "away": 1.44
+     },
+     "oddsSource": "SofaScore",
+     "oddsMarket": "2way",
+     "bestPrice": {
+      "price": 2.62,
+      "bookmaker": "SofaScore",
+      "pinnacle": null,
+      "books": 1,
+      "at": null
+     },
+     "impliedPct": 38.2,
+     "edgePct": 43.8,
+     "limit": {
+      "min": 1.35,
+      "source": "standard"
+     },
+     "status": "pick",
+     "form": {
+      "overall": "LWLLW",
+      "venue": "",
+      "opponentOverall": "LWLWL",
+      "opponentVenue": "",
+      "season": "",
+      "opponentSeason": "",
+      "venueSeason": ""
+     },
+     "h2h": {
+      "total": 10,
+      "wins": 6,
+      "losses": 4,
+      "lastScore": "",
+      "lastDate": "",
+      "line": "H2H: Plishylo V. 6-0-4",
+      "last": "No previous meetings",
+      "edge": null
+     },
+     "lastMatch": {
+      "team": null,
+      "opponent": null
+     },
+     "forebet": {
+      "prob": null,
+      "pick": null,
+      "exactScore": null
+     },
+     "modelProb": null,
+     "grade": "B",
+     "availability": {
+      "verdict": "unknown",
+      "note": ""
+     },
+     "result": null,
+     "details": {
+      "tournament": "Setka Cup",
+      "category": "Ukraine",
+      "round": "",
+      "surface": "",
+      "team": [
+       {
+        "date": "2026-12-30",
+        "opponent": "Kotik A.",
+        "venue": "A",
+        "result": "L",
+        "score": "0-3 (4-11 6-11 4-11)",
+        "tournament": "Setka Cup",
+        "round": "",
+        "durationMin": null
+       },
+       {
+        "date": "2026-12-30",
+        "opponent": "Ruslan Haiseniuk",
+        "venue": "H",
+        "result": "W",
+        "score": "3-1 (10-12 12-10 11-3 11-3)",
+        "tournament": "Setka Cup",
+        "round": "",
+        "durationMin": null
+       },
+       {
+        "date": "2026-12-30",
+        "opponent": "Hura O.",
+        "venue": "H",
+        "result": "L",
+        "score": "0-3 (9-11 9-11 13-15)",
+        "tournament": "Setka Cup",
+        "round": "",
+        "durationMin": null
+       },
+       {
+        "date": "2026-12-30",
+        "opponent": "Neborak D.",
+        "venue": "H",
+        "result": "L",
+        "score": "0-3 (9-11 4-11 7-11)",
+        "tournament": "Setka Cup",
+        "round": "",
+        "durationMin": null
+       },
+       {
+        "date": "2026-12-29",
+        "opponent": "Kovalchuk N.",
+        "venue": "H",
+        "result": "W",
+        "score": "3-2 (8-11 6-11 11-7 11-4 11-9)",
+        "tournament": "Setka Cup",
+        "round": "",
+        "durationMin": null
+       }
+      ],
+      "opponent": [
+       {
+        "date": "2026-12-30",
+        "opponent": "Hura O.",
+        "venue": "H",
+        "result": "L",
+        "score": "2-3 (9-11 11-7 11-4 2-11 2-11)",
+        "tournament": "Setka Cup",
+        "round": "",
+        "durationMin": null
+       },
+       {
+        "date": "2026-12-30",
+        "opponent": "Neborak D.",
+        "venue": "H",
+        "result": "W",
+        "score": "3-2 (11-7 11-13 11-1 2-11 11-9)",
+        "tournament": "Setka Cup",
+        "round": "",
+        "durationMin": null
+       },
+       {
+        "date": "2026-12-30",
+        "opponent": "Plishylo V.",
+        "venue": "A",
+        "result": "L",
+        "score": "1-3 (12-10 10-12 3-11 3-11)",
+        "tournament": "Setka Cup",
+        "round": "",
+        "durationMin": null
+       },
+       {
+        "date": "2026-12-30",
+        "opponent": "Kotik A.",
+        "venue": "A",
+        "result": "W",
+        "score": "3-2 (11-7 11-8 7-11 6-11 14-12)",
+        "tournament": "Setka Cup",
+        "round": "",
+        "durationMin": null
+       },
+       {
+        "date": "2026-12-30",
+        "opponent": "Hura O.",
+        "venue": "A",
+        "result": "L",
+        "score": "2-3 (12-10 8-11 11-6 3-11 10-12)",
         "tournament": "Setka Cup",
         "round": "",
         "durationMin": null
@@ -22231,6 +22307,192 @@
      }
     },
     {
+     "id": "table_tennis|2027-01-01|Fomin M.|Dmitro Kim",
+     "sport": "table_tennis",
+     "date": "2027-01-01",
+     "league": "Ukraine — Setka Cup",
+     "kickoff": null,
+     "time": "01.01.2027 23:35",
+     "home": "Fomin M.",
+     "away": "Dmitro Kim",
+     "match": "Fomin M. vs Dmitro Kim",
+     "side": "home",
+     "team": "Fomin M.",
+     "fanPct": 70.0,
+     "votes": 43,
+     "band": "70-80",
+     "sofascoreUrl": "https://www.sofascore.com/table-tennis/match/17873530",
+     "matchUrl": "https://www.sofascore.com/table-tennis/match/17873530",
+     "forebetUrl": null,
+     "eventId": null,
+     "odds": {
+      "home": 1.67,
+      "draw": null,
+      "away": 2.1
+     },
+     "oddsSource": "SofaScore",
+     "oddsMarket": "2way",
+     "bestPrice": {
+      "price": 1.67,
+      "bookmaker": "SofaScore",
+      "pinnacle": null,
+      "books": 1,
+      "at": null
+     },
+     "impliedPct": 59.9,
+     "edgePct": 10.1,
+     "limit": {
+      "min": 1.35,
+      "source": "standard"
+     },
+     "status": "pick",
+     "form": {
+      "overall": "LLWWL",
+      "venue": "",
+      "opponentOverall": "WWWWL",
+      "opponentVenue": "",
+      "season": "",
+      "opponentSeason": "",
+      "venueSeason": ""
+     },
+     "h2h": {
+      "total": 10,
+      "wins": 6,
+      "losses": 4,
+      "lastScore": "",
+      "lastDate": "",
+      "line": "H2H: Fomin M. 6-0-4",
+      "last": "No previous meetings",
+      "edge": null
+     },
+     "lastMatch": {
+      "team": null,
+      "opponent": null
+     },
+     "forebet": {
+      "prob": null,
+      "pick": null,
+      "exactScore": null
+     },
+     "modelProb": null,
+     "grade": "F",
+     "availability": {
+      "verdict": "unknown",
+      "note": ""
+     },
+     "result": null,
+     "details": {
+      "tournament": "Setka Cup",
+      "category": "Ukraine",
+      "round": "",
+      "surface": "",
+      "team": [
+       {
+        "date": "2027-01-01",
+        "opponent": "Polysynskyi M.",
+        "venue": "H",
+        "result": "L",
+        "score": "1-3 (8-11 4-11 12-10 8-11)",
+        "tournament": "Setka Cup",
+        "round": "",
+        "durationMin": null
+       },
+       {
+        "date": "2027-01-01",
+        "opponent": "Dmitro Kim",
+        "venue": "A",
+        "result": "L",
+        "score": "0-3 (7-11 8-11 11-13)",
+        "tournament": "Setka Cup",
+        "round": "",
+        "durationMin": null
+       },
+       {
+        "date": "2027-01-01",
+        "opponent": "Sharpay V.",
+        "venue": "A",
+        "result": "W",
+        "score": "3-2 (12-10 9-11 11-5 8-11 11-7)",
+        "tournament": "Setka Cup",
+        "round": "",
+        "durationMin": null
+       },
+       {
+        "date": "2027-01-01",
+        "opponent": "Elfemov I.",
+        "venue": "H",
+        "result": "W",
+        "score": "3-0 (11-7 11-6 11-6)",
+        "tournament": "Setka Cup",
+        "round": "",
+        "durationMin": null
+       },
+       {
+        "date": "2026-12-31",
+        "opponent": "Sokoltsov Y.",
+        "venue": "A",
+        "result": "L",
+        "score": "1-3 (3-11 11-6 6-11 9-11)",
+        "tournament": "Setka Cup",
+        "round": "",
+        "durationMin": null
+       }
+      ],
+      "opponent": [
+       {
+        "date": "2027-01-01",
+        "opponent": "Sharpay V.",
+        "venue": "A",
+        "result": "W",
+        "score": "3-2 (12-10 13-11 8-11 9-11 14-12)",
+        "tournament": "Setka Cup",
+        "round": "",
+        "durationMin": null
+       },
+       {
+        "date": "2027-01-01",
+        "opponent": "Fomin M.",
+        "venue": "H",
+        "result": "W",
+        "score": "3-0 (11-7 11-8 13-11)",
+        "tournament": "Setka Cup",
+        "round": "",
+        "durationMin": null
+       },
+       {
+        "date": "2027-01-01",
+        "opponent": "Elfemov I.",
+        "venue": "H",
+        "result": "W",
+        "score": "3-0 (16-14 11-5 11-6)",
+        "tournament": "Setka Cup",
+        "round": "",
+        "durationMin": null
+       },
+       {
+        "date": "2027-01-01",
+        "opponent": "Sokoltsov Y.",
+        "venue": "H",
+        "result": "W",
+        "score": "3-0 (11-6 11-9 11-8)",
+        "tournament": "Setka Cup",
+        "round": "",
+        "durationMin": null
+       },
+       {
+        "date": "2026-12-31",
+        "opponent": "Polysynskyi M.",
+        "venue": "H",
+        "result": "L",
+        "score": "1-3 (11-9 4-11 10-12 10-12)",
+        "tournament": "Setka Cup",
+        "round": "",
+        "durationMin": null
+       }
+      ]
+     }
+    },
+    {
      "id": "table_tennis|2027-01-01|Fomin M.|Polysynskyi M.",
      "sport": "table_tennis",
      "date": "2027-01-01",
@@ -22420,18 +22682,18 @@
    "stats": {
     "rows": 124,
     "withVote": 124,
-    "fanOk": 87,
+    "fanOk": 88,
     "belowLimit": 25,
     "noOdds": 10,
     "voteRequested": 124,
     "voteFound": 124,
     "wrongEvent": 0,
-    "fanThr": 119,
-    "oddsOk": 52,
+    "fanThr": 120,
+    "oddsOk": 53,
     "calls": 124,
     "budgetHit": 0,
-    "details": 5,
-    "picks": 52
+    "details": 1,
+    "picks": 53
    },
    "evaluated": [
     "table_tennis|2027-01-01|Oleksandr Bolnyh|Lysak D.",
@@ -22561,7 +22823,7 @@
    ]
   },
   "tennis": {
-   "generatedAt": "2027-01-01T20:50:44Z",
+   "generatedAt": "2027-01-01T21:21:56Z",
    "watch": false,
    "picks": [
     {
@@ -22943,7 +23205,7 @@
       "bookmaker": "oddssafari",
       "pinnacle": null,
       "books": 12,
-      "at": "2027-01-01T20:51:00Z"
+      "at": "2027-01-01T21:22:12Z"
      },
      "impliedPct": 66.7,
      "edgePct": 17.3,
@@ -22983,8 +23245,9 @@
      "modelProb": 0.663,
      "grade": "B",
      "availability": {
-      "verdict": "unknown",
-      "note": ""
+      "verdict": "ok",
+      "note": "",
+      "checkedAt": "2027-01-01T20:50:55.212585+00:00"
      },
      "result": null
     },
@@ -23202,14 +23465,14 @@
      "oddsSource": "Pinnacle",
      "oddsMarket": "2way",
      "bestPrice": {
-      "price": 1.68,
-      "bookmaker": "oddssafari",
-      "pinnacle": null,
+      "price": 1.69,
+      "bookmaker": "pinnacle",
+      "pinnacle": 1.685,
       "books": 12,
-      "at": "2027-01-01T20:50:56Z"
+      "at": "2027-01-01T21:22:09Z"
      },
-     "impliedPct": 59.5,
-     "edgePct": 21.5,
+     "impliedPct": 59.2,
+     "edgePct": 21.8,
      "limit": {
       "min": 1.35,
       "source": "standard"
@@ -23410,7 +23673,7 @@
       "bookmaker": "livesport",
       "pinnacle": null,
       "books": 1,
-      "at": "2027-01-01T20:51:00Z"
+      "at": "2027-01-01T21:22:12Z"
      },
      "impliedPct": 74.1,
      "edgePct": 5.9,
@@ -23450,8 +23713,9 @@
      "modelProb": 0.699,
      "grade": "B",
      "availability": {
-      "verdict": "unknown",
-      "note": ""
+      "verdict": "ok",
+      "note": "",
+      "checkedAt": "2027-01-01T20:50:55.212585+00:00"
      },
      "result": null
     },
@@ -23789,7 +24053,7 @@
       "bookmaker": "oddssafari",
       "pinnacle": null,
       "books": 12,
-      "at": "2027-01-01T20:51:00Z"
+      "at": "2027-01-01T21:22:12Z"
      },
      "impliedPct": 67.6,
      "edgePct": 10.4,
@@ -24610,7 +24874,7 @@
       "bookmaker": "livesport",
       "pinnacle": null,
       "books": 1,
-      "at": "2027-01-01T20:51:00Z"
+      "at": "2027-01-01T21:22:12Z"
      },
      "impliedPct": 66.7,
      "edgePct": 7.3,
@@ -24668,7 +24932,7 @@
      "side": "home",
      "team": "Grabher J.",
      "fanPct": 71.0,
-     "votes": 582,
+     "votes": 635,
      "band": "70-80",
      "sofascoreUrl": "https://www.sofascore.com/tennis/match/17874581",
      "matchUrl": "https://www.sofascore.com/tennis/match/17874581",
@@ -24686,7 +24950,7 @@
       "bookmaker": "livesport",
       "pinnacle": null,
       "books": 12,
-      "at": "2027-01-01T20:50:58Z"
+      "at": "2027-01-01T21:22:11Z"
      },
      "impliedPct": 40.7,
      "edgePct": 30.3,
@@ -25077,7 +25341,7 @@
       "bookmaker": "livesport",
       "pinnacle": null,
       "books": 1,
-      "at": "2027-01-01T20:51:00Z"
+      "at": "2027-01-01T21:22:12Z"
      },
      "impliedPct": 69.9,
      "edgePct": 0.1,
@@ -25293,7 +25557,7 @@
    ]
   },
   "volleyball": {
-   "generatedAt": "2027-01-01T20:50:40Z",
+   "generatedAt": "2027-01-01T21:20:03Z",
    "watch": false,
    "picks": [
     {
