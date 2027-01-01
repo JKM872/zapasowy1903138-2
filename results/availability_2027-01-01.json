@@ -3644,25 +3644,25 @@
   "aiSummarySig": "2027-01-01T14:51:49.018262+00:00|True"
  },
  "basketball|Winthrop|Gardner Webb": {
-  "checkedAt": "2027-01-01T11:06:45.720892+00:00",
+  "checkedAt": "2027-01-01T19:02:04.150705+00:00",
   "source": "llm",
   "confirmed": false,
   "side": "home",
   "home": [],
   "away": [],
   "sources": [
+   "https://tipoffstatus.com/conferences/big-south/",
    "https://www.covers.com/sport/basketball/ncaab/teams/main/winthrop-eagles/injuries",
-   "https://www.covers.com/sport/basketball/ncaab/teams/main/gardner-webb-runnin-bulldogs/injuries",
-   "https://www.capperspicks.com/free-picks/ai/gardner-webb-runnin-bulldogs-at-winthrop-eagles-pick-ncaa-basketball-prediction-preview-odds-1-1-2027/",
+   "https://www.sportsline.com/college-basketball/game-forecast/NCAAB_20270101_GWEBB@WINTHR/daily-fantasy-projections/",
    "https://www.linecrush.com/games/213845",
-   "https://www.covers.com/sport/basketball/ncaab/injuries"
+   "https://azmango.com/ncaab/games/401924032/"
   ],
   "lineup": null,
   "board": "ok",
   "top_block": false,
   "netStars": 0,
   "netKey": 0,
-  "llmAt": "2027-01-01T11:06:45.720892+00:00",
+  "llmAt": "2027-01-01T19:02:04.150705+00:00",
   "sport": "basketball",
   "eventId": 17461327,
   "teams": {
@@ -3726,7 +3726,7 @@
   "signals": [],
   "status": "no_key_absence",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2027-01-01T11:06:45.720892+00:00|False"
+  "aiSummarySig": "2027-01-01T19:02:04.150705+00:00|False"
  },
  "basketball|Longwood|Charleston Southern": {
   "checkedAt": "2027-01-01T11:06:45.720892+00:00",
@@ -4137,7 +4137,7 @@
   "aiSummarySig": "2027-01-01T13:38:25.840328+00:00|False"
  },
  "basketball|Westchester|Osceola Magic": {
-  "checkedAt": "2027-01-01T13:38:25.840328+00:00",
+  "checkedAt": "2027-01-01T19:02:04.150705+00:00",
   "source": "llm",
   "confirmed": false,
   "side": "away",
@@ -4145,31 +4145,24 @@
    {
     "name": "Tyler Nickel",
     "importance": "key",
-    "status": "doubtful",
-    "reason": "Hamstring issue reported on Dec 28 2026; missed previous game."
+    "status": "out",
+    "reason": "hamstring injury"
    }
   ],
-  "away": [
-   {
-    "name": "Noah Penda",
-    "importance": "key",
-    "status": "doubtful",
-    "reason": "Partial hamstring tear; week‑to‑week assessment as of Dec 30 2026, limited minut"
-   }
-  ],
+  "away": [],
   "sources": [
    "https://www.rotowire.com/basketball/headlines/tyler-nickel-injury-picks-up-hamstring-issue-545915",
-   "https://www.rotowire.com/basketball/headlines/noah-penda-injury-recalled-after-g-league-assignment-546237",
+   "https://www.rotowire.com/basketball/player/tyler-nickel-7009",
+   "https://gleague.nba.com/game/lak-vs-wes-2022600068",
    "https://crossoverstats.com/games/gleague-2027-01-01-osc-wes",
-   "https://osceola.gleague.nba.com/",
-   "https://www.espn.com/nba-g-league/game/_/gameId/401914753/magic-knicks"
+   "https://osceola.gleague.nba.com/"
   ],
   "lineup": null,
   "board": "ok",
   "top_block": false,
   "netStars": 0,
-  "netKey": 0,
-  "llmAt": "2027-01-01T13:38:25.840328+00:00",
+  "netKey": -1,
+  "llmAt": "2027-01-01T19:02:04.150705+00:00",
   "sport": "basketball",
   "eventId": 17079931,
   "teams": {
@@ -4232,8 +4225,8 @@
   },
   "signals": [],
   "status": "no_key_absence",
-  "aiSummary": "Westchester's Tyler Nickel is doubtful with a hamstring issue, while Osceola Magic's Noah Penda is also doubtful with a partial hamstring tear. The absence of a key player from our pick weakens their chances.",
-  "aiSummarySig": "2027-01-01T13:38:25.840328+00:00|False"
+  "aiSummary": "Westchester’s key player Tyler Nickel is out with a hamstring injury, hurting their lineup; Osceola has no absences.",
+  "aiSummarySig": "2027-01-01T19:02:04.150705+00:00|False"
  },
  "tennis|Knani O./Zick S.|Maurice H./Ngijol C. P.": {
   "checkedAt": "2027-01-01T13:38:25.840328+00:00",
@@ -4361,33 +4354,177 @@
   "status": "no_key_absence"
  },
  "basketball|Laketown Squadron|Wisconsin Herd": {
-  "checkedAt": "2027-01-01T13:38:25.840328+00:00",
+  "checkedAt": "2027-01-01T19:02:04.150705+00:00",
   "source": "llm",
   "confirmed": false,
   "side": "home",
-  "home": [],
-  "away": [],
+  "home": [
+   {
+    "name": "Markquis Nowell",
+    "importance": "star",
+    "status": "out",
+    "reason": "right hamstring injury"
+   },
+   {
+    "name": "Dominique Daniels",
+    "importance": "other",
+    "status": "out",
+    "reason": "left ankle injury"
+   }
+  ],
+  "away": [
+   {
+    "name": "Jules Bernard",
+    "importance": "key",
+    "status": "doubtful",
+    "reason": "knee injury (questionable, estimated return Jan 1 2027)"
+   }
+  ],
   "sources": [
-   "https://basketball.realgm.com/gleague/preview/2027-01-01/Wisconsin-at-Laketown/536265",
+   "https://www.rotowire.com/basketball/headlines/markquis-nowell-injury-out-sunday-due-to-injury-545925",
+   "https://www.rotowire.com/basketball/headlines/dominique-daniels-injury-dealing-with-ankle-concern-545924",
+   "https://www.rotowire.com/basketball/player/jules-bernard-5671",
    "https://crossoverstats.com/games/gleague-2027-01-01-wis-lak",
-   "https://www.espn.com/nba-g-league/game/_/gameId/401914752/herd-squadron",
-   "https://stats.gleague.nba.com/team/1612709927/",
-   "https://www.igscore.net/basketball-match/8yomovtgw587q0j/MatchLive/"
+   "https://laketown.gleague.nba.com/"
   ],
   "lineup": null,
-  "board": "ok",
-  "top_block": false,
-  "netStars": 0,
-  "netKey": 0,
-  "llmAt": "2027-01-01T13:38:25.840328+00:00",
+  "board": "downgrade",
+  "top_block": true,
+  "netStars": 1,
+  "netKey": 1,
+  "llmAt": "2027-01-01T19:02:04.150705+00:00",
+  "lineupInfo": {
+   "confirmed": true,
+   "lineup": {
+    "home": [],
+    "away": []
+   },
+   "squad": {
+    "home": [
+     {
+      "id": 1181179,
+      "name": "J. Pierre",
+      "sub": true
+     },
+     {
+      "id": 1180978,
+      "name": "J. Reese",
+      "sub": true
+     },
+     {
+      "id": 1540637,
+      "name": "A. Johnson",
+      "sub": true
+     },
+     {
+      "id": 1179796,
+      "name": "M. Nowell",
+      "sub": true
+     },
+     {
+      "id": 1458351,
+      "name": "M. Dia",
+      "sub": true
+     }
+    ],
+    "away": [
+     {
+      "id": 1132121,
+      "name": "M. Garrett",
+      "sub": true
+     },
+     {
+      "id": 1179069,
+      "name": "K. Jones",
+      "sub": true
+     },
+     {
+      "id": 1178011,
+      "name": "J. Bernard",
+      "sub": true
+     },
+     {
+      "id": 2059607,
+      "name": "J. Stephens",
+      "sub": true
+     },
+     {
+      "id": 1180127,
+      "name": "J. Butler",
+      "sub": true
+     }
+    ]
+   }
+  },
   "sport": "basketball",
-  "signals": [],
-  "status": "no_key_absence",
-  "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2027-01-01T13:38:25.840328+00:00|False"
+  "eventId": 17079929,
+  "teams": {
+   "home": 131398,
+   "away": 270135
+  },
+  "competition": {
+   "name": "NBA G League",
+   "ts": 1798830000,
+   "tier": 1
+  },
+  "keyPlayers": {
+   "home": [
+    {
+     "id": 1181179,
+     "name": "J. Pierre",
+     "goalie": false,
+     "apps": 5,
+     "starts": 0,
+     "avg": 16.6,
+     "last": 28.0,
+     "share": 0.155,
+     "minutes": 31.2,
+     "unit": "pts"
+    },
+    {
+     "id": 1180978,
+     "name": "J. Reese",
+     "goalie": false,
+     "apps": 5,
+     "starts": 0,
+     "avg": 15.6,
+     "last": 23.0,
+     "share": 0.146,
+     "minutes": 30.2,
+     "unit": "pts"
+    },
+    {
+     "id": 1458351,
+     "name": "M. Dia",
+     "goalie": false,
+     "apps": 5,
+     "starts": 0,
+     "avg": 14.4,
+     "last": 20.0,
+     "share": 0.134,
+     "minutes": 27.3,
+     "unit": "pts"
+    }
+   ]
+  },
+  "nextFixture": {
+   "home": {
+    "ts": 1798916400,
+    "tournament": "NBA G League",
+    "round": "",
+    "tier": 1,
+    "eid": 17079941
+   }
+  },
+  "signals": [
+   {
+    "kind": "lineups_ok"
+   }
+  ],
+  "status": "lineups_ok"
  },
  "basketball|USC Upstate|UNC Asheville": {
-  "checkedAt": "2027-01-01T14:51:49.018262+00:00",
+  "checkedAt": "2027-01-01T19:02:04.150705+00:00",
   "source": "llm",
   "confirmed": false,
   "side": "away",
@@ -4395,17 +4532,17 @@
   "away": [],
   "sources": [
    "https://tikitaka.nu/match/2783954",
-   "https://www.evanmiya.com/game-predictions/matchup-previews",
+   "https://www.teamrankings.com/ncaa-basketball/matchup/bulldogs-spartans-2027-01-01/injuries",
    "https://www.sportsline.com/college-basketball/game-forecast/NCAAB_20270101_NCASHV@USCUP/daily-fantasy-projections/",
-   "https://tipoffstatus.com/conferences/big-south/",
-   "https://uncabulldogs.com/news/2026/12/31/mens-basketball-game-preview-bulldogs-open-big-south-play-at-usc-upstate-on-new-years-day"
+   "https://www.capperspicks.com/free-picks/ai/unc-asheville-bulldogs-vs-usc-upstate-spartans-pick-ncaa-basketball-prediction-preview-odds-1-1-2027/",
+   "https://www.covers.com/sport/basketball/ncaab/teams/main/usc-upstate-spartans/injuries"
   ],
   "lineup": null,
   "board": "ok",
   "top_block": false,
   "netStars": 0,
   "netKey": 0,
-  "llmAt": "2027-01-01T14:51:49.018262+00:00",
+  "llmAt": "2027-01-01T19:02:04.150705+00:00",
   "sport": "basketball",
   "eventId": 17461328,
   "teams": {
@@ -4469,7 +4606,7 @@
   "signals": [],
   "status": "no_key_absence",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2027-01-01T14:51:49.018262+00:00|False"
+  "aiSummarySig": "2027-01-01T19:02:04.150705+00:00|False"
  },
  "football|Bristol City|West Ham": {
   "checkedAt": "2027-01-01T14:51:49.018262+00:00",
@@ -5720,9 +5857,9 @@
   "aiSummarySig": "2027-01-01T14:51:49.018262+00:00|True"
  },
  "football|Leeds|Everton": {
-  "checkedAt": "2027-01-01T14:51:49.018262+00:00",
+  "checkedAt": "2027-01-01T19:02:04.150705+00:00",
   "source": "sofascore",
-  "confirmed": false,
+  "confirmed": true,
   "side": "home",
   "home": [
    {
@@ -5744,36 +5881,716 @@
   ],
   "away": [],
   "sources": null,
-  "lineup": null,
+  "lineup": {
+   "home": [
+    {
+     "name": "J. Trafford",
+     "id": 980643,
+     "star": true
+    },
+    {
+     "name": "J. Justin",
+     "id": 827681,
+     "star": false
+    },
+    {
+     "name": "N. Elvedi",
+     "id": 282229,
+     "star": false
+    },
+    {
+     "name": "T. Muharemović",
+     "id": 1118177,
+     "star": true
+    },
+    {
+     "name": "J. Bogle",
+     "id": 929132,
+     "star": false
+    },
+    {
+     "name": "E. Ampadu",
+     "id": 847097,
+     "star": false
+    },
+    {
+     "name": "A. Tanaka",
+     "id": 871886,
+     "star": false
+    },
+    {
+     "name": "G. Gudmundsson",
+     "id": 834308,
+     "star": false
+    },
+    {
+     "name": "S. Longstaff",
+     "id": 866191,
+     "star": false
+    },
+    {
+     "name": "N. Okafor",
+     "id": 865523,
+     "star": true
+    },
+    {
+     "name": "D. Calvert-Lewin",
+     "id": 372344,
+     "star": false
+    }
+   ],
+   "away": [
+    {
+     "name": "J. Pickford",
+     "id": 138530,
+     "star": false
+    },
+    {
+     "name": "J. O'Brien",
+     "id": 998253,
+     "star": false
+    },
+    {
+     "name": "J. Tarkowski",
+     "id": 145188,
+     "star": false
+    },
+    {
+     "name": "J. Branthwaite",
+     "id": 979563,
+     "star": true
+    },
+    {
+     "name": "V. Mykolenko",
+     "id": 876643,
+     "star": false
+    },
+    {
+     "name": "H. Armstrong",
+     "id": 1627560,
+     "star": false
+    },
+    {
+     "name": "J. Garner",
+     "id": 927361,
+     "star": true
+    },
+    {
+     "name": "M. Röhl",
+     "id": 1064082,
+     "star": false
+    },
+    {
+     "name": "K. Dewsbury-Hall",
+     "id": 861970,
+     "star": true
+    },
+    {
+     "name": "C. Alcaraz",
+     "id": 1017392,
+     "star": false
+    },
+    {
+     "name": "B. Johnson",
+     "id": 1085180,
+     "star": false
+    }
+   ]
+  },
   "board": "ok",
   "top_block": false,
   "netStars": 0,
   "netKey": 1,
+  "lineupInfo": {
+   "confirmed": true,
+   "lineup": {
+    "home": [
+     {
+      "name": "J. Trafford",
+      "id": 980643,
+      "star": true
+     },
+     {
+      "name": "J. Justin",
+      "id": 827681,
+      "star": false
+     },
+     {
+      "name": "N. Elvedi",
+      "id": 282229,
+      "star": false
+     },
+     {
+      "name": "T. Muharemović",
+      "id": 1118177,
+      "star": true
+     },
+     {
+      "name": "J. Bogle",
+      "id": 929132,
+      "star": false
+     },
+     {
+      "name": "E. Ampadu",
+      "id": 847097,
+      "star": false
+     },
+     {
+      "name": "A. Tanaka",
+      "id": 871886,
+      "star": false
+     },
+     {
+      "name": "G. Gudmundsson",
+      "id": 834308,
+      "star": false
+     },
+     {
+      "name": "S. Longstaff",
+      "id": 866191,
+      "star": false
+     },
+     {
+      "name": "N. Okafor",
+      "id": 865523,
+      "star": true
+     },
+     {
+      "name": "D. Calvert-Lewin",
+      "id": 372344,
+      "star": false
+     }
+    ],
+    "away": [
+     {
+      "name": "J. Pickford",
+      "id": 138530,
+      "star": false
+     },
+     {
+      "name": "J. O'Brien",
+      "id": 998253,
+      "star": false
+     },
+     {
+      "name": "J. Tarkowski",
+      "id": 145188,
+      "star": false
+     },
+     {
+      "name": "J. Branthwaite",
+      "id": 979563,
+      "star": true
+     },
+     {
+      "name": "V. Mykolenko",
+      "id": 876643,
+      "star": false
+     },
+     {
+      "name": "H. Armstrong",
+      "id": 1627560,
+      "star": false
+     },
+     {
+      "name": "J. Garner",
+      "id": 927361,
+      "star": true
+     },
+     {
+      "name": "M. Röhl",
+      "id": 1064082,
+      "star": false
+     },
+     {
+      "name": "K. Dewsbury-Hall",
+      "id": 861970,
+      "star": true
+     },
+     {
+      "name": "C. Alcaraz",
+      "id": 1017392,
+      "star": false
+     },
+     {
+      "name": "B. Johnson",
+      "id": 1085180,
+      "star": false
+     }
+    ]
+   },
+   "squad": {
+    "home": [
+     {
+      "id": 980643,
+      "name": "J. Trafford",
+      "sub": false
+     },
+     {
+      "id": 827681,
+      "name": "J. Justin",
+      "sub": false
+     },
+     {
+      "id": 282229,
+      "name": "N. Elvedi",
+      "sub": false
+     },
+     {
+      "id": 1118177,
+      "name": "T. Muharemović",
+      "sub": false
+     },
+     {
+      "id": 929132,
+      "name": "J. Bogle",
+      "sub": false
+     },
+     {
+      "id": 847097,
+      "name": "E. Ampadu",
+      "sub": false
+     },
+     {
+      "id": 871886,
+      "name": "A. Tanaka",
+      "sub": false
+     },
+     {
+      "id": 834308,
+      "name": "G. Gudmundsson",
+      "sub": false
+     },
+     {
+      "id": 866191,
+      "name": "S. Longstaff",
+      "sub": false
+     },
+     {
+      "id": 865523,
+      "name": "N. Okafor",
+      "sub": false
+     },
+     {
+      "id": 372344,
+      "name": "D. Calvert-Lewin",
+      "sub": false
+     },
+     {
+      "id": 190161,
+      "name": "M. Zetterer",
+      "sub": true
+     },
+     {
+      "id": 886930,
+      "name": "J. Bijol",
+      "sub": true
+     },
+     {
+      "id": 906075,
+      "name": "M. Bard",
+      "sub": true
+     },
+     {
+      "id": 828640,
+      "name": "J. Rodon",
+      "sub": true
+     },
+     {
+      "id": 889861,
+      "name": "A. Stach",
+      "sub": true
+     },
+     {
+      "id": 911679,
+      "name": "I. Gruev",
+      "sub": true
+     },
+     {
+      "id": 355528,
+      "name": "H. Wilson",
+      "sub": true
+     },
+     {
+      "id": 828639,
+      "name": "D. James",
+      "sub": true
+     },
+     {
+      "id": 803185,
+      "name": "L. Nmecha",
+      "sub": true
+     }
+    ],
+    "away": [
+     {
+      "id": 138530,
+      "name": "J. Pickford",
+      "sub": false
+     },
+     {
+      "id": 998253,
+      "name": "J. O'Brien",
+      "sub": false
+     },
+     {
+      "id": 145188,
+      "name": "J. Tarkowski",
+      "sub": false
+     },
+     {
+      "id": 979563,
+      "name": "J. Branthwaite",
+      "sub": false
+     },
+     {
+      "id": 876643,
+      "name": "V. Mykolenko",
+      "sub": false
+     },
+     {
+      "id": 1627560,
+      "name": "H. Armstrong",
+      "sub": false
+     },
+     {
+      "id": 927361,
+      "name": "J. Garner",
+      "sub": false
+     },
+     {
+      "id": 1064082,
+      "name": "M. Röhl",
+      "sub": false
+     },
+     {
+      "id": 861970,
+      "name": "K. Dewsbury-Hall",
+      "sub": false
+     },
+     {
+      "id": 1017392,
+      "name": "C. Alcaraz",
+      "sub": false
+     },
+     {
+      "id": 1085180,
+      "name": "B. Johnson",
+      "sub": false
+     },
+     {
+      "id": 856720,
+      "name": "M. Travers",
+      "sub": true
+     },
+     {
+      "id": 603922,
+      "name": "T. King",
+      "sub": true
+     },
+     {
+      "id": 352768,
+      "name": "A. Maitland-Niles",
+      "sub": true
+     },
+     {
+      "id": 110846,
+      "name": "M. Keane",
+      "sub": true
+     },
+     {
+      "id": 189061,
+      "name": "J. Grealish",
+      "sub": true
+     },
+     {
+      "id": 1174472,
+      "name": "T. Dibling",
+      "sub": true
+     },
+     {
+      "id": 1395746,
+      "name": "T. Barry",
+      "sub": true
+     },
+     {
+      "id": 1403061,
+      "name": "T. George",
+      "sub": true
+     },
+     {
+      "id": 1481988,
+      "name": "B. Graham",
+      "sub": true
+     }
+    ]
+   }
+  },
   "sport": "football",
   "extra": {
    "home": [
     {
-     "name": "Mateo Joseph",
-     "status": "out",
-     "reason": "Knee",
-     "source": "sportsgambler",
-     "url": "https://www.sportsgambler.com/injuries/football/",
-     "position": "F",
+     "name": "James Trafford",
+     "status": "plays",
+     "reason": "confirmed line-up",
+     "source": "rotowire",
+     "url": "https://www.rotowire.com/soccer/lineups.php?league=EPL",
+     "position": "GK",
+     "sport": "football",
+     "leagueScope": "football"
+    },
+    {
+     "name": "James Justin",
+     "status": "plays",
+     "reason": "confirmed line-up",
+     "source": "rotowire",
+     "url": "https://www.rotowire.com/soccer/lineups.php?league=EPL",
+     "position": "DC",
+     "sport": "football",
+     "leagueScope": "football"
+    },
+    {
+     "name": "Nico Elvedi",
+     "status": "plays",
+     "reason": "confirmed line-up",
+     "source": "rotowire",
+     "url": "https://www.rotowire.com/soccer/lineups.php?league=EPL",
+     "position": "DC",
+     "sport": "football",
+     "leagueScope": "football"
+    },
+    {
+     "name": "Tarik Muharemovic",
+     "status": "plays",
+     "reason": "confirmed line-up",
+     "source": "rotowire",
+     "url": "https://www.rotowire.com/soccer/lineups.php?league=EPL",
+     "position": "DC",
+     "sport": "football",
+     "leagueScope": "football"
+    },
+    {
+     "name": "Gabriel Gudmundsson",
+     "status": "plays",
+     "reason": "confirmed line-up",
+     "source": "rotowire",
+     "url": "https://www.rotowire.com/soccer/lineups.php?league=EPL",
+     "position": "ML",
+     "sport": "football",
+     "leagueScope": "football"
+    },
+    {
+     "name": "Ethan Ampadu",
+     "status": "plays",
+     "reason": "confirmed line-up",
+     "source": "rotowire",
+     "url": "https://www.rotowire.com/soccer/lineups.php?league=EPL",
+     "position": "MC",
+     "sport": "football",
+     "leagueScope": "football"
+    },
+    {
+     "name": "Ao Tanaka",
+     "status": "plays",
+     "reason": "confirmed line-up",
+     "source": "rotowire",
+     "url": "https://www.rotowire.com/soccer/lineups.php?league=EPL",
+     "position": "MC",
+     "sport": "football",
+     "leagueScope": "football"
+    },
+    {
+     "name": "Jayden Bogle",
+     "status": "plays",
+     "reason": "confirmed line-up",
+     "source": "rotowire",
+     "url": "https://www.rotowire.com/soccer/lineups.php?league=EPL",
+     "position": "MR",
+     "sport": "football",
+     "leagueScope": "football"
+    },
+    {
+     "name": "Sean Longstaff",
+     "status": "plays",
+     "reason": "confirmed line-up",
+     "source": "rotowire",
+     "url": "https://www.rotowire.com/soccer/lineups.php?league=EPL",
+     "position": "AMC",
+     "sport": "football",
+     "leagueScope": "football"
+    },
+    {
+     "name": "Noah Okafor",
+     "status": "plays",
+     "reason": "confirmed line-up",
+     "source": "rotowire",
+     "url": "https://www.rotowire.com/soccer/lineups.php?league=EPL",
+     "position": "AMC",
+     "sport": "football",
+     "leagueScope": "football"
+    },
+    {
+     "name": "Dominic Calvert-Lewin",
+     "status": "plays",
+     "reason": "confirmed line-up",
+     "source": "rotowire",
+     "url": "https://www.rotowire.com/soccer/lineups.php?league=EPL",
+     "position": "FW",
      "sport": "football",
      "leagueScope": "football"
     },
     {
      "name": "Brenden Aaronson",
      "status": "out",
-     "reason": "Ankle",
-     "source": "sportsgambler",
-     "url": "https://www.sportsgambler.com/injuries/football/",
-     "position": "M",
+     "reason": "OUT",
+     "source": "rotowire",
+     "url": "https://www.rotowire.com/soccer/lineups.php?league=EPL",
+     "position": "F/M",
+     "sport": "football",
+     "leagueScope": "football"
+    },
+    {
+     "name": "Mateo Joseph",
+     "status": "out",
+     "reason": "OUT",
+     "source": "rotowire",
+     "url": "https://www.rotowire.com/soccer/lineups.php?league=EPL",
+     "position": "F",
      "sport": "football",
      "leagueScope": "football"
     }
    ],
    "away": [
+    {
+     "name": "Jordan Pickford",
+     "status": "plays",
+     "reason": "confirmed line-up",
+     "source": "rotowire",
+     "url": "https://www.rotowire.com/soccer/lineups.php?league=EPL",
+     "position": "GK",
+     "sport": "football",
+     "leagueScope": "football"
+    },
+    {
+     "name": "Vitaliy Mykolenko",
+     "status": "plays",
+     "reason": "confirmed line-up",
+     "source": "rotowire",
+     "url": "https://www.rotowire.com/soccer/lineups.php?league=EPL",
+     "position": "DL",
+     "sport": "football",
+     "leagueScope": "football"
+    },
+    {
+     "name": "Jarrad Branthwaite",
+     "status": "plays",
+     "reason": "confirmed line-up",
+     "source": "rotowire",
+     "url": "https://www.rotowire.com/soccer/lineups.php?league=EPL",
+     "position": "DC",
+     "sport": "football",
+     "leagueScope": "football"
+    },
+    {
+     "name": "James Tarkowski",
+     "status": "plays",
+     "reason": "confirmed line-up",
+     "source": "rotowire",
+     "url": "https://www.rotowire.com/soccer/lineups.php?league=EPL",
+     "position": "DC",
+     "sport": "football",
+     "leagueScope": "football"
+    },
+    {
+     "name": "Jake O'Brien",
+     "status": "plays",
+     "reason": "confirmed line-up",
+     "source": "rotowire",
+     "url": "https://www.rotowire.com/soccer/lineups.php?league=EPL",
+     "position": "DR",
+     "sport": "football",
+     "leagueScope": "football"
+    },
+    {
+     "name": "James Garner",
+     "status": "plays",
+     "reason": "confirmed line-up",
+     "source": "rotowire",
+     "url": "https://www.rotowire.com/soccer/lineups.php?league=EPL",
+     "position": "DMC",
+     "sport": "football",
+     "leagueScope": "football"
+    },
+    {
+     "name": "Harrison Armstrong",
+     "status": "plays",
+     "reason": "confirmed line-up",
+     "source": "rotowire",
+     "url": "https://www.rotowire.com/soccer/lineups.php?league=EPL",
+     "position": "DMC",
+     "sport": "football",
+     "leagueScope": "football"
+    },
+    {
+     "name": "Carlos Alcaraz",
+     "status": "plays",
+     "reason": "confirmed line-up",
+     "source": "rotowire",
+     "url": "https://www.rotowire.com/soccer/lineups.php?league=EPL",
+     "position": "AML",
+     "sport": "football",
+     "leagueScope": "football"
+    },
+    {
+     "name": "Kiernan Dewsbury-Hall",
+     "status": "plays",
+     "reason": "confirmed line-up",
+     "source": "rotowire",
+     "url": "https://www.rotowire.com/soccer/lineups.php?league=EPL",
+     "position": "AMC",
+     "sport": "football",
+     "leagueScope": "football"
+    },
+    {
+     "name": "Merlin Rohl",
+     "status": "plays",
+     "reason": "confirmed line-up",
+     "source": "rotowire",
+     "url": "https://www.rotowire.com/soccer/lineups.php?league=EPL",
+     "position": "AMR",
+     "sport": "football",
+     "leagueScope": "football"
+    },
+    {
+     "name": "Brennan Johnson",
+     "status": "plays",
+     "reason": "confirmed line-up",
+     "source": "rotowire",
+     "url": "https://www.rotowire.com/soccer/lineups.php?league=EPL",
+     "position": "FW",
+     "sport": "football",
+     "leagueScope": "football"
+    },
+    {
+     "name": "Hayden Hackney",
+     "status": "out",
+     "reason": "OUT",
+     "source": "rotowire",
+     "url": "https://www.rotowire.com/soccer/lineups.php?league=EPL",
+     "position": "M",
+     "sport": "football",
+     "leagueScope": "football"
+    },
+    {
+     "name": "Christian Norgaard",
+     "status": "out",
+     "reason": "OUT",
+     "source": "rotowire",
+     "url": "https://www.rotowire.com/soccer/lineups.php?league=EPL",
+     "position": "M",
+     "sport": "football",
+     "leagueScope": "football"
+    },
     {
      "name": "Christian Noergaard",
      "status": "out",
@@ -5787,6 +6604,7 @@
    ]
   },
   "extraSources": [
+   "rotowire_soccer_epl",
    "sportsgambler_football"
   ],
   "eventId": 16363763,
@@ -5848,10 +6666,19 @@
     "eid": 16363776
    }
   },
-  "signals": [],
-  "status": "no_key_absence",
+  "signals": [
+   {
+    "kind": "reserves",
+    "reason": "2 key players on the bench",
+    "reasonPl": "2 kluczowych na ławce"
+   },
+   {
+    "kind": "lineups_ok"
+   }
+  ],
+  "status": "reserves",
   "aiSummary": "Leeds are missing key player B. Aaronson due to a foot injury, while Everton has no reported absences.",
-  "aiSummarySig": "2027-01-01T14:51:49.018262+00:00|False"
+  "aiSummarySig": "2027-01-01T19:02:04.150705+00:00|True"
  },
  "football|Walsall|Cheltenham": {
   "checkedAt": "2027-01-01T14:51:49.018262+00:00",
@@ -11829,15 +12656,289 @@
   "aiSummarySig": "2027-01-01T15:54:50.460672+00:00|False"
  },
  "hockey|Chicago Blackhawks|Boston Bruins": {
-  "checkedAt": "2027-01-01T14:51:49.018262+00:00",
-  "source": null,
+  "checkedAt": "2027-01-01T19:02:04.150705+00:00",
+  "source": "llm",
   "confirmed": false,
   "side": "away",
-  "board": "ok",
-  "top_block": false,
-  "unknown": true,
-  "llmAt": "2027-01-01T14:51:49.018262+00:00",
+  "home": [
+   {
+    "name": "Connor Bedard",
+    "importance": "star",
+    "status": "out",
+    "reason": "Injured (shoulder)"
+   },
+   {
+    "name": "Dillon Boucher",
+    "importance": "other",
+    "status": "out",
+    "reason": "Scratched"
+   },
+   {
+    "name": "Kevin Korchinski",
+    "importance": "other",
+    "status": "out",
+    "reason": "Scratched"
+   },
+   {
+    "name": "Jordan Greenway",
+    "importance": "other",
+    "status": "out",
+    "reason": "Scratched"
+   },
+   {
+    "name": "Bowen Byram",
+    "importance": "other",
+    "status": "out",
+    "reason": "Injured (upper body)"
+   }
+  ],
+  "away": [
+   {
+    "name": "Jordan Harris",
+    "importance": "other",
+    "status": "out",
+    "reason": "Scratched"
+   },
+   {
+    "name": "Sean Kuraly",
+    "importance": "key",
+    "status": "out",
+    "reason": "Scratched"
+   },
+   {
+    "name": "Elias Lindholm",
+    "importance": "key",
+    "status": "out",
+    "reason": "Injured (hand)"
+   },
+   {
+    "name": "Nikita Zadorov",
+    "importance": "key",
+    "status": "out",
+    "reason": "Injured (forearm fracture)"
+   },
+   {
+    "name": "Hampus Lindholm",
+    "importance": "key",
+    "status": "out",
+    "reason": "Injured (upper body)"
+   },
+   {
+    "name": "Will Borgen",
+    "importance": "other",
+    "status": "out",
+    "reason": "Injured (undisclosed)"
+   }
+  ],
+  "sources": [
+   "https://www.nhl.com/news/boston-bruins-chicago-blackhawks-game-preview-january-1-2027",
+   "https://ontapsportsnet.com/nhl/chicago-blackhawks/patrick-kane-back-blackhawks-lineup-bruins/",
+   "https://exa.ai/library/sports/team/8z0924599r2?view=injuries",
+   "https://www.espn.com/nhl/preview?gameId=401893043",
+   "https://www.si.com/nhl/bruins/onsi/gameday/bruins-at-blackhawks-game-central-watch-lines-injuries"
+  ],
+  "lineup": null,
+  "board": "downgrade",
+  "top_block": true,
+  "netStars": -1,
+  "netKey": 3,
+  "llmAt": "2027-01-01T19:02:04.150705+00:00",
   "sport": "hockey",
+  "extra": {
+   "home": [
+    {
+     "name": "Bowen Byram",
+     "status": "out",
+     "reason": "Injured Reserve (Byram (upper body) still has no timeline for his return, Ben Pope of the Chicago Sun-Times reports Saturday.)",
+     "position": "D",
+     "date": "2026-12-19T15:03Z",
+     "source": "espn",
+     "url": "https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/injuries",
+     "sport": "hockey",
+     "leagueScope": "nhl"
+    },
+    {
+     "name": "Connor Bedard",
+     "status": "out",
+     "reason": "Injured Reserve (Bedard underwent successful shoulder surgery Monday and is expected to make a full recovery in approximately four months)",
+     "position": "C",
+     "date": "2026-11-24T02:56Z",
+     "source": "espn",
+     "url": "https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/injuries",
+     "sport": "hockey",
+     "leagueScope": "nhl"
+    },
+    {
+     "name": "Spencer Knight",
+     "status": "doubtful",
+     "reason": "starting goalie (expected)",
+     "source": "rotowire",
+     "url": "https://www.rotowire.com/hockey/nhl-lineups.php",
+     "sport": "hockey",
+     "leagueScope": "nhl"
+    },
+    {
+     "name": "Roman Kantserov",
+     "status": "plays",
+     "reason": "expected line-up",
+     "source": "rotowire",
+     "url": "https://www.rotowire.com/hockey/nhl-lineups.php",
+     "position": "C",
+     "sport": "hockey",
+     "leagueScope": "nhl"
+    },
+    {
+     "name": "Anton Frondell",
+     "status": "plays",
+     "reason": "expected line-up",
+     "source": "rotowire",
+     "url": "https://www.rotowire.com/hockey/nhl-lineups.php",
+     "position": "LW",
+     "sport": "hockey",
+     "leagueScope": "nhl"
+    },
+    {
+     "name": "Tyler Bertuzzi",
+     "status": "plays",
+     "reason": "expected line-up",
+     "source": "rotowire",
+     "url": "https://www.rotowire.com/hockey/nhl-lineups.php",
+     "position": "RW",
+     "sport": "hockey",
+     "leagueScope": "nhl"
+    },
+    {
+     "name": "Frank Nazar",
+     "status": "plays",
+     "reason": "expected line-up",
+     "source": "rotowire",
+     "url": "https://www.rotowire.com/hockey/nhl-lineups.php",
+     "position": "LD",
+     "sport": "hockey",
+     "leagueScope": "nhl"
+    },
+    {
+     "name": "Sam Rinzel",
+     "status": "plays",
+     "reason": "expected line-up",
+     "source": "rotowire",
+     "url": "https://www.rotowire.com/hockey/nhl-lineups.php",
+     "position": "RD",
+     "sport": "hockey",
+     "leagueScope": "nhl"
+    },
+    {
+     "name": "Ryan Ellis",
+     "status": "out",
+     "reason": "IR",
+     "source": "rotowire",
+     "url": "https://www.rotowire.com/hockey/nhl-lineups.php",
+     "position": "D",
+     "sport": "hockey",
+     "leagueScope": "nhl"
+    }
+   ],
+   "away": [
+    {
+     "name": "Will Borgen",
+     "status": "out",
+     "reason": "Injured Reserve (Borgen (undisclosed) was placed on injured reserve Saturday, per the NHL media site.)",
+     "position": "D",
+     "date": "2026-12-26T22:16Z",
+     "source": "espn",
+     "url": "https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/injuries",
+     "sport": "hockey",
+     "leagueScope": "nhl"
+    },
+    {
+     "name": "Hampus Lindholm",
+     "status": "out",
+     "reason": "Injured Reserve (Lindholm (upper body) was designated for injured reserve Thursday, per the NHL media site.)",
+     "position": "D",
+     "date": "2026-12-17T19:34Z",
+     "source": "espn",
+     "url": "https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/injuries",
+     "sport": "hockey",
+     "leagueScope": "nhl"
+    },
+    {
+     "name": "Nikita Zadorov",
+     "status": "out",
+     "reason": "Injured Reserve (Zadorov (forearm) was moved to injured reserve Saturday, per the NHL media site.)",
+     "position": "D",
+     "date": "2026-12-12T22:18Z",
+     "source": "espn",
+     "url": "https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/injuries",
+     "sport": "hockey",
+     "leagueScope": "nhl"
+    },
+    {
+     "name": "Jeremy Swayman",
+     "status": "plays",
+     "reason": "starting goalie (confirmed)",
+     "source": "rotowire",
+     "url": "https://www.rotowire.com/hockey/nhl-lineups.php",
+     "sport": "hockey",
+     "leagueScope": "nhl"
+    },
+    {
+     "name": "Pavel Zacha",
+     "status": "plays",
+     "reason": "expected line-up",
+     "source": "rotowire",
+     "url": "https://www.rotowire.com/hockey/nhl-lineups.php",
+     "position": "C",
+     "sport": "hockey",
+     "leagueScope": "nhl"
+    },
+    {
+     "name": "JJ Peterka",
+     "status": "plays",
+     "reason": "expected line-up",
+     "source": "rotowire",
+     "url": "https://www.rotowire.com/hockey/nhl-lineups.php",
+     "position": "LW",
+     "sport": "hockey",
+     "leagueScope": "nhl"
+    },
+    {
+     "name": "David Pastrnak",
+     "status": "plays",
+     "reason": "expected line-up",
+     "source": "rotowire",
+     "url": "https://www.rotowire.com/hockey/nhl-lineups.php",
+     "position": "RW",
+     "sport": "hockey",
+     "leagueScope": "nhl"
+    },
+    {
+     "name": "Morgan Geekie",
+     "status": "plays",
+     "reason": "expected line-up",
+     "source": "rotowire",
+     "url": "https://www.rotowire.com/hockey/nhl-lineups.php",
+     "position": "LD",
+     "sport": "hockey",
+     "leagueScope": "nhl"
+    },
+    {
+     "name": "Charlie McAvoy",
+     "status": "plays",
+     "reason": "expected line-up",
+     "source": "rotowire",
+     "url": "https://www.rotowire.com/hockey/nhl-lineups.php",
+     "position": "RD",
+     "sport": "hockey",
+     "leagueScope": "nhl"
+    }
+   ]
+  },
+  "extraSources": [
+   "espn_nhl",
+   "rotowire_nhl",
+   "dailyfaceoff_goalies",
+   "cbssports_nhl"
+  ],
   "eventId": 16546773,
   "teams": {
    "home": 3681,
@@ -11910,12 +13011,12 @@
    }
   },
   "signals": [],
-  "status": "unknown",
-  "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2027-01-01T14:51:49.018262+00:00|False"
+  "status": "no_key_absence",
+  "aiSummary": "Chicago's absence of star Connor Bedard is a significant blow to the home side, while Boston's missing key players like Lindholm and Zadorov are concerning but less impactful than losing their top scorer. The net effect favors our pick as the home team is weakened more severely.",
+  "aiSummarySig": "2027-01-01T19:02:04.150705+00:00|False"
  },
  "hockey|Iowa Wild|Texas Stars": {
-  "checkedAt": "2027-01-01T14:51:49.018262+00:00",
+  "checkedAt": "2027-01-01T19:02:04.150705+00:00",
   "source": null,
   "confirmed": false,
   "side": "home",
@@ -11949,7 +13050,7 @@
   "signals": [],
   "status": "unknown",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2027-01-01T14:51:49.018262+00:00|False"
+  "aiSummarySig": "2027-01-01T19:02:04.150705+00:00|False"
  },
  "hockey|Manchester|Sheffield": {
   "checkedAt": "2027-01-01T16:01:58.539072+00:00",
@@ -11989,7 +13090,7 @@
   "aiSummarySig": "2027-01-01T16:01:58.539072+00:00|False"
  },
  "hockey|Coachella Valley Firebirds|San Diego Gulls": {
-  "checkedAt": "2027-01-01T14:51:49.018262+00:00",
+  "checkedAt": "2027-01-01T19:02:04.150705+00:00",
   "source": null,
   "confirmed": false,
   "side": "home",
@@ -12023,7 +13124,7 @@
   "signals": [],
   "status": "unknown",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2027-01-01T14:51:49.018262+00:00|False"
+  "aiSummarySig": "2027-01-01T19:02:04.150705+00:00|False"
  },
  "hockey|Vienna Capitals|Fehervar AV19": {
   "checkedAt": "2027-01-01T16:01:58.539072+00:00",
@@ -12133,14 +13234,530 @@
   "aiSummarySig": "2027-01-01T16:17:21.207857+00:00|False"
  },
  "hockey|Nashville Predators|Florida Panthers": {
-  "checkedAt": "2027-01-01T14:51:49.018262+00:00",
-  "source": null,
+  "checkedAt": "2027-01-01T19:02:04.150705+00:00",
+  "source": "llm",
   "confirmed": false,
   "side": "away",
-  "board": "ok",
-  "top_block": false,
-  "unknown": true,
+  "home": [
+   {
+    "name": "Ross Colton",
+    "importance": "key",
+    "status": "doubtful",
+    "reason": "day‑to‑day upper‑body injury"
+   },
+   {
+    "name": "Mavrik Bourque",
+    "importance": "other",
+    "status": "out",
+    "reason": "injured reserve, upper‑body injury"
+   },
+   {
+    "name": "Daemon Hunt",
+    "importance": "other",
+    "status": "out",
+    "reason": "healthy scratch"
+   }
+  ],
+  "away": [
+   {
+    "name": "Radko Gudas",
+    "importance": "key",
+    "status": "out",
+    "reason": "scratched"
+   },
+   {
+    "name": "Bokondji Imama",
+    "importance": "other",
+    "status": "out",
+    "reason": "scratched"
+   },
+   {
+    "name": "Jonah Gadjovich",
+    "importance": "key",
+    "status": "out",
+    "reason": "neck injury"
+   }
+  ],
+  "sources": [
+   "https://www.nhl.com/predators/news/game-day-panthers-vs-preds-january-1-2027-01-01",
+   "https://www.nhl.com/news/florida-panthers-nashville-predators-game-preview-january-1-2027",
+   "https://exa.ai/library/sports/team/3phhmcnpwfr?view=injuries",
+   "https://exa.ai/library/sports/team/ks9dh5ym3tm?view=injuries",
+   "https://www.tennessean.com/story/sports/nhl/predators/2027/01/01/predators-vs-panthers-live-updates-lineups-how-to-watch--live/93440139007/"
+  ],
+  "lineup": null,
+  "board": "downgrade",
+  "top_block": true,
+  "netStars": 0,
+  "netKey": 2,
+  "llmAt": "2027-01-01T19:02:04.150705+00:00",
+  "lineupInfo": {
+   "confirmed": true,
+   "lineup": {
+    "home": [
+     {
+      "name": "N. Höglander",
+      "id": 862482,
+      "star": false
+     },
+     {
+      "name": "N. Hague",
+      "id": 934121,
+      "star": false
+     },
+     {
+      "name": "N. Perbix",
+      "id": 1180747,
+      "star": false
+     },
+     {
+      "name": "J. Annunen",
+      "id": 928716,
+      "star": false
+     },
+     {
+      "name": "A. Kerfoot",
+      "id": 902179,
+      "star": false
+     },
+     {
+      "name": "J. Drury",
+      "id": 968452,
+      "star": false
+     },
+     {
+      "name": "R. Colton",
+      "id": 948752,
+      "star": false
+     },
+     {
+      "name": "A. Edstrom",
+      "id": 961655,
+      "star": false
+     },
+     {
+      "name": "A. Wilsby",
+      "id": 974299,
+      "star": false
+     },
+     {
+      "name": "J. Struble",
+      "id": 1524987,
+      "star": false
+     },
+     {
+      "name": "S. Wright",
+      "id": 1170003,
+      "star": false
+     }
+    ],
+    "away": [
+     {
+      "name": "A. Lundell",
+      "id": 950931,
+      "star": false
+     },
+     {
+      "name": "E. Luostarinen",
+      "id": 862705,
+      "star": false
+     },
+     {
+      "name": "U. Balinskis",
+      "id": 864197,
+      "star": false
+     },
+     {
+      "name": "B. Tkachuk",
+      "id": 918337,
+      "star": false
+     },
+     {
+      "name": "A. Schmid",
+      "id": 919928,
+      "star": false
+     },
+     {
+      "name": "S. Vilmanis",
+      "id": 1394994,
+      "star": false
+     },
+     {
+      "name": "N. Mikkola",
+      "id": 901202,
+      "star": false
+     },
+     {
+      "name": "B. Marchand",
+      "id": 97117,
+      "star": false
+     },
+     {
+      "name": "A. Barkov",
+      "id": 184453,
+      "star": false
+     },
+     {
+      "name": "R. Gudas",
+      "id": 318321,
+      "star": false
+     },
+     {
+      "name": "S. Jones",
+      "id": 355000,
+      "star": false
+     }
+    ]
+   },
+   "squad": {
+    "home": [
+     {
+      "id": 862482,
+      "name": "N. Höglander",
+      "sub": false
+     },
+     {
+      "id": 934121,
+      "name": "N. Hague",
+      "sub": false
+     },
+     {
+      "id": 1180747,
+      "name": "N. Perbix",
+      "sub": false
+     },
+     {
+      "id": 928716,
+      "name": "J. Annunen",
+      "sub": false
+     },
+     {
+      "id": 902179,
+      "name": "A. Kerfoot",
+      "sub": false
+     },
+     {
+      "id": 968452,
+      "name": "J. Drury",
+      "sub": false
+     },
+     {
+      "id": 948752,
+      "name": "R. Colton",
+      "sub": false
+     },
+     {
+      "id": 961655,
+      "name": "A. Edstrom",
+      "sub": false
+     },
+     {
+      "id": 974299,
+      "name": "A. Wilsby",
+      "sub": false
+     },
+     {
+      "id": 1524987,
+      "name": "J. Struble",
+      "sub": false
+     },
+     {
+      "id": 1170003,
+      "name": "S. Wright",
+      "sub": false
+     },
+     {
+      "id": 1399103,
+      "name": "R. Schaefer",
+      "sub": false
+     },
+     {
+      "id": 1084901,
+      "name": "V. Pinchuk",
+      "sub": false
+     },
+     {
+      "id": 42457,
+      "name": "S. Stamkos",
+      "sub": false
+     },
+     {
+      "id": 45255,
+      "name": "R. Josi",
+      "sub": false
+     },
+     {
+      "id": 115750,
+      "name": "N. Niederreiter",
+      "sub": false
+     },
+     {
+      "id": 148293,
+      "name": "F. Forsberg",
+      "sub": false
+     },
+     {
+      "id": 790633,
+      "name": "J. Marchessault",
+      "sub": false
+     },
+     {
+      "id": 815475,
+      "name": "B. Skjei",
+      "sub": false
+     }
+    ],
+    "away": [
+     {
+      "id": 950931,
+      "name": "A. Lundell",
+      "sub": false
+     },
+     {
+      "id": 862705,
+      "name": "E. Luostarinen",
+      "sub": false
+     },
+     {
+      "id": 864197,
+      "name": "U. Balinskis",
+      "sub": false
+     },
+     {
+      "id": 918337,
+      "name": "B. Tkachuk",
+      "sub": false
+     },
+     {
+      "id": 919928,
+      "name": "A. Schmid",
+      "sub": false
+     },
+     {
+      "id": 1394994,
+      "name": "S. Vilmanis",
+      "sub": false
+     },
+     {
+      "id": 901202,
+      "name": "N. Mikkola",
+      "sub": false
+     },
+     {
+      "id": 97117,
+      "name": "B. Marchand",
+      "sub": false
+     },
+     {
+      "id": 184453,
+      "name": "A. Barkov",
+      "sub": false
+     },
+     {
+      "id": 318321,
+      "name": "R. Gudas",
+      "sub": false
+     },
+     {
+      "id": 355000,
+      "name": "S. Jones",
+      "sub": false
+     },
+     {
+      "id": 36243,
+      "name": "L. Eller",
+      "sub": false
+     },
+     {
+      "id": 600624,
+      "name": "G. Forsling",
+      "sub": false
+     },
+     {
+      "id": 608904,
+      "name": "S. Bennett",
+      "sub": false
+     },
+     {
+      "id": 610972,
+      "name": "S. Reinhart",
+      "sub": false
+     },
+     {
+      "id": 753950,
+      "name": "A. Ekblad",
+      "sub": false
+     },
+     {
+      "id": 954788,
+      "name": "C. Verhaeghe",
+      "sub": false
+     },
+     {
+      "id": 833743,
+      "name": "G. Hathaway",
+      "sub": false
+     },
+     {
+      "id": 856052,
+      "name": "M. Tkachuk",
+      "sub": false
+     }
+    ]
+   }
+  },
   "sport": "hockey",
+  "extra": {
+   "home": [
+    {
+     "name": "Justus Annunen",
+     "status": "plays",
+     "reason": "starting goalie (confirmed)",
+     "source": "rotowire",
+     "url": "https://www.rotowire.com/hockey/nhl-lineups.php",
+     "sport": "hockey",
+     "leagueScope": "nhl"
+    },
+    {
+     "name": "Shane Wright",
+     "status": "plays",
+     "reason": "expected line-up",
+     "source": "rotowire",
+     "url": "https://www.rotowire.com/hockey/nhl-lineups.php",
+     "position": "C",
+     "sport": "hockey",
+     "leagueScope": "nhl"
+    },
+    {
+     "name": "Steven Stamkos",
+     "status": "plays",
+     "reason": "expected line-up",
+     "source": "rotowire",
+     "url": "https://www.rotowire.com/hockey/nhl-lineups.php",
+     "position": "LW",
+     "sport": "hockey",
+     "leagueScope": "nhl"
+    },
+    {
+     "name": "Jonathan Marchessault",
+     "status": "plays",
+     "reason": "expected line-up",
+     "source": "rotowire",
+     "url": "https://www.rotowire.com/hockey/nhl-lineups.php",
+     "position": "RW",
+     "sport": "hockey",
+     "leagueScope": "nhl"
+    },
+    {
+     "name": "Roman Josi",
+     "status": "plays",
+     "reason": "expected line-up",
+     "source": "rotowire",
+     "url": "https://www.rotowire.com/hockey/nhl-lineups.php",
+     "position": "LD",
+     "sport": "hockey",
+     "leagueScope": "nhl"
+    },
+    {
+     "name": "Filip Forsberg",
+     "status": "plays",
+     "reason": "expected line-up",
+     "source": "rotowire",
+     "url": "https://www.rotowire.com/hockey/nhl-lineups.php",
+     "position": "RD",
+     "sport": "hockey",
+     "leagueScope": "nhl"
+    },
+    {
+     "name": "Ryan O'Reilly",
+     "status": "out",
+     "reason": "OUT",
+     "source": "rotowire",
+     "url": "https://www.rotowire.com/hockey/nhl-lineups.php",
+     "position": "C",
+     "sport": "hockey",
+     "leagueScope": "nhl"
+    },
+    {
+     "name": "Mavrik Bourque",
+     "status": "out",
+     "reason": "IR",
+     "source": "rotowire",
+     "url": "https://www.rotowire.com/hockey/nhl-lineups.php",
+     "position": "C",
+     "sport": "hockey",
+     "leagueScope": "nhl"
+    }
+   ],
+   "away": [
+    {
+     "name": "Jonah Gadjovich",
+     "status": "out",
+     "reason": "Injured Reserve (Gadjovich (neck) took the ice Thursday in a non-contact sweater, George Richards of Florida Hockey Now reports.)",
+     "position": "LW",
+     "date": "2026-11-19T16:20Z",
+     "source": "espn",
+     "url": "https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/injuries",
+     "sport": "hockey",
+     "leagueScope": "nhl"
+    },
+    {
+     "name": "Akira Schmid",
+     "status": "plays",
+     "reason": "starting goalie (confirmed)",
+     "source": "rotowire",
+     "url": "https://www.rotowire.com/hockey/nhl-lineups.php",
+     "sport": "hockey",
+     "leagueScope": "nhl"
+    },
+    {
+     "name": "Aleksander Barkov",
+     "status": "plays",
+     "reason": "expected line-up",
+     "source": "rotowire",
+     "url": "https://www.rotowire.com/hockey/nhl-lineups.php",
+     "position": "C",
+     "sport": "hockey",
+     "leagueScope": "nhl"
+    },
+    {
+     "name": "Brady Tkachuk",
+     "status": "plays",
+     "reason": "expected line-up",
+     "source": "rotowire",
+     "url": "https://www.rotowire.com/hockey/nhl-lineups.php",
+     "position": "LW",
+     "sport": "hockey",
+     "leagueScope": "nhl"
+    },
+    {
+     "name": "Sam Reinhart",
+     "status": "plays",
+     "reason": "expected line-up",
+     "source": "rotowire",
+     "url": "https://www.rotowire.com/hockey/nhl-lineups.php",
+     "position": "RW",
+     "sport": "hockey",
+     "leagueScope": "nhl"
+    },
+    {
+     "name": "Seth Jones",
+     "status": "plays",
+     "reason": "expected line-up",
+     "source": "rotowire",
+     "url": "https://www.rotowire.com/hockey/nhl-lineups.php",
+     "position": "RD",
+     "sport": "hockey",
+     "leagueScope": "nhl"
+    }
+   ]
+  },
+  "extraSources": [
+   "espn_nhl",
+   "rotowire_nhl",
+   "dailyfaceoff_goalies",
+   "cbssports_nhl"
+  ],
   "eventId": 16546772,
   "teams": {
    "home": 3705,
@@ -12212,10 +13829,19 @@
     "eid": 16546775
    }
   },
-  "signals": [],
-  "status": "unknown",
-  "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2027-01-01T14:51:49.018262+00:00|False"
+  "signals": [
+   {
+    "kind": "star_out",
+    "name": "J. Markstrom",
+    "share": 0.764,
+    "unit": "saves",
+    "reason": "not in the matchday squad",
+    "source": "sofascore"
+   }
+  ],
+  "status": "star_out",
+  "aiSummary": "Nashville's absence of key player Ross Colton and Mavrik Bourque weakens the home side, while Florida's missing key players Radko Gudas and Jonah Gadjovich slightly weaken our pick.",
+  "aiSummarySig": "2027-01-01T19:02:04.150705+00:00|False"
  },
  "hockey|Utah Mammoth|Colorado Avalanche": {
   "checkedAt": "2027-01-01T14:51:49.018262+00:00",
@@ -12622,7 +14248,7 @@
   "aiSummarySig": "2027-01-01T14:51:49.018262+00:00|False"
  },
  "hockey|Anaheim Ducks|New Jersey Devils": {
-  "checkedAt": "2027-01-01T14:51:49.018262+00:00",
+  "checkedAt": "2027-01-01T19:02:04.150705+00:00",
   "source": null,
   "confirmed": false,
   "side": "away",
@@ -12704,10 +14330,10 @@
   "signals": [],
   "status": "unknown",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2027-01-01T14:51:49.018262+00:00|False"
+  "aiSummarySig": "2027-01-01T19:02:04.150705+00:00|False"
  },
  "hockey|Ontario Reign|San Jose Barracuda": {
-  "checkedAt": "2027-01-01T14:51:49.018262+00:00",
+  "checkedAt": "2027-01-01T19:02:04.150705+00:00",
   "source": null,
   "confirmed": false,
   "side": "away",
@@ -12740,10 +14366,10 @@
   "signals": [],
   "status": "unknown",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2027-01-01T14:51:49.018262+00:00|False"
+  "aiSummarySig": "2027-01-01T19:02:04.150705+00:00|False"
  },
  "tennis|Grabher J.|Ku Y.": {
-  "checkedAt": "2027-01-01T14:51:49.018262+00:00",
+  "checkedAt": "2027-01-01T19:02:04.150705+00:00",
   "source": null,
   "confirmed": false,
   "side": "home",
@@ -12754,17 +14380,28 @@
   "signals": [],
   "status": "unknown",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2027-01-01T14:51:49.018262+00:00|False"
+  "aiSummarySig": "2027-01-01T19:02:04.150705+00:00|False"
  },
  "basketball|Michigan State W|Iowa Hawkeyes W": {
-  "checkedAt": "2027-01-01T16:01:58.539072+00:00",
-  "source": null,
+  "checkedAt": "2027-01-01T19:02:04.150705+00:00",
+  "source": "llm",
   "confirmed": false,
   "side": "away",
+  "home": [],
+  "away": [],
+  "sources": [
+   "https://www.cbssports.com/womens-college-basketball/teams/MICHST/michigan-state-spartans/injuries/",
+   "https://www.cbssports.com/womens-college-basketball/teams/IOWA/iowa-hawkeyes/injuries/",
+   "https://azmango.com/ncaaw/games/401922066/",
+   "https://theoddsboard.com/picks/iowa-hawkeyes-vs-michigan-state-spartans-womens-jan-1-2027/",
+   "https://msuspartans.com/news/2026/12/31/womens-basketball-msu-celebrates-the-new-year-hosting-no-8-9-iowa"
+  ],
+  "lineup": null,
   "board": "ok",
   "top_block": false,
-  "unknown": true,
-  "llmAt": "2027-01-01T16:01:58.539072+00:00",
+  "netStars": 0,
+  "netKey": 0,
+  "llmAt": "2027-01-01T19:02:04.150705+00:00",
   "sport": "basketball",
   "eventId": 17117551,
   "teams": {
@@ -12826,27 +14463,38 @@
    }
   },
   "signals": [],
-  "status": "unknown",
+  "status": "no_key_absence",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2027-01-01T16:01:58.539072+00:00|False"
+  "aiSummarySig": "2027-01-01T19:02:04.150705+00:00|False"
  },
  "tennis|Friedsam A-L.|Siskova A.": {
-  "checkedAt": "2027-01-01T16:01:58.539072+00:00",
-  "source": null,
+  "checkedAt": "2027-01-01T19:02:04.150705+00:00",
+  "source": "llm",
   "confirmed": false,
   "side": "away",
+  "home": [],
+  "away": [],
+  "sources": [
+   "https://www.wtatennis.com/tournaments/1049/auckland/2027/scores/RS023",
+   "https://en.tennistemple.com/match/friedsam-siskova-auckland-2027/9573857/",
+   "https://scores24.live/en/tennis/m-01-01-2027-friedsam-anna-lena-siskova-anna",
+   "https://www.flashscore.com/tennis/wta-singles/auckland/",
+   "https://sportybell.com/tennis/match/friedsam-a-l-vs-siskova-a-3893189/"
+  ],
+  "lineup": null,
   "board": "ok",
   "top_block": false,
-  "unknown": true,
-  "llmAt": "2027-01-01T16:01:58.539072+00:00",
+  "netStars": 0,
+  "netKey": 0,
+  "llmAt": "2027-01-01T19:02:04.150705+00:00",
   "sport": "tennis",
   "signals": [],
-  "status": "unknown",
+  "status": "no_key_absence",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2027-01-01T16:01:58.539072+00:00|False"
+  "aiSummarySig": "2027-01-01T19:02:04.150705+00:00|False"
  },
  "hockey|Seattle Torrent K|New York Sirens K": {
-  "checkedAt": "2027-01-01T16:01:58.539072+00:00",
+  "checkedAt": "2027-01-01T19:02:04.150705+00:00",
   "source": null,
   "confirmed": false,
   "side": "home",
@@ -12880,7 +14528,7 @@
   "signals": [],
   "status": "unknown",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2027-01-01T16:01:58.539072+00:00|False"
+  "aiSummarySig": "2027-01-01T19:02:04.150705+00:00|False"
  },
  "table_tennis|Nechyporuk V.|Zeniuk A.": {
   "checkedAt": "2027-01-01T16:01:58.539072+00:00",
