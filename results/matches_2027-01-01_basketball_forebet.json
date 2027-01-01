@@ -44074,7 +44074,7 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 294,
+        "votes": 582,
         "homeProb": 57,
         "awayProb": 43,
         "url": "https://www.sofascore.com/basketball/match/17461326",
@@ -49496,9 +49496,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 275,
-        "homeProb": 91,
-        "awayProb": 9,
+        "votes": 522,
+        "homeProb": 88,
+        "awayProb": 12,
         "url": "https://www.sofascore.com/basketball/match/17461327",
         "orientation": "direct",
         "unavailable": false,
@@ -59846,9 +59846,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 198,
-        "homeProb": 69,
-        "awayProb": 31,
+        "votes": 558,
+        "homeProb": 63,
+        "awayProb": 37,
         "url": "https://www.sofascore.com/basketball/match/17461330",
         "orientation": "direct",
         "unavailable": false,
@@ -64897,9 +64897,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 185,
-        "homeProb": 89,
-        "awayProb": 11,
+        "votes": 418,
+        "homeProb": 85,
+        "awayProb": 15,
         "url": "https://www.sofascore.com/basketball/match/17461334",
         "orientation": "direct",
         "unavailable": false,
@@ -67618,11 +67618,11 @@
         }
       },
       "ai": {
-        "prediction": null,
-        "confidence": null,
-        "recommendation": null,
-        "reasoning": null,
-        "provider": null
+        "prediction": "Quinnipiac is expected to secure a comfortable victory, leveraging their superior Elo rating and dominant historical record against St. Peters. The statistical gap between the two teams suggests a high probability of an away win.",
+        "confidence": 88,
+        "recommendation": "HIGH",
+        "reasoning": "Quinnipiac holds a perfect 3-0 record in the last three head-to-head meetings, establishing a clear psychological and tactical edge. While both teams have struggled recently, Quinnipiac enters with better momentum, having won three of their last five games compared to St. Peters' single win in their last ten. The Elo rating gap (1472.2 for Quinnipiac vs. 1377.3 for St. Peters) confirms the talent disparity, and the PicklyPro model identifies a significant 34 percentage point gap in win probability. Bookmaker odds of 1.38 for the away win align with the model's fair odds assessment, indicating that the market correctly favors the Bobcats. Given St. Peters' poor home record (2-10 this season), the risk of an upset is statistically minimal.",
+        "provider": "gemini:gemini-3.1-flash-lite"
       },
       "aiDecision": null,
       "injuries": null,
@@ -67676,9 +67676,9 @@
       "source": "pickly_engine",
       "matchUrl": "https://www.livesport.com/pl/mecz/Ct831ZoD/",
       "forebetUrl": null,
-      "qualifies": false,
+      "qualifies": true,
       "channelQualifies": false,
-      "emailQualifies": false,
+      "emailQualifies": true,
       "skipReasons": [
         "brak_kursow"
       ],
@@ -68826,24 +68826,24 @@
       "earlySeason": false,
       "seasonFormConflict": false,
       "staleModel": false,
-      "marketGapPp": null,
+      "marketGapPp": -1.2,
       "predictionGradeRaw": null,
       "sofascore": {
-        "found": null,
+        "found": false,
         "votes": null,
         "homeProb": null,
         "awayProb": null,
-        "url": null,
-        "orientation": null,
-        "unavailable": null,
-        "skipReason": null
+        "url": "https://www.sofascore.com/basketball/match/16586159",
+        "orientation": "mismatch",
+        "unavailable": false,
+        "skipReason": "zly_mecz"
       },
       "odds": {
-        "home": null,
+        "home": 3.0,
         "draw": null,
-        "away": null,
-        "source": null,
-        "bookmaker": null,
+        "away": 1.4,
+        "source": "pinnacle",
+        "bookmaker": "Pinnacle",
         "note": "brak_kursow|sofascore_zle_dopasowanie",
         "forebet": {
           "home": null,
@@ -68852,11 +68852,11 @@
         }
       },
       "ai": {
-        "prediction": null,
-        "confidence": null,
-        "recommendation": null,
-        "reasoning": null,
-        "provider": null
+        "prediction": "Monmouth is the superior team based on Elo ratings and recent form, making them the clear favorite to secure an away victory. The statistical model and bookmaker odds align in projecting a comfortable win for the visitors.",
+        "confidence": 82,
+        "recommendation": "HIGH",
+        "reasoning": "Monmouth enters this matchup with a superior Elo rating of 1600.6 compared to UNC Wilmington’s 1556.7, reflecting a higher level of opponent-adjusted performance. While UNC Wilmington has shown flashes of success, their home form is inconsistent (6-4 in their last ten home games), whereas Monmouth has demonstrated strong momentum by winning three consecutive away games. The PicklyPro engine assigns a 67% probability to an away win, which is well-supported by the bookmaker odds of 1.4 for Monmouth. Historically, Monmouth holds a 2-1 edge in the last three head-to-head meetings, further validating their status as the more reliable side. Given the significant gap in performance metrics and the current trajectory of both teams, the risk of an upset is relatively low.",
+        "provider": "gemini:gemini-3.1-flash-lite"
       },
       "aiDecision": null,
       "injuries": null,
@@ -68864,13 +68864,14 @@
       "scoring": {
         "pick": "2",
         "prob": 55.4,
-        "ev": null,
-        "edge": null,
+        "ev": -0.078,
+        "edge": -5.6,
         "sources": 3,
         "components": {
           "forebet": 0.54,
           "h2h": 0.667,
-          "form": 0.55
+          "form": 0.55,
+          "odds": 0.682
         }
       },
       "predictionGrade": "D",

@@ -22952,7 +22952,9 @@
       "qualifies": true,
       "channelQualifies": true,
       "emailQualifies": true,
-      "skipReasons": [],
+      "skipReasons": [
+        "kurs_ponizej_progu"
+      ],
       "forebet": {
         "prediction": "2",
         "probability": 61.0,
@@ -28238,9 +28240,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 43,
-        "homeProb": 7,
-        "awayProb": 93,
+        "votes": 72,
+        "homeProb": 12,
+        "awayProb": 88,
         "url": "https://www.sofascore.com/ice-hockey/match/17158252",
         "orientation": "direct",
         "unavailable": false,
@@ -29661,9 +29663,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 60,
-        "homeProb": 13,
-        "awayProb": 87,
+        "votes": 92,
+        "homeProb": 18,
+        "awayProb": 82,
         "url": "https://www.sofascore.com/ice-hockey/match/16346689",
         "orientation": "direct",
         "unavailable": false,
@@ -29683,11 +29685,11 @@
         }
       },
       "ai": {
-        "prediction": null,
-        "confidence": null,
-        "recommendation": null,
-        "reasoning": null,
-        "provider": null
+        "prediction": "Despite the Railers' slight Elo advantage, the Lions' historical dominance in this matchup and the current betting value favor an away victory.",
+        "confidence": 62,
+        "recommendation": "MEDIUM",
+        "reasoning": "The Trois-Rivieres Lions hold a significant psychological edge with a 70% win rate in their last 10 head-to-head meetings against the Railers. While both teams are struggling with inconsistent form, the Lions' 2.1 odds offer better value compared to the Railers' 2.4, especially considering the PicklyPro model identifies a 6% gap favoring the away side. Worcester’s home record is mediocre at 14-14, mirroring their overall performance and suggesting no significant fortress advantage. The Elo ratings are relatively close (1514.8 vs 1482.3), but the opponent-adjusted performance metrics suggest the Lions have faced tougher competition recently. Given the volatility in both teams' recent 10-game stretches, the historical H2H trend remains the most reliable indicator for this outcome.",
+        "provider": "gemini:gemini-3.1-flash-lite"
       },
       "aiDecision": null,
       "injuries": null,
@@ -31092,7 +31094,9 @@
       "qualifies": true,
       "channelQualifies": true,
       "emailQualifies": true,
-      "skipReasons": [],
+      "skipReasons": [
+        "kurs_faworyta_1.97>1.85"
+      ],
       "forebet": {
         "prediction": "2",
         "probability": 48.0,
@@ -32412,9 +32416,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 37,
-        "homeProb": 46,
-        "awayProb": 54,
+        "votes": 65,
+        "homeProb": 43,
+        "awayProb": 57,
         "url": "https://www.sofascore.com/ice-hockey/match/16492662",
         "orientation": "direct",
         "unavailable": false,
@@ -35173,13 +35177,13 @@
       "marketGapPp": null,
       "predictionGradeRaw": null,
       "sofascore": {
-        "found": null,
-        "votes": null,
-        "homeProb": null,
-        "awayProb": null,
-        "url": null,
-        "orientation": null,
-        "unavailable": null,
+        "found": true,
+        "votes": 61,
+        "homeProb": 7,
+        "awayProb": 93,
+        "url": "https://www.sofascore.com/ice-hockey/match/16492661",
+        "orientation": "direct",
+        "unavailable": false,
         "skipReason": null
       },
       "odds": {
@@ -35196,13 +35200,20 @@
         }
       },
       "ai": {
-        "prediction": null,
-        "confidence": null,
-        "recommendation": null,
-        "reasoning": null,
-        "provider": null
+        "prediction": "The Vancouver Giants are heavily favored to secure a road victory given their superior Elo rating and dominant recent form compared to the struggling Prince George Cougars. The statistical model suggests a significant 42 percentage point gap in win probability, making the away win the clear choice.",
+        "confidence": 88,
+        "recommendation": "HIGH",
+        "reasoning": "Vancouver enters this matchup with a strong 6-4 record in the last 10 head-to-head meetings and a superior 23-15 season record compared to Prince George’s dismal 8-31 mark. The Cougars are currently mired in a severe slump, having lost 9 of their last 10 games, while the Giants have won 6 of their last 10, including a recent surge in away performance. The PicklyPro model aligns with the bookmaker odds, assigning a 66% probability to an away win and calculating fair odds of 1.52, which closely matches the current market price of 1.546. Prince George’s home form is equally concerning, with a 40% win rate in the H2H series and consistent losses throughout the season. Given the massive disparity in Elo ratings (1593.7 for Vancouver vs. 1375.3 for Prince George), the risk of an upset is statistically low.",
+        "provider": "gemini:gemini-3.1-flash-lite"
       },
-      "aiDecision": null,
+      "aiDecision": {
+        "source": "gemini-decision-1",
+        "approveProb": 0.122,
+        "action": "SKIP_TRAP",
+        "trapRisk": "medium",
+        "editorialScore": 0.14,
+        "confidence": 0.88
+      },
       "injuries": null,
       "injuryCounts": null,
       "scoring": {
@@ -35215,7 +35226,8 @@
           "forebet": 0.68,
           "h2h": 0.491,
           "form": 0.675,
-          "odds": 0.582
+          "odds": 0.582,
+          "sofascore": 0.59
         }
       },
       "predictionGrade": "D",
