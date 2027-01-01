@@ -20,8 +20,12 @@
       "matchUrl": "https://www.livesport.com/pl/mecz/siatkowka/herceg-novi-hxDW60YS/mladost-jL16uwK7/?mid=SlAWN0W9",
       "qualifies": true,
       "channelQualifies": true,
-      "channelSkipReasons": [],
-      "channelSkipWarnings": [],
+      "channelSkipReasons": [
+        "base_qualification_failed"
+      ],
+      "channelSkipWarnings": [
+        "fan_vote_missing"
+      ],
       "h2h": {
         "home": 1,
         "draw": 0,
@@ -259,8 +263,12 @@
       "matchUrl": "https://www.livesport.com/pl/mecz/siatkowka/buducnost-podgorica-zLv8l80E/nova-kbm-branik-8plWwlxa/?mid=028vMv1M",
       "qualifies": true,
       "channelQualifies": true,
-      "channelSkipReasons": [],
-      "channelSkipWarnings": [],
+      "channelSkipReasons": [
+        "base_qualification_failed"
+      ],
+      "channelSkipWarnings": [
+        "fan_vote_missing"
+      ],
       "h2h": {
         "home": 1,
         "draw": 0,
@@ -496,8 +504,12 @@
       "matchUrl": "https://www.livesport.com/pl/mecz/siatkowka/kal-jumbos-8M5iVMap/samsung-blue-fangs-nD4eUtFj/?mid=lMeDYEdc",
       "qualifies": true,
       "channelQualifies": true,
-      "channelSkipReasons": [],
-      "channelSkipWarnings": [],
+      "channelSkipReasons": [
+        "base_qualification_failed"
+      ],
+      "channelSkipWarnings": [
+        "fan_vote_missing"
+      ],
       "h2h": {
         "home": 4,
         "draw": 0,
@@ -725,8 +737,12 @@
       "matchUrl": "https://www.livesport.com/pl/mecz/siatkowka/gs-caltex-riEiDeyf/soop-soopers-rVt1bi5M/?mid=2yCntqxP",
       "qualifies": true,
       "channelQualifies": true,
-      "channelSkipReasons": [],
-      "channelSkipWarnings": [],
+      "channelSkipReasons": [
+        "base_qualification_failed"
+      ],
+      "channelSkipWarnings": [
+        "fan_vote_missing"
+      ],
       "h2h": {
         "home": 5,
         "draw": 0,
@@ -967,35 +983,151 @@
         "total": 5,
         "winRate": 20
       },
-      "homeForm": [],
-      "awayForm": [],
-      "homeFormHome": [],
-      "awayFormAway": [],
+      "homeForm": [
+        "L",
+        "W",
+        "L",
+        "L",
+        "L"
+      ],
+      "awayForm": [
+        "L",
+        "L",
+        "L",
+        "L",
+        "W"
+      ],
+      "homeFormHome": [
+        "L",
+        "W",
+        "W",
+        "L",
+        "W"
+      ],
+      "awayFormAway": [
+        "L",
+        "L",
+        "L",
+        "W",
+        "L"
+      ],
       "formAdvantage": false,
       "earlySeason": false,
       "seasonFormConflict": false,
       "form": {
-        "home": [],
-        "away": [],
-        "homeAtHome": [],
-        "awayAtAway": [],
-        "homeClean": null,
-        "awayClean": null,
-        "homeAtHomeClean": null,
-        "awayAtAwayClean": null,
-        "homeCup": null,
-        "awayCup": null,
-        "homeCupCompetitions": null,
-        "awayCupCompetitions": null,
-        "homeCompetitions": null,
-        "awayCompetitions": null,
-        "homeSeason": null,
-        "awaySeason": null,
-        "homeAtHomeSeason": null,
-        "awayAtAwaySeason": null,
-        "homeSeasonMatches": null,
-        "awaySeasonMatches": null,
-        "friendliesExcluded": null
+        "home": [
+          "L",
+          "W",
+          "L",
+          "L",
+          "L"
+        ],
+        "away": [
+          "L",
+          "L",
+          "L",
+          "L",
+          "W"
+        ],
+        "homeAtHome": [
+          "L",
+          "W",
+          "W",
+          "L",
+          "W"
+        ],
+        "awayAtAway": [
+          "L",
+          "L",
+          "L",
+          "W",
+          "L"
+        ],
+        "homeClean": [
+          "L",
+          "W",
+          "L",
+          "L",
+          "L"
+        ],
+        "awayClean": [
+          "L",
+          "L",
+          "L",
+          "L",
+          "W"
+        ],
+        "homeAtHomeClean": [
+          "L",
+          "W",
+          "W",
+          "L",
+          "W"
+        ],
+        "awayAtAwayClean": [
+          "L",
+          "L",
+          "L",
+          "W",
+          "L"
+        ],
+        "homeCup": [
+          "L",
+          "L"
+        ],
+        "awayCup": [
+          "L",
+          "L"
+        ],
+        "homeCupCompetitions": [
+          "Puchar Polski Kobiety (Polska)",
+          "CEV Cup - Kobiety (Europa)"
+        ],
+        "awayCupCompetitions": [
+          "Puchar Polski Kobiety (Polska)",
+          "Liga Mistrzyń (Europa)"
+        ],
+        "homeCompetitions": [
+          "Puchar Polski Kobiety (Polska)",
+          "TAURON Liga Kobiet (Polska)",
+          "CEV Cup - Kobiety (Europa)"
+        ],
+        "awayCompetitions": [
+          "Puchar Polski Kobiety (Polska)",
+          "TAURON Liga Kobiet (Polska)",
+          "Liga Mistrzyń (Europa)"
+        ],
+        "homeSeason": [
+          "L",
+          "W",
+          "L",
+          "L",
+          "L"
+        ],
+        "awaySeason": [
+          "L",
+          "L",
+          "L",
+          "L",
+          "W"
+        ],
+        "homeAtHomeSeason": [
+          "L",
+          "W",
+          "W",
+          "L",
+          "W"
+        ],
+        "awayAtAwaySeason": [
+          "L",
+          "L",
+          "L",
+          "W",
+          "L"
+        ],
+        "homeSeasonMatches": 5,
+        "awaySeasonMatches": 5,
+        "friendliesExcluded": 0
       },
       "category": null,
       "nationalFriendly": false,
