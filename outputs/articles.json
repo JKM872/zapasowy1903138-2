@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T15:54:41Z",
+  "updatedAt": "2027-01-01T16:08:44Z",
   "count": 345,
   "lastRunTokenStats": {
     "inputTokens": 0,
@@ -19,7 +19,7 @@
       "slug": "2027-01-01-football-arsenal-vs-ipswich-town",
       "date": "2027-01-01",
       "time": "15:00",
-      "publishedAt": "2027-01-01T15:54:41Z",
+      "publishedAt": "2027-01-01T16:08:44Z",
       "sport": "football",
       "league": "England - Premier League",
       "home": "Arsenal",
@@ -54,11 +54,11 @@
         {
           "heading": "PicklyPro Model Outlook",
           "paragraphs": [
-            "PicklyPro's calibrated Decision Manager rates this setup at 61% approval with medium trap risk. Current model pricing favors UNDER 3.25 at 2.0, backed by a 19.1% modeled edge."
+            "PicklyPro's calibrated Decision Manager rates this setup at 53% approval with medium trap risk. Current model pricing favors UNDER 3.25 at 2.0, backed by a 19.1% modeled edge."
           ]
         }
       ],
-      "verdictSummary": "PicklyPro's calibrated Decision Manager rates this setup at 61% approval with medium trap risk. Current model pricing favors UNDER 3.25 at 2.0, backed by a 19.1% modeled edge.",
+      "verdictSummary": "PicklyPro's calibrated Decision Manager rates this setup at 53% approval with medium trap risk. Current model pricing favors UNDER 3.25 at 2.0, backed by a 19.1% modeled edge.",
       "keyMetrics": [
         {
           "label": "Bookmaker Line",
@@ -134,17 +134,17 @@
       "writerModel": "pickly-data-desk",
       "decisionManager": {
         "source": "gemini-decision-1",
-        "approveProb": 0.607,
-        "action": "PUBLISH_STRONG",
+        "approveProb": 0.53,
+        "action": "PUBLISH_STANDARD",
         "trapRisk": "medium",
-        "editorialScore": 0.471,
-        "confidence": 0.411
+        "editorialScore": 0.565,
+        "confidence": 0.427
       },
       "editorialQa": {
         "source": "gemini-decision-1",
         "approved": false,
-        "factualProb": 0.616,
-        "toneProb": 0.233,
+        "factualProb": 0.63,
+        "toneProb": 0.24,
         "qualityTier": "solid"
       },
       "modelPick": {
@@ -164,7 +164,7 @@
       "slug": "2027-01-01-football-bournemouth-vs-aston-villa",
       "date": "2027-01-01",
       "time": "17:30",
-      "publishedAt": "2027-01-01T15:54:41Z",
+      "publishedAt": "2027-01-01T16:08:44Z",
       "sport": "football",
       "league": "England - Premier League",
       "home": "Bournemouth",
@@ -305,7 +305,7 @@
       "slug": "2027-01-01-football-monza-vs-ac-milan",
       "date": "2027-01-01",
       "time": "19:45",
-      "publishedAt": "2027-01-01T15:54:41Z",
+      "publishedAt": "2027-01-01T16:08:44Z",
       "sport": "football",
       "league": "Italy - Serie A",
       "home": "Monza",
@@ -425,7 +425,7 @@
       "slug": "2027-01-01-hockey-nashville-predators-vs-florida-panthers",
       "date": "2027-01-01",
       "time": "01.01.2027 19:00",
-      "publishedAt": "2027-01-01T15:54:41Z",
+      "publishedAt": "2027-01-01T16:08:44Z",
       "sport": "hockey",
       "league": "NHL",
       "home": "Nashville Predators",
@@ -442,7 +442,7 @@
         {
           "heading": "Matchup Overview and Market Line",
           "paragraphs": [
-            "NHL action brings Nashville Predators against Florida Panthers on 2027-01-01 at 01.01.2027 19:00 UTC. Bookmakers currently center the Total 6.0 line around 6.0 at odds of 2.0. Over the combined recent sample tracked by PicklyPro, the target side has landed in 10 of 18 matches (56%), creating a measurable gap against implied market pricing."
+            "NHL action brings Nashville Predators against Florida Panthers on 2027-01-01 at 01.01.2027 19:00 UTC. Bookmakers currently center the Total 6.0 line around 6.0 at odds of 2.01. Over the combined recent sample tracked by PicklyPro, the target side has landed in 10 of 18 matches (56%), creating a measurable gap against implied market pricing."
           ]
         },
         {
@@ -460,11 +460,11 @@
         {
           "heading": "PicklyPro Model Outlook",
           "paragraphs": [
-            "PicklyPro's calibrated Decision Manager rates this setup at 41% approval with medium trap risk. Current model pricing favors UNDER 6 at 2.0, backed by a 8.7% modeled edge."
+            "PicklyPro's calibrated Decision Manager rates this setup at 47% approval with medium trap risk. Current model pricing favors UNDER 6 at 2.01, backed by a 8.8% modeled edge."
           ]
         }
       ],
-      "verdictSummary": "PicklyPro's calibrated Decision Manager rates this setup at 41% approval with medium trap risk. Current model pricing favors UNDER 6 at 2.0, backed by a 8.7% modeled edge.",
+      "verdictSummary": "PicklyPro's calibrated Decision Manager rates this setup at 47% approval with medium trap risk. Current model pricing favors UNDER 6 at 2.01, backed by a 8.8% modeled edge.",
       "keyMetrics": [
         {
           "label": "Bookmaker Line",
@@ -520,25 +520,28 @@
       "writerModel": "pickly-data-desk",
       "decisionManager": {
         "source": "gemini-decision-1",
-        "approveProb": 0.41,
+        "approveProb": 0.469,
         "action": "PUBLISH_STANDARD",
         "trapRisk": "medium",
-        "editorialScore": 0.33,
-        "confidence": 0.383
+        "editorialScore": 0.414,
+        "confidence": 0.397
       },
       "editorialQa": {
-        "source": "deadline-fallback",
-        "publishReady": true
+        "source": "gemini-decision-1",
+        "approved": false,
+        "factualProb": 0.673,
+        "toneProb": 0.281,
+        "qualityTier": "solid"
       },
       "modelPick": {
         "grade": "B",
         "market": "over_under",
         "pickLabel": "UNDER 6",
         "line": 6.0,
-        "odds": 2.0,
+        "odds": 2.01,
         "bookmaker": "pinnacle",
-        "edgePct": 8.7,
-        "evPct": 17.4,
+        "edgePct": 8.8,
+        "evPct": 17.9,
         "modelProbPct": null
       }
     },
@@ -547,7 +550,7 @@
       "slug": "2027-01-01-hockey-anaheim-ducks-vs-new-jersey-devils",
       "date": "2027-01-01",
       "time": "01.01.2027 21:00",
-      "publishedAt": "2027-01-01T15:54:41Z",
+      "publishedAt": "2027-01-01T16:08:44Z",
       "sport": "hockey",
       "league": "NHL",
       "home": "Anaheim Ducks",
@@ -688,7 +691,7 @@
       "slug": "2027-01-01-football-southampton-vs-cardiff",
       "date": "2027-01-01",
       "time": "01.01.2027 15:00",
-      "publishedAt": "2027-01-01T15:54:41Z",
+      "publishedAt": "2027-01-01T16:08:44Z",
       "sport": "football",
       "league": "Championship",
       "home": "Southampton",
@@ -760,11 +763,8 @@
         "confidence": 0.462
       },
       "editorialQa": {
-        "source": "gemini-decision-1",
-        "approved": false,
-        "factualProb": 0.85,
-        "toneProb": 0.361,
-        "qualityTier": "solid"
+        "source": "deadline-fallback",
+        "publishReady": true
       },
       "modelPick": {
         "grade": "A",
@@ -780,7 +780,7 @@
       "slug": "2027-01-01-football-sunderland-vs-hull-city",
       "date": "2027-01-01",
       "time": "15:00",
-      "publishedAt": "2027-01-01T15:54:41Z",
+      "publishedAt": "2027-01-01T16:08:44Z",
       "sport": "football",
       "league": "England - Premier League",
       "home": "Sunderland",
@@ -914,6 +914,319 @@
         "bookmaker": "pinnacle",
         "edgePct": 5.5,
         "evPct": 10.0,
+        "modelProbPct": null
+      }
+    },
+    {
+      "id": "dbb8251c8e7e",
+      "slug": "2027-01-01-basketball-riesen-ludwigsburg-vs-rasta-vechta",
+      "date": "2027-01-01",
+      "time": "17:30",
+      "publishedAt": "2027-01-01T16:08:44Z",
+      "sport": "basketball",
+      "league": "Germany - Bundesliga",
+      "home": "Riesen Ludwigsburg",
+      "away": "Rasta Vechta",
+      "headline": "Riesen Ludwigsburg vs Rasta Vechta Prediction & Odds: 64% Line Trend (Jan 1)",
+      "deck": "Riesen Ludwigsburg host Rasta Vechta in Germany - Bundesliga (2027-01-01), with the Pinnacle Total 175.5 line drawing sharp analytical interest. PicklyPro breaks down recent scoring form, head-to-head coverage, and team availability before kick-off.",
+      "tacticalAngle": "Germany - Bundesliga: 64% historical cover",
+      "keyTakeaways": [
+        "Combined sample hit rate: 14/22 (64%) across recent team matches and H2H.",
+        "PicklyPro model projects 167.5 total versus the pinnacle line of 175.5.",
+        "Head-to-head meetings covered the target threshold in 1/2 (50%) clashes."
+      ],
+      "sections": [
+        {
+          "heading": "Matchup Overview and Market Line",
+          "paragraphs": [
+            "Germany - Bundesliga action brings Riesen Ludwigsburg against Rasta Vechta on 2027-01-01 at 17:30 UTC. Bookmakers currently center the Total 175.5 line around 175.5 at odds of 1.92. Over the combined recent sample tracked by PicklyPro, the target side has landed in 14 of 22 matches (64%), creating a measurable gap against implied market pricing."
+          ]
+        },
+        {
+          "heading": "Recent Form and H2H Line Coverage",
+          "paragraphs": [
+            "Recent numbers paint a clear profile: Riesen Ludwigsburg have hit the mark in 7 of their last 10 outings (70%); Rasta Vechta check in at 6 of 10 (60%); head-to-head history sits at 1/2 (50%) with recent scorelines 72-75, 121-102."
+          ]
+        },
+        {
+          "heading": "Lineups, Injuries and Tactical Context",
+          "paragraphs": [
+            "No major late absences are currently flagged on our lineup feeds for Riesen Ludwigsburg or Rasta Vechta. That puts the focus squarely on baseline scoring pace, venue splits, and closing line value."
+          ]
+        },
+        {
+          "heading": "PicklyPro Model Outlook",
+          "paragraphs": [
+            "PicklyPro's calibrated Decision Manager rates this setup at 50% approval with medium trap risk. Current model pricing favors UNDER 175.5 at 1.92, backed by a 12.1% modeled edge."
+          ]
+        }
+      ],
+      "verdictSummary": "PicklyPro's calibrated Decision Manager rates this setup at 50% approval with medium trap risk. Current model pricing favors UNDER 175.5 at 1.92, backed by a 12.1% modeled edge.",
+      "keyMetrics": [
+        {
+          "label": "Bookmaker Line",
+          "value": "175.5 (Pinnacle)"
+        },
+        {
+          "label": "Model Projection",
+          "value": "167.5"
+        },
+        {
+          "label": "H2H + Recent Cover",
+          "value": "14/22 (64%)"
+        },
+        {
+          "label": "H2H Cover",
+          "value": "1/2 (50%)"
+        }
+      ],
+      "availability": null,
+      "droppingOdds": null,
+      "coverPath": "outputs/articles_covers/2027-01-01-basketball-riesen-ludwigsburg-vs-rasta-vechta.jpg",
+      "coverSource": "pickly-matchday-card",
+      "readingTimeMin": 2,
+      "writerModel": "pickly-data-desk",
+      "decisionManager": {
+        "source": "gemini-decision-1",
+        "approveProb": 0.497,
+        "action": "PUBLISH_STANDARD",
+        "trapRisk": "medium",
+        "editorialScore": 0.264,
+        "confidence": 0.419
+      },
+      "editorialQa": {
+        "source": "deadline-fallback",
+        "publishReady": true
+      },
+      "modelPick": {
+        "grade": "B",
+        "market": "over_under",
+        "pickLabel": "UNDER 175.5",
+        "line": 175.5,
+        "odds": 1.92,
+        "bookmaker": "pinnacle",
+        "edgePct": 12.1,
+        "evPct": 23.3,
+        "modelProbPct": null
+      }
+    },
+    {
+      "id": "689c91c9d464",
+      "slug": "2027-01-01-football-newry-city-vs-rathfriland",
+      "date": "2027-01-01",
+      "time": "01.01.2027 16:00",
+      "publishedAt": "2027-01-01T16:08:44Z",
+      "sport": "football",
+      "league": "NIFL Championship",
+      "home": "Newry City",
+      "away": "Rathfriland",
+      "headline": "Newry City vs Rathfriland Prediction & Odds: 77% Line Trend (Jan 1)",
+      "deck": "Newry City host Rathfriland in NIFL Championship (2027-01-01), with the Pinnacle Total 3.0 line drawing sharp analytical interest. PicklyPro breaks down recent scoring form, head-to-head coverage, and team availability before kick-off.",
+      "tacticalAngle": "NIFL Championship: 77% historical cover",
+      "keyTakeaways": [
+        "Combined sample hit rate: 10/13 (77%) across recent team matches and H2H.",
+        "PicklyPro model projects 2.79 total versus the pinnacle line of 3.0.",
+        "Availability tracker flagged 0 home and 0 away status notes."
+      ],
+      "sections": [
+        {
+          "heading": "Matchup Overview and Market Line",
+          "paragraphs": [
+            "NIFL Championship action brings Newry City against Rathfriland on 2027-01-01 at 01.01.2027 16:00 UTC. Bookmakers currently center the Total 3.0 line around 3.0 at odds of 1.84. Over the combined recent sample tracked by PicklyPro, the target side has landed in 10 of 13 matches (77%), creating a measurable gap against implied market pricing."
+          ]
+        },
+        {
+          "heading": "Recent Form and H2H Line Coverage",
+          "paragraphs": [
+            "Recent numbers paint a clear profile: Newry City have hit the mark in 5 of their last 5 outings (100%); Rathfriland check in at 5 of 8 (62%)."
+          ]
+        },
+        {
+          "heading": "Lineups, Injuries and Tactical Context",
+          "paragraphs": [
+            "No major late absences are currently flagged on our lineup feeds for Newry City or Rathfriland. That puts the focus squarely on baseline scoring pace, venue splits, and closing line value."
+          ]
+        },
+        {
+          "heading": "PicklyPro Model Outlook",
+          "paragraphs": [
+            "PicklyPro's calibrated Decision Manager rates this setup at 66% approval with medium trap risk. Because this matchup qualifies as a high-conviction Grade A selection, the exact side, expected value, and stake size are unlocked for PicklyPro Pass members in the model box below."
+          ]
+        }
+      ],
+      "verdictSummary": "PicklyPro's calibrated Decision Manager rates this setup at 66% approval with medium trap risk. Because this matchup qualifies as a high-conviction Grade A selection, the exact side, expected value, and stake size are unlocked for PicklyPro Pass members in the model box below.",
+      "keyMetrics": [
+        {
+          "label": "Bookmaker Line",
+          "value": "3.0 (Pinnacle)"
+        },
+        {
+          "label": "Model Projection",
+          "value": "2.79"
+        },
+        {
+          "label": "H2H + Recent Cover",
+          "value": "10/13 (77%)"
+        }
+      ],
+      "availability": {
+        "home": [],
+        "away": []
+      },
+      "droppingOdds": null,
+      "coverPath": "outputs/articles_covers/2027-01-01-football-newry-city-vs-rathfriland.jpg",
+      "coverSource": "pickly-matchday-card",
+      "readingTimeMin": 2,
+      "writerModel": "pickly-data-desk",
+      "decisionManager": {
+        "source": "gemini-decision-1",
+        "approveProb": 0.66,
+        "action": "PUBLISH_STANDARD",
+        "trapRisk": "medium",
+        "editorialScore": 0.071,
+        "confidence": 0.433
+      },
+      "editorialQa": {
+        "source": "deadline-fallback",
+        "publishReady": true
+      },
+      "modelPick": {
+        "grade": "A",
+        "market": "over_under",
+        "line": 3.0,
+        "bookmaker": "pinnacle",
+        "locked": true,
+        "vaultLocked": true
+      }
+    },
+    {
+      "id": "30f808f9b611",
+      "slug": "2027-01-01-basketball-houston-rockets-vs-dallas-mavericks",
+      "date": "2027-01-01",
+      "time": "01:40",
+      "publishedAt": "2027-01-01T16:08:44Z",
+      "sport": "basketball",
+      "league": "NBA",
+      "home": "Houston Rockets",
+      "away": "Dallas Mavericks",
+      "headline": "Houston Rockets vs Dallas Mavericks Prediction & Odds: 68% Line Trend (Jan 1)",
+      "deck": "Houston Rockets host Dallas Mavericks in NBA (2027-01-01), with the Pinnacle Total 221.0 line drawing sharp analytical interest. PicklyPro breaks down recent scoring form, head-to-head coverage, and team availability before kick-off.",
+      "tacticalAngle": "NBA: 68% historical cover",
+      "keyTakeaways": [
+        "Combined sample hit rate: 15/22 (68%) across recent team matches and H2H.",
+        "PicklyPro model projects 228.8 total versus the pinnacle line of 221.0.",
+        "Head-to-head meetings covered the target threshold in 3/3 (100%) clashes.",
+        "Availability tracker flagged 2 home and 5 away status notes."
+      ],
+      "sections": [
+        {
+          "heading": "Matchup Overview and Market Line",
+          "paragraphs": [
+            "NBA action brings Houston Rockets against Dallas Mavericks on 2027-01-01 at 01:40 UTC. Bookmakers currently center the Total 221.0 line around 221.0 at odds of 1.95. Over the combined recent sample tracked by PicklyPro, the target side has landed in 15 of 22 matches (68%), creating a measurable gap against implied market pricing."
+          ]
+        },
+        {
+          "heading": "Recent Form and H2H Line Coverage",
+          "paragraphs": [
+            "Recent numbers paint a clear profile: Houston Rockets have hit the mark in 6 of their last 10 outings (60%); Dallas Mavericks check in at 6 of 9 (67%); head-to-head history sits at 3/3 (100%) with recent scorelines 116-111, 115-132, 117-135."
+          ]
+        },
+        {
+          "heading": "Lineups, Injuries and Tactical Context",
+          "paragraphs": [
+            "Team news could tilt tempo and rotation. For Houston Rockets, monitor: Tari Eason (doubtful), Julian Phillips (doubtful). For Dallas Mavericks, key status notes include: Daniel Gafford (doubtful), Tobi Lawal (out), Kyrie Irving (out), Caleb Martin (doubtful). Always verify final confirmed lineups in the hour before kick-off."
+          ]
+        },
+        {
+          "heading": "PicklyPro Model Outlook",
+          "paragraphs": [
+            "PicklyPro's calibrated Decision Manager rates this setup at 19% approval with medium trap risk. Current model pricing favors OVER 221 at 1.95, backed by a 15.1% modeled edge."
+          ]
+        }
+      ],
+      "verdictSummary": "PicklyPro's calibrated Decision Manager rates this setup at 19% approval with medium trap risk. Current model pricing favors OVER 221 at 1.95, backed by a 15.1% modeled edge.",
+      "keyMetrics": [
+        {
+          "label": "Bookmaker Line",
+          "value": "221.0 (Pinnacle)"
+        },
+        {
+          "label": "Model Projection",
+          "value": "228.8"
+        },
+        {
+          "label": "H2H + Recent Cover",
+          "value": "15/22 (68%)"
+        },
+        {
+          "label": "H2H Cover",
+          "value": "3/3 (100%)"
+        },
+        {
+          "label": "Lineup Alerts",
+          "value": "7 flagged"
+        }
+      ],
+      "availability": {
+        "home": [
+          {
+            "player": "Tari Eason",
+            "status": "doubtful"
+          },
+          {
+            "player": "Julian Phillips",
+            "status": "doubtful"
+          }
+        ],
+        "away": [
+          {
+            "player": "Daniel Gafford",
+            "status": "doubtful"
+          },
+          {
+            "player": "Tobi Lawal",
+            "status": "out"
+          },
+          {
+            "player": "Kyrie Irving",
+            "status": "out"
+          },
+          {
+            "player": "Caleb Martin",
+            "status": "doubtful"
+          },
+          {
+            "player": "Dereck Lively II",
+            "status": "out"
+          }
+        ]
+      },
+      "droppingOdds": null,
+      "coverPath": "outputs/articles_covers/2027-01-01-basketball-houston-rockets-vs-dallas-mavericks.jpg",
+      "coverSource": "pickly-matchday-card",
+      "readingTimeMin": 2,
+      "writerModel": "pickly-data-desk",
+      "decisionManager": {
+        "source": "gemini-decision-1",
+        "approveProb": 0.193,
+        "action": "SKIP_TRAP",
+        "trapRisk": "medium",
+        "editorialScore": 0.382,
+        "confidence": 0.515
+      },
+      "editorialQa": {
+        "source": "deadline-fallback",
+        "publishReady": true
+      },
+      "modelPick": {
+        "grade": "B",
+        "market": "over_under",
+        "pickLabel": "OVER 221",
+        "line": 221.0,
+        "odds": 1.95,
+        "bookmaker": "pinnacle",
+        "edgePct": 15.1,
+        "evPct": 29.5,
         "modelProbPct": null
       }
     },
@@ -1052,319 +1365,6 @@
         "bookmaker": "pinnacle",
         "edgePct": 5.5,
         "evPct": 11.2,
-        "modelProbPct": null
-      }
-    },
-    {
-      "id": "dbb8251c8e7e",
-      "slug": "2027-01-01-basketball-riesen-ludwigsburg-vs-rasta-vechta",
-      "date": "2027-01-01",
-      "time": "17:30",
-      "publishedAt": "2027-01-01T15:54:41Z",
-      "sport": "basketball",
-      "league": "Germany - Bundesliga",
-      "home": "Riesen Ludwigsburg",
-      "away": "Rasta Vechta",
-      "headline": "Riesen Ludwigsburg vs Rasta Vechta Prediction & Odds: 64% Line Trend (Jan 1)",
-      "deck": "Riesen Ludwigsburg host Rasta Vechta in Germany - Bundesliga (2027-01-01), with the Pinnacle Total 175.5 line drawing sharp analytical interest. PicklyPro breaks down recent scoring form, head-to-head coverage, and team availability before kick-off.",
-      "tacticalAngle": "Germany - Bundesliga: 64% historical cover",
-      "keyTakeaways": [
-        "Combined sample hit rate: 14/22 (64%) across recent team matches and H2H.",
-        "PicklyPro model projects 167.5 total versus the pinnacle line of 175.5.",
-        "Head-to-head meetings covered the target threshold in 1/2 (50%) clashes."
-      ],
-      "sections": [
-        {
-          "heading": "Matchup Overview and Market Line",
-          "paragraphs": [
-            "Germany - Bundesliga action brings Riesen Ludwigsburg against Rasta Vechta on 2027-01-01 at 17:30 UTC. Bookmakers currently center the Total 175.5 line around 175.5 at odds of 1.92. Over the combined recent sample tracked by PicklyPro, the target side has landed in 14 of 22 matches (64%), creating a measurable gap against implied market pricing."
-          ]
-        },
-        {
-          "heading": "Recent Form and H2H Line Coverage",
-          "paragraphs": [
-            "Recent numbers paint a clear profile: Riesen Ludwigsburg have hit the mark in 7 of their last 10 outings (70%); Rasta Vechta check in at 6 of 10 (60%); head-to-head history sits at 1/2 (50%) with recent scorelines 72-75, 121-102."
-          ]
-        },
-        {
-          "heading": "Lineups, Injuries and Tactical Context",
-          "paragraphs": [
-            "No major late absences are currently flagged on our lineup feeds for Riesen Ludwigsburg or Rasta Vechta. That puts the focus squarely on baseline scoring pace, venue splits, and closing line value."
-          ]
-        },
-        {
-          "heading": "PicklyPro Model Outlook",
-          "paragraphs": [
-            "PicklyPro's calibrated Decision Manager rates this setup at 50% approval with medium trap risk. Current model pricing favors UNDER 175.5 at 1.92, backed by a 12.1% modeled edge."
-          ]
-        }
-      ],
-      "verdictSummary": "PicklyPro's calibrated Decision Manager rates this setup at 50% approval with medium trap risk. Current model pricing favors UNDER 175.5 at 1.92, backed by a 12.1% modeled edge.",
-      "keyMetrics": [
-        {
-          "label": "Bookmaker Line",
-          "value": "175.5 (Pinnacle)"
-        },
-        {
-          "label": "Model Projection",
-          "value": "167.5"
-        },
-        {
-          "label": "H2H + Recent Cover",
-          "value": "14/22 (64%)"
-        },
-        {
-          "label": "H2H Cover",
-          "value": "1/2 (50%)"
-        }
-      ],
-      "availability": null,
-      "droppingOdds": null,
-      "coverPath": "outputs/articles_covers/2027-01-01-basketball-riesen-ludwigsburg-vs-rasta-vechta.jpg",
-      "coverSource": "pickly-matchday-card",
-      "readingTimeMin": 2,
-      "writerModel": "pickly-data-desk",
-      "decisionManager": {
-        "source": "gemini-decision-1",
-        "approveProb": 0.497,
-        "action": "PUBLISH_STANDARD",
-        "trapRisk": "medium",
-        "editorialScore": 0.264,
-        "confidence": 0.419
-      },
-      "editorialQa": {
-        "source": "deadline-fallback",
-        "publishReady": true
-      },
-      "modelPick": {
-        "grade": "B",
-        "market": "over_under",
-        "pickLabel": "UNDER 175.5",
-        "line": 175.5,
-        "odds": 1.92,
-        "bookmaker": "pinnacle",
-        "edgePct": 12.1,
-        "evPct": 23.3,
-        "modelProbPct": null
-      }
-    },
-    {
-      "id": "689c91c9d464",
-      "slug": "2027-01-01-football-newry-city-vs-rathfriland",
-      "date": "2027-01-01",
-      "time": "01.01.2027 16:00",
-      "publishedAt": "2027-01-01T15:54:41Z",
-      "sport": "football",
-      "league": "NIFL Championship",
-      "home": "Newry City",
-      "away": "Rathfriland",
-      "headline": "Newry City vs Rathfriland Prediction & Odds: 77% Line Trend (Jan 1)",
-      "deck": "Newry City host Rathfriland in NIFL Championship (2027-01-01), with the Pinnacle Total 3.0 line drawing sharp analytical interest. PicklyPro breaks down recent scoring form, head-to-head coverage, and team availability before kick-off.",
-      "tacticalAngle": "NIFL Championship: 77% historical cover",
-      "keyTakeaways": [
-        "Combined sample hit rate: 10/13 (77%) across recent team matches and H2H.",
-        "PicklyPro model projects 2.79 total versus the pinnacle line of 3.0.",
-        "Availability tracker flagged 0 home and 0 away status notes."
-      ],
-      "sections": [
-        {
-          "heading": "Matchup Overview and Market Line",
-          "paragraphs": [
-            "NIFL Championship action brings Newry City against Rathfriland on 2027-01-01 at 01.01.2027 16:00 UTC. Bookmakers currently center the Total 3.0 line around 3.0 at odds of 1.89. Over the combined recent sample tracked by PicklyPro, the target side has landed in 10 of 13 matches (77%), creating a measurable gap against implied market pricing."
-          ]
-        },
-        {
-          "heading": "Recent Form and H2H Line Coverage",
-          "paragraphs": [
-            "Recent numbers paint a clear profile: Newry City have hit the mark in 5 of their last 5 outings (100%); Rathfriland check in at 5 of 8 (62%)."
-          ]
-        },
-        {
-          "heading": "Lineups, Injuries and Tactical Context",
-          "paragraphs": [
-            "No major late absences are currently flagged on our lineup feeds for Newry City or Rathfriland. That puts the focus squarely on baseline scoring pace, venue splits, and closing line value."
-          ]
-        },
-        {
-          "heading": "PicklyPro Model Outlook",
-          "paragraphs": [
-            "PicklyPro's calibrated Decision Manager rates this setup at 65% approval with medium trap risk. Because this matchup qualifies as a high-conviction Grade A selection, the exact side, expected value, and stake size are unlocked for PicklyPro Pass members in the model box below."
-          ]
-        }
-      ],
-      "verdictSummary": "PicklyPro's calibrated Decision Manager rates this setup at 65% approval with medium trap risk. Because this matchup qualifies as a high-conviction Grade A selection, the exact side, expected value, and stake size are unlocked for PicklyPro Pass members in the model box below.",
-      "keyMetrics": [
-        {
-          "label": "Bookmaker Line",
-          "value": "3.0 (Pinnacle)"
-        },
-        {
-          "label": "Model Projection",
-          "value": "2.79"
-        },
-        {
-          "label": "H2H + Recent Cover",
-          "value": "10/13 (77%)"
-        }
-      ],
-      "availability": {
-        "home": [],
-        "away": []
-      },
-      "droppingOdds": null,
-      "coverPath": "outputs/articles_covers/2027-01-01-football-newry-city-vs-rathfriland.jpg",
-      "coverSource": "pickly-matchday-card",
-      "readingTimeMin": 2,
-      "writerModel": "pickly-data-desk",
-      "decisionManager": {
-        "source": "gemini-decision-1",
-        "approveProb": 0.653,
-        "action": "PUBLISH_STANDARD",
-        "trapRisk": "medium",
-        "editorialScore": 0.089,
-        "confidence": 0.409
-      },
-      "editorialQa": {
-        "source": "deadline-fallback",
-        "publishReady": true
-      },
-      "modelPick": {
-        "grade": "A",
-        "market": "over_under",
-        "line": 3.0,
-        "bookmaker": "pinnacle",
-        "locked": true,
-        "vaultLocked": true
-      }
-    },
-    {
-      "id": "30f808f9b611",
-      "slug": "2027-01-01-basketball-houston-rockets-vs-dallas-mavericks",
-      "date": "2027-01-01",
-      "time": "01:40",
-      "publishedAt": "2027-01-01T14:51:33Z",
-      "sport": "basketball",
-      "league": "NBA",
-      "home": "Houston Rockets",
-      "away": "Dallas Mavericks",
-      "headline": "Houston Rockets vs Dallas Mavericks Prediction & Odds: 68% Line Trend (Jan 1)",
-      "deck": "Houston Rockets host Dallas Mavericks in NBA (2027-01-01), with the Pinnacle Total 221.0 line drawing sharp analytical interest. PicklyPro breaks down recent scoring form, head-to-head coverage, and team availability before kick-off.",
-      "tacticalAngle": "NBA: 68% historical cover",
-      "keyTakeaways": [
-        "Combined sample hit rate: 15/22 (68%) across recent team matches and H2H.",
-        "PicklyPro model projects 228.8 total versus the pinnacle line of 221.0.",
-        "Head-to-head meetings covered the target threshold in 3/3 (100%) clashes.",
-        "Availability tracker flagged 2 home and 5 away status notes."
-      ],
-      "sections": [
-        {
-          "heading": "Matchup Overview and Market Line",
-          "paragraphs": [
-            "NBA action brings Houston Rockets against Dallas Mavericks on 2027-01-01 at 01:40 UTC. Bookmakers currently center the Total 221.0 line around 221.0 at odds of 1.92. Over the combined recent sample tracked by PicklyPro, the target side has landed in 15 of 22 matches (68%), creating a measurable gap against implied market pricing."
-          ]
-        },
-        {
-          "heading": "Recent Form and H2H Line Coverage",
-          "paragraphs": [
-            "Recent numbers paint a clear profile: Houston Rockets have hit the mark in 6 of their last 10 outings (60%); Dallas Mavericks check in at 6 of 9 (67%); head-to-head history sits at 3/3 (100%) with recent scorelines 116-111, 115-132, 117-135."
-          ]
-        },
-        {
-          "heading": "Lineups, Injuries and Tactical Context",
-          "paragraphs": [
-            "Team news could tilt tempo and rotation. For Houston Rockets, monitor: Tari Eason (doubtful), Julian Phillips (doubtful). For Dallas Mavericks, key status notes include: Daniel Gafford (doubtful), Tobi Lawal (out), Kyrie Irving (out), Caleb Martin (doubtful). Always verify final confirmed lineups in the hour before kick-off."
-          ]
-        },
-        {
-          "heading": "PicklyPro Model Outlook",
-          "paragraphs": [
-            "PicklyPro's calibrated Decision Manager rates this setup at 24% approval with medium trap risk. Current model pricing favors OVER 221 at 1.92, backed by a 14.3% modeled edge."
-          ]
-        }
-      ],
-      "verdictSummary": "PicklyPro's calibrated Decision Manager rates this setup at 24% approval with medium trap risk. Current model pricing favors OVER 221 at 1.92, backed by a 14.3% modeled edge.",
-      "keyMetrics": [
-        {
-          "label": "Bookmaker Line",
-          "value": "221.0 (Pinnacle)"
-        },
-        {
-          "label": "Model Projection",
-          "value": "228.8"
-        },
-        {
-          "label": "H2H + Recent Cover",
-          "value": "15/22 (68%)"
-        },
-        {
-          "label": "H2H Cover",
-          "value": "3/3 (100%)"
-        },
-        {
-          "label": "Lineup Alerts",
-          "value": "7 flagged"
-        }
-      ],
-      "availability": {
-        "home": [
-          {
-            "player": "Tari Eason",
-            "status": "doubtful"
-          },
-          {
-            "player": "Julian Phillips",
-            "status": "doubtful"
-          }
-        ],
-        "away": [
-          {
-            "player": "Daniel Gafford",
-            "status": "doubtful"
-          },
-          {
-            "player": "Tobi Lawal",
-            "status": "out"
-          },
-          {
-            "player": "Kyrie Irving",
-            "status": "out"
-          },
-          {
-            "player": "Caleb Martin",
-            "status": "doubtful"
-          },
-          {
-            "player": "Dereck Lively II",
-            "status": "out"
-          }
-        ]
-      },
-      "droppingOdds": null,
-      "coverPath": "outputs/articles_covers/2027-01-01-basketball-houston-rockets-vs-dallas-mavericks.jpg",
-      "coverSource": "pickly-matchday-card",
-      "readingTimeMin": 2,
-      "writerModel": "pickly-data-desk",
-      "decisionManager": {
-        "source": "gemini-decision-1",
-        "approveProb": 0.235,
-        "action": "SKIP_TRAP",
-        "trapRisk": "medium",
-        "editorialScore": 0.445,
-        "confidence": 0.489
-      },
-      "editorialQa": {
-        "source": "deadline-fallback",
-        "publishReady": true
-      },
-      "modelPick": {
-        "grade": "B",
-        "market": "over_under",
-        "pickLabel": "OVER 221",
-        "line": 221.0,
-        "odds": 1.92,
-        "bookmaker": "pinnacle",
-        "edgePct": 14.3,
-        "evPct": 27.5,
         "modelProbPct": null
       }
     },
