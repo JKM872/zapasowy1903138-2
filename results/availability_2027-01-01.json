@@ -14483,18 +14483,30 @@
   "aiSummarySig": "2027-01-01T19:02:04.150705+00:00|False"
  },
  "tennis|Grabher J.|Ku Y.": {
-  "checkedAt": "2027-01-01T19:02:04.150705+00:00",
-  "source": null,
+  "checkedAt": "2027-01-01T21:51:29.027633+00:00",
+  "source": "llm",
   "confirmed": false,
   "side": "home",
+  "home": [],
+  "away": [],
+  "sources": [
+   "https://www.wtatennis.com/tournaments/1049/auckland/2027/scores/RS018",
+   "https://livescore.tennis365.com/New-Zealand-WTA-ASB-Classic-Qualification-Grabher,-Julia-vs-Ku,-Yeonwoo-3415691",
+   "https://en.tennistemple.com/match/grabher-ku-auckland-2027/9573852/",
+   "https://www.rowdie.co.uk/tennis/event/17874581/",
+   "https://checklive.com/event-grabher-j-yeon-woo-ku"
+  ],
+  "lineup": null,
   "board": "ok",
   "top_block": false,
-  "unknown": true,
+  "netStars": 0,
+  "netKey": 0,
+  "llmAt": "2027-01-01T21:51:29.027633+00:00",
   "sport": "tennis",
   "signals": [],
-  "status": "unknown",
+  "status": "no_key_absence",
   "aiSummary": "No confirmed team news yet",
-  "aiSummarySig": "2027-01-01T19:02:04.150705+00:00|False"
+  "aiSummarySig": "2027-01-01T21:51:29.027633+00:00|False"
  },
  "basketball|Michigan State W|Iowa Hawkeyes W": {
   "checkedAt": "2027-01-01T19:02:04.150705+00:00",
@@ -14604,7 +14616,7 @@
   "sport": "tennis",
   "aiSummary": "No confirmed team news yet",
   "aiSummarySig": "2027-01-01T19:02:04.150705+00:00|False",
-  "lastFailAt": "2027-01-01T21:27:18.390703+00:00",
+  "lastFailAt": "2027-01-01T21:51:29.027633+00:00",
   "signals": [],
   "status": "no_key_absence"
  },
@@ -15658,5 +15670,178 @@
   },
   "signals": [],
   "status": "no_key_absence"
+ },
+ "basketball|UNC Wilmington W|Monmouth W": {
+  "checkedAt": "2027-01-01T21:51:29.027633+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "away",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "infoOnly": true,
+  "infoVerdict": "ok",
+  "sport": "basketball",
+  "eventId": 16586159,
+  "teams": {
+   "home": 271146,
+   "away": 271060
+  },
+  "competition": {
+   "name": "NCAA Women's Division I",
+   "ts": 1798844400,
+   "tier": 1
+  },
+  "keyPlayers": {
+   "away": [
+    {
+     "id": 2402390,
+     "name": "G. Gamble",
+     "goalie": false,
+     "apps": 5,
+     "starts": 0,
+     "avg": 28.0,
+     "last": 44.0,
+     "share": 0.353,
+     "minutes": 32.6,
+     "unit": "pts"
+    },
+    {
+     "id": 2401518,
+     "name": "K. Kersaint",
+     "goalie": false,
+     "apps": 5,
+     "starts": 0,
+     "avg": 9.2,
+     "last": 2.0,
+     "share": 0.116,
+     "minutes": 27.6,
+     "unit": "pts"
+    },
+    {
+     "id": 2404280,
+     "name": "K. Correa",
+     "goalie": false,
+     "apps": 5,
+     "starts": 0,
+     "avg": 7.8,
+     "last": 23.0,
+     "share": 0.098,
+     "minutes": 13.6,
+     "unit": "pts"
+    }
+   ]
+  },
+  "nextFixture": {
+   "away": {
+    "ts": 1798999200,
+    "tournament": "NCAA Women's Division I",
+    "round": "",
+    "tier": 1,
+    "eid": 16586168
+   }
+  },
+  "signals": [],
+  "status": "unknown"
+ },
+ "hockey|Worcester Railers|Trois-Rivieres Lions": {
+  "checkedAt": "2027-01-01T21:51:29.027633+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "away",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "infoOnly": true,
+  "infoVerdict": "ok",
+  "sport": "hockey",
+  "eventId": 16346689,
+  "teams": {
+   "home": 331958,
+   "away": 394151
+  },
+  "competition": {
+   "name": "ECHL",
+   "ts": 1798841100,
+   "tier": 1
+  },
+  "keyPlayers": {
+   "away": []
+  },
+  "nextFixture": {
+   "away": {
+    "ts": 1798930800,
+    "tournament": "ECHL",
+    "round": "",
+    "tier": 1,
+    "eid": 16346695
+   }
+  },
+  "signals": [],
+  "status": "unknown"
+ },
+ "hockey|Penticton Vees|Victoria Royals": {
+  "checkedAt": "2027-01-01T21:51:29.027633+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "away",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "infoOnly": true,
+  "infoVerdict": "ok",
+  "sport": "hockey",
+  "eventId": 16492662,
+  "teams": {
+   "home": 1102378,
+   "away": 232731
+  },
+  "competition": {
+   "name": "WHL",
+   "ts": 1798844400,
+   "tier": 1
+  },
+  "keyPlayers": {
+   "away": []
+  },
+  "nextFixture": {
+   "away": {
+    "ts": 1798938300,
+    "tournament": "WHL",
+    "round": "",
+    "tier": 1,
+    "eid": 16492671
+   }
+  },
+  "signals": [],
+  "status": "unknown"
+ },
+ "tennis|France|Great Britain": {
+  "checkedAt": "2027-01-01T21:51:29.027633+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "away",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "infoOnly": true,
+  "infoVerdict": "ok",
+  "sport": "tennis",
+  "signals": [],
+  "status": "unknown"
+ },
+ "tennis|Parry D.|Raducanu E.": {
+  "checkedAt": "2027-01-01T21:51:29.027633+00:00",
+  "source": null,
+  "confirmed": false,
+  "side": "away",
+  "board": "ok",
+  "top_block": false,
+  "unknown": true,
+  "infoOnly": true,
+  "infoVerdict": "ok",
+  "sport": "tennis",
+  "signals": [],
+  "status": "unknown"
  }
 }
