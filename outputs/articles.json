@@ -1,16 +1,17 @@
 {
-  "updatedAt": "2027-01-01T20:50:24Z",
-  "count": 345,
+  "updatedAt": "2027-01-01T21:25:55Z",
+  "count": 348,
   "lastRunTokenStats": {
-    "inputTokens": 0,
-    "outputTokens": 0,
-    "totalTokens": 0,
-    "textCalls": 0,
-    "decisionCalls": 19,
+    "inputTokens": 1255,
+    "outputTokens": 1031,
+    "totalTokens": 3608,
+    "textCalls": 1,
+    "decisionCalls": 20,
     "imageCalls": 0,
     "groundedCalls": 0,
     "modelsUsed": {
-      "gemini-decision-1": 19
+      "gemini-decision-1": 20,
+      "gemini-4-hydrogen": 1
     }
   },
   "articles": [
@@ -19,7 +20,7 @@
       "slug": "2027-01-01-football-arsenal-vs-ipswich-town",
       "date": "2027-01-01",
       "time": "15:00",
-      "publishedAt": "2027-01-01T20:50:24Z",
+      "publishedAt": "2027-01-01T21:25:55Z",
       "sport": "football",
       "league": "England - Premier League",
       "home": "Arsenal",
@@ -36,7 +37,7 @@
         {
           "heading": "Matchup Overview and Market Line",
           "paragraphs": [
-            "England - Premier League action brings Arsenal against Ipswich Town on 2027-01-01 at 15:00 UTC. Bookmakers currently center the Total 3.25 line around 3.25 at odds of 2.0. Over the combined recent sample tracked by PicklyPro, the target side has landed in 14 of 21 matches (67%), creating a measurable gap against implied market pricing."
+            "England - Premier League action brings Arsenal against Ipswich Town on 2027-01-01 at 15:00 UTC. Bookmakers currently center the Total 3.25 line around 3.25 at odds of 1.99. Over the combined recent sample tracked by PicklyPro, the target side has landed in 14 of 21 matches (67%), creating a measurable gap against implied market pricing."
           ]
         },
         {
@@ -54,11 +55,11 @@
         {
           "heading": "PicklyPro Model Outlook",
           "paragraphs": [
-            "PicklyPro's calibrated Decision Manager rates this setup at 59% approval with medium trap risk. Current model pricing favors UNDER 3.25 at 2.0, backed by a 19.1% modeled edge."
+            "PicklyPro's calibrated Decision Manager rates this setup at 56% approval with medium trap risk. Current model pricing favors UNDER 3.25 at 1.99, backed by a 18.9% modeled edge."
           ]
         }
       ],
-      "verdictSummary": "PicklyPro's calibrated Decision Manager rates this setup at 59% approval with medium trap risk. Current model pricing favors UNDER 3.25 at 2.0, backed by a 19.1% modeled edge.",
+      "verdictSummary": "PicklyPro's calibrated Decision Manager rates this setup at 56% approval with medium trap risk. Current model pricing favors UNDER 3.25 at 1.99, backed by a 18.9% modeled edge.",
       "keyMetrics": [
         {
           "label": "Bookmaker Line",
@@ -134,17 +135,17 @@
       "writerModel": "pickly-data-desk",
       "decisionManager": {
         "source": "gemini-decision-1",
-        "approveProb": 0.592,
+        "approveProb": 0.565,
         "action": "PUBLISH_STANDARD",
         "trapRisk": "medium",
-        "editorialScore": 0.517,
-        "confidence": 0.406
+        "editorialScore": 0.491,
+        "confidence": 0.408
       },
       "editorialQa": {
         "source": "gemini-decision-1",
         "approved": false,
-        "factualProb": 0.656,
-        "toneProb": 0.241,
+        "factualProb": 0.667,
+        "toneProb": 0.17,
         "qualityTier": "solid"
       },
       "modelPick": {
@@ -152,10 +153,10 @@
         "market": "over_under",
         "pickLabel": "UNDER 3.25",
         "line": 3.25,
-        "odds": 2.0,
+        "odds": 1.99,
         "bookmaker": "pinnacle",
-        "edgePct": 19.1,
-        "evPct": 38.3,
+        "edgePct": 18.9,
+        "evPct": 37.7,
         "modelProbPct": null
       }
     },
@@ -164,7 +165,7 @@
       "slug": "2027-01-01-football-bournemouth-vs-aston-villa",
       "date": "2027-01-01",
       "time": "17:30",
-      "publishedAt": "2027-01-01T20:50:24Z",
+      "publishedAt": "2027-01-01T21:25:55Z",
       "sport": "football",
       "league": "England - Premier League",
       "home": "Bournemouth",
@@ -199,11 +200,11 @@
         {
           "heading": "PicklyPro Model Outlook",
           "paragraphs": [
-            "PicklyPro's calibrated Decision Manager rates this setup at 49% approval with medium trap risk. Current model pricing favors UNDER 3 at 1.94, backed by a 15.6% modeled edge."
+            "PicklyPro's calibrated Decision Manager rates this setup at 47% approval with medium trap risk. Current model pricing favors UNDER 3 at 1.94, backed by a 15.5% modeled edge."
           ]
         }
       ],
-      "verdictSummary": "PicklyPro's calibrated Decision Manager rates this setup at 49% approval with medium trap risk. Current model pricing favors UNDER 3 at 1.94, backed by a 15.6% modeled edge.",
+      "verdictSummary": "PicklyPro's calibrated Decision Manager rates this setup at 47% approval with medium trap risk. Current model pricing favors UNDER 3 at 1.94, backed by a 15.5% modeled edge.",
       "keyMetrics": [
         {
           "label": "Bookmaker Line",
@@ -275,17 +276,17 @@
       "writerModel": "pickly-data-desk",
       "decisionManager": {
         "source": "gemini-decision-1",
-        "approveProb": 0.492,
+        "approveProb": 0.469,
         "action": "PUBLISH_STANDARD",
         "trapRisk": "medium",
-        "editorialScore": 0.401,
-        "confidence": 0.39
+        "editorialScore": 0.366,
+        "confidence": 0.389
       },
       "editorialQa": {
         "source": "gemini-decision-1",
         "approved": false,
-        "factualProb": 0.719,
-        "toneProb": 0.351,
+        "factualProb": 0.783,
+        "toneProb": 0.417,
         "qualityTier": "solid"
       },
       "modelPick": {
@@ -295,8 +296,8 @@
         "line": 3.0,
         "odds": 1.94,
         "bookmaker": "pinnacle",
-        "edgePct": 15.6,
-        "evPct": 30.4,
+        "edgePct": 15.5,
+        "evPct": 30.0,
         "modelProbPct": null
       }
     },
@@ -305,7 +306,7 @@
       "slug": "2027-01-01-football-monza-vs-ac-milan",
       "date": "2027-01-01",
       "time": "19:45",
-      "publishedAt": "2027-01-01T20:50:24Z",
+      "publishedAt": "2027-01-01T21:25:55Z",
       "sport": "football",
       "league": "Italy - Serie A",
       "home": "Monza",
@@ -334,17 +335,17 @@
         {
           "heading": "Lineups, Injuries and Tactical Context",
           "paragraphs": [
-            "Team news could tilt tempo and rotation. For Monza, monitor: Demba Thiam (plays), Andrea Carboni (plays), Eddy Kouadio (plays), Jan Ziolkowski (plays). Always verify final confirmed lineups in the hour before kick-off."
+            "Team news could tilt tempo and rotation. For Monza, monitor: Demba Thiam (plays), Andrea Carboni (plays), Jan Ziolkowski (plays), Eddy Kouadio (plays). Always verify final confirmed lineups in the hour before kick-off."
           ]
         },
         {
           "heading": "PicklyPro Model Outlook",
           "paragraphs": [
-            "PicklyPro's calibrated Decision Manager rates this setup at 42% approval with medium trap risk. Current model pricing favors OVER 2.75 at 2.03, backed by a 11.0% modeled edge."
+            "PicklyPro's calibrated Decision Manager rates this setup at 48% approval with medium trap risk. Current model pricing favors OVER 2.75 at 2.03, backed by a 11.0% modeled edge."
           ]
         }
       ],
-      "verdictSummary": "PicklyPro's calibrated Decision Manager rates this setup at 42% approval with medium trap risk. Current model pricing favors OVER 2.75 at 2.03, backed by a 11.0% modeled edge.",
+      "verdictSummary": "PicklyPro's calibrated Decision Manager rates this setup at 48% approval with medium trap risk. Current model pricing favors OVER 2.75 at 2.03, backed by a 11.0% modeled edge.",
       "keyMetrics": [
         {
           "label": "Bookmaker Line",
@@ -374,11 +375,11 @@
             "status": "plays"
           },
           {
-            "player": "Eddy Kouadio",
+            "player": "Jan Ziolkowski",
             "status": "plays"
           },
           {
-            "player": "Jan Ziolkowski",
+            "player": "Eddy Kouadio",
             "status": "plays"
           },
           {
@@ -395,17 +396,17 @@
       "writerModel": "pickly-data-desk",
       "decisionManager": {
         "source": "gemini-decision-1",
-        "approveProb": 0.42,
+        "approveProb": 0.481,
         "action": "PUBLISH_STANDARD",
         "trapRisk": "medium",
-        "editorialScore": 0.51,
-        "confidence": 0.422
+        "editorialScore": 0.479,
+        "confidence": 0.407
       },
       "editorialQa": {
         "source": "gemini-decision-1",
-        "approved": false,
-        "factualProb": 0.677,
-        "toneProb": 0.384,
+        "approved": true,
+        "factualProb": 0.807,
+        "toneProb": 0.468,
         "qualityTier": "solid"
       },
       "modelPick": {
@@ -417,6 +418,870 @@
         "bookmaker": "pinnacle",
         "edgePct": 11.0,
         "evPct": 22.3,
+        "modelProbPct": null
+      }
+    },
+    {
+      "id": "b30e1d5626b5",
+      "slug": "2027-01-01-hockey-anaheim-ducks-vs-new-jersey-devils",
+      "date": "2027-01-01",
+      "time": "01.01.2027 21:00",
+      "publishedAt": "2027-01-01T21:25:55Z",
+      "sport": "hockey",
+      "league": "NHL",
+      "home": "Anaheim Ducks",
+      "away": "New Jersey Devils",
+      "headline": "Anaheim Ducks vs New Jersey Devils Prediction & Odds: 57% Line Trend (Jan 1)",
+      "deck": "Anaheim Ducks host New Jersey Devils in NHL (2027-01-01), with the Pinnacle Total 6.5 line drawing sharp analytical interest. PicklyPro breaks down recent scoring form, head-to-head coverage, and team availability before kick-off.",
+      "tacticalAngle": "NHL: 57% historical cover",
+      "keyTakeaways": [
+        "Combined sample hit rate: 12/21 (57%) across recent team matches and H2H.",
+        "PicklyPro model projects 7.87 total versus the pinnacle line of 6.5.",
+        "Availability tracker flagged 5 home and 3 away status notes."
+      ],
+      "sections": [
+        {
+          "heading": "Matchup Overview and Market Line",
+          "paragraphs": [
+            "NHL action brings Anaheim Ducks against New Jersey Devils on 2027-01-01 at 01.01.2027 21:00 UTC. Bookmakers currently center the Total 6.5 line around 6.5 at odds of 1.8. Over the combined recent sample tracked by PicklyPro, the target side has landed in 12 of 21 matches (57%), creating a measurable gap against implied market pricing."
+          ]
+        },
+        {
+          "heading": "Recent Form and H2H Line Coverage",
+          "paragraphs": [
+            "Recent numbers paint a clear profile: Anaheim Ducks have hit the mark in 7 of their last 10 outings (70%); New Jersey Devils check in at 5 of 10 (50%); head-to-head history sits at 0/1 (0%) with recent scorelines 4-1."
+          ]
+        },
+        {
+          "heading": "Lineups, Injuries and Tactical Context",
+          "paragraphs": [
+            "Team news could tilt tempo and rotation. For Anaheim Ducks, monitor: Ville Husso (out), Troy Terry (out), Jeff Malott (out), Tim Washe (out). For New Jersey Devils, key status notes include: Anton Silaev (out), Brett Pesce (out), Connor Hellebuyck (plays). Always verify final confirmed lineups in the hour before kick-off."
+          ]
+        },
+        {
+          "heading": "PicklyPro Model Outlook",
+          "paragraphs": [
+            "PicklyPro's calibrated Decision Manager rates this setup at 54% approval with medium trap risk. Current model pricing favors OVER 6.5 at 1.8, backed by a 7.0% modeled edge."
+          ]
+        }
+      ],
+      "verdictSummary": "PicklyPro's calibrated Decision Manager rates this setup at 54% approval with medium trap risk. Current model pricing favors OVER 6.5 at 1.8, backed by a 7.0% modeled edge.",
+      "keyMetrics": [
+        {
+          "label": "Bookmaker Line",
+          "value": "6.5 (Pinnacle)"
+        },
+        {
+          "label": "Model Projection",
+          "value": "7.87"
+        },
+        {
+          "label": "H2H + Recent Cover",
+          "value": "12/21 (57%)"
+        },
+        {
+          "label": "H2H Cover",
+          "value": "0/1 (0%)"
+        },
+        {
+          "label": "Lineup Alerts",
+          "value": "8 flagged"
+        }
+      ],
+      "availability": {
+        "home": [
+          {
+            "player": "Ville Husso",
+            "status": "out"
+          },
+          {
+            "player": "Troy Terry",
+            "status": "out"
+          },
+          {
+            "player": "Jeff Malott",
+            "status": "out"
+          },
+          {
+            "player": "Tim Washe",
+            "status": "out"
+          },
+          {
+            "player": "Laurent Brossoit",
+            "status": "plays"
+          }
+        ],
+        "away": [
+          {
+            "player": "Anton Silaev",
+            "status": "out"
+          },
+          {
+            "player": "Brett Pesce",
+            "status": "out"
+          },
+          {
+            "player": "Connor Hellebuyck",
+            "status": "plays"
+          }
+        ]
+      },
+      "droppingOdds": null,
+      "coverPath": "outputs/articles_covers/2027-01-01-hockey-anaheim-ducks-vs-new-jersey-devils.jpg",
+      "coverSource": "pickly-matchday-card",
+      "readingTimeMin": 2,
+      "writerModel": "pickly-data-desk",
+      "decisionManager": {
+        "source": "gemini-decision-1",
+        "approveProb": 0.544,
+        "action": "PUBLISH_STANDARD",
+        "trapRisk": "medium",
+        "editorialScore": 0.291,
+        "confidence": 0.423
+      },
+      "editorialQa": {
+        "source": "deadline-fallback",
+        "publishReady": true
+      },
+      "modelPick": {
+        "grade": "B",
+        "market": "over_under",
+        "pickLabel": "OVER 6.5",
+        "line": 6.5,
+        "odds": 1.8,
+        "bookmaker": "pinnacle",
+        "edgePct": 7.0,
+        "evPct": 12.7,
+        "modelProbPct": null
+      }
+    },
+    {
+      "id": "e9a2f5ec916c",
+      "slug": "2027-01-01-football-southampton-vs-cardiff",
+      "date": "2027-01-01",
+      "time": "01.01.2027 15:00",
+      "publishedAt": "2027-01-01T21:25:55Z",
+      "sport": "football",
+      "league": "Championship",
+      "home": "Southampton",
+      "away": "Cardiff",
+      "headline": "Southampton vs Cardiff Prediction & Odds: 65% Line Trend (Jan 1)",
+      "deck": "Southampton host Cardiff in Championship (2027-01-01), with the Bet365 Total 3.75 line drawing sharp analytical interest. PicklyPro breaks down recent scoring form, head-to-head coverage, and team availability before kick-off.",
+      "tacticalAngle": "Championship: 65% historical cover",
+      "keyTakeaways": [
+        "Combined sample hit rate: 13/20 (65%) across recent team matches and H2H.",
+        "PicklyPro model projects 2.93 total versus the bet365 line of 3.75.",
+        "Availability tracker flagged 0 home and 0 away status notes."
+      ],
+      "sections": [
+        {
+          "heading": "Matchup Overview and Market Line",
+          "paragraphs": [
+            "Championship action brings Southampton against Cardiff on 2027-01-01 at 01.01.2027 15:00 UTC. Bookmakers currently center the Total 3.75 line around 3.75 at odds of 1.95. Over the combined recent sample tracked by PicklyPro, the target side has landed in 13 of 20 matches (65%), creating a measurable gap against implied market pricing."
+          ]
+        },
+        {
+          "heading": "Recent Form and H2H Line Coverage",
+          "paragraphs": [
+            "Recent numbers paint a clear profile: Southampton have hit the mark in 8 of their last 10 outings (80%); Cardiff check in at 5 of 10 (50%)."
+          ]
+        },
+        {
+          "heading": "Lineups, Injuries and Tactical Context",
+          "paragraphs": [
+            "No major late absences are currently flagged on our lineup feeds for Southampton or Cardiff. That puts the focus squarely on baseline scoring pace, venue splits, and closing line value."
+          ]
+        },
+        {
+          "heading": "PicklyPro Model Outlook",
+          "paragraphs": [
+            "PicklyPro's calibrated Decision Manager rates this setup at 65% approval with medium trap risk. Because this matchup qualifies as a high-conviction Grade A selection, the exact side, expected value, and stake size are unlocked for PicklyPro Pass members in the model box below."
+          ]
+        }
+      ],
+      "verdictSummary": "PicklyPro's calibrated Decision Manager rates this setup at 65% approval with medium trap risk. Because this matchup qualifies as a high-conviction Grade A selection, the exact side, expected value, and stake size are unlocked for PicklyPro Pass members in the model box below.",
+      "keyMetrics": [
+        {
+          "label": "Bookmaker Line",
+          "value": "3.75 (Bet365)"
+        },
+        {
+          "label": "Model Projection",
+          "value": "2.93"
+        },
+        {
+          "label": "H2H + Recent Cover",
+          "value": "13/20 (65%)"
+        }
+      ],
+      "availability": {
+        "home": [],
+        "away": []
+      },
+      "droppingOdds": null,
+      "coverPath": "outputs/articles_covers/2027-01-01-football-southampton-vs-cardiff.jpg",
+      "coverSource": "pickly-matchday-card",
+      "readingTimeMin": 2,
+      "writerModel": "pickly-data-desk",
+      "decisionManager": {
+        "source": "gemini-decision-1",
+        "approveProb": 0.653,
+        "action": "PUBLISH_STRONG",
+        "trapRisk": "medium",
+        "editorialScore": 0.227,
+        "confidence": 0.462
+      },
+      "editorialQa": {
+        "source": "gemini-decision-1",
+        "approved": false,
+        "factualProb": 0.85,
+        "toneProb": 0.361,
+        "qualityTier": "solid"
+      },
+      "modelPick": {
+        "grade": "A",
+        "market": "over_under",
+        "line": 3.75,
+        "bookmaker": "bet365",
+        "locked": true,
+        "vaultLocked": true
+      }
+    },
+    {
+      "id": "dbb8251c8e7e",
+      "slug": "2027-01-01-basketball-riesen-ludwigsburg-vs-rasta-vechta",
+      "date": "2027-01-01",
+      "time": "17:30",
+      "publishedAt": "2027-01-01T21:25:55Z",
+      "sport": "basketball",
+      "league": "Germany - Bundesliga",
+      "home": "Riesen Ludwigsburg",
+      "away": "Rasta Vechta",
+      "headline": "Riesen Ludwigsburg vs Rasta Vechta Prediction & Odds: 64% Line Trend (Jan 1)",
+      "deck": "Riesen Ludwigsburg host Rasta Vechta in Germany - Bundesliga (2027-01-01), with the Pinnacle Total 175.5 line drawing sharp analytical interest. PicklyPro breaks down recent scoring form, head-to-head coverage, and team availability before kick-off.",
+      "tacticalAngle": "Germany - Bundesliga: 64% historical cover",
+      "keyTakeaways": [
+        "Combined sample hit rate: 14/22 (64%) across recent team matches and H2H.",
+        "PicklyPro model projects 167.5 total versus the pinnacle line of 175.5.",
+        "Head-to-head meetings covered the target threshold in 1/2 (50%) clashes."
+      ],
+      "sections": [
+        {
+          "heading": "Matchup Overview and Market Line",
+          "paragraphs": [
+            "Germany - Bundesliga action brings Riesen Ludwigsburg against Rasta Vechta on 2027-01-01 at 17:30 UTC. Bookmakers currently center the Total 175.5 line around 175.5 at odds of 1.92. Over the combined recent sample tracked by PicklyPro, the target side has landed in 14 of 22 matches (64%), creating a measurable gap against implied market pricing."
+          ]
+        },
+        {
+          "heading": "Recent Form and H2H Line Coverage",
+          "paragraphs": [
+            "Recent numbers paint a clear profile: Riesen Ludwigsburg have hit the mark in 7 of their last 10 outings (70%); Rasta Vechta check in at 6 of 10 (60%); head-to-head history sits at 1/2 (50%) with recent scorelines 72-75, 121-102."
+          ]
+        },
+        {
+          "heading": "Lineups, Injuries and Tactical Context",
+          "paragraphs": [
+            "No major late absences are currently flagged on our lineup feeds for Riesen Ludwigsburg or Rasta Vechta. That puts the focus squarely on baseline scoring pace, venue splits, and closing line value."
+          ]
+        },
+        {
+          "heading": "PicklyPro Model Outlook",
+          "paragraphs": [
+            "PicklyPro's calibrated Decision Manager rates this setup at 50% approval with medium trap risk. Current model pricing favors UNDER 175.5 at 1.92, backed by a 12.1% modeled edge."
+          ]
+        }
+      ],
+      "verdictSummary": "PicklyPro's calibrated Decision Manager rates this setup at 50% approval with medium trap risk. Current model pricing favors UNDER 175.5 at 1.92, backed by a 12.1% modeled edge.",
+      "keyMetrics": [
+        {
+          "label": "Bookmaker Line",
+          "value": "175.5 (Pinnacle)"
+        },
+        {
+          "label": "Model Projection",
+          "value": "167.5"
+        },
+        {
+          "label": "H2H + Recent Cover",
+          "value": "14/22 (64%)"
+        },
+        {
+          "label": "H2H Cover",
+          "value": "1/2 (50%)"
+        }
+      ],
+      "availability": null,
+      "droppingOdds": null,
+      "coverPath": "outputs/articles_covers/2027-01-01-basketball-riesen-ludwigsburg-vs-rasta-vechta.jpg",
+      "coverSource": "pickly-matchday-card",
+      "readingTimeMin": 2,
+      "writerModel": "pickly-data-desk",
+      "decisionManager": {
+        "source": "gemini-decision-1",
+        "approveProb": 0.497,
+        "action": "PUBLISH_STANDARD",
+        "trapRisk": "medium",
+        "editorialScore": 0.264,
+        "confidence": 0.419
+      },
+      "editorialQa": {
+        "source": "deadline-fallback",
+        "publishReady": true
+      },
+      "modelPick": {
+        "grade": "B",
+        "market": "over_under",
+        "pickLabel": "UNDER 175.5",
+        "line": 175.5,
+        "odds": 1.92,
+        "bookmaker": "pinnacle",
+        "edgePct": 12.1,
+        "evPct": 23.3,
+        "modelProbPct": null
+      }
+    },
+    {
+      "id": "30f808f9b611",
+      "slug": "2027-01-01-basketball-houston-rockets-vs-dallas-mavericks",
+      "date": "2027-01-01",
+      "time": "01:40",
+      "publishedAt": "2027-01-01T21:25:55Z",
+      "sport": "basketball",
+      "league": "NBA",
+      "home": "Houston Rockets",
+      "away": "Dallas Mavericks",
+      "headline": "Houston Rockets vs Dallas Mavericks Prediction & Odds: 83% Line Trend (Jan 1)",
+      "deck": "Houston Rockets host Dallas Mavericks in NBA (2027-01-01), with the Pinnacle Total 219.0 line drawing sharp analytical interest. PicklyPro breaks down recent scoring form, head-to-head coverage, and team availability before kick-off.",
+      "tacticalAngle": "NBA: 83% historical cover",
+      "keyTakeaways": [
+        "Combined sample hit rate: 19/23 (83%) across recent team matches and H2H.",
+        "PicklyPro model projects 228.8 total versus the pinnacle line of 219.0.",
+        "Head-to-head meetings covered the target threshold in 3/3 (100%) clashes.",
+        "Availability tracker flagged 3 home and 5 away status notes."
+      ],
+      "sections": [
+        {
+          "heading": "Matchup Overview and Market Line",
+          "paragraphs": [
+            "NBA action brings Houston Rockets against Dallas Mavericks on 2027-01-01 at 01:40 UTC. Bookmakers currently center the Total 219.0 line around 219.0 at odds of 1.91. Over the combined recent sample tracked by PicklyPro, the target side has landed in 19 of 23 matches (83%), creating a measurable gap against implied market pricing."
+          ]
+        },
+        {
+          "heading": "Recent Form and H2H Line Coverage",
+          "paragraphs": [
+            "Recent numbers paint a clear profile: Houston Rockets have hit the mark in 9 of their last 10 outings (90%); Dallas Mavericks check in at 7 of 10 (70%); head-to-head history sits at 3/3 (100%) with recent scorelines 116-111, 115-132, 117-135."
+          ]
+        },
+        {
+          "heading": "Lineups, Injuries and Tactical Context",
+          "paragraphs": [
+            "Team news could tilt tempo and rotation. For Houston Rockets, monitor: Marcus Smart (doubtful), Tari Eason (doubtful), Julian Phillips (doubtful). For Dallas Mavericks, key status notes include: Dereck Lively II (out), Tobi Lawal (out), Caleb Martin (doubtful), Kyrie Irving (out). Always verify final confirmed lineups in the hour before kick-off."
+          ]
+        },
+        {
+          "heading": "PicklyPro Model Outlook",
+          "paragraphs": [
+            "PicklyPro's calibrated Decision Manager rates this setup at 26% approval with medium trap risk. Current model pricing favors OVER 219 at 1.91, backed by a 20.6% modeled edge."
+          ]
+        }
+      ],
+      "verdictSummary": "PicklyPro's calibrated Decision Manager rates this setup at 26% approval with medium trap risk. Current model pricing favors OVER 219 at 1.91, backed by a 20.6% modeled edge.",
+      "keyMetrics": [
+        {
+          "label": "Bookmaker Line",
+          "value": "219.0 (Pinnacle)"
+        },
+        {
+          "label": "Model Projection",
+          "value": "228.8"
+        },
+        {
+          "label": "H2H + Recent Cover",
+          "value": "19/23 (83%)"
+        },
+        {
+          "label": "H2H Cover",
+          "value": "3/3 (100%)"
+        },
+        {
+          "label": "Lineup Alerts",
+          "value": "8 flagged"
+        }
+      ],
+      "availability": {
+        "home": [
+          {
+            "player": "Marcus Smart",
+            "status": "doubtful"
+          },
+          {
+            "player": "Tari Eason",
+            "status": "doubtful"
+          },
+          {
+            "player": "Julian Phillips",
+            "status": "doubtful"
+          }
+        ],
+        "away": [
+          {
+            "player": "Dereck Lively II",
+            "status": "out"
+          },
+          {
+            "player": "Tobi Lawal",
+            "status": "out"
+          },
+          {
+            "player": "Caleb Martin",
+            "status": "doubtful"
+          },
+          {
+            "player": "Kyrie Irving",
+            "status": "out"
+          },
+          {
+            "player": "Daniel Gafford",
+            "status": "doubtful"
+          }
+        ]
+      },
+      "droppingOdds": null,
+      "coverPath": "outputs/articles_covers/2027-01-01-basketball-houston-rockets-vs-dallas-mavericks.jpg",
+      "coverSource": "pickly-matchday-card",
+      "readingTimeMin": 2,
+      "writerModel": "pickly-data-desk",
+      "decisionManager": {
+        "source": "gemini-decision-1",
+        "approveProb": 0.255,
+        "action": "SKIP_TRAP",
+        "trapRisk": "medium",
+        "editorialScore": 0.494,
+        "confidence": 0.373
+      },
+      "editorialQa": {
+        "source": "deadline-fallback",
+        "publishReady": true
+      },
+      "modelPick": {
+        "grade": "B",
+        "market": "over_under",
+        "pickLabel": "OVER 219",
+        "line": 219.0,
+        "odds": 1.91,
+        "bookmaker": "pinnacle",
+        "edgePct": 20.6,
+        "evPct": 39.3,
+        "modelProbPct": null
+      }
+    },
+    {
+      "id": "5b51a8d42b43",
+      "slug": "2027-01-01-hockey-detroit-red-wings-vs-edmonton-oilers",
+      "date": "2027-01-01",
+      "time": "20:37",
+      "publishedAt": "2027-01-01T21:25:55Z",
+      "sport": "hockey",
+      "league": "NHL",
+      "home": "Detroit Red Wings",
+      "away": "Edmonton Oilers",
+      "headline": "Detroit Red Wings vs Edmonton Oilers Prediction & Odds: 64% Line Trend (Jan 1)",
+      "deck": "Detroit Red Wings host Edmonton Oilers in NHL (2027-01-01), with the Pinnacle Total 6.0 line drawing sharp analytical interest. PicklyPro breaks down recent scoring form, head-to-head coverage, and team availability before kick-off.",
+      "tacticalAngle": "NHL: 64% historical cover",
+      "keyTakeaways": [
+        "Combined sample hit rate: 9/14 (64%) across recent team matches and H2H.",
+        "PicklyPro model projects 5.51 total versus the pinnacle line of 6.0.",
+        "Availability tracker flagged 2 home and 5 away status notes."
+      ],
+      "sections": [
+        {
+          "heading": "Matchup Overview and Market Line",
+          "paragraphs": [
+            "NHL action brings Detroit Red Wings against Edmonton Oilers on 2027-01-01 at 20:37 UTC. Bookmakers currently center the Total 6.0 line around 6.0 at odds of 1.9. Over the combined recent sample tracked by PicklyPro, the target side has landed in 9 of 14 matches (64%), creating a measurable gap against implied market pricing."
+          ]
+        },
+        {
+          "heading": "Recent Form and H2H Line Coverage",
+          "paragraphs": [
+            "Recent numbers paint a clear profile: Detroit Red Wings have hit the mark in 7 of their last 9 outings (78%); Edmonton Oilers check in at 2 of 5 (40%)."
+          ]
+        },
+        {
+          "heading": "Lineups, Injuries and Tactical Context",
+          "paragraphs": [
+            "Team news could tilt tempo and rotation. For Detroit Red Wings, monitor: Viktor Arvidsson (out), Mason Appleton (out). For Edmonton Oilers, key status notes include: Shakir Mukhamadullin (out), Filip Hallander (out), Trent Frederic (out), Zach Hyman (out). Always verify final confirmed lineups in the hour before kick-off."
+          ]
+        },
+        {
+          "heading": "PicklyPro Model Outlook",
+          "paragraphs": [
+            "PicklyPro's calibrated Decision Manager rates this setup at 44% approval with medium trap risk. Current model pricing favors UNDER 6 at 1.9, backed by a 11.5% modeled edge."
+          ]
+        }
+      ],
+      "verdictSummary": "PicklyPro's calibrated Decision Manager rates this setup at 44% approval with medium trap risk. Current model pricing favors UNDER 6 at 1.9, backed by a 11.5% modeled edge.",
+      "keyMetrics": [
+        {
+          "label": "Bookmaker Line",
+          "value": "6.0 (Pinnacle)"
+        },
+        {
+          "label": "Model Projection",
+          "value": "5.51"
+        },
+        {
+          "label": "H2H + Recent Cover",
+          "value": "9/14 (64%)"
+        },
+        {
+          "label": "Lineup Alerts",
+          "value": "7 flagged"
+        }
+      ],
+      "availability": {
+        "home": [
+          {
+            "player": "Viktor Arvidsson",
+            "status": "out"
+          },
+          {
+            "player": "Mason Appleton",
+            "status": "out"
+          }
+        ],
+        "away": [
+          {
+            "player": "Shakir Mukhamadullin",
+            "status": "out"
+          },
+          {
+            "player": "Filip Hallander",
+            "status": "out"
+          },
+          {
+            "player": "Trent Frederic",
+            "status": "out"
+          },
+          {
+            "player": "Zach Hyman",
+            "status": "out"
+          },
+          {
+            "player": "Frederik Andersen",
+            "status": "out"
+          }
+        ]
+      },
+      "droppingOdds": null,
+      "coverPath": "outputs/articles_covers/2027-01-01-hockey-detroit-red-wings-vs-edmonton-oilers.jpg",
+      "coverSource": "pickly-matchday-card",
+      "readingTimeMin": 2,
+      "writerModel": "pickly-data-desk",
+      "decisionManager": {
+        "source": "gemini-decision-1",
+        "approveProb": 0.436,
+        "action": "PUBLISH_STANDARD",
+        "trapRisk": "medium",
+        "editorialScore": 0.357,
+        "confidence": 0.37
+      },
+      "editorialQa": {
+        "source": "gemini-decision-1",
+        "approved": false,
+        "factualProb": 0.632,
+        "toneProb": 0.362,
+        "qualityTier": "weak"
+      },
+      "modelPick": {
+        "grade": "B",
+        "market": "over_under",
+        "pickLabel": "UNDER 6",
+        "line": 6.0,
+        "odds": 1.9,
+        "bookmaker": "pinnacle",
+        "edgePct": 11.5,
+        "evPct": 21.8,
+        "modelProbPct": null
+      }
+    },
+    {
+      "id": "9613b8907628",
+      "slug": "2027-01-01-football-espanyol-vs-barcelona",
+      "date": "2027-01-01",
+      "time": "20:00",
+      "publishedAt": "2027-01-01T21:25:55Z",
+      "sport": "football",
+      "league": "Spain - La Liga",
+      "home": "Espanyol",
+      "away": "Barcelona",
+      "headline": "Espanyol vs Barcelona Prediction, Odds: Under 3.75 Value?",
+      "deck": "Pinnacle has set the total at 3.75 goals for Espanyol vs Barcelona on January 1, creating a sharp clash between home containment and away firepower. PicklyPro's model projects 3.56 expected goals, putting the Under 3.75 at 2.11 odds on the edge of playable value.",
+      "tacticalAngle": "Home Defensive Friction Meets Away Firepower",
+      "keyTakeaways": [
+        "Grade B Pick: Under 3.75 at 2.11 on Pinnacle carries a 3.4% model edge and 7.1% EV against a 3.56 expected total.",
+        "Espanyol have kept matches below 3.75 goals in 8 of their last 10 outings (80.0%), including two 0-0 draws and a 0-1 result.",
+        "Barcelona hit Under 3.75 in just 4 of their last 10 matches (40.0%) after recent high-scoring games like 0-6 at Malaga and 4-1 against Celta Vigo.",
+        "Decision Manager flags medium trap risk with a 0.296 approval probability, placing this matchup on Watchlist rather than automatic execution."
+      ],
+      "sections": [
+        {
+          "heading": "Market Pricing and Model Edge",
+          "paragraphs": [
+            "At 20:00 UTC in La Liga, Pinnacle prices Under 3.75 goals at 2.11, implying a narrower margin than the 3.56 total calculated by the PicklyPro projection. That gap produces a 3.4% edge and 7.1% expected value, qualifying the position as a Grade B lean on the Under 3.75 line.",
+            "Still, the combined sample shows why the market sits high. Across 21 total observations, Under 3.75 has landed 12 times (57.1%), leaving enough variance that the PicklyPro Decision Manager tags the play with medium trap risk, a 0.296 approval probability, and a Watchlist designation."
+          ]
+        },
+        {
+          "heading": "Contrasting Form Profiles",
+          "paragraphs": [
+            "Espanyol's recent home profile is built around low-event football, covering Under 3.75 in 8 of 10 matches (80.0%). Before a 2-2 draw with Alaves on December 4, Espanyol strung together three consecutive unders: 0-0 against Getafe on November 30, 0-0 against A Coruna on November 7, and a 0-1 loss to Villarreal on October 30.",
+            "Barcelona bring the opposite scoring profile, clearing Under 3.75 in only 4 of their last 10 games (40.0%). Their December schedule featured a 0-6 win over Malaga on December 13, a 4-1 victory against Celta Vigo on December 5, and a 1-5 result against A Coruna on November 29, with a 2-1 match against Atl. Madryt on December 2 standing as their lone recent under. The most recent head-to-head meeting on April 11 also cleared the line at 4-1, leaving H2H coverage at 0 of 1 (0.0%)."
+          ]
+        },
+        {
+          "heading": "Team News and Transfer Distractions",
+          "paragraphs": [
+            "Squad availability favors defensive stability for both sides. Espanyol have Angel Fortuno, Quilindschy Hartman, Clemens Riedel, Vanja Drkusic, and Roger Hinojo all listed to play. However, attacking continuity could face disruption after BBC Sport reported that Espanyol granted Everton permission to open January transfer talks with striker Roberto Fernandez.",
+            "Barcelona's defensive core is largely intact, with Joao Cancelo, Jules Kounde, Pau Cubarsi, and Xavi Espart all available to play. The only notable question mark in the dossier is Joan Garcia, who enters the match listed as doubtful."
+          ]
+        }
+      ],
+      "verdictSummary": "The numbers point to a clear stylistic tug of war, with Espanyol's 80.0% Under 3.75 trend and potential Roberto Fernandez transfer distraction balancing Barcelona's recent scoring outbursts. Because the Decision Manager rates trap risk as medium with a Watchlist status, Under 3.75 at 2.11 is best treated as a disciplined Grade B value lean rather than an aggressive bet.",
+      "keyMetrics": [
+        {
+          "label": "Bookmaker Line",
+          "value": "3.75 (Pinnacle)"
+        },
+        {
+          "label": "Model Projection",
+          "value": "3.56"
+        },
+        {
+          "label": "H2H + Recent Cover",
+          "value": "12/21 (57%)"
+        },
+        {
+          "label": "H2H Cover",
+          "value": "0/1 (0%)"
+        },
+        {
+          "label": "Lineup Alerts",
+          "value": "10 flagged"
+        }
+      ],
+      "availability": {
+        "home": [
+          {
+            "player": "Angel Fortuno",
+            "status": "plays"
+          },
+          {
+            "player": "Quilindschy Hartman",
+            "status": "plays"
+          },
+          {
+            "player": "Clemens Riedel",
+            "status": "plays"
+          },
+          {
+            "player": "Vanja Drkusic",
+            "status": "plays"
+          },
+          {
+            "player": "Roger Hinojo",
+            "status": "plays"
+          }
+        ],
+        "away": [
+          {
+            "player": "Joan Garcia",
+            "status": "doubtful"
+          },
+          {
+            "player": "Joao Cancelo",
+            "status": "plays"
+          },
+          {
+            "player": "Jules Kounde",
+            "status": "plays"
+          },
+          {
+            "player": "Pau Cubarsi",
+            "status": "plays"
+          },
+          {
+            "player": "Xavi Espart",
+            "status": "plays"
+          }
+        ]
+      },
+      "droppingOdds": null,
+      "coverPath": "outputs/articles_covers/2027-01-01-football-espanyol-vs-barcelona.jpg",
+      "coverSource": "pickly-matchday-card",
+      "readingTimeMin": 2,
+      "writerModel": "gemini-4-hydrogen",
+      "decisionManager": {
+        "source": "gemini-decision-1",
+        "approveProb": 0.296,
+        "action": "WATCHLIST",
+        "trapRisk": "medium",
+        "editorialScore": 0.432,
+        "confidence": 0.337
+      },
+      "editorialQa": {
+        "source": "gemini-decision-1",
+        "approved": true,
+        "factualProb": 0.71,
+        "toneProb": 0.6,
+        "qualityTier": "solid"
+      },
+      "modelPick": {
+        "grade": "B",
+        "market": "over_under",
+        "pickLabel": "UNDER 3.75",
+        "line": 3.75,
+        "odds": 2.11,
+        "bookmaker": "pinnacle",
+        "edgePct": 3.4,
+        "evPct": 7.1,
+        "modelProbPct": null
+      }
+    },
+    {
+      "id": "83ef5f49fd74",
+      "slug": "2027-01-01-basketball-washington-wizards-vs-san-antonio-spurs",
+      "date": "2027-01-01",
+      "time": "01.01.2027 22:00",
+      "publishedAt": "2027-01-01T21:25:55Z",
+      "sport": "basketball",
+      "league": "NBA",
+      "home": "Washington Wizards",
+      "away": "San Antonio Spurs",
+      "headline": "Washington Wizards vs San Antonio Spurs Prediction & Odds: 55% Line Trend (Jan 1)",
+      "deck": "Washington Wizards host San Antonio Spurs in NBA (2027-01-01), with the Pinnacle Total 217.0 line drawing sharp analytical interest. PicklyPro breaks down recent scoring form, head-to-head coverage, and team availability before kick-off.",
+      "tacticalAngle": "NBA: 55% historical cover",
+      "keyTakeaways": [
+        "Combined sample hit rate: 11/20 (55%) across recent team matches and H2H.",
+        "PicklyPro model projects 229.6 total versus the pinnacle line of 217.0.",
+        "Availability tracker flagged 5 home and 5 away status notes."
+      ],
+      "sections": [
+        {
+          "heading": "Matchup Overview and Market Line",
+          "paragraphs": [
+            "NBA action brings Washington Wizards against San Antonio Spurs on 2027-01-01 at 01.01.2027 22:00 UTC. Bookmakers currently center the Total 217.0 line around 217.0 at odds of 2.01. Over the combined recent sample tracked by PicklyPro, the target side has landed in 11 of 20 matches (55%), creating a measurable gap against implied market pricing."
+          ]
+        },
+        {
+          "heading": "Recent Form and H2H Line Coverage",
+          "paragraphs": [
+            "Recent numbers paint a clear profile: Washington Wizards have hit the mark in 5 of their last 10 outings (50%); San Antonio Spurs check in at 6 of 10 (60%)."
+          ]
+        },
+        {
+          "heading": "Lineups, Injuries and Tactical Context",
+          "paragraphs": [
+            "Team news could tilt tempo and rotation. For Washington Wizards, monitor: Alex Sarr (doubtful), Kyshawn George (out), Draymond Green (out), Will Riley (doubtful). For San Antonio Spurs, key status notes include: Stephon Castle (out), Keldon Johnson (out), Julian Champagnie (out), Maliq Brown (doubtful). Always verify final confirmed lineups in the hour before kick-off."
+          ]
+        },
+        {
+          "heading": "PicklyPro Model Outlook",
+          "paragraphs": [
+            "PicklyPro's calibrated Decision Manager rates this setup at 36% approval with medium trap risk. Current model pricing favors OVER 217 at 2.01, backed by a 12.4% modeled edge."
+          ]
+        }
+      ],
+      "verdictSummary": "PicklyPro's calibrated Decision Manager rates this setup at 36% approval with medium trap risk. Current model pricing favors OVER 217 at 2.01, backed by a 12.4% modeled edge.",
+      "keyMetrics": [
+        {
+          "label": "Bookmaker Line",
+          "value": "217.0 (Pinnacle)"
+        },
+        {
+          "label": "Model Projection",
+          "value": "229.6"
+        },
+        {
+          "label": "H2H + Recent Cover",
+          "value": "11/20 (55%)"
+        },
+        {
+          "label": "Lineup Alerts",
+          "value": "10 flagged"
+        }
+      ],
+      "availability": {
+        "home": [
+          {
+            "player": "Alex Sarr",
+            "status": "doubtful"
+          },
+          {
+            "player": "Kyshawn George",
+            "status": "out"
+          },
+          {
+            "player": "Draymond Green",
+            "status": "out"
+          },
+          {
+            "player": "Will Riley",
+            "status": "doubtful"
+          },
+          {
+            "player": "Kristaps Porzingis",
+            "status": "out"
+          }
+        ],
+        "away": [
+          {
+            "player": "Stephon Castle",
+            "status": "out"
+          },
+          {
+            "player": "Keldon Johnson",
+            "status": "out"
+          },
+          {
+            "player": "Julian Champagnie",
+            "status": "out"
+          },
+          {
+            "player": "Maliq Brown",
+            "status": "doubtful"
+          },
+          {
+            "player": "Jayden Quaintance",
+            "status": "out"
+          }
+        ]
+      },
+      "droppingOdds": null,
+      "coverPath": "outputs/articles_covers/2027-01-01-basketball-washington-wizards-vs-san-antonio-spurs.jpg",
+      "coverSource": "pickly-matchday-card",
+      "readingTimeMin": 2,
+      "writerModel": "pickly-data-desk",
+      "decisionManager": {
+        "source": "gemini-decision-1",
+        "approveProb": 0.362,
+        "action": "WATCHLIST",
+        "trapRisk": "medium",
+        "editorialScore": 0.151,
+        "confidence": 0.341
+      },
+      "editorialQa": {
+        "source": "deadline-fallback",
+        "publishReady": true
+      },
+      "modelPick": {
+        "grade": "B",
+        "market": "over_under",
+        "pickLabel": "OVER 217",
+        "line": 217.0,
+        "odds": 2.01,
+        "bookmaker": "pinnacle",
+        "edgePct": 12.4,
+        "evPct": 25.0,
         "modelProbPct": null
       }
     },
@@ -543,236 +1408,6 @@
         "edgePct": 8.8,
         "evPct": 17.9,
         "modelProbPct": null
-      }
-    },
-    {
-      "id": "b30e1d5626b5",
-      "slug": "2027-01-01-hockey-anaheim-ducks-vs-new-jersey-devils",
-      "date": "2027-01-01",
-      "time": "01.01.2027 21:00",
-      "publishedAt": "2027-01-01T20:50:24Z",
-      "sport": "hockey",
-      "league": "NHL",
-      "home": "Anaheim Ducks",
-      "away": "New Jersey Devils",
-      "headline": "Anaheim Ducks vs New Jersey Devils Prediction & Odds: 47% Line Trend (Jan 1)",
-      "deck": "Anaheim Ducks host New Jersey Devils in NHL (2027-01-01), with the Pinnacle Total 7.0 line drawing sharp analytical interest. PicklyPro breaks down recent scoring form, head-to-head coverage, and team availability before kick-off.",
-      "tacticalAngle": "NHL: 47% historical cover",
-      "keyTakeaways": [
-        "Combined sample hit rate: 8/17 (47%) across recent team matches and H2H.",
-        "PicklyPro model projects 7.87 total versus the pinnacle line of 7.0.",
-        "Availability tracker flagged 5 home and 4 away status notes."
-      ],
-      "sections": [
-        {
-          "heading": "Matchup Overview and Market Line",
-          "paragraphs": [
-            "NHL action brings Anaheim Ducks against New Jersey Devils on 2027-01-01 at 01.01.2027 21:00 UTC. Bookmakers currently center the Total 7.0 line around 7.0 at odds of 2.19. Over the combined recent sample tracked by PicklyPro, the target side has landed in 8 of 17 matches (47%), creating a measurable gap against implied market pricing."
-          ]
-        },
-        {
-          "heading": "Recent Form and H2H Line Coverage",
-          "paragraphs": [
-            "Recent numbers paint a clear profile: Anaheim Ducks have hit the mark in 4 of their last 7 outings (57%); New Jersey Devils check in at 4 of 9 (44%); head-to-head history sits at 0/1 (0%) with recent scorelines 4-1."
-          ]
-        },
-        {
-          "heading": "Lineups, Injuries and Tactical Context",
-          "paragraphs": [
-            "Team news could tilt tempo and rotation. For Anaheim Ducks, monitor: Ville Husso (out), Troy Terry (out), Tim Washe (out), Jeff Malott (out). For New Jersey Devils, key status notes include: Anton Silaev (out), Luke Hughes (doubtful), Brett Pesce (out), Connor Hellebuyck (doubtful). Always verify final confirmed lineups in the hour before kick-off."
-          ]
-        },
-        {
-          "heading": "PicklyPro Model Outlook",
-          "paragraphs": [
-            "PicklyPro's calibrated Decision Manager rates this setup at 38% approval with medium trap risk. Current model pricing favors OVER 7 at 2.19, backed by a 6.2% modeled edge."
-          ]
-        }
-      ],
-      "verdictSummary": "PicklyPro's calibrated Decision Manager rates this setup at 38% approval with medium trap risk. Current model pricing favors OVER 7 at 2.19, backed by a 6.2% modeled edge.",
-      "keyMetrics": [
-        {
-          "label": "Bookmaker Line",
-          "value": "7.0 (Pinnacle)"
-        },
-        {
-          "label": "Model Projection",
-          "value": "7.87"
-        },
-        {
-          "label": "H2H + Recent Cover",
-          "value": "8/17 (47%)"
-        },
-        {
-          "label": "H2H Cover",
-          "value": "0/1 (0%)"
-        },
-        {
-          "label": "Lineup Alerts",
-          "value": "9 flagged"
-        }
-      ],
-      "availability": {
-        "home": [
-          {
-            "player": "Ville Husso",
-            "status": "out"
-          },
-          {
-            "player": "Troy Terry",
-            "status": "out"
-          },
-          {
-            "player": "Tim Washe",
-            "status": "out"
-          },
-          {
-            "player": "Jeff Malott",
-            "status": "out"
-          },
-          {
-            "player": "Laurent Brossoit",
-            "status": "plays"
-          }
-        ],
-        "away": [
-          {
-            "player": "Anton Silaev",
-            "status": "out"
-          },
-          {
-            "player": "Luke Hughes",
-            "status": "doubtful"
-          },
-          {
-            "player": "Brett Pesce",
-            "status": "out"
-          },
-          {
-            "player": "Connor Hellebuyck",
-            "status": "doubtful"
-          }
-        ]
-      },
-      "droppingOdds": null,
-      "coverPath": "outputs/articles_covers/2027-01-01-hockey-anaheim-ducks-vs-new-jersey-devils.jpg",
-      "coverSource": "pickly-matchday-card",
-      "readingTimeMin": 2,
-      "writerModel": "pickly-data-desk",
-      "decisionManager": {
-        "source": "gemini-decision-1",
-        "approveProb": 0.377,
-        "action": "WATCHLIST",
-        "trapRisk": "medium",
-        "editorialScore": 0.256,
-        "confidence": 0.398
-      },
-      "editorialQa": {
-        "source": "deadline-fallback",
-        "publishReady": true
-      },
-      "modelPick": {
-        "grade": "B",
-        "market": "over_under",
-        "pickLabel": "OVER 7",
-        "line": 7.0,
-        "odds": 2.19,
-        "bookmaker": "pinnacle",
-        "edgePct": 6.2,
-        "evPct": 13.6,
-        "modelProbPct": null
-      }
-    },
-    {
-      "id": "e9a2f5ec916c",
-      "slug": "2027-01-01-football-southampton-vs-cardiff",
-      "date": "2027-01-01",
-      "time": "01.01.2027 15:00",
-      "publishedAt": "2027-01-01T20:50:24Z",
-      "sport": "football",
-      "league": "Championship",
-      "home": "Southampton",
-      "away": "Cardiff",
-      "headline": "Southampton vs Cardiff Prediction & Odds: 65% Line Trend (Jan 1)",
-      "deck": "Southampton host Cardiff in Championship (2027-01-01), with the Bet365 Total 3.75 line drawing sharp analytical interest. PicklyPro breaks down recent scoring form, head-to-head coverage, and team availability before kick-off.",
-      "tacticalAngle": "Championship: 65% historical cover",
-      "keyTakeaways": [
-        "Combined sample hit rate: 13/20 (65%) across recent team matches and H2H.",
-        "PicklyPro model projects 2.93 total versus the bet365 line of 3.75.",
-        "Availability tracker flagged 0 home and 0 away status notes."
-      ],
-      "sections": [
-        {
-          "heading": "Matchup Overview and Market Line",
-          "paragraphs": [
-            "Championship action brings Southampton against Cardiff on 2027-01-01 at 01.01.2027 15:00 UTC. Bookmakers currently center the Total 3.75 line around 3.75 at odds of 1.95. Over the combined recent sample tracked by PicklyPro, the target side has landed in 13 of 20 matches (65%), creating a measurable gap against implied market pricing."
-          ]
-        },
-        {
-          "heading": "Recent Form and H2H Line Coverage",
-          "paragraphs": [
-            "Recent numbers paint a clear profile: Southampton have hit the mark in 8 of their last 10 outings (80%); Cardiff check in at 5 of 10 (50%)."
-          ]
-        },
-        {
-          "heading": "Lineups, Injuries and Tactical Context",
-          "paragraphs": [
-            "No major late absences are currently flagged on our lineup feeds for Southampton or Cardiff. That puts the focus squarely on baseline scoring pace, venue splits, and closing line value."
-          ]
-        },
-        {
-          "heading": "PicklyPro Model Outlook",
-          "paragraphs": [
-            "PicklyPro's calibrated Decision Manager rates this setup at 65% approval with medium trap risk. Because this matchup qualifies as a high-conviction Grade A selection, the exact side, expected value, and stake size are unlocked for PicklyPro Pass members in the model box below."
-          ]
-        }
-      ],
-      "verdictSummary": "PicklyPro's calibrated Decision Manager rates this setup at 65% approval with medium trap risk. Because this matchup qualifies as a high-conviction Grade A selection, the exact side, expected value, and stake size are unlocked for PicklyPro Pass members in the model box below.",
-      "keyMetrics": [
-        {
-          "label": "Bookmaker Line",
-          "value": "3.75 (Bet365)"
-        },
-        {
-          "label": "Model Projection",
-          "value": "2.93"
-        },
-        {
-          "label": "H2H + Recent Cover",
-          "value": "13/20 (65%)"
-        }
-      ],
-      "availability": {
-        "home": [],
-        "away": []
-      },
-      "droppingOdds": null,
-      "coverPath": "outputs/articles_covers/2027-01-01-football-southampton-vs-cardiff.jpg",
-      "coverSource": "pickly-matchday-card",
-      "readingTimeMin": 2,
-      "writerModel": "pickly-data-desk",
-      "decisionManager": {
-        "source": "gemini-decision-1",
-        "approveProb": 0.653,
-        "action": "PUBLISH_STRONG",
-        "trapRisk": "medium",
-        "editorialScore": 0.227,
-        "confidence": 0.462
-      },
-      "editorialQa": {
-        "source": "gemini-decision-1",
-        "approved": false,
-        "factualProb": 0.85,
-        "toneProb": 0.361,
-        "qualityTier": "solid"
-      },
-      "modelPick": {
-        "grade": "A",
-        "market": "over_under",
-        "line": 3.75,
-        "bookmaker": "bet365",
-        "locked": true,
-        "vaultLocked": true
       }
     },
     {
@@ -918,99 +1553,6 @@
       }
     },
     {
-      "id": "dbb8251c8e7e",
-      "slug": "2027-01-01-basketball-riesen-ludwigsburg-vs-rasta-vechta",
-      "date": "2027-01-01",
-      "time": "17:30",
-      "publishedAt": "2027-01-01T20:50:24Z",
-      "sport": "basketball",
-      "league": "Germany - Bundesliga",
-      "home": "Riesen Ludwigsburg",
-      "away": "Rasta Vechta",
-      "headline": "Riesen Ludwigsburg vs Rasta Vechta Prediction & Odds: 64% Line Trend (Jan 1)",
-      "deck": "Riesen Ludwigsburg host Rasta Vechta in Germany - Bundesliga (2027-01-01), with the Pinnacle Total 175.5 line drawing sharp analytical interest. PicklyPro breaks down recent scoring form, head-to-head coverage, and team availability before kick-off.",
-      "tacticalAngle": "Germany - Bundesliga: 64% historical cover",
-      "keyTakeaways": [
-        "Combined sample hit rate: 14/22 (64%) across recent team matches and H2H.",
-        "PicklyPro model projects 167.5 total versus the pinnacle line of 175.5.",
-        "Head-to-head meetings covered the target threshold in 1/2 (50%) clashes."
-      ],
-      "sections": [
-        {
-          "heading": "Matchup Overview and Market Line",
-          "paragraphs": [
-            "Germany - Bundesliga action brings Riesen Ludwigsburg against Rasta Vechta on 2027-01-01 at 17:30 UTC. Bookmakers currently center the Total 175.5 line around 175.5 at odds of 1.92. Over the combined recent sample tracked by PicklyPro, the target side has landed in 14 of 22 matches (64%), creating a measurable gap against implied market pricing."
-          ]
-        },
-        {
-          "heading": "Recent Form and H2H Line Coverage",
-          "paragraphs": [
-            "Recent numbers paint a clear profile: Riesen Ludwigsburg have hit the mark in 7 of their last 10 outings (70%); Rasta Vechta check in at 6 of 10 (60%); head-to-head history sits at 1/2 (50%) with recent scorelines 72-75, 121-102."
-          ]
-        },
-        {
-          "heading": "Lineups, Injuries and Tactical Context",
-          "paragraphs": [
-            "No major late absences are currently flagged on our lineup feeds for Riesen Ludwigsburg or Rasta Vechta. That puts the focus squarely on baseline scoring pace, venue splits, and closing line value."
-          ]
-        },
-        {
-          "heading": "PicklyPro Model Outlook",
-          "paragraphs": [
-            "PicklyPro's calibrated Decision Manager rates this setup at 50% approval with medium trap risk. Current model pricing favors UNDER 175.5 at 1.92, backed by a 12.1% modeled edge."
-          ]
-        }
-      ],
-      "verdictSummary": "PicklyPro's calibrated Decision Manager rates this setup at 50% approval with medium trap risk. Current model pricing favors UNDER 175.5 at 1.92, backed by a 12.1% modeled edge.",
-      "keyMetrics": [
-        {
-          "label": "Bookmaker Line",
-          "value": "175.5 (Pinnacle)"
-        },
-        {
-          "label": "Model Projection",
-          "value": "167.5"
-        },
-        {
-          "label": "H2H + Recent Cover",
-          "value": "14/22 (64%)"
-        },
-        {
-          "label": "H2H Cover",
-          "value": "1/2 (50%)"
-        }
-      ],
-      "availability": null,
-      "droppingOdds": null,
-      "coverPath": "outputs/articles_covers/2027-01-01-basketball-riesen-ludwigsburg-vs-rasta-vechta.jpg",
-      "coverSource": "pickly-matchday-card",
-      "readingTimeMin": 2,
-      "writerModel": "pickly-data-desk",
-      "decisionManager": {
-        "source": "gemini-decision-1",
-        "approveProb": 0.497,
-        "action": "PUBLISH_STANDARD",
-        "trapRisk": "medium",
-        "editorialScore": 0.264,
-        "confidence": 0.419
-      },
-      "editorialQa": {
-        "source": "deadline-fallback",
-        "publishReady": true
-      },
-      "modelPick": {
-        "grade": "B",
-        "market": "over_under",
-        "pickLabel": "UNDER 175.5",
-        "line": 175.5,
-        "odds": 1.92,
-        "bookmaker": "pinnacle",
-        "edgePct": 12.1,
-        "evPct": 23.3,
-        "modelProbPct": null
-      }
-    },
-    {
       "id": "689c91c9d464",
       "slug": "2027-01-01-football-newry-city-vs-rathfriland",
       "date": "2027-01-01",
@@ -1097,137 +1639,6 @@
         "bookmaker": "pinnacle",
         "locked": true,
         "vaultLocked": true
-      }
-    },
-    {
-      "id": "30f808f9b611",
-      "slug": "2027-01-01-basketball-houston-rockets-vs-dallas-mavericks",
-      "date": "2027-01-01",
-      "time": "01:40",
-      "publishedAt": "2027-01-01T20:50:24Z",
-      "sport": "basketball",
-      "league": "NBA",
-      "home": "Houston Rockets",
-      "away": "Dallas Mavericks",
-      "headline": "Houston Rockets vs Dallas Mavericks Prediction & Odds: 83% Line Trend (Jan 1)",
-      "deck": "Houston Rockets host Dallas Mavericks in NBA (2027-01-01), with the Pinnacle Total 219.0 line drawing sharp analytical interest. PicklyPro breaks down recent scoring form, head-to-head coverage, and team availability before kick-off.",
-      "tacticalAngle": "NBA: 83% historical cover",
-      "keyTakeaways": [
-        "Combined sample hit rate: 19/23 (83%) across recent team matches and H2H.",
-        "PicklyPro model projects 228.8 total versus the pinnacle line of 219.0.",
-        "Head-to-head meetings covered the target threshold in 3/3 (100%) clashes.",
-        "Availability tracker flagged 2 home and 5 away status notes."
-      ],
-      "sections": [
-        {
-          "heading": "Matchup Overview and Market Line",
-          "paragraphs": [
-            "NBA action brings Houston Rockets against Dallas Mavericks on 2027-01-01 at 01:40 UTC. Bookmakers currently center the Total 219.0 line around 219.0 at odds of 1.91. Over the combined recent sample tracked by PicklyPro, the target side has landed in 19 of 23 matches (83%), creating a measurable gap against implied market pricing."
-          ]
-        },
-        {
-          "heading": "Recent Form and H2H Line Coverage",
-          "paragraphs": [
-            "Recent numbers paint a clear profile: Houston Rockets have hit the mark in 9 of their last 10 outings (90%); Dallas Mavericks check in at 7 of 10 (70%); head-to-head history sits at 3/3 (100%) with recent scorelines 116-111, 115-132, 117-135."
-          ]
-        },
-        {
-          "heading": "Lineups, Injuries and Tactical Context",
-          "paragraphs": [
-            "Team news could tilt tempo and rotation. For Houston Rockets, monitor: Tari Eason (doubtful), Julian Phillips (doubtful). For Dallas Mavericks, key status notes include: Tobi Lawal (out), Kyrie Irving (out), Dereck Lively II (out), Caleb Martin (doubtful). Always verify final confirmed lineups in the hour before kick-off."
-          ]
-        },
-        {
-          "heading": "PicklyPro Model Outlook",
-          "paragraphs": [
-            "PicklyPro's calibrated Decision Manager rates this setup at 23% approval with medium trap risk. Current model pricing favors OVER 219 at 1.91, backed by a 20.6% modeled edge."
-          ]
-        }
-      ],
-      "verdictSummary": "PicklyPro's calibrated Decision Manager rates this setup at 23% approval with medium trap risk. Current model pricing favors OVER 219 at 1.91, backed by a 20.6% modeled edge.",
-      "keyMetrics": [
-        {
-          "label": "Bookmaker Line",
-          "value": "219.0 (Pinnacle)"
-        },
-        {
-          "label": "Model Projection",
-          "value": "228.8"
-        },
-        {
-          "label": "H2H + Recent Cover",
-          "value": "19/23 (83%)"
-        },
-        {
-          "label": "H2H Cover",
-          "value": "3/3 (100%)"
-        },
-        {
-          "label": "Lineup Alerts",
-          "value": "7 flagged"
-        }
-      ],
-      "availability": {
-        "home": [
-          {
-            "player": "Tari Eason",
-            "status": "doubtful"
-          },
-          {
-            "player": "Julian Phillips",
-            "status": "doubtful"
-          }
-        ],
-        "away": [
-          {
-            "player": "Tobi Lawal",
-            "status": "out"
-          },
-          {
-            "player": "Kyrie Irving",
-            "status": "out"
-          },
-          {
-            "player": "Dereck Lively II",
-            "status": "out"
-          },
-          {
-            "player": "Caleb Martin",
-            "status": "doubtful"
-          },
-          {
-            "player": "Daniel Gafford",
-            "status": "doubtful"
-          }
-        ]
-      },
-      "droppingOdds": null,
-      "coverPath": "outputs/articles_covers/2027-01-01-basketball-houston-rockets-vs-dallas-mavericks.jpg",
-      "coverSource": "pickly-matchday-card",
-      "readingTimeMin": 2,
-      "writerModel": "pickly-data-desk",
-      "decisionManager": {
-        "source": "gemini-decision-1",
-        "approveProb": 0.232,
-        "action": "SKIP_TRAP",
-        "trapRisk": "medium",
-        "editorialScore": 0.49,
-        "confidence": 0.498
-      },
-      "editorialQa": {
-        "source": "deadline-fallback",
-        "publishReady": true
-      },
-      "modelPick": {
-        "grade": "B",
-        "market": "over_under",
-        "pickLabel": "OVER 219",
-        "line": 219.0,
-        "odds": 1.91,
-        "bookmaker": "pinnacle",
-        "edgePct": 20.6,
-        "evPct": 39.3,
-        "modelProbPct": null
       }
     },
     {
