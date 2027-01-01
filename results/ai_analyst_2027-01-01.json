@@ -1,51 +1,12 @@
 [
  {
-  "key": "tennis|Nijboer R. vs Pereira T.|Pereira T.",
-  "verdict": "ODPUŚĆ",
-  "confidence": 2,
-  "reason": "Mecz na poziomie M25 o wyrównanych kursach i braku stabilnej formy obu zawodników. H2H jest przestarzale, co zwiększa niepewność typu.",
-  "risks": [
-   "Stare H2H z 2024 roku",
-   "Wyrównane kursy (ok. 1.84)"
-  ],
-  "match": "Nijboer R. vs Pereira T.",
-  "pick": "Pereira T.",
-  "odds": 1.847,
-  "sport": "tennis",
-  "source": "TOP",
-  "injuryLine": ""
- },
- {
-  "key": "hockey|Regina Pats vs Prince Albert Raiders|Prince Albert Raiders",
-  "verdict": "GRAJ",
-  "confidence": 4,
-  "reason": "Prince Albert Raiders prezentuje znacznie lepszą formę niż gospodarze, którzy przegrywają seryjnie. Wysokie poparcie kibiców i statystyki przemawiają za gośćmi.",
-  "risks": [
-   "Słaba forma wyjazdowa w niektórych meczach",
-   "Ujemne EV pomimo wysokiego prawdopodobieństwa"
-  ],
-  "decisionManager": {
-   "source": "gemini-decision-1",
-   "approveProb": 0.263,
-   "action": "PUBLISH_STANDARD",
-   "trapRisk": "medium",
-   "editorialScore": 0.172,
-   "confidence": 0.335
-  },
-  "match": "Regina Pats vs Prince Albert Raiders",
-  "pick": "Prince Albert Raiders",
-  "odds": 1.521,
-  "sport": "hockey",
-  "source": "TOP",
-  "injuryLine": ""
- },
- {
   "key": "basketball|Murray State K vs Illinois State K|Murray State K",
-  "verdict": "ODPUŚĆ",
-  "confidence": 1,
-  "reason": "Kurs na gospodynie jest symboliczny (1.08), co całkowicie uniemożliwia opłacalną grę.",
+  "verdict": "OBSERWUJ",
+  "confidence": 2,
+  "reason": "Kurs 1.08 jest zbyt niski do jakiejkolwiek opłacalności gry, mimo bardzo wyraźnej dominacji gospodarzy w formie domowej.",
   "risks": [
-   "Niski kurs bez wartości bukmacherskiej"
+   "Marginalny kurs (1.08)",
+   "Niski zysk przy dużym zaangażowaniu kapitału"
   ],
   "match": "Murray State K vs Illinois State K",
   "pick": "Murray State K",
@@ -57,11 +18,11 @@
  {
   "key": "basketball|New Orleans Pelicans vs Los Angeles Lakers|Los Angeles Lakers",
   "verdict": "OBSERWUJ",
-  "confidence": 3,
-  "reason": "Lakers są w lepszej dyspozycji i mierzą się z osłabionymi Pelicans (brak m.in. Ziona Williamsona). Kursy są jednak niskie, a ujemne EV sugeruje ostrożność.",
+  "confidence": 2,
+  "reason": "Lakers grają dobrze na wyjeździe i mają lepszy bilans bezpośredni, ale kurs 1.20 przy ujemnym EV nie zachęca do czystego typu.",
   "risks": [
-   "Ujemne EV przy niskim kursie",
-   "Szeroka lista absencji po stronie gospodarzy komplikująca rotację"
+   "Ujemne EV (-0.01)",
+   "Potencjalny brak pełnej mobilizacji faworyta"
   ],
   "match": "New Orleans Pelicans vs Los Angeles Lakers",
   "pick": "Los Angeles Lakers",
@@ -73,11 +34,11 @@
  {
   "key": "basketball|San Diego Clippers vs Austin Toros Spurs|Austin Toros Spurs",
   "verdict": "ODPUŚĆ",
-  "confidence": 2,
-  "reason": "Mecz w G League charakteryzuje się dużą nieprzewidywalnością i ujemnym EV przy umiarkowanym kursie.",
+  "confidence": 1,
+  "reason": "System wskazuje ekstremalnie negatywne EV (-999.0), co całkowicie dyskwalifikuje ten zakład pomimo wskazania na gości.",
   "risks": [
-   "Specyfika ligi G League",
-   "Ujemne EV"
+   "Ekstremalnie ujemne EV",
+   "Niejasna opłacalność kursu 1.74"
   ],
   "match": "San Diego Clippers vs Austin Toros Spurs",
   "pick": "Austin Toros Spurs",
@@ -90,9 +51,10 @@
   "key": "basketball|Vanderbilt K vs Arkansas Razorbacks K|Vanderbilt K",
   "verdict": "ODPUŚĆ",
   "confidence": 1,
-  "reason": "Kurs 1.002 nie ma żadnego sensu inwestycyjnego.",
+  "reason": "Kurs 1.002 jest czysto iluzoryczny i gra na taki wynik nie ma żadnego uzasadnienia matematycznego ani bukmacherskiego.",
   "risks": [
-   "Brak jakiejkolwiek wartości w kursie"
+   "Kurs bliski 1.0",
+   "Wskaźnik EV na poziomie -999.0"
   ],
   "match": "Vanderbilt K vs Arkansas Razorbacks K",
   "pick": "Vanderbilt K",
@@ -105,34 +67,43 @@
   "key": "hockey|Tri-City Americans vs Spokane Chiefs|Spokane Chiefs",
   "verdict": "GRAJ",
   "confidence": 4,
-  "reason": "Spokane Chiefs dominuje w H2H i ma świetną formę wyjazdową, podczas gdy gospodarze przegrywają seryjnie. Dodatkowo model wskazuje wysokie EV i dużą przewagę probabilistyczną.",
+  "reason": "Spokane Chiefs są w znakomitej formie wyjazdowej, a gospodarze przegrali 5 ostatnich spotkań z rzędu. Wysoki wskaźnik EV (0.124) i edge.",
   "risks": [
-   "Potencjalny efekt zmęczenia serią meczów wyjazdowych"
+   "Hokej bywa nieprzewidywalny w derbach i meczach juniorskich",
+   "Ewentualne zmęczenie podróżą gości"
   ],
   "decisionManager": {
    "source": "gemini-decision-1",
-   "approveProb": 0.783,
+   "approveProb": 0.678,
    "action": "PUBLISH_STRONG",
    "trapRisk": "medium",
-   "editorialScore": 0.268,
-   "confidence": 0.504
+   "editorialScore": 0.198,
+   "confidence": 0.447
   },
   "match": "Tri-City Americans vs Spokane Chiefs",
   "pick": "Spokane Chiefs",
-  "odds": 1.4,
+  "odds": 1.35,
   "sport": "hockey",
   "source": "Sports",
   "injuryLine": ""
  },
  {
   "key": "volleyball|KAL Jumbos vs Samsung Blue Fangs|KAL Jumbos",
-  "verdict": "ODPUŚĆ",
-  "confidence": 2,
-  "reason": "Mecz niezwykle wyrównany (kursy ok. 1.83-1.85), a model wykazuje ujemne EV przy braku wyraźnej dominacji w statystykach.",
+  "verdict": "GRAJ",
+  "confidence": 4,
+  "reason": "Wysokie value (EV 0.237, edge 12.8%) przy ocenie grade A oraz świetnej formie gospodarzy we własnej hali i w H2H.",
   "risks": [
-   "Wyrównane kursy i niestabilna forma domowa gospodarzy",
-   "Brak dodatniego EV"
+   "Wyrównane kursy wskazują na zacięty mecz",
+   "Możliwy tie-break podwyższający ryzyko"
   ],
+  "decisionManager": {
+   "source": "gemini-decision-1",
+   "approveProb": 0.881,
+   "action": "PUBLISH_STRONG",
+   "trapRisk": "medium",
+   "editorialScore": 0.293,
+   "confidence": 0.656
+  },
   "match": "KAL Jumbos vs Samsung Blue Fangs",
   "pick": "KAL Jumbos",
   "odds": 1.85,
@@ -143,18 +114,19 @@
  {
   "key": "football|Mohammedan vs Brothers U.|Mohammedan",
   "verdict": "GRAJ",
-  "confidence": 5,
-  "reason": "Mohammedan dominuje w bezpośrednich pojedynkach i gra świetnie u siebie, podczas gdy Brothers U. przegrywa wszystko w lidze i pucharze. Wysokie EV oraz solidne wsparcie modelu.",
+  "confidence": 4,
+  "reason": "Gospodarze dominują u siebie i w pucharze, podczas gdy Brothers U. przegrali 5 ostatnich meczów ligowych i pucharowych.",
   "risks": [
-   "Niski kurs na gospodarzy (1.20)"
+   "Niski kurs główny (1.20)",
+   "Specyfika meczów pucharowych"
   ],
   "decisionManager": {
    "source": "gemini-decision-1",
-   "approveProb": 0.655,
+   "approveProb": 0.536,
    "action": "PUBLISH_STANDARD",
    "trapRisk": "medium",
-   "editorialScore": 0.102,
-   "confidence": 0.434
+   "editorialScore": 0.097,
+   "confidence": 0.487
   },
   "match": "Mohammedan vs Brothers U.",
   "pick": "Mohammedan",
@@ -165,20 +137,13 @@
  },
  {
   "key": "football|MS Tira vs M. Kiryat Ata-Bialik|MS Tira",
-  "verdict": "GRAJ",
+  "verdict": "OBSERWUJ",
   "confidence": 3,
-  "reason": "MS Tira jest w świetnej formie na własnym boisku, podczas gdy rywale radzą sobie fatalnie na wyjazdach. Statystyki i H2H mocno wspierają typ na gospodarzy.",
+  "reason": "MS Tira gra u siebie bardzo dobrze, jednak rywale potrafią czasem zaskoczyć, a kurs 1.63 wymaga ostrożności.",
   "risks": [
-   "Potencjalny remis rozstrzygający wyrównane fragmenty gry"
+   "Niestabilna forma gości w delegacjach",
+   "Umiarkowane prawdopodobieństwo Forebet (59%)"
   ],
-  "decisionManager": {
-   "source": "gemini-decision-1",
-   "approveProb": 0.815,
-   "action": "PUBLISH_STANDARD",
-   "trapRisk": "medium",
-   "editorialScore": 0.134,
-   "confidence": 0.465
-  },
   "match": "MS Tira vs M. Kiryat Ata-Bialik",
   "pick": "MS Tira",
   "odds": 1.63,
@@ -187,12 +152,28 @@
   "injuryLine": ""
  },
  {
+  "key": "football|Hapoel Karmiel vs Araba|Hapoel Karmiel",
+  "verdict": "ODPUŚĆ",
+  "confidence": 2,
+  "reason": "Mimo wysokiego prawdopodobieństwa, kurs 1.03 jest całkowicie nieopłacalny, a ujemne EV (-0.174) odradza inwestycję.",
+  "risks": [
+   "Znikomy kurs (1.03)",
+   "Wysokie ujemne EV"
+  ],
+  "match": "Hapoel Karmiel vs Araba",
+  "pick": "Hapoel Karmiel",
+  "odds": 1.03,
+  "sport": "football",
+  "source": "Sports",
+  "injuryLine": ""
+ },
+ {
   "key": "football|Al Shoalah vs Al Entesar|Al Shoalah",
   "verdict": "ODPUŚĆ",
   "confidence": 2,
-  "reason": "Mimo dobrej formy gospodarzy, poprzednie mecze bezpośrednie kończyły się remisami, a model wskazuje ujemne EV.",
+  "reason": "Mimo serii gospodarzy, mecze bezpośrednie kończyły się remisami, a ujemne EV (-0.1) oraz niska ocena grade C sugerują odpuszczenie.",
   "risks": [
-   "Tendencja do remisów w H2H",
+   "Historia H2H pokazuje skłonność do remisów",
    "Ujemne EV"
   ],
   "match": "Al Shoalah vs Al Entesar",
@@ -204,12 +185,12 @@
  },
  {
   "key": "football|Penybont vs Cambrian United|Penybont",
-  "verdict": "OBSERWUJ",
-  "confidence": 3,
-  "reason": "Penybont ma miażdżącą przewagę w historii spotkań i świetną formę domową, jednak ujemne EV sugeruje ostrożność przy obecnym kursie.",
+  "verdict": "ODPUŚĆ",
+  "confidence": 2,
+  "reason": "Penybont ma dobrą formę domową, ale ujemne EV (-0.125) i ostatni remis w H2H sugerują poszukanie lepszych okazji.",
   "risks": [
-   "Ujemne EV",
-   "Ostatni mecz bezpośredni zakończył się remisem 2:2"
+   "Ujemne EV (-0.125)",
+   "Ostatni bezpośredni mecz zakończył się remisem"
   ],
   "match": "Penybont vs Cambrian United",
   "pick": "Penybont",
@@ -221,11 +202,12 @@
  {
   "key": "football|Al Ahly vs Petrojet|Al Ahly",
   "verdict": "OBSERWUJ",
-  "confidence": 3,
-  "reason": "Al Ahly to klasowo zdecydowanie lepszy zespół zdominowany w H2H, jednak ujemne EV i specyfika pucharu wymagają ostrożności.",
+  "confidence": 2,
+  "reason": "Al Ahly to klasowy zespół z dobrą formą, ale ujemne EV (-0.065) i fakt gry na froncie pucharowym przy braku podstawowego obrońcy M. Hanyego zwiększają ryzyko.",
   "risks": [
    "Ujemne EV",
-   "Pucharowa specyfika spotkania i potencjalna rotacja składu"
+   "Kontuzja kluczowego obrońcy (M. Hany)",
+   "Obciążenie pucharowe"
   ],
   "match": "Al Ahly vs Petrojet",
   "pick": "Al Ahly",
@@ -238,15 +220,31 @@
   "key": "hockey|Cardiff vs Guildford|Cardiff",
   "verdict": "ODPUŚĆ",
   "confidence": 2,
-  "reason": "Mimo dobrej pozycji gospodarzy, ostatni bezpośredni mecz zakończył się wysoką porażką, a model wskazuje silnie ujemne EV.",
+  "reason": "Mimo wysokiego poparcia kibiców, ujemne EV (-0.172) i niedawna porażka z tym rywalem (3-7) odradzają typowanie gospodarzy po tym kursie.",
   "risks": [
-   "Niedawna wysoka przegrana z tym rywalem (3:7)",
-   "Wysokie ujemne EV (-13.3%)"
+   "Niedawna wysoka porażka w H2H",
+   "Ujemne EV"
   ],
   "match": "Cardiff vs Guildford",
   "pick": "Cardiff",
-  "odds": 1.5,
+  "odds": 1.48,
   "sport": "hockey",
+  "source": "Sports",
+  "injuryLine": ""
+ },
+ {
+  "key": "basketball|Purdue K vs Michigan Wolverines K|Michigan Wolverines K",
+  "verdict": "ODPUŚĆ",
+  "confidence": 1,
+  "reason": "Kurs 1.01 jest nieakceptowalny z punktu widzenia value betting, a ujemne EV wyklucza grę.",
+  "risks": [
+   "Symboliczny kurs 1.01",
+   "Brak jakiegokolwiek zysku w długiej perspektywie"
+  ],
+  "match": "Purdue K vs Michigan Wolverines K",
+  "pick": "Michigan Wolverines K",
+  "odds": 1.01,
+  "sport": "basketball",
   "source": "Sports",
   "injuryLine": ""
  },
@@ -254,10 +252,10 @@
   "key": "hockey|Manchester vs Sheffield|Sheffield",
   "verdict": "ODPUŚĆ",
   "confidence": 2,
-  "reason": "Kurs 1.51 przy ujemnym EV i wyjazdowym charakterze spotkania nie zapewnia odpowiedniej opłacalności.",
+  "reason": "Ujemne EV (-0.181) przy kursie 1.513 sprawia, że gra na gości na wyjeździe jest ekonomicznie nieopłacalna.",
   "risks": [
    "Ujemne EV",
-   "Mecz wyjazdowy przeciwko walczącemu zespołowi"
+   "Mecz wyjazdowy przeciwko walczącemu u siebie Manchesterowi"
   ],
   "match": "Manchester vs Sheffield",
   "pick": "Sheffield",
@@ -270,10 +268,11 @@
   "key": "football|Leeds vs Everton|Leeds",
   "verdict": "ODPUŚĆ",
   "confidence": 2,
-  "reason": "Absencja kluczowego Aaronsona w ofensywie Leeds oraz ujemne EV przy umiarkowanym kursie czynią ten zakład ryzykownym.",
+  "reason": "Absencja kluczowego zawodnika B. Aaronsona oraz ujemne EV (-0.047) przy wyrównanej parze Premier League nie dają mocnego argumentu za typem.",
   "risks": [
-   "Kontuzja kluczowego zawodnika (B. Aaronson)",
-   "Ujemne EV"
+   "Kontuzja kluczowego gracza (B. Aaronson)",
+   "Ujemne EV",
+   "Nieprzewidywable derby Premier League"
   ],
   "match": "Leeds vs Everton",
   "pick": "Leeds",
@@ -285,27 +284,27 @@
  {
   "key": "basketball|Washington Wizards vs San Antonio Spurs|San Antonio Spurs",
   "verdict": "OBSERWUJ",
-  "confidence": 3,
-  "reason": "Spurs są w znakomitej formie i mierzą się z silnie osłabionymi Wizards (w tym brak Porzingisa i Davisa), ale kurs 1.16 niesie ze sobą ujemne EV.",
+  "confidence": 2,
+  "reason": "Spurs mają świetną formę wyjazdową i dobre H2H, jednak obie drużyny borykają się z ogromnymi problemami kadrowymi (duże listy absencji).",
   "risks": [
-   "Ujemne EV przy niskim kursie",
-   "Duża liczba absencji w obu ekipach"
+   "Ogromne osłabienia w obu zespołach (dużo absencji)",
+   "Ujemne EV (-0.07)"
   ],
   "match": "Washington Wizards vs San Antonio Spurs",
   "pick": "San Antonio Spurs",
-  "odds": 1.16,
+  "odds": 1.18,
   "sport": "basketball",
   "source": "Sports",
-  "injuryLine": "🩺 Absencje: Washington Wizards: A. Davis (inne), D. Green (inne), J. Watkins (kontuzja), J. Champagnie (kontuzja), K. Porziņģis (inne) +4; San Antonio Spurs: D. Fox (kontuzja), J. Quaintance (kontuzja), K. Johnson (wątpliwy), M. Brown (wątpliwy)"
+  "injuryLine": "🩺 Absencje: Washington Wizards: A. Davis (inne), D. Green (inne), J. Watkins (kontuzja), J. Champagnie (kontuzja), K. Porziņģis (inne) +4; San Antonio Spurs: D. Fox (kontuzja), J. Quaintance (kontuzja), J. Champagnie (inne), K. Johnson (kontuzja), S. Castle (inne) +1"
  },
  {
   "key": "hockey|Saskatoon Blades vs Swift Current Broncos|Saskatoon Blades",
   "verdict": "ODPUŚĆ",
   "confidence": 2,
-  "reason": "Gospodarze są faworytami, ale ujemne EV przy niskim kursie na faworyta nie stwarza dobrej okazji inwestycyjnej.",
+  "reason": "Mimo słabości gości, kurs 1.33 generuje ujemne EV (-0.078), co przy hokeju juniorskim nie gwarantuje opłacalności.",
   "risks": [
    "Ujemne EV",
-   "Niski kurs na gospodarzy (1.25)"
+   "Niski kurs w stosunku do ryzyka w lidze WHL"
   ],
   "match": "Saskatoon Blades vs Swift Current Broncos",
   "pick": "Saskatoon Blades",
@@ -317,24 +316,57 @@
  {
   "key": "hockey|Seattle Torrent K vs New York Sirens K|Seattle Torrent K",
   "verdict": "GRAJ",
-  "confidence": 5,
-  "reason": "Seattle dominuje w formie domowej, podczas gdy New York Sirens przegrywa seryjnie na wyjazdach. Wysokie positive EV (+18.3%) oraz świetne wskaźniki modelu dają mocną rekomendację.",
+  "confidence": 4,
+  "reason": "Bardzo wysokie EV (0.357) oraz ogromne edge (18.3%) przy dobrej formie gospodrzyń i fatalnej postawie New York Sirens na wyjazdach.",
   "risks": [
-   "Krótka historia spotkań H2H"
+   "Kobiecy hokej bywa zmienny w defensywie",
+   "Potencjalna zmęczenie w okresie świąteczno-noworocznym"
   ],
   "decisionManager": {
    "source": "gemini-decision-1",
-   "approveProb": 0.919,
+   "approveProb": 0.92,
    "action": "PUBLISH_STRONG",
    "trapRisk": "medium",
-   "editorialScore": 0.328,
-   "confidence": 0.767
+   "editorialScore": 0.378,
+   "confidence": 0.754
   },
   "match": "Seattle Torrent K vs New York Sirens K",
   "pick": "Seattle Torrent K",
   "odds": 1.95,
   "sport": "hockey",
   "source": "Sports",
+  "injuryLine": ""
+ },
+ {
+  "key": "tennis|None|None",
+  "verdict": "ODPUŚĆ",
+  "confidence": 1,
+  "reason": "Brak danych o zawodnikach oraz kursów bukmacherskich uniemożliwia rzetelną analizę.",
+  "risks": [
+   "Brak składów",
+   "Brak danych statystycznych"
+  ],
+  "match": null,
+  "pick": null,
+  "odds": null,
+  "sport": "tennis",
+  "source": "TOP",
+  "injuryLine": ""
+ },
+ {
+  "key": "hockey|None|None",
+  "verdict": "ODPUŚĆ",
+  "confidence": 1,
+  "reason": "Brak danych analitycznych oraz szczegółów dotyczących spotkania w lidze WHL.",
+  "risks": [
+   "Brak kursów",
+   "Brak danych H2H"
+  ],
+  "match": null,
+  "pick": null,
+  "odds": null,
+  "sport": "hockey",
+  "source": "TOP",
   "injuryLine": ""
  }
 ]
