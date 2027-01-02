@@ -226,6 +226,7 @@ def test_holiday_promo_endpoint_checkout_discount_and_separated_stats(monkeypatc
     monkeypatch.setattr(api_server, 'STRIPE_PRICE_ID_WEEKLY', 'price_test_weekly')
     monkeypatch.setattr(api_server, 'STRIPE_MANAGED_PAYMENTS', False)
     monkeypatch.setattr(api_server, '_holiday_promo_cache', {'id': None, 'checked_at': 0.0})
+    monkeypatch.setattr(api_server, '_is_holiday_promo_window', lambda now=None: True)
 
     captured = {}
 
