@@ -22,9 +22,9 @@
       "source": "pickly_engine",
       "matchUrl": "https://www.livesport.com/pl/mecz/j1ruAtvq/",
       "forebetUrl": null,
-      "qualifies": false,
-      "channelQualifies": false,
-      "emailQualifies": false,
+      "qualifies": true,
+      "channelQualifies": true,
+      "emailQualifies": true,
       "skipReasons": [
         "brak_kursow"
       ],
@@ -94,9 +94,19 @@
             "home": 55.6,
             "draw": null,
             "away": 44.4
+          },
+          "market": {
+            "home": 62.2,
+            "draw": null,
+            "away": 37.8
+          },
+          "sofascore": {
+            "home": 57.6,
+            "draw": null,
+            "away": 42.4
           }
         },
-        "steam_pct": null,
+        "steam_pct": 0.0,
         "elo": {
           "home": 1535.5,
           "away": 1516.5,
@@ -877,7 +887,35 @@
             "rank_pct": 0.25
           }
         },
-        "sofascore_deep": null,
+        "sofascore_deep": {
+          "available": true,
+          "event_id": 17873861,
+          "orientation": "direct",
+          "home_ranking": null,
+          "away_ranking": null,
+          "ground_type": null,
+          "home_team_id": 296188,
+          "away_team_id": 296189,
+          "tournament_name": "LVBP, Championship Round",
+          "season_id": 105027,
+          "home_position": null,
+          "away_position": null,
+          "home_points": null,
+          "away_points": null,
+          "home_avg_rating": null,
+          "away_avg_rating": null,
+          "home_form_ss": [],
+          "away_form_ss": [],
+          "missing_home": 0,
+          "missing_away": 0,
+          "doubtful_home": 0,
+          "doubtful_away": 0,
+          "key_missing_home": 0,
+          "key_missing_away": 0,
+          "injuries": null,
+          "injury_impact": 0.0,
+          "ss_h2h": null
+        },
         "injury_impact": 0.0,
         "fatigue": {
           "home_days_rest": 6.1,
@@ -1352,24 +1390,24 @@
       "earlySeason": false,
       "seasonFormConflict": false,
       "staleModel": false,
-      "marketGapPp": null,
+      "marketGapPp": -7.2,
       "predictionGradeRaw": null,
       "sofascore": {
-        "found": null,
-        "votes": null,
-        "homeProb": null,
-        "awayProb": null,
-        "url": null,
-        "orientation": null,
-        "unavailable": null,
+        "found": true,
+        "votes": 136,
+        "homeProb": 69,
+        "awayProb": 31,
+        "url": "https://www.sofascore.com/baseball/match/17873861",
+        "orientation": "direct",
+        "unavailable": false,
         "skipReason": null
       },
       "odds": {
-        "home": null,
+        "home": 1.49,
         "draw": null,
-        "away": null,
-        "source": null,
-        "bookmaker": null,
+        "away": 2.45,
+        "source": "livesport_bulk",
+        "bookmaker": "Livesport (bukm. 417)",
         "note": "brak_kursow|sofascore_bez_kursow",
         "forebet": {
           "home": null,
@@ -1378,11 +1416,11 @@
         }
       },
       "ai": {
-        "prediction": null,
-        "confidence": null,
-        "recommendation": null,
-        "reasoning": null,
-        "provider": null
+        "prediction": "Despite the bookmaker odds favoring Caracas, La Guaira’s superior recent form and higher opponent-adjusted Elo rating make them the value play in this matchup. I expect La Guaira to capitalize on Caracas's current slump to secure an away victory.",
+        "confidence": 58,
+        "recommendation": "MEDIUM",
+        "reasoning": "While Caracas holds a 60% win rate in the last 10 head-to-head meetings, their current form is alarming, having lost 8 of their last 10 games. Conversely, La Guaira has shown more resilience, winning 6 of their last 10 overall. The PicklyPro model identifies a significant discrepancy between the bookmaker odds (1.49 for Caracas) and the fair odds (2.22 for La Guaira), suggesting the market is overvaluing the home team based on historical H2H rather than current performance. La Guaira also boasts a higher opponent-adjusted Elo of 1524.5 compared to Caracas's 1407.2, indicating they are playing better baseball against tougher competition. Given Caracas's recent struggles, the 1.49 price on the home team offers poor value, making the away side the statistically sound choice.",
+        "provider": "gemini:gemini-3.1-flash-lite"
       },
       "aiDecision": null,
       "injuries": null,
@@ -1390,13 +1428,15 @@
       "scoring": {
         "pick": "1",
         "prob": 48.4,
-        "ev": null,
-        "edge": null,
+        "ev": -0.196,
+        "edge": -13.1,
         "sources": 3,
         "components": {
           "forebet": 0.5,
           "h2h": 0.591,
-          "form": 0.3
+          "form": 0.3,
+          "sofascore": 0.576,
+          "odds": 0.622
         }
       },
       "predictionGrade": "F",
@@ -1412,7 +1452,7 @@
         "form_available": true,
         "h2h_count": 9,
         "consensus_strength": "weak",
-        "market_model_gap": null,
+        "market_model_gap": -13.114,
         "skip_reason": "no_odds"
       },
       "sidesReversed": false,
@@ -1435,9 +1475,9 @@
       "source": "pickly_engine",
       "matchUrl": "https://www.livesport.com/pl/mecz/KEL7SlfA/",
       "forebetUrl": null,
-      "qualifies": false,
-      "channelQualifies": false,
-      "emailQualifies": false,
+      "qualifies": true,
+      "channelQualifies": true,
+      "emailQualifies": true,
       "skipReasons": [
         "brak_kursow"
       ],
@@ -1507,9 +1547,19 @@
             "home": 46.6,
             "draw": null,
             "away": 53.4
+          },
+          "market": {
+            "home": 56.5,
+            "draw": null,
+            "away": 43.5
+          },
+          "sofascore": {
+            "home": 55.5,
+            "draw": null,
+            "away": 44.5
           }
         },
-        "steam_pct": null,
+        "steam_pct": 0.0,
         "elo": {
           "home": 1503.0,
           "away": 1546.3,
@@ -2290,7 +2340,35 @@
             "rank_pct": 0.0
           }
         },
-        "sofascore_deep": null,
+        "sofascore_deep": {
+          "available": true,
+          "event_id": 17873858,
+          "orientation": "direct",
+          "home_ranking": null,
+          "away_ranking": null,
+          "ground_type": null,
+          "home_team_id": 296190,
+          "away_team_id": 213681,
+          "tournament_name": "LVBP, Championship Round",
+          "season_id": 105027,
+          "home_position": null,
+          "away_position": null,
+          "home_points": null,
+          "away_points": null,
+          "home_avg_rating": null,
+          "away_avg_rating": null,
+          "home_form_ss": [],
+          "away_form_ss": [],
+          "missing_home": 0,
+          "missing_away": 0,
+          "doubtful_home": 0,
+          "doubtful_away": 0,
+          "key_missing_home": 0,
+          "key_missing_away": 0,
+          "injuries": null,
+          "injury_impact": 0.0,
+          "ss_h2h": null
+        },
         "injury_impact": 0.0,
         "fatigue": {
           "home_days_rest": 6.1,
@@ -2765,24 +2843,24 @@
       "earlySeason": false,
       "seasonFormConflict": false,
       "staleModel": false,
-      "marketGapPp": null,
+      "marketGapPp": -2.5,
       "predictionGradeRaw": null,
       "sofascore": {
-        "found": null,
-        "votes": null,
-        "homeProb": null,
-        "awayProb": null,
-        "url": null,
-        "orientation": null,
-        "unavailable": null,
+        "found": true,
+        "votes": 117,
+        "homeProb": 64,
+        "awayProb": 36,
+        "url": "https://www.sofascore.com/baseball/match/17873858",
+        "orientation": "direct",
+        "unavailable": false,
         "skipReason": null
       },
       "odds": {
-        "home": null,
+        "home": 1.64,
         "draw": null,
-        "away": null,
-        "source": null,
-        "bookmaker": null,
+        "away": 2.13,
+        "source": "livesport_bulk",
+        "bookmaker": "Livesport (bukm. 417)",
         "note": "brak_kursow|sofascore_bez_kursow",
         "forebet": {
           "home": null,
@@ -2791,11 +2869,11 @@
         }
       },
       "ai": {
-        "prediction": null,
-        "confidence": null,
-        "recommendation": null,
-        "reasoning": null,
-        "provider": null
+        "prediction": "Lara is favored to capitalize on Aragua's dismal road form and secure a crucial home victory in this LVBP Winners stage matchup. Key data metrics including Pythagorean expectations and historical head-to-head dominance point toward a steady home win.",
+        "confidence": 64,
+        "recommendation": "MEDIUM",
+        "reasoning": "Lara holds a favorable 6-4 head-to-head advantage over the last 10 meetings, translating to a solid 60% home H2H win rate. Furthermore, Aragua has struggled immensely on the road, losing 7 of their last 10 away games (W-L-L-L-L-W-L-L-L-L). In contrast, Lara brings strong overall momentum, winning 8 of their last 10 contests, despite some fluctuating home-specific results. The bookmaker odds price Lara at 1.64 (implying roughly 61% probability), which aligns closely with the PicklyPro model's 54.0% win projection and Pythagorean-derived fair odds. Overall risk is moderate given the competitive nature of the Winners stage, but the stark contrast in recent momentum and Aragua's travel woes heavily tilt the scales toward the hosts.",
+        "provider": "gemini:gemini-3.5-flash-lite"
       },
       "aiDecision": null,
       "injuries": null,
@@ -2803,13 +2881,15 @@
       "scoring": {
         "pick": "1",
         "prob": 55.1,
-        "ev": null,
-        "edge": null,
+        "ev": -0.082,
+        "edge": -5.0,
         "sources": 3,
         "components": {
           "forebet": 0.53,
           "h2h": 0.591,
-          "form": 0.65
+          "form": 0.65,
+          "sofascore": 0.555,
+          "odds": 0.565
         }
       },
       "predictionGrade": "D",
@@ -2825,7 +2905,7 @@
         "form_available": true,
         "h2h_count": 9,
         "consensus_strength": "weak",
-        "market_model_gap": null,
+        "market_model_gap": -5.076,
         "skip_reason": "no_odds"
       },
       "sidesReversed": false,
