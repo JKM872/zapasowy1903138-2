@@ -95,3 +95,32 @@ def test_refuses_non_match_files_and_deduplicates_unnamed_rows(tmp_path):
     for _ in range(6):
         cur, _ = mdm.merge_documents(cur, orig)
     assert len(cur) == 1
+
+
+def test_preserves_rich_pickly_engine_injuries_and_ai_decision():
+    earlier = {
+        'matches': [{
+            'homeTeam': 'Alpha FC',
+            'awayTeam': 'Beta FC',
+            'odds': {'home': 1.95, 'draw': 3.40, 'away': 3.90},
+            'picklyEngine': {'version': 'pickly_v2', 'sofascore_deep': {'available': True, 'injury_impact': 0.05}},
+            'injuries': {'home': [], 'away': [{'name': 'Star X', 'importance': 'star'}]},
+            'aiDecision': {'verdict': 'BACK', 'confidence': 78},
+        }],
+    }
+    later_sparse = {
+        'matches': [{
+            'homeTeam': 'Alpha FC',
+            'awayTeam': 'Beta FC',
+            'odds': {'home': 1.90, 'draw': 3.45, 'away': 4.00},
+            'picklyEngine': {'version': 'pickly_v2', 'sofascore_deep': None},
+            'injuries': None,
+            'aiDecision': None,
+        }],
+    }
+    merged, _ = mdm.merge_documents(earlier, later_sparse)
+    row = merged['matches'][0]
+    assert row['odds']['home'] == 1.90
+    assert row['picklyEngine']['sofascore_deep']['injury_impact'] == 0.05
+    assert row['injuries']['away'][0]['name'] == 'Star X'
+    assert row['aiDecision']['verdict'] == 'BACK'

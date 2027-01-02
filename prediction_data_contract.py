@@ -425,15 +425,65 @@ def compute_availability(row: Dict[str, Any], sport: str = '') -> AvailabilityRe
                 avail.schedule_density_away = 'rested'
 
     else:
-        # Team sports — approximate from form arrays
-        home_form: List[Any] = row.get('home_form') or row.get('homeForm') or []
-        away_form: List[Any] = row.get('away_form') or row.get('awayForm') or []
+        # Team sports — prefer real fatigue & key-absence counts when present
+        pe = row.get('pickly_engine') if isinstance(row.get('pickly_engine'), dict) else (
+            row.get('picklyEngine') if isinstance(row.get('picklyEngine'), dict) else {}
+        )
+        fat = pe.get('fatigue') if isinstance(pe.get('fatigue'), dict) else {}
+        if fat.get('home_matches_7d') is not None or fat.get('away_matches_7d') is not None:
+            try:
+                avail.home_matches_last_7d = int(fat.get('home_matches_7d') or 0)
+            except (TypeError, ValueError):
+                pass
+            try:
+                avail.away_matches_last_7d = int(fat.get('away_matches_7d') or 0)
+            except (TypeError, ValueError):
+                pass
+            if fat.get('home_days_rest') is not None:
+                try:
+                    avail.home_days_since_last = int(round(float(fat['home_days_rest'])))
+                    if avail.home_days_since_last <= 1:
+                        avail.schedule_density_home = 'congested'
+                    elif avail.home_days_since_last >= 7:
+                        avail.schedule_density_home = 'rested'
+                except (TypeError, ValueError):
+                    pass
+            if fat.get('away_days_rest') is not None:
+                try:
+                    avail.away_days_since_last = int(round(float(fat['away_days_rest'])))
+                    if avail.away_days_since_last <= 1:
+                        avail.schedule_density_away = 'congested'
+                    elif avail.away_days_since_last >= 7:
+                        avail.schedule_density_away = 'rested'
+                except (TypeError, ValueError):
+                    pass
+        else:
+            # Approximate from form arrays when real fatigue stats are unavailable
+            home_form: List[Any] = row.get('home_form') or row.get('homeForm') or []
+            away_form: List[Any] = row.get('away_form') or row.get('awayForm') or []
+            if len(home_form) >= 5:
+                avail.home_matches_last_7d = min(len(home_form), 5)
+            if len(away_form) >= 5:
+                avail.away_matches_last_7d = min(len(away_form), 5)
 
-        # Use form array length as rough match count proxy
-        if len(home_form) >= 5:
-            avail.home_matches_last_7d = min(len(home_form), 5)
-        if len(away_form) >= 5:
-            avail.away_matches_last_7d = min(len(away_form), 5)
+        # Real key-player absences from lineups_sync / availability / sofascore_deep
+        ss_d = pe.get('sofascore_deep') if isinstance(pe.get('sofascore_deep'), dict) else {}
+        h_abs = row.get('home_key_absences')
+        a_abs = row.get('away_key_absences')
+        if h_abs is None:
+            h_abs = ss_d.get('key_missing_home')
+        if a_abs is None:
+            a_abs = ss_d.get('key_missing_away')
+        if h_abs is not None:
+            try:
+                avail.home_key_absences = max(0, int(h_abs))
+            except (TypeError, ValueError):
+                pass
+        if a_abs is not None:
+            try:
+                avail.away_key_absences = max(0, int(a_abs))
+            except (TypeError, ValueError):
+                pass
 
     return avail
 
@@ -593,7 +643,7 @@ def enrich_match_with_contract(row: Dict[str, Any]) -> Dict[str, Any]:
 
     # Overall prediction grade, graded against what is knowable for this sport.
     scoring_prob = _safe_float(row.get('scoring_prob'))
-    grade = _compute_grade(dq, avail, scoring_prob, sport)
+    grade = _compute_grade(dq, avail, scoring_prob, sport, row=row)
     grade = _apply_grade_a_odds_cap(grade, row, sport)
     row['prediction_grade'] = grade
 
@@ -659,11 +709,13 @@ def _attainable_consensus(sources_present: int) -> float:
 
 
 def _compute_grade_absolute(dq: DataQualityReport, avail: AvailabilityReport,
-                            scoring_prob: Optional[float]) -> str:
+                            scoring_prob: Optional[float],
+                            row: Optional[Dict[str, Any]] = None) -> str:
     """The original scale: components summed towards an absolute 100.
 
     Correct for sports that can fill every component. Used unchanged for
-    football, tennis, basketball and the rest.
+    legacy/Forebet rows, and with calibrated market-anchored edge brackets for
+    PicklyPro Engine rows (which never inflate edge to +15pp).
     """
     score = dq.quality_score * 40
 
@@ -682,17 +734,61 @@ def _compute_grade_absolute(dq: DataQualityReport, avail: AvailabilityReport,
         else:
             score += 5
 
+    pe = None
+    is_pickly_engine = False
+    if isinstance(row, dict):
+        pe_raw = row.get('pickly_engine') or row.get('picklyEngine')
+        if isinstance(pe_raw, dict):
+            pe = pe_raw
+        is_pickly_engine = (row.get('source') == 'pickly_engine') or (pe is not None)
+
     if dq.market_model_gap is not None:
-        if dq.market_model_gap > 15:
-            score += 20
-        elif dq.market_model_gap > 10:
-            score += 15
-        elif dq.market_model_gap > 5:
-            score += 10
-        elif dq.market_model_gap > 0:
+        if is_pickly_engine:
+            # Market-anchored PicklyPro Engine produces realistic +2..+8pp edges
+            if dq.market_model_gap > 8:
+                score += 20
+            elif dq.market_model_gap > 5:
+                score += 15
+            elif dq.market_model_gap > 2:
+                score += 10
+            elif dq.market_model_gap > 0:
+                score += 5
+        else:
+            if dq.market_model_gap > 15:
+                score += 20
+            elif dq.market_model_gap > 10:
+                score += 15
+            elif dq.market_model_gap > 5:
+                score += 10
+            elif dq.market_model_gap > 0:
+                score += 5
+
+    if is_pickly_engine and isinstance(row, dict):
+        sig_count = len((pe or {}).get('signals_used') or [])
+        sc_ev = _safe_float(row.get('scoring_ev'))
+        if (
+            sig_count >= 4
+            and sc_ev is not None and sc_ev >= 0.03
+            and dq.market_model_gap is not None and dq.market_model_gap > 1.5
+            and row.get('stale_model') is not True
+            and row.get('season_form_conflict') is not True
+            and avail.availability_impact < 0.25
+        ):
             score += 5
 
     if score >= 80:
+        if is_pickly_engine and isinstance(row, dict):
+            # Strict Grade A safety guard: never promote negative-edge, stale,
+            # form-conflicted, AI-rejected, or severely injury/fatigue-compromised picks.
+            ai_rec = str(row.get('gemini_recommendation') or '').strip().upper()
+            if (
+                (dq.market_model_gap is not None and dq.market_model_gap <= 0)
+                or row.get('stale_model') is True
+                or row.get('season_form_conflict') is True
+                or avail.availability_impact >= 0.30
+                or ai_rec in ('SKIP', 'AVOID', 'PASS', 'NO_BET')
+            ):
+                return 'B'
         return 'A'
     elif score >= 65:
         return 'B'
@@ -705,7 +801,8 @@ def _compute_grade_absolute(dq: DataQualityReport, avail: AvailabilityReport,
 
 def _compute_grade(dq: DataQualityReport, avail: AvailabilityReport,
                    scoring_prob: Optional[float],
-                   sport: Optional[str] = None) -> str:
+                   sport: Optional[str] = None,
+                   row: Optional[Dict[str, Any]] = None) -> str:
     """Compute the A-F prediction grade.
 
     Graded on a curve against what is *knowable* for this row rather than
@@ -721,7 +818,7 @@ def _compute_grade(dq: DataQualityReport, avail: AvailabilityReport,
     # problem, and the main e-mail filters on them, so they stay as they were
     # until there is a measurement saying the stricter scale predicts better.
     if (sport or '').lower() not in SPORT_SOURCES:
-        return _compute_grade_absolute(dq, avail, scoring_prob)
+        return _compute_grade_absolute(dq, avail, scoring_prob, row=row)
 
     # --- Discriminating signals: what separates a good pick from a poor one.
     earned = 0.0

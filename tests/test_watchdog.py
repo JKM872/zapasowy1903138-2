@@ -167,3 +167,31 @@ def test_long_cancelled_run_reported(monkeypatch):
     monkeypatch.setattr(W, 'gh', lambda a: json.dumps([run]) if a[0] == 'run' else '{"jobs": []}')
     res = W.check_workflow('r', 'coupons.yml', '2026-11-02')
     assert codes(res['issues']) == ['run_cancelled']
+
+
+def test_late_evening_pickly_low_suppressed_when_merged_day_file_is_full(monkeypatch, tmp_path):
+    day = '2027-01-01'
+    res_dir = tmp_path / 'results'
+    res_dir.mkdir()
+    (res_dir / f'matches_{day}_football_forebet.json').write_text(
+        json.dumps({'source': 'pickly_engine', 'matches': [{'homeTeam': f'T{i}'} for i in range(60)]}),
+        encoding='utf-8',
+    )
+    run = {'databaseId': 9, 'createdAt': day + 'T21:16:00Z', 'startedAt': day + 'T21:16:00Z',
+           'updatedAt': day + 'T21:20:00Z', 'status': 'completed', 'conclusion': 'success', 'url': 'u'}
+    jobs = [{'id': 91, 'name': 'run-engine (football)', 'status': 'completed', 'conclusion': 'success',
+             'html_url': 'h', 'steps': []}]
+    logs = {91: TS + f'   📋 PicklyPro Engine football {day}: 1 meczów (z kursami=1, ...'}
+    monkeypatch.setattr(W, 'gh', _fake_gh({'pickly_engine.yml': [run]}, jobs, logs))
+    monkeypatch.setattr(W, 'ROOT', tmp_path)
+    out = W.check_workflow('r', 'pickly_engine.yml', day)
+    assert out['issues'] == []
+
+
+def test_baseball_offseason_empty_file_not_flagged(tmp_path):
+    r = _full_day(tmp_path, '2027-01-01')
+    (r / 'matches_2027-01-01_baseball_forebet.json').write_text(
+        json.dumps({'source': 'pickly_engine', 'matches': []}), encoding='utf-8'
+    )
+    issues = W.check_outputs('2027-01-01', _now(15), tmp_path)
+    assert not any('baseball' in i['problem'] for i in issues)

@@ -38,21 +38,27 @@ jobs:
             YEST=$(date -u -d 'yesterday' +%Y-%m-%d)
             TODAY=$(date -u +%Y-%m-%d)
             python sports_data_archive.py --date "$YEST" --sports football,basketball,hockey,baseball --max-details 80
-            python sports_data_archive.py --date "$TODAY" --sports football,basketball,hockey,baseball --max-details 60
+            python sports_data_archive.py --date "$TODAY" --sports football,basketball,hockey,baseball --max-details 60 --include-livesport
           fi
 
       - name: Commit archive updates
         run: |
           git config user.name 'pickly-archive-bot'
           git config user.email 'actions@users.noreply.github.com'
-          git add results/sports_archive_*.json outputs/canonical_entities.json
+          git add results/sports_archive_*.json 2>/dev/null || true
+          git add -f outputs/canonical_entities.json 2>/dev/null || true
           if git diff --cached --quiet; then
             echo 'No archive changes to commit.'
             exit 0
           fi
           git commit -m 'chore(data-hub): archive multi-source match data [skip ci]'
-          for attempt in 1 2 3; do
-            git pull --rebase origin main && git push origin HEAD:main && exit 0
-            sleep 5
+          pushed=false
+          for attempt in 1 2 3 4 5; do
+            if git push origin HEAD:main; then
+              pushed=true
+              break
+            fi
+            git pull --rebase -X theirs origin main || git rebase --abort 2>/dev/null || true
+            sleep $(( attempt * 3 ))
           done
-          exit 1
+          [ "$pushed" = "true" ] || exit 1

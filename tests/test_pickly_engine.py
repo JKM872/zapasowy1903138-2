@@ -962,4 +962,115 @@ def test_paywall_strips_pickly_engine_on_locked_grade_a():
     assert free_b['squadAnalysis'] is not None
 
 
+def test_local_lineup_injury_signal_shifts_prediction_probability(tmp_path):
+    out_dir = tmp_path / 'outputs'
+    out_dir.mkdir()
+    res_dir = tmp_path / 'results'
+    res_dir.mkdir()
+    # Real production schema: bySport[sport][team] is a list of player dicts
+    (out_dir / 'lineups_latest.json').write_text(json.dumps({
+        'bySport': {
+            'basketball': {
+                'boston celtics': [],
+                'miami heat': [
+                    {'name': 'Jimmy Butler', 'status': 'out', 'reason': 'knee', 'position': 'SF', 'leagueScope': 'nba'},
+                    {'name': 'Bam Adebayo', 'status': 'out', 'reason': 'ankle', 'position': 'C', 'leagueScope': 'nba'},
+                ],
+            }
+        }
+    }), encoding='utf-8')
+    # Plus star-level absence in availability_{day}.json
+    (res_dir / 'availability_2027-01-02.json').write_text(json.dumps({
+        'basketball|Boston Celtics|Miami Heat': {
+            'home': [],
+            'away': [{'name': 'Tyler Herro', 'status': 'out', 'importance': 'star', 'reason': 'hamstring'}],
+        }
+    }), encoding='utf-8')
+
+    merged = pep._merge_local_lineup_injury_signal(
+        'basketball', 'Boston Celtics', 'Miami Heat', '2027-01-02', {}, root=str(tmp_path), league='NBA',
+    )
+    assert merged['available'] is True
+    assert merged['injury_impact'] >= 0.06  # 1 star (0.035) + 2 key (0.030) = 0.065
+    assert merged['key_missing_away'] >= 3
+    assert len(merged['injuries']['away']) == 3
+
+    # League scope isolation: WNBA/Euroleague match must NOT pull NBA rows
+    wrong_league = pep._merge_local_lineup_injury_signal(
+        'basketball', 'Boston Celtics', 'Miami Heat', '2027-01-02', {}, root=str(tmp_path), league='Euroleague',
+    )
+    assert len(wrong_league.get('injuries', {}).get('away', [])) == 1  # only availability_{day}, not NBA lineups
+
+    ref_ts = int(datetime(2027, 1, 2, 20, 0, tzinfo=timezone.utc).timestamp())
+    even = [{'result': 'W' if i % 2 == 0 else 'L', 'gf': 108, 'ga': 108, 'comp_type': 'league', 'timestamp': ref_ts - (i + 2) * 86400} for i in range(6)]
+    base = ppe.predict_match(
+        {'sport': 'basketball', 'home_team': 'Boston Celtics', 'away_team': 'Miami Heat', 'league': 'NBA', 'kickoff_ts': ref_ts},
+        {'home_overall': even, 'away_overall': even},
+        today_date=date(2027, 1, 2),
+        sofascore_deep={},
+    )
+    with_inj = ppe.predict_match(
+        {'sport': 'basketball', 'home_team': 'Boston Celtics', 'away_team': 'Miami Heat', 'league': 'NBA', 'kickoff_ts': ref_ts},
+        {'home_overall': even, 'away_overall': even},
+        today_date=date(2027, 1, 2),
+        sofascore_deep=merged,
+    )
+    assert with_inj['home_prob'] > base['home_prob']
+    assert with_inj['pickly_engine']['injury_impact'] > 0
+
+
+def test_two_pass_ai_prioritizes_top_ev_over_early_kickoff(monkeypatch, tmp_path):
+    day = '2027-01-02'
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(pep, 'AI_ANALYSIS_MAX_PER_SPORT', 1)
+    monkeypatch.setattr(pep, 'DECISION_MAX_PER_SPORT', 0)
+    monkeypatch.setattr(pep, '_pinnacle_index', lambda sp: None)
+    monkeypatch.setattr(pep, 'pinnacle_odds', lambda *a, **k: None)
+    monkeypatch.setattr(pep, 'superbet_odds', lambda *a, **k: None)
+
+    ref_ts = int(datetime(2027, 1, 2, 12, 0, tzinfo=timezone.utc).timestamp())
+
+    class FakeClient:
+        stats = {'requests': 0, 'standings_hits': 0, 'errors': 0}
+
+        def fetch_day_matches(self, sport, date_str, include_started=False):
+            return [
+                {'event_id': 'e_early', 'sport': 'basketball', 'home_team': 'Early Low', 'away_team': 'Opp A',
+                 'league': 'NBA', 'country': 'USA', 'match_date': day, 'match_time': '12:00', 'kickoff_ts': ref_ts, 'competition_type': 'league'},
+                {'event_id': 'e_late', 'sport': 'basketball', 'home_team': 'Late Top', 'away_team': 'Opp B',
+                 'league': 'NBA', 'country': 'USA', 'match_date': day, 'match_time': '22:00', 'kickoff_ts': ref_ts + 36000, 'competition_type': 'league'},
+            ]
+
+        def fetch_day_bulk_odds(self, sport, date_str):
+            return {
+                'e_early': {'home_odds': 1.85, 'away_odds': 1.95, 'odds_source': 'livesport_bulk', 'bookmaker': 'Livesport'},
+                'e_late': {'home_odds': 1.85, 'away_odds': 1.95, 'odds_source': 'livesport_bulk', 'bookmaker': 'Livesport'},
+            }
+
+        def fetch_h2h(self, eid, h, a, sp, current_surface=None, limit=50):
+            if eid == 'e_late':
+                w = [{'result': 'W', 'gf': 125, 'ga': 92, 'comp_type': 'league', 'timestamp': ref_ts - (i + 2) * 86400} for i in range(8)]
+                l = [{'result': 'L', 'gf': 90, 'ga': 122, 'comp_type': 'league', 'timestamp': ref_ts - (i + 2) * 86400} for i in range(8)]
+                return {'home_overall': w, 'away_overall': l, 'h2h_overall': []}
+            even = [{'result': 'W' if i % 2 == 0 else 'L', 'gf': 105, 'ga': 104, 'comp_type': 'league', 'timestamp': ref_ts - (i + 2) * 86400} for i in range(8)]
+            return {'home_overall': even, 'away_overall': even, 'h2h_overall': []}
+
+        def fetch_standings(self, *a, **k):
+            return []
+
+    called_for = []
+
+    def fake_ai(row):
+        called_for.append(row['home_team'])
+        return {'gemini_prediction': 'Late Top', 'gemini_confidence': 80, 'gemini_recommendation': 'HIGH', 'gemini_reasoning': 'ok', 'ai_provider': 'mock'}
+
+    monkeypatch.setattr(pep, 'run_ai_analysis', fake_ai)
+    pep.run_sport(
+        'basketball', day, use_sofascore=False, use_ai=True, send_email=False,
+        min_odds=1.35, min_score=0, min_sources=1, workers=1, client=FakeClient(),
+    )
+    assert called_for == ['Late Top']
+
+
+
 

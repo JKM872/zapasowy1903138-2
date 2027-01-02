@@ -94,7 +94,10 @@ def _merge_sofascore(old: Any, new: Any) -> Any:
 
 
 _ODDS_FLAT_KEYS = ('home_odds', 'draw_odds', 'away_odds', 'bookmaker', 'odds_source', 'odds_note')
-_NESTED_KEYS = ('forebet', 'h2h', 'form', 'ai', 'scoring')
+_NESTED_KEYS = (
+    'forebet', 'h2h', 'form', 'ai', 'scoring',
+    'picklyEngine', 'injuries', 'injuryCounts', 'dataQuality', 'aiDecision',
+)
 _DAILY_MATCH_RE = re.compile(r'^matches_\d{4}-\d{2}-\d{2}_.+\.json$')
 
 

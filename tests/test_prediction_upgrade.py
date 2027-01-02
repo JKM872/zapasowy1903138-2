@@ -487,5 +487,65 @@ class TestTennisNewFeatures:
         assert "avail_impact" in feats
 
 
+class TestPicklyEngineCalibratedGradeA:
+    def _pe_row(self, **overrides: Any) -> Dict[str, Any]:
+        row = _team_match(
+            sport="basketball",
+            source="pickly_engine",
+            home_odds=1.75,
+            draw_odds=None,
+            away_odds=2.15,
+            scoring_pick="1",
+            scoring_prob=62.5,      # implied 57.14% -> realistic +5.36pp edge
+            scoring_ev=0.09,
+            forebet_prediction="1",
+            forebet_probability=63,
+            sofascore_home_win_prob=68,
+            sofascore_away_win_prob=32,
+            gemini_recommendation="HIGH",
+            pickly_engine={
+                "version": "pickly_v2",
+                "signals_used": ["elo", "h2h", "market", "season", "stat"],
+                "fatigue": {"home_matches_7d": 2, "away_matches_7d": 2, "home_days_rest": 3, "away_days_rest": 3},
+            },
+        )
+        row.update(overrides)
+        return row
+
+    def test_calibrated_multi_signal_pickly_engine_reaches_grade_a(self):
+        row = self._pe_row()
+        enrich_match_with_contract(row)
+        assert row["prediction_grade"] == "A"
+
+    def test_pickly_engine_negative_edge_or_severe_absences_capped_at_b(self):
+        neg = self._pe_row(scoring_prob=55.0, scoring_ev=-0.04)  # below implied 57.14%
+        enrich_match_with_contract(neg)
+        assert neg["prediction_grade"] != "A"
+
+        stale = self._pe_row(stale_model=True)
+        enrich_match_with_contract(stale)
+        assert stale["prediction_grade"] != "A"
+
+        conflict = self._pe_row(season_form_conflict=True)
+        enrich_match_with_contract(conflict)
+        assert conflict["prediction_grade"] != "A"
+
+        injured = self._pe_row(
+            home_key_absences=3,
+            pickly_engine={
+                "version": "pickly_v2",
+                "signals_used": ["elo", "h2h", "market", "season", "stat"],
+                "fatigue": {"home_matches_7d": 4, "away_matches_7d": 2, "home_days_rest": 1, "away_days_rest": 4},
+            },
+        )
+        enrich_match_with_contract(injured)
+        assert injured["availability"]["home_key_absences"] == 3
+        assert injured["prediction_grade"] != "A"
+
+        ai_skip = self._pe_row(scoring_prob=70.0, gemini_recommendation="SKIP")
+        enrich_match_with_contract(ai_skip)
+        assert ai_skip["prediction_grade"] != "A"
+
+
 if __name__ == "__main__":
     pytest.main([__file__, "-v"])

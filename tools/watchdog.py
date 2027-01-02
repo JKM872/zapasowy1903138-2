@@ -55,8 +55,8 @@ RE_BUDGET = re.compile(r'Czas wyczerpany')
 RE_TRACEBACK = re.compile(r'Traceback \(most recent call last\)')
 
 MEANING = {
-    'forebet_low': ('Listing Forebet prawie pusty — zła data, Cloudflare lub zmiana HTML.',
-                    'Sprawdź log forebet_listing / zrzut HTML; uruchom ponownie sport.'),
+    'forebet_low': ('Liczba odkrytych meczów poniżej dziennego minimum (sprawdź kalendarz lub źródło).',
+                    'Sprawdź log silnika / źródła dla sportu; jeśli trwa dzień meczowy, uruchom ponownie.'),
     'job_failed': ('Job zakończył się błędem — część danych nie powstała.',
                    'Otwórz log joba i napraw przyczynę; ewentualnie re-run.'),
     'traceback': ('W logu jest wyjątek Pythona (run mógł być zielony).',
@@ -197,6 +197,15 @@ def check_workflow(repo: str, wf: str, day: str) -> Dict[str, Any]:
         for it in parse_log(log, wf, url):
             if not it['sport']:
                 it['sport'] = sport
+            # Late-evening pickly_engine runs naturally see only a few unstarted matches;
+            # suppress false forebet_low when the merged day file already meets the daily minimum.
+            if wf == 'pickly_engine.yml' and it.get('code') == 'forebet_low' and it.get('sport'):
+                sp_name = it['sport']
+                day_file = ROOT / 'results' / f'matches_{day}_{sp_name}_forebet.json'
+                if day_file.exists():
+                    day_data = _load(day_file)
+                    if _rows(day_data) >= PICKLY_MIN.get(sp_name, FOREBET_MIN_DEFAULT):
+                        continue
             res['issues'].append(it)
     return res
 
@@ -230,6 +239,7 @@ def check_outputs(day: str, now: dt.datetime, root: Optional[Path] = None) -> Li
     def empty(name: str) -> None:
         issues.append(_issue(ALERT, 'outputs', '', 'empty_output', f'Empty {name}'))
     if (now.hour, now.minute) >= (12, 0):
+        month = dt.date.fromisoformat(day).month
         for sport in FOREBET_SPORTS:
             name = f'matches_{day}_{sport}_forebet.json'
             path = res_dir / name
@@ -238,6 +248,9 @@ def check_outputs(day: str, now: dt.datetime, root: Optional[Path] = None) -> Li
                 continue
             data = _load(path)
             n = _rows(data)
+            # MLB offseason (Nov–Feb): an existing 0-match baseball file is expected, not an outage.
+            if sport == 'baseball' and month in (11, 12, 1, 2):
+                continue
             mins = PICKLY_MIN if (isinstance(data, dict) and data.get('source') == 'pickly_engine') else FOREBET_MIN
             if n == 0 or n < mins.get(sport, FOREBET_MIN_DEFAULT):
                 empty(name)

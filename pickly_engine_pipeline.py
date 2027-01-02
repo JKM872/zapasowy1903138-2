@@ -83,10 +83,10 @@ for _sp in lfc.LIVESPORT_SPORTS:
 TENNIS_FORM_GATE = os.getenv('PICKLY_TENNIS_FORM_GATE', os.getenv('FOREBET_TENNIS_FORM_GATE', '0')) == '1'
 FORM_GATE_SPORTS = {s.strip() for s in os.getenv('PICKLY_FORM_GATE_SPORTS', '').split(',') if s.strip()}
 FAV_ODDS_GATE = os.getenv('PICKLY_FAV_ODDS_GATE', '1').strip().lower() not in ('0', 'false', 'no')
-AI_ANALYSIS_MAX_PER_SPORT = int(os.getenv('PICKLY_AI_MAX_PER_SPORT', '12'))
-SOFASCORE_MAX_PER_SPORT = int(os.getenv('PICKLY_SOFASCORE_MAX', '250'))
-SOFASCORE_DEEP_MAX_PER_SPORT = int(os.getenv('PICKLY_SS_DEEP_MAX', '60'))
-DECISION_MAX_PER_SPORT = int(os.getenv('PICKLY_DECISION_MAX', '20'))
+AI_ANALYSIS_MAX_PER_SPORT = int(os.getenv('PICKLY_AI_MAX_PER_SPORT', '60'))
+SOFASCORE_MAX_PER_SPORT = int(os.getenv('PICKLY_SOFASCORE_MAX', '400'))
+SOFASCORE_DEEP_MAX_PER_SPORT = int(os.getenv('PICKLY_SS_DEEP_MAX', '200'))
+DECISION_MAX_PER_SPORT = int(os.getenv('PICKLY_DECISION_MAX', '40'))
 JOB_LIMIT_SECONDS = int(os.getenv('FOREBET_JOB_LIMIT_SECONDS', str(int(3.2 * 3600))))
 OUTPUT_RESERVE_SECONDS = int(os.getenv('FOREBET_OUTPUT_RESERVE_SECONDS', str(12 * 60)))
 ENRICH_TIME_BUDGET_SECONDS = int(os.getenv('PICKLY_ENRICH_BUDGET_SECONDS', str(int(3.0 * 3600))))
@@ -1334,6 +1334,76 @@ def _fetch_match_bundle(
     return match, h2h, h_st, a_st
 
 
+def _merge_local_lineup_injury_signal(
+    sport: str,
+    home: str,
+    away: str,
+    date_str: str,
+    ss_deep: Optional[Dict[str, Any]],
+    root: Optional[str] = None,
+    league: Optional[str] = None,
+) -> Dict[str, Any]:
+    """Fuse sport-isolated lineups_latest.json + availability_{date}.json into ss_deep.
+
+    Ensures NBA/NHL/Football/Baseball/NFL key absences & goalie outs directly
+    adjust PicklyPro Engine probabilities even when SofaScore Deep has no lineup.
+    """
+    merged: Dict[str, Any] = dict(ss_deep) if isinstance(ss_deep, dict) else {}
+    if sport in INDIVIDUAL_SPORTS:
+        return merged
+    try:
+        from tools import squad_analysis as sa
+        sq = sa.analyze_squads(
+            {'sport': sport, 'homeTeam': home, 'awayTeam': away, 'league': league or ''},
+            date_str,
+            sport,
+            home,
+            away,
+            root=root or os.path.dirname(os.path.abspath(__file__)),
+        )
+    except Exception:
+        return merged
+    if not isinstance(sq, dict) or not sq.get('hasData'):
+        return merged
+
+    def _side_counts(side_rep: Any) -> Tuple[int, int, bool, List[Dict[str, Any]]]:
+        if not isinstance(side_rep, dict):
+            return 0, 0, False, []
+        stars = [p for p in (side_rep.get('starsOut') or []) if isinstance(p, dict)]
+        keys = [p for p in (side_rep.get('keyOut') or []) if isinstance(p, dict)]
+        doubts = [p for p in (side_rep.get('doubtful') or []) if isinstance(p, dict)]
+        g = side_rep.get('goalie') if isinstance(side_rep.get('goalie'), dict) else None
+        g_out = bool(g and g.get('status') in ('out', 'backup'))
+        players: List[Dict[str, Any]] = []
+        for p in stars[:3]:
+            players.append({'name': p.get('name'), 'reason': p.get('reason'), 'importance': 'star', 'status': 'out'})
+        for p in keys[:3]:
+            players.append({'name': p.get('name'), 'reason': p.get('reason'), 'importance': 'key', 'status': 'out'})
+        for p in doubts[:2]:
+            players.append({'name': p.get('name'), 'reason': p.get('reason'), 'importance': 'doubtful', 'status': 'doubtful'})
+        return len(stars), len(keys), g_out, players[:6]
+
+    h_stars, h_keys, h_goalie, h_list = _side_counts(sq.get('home'))
+    a_stars, a_keys, a_goalie, a_list = _side_counts(sq.get('away'))
+    h_pen = min(0.10, h_stars * 0.035 + h_keys * 0.015 + (0.045 if h_goalie else 0.0))
+    a_pen = min(0.10, a_stars * 0.035 + a_keys * 0.015 + (0.045 if a_goalie else 0.0))
+    local_impact = round(max(-0.10, min(0.10, a_pen - h_pen)), 4)
+
+    existing_imp = float(merged.get('injury_impact') or 0.0)
+    if abs(local_impact) > abs(existing_imp):
+        merged['injury_impact'] = local_impact
+
+    merged['available'] = True
+    merged['lineup_source'] = 'lineups_sync+availability'
+    merged['key_missing_home'] = max(int(merged.get('key_missing_home') or 0), h_stars + h_keys + (1 if h_goalie else 0))
+    merged['key_missing_away'] = max(int(merged.get('key_missing_away') or 0), a_stars + a_keys + (1 if a_goalie else 0))
+    merged['missing_home'] = max(int(merged.get('missing_home') or 0), len(h_list))
+    merged['missing_away'] = max(int(merged.get('missing_away') or 0), len(a_list))
+    if not isinstance(merged.get('injuries'), dict) and (h_list or a_list):
+        merged['injuries'] = {'home': h_list, 'away': a_list}
+    return merged
+
+
 def run_sport(
     sport: str,
     date_str: str,
@@ -1491,6 +1561,10 @@ def run_sport(
             except Exception as e:
                 print(f"      ⚠️ Fan Vote / SofaScore Deep błąd ({home}): {type(e).__name__}")
 
+        ss_deep = _merge_local_lineup_injury_signal(
+            sport, home, away, date_str, ss_deep, league=m.get('league'),
+        )
+
         pred = ppe.predict_match(
             match=m,
             h2h_bundle=h2h_b,
@@ -1582,6 +1656,9 @@ def run_sport(
                 'home': int(ss_deep.get('missing_home') or 0),
                 'away': int(ss_deep.get('missing_away') or 0),
             }
+        if ss_deep.get('key_missing_home') or ss_deep.get('key_missing_away'):
+            row['home_key_absences'] = int(ss_deep.get('key_missing_home') or 0)
+            row['away_key_absences'] = int(ss_deep.get('key_missing_away') or 0)
 
         try:
             apply_recency(row, today=today_d)
@@ -1590,10 +1667,6 @@ def run_sport(
 
         score_row(row)
         apply_qualification(row, min_score, min_sources)
-
-        if use_ai and row.get('qualifies') and ai_calls < AI_ANALYSIS_MAX_PER_SPORT and time.time() < deadline:
-            row.update(run_ai_analysis(row))
-            ai_calls += 1
 
         try:
             from prediction_data_contract import enrich_match_with_contract
@@ -1606,30 +1679,6 @@ def run_sport(
         except Exception:
             pass
 
-        if (use_ai and row.get('qualifies') and str(row.get('prediction_grade') or '') in ('A', 'B')
-                and dec_calls < DECISION_MAX_PER_SPORT and time.time() < deadline):
-            try:
-                from tools import gemini_manager as gm
-                dec = gm.evaluate_pick({
-                    'sport': sport,
-                    'match': f'{home} vs {away}',
-                    'league': row.get('league'),
-                    'pick': row.get('scoring_pick'),
-                    'grade': row.get('prediction_grade'),
-                    'edgePct': row.get('scoring_edge'),
-                    'modelProbPct': row.get('scoring_prob'),
-                    'odds': row.get('home_odds') if row.get('favorite') == 'home' else row.get('away_odds'),
-                    'homeForm': ''.join(row.get('home_form') or []),
-                    'awayForm': ''.join(row.get('away_form') or []),
-                    'injuryRisk': bool((ss_deep.get('key_missing_home') or 0) >= 2 and row.get('favorite') == 'home')
-                                  or bool((ss_deep.get('key_missing_away') or 0) >= 2 and row.get('favorite') == 'away'),
-                })
-                if isinstance(dec, dict):
-                    row['ai_decision'] = dec
-                    dec_calls += 1
-            except Exception:
-                pass
-
         rows.append(row)
         if idx <= 5 or idx % 50 == 0 or idx == len(fetched):
             flag = '✅' if row['qualifies'] else '⛔'
@@ -1639,6 +1688,68 @@ def run_sport(
                 f"| odds={row.get('home_odds')}/{row.get('away_odds')} ({row.get('odds_source') or 'none'}) "
                 f"| {flag} grade={row.get('prediction_grade')} score={row.get('scoring_prob')}"
             )
+
+    # ── PASS 3B: Priority AI analysis on highest-conviction qualifying matches ──
+    _grade_prio = {'A': 0, 'B': 1, 'C': 2, 'D': 3, 'F': 4}
+    if use_ai and rows:
+        ai_candidates = [r for r in rows if r.get('qualifies')]
+        ai_candidates.sort(key=lambda r: (
+            _grade_prio.get(str(r.get('prediction_grade') or 'F').upper(), 5),
+            -(float(r['scoring_ev']) if r.get('scoring_ev') is not None else -99.0),
+            -(float(r['scoring_prob']) if r.get('scoring_prob') is not None else 0.0),
+        ))
+        for row in ai_candidates:
+            if ai_calls >= AI_ANALYSIS_MAX_PER_SPORT or time.time() >= deadline:
+                break
+            row.update(run_ai_analysis(row))
+            ai_calls += 1
+            try:
+                from prediction_data_contract import enrich_match_with_contract
+                enrich_match_with_contract(row)
+            except Exception as e:
+                print(f"      ⚠️ Contract post-AI błąd ({row.get('home_team')}): {e}")
+            try:
+                recency.lower_grade_if_stale(row)
+            except Exception:
+                pass
+
+    # ── PASS 3C: Priority AI Decision Manager on Grade A/B picks ──
+    if use_ai and rows:
+        dec_candidates = [
+            r for r in rows
+            if r.get('qualifies') and str(r.get('prediction_grade') or '').upper() in ('A', 'B')
+        ]
+        dec_candidates.sort(key=lambda r: (
+            0 if str(r.get('prediction_grade') or '').upper() == 'A' else 1,
+            -(float(r['scoring_ev']) if r.get('scoring_ev') is not None else -99.0),
+        ))
+        for row in dec_candidates:
+            if dec_calls >= DECISION_MAX_PER_SPORT or time.time() >= deadline:
+                break
+            try:
+                from tools import gemini_manager as gm
+                pe_d = row.get('pickly_engine') if isinstance(row.get('pickly_engine'), dict) else {}
+                sd_d = pe_d.get('sofascore_deep') if isinstance(pe_d.get('sofascore_deep'), dict) else {}
+                home_t, away_t = row.get('home_team') or '', row.get('away_team') or ''
+                dec = gm.evaluate_pick({
+                    'sport': sport,
+                    'match': f'{home_t} vs {away_t}',
+                    'league': row.get('league'),
+                    'pick': row.get('scoring_pick'),
+                    'grade': row.get('prediction_grade'),
+                    'edgePct': row.get('scoring_edge'),
+                    'modelProbPct': row.get('scoring_prob'),
+                    'odds': row.get('home_odds') if row.get('favorite') == 'home' else row.get('away_odds'),
+                    'homeForm': ''.join(row.get('home_form') or []),
+                    'awayForm': ''.join(row.get('away_form') or []),
+                    'injuryRisk': bool((sd_d.get('key_missing_home') or 0) >= 2 and row.get('favorite') == 'home')
+                                  or bool((sd_d.get('key_missing_away') or 0) >= 2 and row.get('favorite') == 'away'),
+                })
+                if isinstance(dec, dict):
+                    row['ai_decision'] = dec
+                    dec_calls += 1
+            except Exception:
+                pass
 
     # ── STAGE 4: Sort chronologically, localize to Warsaw time, save outputs ──
     for r in rows:
@@ -1777,6 +1888,7 @@ def run_sport(
         'odds_snapshots_recorded': odds_snapshots_recorded,
         'with_fanvote': with_fv,
         'with_ss_deep': with_ss_deep,
+        'with_injuries': sum(1 for r in rows if r.get('injuries') or r.get('home_key_absences') or r.get('away_key_absences')),
         'with_ai': sum(1 for r in rows if r.get('gemini_recommendation')),
         'with_decision': with_dec,
         'budget_hit': budget_hit,
