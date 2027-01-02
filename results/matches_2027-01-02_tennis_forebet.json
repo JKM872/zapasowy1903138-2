@@ -88,6 +88,16 @@
             "home": 55.6,
             "draw": null,
             "away": 44.4
+          },
+          "sofascore_rating": {
+            "home": 52.0,
+            "draw": null,
+            "away": 48.0
+          },
+          "sofascore": {
+            "home": 55.4,
+            "draw": null,
+            "away": 44.6
           }
         },
         "steam_pct": -48.06,
@@ -742,7 +752,40 @@
           }
         },
         "standings": null,
-        "sofascore_deep": null,
+        "sofascore_deep": {
+          "available": true,
+          "event_id": 17876150,
+          "orientation": "direct",
+          "home_ranking": 682,
+          "away_ranking": 798,
+          "ground_type": "hard",
+          "home_team_id": 376042,
+          "away_team_id": 460249,
+          "tournament_name": "ITF W15 Monastir 37 Women",
+          "season_id": 111123,
+          "home_position": null,
+          "away_position": null,
+          "home_points": null,
+          "away_points": null,
+          "home_avg_rating": null,
+          "away_avg_rating": null,
+          "home_form_ss": [],
+          "away_form_ss": [],
+          "missing_home": 0,
+          "missing_away": 0,
+          "doubtful_home": 0,
+          "doubtful_away": 0,
+          "key_missing_home": 0,
+          "key_missing_away": 0,
+          "injuries": null,
+          "injury_impact": 0.0,
+          "ss_h2h": {
+            "home_wins": 0,
+            "away_wins": 1,
+            "draws": 0,
+            "total": 1
+          }
+        },
         "injury_impact": 0.0,
         "fatigue": {
           "home_days_rest": 1.0,
@@ -1090,13 +1133,13 @@
       "marketGapPp": -12.1,
       "predictionGradeRaw": null,
       "sofascore": {
-        "found": null,
-        "votes": null,
-        "homeProb": null,
-        "awayProb": null,
-        "url": null,
-        "orientation": null,
-        "unavailable": null,
+        "found": true,
+        "votes": 225,
+        "homeProb": 68,
+        "awayProb": 32,
+        "url": "https://www.sofascore.com/tennis/match/17876150",
+        "orientation": "direct",
+        "unavailable": false,
         "skipReason": null
       },
       "odds": {
@@ -1113,11 +1156,11 @@
         }
       },
       "ai": {
-        "prediction": null,
-        "confidence": null,
-        "recommendation": null,
-        "reasoning": null,
-        "provider": null
+        "prediction": "Maria Sholokhova is favored to edge out Arda Kumru in this tightly contested hard-court matchup at W15 Monastir. The model and bookmakers both align on Sholokhova's slight edge, backed by a solid 1540.8 Elo rating.",
+        "confidence": 58,
+        "recommendation": "MEDIUM",
+        "reasoning": "With no prior head-to-head meetings on record, this match relies heavily on current form and metrics. Sholokhova enters with a strong 7-3 record in her last 10 matches and an adjusted performance Elo of 1570.3, while Kumru counters with an identical 7-3 recent form and an away-heavy season record of 12-7. Bookmakers price Sholokhova as the favorite at 1.50, though the PicklyPro model calculates a fair home odds value closer to 1.79, indicating the market may slightly overvalue the home player. Fan sentiment heavily favors Sholokhova at 68%, reflecting high public confidence. Overall, this is a competitive encounter where Sholokhova's baseline metrics give her a slight upper hand, but the closeness of the Elo ratings (1540.8 vs 1501.9) introduces moderate volatility.",
+        "provider": "gemini:gemini-3.5-flash-lite"
       },
       "aiDecision": null,
       "injuries": null,
@@ -1133,7 +1176,8 @@
           "form": 0.8,
           "opponent": 0.3,
           "surface": 0.8,
-          "odds": 0.781
+          "odds": 0.781,
+          "sofascore": 0.554
         }
       },
       "predictionGrade": "C",
@@ -3161,7 +3205,12 @@
           "key_missing_away": 0,
           "injuries": null,
           "injury_impact": 0.0,
-          "ss_h2h": null
+          "ss_h2h": {
+            "home_wins": 1,
+            "away_wins": 0,
+            "draws": 0,
+            "total": 1
+          }
         },
         "injury_impact": 0.0,
         "fatigue": {
@@ -10099,9 +10148,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 78,
-        "homeProb": 88,
-        "awayProb": 12,
+        "votes": 87,
+        "homeProb": 87,
+        "awayProb": 13,
         "url": "https://www.sofascore.com/tennis/match/17876155",
         "orientation": "direct",
         "unavailable": false,
@@ -12254,9 +12303,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 330,
-        "homeProb": 61,
-        "awayProb": 39,
+        "votes": 517,
+        "homeProb": 57,
+        "awayProb": 43,
         "url": "https://www.sofascore.com/tennis/match/17876719",
         "orientation": "direct",
         "unavailable": false,
@@ -14516,9 +14565,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 174,
-        "homeProb": 85,
-        "awayProb": 15,
+        "votes": 258,
+        "homeProb": 82,
+        "awayProb": 18,
         "url": "https://www.sofascore.com/tennis/match/17878988",
         "orientation": "direct",
         "unavailable": false,
@@ -15775,9 +15824,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 174,
-        "homeProb": 72,
-        "awayProb": 28,
+        "votes": 245,
+        "homeProb": 71,
+        "awayProb": 29,
         "url": "https://www.sofascore.com/tennis/match/17879010",
         "orientation": "direct",
         "unavailable": false,
@@ -19363,9 +19412,9 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 114,
-        "homeProb": 54,
-        "awayProb": 46,
+        "votes": 166,
+        "homeProb": 55,
+        "awayProb": 45,
         "url": "https://www.sofascore.com/tennis/match/17879099",
         "orientation": "direct",
         "unavailable": false,
@@ -20603,7 +20652,7 @@
       "predictionGradeRaw": null,
       "sofascore": {
         "found": true,
-        "votes": 1302,
+        "votes": 1471,
         "homeProb": 77,
         "awayProb": 23,
         "url": "https://www.sofascore.com/tennis/match/17666898",
@@ -24303,6 +24352,11 @@
             "home": 66.0,
             "draw": null,
             "away": 34.0
+          },
+          "market": {
+            "home": 91.6,
+            "draw": null,
+            "away": 8.4
           }
         },
         "steam_pct": null,
@@ -25217,7 +25271,7 @@
       "earlySeason": true,
       "seasonFormConflict": false,
       "staleModel": false,
-      "marketGapPp": null,
+      "marketGapPp": -12.6,
       "predictionGradeRaw": null,
       "sofascore": {
         "found": null,
@@ -25230,11 +25284,11 @@
         "skipReason": null
       },
       "odds": {
-        "home": null,
+        "home": 1.01,
         "draw": null,
-        "away": null,
-        "source": null,
-        "bookmaker": null,
+        "away": 11.0,
+        "source": "livesport",
+        "bookmaker": "William Hill",
         "note": "brak_kursow|sofascore_bez_kursow",
         "forebet": {
           "home": null,
@@ -25255,14 +25309,15 @@
       "scoring": {
         "pick": "1",
         "prob": 61.8,
-        "ev": null,
-        "edge": null,
+        "ev": -0.301,
+        "edge": -29.8,
         "sources": 4,
         "components": {
           "forebet": 0.69,
           "form": 0.4,
           "opponent": 1.0,
-          "surface": 0.4
+          "surface": 0.4,
+          "odds": 0.916
         }
       },
       "predictionGrade": "D",
@@ -25278,7 +25333,7 @@
         "form_available": true,
         "h2h_count": 0,
         "consensus_strength": "weak",
-        "market_model_gap": null,
+        "market_model_gap": -29.81,
         "skip_reason": "no_odds"
       },
       "sidesReversed": false,
@@ -26520,6 +26575,11 @@
             "home": 28.4,
             "draw": null,
             "away": 71.6
+          },
+          "market": {
+            "home": 9.3,
+            "draw": null,
+            "away": 90.7
           }
         },
         "steam_pct": null,
@@ -27427,7 +27487,7 @@
       "earlySeason": true,
       "seasonFormConflict": false,
       "staleModel": false,
-      "marketGapPp": null,
+      "marketGapPp": -11.7,
       "predictionGradeRaw": null,
       "sofascore": {
         "found": null,
@@ -27440,11 +27500,11 @@
         "skipReason": null
       },
       "odds": {
-        "home": null,
+        "home": 10.0,
         "draw": null,
-        "away": null,
-        "source": null,
-        "bookmaker": null,
+        "away": 1.02,
+        "source": "pinnacle",
+        "bookmaker": "Pinnacle",
         "note": "brak_kursow|sofascore_zle_dopasowanie",
         "forebet": {
           "home": null,
@@ -27465,14 +27525,15 @@
       "scoring": {
         "pick": "2",
         "prob": 68.7,
-        "ev": null,
-        "edge": null,
+        "ev": -0.229,
+        "edge": -22.5,
         "sources": 4,
         "components": {
           "forebet": 0.69,
           "form": 0.6,
           "opponent": 1.0,
-          "surface": 0.6
+          "surface": 0.6,
+          "odds": 0.907
         }
       },
       "predictionGrade": "D",
@@ -27488,7 +27549,7 @@
         "form_available": true,
         "h2h_count": 0,
         "consensus_strength": "weak",
-        "market_model_gap": null,
+        "market_model_gap": -22.439,
         "skip_reason": "no_odds"
       },
       "sidesReversed": false,
@@ -27565,6 +27626,11 @@
             "home": 70.6,
             "draw": null,
             "away": 29.4
+          },
+          "market": {
+            "home": 70.5,
+            "draw": null,
+            "away": 29.5
           }
         },
         "steam_pct": null,
@@ -28623,7 +28689,7 @@
       "earlySeason": true,
       "seasonFormConflict": false,
       "staleModel": false,
-      "marketGapPp": null,
+      "marketGapPp": 4.5,
       "predictionGradeRaw": null,
       "sofascore": {
         "found": null,
@@ -28636,11 +28702,11 @@
         "skipReason": null
       },
       "odds": {
-        "home": null,
+        "home": 1.3,
         "draw": null,
-        "away": null,
-        "source": null,
-        "bookmaker": null,
+        "away": 3.1,
+        "source": "pinnacle",
+        "bookmaker": "Pinnacle",
         "note": "brak_kursow|sofascore_zle_dopasowanie",
         "forebet": {
           "home": null,
@@ -28661,14 +28727,15 @@
       "scoring": {
         "pick": "1",
         "prob": 76.7,
-        "ev": null,
-        "edge": null,
+        "ev": -0.036,
+        "edge": -2.8,
         "sources": 4,
         "components": {
           "forebet": 0.79,
           "form": 0.8,
           "opponent": 0.5,
-          "surface": 0.8
+          "surface": 0.8,
+          "odds": 0.705
         }
       },
       "predictionGrade": "D",
@@ -28684,7 +28751,7 @@
         "form_available": true,
         "h2h_count": 0,
         "consensus_strength": "weak",
-        "market_model_gap": null,
+        "market_model_gap": -2.823,
         "skip_reason": "no_odds"
       },
       "sidesReversed": false,
@@ -28767,6 +28834,11 @@
             "home": 24.6,
             "draw": null,
             "away": 75.4
+          },
+          "market": {
+            "home": 23.3,
+            "draw": null,
+            "away": 76.7
           }
         },
         "steam_pct": null,
@@ -29789,7 +29861,7 @@
       "earlySeason": true,
       "seasonFormConflict": false,
       "staleModel": false,
-      "marketGapPp": null,
+      "marketGapPp": 4.3,
       "predictionGradeRaw": null,
       "sofascore": {
         "found": null,
@@ -29802,11 +29874,11 @@
         "skipReason": null
       },
       "odds": {
-        "home": null,
+        "home": 3.95,
         "draw": null,
-        "away": null,
-        "source": null,
-        "bookmaker": null,
+        "away": 1.2,
+        "source": "pinnacle",
+        "bookmaker": "Pinnacle",
         "note": "brak_kursow|sofascore_bez_kursow",
         "forebet": {
           "home": null,
@@ -29827,14 +29899,15 @@
       "scoring": {
         "pick": "2",
         "prob": 87.3,
-        "ev": null,
-        "edge": null,
+        "ev": 0.02,
+        "edge": 1.7,
         "sources": 4,
         "components": {
           "forebet": 0.84,
           "form": 1.0,
           "opponent": 0.6,
-          "surface": 1.0
+          "surface": 1.0,
+          "odds": 0.767
         }
       },
       "predictionGrade": "D",
@@ -29850,7 +29923,7 @@
         "form_available": true,
         "h2h_count": 0,
         "consensus_strength": "weak",
-        "market_model_gap": null,
+        "market_model_gap": 1.667,
         "skip_reason": "no_odds"
       },
       "sidesReversed": false,
@@ -29873,9 +29946,9 @@
       "source": "pickly_engine",
       "matchUrl": "https://www.livesport.com/pl/mecz/Oj2Zkzfd/",
       "forebetUrl": null,
-      "qualifies": false,
-      "channelQualifies": false,
-      "emailQualifies": false,
+      "qualifies": true,
+      "channelQualifies": true,
+      "emailQualifies": true,
       "skipReasons": [
         "brak_kursow"
       ],
@@ -29933,6 +30006,16 @@
             "home": 52.3,
             "draw": null,
             "away": 47.7
+          },
+          "market": {
+            "home": 37.7,
+            "draw": null,
+            "away": 62.3
+          },
+          "sofascore": {
+            "home": 37.9,
+            "draw": null,
+            "away": 62.1
           }
         },
         "steam_pct": null,
@@ -30623,7 +30706,35 @@
           }
         },
         "standings": null,
-        "sofascore_deep": null,
+        "sofascore_deep": {
+          "available": true,
+          "event_id": 17879779,
+          "orientation": "direct",
+          "home_ranking": null,
+          "away_ranking": 900,
+          "ground_type": "hard",
+          "home_team_id": 386195,
+          "away_team_id": 399557,
+          "tournament_name": "Noumea, New Caledonia, Qualifying",
+          "season_id": 108141,
+          "home_position": null,
+          "away_position": null,
+          "home_points": null,
+          "away_points": null,
+          "home_avg_rating": null,
+          "away_avg_rating": null,
+          "home_form_ss": [],
+          "away_form_ss": [],
+          "missing_home": 0,
+          "missing_away": 0,
+          "doubtful_home": 0,
+          "doubtful_away": 0,
+          "key_missing_home": 0,
+          "key_missing_away": 0,
+          "injuries": null,
+          "injury_impact": 0.0,
+          "ss_h2h": null
+        },
         "injury_impact": 0.0,
         "fatigue": {
           "home_days_rest": 41.7,
@@ -30967,24 +31078,24 @@
       "earlySeason": true,
       "seasonFormConflict": false,
       "staleModel": false,
-      "marketGapPp": null,
+      "marketGapPp": 1.7,
       "predictionGradeRaw": null,
       "sofascore": {
-        "found": null,
-        "votes": null,
-        "homeProb": null,
-        "awayProb": null,
-        "url": null,
-        "orientation": null,
-        "unavailable": null,
+        "found": true,
+        "votes": 13,
+        "homeProb": 15,
+        "awayProb": 85,
+        "url": "https://www.sofascore.com/tennis/match/17879779",
+        "orientation": "direct",
+        "unavailable": false,
         "skipReason": null
       },
       "odds": {
-        "home": null,
+        "home": 2.45,
         "draw": null,
-        "away": null,
-        "source": null,
-        "bookmaker": null,
+        "away": 1.48,
+        "source": "pinnacle",
+        "bookmaker": "Pinnacle",
         "note": "brak_kursow|sofascore_bez_kursow",
         "forebet": {
           "home": null,
@@ -30993,11 +31104,11 @@
         }
       },
       "ai": {
-        "prediction": null,
-        "confidence": null,
-        "recommendation": null,
-        "reasoning": null,
-        "provider": null
+        "prediction": "Vishal Balsekar A. is expected to secure a victory over Sueoka Y., driven by superior recent form and strong model backing. The statistical indicators heavily point toward the away player capitalizing on his opponent's ongoing struggles.",
+        "confidence": 70,
+        "recommendation": "MEDIUM",
+        "reasoning": "The head-to-head record shows no prior meetings between Sueoka Y. and Vishal Balsekar A., meaning the analysis relies heavily on form, metrics, and market data. Sueoka Y. enters this match in a dismal run of form, evidenced by 10 consecutive losses (L-L-L-L-L-L-L-L-L-L) and an opponent-adjusted Performance Elo of just 1355.7. In contrast, Vishal Balsekar A. holds a higher opponent-adjusted Performance Elo of 1437.8 and has managed to pick up several wins in his last ten outings (L-L-L-L-W-L-W-L-W-L). Bookmakers reflect this disparity, pricing Balsekar A. as the clear favorite at 1.48, which aligns closely with the PicklyPro engine projection of a 64.0% away win probability (fair odds around 1.56). Overall risk is moderate considering Balsekar A.'s own inconsistency, but Sueoka's severe lack of form makes the away win the most logical selection.",
+        "provider": "gemini:gemini-3.5-flash-lite"
       },
       "aiDecision": null,
       "injuries": null,
@@ -31005,14 +31116,16 @@
       "scoring": {
         "pick": "2",
         "prob": 56.6,
-        "ev": null,
-        "edge": null,
+        "ev": -0.168,
+        "edge": -11.4,
         "sources": 4,
         "components": {
           "forebet": 0.66,
           "form": 0.3,
           "opponent": 1.0,
-          "surface": 0.3
+          "surface": 0.3,
+          "sofascore": 0.621,
+          "odds": 0.623
         }
       },
       "predictionGrade": "D",
@@ -31028,7 +31141,7 @@
         "form_available": true,
         "h2h_count": 0,
         "consensus_strength": "weak",
-        "market_model_gap": null,
+        "market_model_gap": -11.368,
         "skip_reason": "no_odds"
       },
       "sidesReversed": false,
@@ -31112,6 +31225,11 @@
             "home": 43.1,
             "draw": null,
             "away": 56.9
+          },
+          "market": {
+            "home": 76.9,
+            "draw": null,
+            "away": 23.1
           }
         },
         "steam_pct": null,
@@ -32108,7 +32226,7 @@
       "earlySeason": true,
       "seasonFormConflict": false,
       "staleModel": false,
-      "marketGapPp": null,
+      "marketGapPp": -9.9,
       "predictionGradeRaw": null,
       "sofascore": {
         "found": null,
@@ -32121,11 +32239,11 @@
         "skipReason": null
       },
       "odds": {
-        "home": null,
+        "home": 1.2,
         "draw": null,
-        "away": null,
-        "source": null,
-        "bookmaker": null,
+        "away": 4.0,
+        "source": "pinnacle",
+        "bookmaker": "Pinnacle",
         "note": "brak_kursow|sofascore_bez_kursow",
         "forebet": {
           "home": null,
@@ -32146,14 +32264,15 @@
       "scoring": {
         "pick": "1",
         "prob": 49.7,
-        "ev": null,
-        "edge": null,
+        "ev": -0.299,
+        "edge": -24.9,
         "sources": 4,
         "components": {
           "forebet": 0.54,
           "form": 0.4,
           "opponent": 0.6,
-          "surface": 0.4
+          "surface": 0.4,
+          "odds": 0.769
         }
       },
       "predictionGrade": "F",
@@ -32169,7 +32288,7 @@
         "form_available": true,
         "h2h_count": 0,
         "consensus_strength": "weak",
-        "market_model_gap": null,
+        "market_model_gap": -24.933,
         "skip_reason": "no_odds"
       },
       "sidesReversed": false,
