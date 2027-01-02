@@ -57,11 +57,11 @@ export function Header({
 
   return (
     <header className="sticky top-0 z-30 w-full border-b border-border bg-surface-lowest">
-      <div className="flex h-14 items-center gap-1.5 px-2.5 sm:gap-2 sm:px-5">
+      <div className="flex h-14 items-center gap-1 px-2 sm:gap-2 sm:px-5">
         {/* Mobile navigation drawer trigger */}
         <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
           <SheetTrigger asChild>
-            <Button variant="ghost" size="icon" className="h-9 w-9 md:hidden shrink-0">
+            <Button variant="ghost" size="icon" className="h-8 w-8 md:hidden shrink-0">
               <Menu className="h-5 w-5" />
               <span className="sr-only">Open navigation menu</span>
             </Button>
@@ -160,7 +160,7 @@ export function Header({
           aria-label={liveCount > 0 ? `Live matches (${liveCount} ongoing)` : 'Live matches'}
           title={t('Otwórz centrum meczów NA ŻYWO (wyniki, statystyki, składy)', 'Open Live Match Centre (live scores, shots, stats & lineups)')}
           className={cn(
-            'notranslate inline-flex h-8 shrink-0 items-center gap-1 whitespace-nowrap rounded-md border px-2 text-xs font-bold transition-colors sm:gap-1.5 sm:px-2.5',
+            'notranslate inline-flex h-8 shrink-0 items-center gap-1 whitespace-nowrap rounded-md border px-1.5 text-[11px] font-bold transition-colors sm:gap-1.5 sm:px-2.5 sm:text-xs',
             isOnLive
               ? 'border-red-700 bg-red-700 text-white'
               : 'border-live-solid bg-live-solid text-white hover:bg-red-700',
@@ -182,7 +182,7 @@ export function Header({
           onClick={toggleLang}
           aria-label={t('Zmień język na angielski', 'Switch language to Polish')}
           title={t('Przełącz język aplikacji i artykułów AI (PL / EN)', 'Switch app & AI articles language (PL / EN)')}
-          className="notranslate inline-flex h-8 shrink-0 items-center rounded-md border border-border bg-panel px-2 font-mono text-[11px] font-bold text-foreground transition-colors hover:bg-panel-hover"
+          className="notranslate inline-flex h-8 shrink-0 items-center rounded-md border border-border bg-panel px-1.5 font-mono text-[10px] font-bold text-foreground transition-colors hover:bg-panel-hover sm:px-2 sm:text-[11px]"
         >
           <span className={lang === 'pl' ? 'text-primary' : 'text-muted-foreground'}>PL</span>
           <span className="mx-0.5 text-muted-foreground/50">/</span>
@@ -240,7 +240,7 @@ export function Header({
             variant="outline"
             size="sm"
             className={cn(
-              'h-8 shrink-0 gap-1 px-2 text-xs font-bold transition-colors sm:gap-1.5 sm:px-3',
+              'h-8 w-8 shrink-0 gap-1 px-0 text-xs font-bold transition-colors sm:w-auto sm:gap-1.5 sm:px-3',
               isSubscriber
                 ? 'border-gold-solid bg-gold-solid text-white hover:opacity-90'
                 : 'border-gold-solid bg-gold-tint text-on-gold-tint hover:bg-gold-solid hover:text-white',
@@ -252,7 +252,7 @@ export function Header({
           </Button>
         </Link>
 
-        {/* Auth controls — always visible on 390px mobile */}
+        {/* Auth controls — always comfortably inside 390px mobile */}
         {user ? (
           <div className="flex items-center gap-1 shrink-0">
             <span className="hidden md:inline text-xs text-muted-foreground truncate max-w-[140px]">
@@ -263,7 +263,7 @@ export function Header({
             </Button>
           </div>
         ) : (
-          <Button variant="outline" size="sm" onClick={() => setAuthOpen(true)} className="h-8 shrink-0 gap-1.5 px-2 sm:px-3" aria-label={t('Zaloguj się', 'Sign in')}>
+          <Button variant="outline" size="sm" onClick={() => setAuthOpen(true)} className="h-8 w-8 shrink-0 gap-1.5 px-0 sm:w-auto sm:px-3" aria-label={t('Zaloguj się', 'Sign in')}>
             <LogIn className="h-3.5 w-3.5" />
             <span className="hidden sm:inline">{t('Zaloguj', 'Sign in')}</span>
           </Button>

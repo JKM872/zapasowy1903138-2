@@ -84,10 +84,10 @@ interface LogoProps {
 /** PicklyPro emblem + wordmark lockup. */
 export function PicklyLogo({ showTagline = false, compactMobile = false, className }: LogoProps) {
   return (
-    <span className={cn('inline-flex items-center gap-2 whitespace-nowrap font-bold', className)}>
-      <PicklyMark className="h-7 w-7" />
+    <span className={cn('inline-flex items-center whitespace-nowrap font-bold', compactMobile ? 'gap-1.5 sm:gap-2' : 'gap-2', className)}>
+      <PicklyMark className={compactMobile ? 'h-6 w-6 sm:h-7 sm:w-7' : 'h-7 w-7'} />
       <span className="flex flex-col leading-none">
-        <span className="font-display text-[17px] font-extrabold tracking-tight text-foreground">
+        <span className={cn('font-display font-extrabold tracking-tight text-foreground', compactMobile ? 'text-[15px] sm:text-[17px]' : 'text-[17px]')}>
           Pickly<span className="text-emerald-500 dark:text-sky-400">Pro</span>
         </span>
         {showTagline && (

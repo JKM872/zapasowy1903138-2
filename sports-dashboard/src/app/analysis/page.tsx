@@ -25,11 +25,15 @@ export default function AnalysisPage() {
     headline: a.headline,
     deck: a.deck,
     tacticalAngle: a.tacticalAngle,
+    quickVerdict: a.quickVerdict,
+    riskNote: a.riskNote,
     keyTakeaways: a.keyTakeaways,
     sections: a.sections,
     verdictSummary: a.verdictSummary,
+    pl: a.pl ?? null,
     keyMetrics: a.keyMetrics,
     coverUrl: staticCoverUrl(a.slug, a.coverPath),
+    coverSource: a.coverSource ?? undefined,
     readingTimeMin: a.readingTimeMin,
     decisionManager: a.decisionManager
       ? {

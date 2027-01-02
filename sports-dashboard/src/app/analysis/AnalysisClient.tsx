@@ -47,11 +47,32 @@ function localizedArticle(art: EditorialArticle, isPl: boolean) {
   const cleanAngle = lg && rawAngle.toLowerCase().startsWith(lg.toLowerCase())
     ? rawAngle.slice(lg.length).replace(/^[\s:·-]+/, '').trim()
     : rawAngle
+
+  // Instant client-side Polish card headline/summary fallback while live /api/articles hydrates
+  let fallbackPlHeadline = art.headline
+  let fallbackPlDeck = art.deck
+  if (isPl && !pl) {
+    const mp = art.modelPick
+    const shortDate = art.date ? `${art.date.slice(8, 10)}.${art.date.slice(5, 7)}` : ''
+    const isGradeA = (mp?.grade || '').toUpperCase() === 'A' || Boolean(mp?.locked)
+    const pickTxt = mp?.pickLabel
+      ? mp.pickLabel.replace(/^OVER\b/i, 'Powyżej').replace(/^UNDER\b/i, 'Poniżej').replace(/^BTTS YES$/i, 'Obie strzelą (BTTS Tak)').replace(/^BTTS NO$/i, 'BTTS Nie')
+      : ''
+    fallbackPlHeadline = isGradeA || !pickTxt
+      ? `${art.home} - ${art.away}: zapowiedź, statystyki i kursy${shortDate ? ` (${shortDate})` : ''}`
+      : `${art.home} - ${art.away}: analiza i typ ${pickTxt}${shortDate ? ` (${shortDate})` : ''}`
+    fallbackPlDeck = isGradeA
+      ? `Mecz ${art.league} zakwalifikowany do strefy Grade A. Sprawdź formę, H2H i statystyki przed rozpoczęciem.`
+      : pickTxt
+        ? `Model wskazuje: ${pickTxt}${typeof mp?.odds === 'number' ? ` po kursie ${mp.odds.toFixed(2)}` : ''}. Sprawdź formę, H2H i absencje przed meczem.`
+        : `Analiza przedmeczowa ${art.league}: forma obu zespołów, historia H2H i aktualne kursy.`
+  }
+
   return {
-    headline: pl?.headline || art.headline,
-    deck: pl?.deck || art.deck,
+    headline: pl?.headline || (isPl ? fallbackPlHeadline : art.headline),
+    deck: pl?.deck || (isPl ? fallbackPlDeck : art.deck),
     tacticalAngle: cleanAngle,
-    quickVerdict: pl?.quickVerdict || art.quickVerdict || '',
+    quickVerdict: pl?.quickVerdict || (isPl ? fallbackPlDeck : (art.quickVerdict || '')),
     keyTakeaways: (pl?.keyTakeaways?.length ? pl.keyTakeaways : art.keyTakeaways) || [],
     sections: (pl?.sections?.length ? pl.sections : art.sections) || [],
     verdictSummary: pl?.verdictSummary || art.verdictSummary || '',
