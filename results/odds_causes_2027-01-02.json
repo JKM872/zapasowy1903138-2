@@ -1,22 +1,80 @@
 {
  "date": "2027-01-02",
- "generatedAt": "2027-01-02T10:39:26Z",
+ "generatedAt": "2027-01-02T12:30:03Z",
  "minPct": 5.0,
  "searchesUsed": 25,
  "summary": {
-  "total": 209,
-  "drops": 183,
-  "rises": 26,
-  "withCause": 180,
+  "total": 248,
+  "drops": 175,
+  "rises": 73,
+  "withCause": 205,
   "byCategory": {
-   "sharp_money": 160,
-   "lineup_injury": 13,
-   "cup_rotation": 5,
-   "market_unknown": 29,
-   "confirmed_xi": 2
+   "sharp_money": 184,
+   "lineup_injury": 12,
+   "cup_rotation": 6,
+   "market_unknown": 43,
+   "confirmed_xi": 3
   }
  },
  "movers": {
+  "basketball|Colorado State vs Colorado State - Pueblo": {
+   "sport": "basketball",
+   "homeTeam": "Colorado State",
+   "awayTeam": "Colorado State - Pueblo",
+   "match": "Colorado State vs Colorado State - Pueblo",
+   "league": "NCAA",
+   "eventDate": "2027-01-02",
+   "eventTime": "00:30",
+   "kickoffUtc": "2027-01-03T03:00:00Z",
+   "predictionGrade": "B",
+   "qualifies": true,
+   "isTopPick": false,
+   "competitionType": "league",
+   "source": "snapshots",
+   "side": "away",
+   "openOdds": 2.14,
+   "morningOdds": null,
+   "afternoonOdds": 7.27,
+   "currentOdds": 7.27,
+   "changePct": 239.7,
+   "morningToAfternoonPct": null,
+   "direction": "up",
+   "velocity": "sharp_drift",
+   "firstTs": "2027-01-02T10:35:11Z",
+   "lastTs": "2027-01-02T12:20:45Z",
+   "snapshots": 3,
+   "trajectory": [
+    {
+     "ts": "2027-01-02T10:35:11Z",
+     "price": 2.14
+    },
+    {
+     "ts": "2027-01-02T11:01:08Z",
+     "price": 2.14
+    },
+    {
+     "ts": "2027-01-02T12:20:45Z",
+     "price": 7.27
+    }
+   ],
+   "otherSide": {
+    "side": "home",
+    "openOdds": 1.752,
+    "currentOdds": 1.11,
+    "changePct": -36.6,
+    "direction": "down"
+   },
+   "cause": {
+    "category": "sharp_money",
+    "label": "Sharp Market Move",
+    "confidence": "medium",
+    "summary": "Sharp rise (+239.7%) with no confirmed injury or lineup news — consistent with sharp market repricing.",
+    "signals": [
+     "Velocity: sharp_drift"
+    ],
+    "checkedAt": "2027-01-02T12:30:03Z"
+   }
+  },
   "football|Morton vs Livingston": {
    "sport": "football",
    "homeTeam": "Morton",
@@ -41,8 +99,8 @@
    "direction": "up",
    "velocity": "sharp_drift",
    "firstTs": "2027-01-02T06:04:02Z",
-   "lastTs": "2027-01-02T10:33:15Z",
-   "snapshots": 2,
+   "lastTs": "2027-01-02T11:01:08Z",
+   "snapshots": 4,
    "trajectory": [
     {
      "ts": "2027-01-02T06:04:02Z",
@@ -50,6 +108,14 @@
     },
     {
      "ts": "2027-01-02T10:33:15Z",
+     "price": 6.03
+    },
+    {
+     "ts": "2027-01-02T10:47:37Z",
+     "price": 6.03
+    },
+    {
+     "ts": "2027-01-02T11:01:08Z",
      "price": 6.03
     }
    ],
@@ -62,7 +128,7 @@
     "signals": [
      "Velocity: sharp_drift"
     ],
-    "checkedAt": "2027-01-02T10:39:24Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "football|Cleethorpes vs Gainsborough": {
@@ -110,7 +176,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:24Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "football|Inverness vs Dunfermline": {
@@ -158,7 +224,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:24Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "football|Al Faisaly vs Al Riyadh": {
@@ -206,7 +272,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:24Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "basketball|Fujian vs Liaoning": {
@@ -233,8 +299,8 @@
    "direction": "up",
    "velocity": "sharp_drift",
    "firstTs": "2027-01-02T06:04:02Z",
-   "lastTs": "2027-01-02T10:35:11Z",
-   "snapshots": 2,
+   "lastTs": "2027-01-02T11:01:08Z",
+   "snapshots": 4,
    "trajectory": [
     {
      "ts": "2027-01-02T06:04:02Z",
@@ -242,6 +308,14 @@
     },
     {
      "ts": "2027-01-02T10:35:11Z",
+     "price": 2.79
+    },
+    {
+     "ts": "2027-01-02T10:47:37Z",
+     "price": 2.79
+    },
+    {
+     "ts": "2027-01-02T11:01:08Z",
      "price": 2.79
     }
    ],
@@ -260,7 +334,7 @@
     "signals": [
      "Velocity: sharp_drift"
     ],
-    "checkedAt": "2027-01-02T10:39:24Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "football|Boston Utd vs Eastleigh": {
@@ -308,7 +382,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:24Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "football|Bangor FC vs Portadown": {
@@ -356,7 +430,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:24Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "football|Dunkerque vs Boulogne": {
@@ -404,7 +478,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:24Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "football|Fiorentina vs Lazio": {
@@ -448,11 +522,11 @@
     "category": "lineup_injury",
     "label": "Lineup / Injury News",
     "confidence": "high",
-    "summary": "Fiorentina missing Joao Mario (QUES), Pedro Goncalves (QUES), Marin Pongracic (QUES) — backing shifted toward Lazio.",
+    "summary": "Fiorentina missing C. Inao Oulaï (yellow_or_red_card_suspension), P. Gonçalves (Ankle Injury), Joao Mario (QUES) — backing shifted toward Lazio.",
     "signals": [
      "3 notable absences for Fiorentina"
     ],
-    "checkedAt": "2027-01-02T10:39:24Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "basketball|UMass Lowell vs New Hampshire": {
@@ -500,7 +574,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:24Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "basketball|Jonava vs Gargzdu Gargzdai": {
@@ -548,7 +622,7 @@
     "signals": [
      "2 notable absences for Gargzdu Gargzdai"
     ],
-    "checkedAt": "2027-01-02T10:39:24Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "football|Al Markhiya vs Al Khor": {
@@ -596,7 +670,7 @@
     "signals": [
      "Competition type: domestic cup"
     ],
-    "checkedAt": "2027-01-02T10:39:24Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "football|Hampton & Richmond vs Tonbridge": {
@@ -644,55 +718,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:24Z"
-   }
-  },
-  "football|Quorn vs Ilkeston": {
-   "sport": "football",
-   "homeTeam": "Quorn",
-   "awayTeam": "Ilkeston",
-   "match": "Quorn vs Ilkeston",
-   "league": "NPL Premier Division",
-   "eventDate": "2027-01-02",
-   "eventTime": "16:00",
-   "kickoffUtc": "2027-01-02T15:00:00Z",
-   "predictionGrade": "B",
-   "qualifies": true,
-   "isTopPick": false,
-   "competitionType": "league",
-   "source": "snapshots",
-   "side": "draw",
-   "openOdds": 4.68,
-   "morningOdds": null,
-   "afternoonOdds": null,
-   "currentOdds": 4.0,
-   "changePct": -14.5,
-   "morningToAfternoonPct": null,
-   "direction": "down",
-   "velocity": "sharp_steam",
-   "firstTs": "2027-01-02T10:33:15Z",
-   "lastTs": "2027-01-02T10:37:01Z",
-   "snapshots": 2,
-   "trajectory": [
-    {
-     "ts": "2027-01-02T10:33:15Z",
-     "price": 4.68
-    },
-    {
-     "ts": "2027-01-02T10:37:01Z",
-     "price": 4.0
-    }
-   ],
-   "otherSide": null,
-   "cause": {
-    "category": "sharp_money",
-    "label": "Sharp Market Move",
-    "confidence": "medium",
-    "summary": "Sharp drop (-14.5%) with no confirmed injury or lineup news — consistent with sharp market repricing.",
-    "signals": [
-     "Velocity: sharp_steam"
-    ],
-    "checkedAt": "2027-01-02T10:39:24Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "football|Montpellier vs Guingamp": {
@@ -740,7 +766,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:24Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "football|Eibar vs Real Sociedad B": {
@@ -781,14 +807,72 @@
    ],
    "otherSide": null,
    "cause": {
-    "category": "lineup_injury",
-    "label": "Lineup / Injury News",
-    "confidence": "high",
-    "summary": "Eibar missing P. Nolaskoain (wątpliwy), S. Álvarez (wątpliwy) — backing shifted toward Real Sociedad B.",
+    "category": "sharp_money",
+    "label": "Sharp Market Move",
+    "confidence": "medium",
+    "summary": "Sharp drop (-13.2%) with no confirmed injury or lineup news — consistent with sharp market repricing.",
     "signals": [
-     "2 notable absences for Eibar"
+     "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:24Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
+   }
+  },
+  "football|Montrose vs Cove Rangers": {
+   "sport": "football",
+   "homeTeam": "Montrose",
+   "awayTeam": "Cove Rangers",
+   "match": "Montrose vs Cove Rangers",
+   "league": "League One",
+   "eventDate": "2027-01-02",
+   "eventTime": "16:00",
+   "kickoffUtc": "2027-01-02T15:00:00Z",
+   "predictionGrade": "B",
+   "qualifies": true,
+   "isTopPick": false,
+   "competitionType": "league",
+   "source": "snapshots",
+   "side": "home",
+   "openOdds": 2.74,
+   "morningOdds": null,
+   "afternoonOdds": 3.09,
+   "currentOdds": 3.09,
+   "changePct": 12.8,
+   "morningToAfternoonPct": null,
+   "direction": "up",
+   "velocity": "sharp_drift",
+   "firstTs": "2027-01-02T10:33:15Z",
+   "lastTs": "2027-01-02T12:24:23Z",
+   "snapshots": 3,
+   "trajectory": [
+    {
+     "ts": "2027-01-02T10:33:15Z",
+     "price": 2.74
+    },
+    {
+     "ts": "2027-01-02T11:01:08Z",
+     "price": 2.74
+    },
+    {
+     "ts": "2027-01-02T12:24:23Z",
+     "price": 3.09
+    }
+   ],
+   "otherSide": {
+    "side": "away",
+    "openOdds": 2.47,
+    "currentOdds": 2.22,
+    "changePct": -10.1,
+    "direction": "down"
+   },
+   "cause": {
+    "category": "sharp_money",
+    "label": "Sharp Market Move",
+    "confidence": "medium",
+    "summary": "Sharp rise (+12.8%) with no confirmed injury or lineup news — consistent with sharp market repricing.",
+    "signals": [
+     "Velocity: sharp_drift"
+    ],
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "football|Torres vs Livorno": {
@@ -836,55 +920,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:24Z"
-   }
-  },
-  "football|Billericay vs Folkestone": {
-   "sport": "football",
-   "homeTeam": "Billericay",
-   "awayTeam": "Folkestone",
-   "match": "Billericay vs Folkestone",
-   "league": "National League South",
-   "eventDate": "2027-01-02",
-   "eventTime": "16:00",
-   "kickoffUtc": "2027-01-02T15:00:00Z",
-   "predictionGrade": "B",
-   "qualifies": true,
-   "isTopPick": false,
-   "competitionType": "league",
-   "source": "snapshots",
-   "side": "away",
-   "openOdds": 5.15,
-   "morningOdds": null,
-   "afternoonOdds": null,
-   "currentOdds": 4.5,
-   "changePct": -12.6,
-   "morningToAfternoonPct": null,
-   "direction": "down",
-   "velocity": "sharp_steam",
-   "firstTs": "2027-01-02T10:33:15Z",
-   "lastTs": "2027-01-02T10:37:01Z",
-   "snapshots": 2,
-   "trajectory": [
-    {
-     "ts": "2027-01-02T10:33:15Z",
-     "price": 5.15
-    },
-    {
-     "ts": "2027-01-02T10:37:01Z",
-     "price": 4.5
-    }
-   ],
-   "otherSide": null,
-   "cause": {
-    "category": "sharp_money",
-    "label": "Sharp Market Move",
-    "confidence": "medium",
-    "summary": "Sharp drop (-12.6%) with no confirmed injury or lineup news — consistent with sharp market repricing.",
-    "signals": [
-     "Velocity: sharp_steam"
-    ],
-    "checkedAt": "2027-01-02T10:39:24Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "football|Brighton vs Manchester Utd": {
@@ -932,55 +968,61 @@
     "signals": [
      "3 notable absences for Brighton"
     ],
-    "checkedAt": "2027-01-02T10:39:24Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
-  "football|Morecambe vs Hebburn Town": {
+  "football|Falkirk vs Hibernian": {
    "sport": "football",
-   "homeTeam": "Morecambe",
-   "awayTeam": "Hebburn Town",
-   "match": "Morecambe vs Hebburn Town",
-   "league": "National League North",
+   "homeTeam": "Falkirk",
+   "awayTeam": "Hibernian",
+   "match": "Falkirk vs Hibernian",
+   "league": "Premiership",
    "eventDate": "2027-01-02",
    "eventTime": "16:00",
    "kickoffUtc": "2027-01-02T15:00:00Z",
    "predictionGrade": "B",
-   "qualifies": true,
+   "qualifies": false,
    "isTopPick": false,
    "competitionType": "league",
    "source": "snapshots",
-   "side": "away",
-   "openOdds": 5.18,
+   "side": "home",
+   "openOdds": 3.05,
    "morningOdds": null,
-   "afternoonOdds": null,
-   "currentOdds": 4.6,
-   "changePct": -11.2,
+   "afternoonOdds": 2.69,
+   "currentOdds": 2.69,
+   "changePct": -11.8,
    "morningToAfternoonPct": null,
    "direction": "down",
    "velocity": "sharp_steam",
    "firstTs": "2027-01-02T10:33:15Z",
-   "lastTs": "2027-01-02T10:37:01Z",
+   "lastTs": "2027-01-02T12:24:23Z",
    "snapshots": 2,
    "trajectory": [
     {
      "ts": "2027-01-02T10:33:15Z",
-     "price": 5.18
+     "price": 3.05
     },
     {
-     "ts": "2027-01-02T10:37:01Z",
-     "price": 4.6
+     "ts": "2027-01-02T12:24:23Z",
+     "price": 2.69
     }
    ],
-   "otherSide": null,
+   "otherSide": {
+    "side": "away",
+    "openOdds": 2.39,
+    "currentOdds": 2.58,
+    "changePct": 7.9,
+    "direction": "up"
+   },
    "cause": {
     "category": "sharp_money",
     "label": "Sharp Market Move",
     "confidence": "medium",
-    "summary": "Sharp drop (-11.2%) with no confirmed injury or lineup news — consistent with sharp market repricing.",
+    "summary": "Sharp drop (-11.8%) with no confirmed injury or lineup news — consistent with sharp market repricing.",
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:24Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "football|Monaco vs Nice": {
@@ -1028,55 +1070,7 @@
     "signals": [
      "Single key absence reported for Monaco"
     ],
-    "checkedAt": "2027-01-02T10:39:24Z"
-   }
-  },
-  "football|Montrose vs Cove Rangers": {
-   "sport": "football",
-   "homeTeam": "Montrose",
-   "awayTeam": "Cove Rangers",
-   "match": "Montrose vs Cove Rangers",
-   "league": "League One",
-   "eventDate": "2027-01-02",
-   "eventTime": "16:00",
-   "kickoffUtc": "2027-01-02T15:00:00Z",
-   "predictionGrade": "B",
-   "qualifies": true,
-   "isTopPick": false,
-   "competitionType": "league",
-   "source": "archive",
-   "side": "home",
-   "openOdds": 2.75,
-   "morningOdds": null,
-   "afternoonOdds": null,
-   "currentOdds": 2.46,
-   "changePct": -10.5,
-   "morningToAfternoonPct": null,
-   "direction": "down",
-   "velocity": "sharp_steam",
-   "firstTs": "2027-01-01T01:47:55.885079+01:00",
-   "lastTs": "2027-01-01T01:47:55.885079+01:00",
-   "snapshots": 2,
-   "trajectory": [
-    {
-     "ts": "2027-01-01T01:47:55.885079+01:00",
-     "price": 2.75
-    },
-    {
-     "ts": "2027-01-01T01:47:55.885079+01:00",
-     "price": 2.46
-    }
-   ],
-   "otherSide": null,
-   "cause": {
-    "category": "sharp_money",
-    "label": "Sharp Market Move",
-    "confidence": "medium",
-    "summary": "Sharp drop (-10.5%) with no confirmed injury or lineup news — consistent with sharp market repricing.",
-    "signals": [
-     "Velocity: sharp_steam"
-    ],
-    "checkedAt": "2027-01-02T10:39:24Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "basketball|FMP vs Slovan Bratislava": {
@@ -1124,109 +1118,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:24Z"
-   }
-  },
-  "football|Plymouth vs Luton": {
-   "sport": "football",
-   "homeTeam": "Plymouth",
-   "awayTeam": "Luton",
-   "match": "Plymouth vs Luton",
-   "league": "League One",
-   "eventDate": "2027-01-02",
-   "eventTime": "16:00",
-   "kickoffUtc": "2027-01-02T15:00:00Z",
-   "predictionGrade": "B",
-   "qualifies": true,
-   "isTopPick": false,
-   "competitionType": "league",
-   "source": "snapshots",
-   "side": "draw",
-   "openOdds": 4.12,
-   "morningOdds": null,
-   "afternoonOdds": null,
-   "currentOdds": 3.7,
-   "changePct": -10.2,
-   "morningToAfternoonPct": null,
-   "direction": "down",
-   "velocity": "sharp_steam",
-   "firstTs": "2027-01-02T10:33:15Z",
-   "lastTs": "2027-01-02T10:37:01Z",
-   "snapshots": 2,
-   "trajectory": [
-    {
-     "ts": "2027-01-02T10:33:15Z",
-     "price": 4.12
-    },
-    {
-     "ts": "2027-01-02T10:37:01Z",
-     "price": 3.7
-    }
-   ],
-   "otherSide": null,
-   "cause": {
-    "category": "sharp_money",
-    "label": "Sharp Market Move",
-    "confidence": "medium",
-    "summary": "Sharp drop (-10.2%) with no confirmed injury or lineup news — consistent with sharp market repricing.",
-    "signals": [
-     "Velocity: sharp_steam"
-    ],
-    "checkedAt": "2027-01-02T10:39:24Z"
-   }
-  },
-  "football|Horsham FC vs Hemel Hempstead": {
-   "sport": "football",
-   "homeTeam": "Horsham FC",
-   "awayTeam": "Hemel Hempstead",
-   "match": "Horsham FC vs Hemel Hempstead",
-   "league": "National League South",
-   "eventDate": "2027-01-02",
-   "eventTime": "16:00",
-   "kickoffUtc": "2027-01-02T15:00:00Z",
-   "predictionGrade": "B",
-   "qualifies": true,
-   "isTopPick": false,
-   "competitionType": "league",
-   "source": "snapshots",
-   "side": "away",
-   "openOdds": 4.67,
-   "morningOdds": null,
-   "afternoonOdds": null,
-   "currentOdds": 4.2,
-   "changePct": -10.1,
-   "morningToAfternoonPct": null,
-   "direction": "down",
-   "velocity": "sharp_steam",
-   "firstTs": "2027-01-02T10:33:15Z",
-   "lastTs": "2027-01-02T10:37:01Z",
-   "snapshots": 2,
-   "trajectory": [
-    {
-     "ts": "2027-01-02T10:33:15Z",
-     "price": 4.67
-    },
-    {
-     "ts": "2027-01-02T10:37:01Z",
-     "price": 4.2
-    }
-   ],
-   "otherSide": {
-    "side": "home",
-    "openOdds": 1.69,
-    "currentOdds": 1.6,
-    "changePct": -5.3,
-    "direction": "down"
-   },
-   "cause": {
-    "category": "sharp_money",
-    "label": "Sharp Market Move",
-    "confidence": "medium",
-    "summary": "Sharp drop (-10.1%) with no confirmed injury or lineup news — consistent with sharp market repricing.",
-    "signals": [
-     "Velocity: sharp_steam"
-    ],
-    "checkedAt": "2027-01-02T10:39:24Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "basketball|Jonava vs Gargzdai": {
@@ -1253,8 +1145,8 @@
    "direction": "down",
    "velocity": "steady_drop",
    "firstTs": "2027-01-02T06:04:02Z",
-   "lastTs": "2027-01-02T10:35:11Z",
-   "snapshots": 2,
+   "lastTs": "2027-01-02T11:01:08Z",
+   "snapshots": 4,
    "trajectory": [
     {
      "ts": "2027-01-02T06:04:02Z",
@@ -1262,6 +1154,14 @@
     },
     {
      "ts": "2027-01-02T10:35:11Z",
+     "price": 1.535
+    },
+    {
+     "ts": "2027-01-02T10:47:37Z",
+     "price": 1.535
+    },
+    {
+     "ts": "2027-01-02T11:01:08Z",
      "price": 1.535
     }
    ],
@@ -1274,43 +1174,51 @@
     "signals": [
      "Monitoring pre-match lineups and news"
     ],
-    "checkedAt": "2027-01-02T10:39:24Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
-  "tennis|Blockx A. vs Etcheverry T. M.": {
-   "sport": "tennis",
-   "homeTeam": "Blockx A.",
-   "awayTeam": "Etcheverry T. M.",
-   "match": "Blockx A. vs Etcheverry T. M.",
-   "league": "United Cup (Australia), hard",
+  "football|Atletico-MG U20 vs Ponte Preta U20": {
+   "sport": "football",
+   "homeTeam": "Atletico-MG U20",
+   "awayTeam": "Ponte Preta U20",
+   "match": "Atletico-MG U20 vs Ponte Preta U20",
+   "league": "Copinha",
    "eventDate": "2027-01-02",
-   "eventTime": "00:30",
-   "kickoffUtc": "2027-01-02T23:30:00Z",
+   "eventTime": "23:00",
+   "kickoffUtc": "2027-01-02T22:00:00Z",
    "predictionGrade": "B",
    "qualifies": true,
    "isTopPick": false,
-   "competitionType": "national_official",
+   "competitionType": "league",
    "source": "snapshots",
-   "side": "away",
-   "openOdds": 2.3,
-   "morningOdds": 2.3,
-   "afternoonOdds": null,
-   "currentOdds": 2.47,
-   "changePct": 7.4,
+   "side": "draw",
+   "openOdds": 3.45,
+   "morningOdds": null,
+   "afternoonOdds": 3.74,
+   "currentOdds": 3.74,
+   "changePct": 8.4,
    "morningToAfternoonPct": null,
    "direction": "up",
    "velocity": "steady_rise",
-   "firstTs": "2027-01-02T06:04:02Z",
-   "lastTs": "2027-01-02T10:17:16Z",
-   "snapshots": 2,
+   "firstTs": "2027-01-02T10:33:15Z",
+   "lastTs": "2027-01-02T12:24:23Z",
+   "snapshots": 4,
    "trajectory": [
     {
-     "ts": "2027-01-02T06:04:02Z",
-     "price": 2.3
+     "ts": "2027-01-02T10:33:15Z",
+     "price": 3.45
     },
     {
-     "ts": "2027-01-02T10:17:16Z",
-     "price": 2.47
+     "ts": "2027-01-02T10:37:01Z",
+     "price": 3.45
+    },
+    {
+     "ts": "2027-01-02T11:01:08Z",
+     "price": 3.45
+    },
+    {
+     "ts": "2027-01-02T12:24:23Z",
+     "price": 3.74
     }
    ],
    "otherSide": null,
@@ -1318,65 +1226,11 @@
     "category": "market_unknown",
     "label": "Unconfirmed Market Move",
     "confidence": "low",
-    "summary": "Line moved +7.4% with no verified public catalyst yet.",
+    "summary": "Line moved +8.4% with no verified public catalyst yet.",
     "signals": [
      "Monitoring pre-match lineups and news"
     ],
-    "checkedAt": "2027-01-02T10:39:24Z"
-   }
-  },
-  "football|Mold Alexandra vs Brickfield": {
-   "sport": "football",
-   "homeTeam": "Mold Alexandra",
-   "awayTeam": "Brickfield",
-   "match": "Mold Alexandra vs Brickfield",
-   "league": "Cymru North",
-   "eventDate": "2027-01-02",
-   "eventTime": "15:00",
-   "kickoffUtc": "2027-01-02T14:00:00Z",
-   "predictionGrade": "B",
-   "qualifies": true,
-   "isTopPick": false,
-   "competitionType": "league",
-   "source": "snapshots",
-   "side": "home",
-   "openOdds": 2.16,
-   "morningOdds": null,
-   "afternoonOdds": null,
-   "currentOdds": 2.0,
-   "changePct": -7.4,
-   "morningToAfternoonPct": null,
-   "direction": "down",
-   "velocity": "steady_drop",
-   "firstTs": "2027-01-02T10:33:15Z",
-   "lastTs": "2027-01-02T10:37:01Z",
-   "snapshots": 2,
-   "trajectory": [
-    {
-     "ts": "2027-01-02T10:33:15Z",
-     "price": 2.16
-    },
-    {
-     "ts": "2027-01-02T10:37:01Z",
-     "price": 2.0
-    }
-   ],
-   "otherSide": {
-    "side": "away",
-    "openOdds": 3.03,
-    "currentOdds": 2.85,
-    "changePct": -5.9,
-    "direction": "down"
-   },
-   "cause": {
-    "category": "market_unknown",
-    "label": "Unconfirmed Market Move",
-    "confidence": "low",
-    "summary": "Line moved -7.4% with no verified public catalyst yet.",
-    "signals": [
-     "Monitoring pre-match lineups and news"
-    ],
-    "checkedAt": "2027-01-02T10:39:24Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "football|Hercules vs Alcorcon": {
@@ -1403,8 +1257,8 @@
    "direction": "up",
    "velocity": "steady_rise",
    "firstTs": "2027-01-02T06:04:02Z",
-   "lastTs": "2027-01-02T10:33:15Z",
-   "snapshots": 2,
+   "lastTs": "2027-01-02T11:01:08Z",
+   "snapshots": 4,
    "trajectory": [
     {
      "ts": "2027-01-02T06:04:02Z",
@@ -1412,6 +1266,14 @@
     },
     {
      "ts": "2027-01-02T10:33:15Z",
+     "price": 3.15
+    },
+    {
+     "ts": "2027-01-02T10:47:37Z",
+     "price": 3.15
+    },
+    {
+     "ts": "2027-01-02T11:01:08Z",
      "price": 3.15
     }
    ],
@@ -1430,7 +1292,7 @@
     "signals": [
      "Monitoring pre-match lineups and news"
     ],
-    "checkedAt": "2027-01-02T10:39:24Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "football|Torina vs Tropezon": {
@@ -1457,8 +1319,8 @@
    "direction": "up",
    "velocity": "steady_rise",
    "firstTs": "2027-01-02T06:04:02Z",
-   "lastTs": "2027-01-02T10:33:15Z",
-   "snapshots": 2,
+   "lastTs": "2027-01-02T11:01:08Z",
+   "snapshots": 4,
    "trajectory": [
     {
      "ts": "2027-01-02T06:04:02Z",
@@ -1466,6 +1328,14 @@
     },
     {
      "ts": "2027-01-02T10:33:15Z",
+     "price": 4.11
+    },
+    {
+     "ts": "2027-01-02T10:47:37Z",
+     "price": 4.11
+    },
+    {
+     "ts": "2027-01-02T11:01:08Z",
      "price": 4.11
     }
    ],
@@ -1478,7 +1348,7 @@
     "signals": [
      "Monitoring pre-match lineups and news"
     ],
-    "checkedAt": "2027-01-02T10:39:24Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "football|Banbury vs Anstey Nomads": {
@@ -1505,8 +1375,8 @@
    "direction": "up",
    "velocity": "steady_rise",
    "firstTs": "2027-01-02T06:04:02Z",
-   "lastTs": "2027-01-02T10:33:15Z",
-   "snapshots": 2,
+   "lastTs": "2027-01-02T11:01:08Z",
+   "snapshots": 4,
    "trajectory": [
     {
      "ts": "2027-01-02T06:04:02Z",
@@ -1514,6 +1384,14 @@
     },
     {
      "ts": "2027-01-02T10:33:15Z",
+     "price": 1.84
+    },
+    {
+     "ts": "2027-01-02T10:47:37Z",
+     "price": 1.84
+    },
+    {
+     "ts": "2027-01-02T11:01:08Z",
      "price": 1.84
     }
    ],
@@ -1526,43 +1404,47 @@
     "signals": [
      "Monitoring pre-match lineups and news"
     ],
-    "checkedAt": "2027-01-02T10:39:24Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
-  "tennis|Maristany G. vs Hontama M.": {
-   "sport": "tennis",
-   "homeTeam": "Maristany G.",
-   "awayTeam": "Hontama M.",
-   "match": "Maristany G. vs Hontama M.",
-   "league": "Auckland (New Zealand) - Qualification, hard",
+  "rugby|Scarlets vs Dragons": {
+   "sport": "rugby",
+   "homeTeam": "Scarlets",
+   "awayTeam": "Dragons",
+   "match": "Scarlets vs Dragons",
+   "league": "United Rugby Championship",
    "eventDate": "2027-01-02",
-   "eventTime": "23:00",
-   "kickoffUtc": "2027-01-02T22:00:00Z",
-   "predictionGrade": "A",
-   "qualifies": true,
+   "eventTime": "16:00",
+   "kickoffUtc": "2027-01-02T15:00:00Z",
+   "predictionGrade": "B",
+   "qualifies": false,
    "isTopPick": false,
-   "competitionType": "league",
+   "competitionType": "national_official",
    "source": "snapshots",
-   "side": "home",
-   "openOdds": 1.917,
+   "side": "away",
+   "openOdds": 2.75,
    "morningOdds": null,
-   "afternoonOdds": null,
-   "currentOdds": 1.8,
-   "changePct": -6.1,
+   "afternoonOdds": 2.92,
+   "currentOdds": 2.92,
+   "changePct": 6.2,
    "morningToAfternoonPct": null,
-   "direction": "down",
-   "velocity": "steady_drop",
-   "firstTs": "2027-01-02T10:17:16Z",
-   "lastTs": "2027-01-02T10:37:01Z",
-   "snapshots": 2,
+   "direction": "up",
+   "velocity": "steady_rise",
+   "firstTs": "2027-01-02T10:17:25Z",
+   "lastTs": "2027-01-02T12:09:56Z",
+   "snapshots": 3,
    "trajectory": [
     {
-     "ts": "2027-01-02T10:17:16Z",
-     "price": 1.917
+     "ts": "2027-01-02T10:17:25Z",
+     "price": 2.75
     },
     {
-     "ts": "2027-01-02T10:37:01Z",
-     "price": 1.8
+     "ts": "2027-01-02T10:47:37Z",
+     "price": 2.75
+    },
+    {
+     "ts": "2027-01-02T12:09:56Z",
+     "price": 2.92
     }
    ],
    "otherSide": null,
@@ -1570,50 +1452,116 @@
     "category": "market_unknown",
     "label": "Unconfirmed Market Move",
     "confidence": "low",
-    "summary": "Line moved -6.1% with no verified public catalyst yet.",
+    "summary": "Line moved +6.2% with no verified public catalyst yet.",
     "signals": [
      "Monitoring pre-match lineups and news"
     ],
-    "checkedAt": "2027-01-02T10:39:24Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
-  "basketball|Chemnitz vs Frankfurt": {
-   "sport": "basketball",
-   "homeTeam": "Chemnitz",
-   "awayTeam": "Frankfurt",
-   "match": "Chemnitz vs Frankfurt",
-   "league": "BBL",
+  "rugby|Stade Rochelais vs Section Paloise": {
+   "sport": "rugby",
+   "homeTeam": "Stade Rochelais",
+   "awayTeam": "Section Paloise",
+   "match": "Stade Rochelais vs Section Paloise",
+   "league": "Top 14",
    "eventDate": "2027-01-02",
-   "eventTime": "20:00",
-   "kickoffUtc": "2027-01-02T19:00:00Z",
+   "eventTime": "14:30",
+   "kickoffUtc": "2027-01-02T13:30:00Z",
    "predictionGrade": "B",
-   "qualifies": true,
+   "qualifies": false,
    "isTopPick": false,
    "competitionType": "league",
    "source": "snapshots",
-   "side": "away",
-   "openOdds": 2.98,
+   "side": "draw",
+   "openOdds": 17.0,
    "morningOdds": null,
-   "afternoonOdds": null,
-   "currentOdds": 3.15,
-   "changePct": 5.7,
+   "afternoonOdds": 18.0,
+   "currentOdds": 18.0,
+   "changePct": 5.9,
    "morningToAfternoonPct": null,
    "direction": "up",
    "velocity": "steady_rise",
-   "firstTs": "2027-01-02T10:35:11Z",
-   "lastTs": "2027-01-02T10:37:01Z",
+   "firstTs": "2027-01-02T10:17:25Z",
+   "lastTs": "2027-01-02T12:09:56Z",
    "snapshots": 2,
    "trajectory": [
     {
-     "ts": "2027-01-02T10:35:11Z",
-     "price": 2.98
+     "ts": "2027-01-02T10:17:25Z",
+     "price": 17.0
     },
     {
-     "ts": "2027-01-02T10:37:01Z",
-     "price": 3.15
+     "ts": "2027-01-02T12:09:56Z",
+     "price": 18.0
     }
    ],
    "otherSide": null,
+   "cause": {
+    "category": "market_unknown",
+    "label": "Unconfirmed Market Move",
+    "confidence": "low",
+    "summary": "Line moved +5.9% with no verified public catalyst yet.",
+    "signals": [
+     "Monitoring pre-match lineups and news"
+    ],
+    "checkedAt": "2027-01-02T12:30:03Z"
+   }
+  },
+  "tennis|Blockx A. vs Etcheverry T. M.": {
+   "sport": "tennis",
+   "homeTeam": "Blockx A.",
+   "awayTeam": "Etcheverry T. M.",
+   "match": "Blockx A. vs Etcheverry T. M.",
+   "league": "United Cup (Australia), hard",
+   "eventDate": "2027-01-02",
+   "eventTime": "00:30",
+   "kickoffUtc": "2027-01-02T23:30:00Z",
+   "predictionGrade": "B",
+   "qualifies": true,
+   "isTopPick": false,
+   "competitionType": "national_official",
+   "source": "snapshots",
+   "side": "away",
+   "openOdds": 2.3,
+   "morningOdds": 2.3,
+   "afternoonOdds": 2.43,
+   "currentOdds": 2.43,
+   "changePct": 5.7,
+   "morningToAfternoonPct": 5.7,
+   "direction": "up",
+   "velocity": "steady_rise",
+   "firstTs": "2027-01-02T06:04:02Z",
+   "lastTs": "2027-01-02T12:11:28Z",
+   "snapshots": 5,
+   "trajectory": [
+    {
+     "ts": "2027-01-02T06:04:02Z",
+     "price": 2.3
+    },
+    {
+     "ts": "2027-01-02T10:17:16Z",
+     "price": 2.47
+    },
+    {
+     "ts": "2027-01-02T10:47:37Z",
+     "price": 2.47
+    },
+    {
+     "ts": "2027-01-02T11:01:08Z",
+     "price": 2.47
+    },
+    {
+     "ts": "2027-01-02T12:11:28Z",
+     "price": 2.43
+    }
+   ],
+   "otherSide": {
+    "side": "home",
+    "openOdds": 1.55,
+    "currentOdds": 1.633,
+    "changePct": 5.4,
+    "direction": "up"
+   },
    "cause": {
     "category": "market_unknown",
     "label": "Unconfirmed Market Move",
@@ -1622,61 +1570,493 @@
     "signals": [
      "Monitoring pre-match lineups and news"
     ],
-    "checkedAt": "2027-01-02T10:39:24Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
-  "tennis|Sholokhova M. vs Kumru A.": {
-   "sport": "tennis",
-   "homeTeam": "Sholokhova M.",
-   "awayTeam": "Kumru A.",
-   "match": "Sholokhova M. vs Kumru A.",
-   "league": "W15 Monastir 38 (Tunisia), hard",
+  "basketball|Alcorn State W vs Jackson State W": {
+   "sport": "basketball",
+   "homeTeam": "Alcorn State W",
+   "awayTeam": "Jackson State W",
+   "match": "Alcorn State W vs Jackson State W",
+   "league": "NCAA Women",
    "eventDate": "2027-01-02",
-   "eventTime": "10:00",
-   "kickoffUtc": "2027-01-02T09:00:00Z",
-   "predictionGrade": "C",
-   "qualifies": false,
+   "eventTime": "20:00",
+   "kickoffUtc": "2027-01-03T03:00:00Z",
+   "predictionGrade": "D",
+   "qualifies": true,
    "isTopPick": false,
    "competitionType": "league",
    "source": "snapshots",
-   "side": "home",
-   "openOdds": 1.5,
-   "morningOdds": 1.5,
-   "afternoonOdds": null,
-   "currentOdds": 4.41,
-   "changePct": 194.0,
+   "side": "away",
+   "openOdds": 2.14,
+   "morningOdds": null,
+   "afternoonOdds": 7.27,
+   "currentOdds": 7.27,
+   "changePct": 239.7,
    "morningToAfternoonPct": null,
    "direction": "up",
    "velocity": "sharp_drift",
-   "firstTs": "2027-01-02T06:04:02Z",
-   "lastTs": "2027-01-02T10:17:16Z",
+   "firstTs": "2027-01-02T10:35:11Z",
+   "lastTs": "2027-01-02T12:20:45Z",
    "snapshots": 2,
    "trajectory": [
     {
-     "ts": "2027-01-02T06:04:02Z",
-     "price": 1.5
+     "ts": "2027-01-02T10:35:11Z",
+     "price": 2.14
     },
     {
-     "ts": "2027-01-02T10:17:16Z",
-     "price": 4.41
+     "ts": "2027-01-02T12:20:45Z",
+     "price": 7.27
     }
    ],
    "otherSide": {
-    "side": "away",
-    "openOdds": 2.3,
-    "currentOdds": 1.238,
-    "changePct": -46.2,
+    "side": "home",
+    "openOdds": 1.752,
+    "currentOdds": 1.11,
+    "changePct": -36.6,
     "direction": "down"
    },
    "cause": {
     "category": "sharp_money",
     "label": "Sharp Market Move",
     "confidence": "medium",
-    "summary": "Sharp rise (+194.0%) with no confirmed injury or lineup news — consistent with sharp market repricing.",
+    "summary": "Sharp rise (+239.7%) with no confirmed injury or lineup news — consistent with sharp market repricing.",
     "signals": [
      "Velocity: sharp_drift"
     ],
-    "checkedAt": "2027-01-02T10:39:24Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
+   }
+  },
+  "basketball|Alcorn State vs Jackson State": {
+   "sport": "basketball",
+   "homeTeam": "Alcorn State",
+   "awayTeam": "Jackson State",
+   "match": "Alcorn State vs Jackson State",
+   "league": "NCAA",
+   "eventDate": "2027-01-02",
+   "eventTime": "22:00",
+   "kickoffUtc": "2027-01-03T03:00:00Z",
+   "predictionGrade": "D",
+   "qualifies": true,
+   "isTopPick": false,
+   "competitionType": "league",
+   "source": "snapshots",
+   "side": "away",
+   "openOdds": 2.14,
+   "morningOdds": null,
+   "afternoonOdds": 7.27,
+   "currentOdds": 7.27,
+   "changePct": 239.7,
+   "morningToAfternoonPct": null,
+   "direction": "up",
+   "velocity": "sharp_drift",
+   "firstTs": "2027-01-02T10:35:11Z",
+   "lastTs": "2027-01-02T12:20:45Z",
+   "snapshots": 2,
+   "trajectory": [
+    {
+     "ts": "2027-01-02T10:35:11Z",
+     "price": 2.14
+    },
+    {
+     "ts": "2027-01-02T12:20:45Z",
+     "price": 7.27
+    }
+   ],
+   "otherSide": {
+    "side": "home",
+    "openOdds": 1.752,
+    "currentOdds": 1.11,
+    "changePct": -36.6,
+    "direction": "down"
+   },
+   "cause": {
+    "category": "sharp_money",
+    "label": "Sharp Market Move",
+    "confidence": "medium",
+    "summary": "Sharp rise (+239.7%) with no confirmed injury or lineup news — consistent with sharp market repricing.",
+    "signals": [
+     "Velocity: sharp_drift"
+    ],
+    "checkedAt": "2027-01-02T12:30:03Z"
+   }
+  },
+  "basketball|Central Connecticut State W vs Chicago State W": {
+   "sport": "basketball",
+   "homeTeam": "Central Connecticut State W",
+   "awayTeam": "Chicago State W",
+   "match": "Central Connecticut State W vs Chicago State W",
+   "league": "NCAA Women",
+   "eventDate": "2027-01-02",
+   "eventTime": "19:00",
+   "kickoffUtc": "2027-01-03T03:00:00Z",
+   "predictionGrade": "D",
+   "qualifies": true,
+   "isTopPick": false,
+   "competitionType": "league",
+   "source": "snapshots",
+   "side": "away",
+   "openOdds": 2.14,
+   "morningOdds": null,
+   "afternoonOdds": 7.27,
+   "currentOdds": 7.27,
+   "changePct": 239.7,
+   "morningToAfternoonPct": null,
+   "direction": "up",
+   "velocity": "sharp_drift",
+   "firstTs": "2027-01-02T10:35:11Z",
+   "lastTs": "2027-01-02T12:20:45Z",
+   "snapshots": 2,
+   "trajectory": [
+    {
+     "ts": "2027-01-02T10:35:11Z",
+     "price": 2.14
+    },
+    {
+     "ts": "2027-01-02T12:20:45Z",
+     "price": 7.27
+    }
+   ],
+   "otherSide": {
+    "side": "home",
+    "openOdds": 1.752,
+    "currentOdds": 1.11,
+    "changePct": -36.6,
+    "direction": "down"
+   },
+   "cause": {
+    "category": "sharp_money",
+    "label": "Sharp Market Move",
+    "confidence": "medium",
+    "summary": "Sharp rise (+239.7%) with no confirmed injury or lineup news — consistent with sharp market repricing.",
+    "signals": [
+     "Velocity: sharp_drift"
+    ],
+    "checkedAt": "2027-01-02T12:30:03Z"
+   }
+  },
+  "basketball|Chicago State vs Central Connecticut State": {
+   "sport": "basketball",
+   "homeTeam": "Chicago State",
+   "awayTeam": "Central Connecticut State",
+   "match": "Chicago State vs Central Connecticut State",
+   "league": "NCAA",
+   "eventDate": "2027-01-02",
+   "eventTime": "20:00",
+   "kickoffUtc": "2027-01-03T03:00:00Z",
+   "predictionGrade": "D",
+   "qualifies": true,
+   "isTopPick": false,
+   "competitionType": "league",
+   "source": "snapshots",
+   "side": "away",
+   "openOdds": 2.14,
+   "morningOdds": null,
+   "afternoonOdds": 7.27,
+   "currentOdds": 7.27,
+   "changePct": 239.7,
+   "morningToAfternoonPct": null,
+   "direction": "up",
+   "velocity": "sharp_drift",
+   "firstTs": "2027-01-02T10:35:11Z",
+   "lastTs": "2027-01-02T12:20:45Z",
+   "snapshots": 2,
+   "trajectory": [
+    {
+     "ts": "2027-01-02T10:35:11Z",
+     "price": 2.14
+    },
+    {
+     "ts": "2027-01-02T12:20:45Z",
+     "price": 7.27
+    }
+   ],
+   "otherSide": {
+    "side": "home",
+    "openOdds": 1.752,
+    "currentOdds": 1.11,
+    "changePct": -36.6,
+    "direction": "down"
+   },
+   "cause": {
+    "category": "sharp_money",
+    "label": "Sharp Market Move",
+    "confidence": "medium",
+    "summary": "Sharp rise (+239.7%) with no confirmed injury or lineup news — consistent with sharp market repricing.",
+    "signals": [
+     "Velocity: sharp_drift"
+    ],
+    "checkedAt": "2027-01-02T12:30:03Z"
+   }
+  },
+  "basketball|Coppin State W vs Delaware State W": {
+   "sport": "basketball",
+   "homeTeam": "Coppin State W",
+   "awayTeam": "Delaware State W",
+   "match": "Coppin State W vs Delaware State W",
+   "league": "NCAA Women",
+   "eventDate": "2027-01-02",
+   "eventTime": "20:00",
+   "kickoffUtc": "2027-01-03T03:00:00Z",
+   "predictionGrade": "D",
+   "qualifies": true,
+   "isTopPick": false,
+   "competitionType": "league",
+   "source": "snapshots",
+   "side": "away",
+   "openOdds": 2.14,
+   "morningOdds": null,
+   "afternoonOdds": 7.27,
+   "currentOdds": 7.27,
+   "changePct": 239.7,
+   "morningToAfternoonPct": null,
+   "direction": "up",
+   "velocity": "sharp_drift",
+   "firstTs": "2027-01-02T10:35:11Z",
+   "lastTs": "2027-01-02T12:20:45Z",
+   "snapshots": 2,
+   "trajectory": [
+    {
+     "ts": "2027-01-02T10:35:11Z",
+     "price": 2.14
+    },
+    {
+     "ts": "2027-01-02T12:20:45Z",
+     "price": 7.27
+    }
+   ],
+   "otherSide": {
+    "side": "home",
+    "openOdds": 1.752,
+    "currentOdds": 1.11,
+    "changePct": -36.6,
+    "direction": "down"
+   },
+   "cause": {
+    "category": "sharp_money",
+    "label": "Sharp Market Move",
+    "confidence": "medium",
+    "summary": "Sharp rise (+239.7%) with no confirmed injury or lineup news — consistent with sharp market repricing.",
+    "signals": [
+     "Velocity: sharp_drift"
+    ],
+    "checkedAt": "2027-01-02T12:30:03Z"
+   }
+  },
+  "basketball|Coppin State vs Delaware State": {
+   "sport": "basketball",
+   "homeTeam": "Coppin State",
+   "awayTeam": "Delaware State",
+   "match": "Coppin State vs Delaware State",
+   "league": "NCAA",
+   "eventDate": "2027-01-02",
+   "eventTime": "22:30",
+   "kickoffUtc": "2027-01-03T03:00:00Z",
+   "predictionGrade": "D",
+   "qualifies": true,
+   "isTopPick": false,
+   "competitionType": "league",
+   "source": "snapshots",
+   "side": "away",
+   "openOdds": 2.14,
+   "morningOdds": null,
+   "afternoonOdds": 7.27,
+   "currentOdds": 7.27,
+   "changePct": 239.7,
+   "morningToAfternoonPct": null,
+   "direction": "up",
+   "velocity": "sharp_drift",
+   "firstTs": "2027-01-02T10:35:11Z",
+   "lastTs": "2027-01-02T12:20:45Z",
+   "snapshots": 2,
+   "trajectory": [
+    {
+     "ts": "2027-01-02T10:35:11Z",
+     "price": 2.14
+    },
+    {
+     "ts": "2027-01-02T12:20:45Z",
+     "price": 7.27
+    }
+   ],
+   "otherSide": {
+    "side": "home",
+    "openOdds": 1.752,
+    "currentOdds": 1.11,
+    "changePct": -36.6,
+    "direction": "down"
+   },
+   "cause": {
+    "category": "sharp_money",
+    "label": "Sharp Market Move",
+    "confidence": "medium",
+    "summary": "Sharp rise (+239.7%) with no confirmed injury or lineup news — consistent with sharp market repricing.",
+    "signals": [
+     "Velocity: sharp_drift"
+    ],
+    "checkedAt": "2027-01-02T12:30:03Z"
+   }
+  },
+  "basketball|Northern Colorado W vs Montana State W": {
+   "sport": "basketball",
+   "homeTeam": "Northern Colorado W",
+   "awayTeam": "Montana State W",
+   "match": "Northern Colorado W vs Montana State W",
+   "league": "NCAA Women",
+   "eventDate": "2027-01-02",
+   "eventTime": "22:00",
+   "kickoffUtc": "2027-01-03T01:00:00Z",
+   "predictionGrade": "C",
+   "qualifies": false,
+   "isTopPick": false,
+   "competitionType": "league",
+   "source": "snapshots",
+   "side": "away",
+   "openOdds": 1.115,
+   "morningOdds": null,
+   "afternoonOdds": 2.03,
+   "currentOdds": 2.03,
+   "changePct": 82.1,
+   "morningToAfternoonPct": null,
+   "direction": "up",
+   "velocity": "sharp_drift",
+   "firstTs": "2027-01-02T10:35:11Z",
+   "lastTs": "2027-01-02T12:20:45Z",
+   "snapshots": 2,
+   "trajectory": [
+    {
+     "ts": "2027-01-02T10:35:11Z",
+     "price": 1.115
+    },
+    {
+     "ts": "2027-01-02T12:20:45Z",
+     "price": 2.03
+    }
+   ],
+   "otherSide": {
+    "side": "home",
+    "openOdds": 7.07,
+    "currentOdds": 1.833,
+    "changePct": -74.1,
+    "direction": "down"
+   },
+   "cause": {
+    "category": "sharp_money",
+    "label": "Sharp Market Move",
+    "confidence": "medium",
+    "summary": "Sharp rise (+82.1%) with no confirmed injury or lineup news — consistent with sharp market repricing.",
+    "signals": [
+     "Velocity: sharp_drift"
+    ],
+    "checkedAt": "2027-01-02T12:30:03Z"
+   }
+  },
+  "football|Gremio U20 vs Araucaria U20": {
+   "sport": "football",
+   "homeTeam": "Gremio U20",
+   "awayTeam": "Araucaria U20",
+   "match": "Gremio U20 vs Araucaria U20",
+   "league": "Copinha",
+   "eventDate": "2027-01-02",
+   "eventTime": "19:00",
+   "kickoffUtc": "2027-01-02T18:00:00Z",
+   "predictionGrade": "D",
+   "qualifies": false,
+   "isTopPick": false,
+   "competitionType": "league",
+   "source": "snapshots",
+   "side": "away",
+   "openOdds": 5.5,
+   "morningOdds": null,
+   "afternoonOdds": 8.74,
+   "currentOdds": 8.74,
+   "changePct": 58.9,
+   "morningToAfternoonPct": null,
+   "direction": "up",
+   "velocity": "sharp_drift",
+   "firstTs": "2027-01-02T10:33:15Z",
+   "lastTs": "2027-01-02T12:24:23Z",
+   "snapshots": 2,
+   "trajectory": [
+    {
+     "ts": "2027-01-02T10:33:15Z",
+     "price": 5.5
+    },
+    {
+     "ts": "2027-01-02T12:24:23Z",
+     "price": 8.74
+    }
+   ],
+   "otherSide": {
+    "side": "home",
+    "openOdds": 1.4,
+    "currentOdds": 1.246,
+    "changePct": -11.0,
+    "direction": "down"
+   },
+   "cause": {
+    "category": "sharp_money",
+    "label": "Sharp Market Move",
+    "confidence": "medium",
+    "summary": "Sharp rise (+58.9%) with no confirmed injury or lineup news — consistent with sharp market repricing.",
+    "signals": [
+     "Velocity: sharp_drift"
+    ],
+    "checkedAt": "2027-01-02T12:30:03Z"
+   }
+  },
+  "bandy|Boltic vs Katrineholm": {
+   "sport": "bandy",
+   "homeTeam": "Boltic",
+   "awayTeam": "Katrineholm",
+   "match": "Boltic vs Katrineholm",
+   "league": "Allsvenskan",
+   "eventDate": "2027-01-02",
+   "eventTime": "13:15",
+   "kickoffUtc": "2027-01-02T12:15:00Z",
+   "predictionGrade": "C",
+   "qualifies": false,
+   "isTopPick": false,
+   "competitionType": "league",
+   "source": "snapshots",
+   "side": "away",
+   "openOdds": 6.25,
+   "morningOdds": null,
+   "afternoonOdds": 9.5,
+   "currentOdds": 9.5,
+   "changePct": 52.0,
+   "morningToAfternoonPct": null,
+   "direction": "up",
+   "velocity": "sharp_drift",
+   "firstTs": "2027-01-02T10:18:08Z",
+   "lastTs": "2027-01-02T12:11:04Z",
+   "snapshots": 2,
+   "trajectory": [
+    {
+     "ts": "2027-01-02T10:18:08Z",
+     "price": 6.25
+    },
+    {
+     "ts": "2027-01-02T12:11:04Z",
+     "price": 9.5
+    }
+   ],
+   "otherSide": {
+    "side": "home",
+    "openOdds": 1.18,
+    "currentOdds": 1.1,
+    "changePct": -6.8,
+    "direction": "down"
+   },
+   "cause": {
+    "category": "sharp_money",
+    "label": "Sharp Market Move",
+    "confidence": "medium",
+    "summary": "Sharp rise (+52.0%) with no confirmed injury or lineup news — consistent with sharp market repricing.",
+    "signals": [
+     "Velocity: sharp_drift"
+    ],
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "basketball|Zaglebie Sosnowiec vs AZS Poznan": {
@@ -1724,7 +2104,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:24Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "football|AS Marsa vs Stade Tunisien": {
@@ -1772,7 +2152,55 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:25Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
+   }
+  },
+  "floorball|Kladno vs Usti nad Labem": {
+   "sport": "floorball",
+   "homeTeam": "Kladno",
+   "awayTeam": "Usti nad Labem",
+   "match": "Kladno vs Usti nad Labem",
+   "league": "Livesport Superliga",
+   "eventDate": "2027-01-02",
+   "eventTime": "18:00",
+   "kickoffUtc": "2027-01-02T17:00:00Z",
+   "predictionGrade": "C",
+   "qualifies": false,
+   "isTopPick": false,
+   "competitionType": "league",
+   "source": "snapshots",
+   "side": "away",
+   "openOdds": 14.0,
+   "morningOdds": null,
+   "afternoonOdds": 20.0,
+   "currentOdds": 20.0,
+   "changePct": 42.9,
+   "morningToAfternoonPct": null,
+   "direction": "up",
+   "velocity": "sharp_drift",
+   "firstTs": "2027-01-02T10:17:31Z",
+   "lastTs": "2027-01-02T12:10:23Z",
+   "snapshots": 2,
+   "trajectory": [
+    {
+     "ts": "2027-01-02T10:17:31Z",
+     "price": 14.0
+    },
+    {
+     "ts": "2027-01-02T12:10:23Z",
+     "price": 20.0
+    }
+   ],
+   "otherSide": null,
+   "cause": {
+    "category": "sharp_money",
+    "label": "Sharp Market Move",
+    "confidence": "medium",
+    "summary": "Sharp rise (+42.9%) with no confirmed injury or lineup news — consistent with sharp market repricing.",
+    "signals": [
+     "Velocity: sharp_drift"
+    ],
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "football|Song Lam Nghe An vs CAND": {
@@ -1820,7 +2248,7 @@
     "signals": [
      "Competition type: domestic cup"
     ],
-    "checkedAt": "2027-01-02T10:39:25Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "tennis|Fearnley J. vs Muller A.": {
@@ -1868,7 +2296,61 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:25Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
+   }
+  },
+  "basketball|Northern Kentucky Norse W vs Youngstown State W": {
+   "sport": "basketball",
+   "homeTeam": "Northern Kentucky Norse W",
+   "awayTeam": "Youngstown State W",
+   "match": "Northern Kentucky Norse W vs Youngstown State W",
+   "league": "NCAA Women",
+   "eventDate": "2027-01-02",
+   "eventTime": "19:00",
+   "kickoffUtc": "2027-01-02T22:00:00Z",
+   "predictionGrade": "D",
+   "qualifies": true,
+   "isTopPick": false,
+   "competitionType": "league",
+   "source": "snapshots",
+   "side": "away",
+   "openOdds": 3.31,
+   "morningOdds": null,
+   "afternoonOdds": 2.03,
+   "currentOdds": 2.03,
+   "changePct": -38.7,
+   "morningToAfternoonPct": null,
+   "direction": "down",
+   "velocity": "sharp_steam",
+   "firstTs": "2027-01-02T10:35:11Z",
+   "lastTs": "2027-01-02T12:20:45Z",
+   "snapshots": 2,
+   "trajectory": [
+    {
+     "ts": "2027-01-02T10:35:11Z",
+     "price": 3.31
+    },
+    {
+     "ts": "2027-01-02T12:20:45Z",
+     "price": 2.03
+    }
+   ],
+   "otherSide": {
+    "side": "home",
+    "openOdds": 1.357,
+    "currentOdds": 1.833,
+    "changePct": 35.1,
+    "direction": "up"
+   },
+   "cause": {
+    "category": "sharp_money",
+    "label": "Sharp Market Move",
+    "confidence": "medium",
+    "summary": "Sharp drop (-38.7%) with no confirmed injury or lineup news — consistent with sharp market repricing.",
+    "signals": [
+     "Velocity: sharp_steam"
+    ],
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "football|Bac Ninh vs Van Hien University": {
@@ -1916,7 +2398,7 @@
     "signals": [
      "Competition type: domestic cup"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "tennis|Quinn E. vs Hoole C.": {
@@ -1964,7 +2446,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "football|Al Dhafra vs Ajman": {
@@ -1991,8 +2473,8 @@
    "direction": "up",
    "velocity": "sharp_drift",
    "firstTs": "2027-01-02T06:04:02Z",
-   "lastTs": "2027-01-02T10:33:15Z",
-   "snapshots": 2,
+   "lastTs": "2027-01-02T10:47:37Z",
+   "snapshots": 3,
    "trajectory": [
     {
      "ts": "2027-01-02T06:04:02Z",
@@ -2000,6 +2482,10 @@
     },
     {
      "ts": "2027-01-02T10:33:15Z",
+     "price": 4.77
+    },
+    {
+     "ts": "2027-01-02T10:47:37Z",
      "price": 4.77
     }
    ],
@@ -2018,7 +2504,7 @@
     "signals": [
      "Velocity: sharp_drift"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "hockey|Haromszeki Agyusok vs Gyergyoi HK": {
@@ -2066,7 +2552,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "handball|Bera Bera vs CBM Elche": {
@@ -2114,7 +2600,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "football|Monza vs Milan": {
@@ -2162,7 +2648,7 @@
     "signals": [
      "3 notable absences for Milan"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "hockey|Ritten Sport vs Kitzbuhel": {
@@ -2210,7 +2696,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "basketball|Obradoiro vs Valencia": {
@@ -2258,7 +2744,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "football|Esperance vs Bizertin": {
@@ -2306,7 +2792,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "basketball|Esenler Erokspor vs Denizli Basket": {
@@ -2354,7 +2840,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "football|Song Lam Nghe An vs PVF-CAND": {
@@ -2381,8 +2867,8 @@
    "direction": "up",
    "velocity": "sharp_drift",
    "firstTs": "2027-01-02T06:04:02Z",
-   "lastTs": "2027-01-02T10:33:15Z",
-   "snapshots": 2,
+   "lastTs": "2027-01-02T10:47:37Z",
+   "snapshots": 3,
    "trajectory": [
     {
      "ts": "2027-01-02T06:04:02Z",
@@ -2390,6 +2876,10 @@
     },
     {
      "ts": "2027-01-02T10:33:15Z",
+     "price": 5.25
+    },
+    {
+     "ts": "2027-01-02T10:47:37Z",
      "price": 5.25
     }
    ],
@@ -2408,7 +2898,7 @@
     "signals": [
      "Competition type: domestic cup"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "tennis|Czech Republic vs Greece": {
@@ -2456,7 +2946,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "hockey|Allen Americans vs Savannah Ghost Pirates": {
@@ -2504,7 +2994,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "hockey|Feha19 vs Dunaujvarosi": {
@@ -2552,7 +3042,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "hockey|St. John Sea Dogs vs Charlottetown Islanders": {
@@ -2600,7 +3090,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "football|Bamber Bridge vs Warrington Rylands": {
@@ -2654,7 +3144,7 @@
     "signals": [
      "Velocity: sharp_drift"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "football|Life FC vs Moi Kompong Dewa": {
@@ -2681,8 +3171,8 @@
    "direction": "up",
    "velocity": "sharp_drift",
    "firstTs": "2027-01-02T06:04:02Z",
-   "lastTs": "2027-01-02T10:33:15Z",
-   "snapshots": 2,
+   "lastTs": "2027-01-02T10:47:37Z",
+   "snapshots": 3,
    "trajectory": [
     {
      "ts": "2027-01-02T06:04:02Z",
@@ -2690,6 +3180,10 @@
     },
     {
      "ts": "2027-01-02T10:33:15Z",
+     "price": 3.7
+    },
+    {
+     "ts": "2027-01-02T10:47:37Z",
      "price": 3.7
     }
    ],
@@ -2708,7 +3202,55 @@
     "signals": [
      "Velocity: sharp_drift"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
+   }
+  },
+  "basketball|Perspektiva Ilirija vs Zlatorog Lasko": {
+   "sport": "basketball",
+   "homeTeam": "Perspektiva Ilirija",
+   "awayTeam": "Zlatorog Lasko",
+   "match": "Perspektiva Ilirija vs Zlatorog Lasko",
+   "league": "Liga OTP banka",
+   "eventDate": "2027-01-02",
+   "eventTime": "17:30",
+   "kickoffUtc": "2027-01-02T16:30:00Z",
+   "predictionGrade": "C",
+   "qualifies": false,
+   "isTopPick": false,
+   "competitionType": "league",
+   "source": "snapshots",
+   "side": "away",
+   "openOdds": 8.49,
+   "morningOdds": null,
+   "afternoonOdds": 11.01,
+   "currentOdds": 11.01,
+   "changePct": 29.7,
+   "morningToAfternoonPct": null,
+   "direction": "up",
+   "velocity": "sharp_drift",
+   "firstTs": "2027-01-02T10:35:11Z",
+   "lastTs": "2027-01-02T12:20:45Z",
+   "snapshots": 2,
+   "trajectory": [
+    {
+     "ts": "2027-01-02T10:35:11Z",
+     "price": 8.49
+    },
+    {
+     "ts": "2027-01-02T12:20:45Z",
+     "price": 11.01
+    }
+   ],
+   "otherSide": null,
+   "cause": {
+    "category": "sharp_money",
+    "label": "Sharp Market Move",
+    "confidence": "medium",
+    "summary": "Sharp rise (+29.7%) with no confirmed injury or lineup news — consistent with sharp market repricing.",
+    "signals": [
+     "Velocity: sharp_drift"
+    ],
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "basketball|USK Prague vs SBS Ostrava": {
@@ -2756,7 +3298,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "handball|Pozuelo De Calatrava vs Beti Onak": {
@@ -2804,61 +3346,61 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
-  "hockey|Djurgarden vs Malmo": {
-   "sport": "hockey",
-   "homeTeam": "Djurgarden",
-   "awayTeam": "Malmo",
-   "match": "Djurgarden vs Malmo",
-   "league": "SHL",
+  "bandy|Vasteras SK vs Sandviken": {
+   "sport": "bandy",
+   "homeTeam": "Vasteras SK",
+   "awayTeam": "Sandviken",
+   "match": "Vasteras SK vs Sandviken",
+   "league": "Elitserien",
    "eventDate": "2027-01-02",
-   "eventTime": "15:15",
-   "kickoffUtc": "2027-01-02T14:15:00Z",
+   "eventTime": "15:00",
+   "kickoffUtc": "2027-01-02T14:00:00Z",
    "predictionGrade": "C",
-   "qualifies": true,
+   "qualifies": false,
    "isTopPick": false,
    "competitionType": "league",
    "source": "snapshots",
-   "side": "home",
-   "openOdds": 1.901,
+   "side": "away",
+   "openOdds": 7.0,
    "morningOdds": null,
-   "afternoonOdds": null,
-   "currentOdds": 2.45,
-   "changePct": 28.9,
+   "afternoonOdds": 5.0,
+   "currentOdds": 5.0,
+   "changePct": -28.6,
    "morningToAfternoonPct": null,
-   "direction": "up",
-   "velocity": "sharp_drift",
-   "firstTs": "2027-01-02T10:24:58Z",
-   "lastTs": "2027-01-02T10:37:01Z",
+   "direction": "down",
+   "velocity": "sharp_steam",
+   "firstTs": "2027-01-02T10:18:08Z",
+   "lastTs": "2027-01-02T12:11:04Z",
    "snapshots": 2,
    "trajectory": [
     {
-     "ts": "2027-01-02T10:24:58Z",
-     "price": 1.901
+     "ts": "2027-01-02T10:18:08Z",
+     "price": 7.0
     },
     {
-     "ts": "2027-01-02T10:37:01Z",
-     "price": 2.45
+     "ts": "2027-01-02T12:11:04Z",
+     "price": 5.0
     }
    ],
    "otherSide": {
-    "side": "away",
-    "openOdds": 1.917,
-    "currentOdds": 2.45,
-    "changePct": 27.8,
+    "side": "home",
+    "openOdds": 1.18,
+    "currentOdds": 1.25,
+    "changePct": 5.9,
     "direction": "up"
    },
    "cause": {
     "category": "sharp_money",
     "label": "Sharp Market Move",
     "confidence": "medium",
-    "summary": "Sharp rise (+28.9%) with no confirmed injury or lineup news — consistent with sharp market repricing.",
+    "summary": "Sharp drop (-28.6%) with no confirmed injury or lineup news — consistent with sharp market repricing.",
     "signals": [
-     "Velocity: sharp_drift"
+     "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "basketball|MKE Αnkaragucu vs Yalova Haremspor": {
@@ -2906,7 +3448,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "football|Olympique Beja vs Club Africain": {
@@ -2954,7 +3496,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "basketball|Vejen vs Herlev": {
@@ -3002,7 +3544,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "hockey|Kiekko-Espoo vs JYP": {
@@ -3022,15 +3564,15 @@
    "side": "away",
    "openOdds": 2.5,
    "morningOdds": 2.5,
-   "afternoonOdds": null,
-   "currentOdds": 1.82,
-   "changePct": -27.2,
-   "morningToAfternoonPct": null,
+   "afternoonOdds": 1.833,
+   "currentOdds": 1.833,
+   "changePct": -26.7,
+   "morningToAfternoonPct": -26.7,
    "direction": "down",
    "velocity": "sharp_steam",
    "firstTs": "2027-01-02T06:04:02Z",
-   "lastTs": "2027-01-02T10:24:58Z",
-   "snapshots": 2,
+   "lastTs": "2027-01-02T12:18:30Z",
+   "snapshots": 3,
    "trajectory": [
     {
      "ts": "2027-01-02T06:04:02Z",
@@ -3039,24 +3581,28 @@
     {
      "ts": "2027-01-02T10:24:58Z",
      "price": 1.82
+    },
+    {
+     "ts": "2027-01-02T12:18:30Z",
+     "price": 1.833
     }
    ],
    "otherSide": {
     "side": "home",
     "openOdds": 2.5,
-    "currentOdds": 2.0,
-    "changePct": -20.0,
+    "currentOdds": 1.99,
+    "changePct": -20.4,
     "direction": "down"
    },
    "cause": {
     "category": "sharp_money",
     "label": "Sharp Market Move",
     "confidence": "medium",
-    "summary": "Sharp drop (-27.2%) with no confirmed injury or lineup news — consistent with sharp market repricing.",
+    "summary": "Sharp drop (-26.7%) with no confirmed injury or lineup news — consistent with sharp market repricing.",
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "football|Sport Recife vs Decisao": {
@@ -3104,7 +3650,7 @@
     "signals": [
      "Competition type: local cup"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "football|Aigle Royal du Moungo vs Colombe du Dja et Lobo": {
@@ -3152,7 +3698,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "basketball|Kaposvari vs Kecskemeti": {
@@ -3200,61 +3746,55 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
-  "hockey|Detroit Red Wings vs Edmonton Oilers": {
-   "sport": "hockey",
-   "homeTeam": "Detroit Red Wings",
-   "awayTeam": "Edmonton Oilers",
-   "match": "Detroit Red Wings vs Edmonton Oilers",
-   "league": "NHL",
+  "rugby|Bordeaux Begles vs USA Perpignan": {
+   "sport": "rugby",
+   "homeTeam": "Bordeaux Begles",
+   "awayTeam": "USA Perpignan",
+   "match": "Bordeaux Begles vs USA Perpignan",
+   "league": "Top 14",
    "eventDate": "2027-01-02",
-   "eventTime": "21:30",
-   "kickoffUtc": "2027-01-02T20:37:00Z",
+   "eventTime": "16:35",
+   "kickoffUtc": "2027-01-02T15:35:00Z",
    "predictionGrade": "C",
-   "qualifies": true,
+   "qualifies": false,
    "isTopPick": false,
    "competitionType": "league",
    "source": "snapshots",
-   "side": "home",
-   "openOdds": 2.27,
+   "side": "away",
+   "openOdds": 12.0,
    "morningOdds": null,
-   "afternoonOdds": null,
-   "currentOdds": 2.85,
+   "afternoonOdds": 15.07,
+   "currentOdds": 15.07,
    "changePct": 25.6,
    "morningToAfternoonPct": null,
    "direction": "up",
    "velocity": "sharp_drift",
-   "firstTs": "2027-01-02T10:24:58Z",
-   "lastTs": "2027-01-02T10:37:01Z",
+   "firstTs": "2027-01-02T10:17:25Z",
+   "lastTs": "2027-01-02T12:09:56Z",
    "snapshots": 2,
    "trajectory": [
     {
-     "ts": "2027-01-02T10:24:58Z",
-     "price": 2.27
+     "ts": "2027-01-02T10:17:25Z",
+     "price": 12.0
     },
     {
-     "ts": "2027-01-02T10:37:01Z",
-     "price": 2.85
+     "ts": "2027-01-02T12:09:56Z",
+     "price": 15.07
     }
    ],
-   "otherSide": {
-    "side": "away",
-    "openOdds": 1.714,
-    "currentOdds": 2.15,
-    "changePct": 25.4,
-    "direction": "up"
-   },
+   "otherSide": null,
    "cause": {
-    "category": "lineup_injury",
-    "label": "Lineup / Injury News",
-    "confidence": "high",
-    "summary": "Detroit Red Wings missing Viktor Arvidsson (Upper Body (IR. Expected to be out until at least Jan 4), Mason Appleton (Undisclosed (IR. Expected to be out until at least Jan 7) — price drifted against Detroit Red Wings.",
+    "category": "sharp_money",
+    "label": "Sharp Market Move",
+    "confidence": "medium",
+    "summary": "Sharp rise (+25.6%) with no confirmed injury or lineup news — consistent with sharp market repricing.",
     "signals": [
-     "2 notable absences for Detroit Red Wings"
+     "Velocity: sharp_drift"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "volleyball|Toray Arrows Shizuoka vs Suntory Sunbirds": {
@@ -3302,7 +3842,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "basketball|Gornik Walbrzych vs Czarni Slupsk": {
@@ -3350,7 +3890,65 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
+   }
+  },
+  "football|Al Thaid vs Al Urooba": {
+   "sport": "football",
+   "homeTeam": "Al Thaid",
+   "awayTeam": "Al Urooba",
+   "match": "Al Thaid vs Al Urooba",
+   "league": "Division 1",
+   "eventDate": "2027-01-02",
+   "eventTime": "13:50",
+   "kickoffUtc": "2027-01-02T12:50:00Z",
+   "predictionGrade": "D",
+   "qualifies": false,
+   "isTopPick": false,
+   "competitionType": "league",
+   "source": "snapshots",
+   "side": "home",
+   "openOdds": 4.4,
+   "morningOdds": 4.4,
+   "afternoonOdds": 5.5,
+   "currentOdds": 5.5,
+   "changePct": 25.0,
+   "morningToAfternoonPct": 25.0,
+   "direction": "up",
+   "velocity": "sharp_drift",
+   "firstTs": "2027-01-02T06:04:02Z",
+   "lastTs": "2027-01-02T12:24:23Z",
+   "snapshots": 3,
+   "trajectory": [
+    {
+     "ts": "2027-01-02T06:04:02Z",
+     "price": 4.4
+    },
+    {
+     "ts": "2027-01-02T10:33:15Z",
+     "price": 5.25
+    },
+    {
+     "ts": "2027-01-02T12:24:23Z",
+     "price": 5.5
+    }
+   ],
+   "otherSide": {
+    "side": "away",
+    "openOdds": 1.63,
+    "currentOdds": 1.45,
+    "changePct": -11.0,
+    "direction": "down"
+   },
+   "cause": {
+    "category": "sharp_money",
+    "label": "Sharp Market Move",
+    "confidence": "medium",
+    "summary": "Sharp rise (+25.0%) with no confirmed injury or lineup news — consistent with sharp market repricing.",
+    "signals": [
+     "Velocity: sharp_drift"
+    ],
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "hockey|Linkoping vs Frolunda": {
@@ -3370,15 +3968,15 @@
    "side": "home",
    "openOdds": 3.45,
    "morningOdds": 3.45,
-   "afternoonOdds": null,
-   "currentOdds": 2.58,
-   "changePct": -25.2,
-   "morningToAfternoonPct": null,
+   "afternoonOdds": 2.6,
+   "currentOdds": 2.6,
+   "changePct": -24.6,
+   "morningToAfternoonPct": -24.6,
    "direction": "down",
    "velocity": "sharp_steam",
    "firstTs": "2027-01-02T06:04:02Z",
-   "lastTs": "2027-01-02T10:24:58Z",
-   "snapshots": 2,
+   "lastTs": "2027-01-02T12:18:30Z",
+   "snapshots": 3,
    "trajectory": [
     {
      "ts": "2027-01-02T06:04:02Z",
@@ -3387,24 +3985,76 @@
     {
      "ts": "2027-01-02T10:24:58Z",
      "price": 2.58
+    },
+    {
+     "ts": "2027-01-02T12:18:30Z",
+     "price": 2.6
     }
    ],
    "otherSide": {
     "side": "away",
     "openOdds": 1.88,
-    "currentOdds": 1.495,
-    "changePct": -20.5,
+    "currentOdds": 1.5,
+    "changePct": -20.2,
     "direction": "down"
    },
    "cause": {
     "category": "sharp_money",
     "label": "Sharp Market Move",
     "confidence": "medium",
-    "summary": "Sharp drop (-25.2%) with no confirmed injury or lineup news — consistent with sharp market repricing.",
+    "summary": "Sharp drop (-24.6%) with no confirmed injury or lineup news — consistent with sharp market repricing.",
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
+   }
+  },
+  "handball|Chambray Touraine W vs Stella St. Maur W": {
+   "sport": "handball",
+   "homeTeam": "Chambray Touraine W",
+   "awayTeam": "Stella St. Maur W",
+   "match": "Chambray Touraine W vs Stella St. Maur W",
+   "league": "Division 1 Women",
+   "eventDate": "2027-01-02",
+   "eventTime": "20:00",
+   "kickoffUtc": "2027-01-02T19:00:00Z",
+   "predictionGrade": "C",
+   "qualifies": false,
+   "isTopPick": false,
+   "competitionType": "league",
+   "source": "snapshots",
+   "side": "away",
+   "openOdds": 12.25,
+   "morningOdds": null,
+   "afternoonOdds": 15.25,
+   "currentOdds": 15.25,
+   "changePct": 24.5,
+   "morningToAfternoonPct": null,
+   "direction": "up",
+   "velocity": "sharp_drift",
+   "firstTs": "2027-01-02T10:16:18Z",
+   "lastTs": "2027-01-02T12:09:21Z",
+   "snapshots": 2,
+   "trajectory": [
+    {
+     "ts": "2027-01-02T10:16:18Z",
+     "price": 12.25
+    },
+    {
+     "ts": "2027-01-02T12:09:21Z",
+     "price": 15.25
+    }
+   ],
+   "otherSide": null,
+   "cause": {
+    "category": "sharp_money",
+    "label": "Sharp Market Move",
+    "confidence": "medium",
+    "summary": "Sharp rise (+24.5%) with no confirmed injury or lineup news — consistent with sharp market repricing.",
+    "signals": [
+     "Velocity: sharp_drift"
+    ],
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "volleyball|Amriswil vs STV St. Gallen": {
@@ -3452,7 +4102,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "hockey|Asiago vs Jesenice": {
@@ -3500,7 +4150,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "tennis|Shelton B. vs Shevchenko A.": {
@@ -3548,7 +4198,63 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
+   }
+  },
+  "football|Melaka FC vs Terengganu": {
+   "sport": "football",
+   "homeTeam": "Melaka FC",
+   "awayTeam": "Terengganu",
+   "match": "Melaka FC vs Terengganu",
+   "league": "Super League",
+   "eventDate": "2027-01-02",
+   "eventTime": "13:15",
+   "kickoffUtc": "2027-01-02T12:15:00Z",
+   "predictionGrade": "C",
+   "qualifies": true,
+   "isTopPick": false,
+   "competitionType": "league",
+   "source": "snapshots",
+   "side": "home",
+   "openOdds": 3.15,
+   "morningOdds": 3.15,
+   "afternoonOdds": 3.89,
+   "currentOdds": 3.89,
+   "changePct": 23.5,
+   "morningToAfternoonPct": 23.5,
+   "direction": "up",
+   "velocity": "sharp_drift",
+   "firstTs": "2027-01-02T06:04:02Z",
+   "lastTs": "2027-01-02T12:24:23Z",
+   "snapshots": 4,
+   "trajectory": [
+    {
+     "ts": "2027-01-02T06:04:02Z",
+     "price": 3.15
+    },
+    {
+     "ts": "2027-01-02T10:33:15Z",
+     "price": 3.83
+    },
+    {
+     "ts": "2027-01-02T10:47:37Z",
+     "price": 3.83
+    },
+    {
+     "ts": "2027-01-02T12:24:23Z",
+     "price": 3.89
+    }
+   ],
+   "otherSide": null,
+   "cause": {
+    "category": "sharp_money",
+    "label": "Sharp Market Move",
+    "confidence": "medium",
+    "summary": "Sharp rise (+23.5%) with no confirmed injury or lineup news — consistent with sharp market repricing.",
+    "signals": [
+     "Velocity: sharp_drift"
+    ],
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "basketball|Sagesse vs Central Jounieh": {
@@ -3596,7 +4302,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "basketball|BEAC Ujbuda vs Szekszard": {
@@ -3644,7 +4350,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "basketball|Geelong Venom vs Bendigo Spirit": {
@@ -3692,7 +4398,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "hockey|Merano vs EC KAC II": {
@@ -3740,7 +4446,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "rugby|La Rochelle vs Section Paloise": {
@@ -3788,7 +4494,55 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
+   }
+  },
+  "bandy|Ljusdal vs Lidkopings": {
+   "sport": "bandy",
+   "homeTeam": "Ljusdal",
+   "awayTeam": "Lidkopings",
+   "match": "Ljusdal vs Lidkopings",
+   "league": "Allsvenskan",
+   "eventDate": "2027-01-02",
+   "eventTime": "17:00",
+   "kickoffUtc": "2027-01-02T16:00:00Z",
+   "predictionGrade": "C",
+   "qualifies": false,
+   "isTopPick": false,
+   "competitionType": "league",
+   "source": "snapshots",
+   "side": "away",
+   "openOdds": 11.0,
+   "morningOdds": null,
+   "afternoonOdds": 8.5,
+   "currentOdds": 8.5,
+   "changePct": -22.7,
+   "morningToAfternoonPct": null,
+   "direction": "down",
+   "velocity": "sharp_steam",
+   "firstTs": "2027-01-02T10:18:08Z",
+   "lastTs": "2027-01-02T12:11:04Z",
+   "snapshots": 2,
+   "trajectory": [
+    {
+     "ts": "2027-01-02T10:18:08Z",
+     "price": 11.0
+    },
+    {
+     "ts": "2027-01-02T12:11:04Z",
+     "price": 8.5
+    }
+   ],
+   "otherSide": null,
+   "cause": {
+    "category": "sharp_money",
+    "label": "Sharp Market Move",
+    "confidence": "medium",
+    "summary": "Sharp drop (-22.7%) with no confirmed injury or lineup news — consistent with sharp market repricing.",
+    "signals": [
+     "Velocity: sharp_steam"
+    ],
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "hockey|DET Red Wings vs EDM Oilers": {
@@ -3836,7 +4590,7 @@
     "signals": [
      "3 notable absences for EDM Oilers"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "basketball|Al Ahli Doha vs Al Gharafa": {
@@ -3884,7 +4638,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "basketball|Klosterneuburg vs Eagles Graz": {
@@ -3932,7 +4686,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "hockey|USA U20 vs Latvia U20": {
@@ -3980,43 +4734,43 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
-  "football|Melaka FC vs Terengganu": {
-   "sport": "football",
-   "homeTeam": "Melaka FC",
-   "awayTeam": "Terengganu",
-   "match": "Melaka FC vs Terengganu",
-   "league": "Super League",
+  "basketball|Jelenia Gora W vs Torun W": {
+   "sport": "basketball",
+   "homeTeam": "Jelenia Gora W",
+   "awayTeam": "Torun W",
+   "match": "Jelenia Gora W vs Torun W",
+   "league": "Basket Liga Women",
    "eventDate": "2027-01-02",
-   "eventTime": "13:15",
-   "kickoffUtc": "2027-01-02T12:15:00Z",
+   "eventTime": "17:00",
+   "kickoffUtc": "2027-01-02T16:00:00Z",
    "predictionGrade": "C",
-   "qualifies": true,
+   "qualifies": false,
    "isTopPick": false,
    "competitionType": "league",
    "source": "snapshots",
    "side": "home",
-   "openOdds": 3.15,
-   "morningOdds": 3.15,
-   "afternoonOdds": null,
-   "currentOdds": 3.83,
-   "changePct": 21.6,
+   "openOdds": 8.43,
+   "morningOdds": null,
+   "afternoonOdds": 10.27,
+   "currentOdds": 10.27,
+   "changePct": 21.8,
    "morningToAfternoonPct": null,
    "direction": "up",
    "velocity": "sharp_drift",
-   "firstTs": "2027-01-02T06:04:02Z",
-   "lastTs": "2027-01-02T10:33:15Z",
+   "firstTs": "2027-01-02T10:35:11Z",
+   "lastTs": "2027-01-02T12:20:45Z",
    "snapshots": 2,
    "trajectory": [
     {
-     "ts": "2027-01-02T06:04:02Z",
-     "price": 3.15
+     "ts": "2027-01-02T10:35:11Z",
+     "price": 8.43
     },
     {
-     "ts": "2027-01-02T10:33:15Z",
-     "price": 3.83
+     "ts": "2027-01-02T12:20:45Z",
+     "price": 10.27
     }
    ],
    "otherSide": null,
@@ -4024,11 +4778,11 @@
     "category": "sharp_money",
     "label": "Sharp Market Move",
     "confidence": "medium",
-    "summary": "Sharp rise (+21.6%) with no confirmed injury or lineup news — consistent with sharp market repricing.",
+    "summary": "Sharp rise (+21.8%) with no confirmed injury or lineup news — consistent with sharp market repricing.",
     "signals": [
      "Velocity: sharp_drift"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "football|Nagaworld vs Tiffy Army": {
@@ -4076,7 +4830,61 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
+   }
+  },
+  "football|Torquay vs Farnborough": {
+   "sport": "football",
+   "homeTeam": "Torquay",
+   "awayTeam": "Farnborough",
+   "match": "Torquay vs Farnborough",
+   "league": "National League South",
+   "eventDate": "2027-01-02",
+   "eventTime": "16:00",
+   "kickoffUtc": "2027-01-02T15:00:00Z",
+   "predictionGrade": "D",
+   "qualifies": false,
+   "isTopPick": false,
+   "competitionType": "league",
+   "source": "snapshots",
+   "side": "away",
+   "openOdds": 6.08,
+   "morningOdds": null,
+   "afternoonOdds": 7.38,
+   "currentOdds": 7.38,
+   "changePct": 21.4,
+   "morningToAfternoonPct": null,
+   "direction": "up",
+   "velocity": "sharp_drift",
+   "firstTs": "2027-01-02T10:33:15Z",
+   "lastTs": "2027-01-02T12:24:23Z",
+   "snapshots": 2,
+   "trajectory": [
+    {
+     "ts": "2027-01-02T10:33:15Z",
+     "price": 6.08
+    },
+    {
+     "ts": "2027-01-02T12:24:23Z",
+     "price": 7.38
+    }
+   ],
+   "otherSide": {
+    "side": "home",
+    "openOdds": 1.446,
+    "currentOdds": 1.358,
+    "changePct": -6.1,
+    "direction": "down"
+   },
+   "cause": {
+    "category": "sharp_money",
+    "label": "Sharp Market Move",
+    "confidence": "medium",
+    "summary": "Sharp rise (+21.4%) with no confirmed injury or lineup news — consistent with sharp market repricing.",
+    "signals": [
+     "Velocity: sharp_drift"
+    ],
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "basketball|GAPA Hradec Kralove vs Opava": {
@@ -4124,7 +4932,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "football|SCC Mohammedia vs Olympique Dcheira": {
@@ -4172,7 +4980,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "football|Girona vs Sabadell": {
@@ -4220,7 +5028,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "basketball|San Jose State vs Hawaii Warriors": {
@@ -4268,7 +5076,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "hockey|Norway U20 vs Germany U20": {
@@ -4316,7 +5124,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "football|WS Wanderers vs Adelaide Utd": {
@@ -4364,7 +5172,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "football|Tamworth vs Gateshead": {
@@ -4412,52 +5220,54 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
-  "football|Al Thaid vs Al Urooba": {
+  "football|Southport vs Chorley": {
    "sport": "football",
-   "homeTeam": "Al Thaid",
-   "awayTeam": "Al Urooba",
-   "match": "Al Thaid vs Al Urooba",
-   "league": "Division 1",
+   "homeTeam": "Southport",
+   "awayTeam": "Chorley",
+   "match": "Southport vs Chorley",
+   "league": "National League North",
    "eventDate": "2027-01-02",
-   "eventTime": "13:50",
-   "kickoffUtc": "2027-01-02T12:50:00Z",
-   "predictionGrade": "D",
-   "qualifies": false,
+   "eventTime": "16:00",
+   "kickoffUtc": "2027-01-02T15:00:00Z",
+   "predictionGrade": "C",
+   "qualifies": true,
    "isTopPick": false,
    "competitionType": "league",
    "source": "snapshots",
    "side": "home",
-   "openOdds": 4.4,
-   "morningOdds": 4.4,
-   "afternoonOdds": null,
-   "currentOdds": 5.25,
+   "openOdds": 2.9,
+   "morningOdds": 2.9,
+   "afternoonOdds": 3.46,
+   "currentOdds": 3.46,
    "changePct": 19.3,
-   "morningToAfternoonPct": null,
+   "morningToAfternoonPct": 19.3,
    "direction": "up",
    "velocity": "sharp_drift",
    "firstTs": "2027-01-02T06:04:02Z",
-   "lastTs": "2027-01-02T10:33:15Z",
-   "snapshots": 2,
+   "lastTs": "2027-01-02T12:24:23Z",
+   "snapshots": 4,
    "trajectory": [
     {
      "ts": "2027-01-02T06:04:02Z",
-     "price": 4.4
+     "price": 2.9
     },
     {
      "ts": "2027-01-02T10:33:15Z",
-     "price": 5.25
+     "price": 3.44
+    },
+    {
+     "ts": "2027-01-02T10:47:37Z",
+     "price": 3.44
+    },
+    {
+     "ts": "2027-01-02T12:24:23Z",
+     "price": 3.46
     }
    ],
-   "otherSide": {
-    "side": "away",
-    "openOdds": 1.63,
-    "currentOdds": 1.45,
-    "changePct": -11.0,
-    "direction": "down"
-   },
+   "otherSide": null,
    "cause": {
     "category": "sharp_money",
     "label": "Sharp Market Move",
@@ -4466,7 +5276,7 @@
     "signals": [
      "Velocity: sharp_drift"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "football|Ynyshir Albions vs Caerau Ely": {
@@ -4514,7 +5324,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "football|Guiseley vs Emley": {
@@ -4562,7 +5372,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "tennis|Sweeny D. vs Harris L.": {
@@ -4610,7 +5420,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "basketball|Jelenia Gora vs Torun": {
@@ -4658,7 +5468,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "football|Braintree vs Ebbsfleet": {
@@ -4706,55 +5516,61 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
-  "football|Southport vs Chorley": {
-   "sport": "football",
-   "homeTeam": "Southport",
-   "awayTeam": "Chorley",
-   "match": "Southport vs Chorley",
-   "league": "National League North",
+  "basketball|Fenerbahce vs Galatasaray": {
+   "sport": "basketball",
+   "homeTeam": "Fenerbahce",
+   "awayTeam": "Galatasaray",
+   "match": "Fenerbahce vs Galatasaray",
+   "league": "Super Lig",
    "eventDate": "2027-01-02",
-   "eventTime": "16:00",
-   "kickoffUtc": "2027-01-02T15:00:00Z",
+   "eventTime": "13:30",
+   "kickoffUtc": "2027-01-02T12:30:00Z",
    "predictionGrade": "C",
-   "qualifies": true,
+   "qualifies": false,
    "isTopPick": false,
    "competitionType": "league",
    "source": "snapshots",
-   "side": "home",
-   "openOdds": 2.9,
-   "morningOdds": 2.9,
-   "afternoonOdds": null,
-   "currentOdds": 3.44,
-   "changePct": 18.6,
+   "side": "away",
+   "openOdds": 3.53,
+   "morningOdds": null,
+   "afternoonOdds": 4.19,
+   "currentOdds": 4.19,
+   "changePct": 18.7,
    "morningToAfternoonPct": null,
    "direction": "up",
    "velocity": "sharp_drift",
-   "firstTs": "2027-01-02T06:04:02Z",
-   "lastTs": "2027-01-02T10:33:15Z",
+   "firstTs": "2027-01-02T10:35:11Z",
+   "lastTs": "2027-01-02T12:20:45Z",
    "snapshots": 2,
    "trajectory": [
     {
-     "ts": "2027-01-02T06:04:02Z",
-     "price": 2.9
+     "ts": "2027-01-02T10:35:11Z",
+     "price": 3.53
     },
     {
-     "ts": "2027-01-02T10:33:15Z",
-     "price": 3.44
+     "ts": "2027-01-02T12:20:45Z",
+     "price": 4.19
     }
    ],
-   "otherSide": null,
+   "otherSide": {
+    "side": "home",
+    "openOdds": 1.201,
+    "currentOdds": 1.133,
+    "changePct": -5.7,
+    "direction": "down"
+   },
    "cause": {
     "category": "sharp_money",
     "label": "Sharp Market Move",
     "confidence": "medium",
-    "summary": "Sharp rise (+18.6%) with no confirmed injury or lineup news — consistent with sharp market repricing.",
+    "summary": "Sharp rise (+18.7%) with no confirmed injury or lineup news — consistent with sharp market repricing.",
     "signals": [
      "Velocity: sharp_drift"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "basketball|Traiskirchen Lions vs St. Polten Basketball": {
@@ -4802,7 +5618,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "volleyball|LKS Lodz vs Budowlani Lodz": {
@@ -4850,7 +5666,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "tennis|Selekhmeteva O. vs Barry M.": {
@@ -4898,7 +5714,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "football|Queen's Park vs Ayr United": {
@@ -4946,7 +5762,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "basketball|Bydgoszcz vs Gorzow": {
@@ -4994,7 +5810,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "basketball|Bayern Munich vs Ulm": {
@@ -5042,7 +5858,7 @@
     "signals": [
      "Single key absence reported for Bayern Munich"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "tennis|Gojo B. vs Virtanen O.": {
@@ -5090,7 +5906,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "football|AS Roma vs Frosinone": {
@@ -5138,7 +5954,7 @@
     "signals": [
      "3 notable absences for AS Roma"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "football|Dover vs Maidstone Utd": {
@@ -5186,7 +6002,65 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
+   }
+  },
+  "football|Najran vs Al Jubail": {
+   "sport": "football",
+   "homeTeam": "Najran",
+   "awayTeam": "Al Jubail",
+   "match": "Najran vs Al Jubail",
+   "league": "Division 2",
+   "eventDate": "2027-01-02",
+   "eventTime": "13:45",
+   "kickoffUtc": "2027-01-02T12:45:00Z",
+   "predictionGrade": "C",
+   "qualifies": true,
+   "isTopPick": false,
+   "competitionType": "league",
+   "source": "snapshots",
+   "side": "away",
+   "openOdds": 3.42,
+   "morningOdds": null,
+   "afternoonOdds": 4.02,
+   "currentOdds": 4.02,
+   "changePct": 17.5,
+   "morningToAfternoonPct": null,
+   "direction": "up",
+   "velocity": "sharp_drift",
+   "firstTs": "2027-01-02T10:33:15Z",
+   "lastTs": "2027-01-02T12:24:23Z",
+   "snapshots": 3,
+   "trajectory": [
+    {
+     "ts": "2027-01-02T10:33:15Z",
+     "price": 3.42
+    },
+    {
+     "ts": "2027-01-02T10:47:37Z",
+     "price": 3.42
+    },
+    {
+     "ts": "2027-01-02T12:24:23Z",
+     "price": 4.02
+    }
+   ],
+   "otherSide": {
+    "side": "home",
+    "openOdds": 1.98,
+    "currentOdds": 1.769,
+    "changePct": -10.7,
+    "direction": "down"
+   },
+   "cause": {
+    "category": "sharp_money",
+    "label": "Sharp Market Move",
+    "confidence": "medium",
+    "summary": "Sharp rise (+17.5%) with no confirmed injury or lineup news — consistent with sharp market repricing.",
+    "signals": [
+     "Velocity: sharp_drift"
+    ],
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "basketball|Xinjiang Tian Shan vs Shandong Six Stars": {
@@ -5234,7 +6108,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "football|Carlisle vs Solihull Moors": {
@@ -5282,7 +6156,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "basketball|Krosno vs Polonia Bytom": {
@@ -5330,7 +6204,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "football|Farnham Town vs Walton & Hersham": {
@@ -5378,7 +6252,61 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
+   }
+  },
+  "handball|Piotrcovia W vs Gniezno W": {
+   "sport": "handball",
+   "homeTeam": "Piotrcovia W",
+   "awayTeam": "Gniezno W",
+   "match": "Piotrcovia W vs Gniezno W",
+   "league": "Superliga Women",
+   "eventDate": "2027-01-02",
+   "eventTime": "15:00",
+   "kickoffUtc": "2027-01-02T14:00:00Z",
+   "predictionGrade": "D",
+   "qualifies": false,
+   "isTopPick": false,
+   "competitionType": "league",
+   "source": "snapshots",
+   "side": "away",
+   "openOdds": 2.62,
+   "morningOdds": null,
+   "afternoonOdds": 2.19,
+   "currentOdds": 2.19,
+   "changePct": -16.4,
+   "morningToAfternoonPct": null,
+   "direction": "down",
+   "velocity": "sharp_steam",
+   "firstTs": "2027-01-02T10:16:18Z",
+   "lastTs": "2027-01-02T12:09:21Z",
+   "snapshots": 2,
+   "trajectory": [
+    {
+     "ts": "2027-01-02T10:16:18Z",
+     "price": 2.62
+    },
+    {
+     "ts": "2027-01-02T12:09:21Z",
+     "price": 2.19
+    }
+   ],
+   "otherSide": {
+    "side": "home",
+    "openOdds": 1.407,
+    "currentOdds": 1.592,
+    "changePct": 13.1,
+    "direction": "up"
+   },
+   "cause": {
+    "category": "sharp_money",
+    "label": "Sharp Market Move",
+    "confidence": "medium",
+    "summary": "Sharp drop (-16.4%) with no confirmed injury or lineup news — consistent with sharp market repricing.",
+    "signals": [
+     "Velocity: sharp_steam"
+    ],
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "football|Lorient vs Auxerre": {
@@ -5426,7 +6354,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "football|ASD Pineto vs Latina": {
@@ -5474,7 +6402,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "hockey|Finland U20 vs Switzerland U20": {
@@ -5522,7 +6450,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "football|Selangor vs Kelantan Red Warrior": {
@@ -5570,7 +6498,55 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
+   }
+  },
+  "football|Coleraine vs Carrick Rangers": {
+   "sport": "football",
+   "homeTeam": "Coleraine",
+   "awayTeam": "Carrick Rangers",
+   "match": "Coleraine vs Carrick Rangers",
+   "league": "NIFL Premiership",
+   "eventDate": "2027-01-02",
+   "eventTime": "16:00",
+   "kickoffUtc": "2027-01-02T15:00:00Z",
+   "predictionGrade": "C",
+   "qualifies": false,
+   "isTopPick": false,
+   "competitionType": "league",
+   "source": "snapshots",
+   "side": "away",
+   "openOdds": 7.25,
+   "morningOdds": null,
+   "afternoonOdds": 8.4,
+   "currentOdds": 8.4,
+   "changePct": 15.9,
+   "morningToAfternoonPct": null,
+   "direction": "up",
+   "velocity": "sharp_drift",
+   "firstTs": "2027-01-02T10:33:15Z",
+   "lastTs": "2027-01-02T12:24:23Z",
+   "snapshots": 2,
+   "trajectory": [
+    {
+     "ts": "2027-01-02T10:33:15Z",
+     "price": 7.25
+    },
+    {
+     "ts": "2027-01-02T12:24:23Z",
+     "price": 8.4
+    }
+   ],
+   "otherSide": null,
+   "cause": {
+    "category": "sharp_money",
+    "label": "Sharp Market Move",
+    "confidence": "medium",
+    "summary": "Sharp rise (+15.9%) with no confirmed injury or lineup news — consistent with sharp market repricing.",
+    "signals": [
+     "Velocity: sharp_drift"
+    ],
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "esports|DENDELE CS vs FAKEDOI": {
@@ -5618,7 +6594,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "basketball|Turk Telekom vs Bahcesehir Kol.": {
@@ -5645,8 +6621,8 @@
    "direction": "down",
    "velocity": "sharp_steam",
    "firstTs": "2027-01-02T06:04:02Z",
-   "lastTs": "2027-01-02T10:35:11Z",
-   "snapshots": 2,
+   "lastTs": "2027-01-02T10:47:37Z",
+   "snapshots": 3,
    "trajectory": [
     {
      "ts": "2027-01-02T06:04:02Z",
@@ -5654,6 +6630,10 @@
     },
     {
      "ts": "2027-01-02T10:35:11Z",
+     "price": 2.02
+    },
+    {
+     "ts": "2027-01-02T10:47:37Z",
      "price": 2.02
     }
    ],
@@ -5666,7 +6646,7 @@
     "signals": [
      "2 notable absences for Bahcesehir Kol"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "football|Monopoli vs Altamura": {
@@ -5714,7 +6694,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "hockey|Belfast Giants vs Dundee Stars": {
@@ -5762,7 +6742,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "football|Chanmari vs Real Kashmir": {
@@ -5810,7 +6790,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "football|East Fife vs Hamilton": {
@@ -5858,7 +6838,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "basketball|Ludwigsburg vs Rasta Vechta": {
@@ -5906,7 +6886,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "handball|Nice vs Toulon Metropole": {
@@ -5954,7 +6934,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "hockey|TPS U20 vs Jokerit U20": {
@@ -6002,7 +6982,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "hockey|SPR Thunderbirds vs PRO Bruins": {
@@ -6050,7 +7030,61 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
+   }
+  },
+  "football|Redcar Athletic vs Stockton": {
+   "sport": "football",
+   "homeTeam": "Redcar Athletic",
+   "awayTeam": "Stockton",
+   "match": "Redcar Athletic vs Stockton",
+   "league": "NPL Premier Division",
+   "eventDate": "2027-01-02",
+   "eventTime": "16:00",
+   "kickoffUtc": "2027-01-02T15:00:00Z",
+   "predictionGrade": "D",
+   "qualifies": false,
+   "isTopPick": false,
+   "competitionType": "league",
+   "source": "snapshots",
+   "side": "away",
+   "openOdds": 5.09,
+   "morningOdds": null,
+   "afternoonOdds": 4.32,
+   "currentOdds": 4.32,
+   "changePct": -15.1,
+   "morningToAfternoonPct": null,
+   "direction": "down",
+   "velocity": "sharp_steam",
+   "firstTs": "2027-01-02T10:33:15Z",
+   "lastTs": "2027-01-02T12:24:23Z",
+   "snapshots": 2,
+   "trajectory": [
+    {
+     "ts": "2027-01-02T10:33:15Z",
+     "price": 5.09
+    },
+    {
+     "ts": "2027-01-02T12:24:23Z",
+     "price": 4.32
+    }
+   ],
+   "otherSide": {
+    "side": "home",
+    "openOdds": 1.49,
+    "currentOdds": 1.617,
+    "changePct": 8.5,
+    "direction": "up"
+   },
+   "cause": {
+    "category": "sharp_money",
+    "label": "Sharp Market Move",
+    "confidence": "medium",
+    "summary": "Sharp drop (-15.1%) with no confirmed injury or lineup news — consistent with sharp market repricing.",
+    "signals": [
+     "Velocity: sharp_steam"
+    ],
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "basketball|Salerno Basket 92 vs Mercede Alghero": {
@@ -6098,7 +7132,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "football|Wellington Phoenix vs Newcastle Jets": {
@@ -6146,7 +7180,113 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
+   }
+  },
+  "volleyball|Regatas Lima W vs Latino Amisa W": {
+   "sport": "volleyball",
+   "homeTeam": "Regatas Lima W",
+   "awayTeam": "Latino Amisa W",
+   "match": "Regatas Lima W vs Latino Amisa W",
+   "league": "LNSV Women - Second stage",
+   "eventDate": "2027-01-02",
+   "eventTime": "20:45",
+   "kickoffUtc": "2027-01-02T19:45:00Z",
+   "predictionGrade": "C",
+   "qualifies": false,
+   "isTopPick": false,
+   "competitionType": "league",
+   "source": "snapshots",
+   "side": "away",
+   "openOdds": 6.75,
+   "morningOdds": null,
+   "afternoonOdds": 7.75,
+   "currentOdds": 7.75,
+   "changePct": 14.8,
+   "morningToAfternoonPct": null,
+   "direction": "up",
+   "velocity": "sharp_drift",
+   "firstTs": "2027-01-02T10:18:58Z",
+   "lastTs": "2027-01-02T12:08:30Z",
+   "snapshots": 2,
+   "trajectory": [
+    {
+     "ts": "2027-01-02T10:18:58Z",
+     "price": 6.75
+    },
+    {
+     "ts": "2027-01-02T12:08:30Z",
+     "price": 7.75
+    }
+   ],
+   "otherSide": null,
+   "cause": {
+    "category": "sharp_money",
+    "label": "Sharp Market Move",
+    "confidence": "medium",
+    "summary": "Sharp rise (+14.8%) with no confirmed injury or lineup news — consistent with sharp market repricing.",
+    "signals": [
+     "Velocity: sharp_drift"
+    ],
+    "checkedAt": "2027-01-02T12:30:03Z"
+   }
+  },
+  "football|Clyde vs Stranraer": {
+   "sport": "football",
+   "homeTeam": "Clyde",
+   "awayTeam": "Stranraer",
+   "match": "Clyde vs Stranraer",
+   "league": "League Two",
+   "eventDate": "2027-01-02",
+   "eventTime": "16:00",
+   "kickoffUtc": "2027-01-02T15:00:00Z",
+   "predictionGrade": "C",
+   "qualifies": true,
+   "isTopPick": false,
+   "competitionType": "league",
+   "source": "snapshots",
+   "side": "away",
+   "openOdds": 2.45,
+   "morningOdds": null,
+   "afternoonOdds": 2.81,
+   "currentOdds": 2.81,
+   "changePct": 14.7,
+   "morningToAfternoonPct": null,
+   "direction": "up",
+   "velocity": "sharp_drift",
+   "firstTs": "2027-01-02T10:33:15Z",
+   "lastTs": "2027-01-02T12:24:23Z",
+   "snapshots": 3,
+   "trajectory": [
+    {
+     "ts": "2027-01-02T10:33:15Z",
+     "price": 2.45
+    },
+    {
+     "ts": "2027-01-02T10:47:37Z",
+     "price": 2.45
+    },
+    {
+     "ts": "2027-01-02T12:24:23Z",
+     "price": 2.81
+    }
+   ],
+   "otherSide": {
+    "side": "home",
+    "openOdds": 2.44,
+    "currentOdds": 2.15,
+    "changePct": -11.9,
+    "direction": "down"
+   },
+   "cause": {
+    "category": "sharp_money",
+    "label": "Sharp Market Move",
+    "confidence": "medium",
+    "summary": "Sharp rise (+14.7%) with no confirmed injury or lineup news — consistent with sharp market repricing.",
+    "signals": [
+     "Velocity: sharp_drift"
+    ],
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "basketball|Kaohsiung Aquas vs New Taipei Kings": {
@@ -6194,7 +7334,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "basketball|Ilirija vs Zlatorog": {
@@ -6242,7 +7382,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "football|Crusaders FC vs Linfield": {
@@ -6290,7 +7430,61 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
+   }
+  },
+  "basketball|Sheffield Hatters W vs Caledonia Gladiators W": {
+   "sport": "basketball",
+   "homeTeam": "Sheffield Hatters W",
+   "awayTeam": "Caledonia Gladiators W",
+   "match": "Sheffield Hatters W vs Caledonia Gladiators W",
+   "league": "SLB Cup Women",
+   "eventDate": "2027-01-02",
+   "eventTime": "20:00",
+   "kickoffUtc": "2027-01-02T19:00:00Z",
+   "predictionGrade": "D",
+   "qualifies": true,
+   "isTopPick": false,
+   "competitionType": "domestic_cup",
+   "source": "snapshots",
+   "side": "home",
+   "openOdds": 2.26,
+   "morningOdds": null,
+   "afternoonOdds": 1.935,
+   "currentOdds": 1.935,
+   "changePct": -14.4,
+   "morningToAfternoonPct": null,
+   "direction": "down",
+   "velocity": "sharp_steam",
+   "firstTs": "2027-01-02T10:35:11Z",
+   "lastTs": "2027-01-02T12:20:45Z",
+   "snapshots": 2,
+   "trajectory": [
+    {
+     "ts": "2027-01-02T10:35:11Z",
+     "price": 2.26
+    },
+    {
+     "ts": "2027-01-02T12:20:45Z",
+     "price": 1.935
+    }
+   ],
+   "otherSide": {
+    "side": "away",
+    "openOdds": 1.535,
+    "currentOdds": 1.68,
+    "changePct": 9.4,
+    "direction": "up"
+   },
+   "cause": {
+    "category": "cup_rotation",
+    "label": "Cup / Rotation Risk",
+    "confidence": "medium",
+    "summary": "Large domestic cup move (-14.4%) consistent with possible squad rotation.",
+    "signals": [
+     "Competition type: domestic cup"
+    ],
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "football|Troyes vs Rennes": {
@@ -6334,11 +7528,11 @@
     "category": "confirmed_xi",
     "label": "Confirmed Lineup / Goalie",
     "confidence": "high",
-    "summary": "Rennes missing Henrick Do Marcolino (OUT), Quentin Merlin (OUT), Brice Samba (OUT) — backing shifted toward Troyes.",
+    "summary": "Rennes missing Mahdi Camara (OUT), Henrick Do Marcolino (OUT), Quentin Merlin (OUT) — backing shifted toward Troyes.",
     "signals": [
      "3 notable absences for Rennes"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "football|Aberystwyth Town vs Carmarthen Town": {
@@ -6386,7 +7580,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "football|Reims vs Laval": {
@@ -6434,7 +7628,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "basketball|Nesibe Aydin vs Botas SK": {
@@ -6482,109 +7676,61 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
-  "football|Kitiou vs Achnas": {
+  "football|Merthyr Town vs Harborough": {
    "sport": "football",
-   "homeTeam": "Kitiou",
-   "awayTeam": "Achnas",
-   "match": "Kitiou vs Achnas",
-   "league": "Division 2",
+   "homeTeam": "Merthyr Town",
+   "awayTeam": "Harborough",
+   "match": "Merthyr Town vs Harborough",
+   "league": "National League North",
    "eventDate": "2027-01-02",
-   "eventTime": "13:30",
-   "kickoffUtc": "2027-01-02T12:30:00Z",
+   "eventTime": "16:00",
+   "kickoffUtc": "2027-01-02T15:00:00Z",
    "predictionGrade": "C",
    "qualifies": true,
    "isTopPick": false,
    "competitionType": "league",
    "source": "snapshots",
    "side": "home",
-   "openOdds": 4.0,
-   "morningOdds": 4.0,
-   "afternoonOdds": null,
-   "currentOdds": 3.45,
-   "changePct": -13.7,
+   "openOdds": 2.14,
+   "morningOdds": null,
+   "afternoonOdds": 2.43,
+   "currentOdds": 2.43,
+   "changePct": 13.6,
    "morningToAfternoonPct": null,
-   "direction": "down",
-   "velocity": "sharp_steam",
-   "firstTs": "2027-01-02T06:04:02Z",
-   "lastTs": "2027-01-02T10:33:15Z",
+   "direction": "up",
+   "velocity": "sharp_drift",
+   "firstTs": "2027-01-02T10:33:15Z",
+   "lastTs": "2027-01-02T12:24:23Z",
    "snapshots": 2,
    "trajectory": [
     {
-     "ts": "2027-01-02T06:04:02Z",
-     "price": 4.0
+     "ts": "2027-01-02T10:33:15Z",
+     "price": 2.14
     },
     {
-     "ts": "2027-01-02T10:33:15Z",
-     "price": 3.45
+     "ts": "2027-01-02T12:24:23Z",
+     "price": 2.43
     }
    ],
    "otherSide": {
     "side": "away",
-    "openOdds": 1.7,
-    "currentOdds": 1.83,
-    "changePct": 7.6,
-    "direction": "up"
+    "openOdds": 2.98,
+    "currentOdds": 2.6,
+    "changePct": -12.8,
+    "direction": "down"
    },
    "cause": {
     "category": "sharp_money",
     "label": "Sharp Market Move",
     "confidence": "medium",
-    "summary": "Sharp drop (-13.7%) with no confirmed injury or lineup news — consistent with sharp market repricing.",
+    "summary": "Sharp rise (+13.6%) with no confirmed injury or lineup news — consistent with sharp market repricing.",
     "signals": [
-     "Velocity: sharp_steam"
+     "Velocity: sharp_drift"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
-   }
-  },
-  "basketball|Fenerbahce vs Galatasaray": {
-   "sport": "basketball",
-   "homeTeam": "Fenerbahce",
-   "awayTeam": "Galatasaray",
-   "match": "Fenerbahce vs Galatasaray",
-   "league": "Super Lig",
-   "eventDate": "2027-01-02",
-   "eventTime": "13:30",
-   "kickoffUtc": "2027-01-02T12:30:00Z",
-   "predictionGrade": "C",
-   "qualifies": false,
-   "isTopPick": false,
-   "competitionType": "league",
-   "source": "archive",
-   "side": "away",
-   "openOdds": 3.85,
-   "morningOdds": null,
-   "afternoonOdds": null,
-   "currentOdds": 3.33,
-   "changePct": -13.5,
-   "morningToAfternoonPct": null,
-   "direction": "down",
-   "velocity": "sharp_steam",
-   "firstTs": "2027-01-01T01:40:19.036375+01:00",
-   "lastTs": "2027-01-01T01:40:19.036375+01:00",
-   "snapshots": 2,
-   "trajectory": [
-    {
-     "ts": "2027-01-01T01:40:19.036375+01:00",
-     "price": 3.85
-    },
-    {
-     "ts": "2027-01-01T01:40:19.036375+01:00",
-     "price": 3.33
-    }
-   ],
-   "otherSide": null,
-   "cause": {
-    "category": "sharp_money",
-    "label": "Sharp Market Move",
-    "confidence": "medium",
-    "summary": "Sharp drop (-13.5%) with no confirmed injury or lineup news — consistent with sharp market repricing.",
-    "signals": [
-     "Velocity: sharp_steam"
-    ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "tennis|Sramkova R. vs Bronzetti L.": {
@@ -6632,7 +7778,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "hockey|Iserlohn vs Kolner Haie": {
@@ -6680,7 +7826,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "football|Pafos vs AEK Larnaca": {
@@ -6728,7 +7874,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "basketball|San Giovanni Valdarno vs Golfo": {
@@ -6776,7 +7922,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "football|Karonga United vs Silver Strikers": {
@@ -6803,8 +7949,8 @@
    "direction": "down",
    "velocity": "sharp_steam",
    "firstTs": "2027-01-02T06:04:02Z",
-   "lastTs": "2027-01-02T10:33:15Z",
-   "snapshots": 2,
+   "lastTs": "2027-01-02T10:47:37Z",
+   "snapshots": 3,
    "trajectory": [
     {
      "ts": "2027-01-02T06:04:02Z",
@@ -6812,6 +7958,10 @@
     },
     {
      "ts": "2027-01-02T10:33:15Z",
+     "price": 5.0
+    },
+    {
+     "ts": "2027-01-02T10:47:37Z",
      "price": 5.0
     }
    ],
@@ -6830,7 +7980,55 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
+   }
+  },
+  "rugby|RGC 1404 vs Ebbw Vale": {
+   "sport": "rugby",
+   "homeTeam": "RGC 1404",
+   "awayTeam": "Ebbw Vale",
+   "match": "RGC 1404 vs Ebbw Vale",
+   "league": "Super Rygbi Cymru",
+   "eventDate": "2027-01-02",
+   "eventTime": "16:10",
+   "kickoffUtc": "2027-01-02T15:10:00Z",
+   "predictionGrade": "D",
+   "qualifies": false,
+   "isTopPick": false,
+   "competitionType": "league",
+   "source": "snapshots",
+   "side": "draw",
+   "openOdds": 23.0,
+   "morningOdds": null,
+   "afternoonOdds": 20.0,
+   "currentOdds": 20.0,
+   "changePct": -13.0,
+   "morningToAfternoonPct": null,
+   "direction": "down",
+   "velocity": "sharp_steam",
+   "firstTs": "2027-01-02T10:17:25Z",
+   "lastTs": "2027-01-02T12:09:56Z",
+   "snapshots": 2,
+   "trajectory": [
+    {
+     "ts": "2027-01-02T10:17:25Z",
+     "price": 23.0
+    },
+    {
+     "ts": "2027-01-02T12:09:56Z",
+     "price": 20.0
+    }
+   ],
+   "otherSide": null,
+   "cause": {
+    "category": "sharp_money",
+    "label": "Sharp Market Move",
+    "confidence": "medium",
+    "summary": "Sharp drop (-13.0%) with no confirmed injury or lineup news — consistent with sharp market repricing.",
+    "signals": [
+     "Velocity: sharp_steam"
+    ],
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "football|Biskra vs Olympique Akbou": {
@@ -6878,7 +8076,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "football|Cosenza vs Audace Cerignola": {
@@ -6926,55 +8124,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
-   }
-  },
-  "volleyball|PAOK vs Foinikas Syroy": {
-   "sport": "volleyball",
-   "homeTeam": "PAOK",
-   "awayTeam": "Foinikas Syroy",
-   "match": "PAOK vs Foinikas Syroy",
-   "league": "Volley League",
-   "eventDate": "2027-01-02",
-   "eventTime": "17:00",
-   "kickoffUtc": "2027-01-02T16:00:00Z",
-   "predictionGrade": "C",
-   "qualifies": true,
-   "isTopPick": false,
-   "competitionType": "league",
-   "source": "snapshots",
-   "side": "away",
-   "openOdds": 2.64,
-   "morningOdds": null,
-   "afternoonOdds": null,
-   "currentOdds": 2.3,
-   "changePct": -12.9,
-   "morningToAfternoonPct": null,
-   "direction": "down",
-   "velocity": "sharp_steam",
-   "firstTs": "2027-01-02T10:18:58Z",
-   "lastTs": "2027-01-02T10:37:01Z",
-   "snapshots": 2,
-   "trajectory": [
-    {
-     "ts": "2027-01-02T10:18:58Z",
-     "price": 2.64
-    },
-    {
-     "ts": "2027-01-02T10:37:01Z",
-     "price": 2.3
-    }
-   ],
-   "otherSide": null,
-   "cause": {
-    "category": "sharp_money",
-    "label": "Sharp Market Move",
-    "confidence": "medium",
-    "summary": "Sharp drop (-12.9%) with no confirmed injury or lineup news — consistent with sharp market repricing.",
-    "signals": [
-     "Velocity: sharp_steam"
-    ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "football|Maccabi Petach Tikva vs Beitar Jerusalem": {
@@ -7022,7 +8172,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "basketball|Ormanspor vs ONVO Buyukcekmece": {
@@ -7070,7 +8220,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "basketball|Tofas vs Bursaspor": {
@@ -7118,7 +8268,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "rugby|Leinster vs Ulster": {
@@ -7166,7 +8316,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "football|Mighty Wanderers vs Civo Utd": {
@@ -7214,7 +8364,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "handball|Waiblingen vs Werder Bremen": {
@@ -7262,7 +8412,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "hockey|Wipptal Broncos vs RB Salzburg II": {
@@ -7310,55 +8460,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
-   }
-  },
-  "football|Worthing vs Kidderminster": {
-   "sport": "football",
-   "homeTeam": "Worthing",
-   "awayTeam": "Kidderminster",
-   "match": "Worthing vs Kidderminster",
-   "league": "National League",
-   "eventDate": "2027-01-02",
-   "eventTime": "16:00",
-   "kickoffUtc": "2027-01-02T15:00:00Z",
-   "predictionGrade": "C",
-   "qualifies": true,
-   "isTopPick": false,
-   "competitionType": "league",
-   "source": "snapshots",
-   "side": "draw",
-   "openOdds": 4.0,
-   "morningOdds": null,
-   "afternoonOdds": null,
-   "currentOdds": 3.5,
-   "changePct": -12.5,
-   "morningToAfternoonPct": null,
-   "direction": "down",
-   "velocity": "sharp_steam",
-   "firstTs": "2027-01-02T10:33:15Z",
-   "lastTs": "2027-01-02T10:37:01Z",
-   "snapshots": 2,
-   "trajectory": [
-    {
-     "ts": "2027-01-02T10:33:15Z",
-     "price": 4.0
-    },
-    {
-     "ts": "2027-01-02T10:37:01Z",
-     "price": 3.5
-    }
-   ],
-   "otherSide": null,
-   "cause": {
-    "category": "sharp_money",
-    "label": "Sharp Market Move",
-    "confidence": "medium",
-    "summary": "Sharp drop (-12.5%) with no confirmed injury or lineup news — consistent with sharp market repricing.",
-    "signals": [
-     "Velocity: sharp_steam"
-    ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "football|Eastern District vs Lee Man": {
@@ -7406,55 +8508,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
-   }
-  },
-  "football|Weston-super-Mare vs Slough": {
-   "sport": "football",
-   "homeTeam": "Weston-super-Mare",
-   "awayTeam": "Slough",
-   "match": "Weston-super-Mare vs Slough",
-   "league": "National League South",
-   "eventDate": "2027-01-02",
-   "eventTime": "16:00",
-   "kickoffUtc": "2027-01-02T15:00:00Z",
-   "predictionGrade": "C",
-   "qualifies": true,
-   "isTopPick": false,
-   "competitionType": "league",
-   "source": "snapshots",
-   "side": "draw",
-   "openOdds": 3.94,
-   "morningOdds": null,
-   "afternoonOdds": null,
-   "currentOdds": 3.45,
-   "changePct": -12.4,
-   "morningToAfternoonPct": null,
-   "direction": "down",
-   "velocity": "sharp_steam",
-   "firstTs": "2027-01-02T10:33:15Z",
-   "lastTs": "2027-01-02T10:37:01Z",
-   "snapshots": 2,
-   "trajectory": [
-    {
-     "ts": "2027-01-02T10:33:15Z",
-     "price": 3.94
-    },
-    {
-     "ts": "2027-01-02T10:37:01Z",
-     "price": 3.45
-    }
-   ],
-   "otherSide": null,
-   "cause": {
-    "category": "sharp_money",
-    "label": "Sharp Market Move",
-    "confidence": "medium",
-    "summary": "Sharp drop (-12.4%) with no confirmed injury or lineup news — consistent with sharp market repricing.",
-    "signals": [
-     "Velocity: sharp_steam"
-    ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "football|Juventus U20 vs Bologna U20": {
@@ -7502,7 +8556,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "volleyball|Aleeza Aichi vs Kurobe Aqua Fairies": {
@@ -7550,7 +8604,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "football|Maccabi Kiryat Malakhi vs Ramat HaSharon": {
@@ -7598,7 +8652,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "volleyball|Zhejiang Kaiyuan vs Henan": {
@@ -7646,7 +8700,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "handball|Paris 92 vs St. Amand": {
@@ -7694,7 +8748,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "football|Ashton Utd vs Curzon Ashton": {
@@ -7742,7 +8796,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "tennis|Lehecka J. vs Tsitsipas S.": {
@@ -7790,7 +8844,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "football|Dubai Utd vs Al Ain": {
@@ -7838,7 +8892,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "rugby|Lyon Rugby vs Racing 92": {
@@ -7886,7 +8940,55 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
+   }
+  },
+  "rugby|Zebre vs Glasgow Warriors": {
+   "sport": "rugby",
+   "homeTeam": "Zebre",
+   "awayTeam": "Glasgow Warriors",
+   "match": "Zebre vs Glasgow Warriors",
+   "league": "United Rugby Championship",
+   "eventDate": "2027-01-02",
+   "eventTime": "16:00",
+   "kickoffUtc": "2027-01-02T15:00:00Z",
+   "predictionGrade": "C",
+   "qualifies": false,
+   "isTopPick": false,
+   "competitionType": "national_official",
+   "source": "snapshots",
+   "side": "home",
+   "openOdds": 5.75,
+   "morningOdds": null,
+   "afternoonOdds": 5.07,
+   "currentOdds": 5.07,
+   "changePct": -11.8,
+   "morningToAfternoonPct": null,
+   "direction": "down",
+   "velocity": "sharp_steam",
+   "firstTs": "2027-01-02T10:17:25Z",
+   "lastTs": "2027-01-02T12:09:56Z",
+   "snapshots": 2,
+   "trajectory": [
+    {
+     "ts": "2027-01-02T10:17:25Z",
+     "price": 5.75
+    },
+    {
+     "ts": "2027-01-02T12:09:56Z",
+     "price": 5.07
+    }
+   ],
+   "otherSide": null,
+   "cause": {
+    "category": "sharp_money",
+    "label": "Sharp Market Move",
+    "confidence": "medium",
+    "summary": "Sharp drop (-11.8%) with no confirmed injury or lineup news — consistent with sharp market repricing.",
+    "signals": [
+     "Velocity: sharp_steam"
+    ],
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "football|Kamboi Eagles vs East End Lions": {
@@ -7913,8 +9015,8 @@
    "direction": "down",
    "velocity": "sharp_steam",
    "firstTs": "2027-01-02T06:04:02Z",
-   "lastTs": "2027-01-02T10:33:15Z",
-   "snapshots": 2,
+   "lastTs": "2027-01-02T10:47:37Z",
+   "snapshots": 3,
    "trajectory": [
     {
      "ts": "2027-01-02T06:04:02Z",
@@ -7922,6 +9024,10 @@
     },
     {
      "ts": "2027-01-02T10:33:15Z",
+     "price": 2.42
+    },
+    {
+     "ts": "2027-01-02T10:47:37Z",
      "price": 2.42
     }
    ],
@@ -7934,7 +9040,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "basketball|Kirchheim Knights vs Giessen": {
@@ -7982,7 +9088,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "handball|NFH vs Ikast Handbold": {
@@ -8030,7 +9136,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "football|Carshalton vs Three Bridges": {
@@ -8057,8 +9163,8 @@
    "direction": "up",
    "velocity": "sharp_drift",
    "firstTs": "2027-01-02T06:04:02Z",
-   "lastTs": "2027-01-02T10:33:15Z",
-   "snapshots": 2,
+   "lastTs": "2027-01-02T10:47:37Z",
+   "snapshots": 3,
    "trajectory": [
     {
      "ts": "2027-01-02T06:04:02Z",
@@ -8066,6 +9172,10 @@
     },
     {
      "ts": "2027-01-02T10:33:15Z",
+     "price": 4.07
+    },
+    {
+     "ts": "2027-01-02T10:47:37Z",
      "price": 4.07
     }
    ],
@@ -8078,7 +9188,7 @@
     "signals": [
      "Velocity: sharp_drift"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "basketball|Ostrow Wielkopolski vs Slask Wroclaw": {
@@ -8126,7 +9236,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "football|Sorrento Calcio vs Salernitana": {
@@ -8174,7 +9284,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "esports|Team PE vs 7H": {
@@ -8222,55 +9332,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
-   }
-  },
-  "football|Woking vs Scunthorpe": {
-   "sport": "football",
-   "homeTeam": "Woking",
-   "awayTeam": "Scunthorpe",
-   "match": "Woking vs Scunthorpe",
-   "league": "National League",
-   "eventDate": "2027-01-02",
-   "eventTime": "16:00",
-   "kickoffUtc": "2027-01-02T15:00:00Z",
-   "predictionGrade": "C",
-   "qualifies": true,
-   "isTopPick": false,
-   "competitionType": "league",
-   "source": "snapshots",
-   "side": "away",
-   "openOdds": 4.01,
-   "morningOdds": null,
-   "afternoonOdds": null,
-   "currentOdds": 3.55,
-   "changePct": -11.5,
-   "morningToAfternoonPct": null,
-   "direction": "down",
-   "velocity": "sharp_steam",
-   "firstTs": "2027-01-02T10:33:15Z",
-   "lastTs": "2027-01-02T10:37:01Z",
-   "snapshots": 2,
-   "trajectory": [
-    {
-     "ts": "2027-01-02T10:33:15Z",
-     "price": 4.01
-    },
-    {
-     "ts": "2027-01-02T10:37:01Z",
-     "price": 3.55
-    }
-   ],
-   "otherSide": null,
-   "cause": {
-    "category": "sharp_money",
-    "label": "Sharp Market Move",
-    "confidence": "medium",
-    "summary": "Sharp drop (-11.5%) with no confirmed injury or lineup news — consistent with sharp market repricing.",
-    "signals": [
-     "Velocity: sharp_steam"
-    ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "basketball|Tasmania Jewels vs Perth Lynx": {
@@ -8318,7 +9380,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "football|Al Draih vs Al Shabab Riyadh": {
@@ -8366,7 +9428,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "football|Bala Town vs Porthmadog": {
@@ -8414,7 +9476,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "basketball|Flyers Wels vs Kufstein": {
@@ -8462,7 +9524,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "football|Bnei Sakhnin vs Hapoel Haifa": {
@@ -8510,7 +9572,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "basketball|DEN Nuggets vs NY Knicks": {
@@ -8558,7 +9620,7 @@
     "signals": [
      "3 notable absences for DEN Nuggets"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "football|Larne vs Ballymena Utd": {
@@ -8606,7 +9668,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "tennis|Timofeeva M. vs Teichmann J.": {
@@ -8654,7 +9716,61 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
+   }
+  },
+  "hockey|Karpat vs Hameenlinna": {
+   "sport": "hockey",
+   "homeTeam": "Karpat",
+   "awayTeam": "Hameenlinna",
+   "match": "Karpat vs Hameenlinna",
+   "league": "Liiga",
+   "eventDate": "2027-01-02",
+   "eventTime": "16:00",
+   "kickoffUtc": "2027-01-02T15:00:00Z",
+   "predictionGrade": "C",
+   "qualifies": false,
+   "isTopPick": false,
+   "competitionType": "league",
+   "source": "snapshots",
+   "side": "home",
+   "openOdds": 2.3,
+   "morningOdds": null,
+   "afternoonOdds": 2.55,
+   "currentOdds": 2.55,
+   "changePct": 10.9,
+   "morningToAfternoonPct": null,
+   "direction": "up",
+   "velocity": "sharp_drift",
+   "firstTs": "2027-01-02T10:24:58Z",
+   "lastTs": "2027-01-02T12:18:30Z",
+   "snapshots": 2,
+   "trajectory": [
+    {
+     "ts": "2027-01-02T10:24:58Z",
+     "price": 2.3
+    },
+    {
+     "ts": "2027-01-02T12:18:30Z",
+     "price": 2.55
+    }
+   ],
+   "otherSide": {
+    "side": "away",
+    "openOdds": 2.7,
+    "currentOdds": 2.5,
+    "changePct": -7.4,
+    "direction": "down"
+   },
+   "cause": {
+    "category": "sharp_money",
+    "label": "Sharp Market Move",
+    "confidence": "medium",
+    "summary": "Sharp rise (+10.9%) with no confirmed injury or lineup news — consistent with sharp market repricing.",
+    "signals": [
+     "Velocity: sharp_drift"
+    ],
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "football|MB Rouisset vs MC Oran": {
@@ -8702,7 +9818,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "football|Real Sociedad vs Osasuna": {
@@ -8750,7 +9866,109 @@
     "signals": [
      "2 notable absences for Osasuna"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
+   }
+  },
+  "hockey|Thurgau vs Chur": {
+   "sport": "hockey",
+   "homeTeam": "Thurgau",
+   "awayTeam": "Chur",
+   "match": "Thurgau vs Chur",
+   "league": "Swiss League",
+   "eventDate": "2027-01-02",
+   "eventTime": "16:00",
+   "kickoffUtc": "2027-01-02T15:00:00Z",
+   "predictionGrade": "D",
+   "qualifies": false,
+   "isTopPick": false,
+   "competitionType": "league",
+   "source": "snapshots",
+   "side": "away",
+   "openOdds": 2.47,
+   "morningOdds": null,
+   "afternoonOdds": 2.74,
+   "currentOdds": 2.74,
+   "changePct": 10.9,
+   "morningToAfternoonPct": null,
+   "direction": "up",
+   "velocity": "sharp_drift",
+   "firstTs": "2027-01-02T10:24:58Z",
+   "lastTs": "2027-01-02T12:18:30Z",
+   "snapshots": 2,
+   "trajectory": [
+    {
+     "ts": "2027-01-02T10:24:58Z",
+     "price": 2.47
+    },
+    {
+     "ts": "2027-01-02T12:18:30Z",
+     "price": 2.74
+    }
+   ],
+   "otherSide": {
+    "side": "home",
+    "openOdds": 1.493,
+    "currentOdds": 1.398,
+    "changePct": -6.4,
+    "direction": "down"
+   },
+   "cause": {
+    "category": "sharp_money",
+    "label": "Sharp Market Move",
+    "confidence": "medium",
+    "summary": "Sharp rise (+10.9%) with no confirmed injury or lineup news — consistent with sharp market repricing.",
+    "signals": [
+     "Velocity: sharp_drift"
+    ],
+    "checkedAt": "2027-01-02T12:30:03Z"
+   }
+  },
+  "volleyball|Ilbank W vs Zeren Spor W": {
+   "sport": "volleyball",
+   "homeTeam": "Ilbank W",
+   "awayTeam": "Zeren Spor W",
+   "match": "Ilbank W vs Zeren Spor W",
+   "league": "Sultanlar Ligi Women",
+   "eventDate": "2027-01-02",
+   "eventTime": "17:00",
+   "kickoffUtc": "2027-01-02T16:00:00Z",
+   "predictionGrade": "D",
+   "qualifies": false,
+   "isTopPick": false,
+   "competitionType": "league",
+   "source": "snapshots",
+   "side": "away",
+   "openOdds": 3.14,
+   "morningOdds": null,
+   "afternoonOdds": 3.48,
+   "currentOdds": 3.48,
+   "changePct": 10.8,
+   "morningToAfternoonPct": null,
+   "direction": "up",
+   "velocity": "sharp_drift",
+   "firstTs": "2027-01-02T10:18:58Z",
+   "lastTs": "2027-01-02T12:08:30Z",
+   "snapshots": 2,
+   "trajectory": [
+    {
+     "ts": "2027-01-02T10:18:58Z",
+     "price": 3.14
+    },
+    {
+     "ts": "2027-01-02T12:08:30Z",
+     "price": 3.48
+    }
+   ],
+   "otherSide": null,
+   "cause": {
+    "category": "sharp_money",
+    "label": "Sharp Market Move",
+    "confidence": "medium",
+    "summary": "Sharp rise (+10.8%) with no confirmed injury or lineup news — consistent with sharp market repricing.",
+    "signals": [
+     "Velocity: sharp_drift"
+    ],
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "basketball|Kapfenberg Bulls vs Oberwart": {
@@ -8798,7 +10016,65 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
+   }
+  },
+  "football|Airdrieonians vs East Kilbride": {
+   "sport": "football",
+   "homeTeam": "Airdrieonians",
+   "awayTeam": "East Kilbride",
+   "match": "Airdrieonians vs East Kilbride",
+   "league": "League One",
+   "eventDate": "2027-01-02",
+   "eventTime": "16:00",
+   "kickoffUtc": "2027-01-02T15:00:00Z",
+   "predictionGrade": "C",
+   "qualifies": true,
+   "isTopPick": false,
+   "competitionType": "league",
+   "source": "snapshots",
+   "side": "home",
+   "openOdds": 2.8,
+   "morningOdds": null,
+   "afternoonOdds": 3.1,
+   "currentOdds": 3.1,
+   "changePct": 10.7,
+   "morningToAfternoonPct": null,
+   "direction": "up",
+   "velocity": "sharp_drift",
+   "firstTs": "2027-01-02T10:33:15Z",
+   "lastTs": "2027-01-02T12:24:23Z",
+   "snapshots": 3,
+   "trajectory": [
+    {
+     "ts": "2027-01-02T10:33:15Z",
+     "price": 2.8
+    },
+    {
+     "ts": "2027-01-02T10:47:37Z",
+     "price": 2.8
+    },
+    {
+     "ts": "2027-01-02T12:24:23Z",
+     "price": 3.1
+    }
+   ],
+   "otherSide": {
+    "side": "away",
+    "openOdds": 2.24,
+    "currentOdds": 2.08,
+    "changePct": -7.1,
+    "direction": "down"
+   },
+   "cause": {
+    "category": "sharp_money",
+    "label": "Sharp Market Move",
+    "confidence": "medium",
+    "summary": "Sharp rise (+10.7%) with no confirmed injury or lineup news — consistent with sharp market repricing.",
+    "signals": [
+     "Velocity: sharp_drift"
+    ],
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "basketball|Campbell vs Towson": {
@@ -8846,7 +10122,55 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
+   }
+  },
+  "basketball|Karhu Basket vs Bisons Loimaa": {
+   "sport": "basketball",
+   "homeTeam": "Karhu Basket",
+   "awayTeam": "Bisons Loimaa",
+   "match": "Karhu Basket vs Bisons Loimaa",
+   "league": "Korisliiga",
+   "eventDate": "2027-01-02",
+   "eventTime": "17:00",
+   "kickoffUtc": "2027-01-02T16:00:00Z",
+   "predictionGrade": "C",
+   "qualifies": false,
+   "isTopPick": false,
+   "competitionType": "league",
+   "source": "snapshots",
+   "side": "away",
+   "openOdds": 4.42,
+   "morningOdds": null,
+   "afternoonOdds": 3.95,
+   "currentOdds": 3.95,
+   "changePct": -10.6,
+   "morningToAfternoonPct": null,
+   "direction": "down",
+   "velocity": "sharp_steam",
+   "firstTs": "2027-01-02T10:35:11Z",
+   "lastTs": "2027-01-02T12:20:45Z",
+   "snapshots": 2,
+   "trajectory": [
+    {
+     "ts": "2027-01-02T10:35:11Z",
+     "price": 4.42
+    },
+    {
+     "ts": "2027-01-02T12:20:45Z",
+     "price": 3.95
+    }
+   ],
+   "otherSide": null,
+   "cause": {
+    "category": "sharp_money",
+    "label": "Sharp Market Move",
+    "confidence": "medium",
+    "summary": "Sharp drop (-10.6%) with no confirmed injury or lineup news — consistent with sharp market repricing.",
+    "signals": [
+     "Velocity: sharp_steam"
+    ],
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "handball|MKS Piotrcovia vs Gniezno": {
@@ -8894,7 +10218,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "basketball|Swans Gmunden vs Vienna": {
@@ -8942,7 +10266,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "basketball|Texas Longhorns vs Florida Gators": {
@@ -8990,7 +10314,7 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "football|Kowloon City vs Shatin SA": {
@@ -9038,61 +10362,109 @@
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
-  "basketball|Unicaja vs Bilbao": {
-   "sport": "basketball",
-   "homeTeam": "Unicaja",
-   "awayTeam": "Bilbao",
-   "match": "Unicaja vs Bilbao",
-   "league": "ACB",
+  "handball|Neckarsulmer W vs Halle-Neustadt W": {
+   "sport": "handball",
+   "homeTeam": "Neckarsulmer W",
+   "awayTeam": "Halle-Neustadt W",
+   "match": "Neckarsulmer W vs Halle-Neustadt W",
+   "league": "1. Bundesliga Women",
    "eventDate": "2027-01-02",
-   "eventTime": "19:30",
-   "kickoffUtc": "2027-01-02T18:30:00Z",
-   "predictionGrade": "C",
+   "eventTime": "18:00",
+   "kickoffUtc": "2027-01-02T17:00:00Z",
+   "predictionGrade": "D",
    "qualifies": false,
    "isTopPick": false,
    "competitionType": "league",
    "source": "snapshots",
    "side": "away",
-   "openOdds": 3.45,
+   "openOdds": 2.69,
    "morningOdds": null,
-   "afternoonOdds": null,
-   "currentOdds": 3.1,
-   "changePct": -10.1,
+   "afternoonOdds": 2.41,
+   "currentOdds": 2.41,
+   "changePct": -10.4,
    "morningToAfternoonPct": null,
    "direction": "down",
    "velocity": "sharp_steam",
-   "firstTs": "2027-01-02T10:35:11Z",
-   "lastTs": "2027-01-02T10:37:01Z",
+   "firstTs": "2027-01-02T10:16:18Z",
+   "lastTs": "2027-01-02T12:09:21Z",
    "snapshots": 2,
    "trajectory": [
     {
-     "ts": "2027-01-02T10:35:11Z",
-     "price": 3.45
+     "ts": "2027-01-02T10:16:18Z",
+     "price": 2.69
     },
     {
-     "ts": "2027-01-02T10:37:01Z",
-     "price": 3.1
+     "ts": "2027-01-02T12:09:21Z",
+     "price": 2.41
     }
    ],
    "otherSide": {
     "side": "home",
-    "openOdds": 1.311,
-    "currentOdds": 1.4,
-    "changePct": 6.8,
+    "openOdds": 1.385,
+    "currentOdds": 1.483,
+    "changePct": 7.1,
     "direction": "up"
    },
    "cause": {
     "category": "sharp_money",
     "label": "Sharp Market Move",
     "confidence": "medium",
-    "summary": "Sharp drop (-10.1%) with no confirmed injury or lineup news — consistent with sharp market repricing.",
+    "summary": "Sharp drop (-10.4%) with no confirmed injury or lineup news — consistent with sharp market repricing.",
     "signals": [
      "Velocity: sharp_steam"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
+   }
+  },
+  "football|San Juan Jabloteh vs La Horquetta": {
+   "sport": "football",
+   "homeTeam": "San Juan Jabloteh",
+   "awayTeam": "La Horquetta",
+   "match": "San Juan Jabloteh vs La Horquetta",
+   "league": "TT Premier League",
+   "eventDate": "2027-01-02",
+   "eventTime": "23:00",
+   "kickoffUtc": "2027-01-02T22:00:00Z",
+   "predictionGrade": "C",
+   "qualifies": false,
+   "isTopPick": false,
+   "competitionType": "league",
+   "source": "snapshots",
+   "side": "draw",
+   "openOdds": 5.0,
+   "morningOdds": null,
+   "afternoonOdds": 5.5,
+   "currentOdds": 5.5,
+   "changePct": 10.0,
+   "morningToAfternoonPct": null,
+   "direction": "up",
+   "velocity": "sharp_drift",
+   "firstTs": "2027-01-02T10:33:15Z",
+   "lastTs": "2027-01-02T12:24:23Z",
+   "snapshots": 2,
+   "trajectory": [
+    {
+     "ts": "2027-01-02T10:33:15Z",
+     "price": 5.0
+    },
+    {
+     "ts": "2027-01-02T12:24:23Z",
+     "price": 5.5
+    }
+   ],
+   "otherSide": null,
+   "cause": {
+    "category": "sharp_money",
+    "label": "Sharp Market Move",
+    "confidence": "medium",
+    "summary": "Sharp rise (+10.0%) with no confirmed injury or lineup news — consistent with sharp market repricing.",
+    "signals": [
+     "Velocity: sharp_drift"
+    ],
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "football|Farnham vs Walton & Hersham": {
@@ -9119,8 +10491,8 @@
    "direction": "up",
    "velocity": "steady_rise",
    "firstTs": "2027-01-02T06:04:02Z",
-   "lastTs": "2027-01-02T10:33:15Z",
-   "snapshots": 2,
+   "lastTs": "2027-01-02T10:47:37Z",
+   "snapshots": 3,
    "trajectory": [
     {
      "ts": "2027-01-02T06:04:02Z",
@@ -9128,6 +10500,10 @@
     },
     {
      "ts": "2027-01-02T10:33:15Z",
+     "price": 1.649
+    },
+    {
+     "ts": "2027-01-02T10:47:37Z",
      "price": 1.649
     }
    ],
@@ -9140,69 +10516,159 @@
     "signals": [
      "Monitoring pre-match lineups and news"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
-  "basketball|Al Ahli vs Al Gharafa": {
-   "sport": "basketball",
-   "homeTeam": "Al Ahli",
-   "awayTeam": "Al Gharafa",
-   "match": "Al Ahli vs Al Gharafa",
-   "league": "QBL - 5th-8th places",
+  "football|Aigle Moungo vs Colombe": {
+   "sport": "football",
+   "homeTeam": "Aigle Moungo",
+   "awayTeam": "Colombe",
+   "match": "Aigle Moungo vs Colombe",
+   "league": "Elite One",
    "eventDate": "2027-01-02",
-   "eventTime": "18:00",
-   "kickoffUtc": "2027-01-02T17:00:00Z",
-   "predictionGrade": "C",
-   "qualifies": true,
+   "eventTime": "15:30",
+   "kickoffUtc": "2027-01-02T14:30:00Z",
+   "predictionGrade": "D",
+   "qualifies": false,
    "isTopPick": false,
    "competitionType": "league",
    "source": "snapshots",
-   "side": "away",
-   "openOdds": 2.38,
+   "side": "home",
+   "openOdds": 7.75,
    "morningOdds": null,
-   "afternoonOdds": null,
-   "currentOdds": 2.6,
-   "changePct": 9.2,
+   "afternoonOdds": 8.5,
+   "currentOdds": 8.5,
+   "changePct": 9.7,
    "morningToAfternoonPct": null,
    "direction": "up",
    "velocity": "steady_rise",
-   "firstTs": "2027-01-02T10:35:11Z",
-   "lastTs": "2027-01-02T10:37:01Z",
+   "firstTs": "2027-01-02T10:33:15Z",
+   "lastTs": "2027-01-02T12:24:23Z",
    "snapshots": 2,
    "trajectory": [
     {
-     "ts": "2027-01-02T10:35:11Z",
-     "price": 2.38
+     "ts": "2027-01-02T10:33:15Z",
+     "price": 7.75
     },
     {
-     "ts": "2027-01-02T10:37:01Z",
-     "price": 2.6
+     "ts": "2027-01-02T12:24:23Z",
+     "price": 8.5
     }
    ],
-   "otherSide": {
-    "side": "home",
-    "openOdds": 1.478,
-    "currentOdds": 1.58,
-    "changePct": 6.9,
-    "direction": "up"
-   },
+   "otherSide": null,
    "cause": {
     "category": "market_unknown",
     "label": "Unconfirmed Market Move",
     "confidence": "low",
-    "summary": "Line moved +9.2% with no verified public catalyst yet.",
+    "summary": "Line moved +9.7% with no verified public catalyst yet.",
     "signals": [
      "Monitoring pre-match lineups and news"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
-  "football|Alfreton vs Whitby": {
-   "sport": "football",
-   "homeTeam": "Alfreton",
-   "awayTeam": "Whitby",
-   "match": "Alfreton vs Whitby",
-   "league": "NPL Premier Division",
+  "floorball|Hawks vs Classic": {
+   "sport": "floorball",
+   "homeTeam": "Hawks",
+   "awayTeam": "Classic",
+   "match": "Hawks vs Classic",
+   "league": "F-Liiga",
+   "eventDate": "2027-01-02",
+   "eventTime": "15:00",
+   "kickoffUtc": "2027-01-02T14:00:00Z",
+   "predictionGrade": "C",
+   "qualifies": false,
+   "isTopPick": false,
+   "competitionType": "league",
+   "source": "snapshots",
+   "side": "home",
+   "openOdds": 21.0,
+   "morningOdds": null,
+   "afternoonOdds": 23.0,
+   "currentOdds": 23.0,
+   "changePct": 9.5,
+   "morningToAfternoonPct": null,
+   "direction": "up",
+   "velocity": "steady_rise",
+   "firstTs": "2027-01-02T10:17:31Z",
+   "lastTs": "2027-01-02T12:10:23Z",
+   "snapshots": 2,
+   "trajectory": [
+    {
+     "ts": "2027-01-02T10:17:31Z",
+     "price": 21.0
+    },
+    {
+     "ts": "2027-01-02T12:10:23Z",
+     "price": 23.0
+    }
+   ],
+   "otherSide": null,
+   "cause": {
+    "category": "market_unknown",
+    "label": "Unconfirmed Market Move",
+    "confidence": "low",
+    "summary": "Line moved +9.5% with no verified public catalyst yet.",
+    "signals": [
+     "Monitoring pre-match lineups and news"
+    ],
+    "checkedAt": "2027-01-02T12:30:03Z"
+   }
+  },
+  "bandy|Sirius vs Aby/ Tjureda": {
+   "sport": "bandy",
+   "homeTeam": "Sirius",
+   "awayTeam": "Aby/ Tjureda",
+   "match": "Sirius vs Aby/ Tjureda",
+   "league": "Elitserien",
+   "eventDate": "2027-01-02",
+   "eventTime": "15:00",
+   "kickoffUtc": "2027-01-02T14:00:00Z",
+   "predictionGrade": "C",
+   "qualifies": false,
+   "isTopPick": false,
+   "competitionType": "league",
+   "source": "snapshots",
+   "side": "draw",
+   "openOdds": 11.0,
+   "morningOdds": null,
+   "afternoonOdds": 12.0,
+   "currentOdds": 12.0,
+   "changePct": 9.1,
+   "morningToAfternoonPct": null,
+   "direction": "up",
+   "velocity": "steady_rise",
+   "firstTs": "2027-01-02T10:18:08Z",
+   "lastTs": "2027-01-02T12:11:04Z",
+   "snapshots": 2,
+   "trajectory": [
+    {
+     "ts": "2027-01-02T10:18:08Z",
+     "price": 11.0
+    },
+    {
+     "ts": "2027-01-02T12:11:04Z",
+     "price": 12.0
+    }
+   ],
+   "otherSide": null,
+   "cause": {
+    "category": "market_unknown",
+    "label": "Unconfirmed Market Move",
+    "confidence": "low",
+    "summary": "Line moved +9.1% with no verified public catalyst yet.",
+    "signals": [
+     "Monitoring pre-match lineups and news"
+    ],
+    "checkedAt": "2027-01-02T12:30:03Z"
+   }
+  },
+  "handball|NFH W vs Ikast Handbold W": {
+   "sport": "handball",
+   "homeTeam": "NFH W",
+   "awayTeam": "Ikast Handbold W",
+   "match": "NFH W vs Ikast Handbold W",
+   "league": "Kvindeligaen Women",
    "eventDate": "2027-01-02",
    "eventTime": "16:00",
    "kickoffUtc": "2027-01-02T15:00:00Z",
@@ -9211,26 +10677,182 @@
    "isTopPick": false,
    "competitionType": "league",
    "source": "snapshots",
-   "side": "draw",
-   "openOdds": 3.83,
+   "side": "away",
+   "openOdds": 2.8,
    "morningOdds": null,
-   "afternoonOdds": null,
-   "currentOdds": 3.5,
+   "afternoonOdds": 2.55,
+   "currentOdds": 2.55,
+   "changePct": -8.9,
+   "morningToAfternoonPct": null,
+   "direction": "down",
+   "velocity": "steady_drop",
+   "firstTs": "2027-01-02T10:16:18Z",
+   "lastTs": "2027-01-02T12:09:21Z",
+   "snapshots": 2,
+   "trajectory": [
+    {
+     "ts": "2027-01-02T10:16:18Z",
+     "price": 2.8
+    },
+    {
+     "ts": "2027-01-02T12:09:21Z",
+     "price": 2.55
+    }
+   ],
+   "otherSide": {
+    "side": "home",
+    "openOdds": 1.53,
+    "currentOdds": 1.65,
+    "changePct": 7.8,
+    "direction": "up"
+   },
+   "cause": {
+    "category": "market_unknown",
+    "label": "Unconfirmed Market Move",
+    "confidence": "low",
+    "summary": "Line moved -8.9% with no verified public catalyst yet.",
+    "signals": [
+     "Monitoring pre-match lineups and news"
+    ],
+    "checkedAt": "2027-01-02T12:30:03Z"
+   }
+  },
+  "rugby|Connacht vs Munster": {
+   "sport": "rugby",
+   "homeTeam": "Connacht",
+   "awayTeam": "Munster",
+   "match": "Connacht vs Munster",
+   "league": "United Rugby Championship",
+   "eventDate": "2027-01-02",
+   "eventTime": "18:15",
+   "kickoffUtc": "2027-01-02T17:15:00Z",
+   "predictionGrade": "C",
+   "qualifies": true,
+   "isTopPick": false,
+   "competitionType": "national_official",
+   "source": "snapshots",
+   "side": "away",
+   "openOdds": 2.1,
+   "morningOdds": null,
+   "afternoonOdds": 2.28,
+   "currentOdds": 2.28,
+   "changePct": 8.6,
+   "morningToAfternoonPct": null,
+   "direction": "up",
+   "velocity": "steady_rise",
+   "firstTs": "2027-01-02T10:17:25Z",
+   "lastTs": "2027-01-02T12:09:56Z",
+   "snapshots": 2,
+   "trajectory": [
+    {
+     "ts": "2027-01-02T10:17:25Z",
+     "price": 2.1
+    },
+    {
+     "ts": "2027-01-02T12:09:56Z",
+     "price": 2.28
+    }
+   ],
+   "otherSide": null,
+   "cause": {
+    "category": "market_unknown",
+    "label": "Unconfirmed Market Move",
+    "confidence": "low",
+    "summary": "Line moved +8.6% with no verified public catalyst yet.",
+    "signals": [
+     "Monitoring pre-match lineups and news"
+    ],
+    "checkedAt": "2027-01-02T12:30:03Z"
+   }
+  },
+  "hockey|Czech Republic U20 vs Sweden U20": {
+   "sport": "hockey",
+   "homeTeam": "Czech Republic U20",
+   "awayTeam": "Sweden U20",
+   "match": "Czech Republic U20 vs Sweden U20",
+   "league": "WCH U20 - Play Offs",
+   "eventDate": "2027-01-02",
+   "eventTime": "21:30",
+   "kickoffUtc": "2027-01-02T20:30:00Z",
+   "predictionGrade": "C",
+   "qualifies": true,
+   "isTopPick": false,
+   "competitionType": "league",
+   "source": "snapshots",
+   "side": "home",
+   "openOdds": 1.806,
+   "morningOdds": null,
+   "afternoonOdds": 1.962,
+   "currentOdds": 1.962,
+   "changePct": 8.6,
+   "morningToAfternoonPct": null,
+   "direction": "up",
+   "velocity": "steady_rise",
+   "firstTs": "2027-01-02T10:24:58Z",
+   "lastTs": "2027-01-02T12:18:30Z",
+   "snapshots": 2,
+   "trajectory": [
+    {
+     "ts": "2027-01-02T10:24:58Z",
+     "price": 1.806
+    },
+    {
+     "ts": "2027-01-02T12:18:30Z",
+     "price": 1.962
+    }
+   ],
+   "otherSide": {
+    "side": "away",
+    "openOdds": 2.01,
+    "currentOdds": 1.847,
+    "changePct": -8.1,
+    "direction": "down"
+   },
+   "cause": {
+    "category": "market_unknown",
+    "label": "Unconfirmed Market Move",
+    "confidence": "low",
+    "summary": "Line moved +8.6% with no verified public catalyst yet.",
+    "signals": [
+     "Monitoring pre-match lineups and news"
+    ],
+    "checkedAt": "2027-01-02T12:30:03Z"
+   }
+  },
+  "football|Unisport Bafang vs Stade Renard": {
+   "sport": "football",
+   "homeTeam": "Unisport Bafang",
+   "awayTeam": "Stade Renard",
+   "match": "Unisport Bafang vs Stade Renard",
+   "league": "Elite One",
+   "eventDate": "2027-01-02",
+   "eventTime": "19:00",
+   "kickoffUtc": "2027-01-02T18:00:00Z",
+   "predictionGrade": "D",
+   "qualifies": false,
+   "isTopPick": false,
+   "competitionType": "league",
+   "source": "snapshots",
+   "side": "away",
+   "openOdds": 5.25,
+   "morningOdds": null,
+   "afternoonOdds": 4.8,
+   "currentOdds": 4.8,
    "changePct": -8.6,
    "morningToAfternoonPct": null,
    "direction": "down",
    "velocity": "steady_drop",
    "firstTs": "2027-01-02T10:33:15Z",
-   "lastTs": "2027-01-02T10:37:01Z",
+   "lastTs": "2027-01-02T12:24:23Z",
    "snapshots": 2,
    "trajectory": [
     {
      "ts": "2027-01-02T10:33:15Z",
-     "price": 3.83
+     "price": 5.25
     },
     {
-     "ts": "2027-01-02T10:37:01Z",
-     "price": 3.5
+     "ts": "2027-01-02T12:24:23Z",
+     "price": 4.8
     }
    ],
    "otherSide": null,
@@ -9242,43 +10864,301 @@
     "signals": [
      "Monitoring pre-match lineups and news"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
-  "football|Chippenham vs Malvern Town": {
-   "sport": "football",
-   "homeTeam": "Chippenham",
-   "awayTeam": "Malvern Town",
-   "match": "Chippenham vs Malvern Town",
-   "league": "Southern League Premier South",
+  "hockey|Vaasan Sport U20 vs Lukko U20": {
+   "sport": "hockey",
+   "homeTeam": "Vaasan Sport U20",
+   "awayTeam": "Lukko U20",
+   "match": "Vaasan Sport U20 vs Lukko U20",
+   "league": "SM-sarja U20",
    "eventDate": "2027-01-02",
-   "eventTime": "16:00",
-   "kickoffUtc": "2027-01-02T15:00:00Z",
+   "eventTime": "14:00",
+   "kickoffUtc": "2027-01-02T13:00:00Z",
    "predictionGrade": "C",
    "qualifies": true,
    "isTopPick": false,
    "competitionType": "league",
    "source": "snapshots",
-   "side": "draw",
-   "openOdds": 4.09,
+   "side": "home",
+   "openOdds": 2.33,
    "morningOdds": null,
-   "afternoonOdds": null,
-   "currentOdds": 3.75,
-   "changePct": -8.3,
+   "afternoonOdds": 2.53,
+   "currentOdds": 2.53,
+   "changePct": 8.6,
    "morningToAfternoonPct": null,
-   "direction": "down",
-   "velocity": "steady_drop",
+   "direction": "up",
+   "velocity": "steady_rise",
+   "firstTs": "2027-01-02T10:24:58Z",
+   "lastTs": "2027-01-02T12:18:30Z",
+   "snapshots": 2,
+   "trajectory": [
+    {
+     "ts": "2027-01-02T10:24:58Z",
+     "price": 2.33
+    },
+    {
+     "ts": "2027-01-02T12:18:30Z",
+     "price": 2.53
+    }
+   ],
+   "otherSide": {
+    "side": "away",
+    "openOdds": 1.552,
+    "currentOdds": 1.469,
+    "changePct": -5.3,
+    "direction": "down"
+   },
+   "cause": {
+    "category": "market_unknown",
+    "label": "Unconfirmed Market Move",
+    "confidence": "low",
+    "summary": "Line moved +8.6% with no verified public catalyst yet.",
+    "signals": [
+     "Monitoring pre-match lineups and news"
+    ],
+    "checkedAt": "2027-01-02T12:30:03Z"
+   }
+  },
+  "football|Welayta Dicha vs Sidama Bunna": {
+   "sport": "football",
+   "homeTeam": "Welayta Dicha",
+   "awayTeam": "Sidama Bunna",
+   "match": "Welayta Dicha vs Sidama Bunna",
+   "league": "Premier League",
+   "eventDate": "2027-01-02",
+   "eventTime": "14:00",
+   "kickoffUtc": "2027-01-02T13:00:00Z",
+   "predictionGrade": "C",
+   "qualifies": false,
+   "isTopPick": false,
+   "competitionType": "league",
+   "source": "snapshots",
+   "side": "away",
+   "openOdds": 3.05,
+   "morningOdds": null,
+   "afternoonOdds": 3.31,
+   "currentOdds": 3.31,
+   "changePct": 8.5,
+   "morningToAfternoonPct": null,
+   "direction": "up",
+   "velocity": "steady_rise",
    "firstTs": "2027-01-02T10:33:15Z",
-   "lastTs": "2027-01-02T10:37:01Z",
+   "lastTs": "2027-01-02T12:24:23Z",
    "snapshots": 2,
    "trajectory": [
     {
      "ts": "2027-01-02T10:33:15Z",
-     "price": 4.09
+     "price": 3.05
     },
     {
-     "ts": "2027-01-02T10:37:01Z",
-     "price": 3.75
+     "ts": "2027-01-02T12:24:23Z",
+     "price": 3.31
+    }
+   ],
+   "otherSide": {
+    "side": "home",
+    "openOdds": 2.78,
+    "currentOdds": 2.56,
+    "changePct": -7.9,
+    "direction": "down"
+   },
+   "cause": {
+    "category": "market_unknown",
+    "label": "Unconfirmed Market Move",
+    "confidence": "low",
+    "summary": "Line moved +8.5% with no verified public catalyst yet.",
+    "signals": [
+     "Monitoring pre-match lineups and news"
+    ],
+    "checkedAt": "2027-01-02T12:30:03Z"
+   }
+  },
+  "basketball|Wurzburg vs Trier": {
+   "sport": "basketball",
+   "homeTeam": "Wurzburg",
+   "awayTeam": "Trier",
+   "match": "Wurzburg vs Trier",
+   "league": "BBL",
+   "eventDate": "2027-01-02",
+   "eventTime": "18:30",
+   "kickoffUtc": "2027-01-02T17:30:00Z",
+   "predictionGrade": "C",
+   "qualifies": true,
+   "isTopPick": false,
+   "competitionType": "league",
+   "source": "snapshots",
+   "side": "home",
+   "openOdds": 2.72,
+   "morningOdds": null,
+   "afternoonOdds": 2.95,
+   "currentOdds": 2.95,
+   "changePct": 8.5,
+   "morningToAfternoonPct": null,
+   "direction": "up",
+   "velocity": "steady_rise",
+   "firstTs": "2027-01-02T10:35:11Z",
+   "lastTs": "2027-01-02T12:20:45Z",
+   "snapshots": 2,
+   "trajectory": [
+    {
+     "ts": "2027-01-02T10:35:11Z",
+     "price": 2.72
+    },
+    {
+     "ts": "2027-01-02T12:20:45Z",
+     "price": 2.95
+    }
+   ],
+   "otherSide": null,
+   "cause": {
+    "category": "market_unknown",
+    "label": "Unconfirmed Market Move",
+    "confidence": "low",
+    "summary": "Line moved +8.5% with no verified public catalyst yet.",
+    "signals": [
+     "Monitoring pre-match lineups and news"
+    ],
+    "checkedAt": "2027-01-02T12:30:03Z"
+   }
+  },
+  "volleyball|Gdansk vs Belchatow": {
+   "sport": "volleyball",
+   "homeTeam": "Gdansk",
+   "awayTeam": "Belchatow",
+   "match": "Gdansk vs Belchatow",
+   "league": "TAURON Liga",
+   "eventDate": "2027-01-02",
+   "eventTime": "18:00",
+   "kickoffUtc": "2027-01-02T17:00:00Z",
+   "predictionGrade": "C",
+   "qualifies": true,
+   "isTopPick": false,
+   "competitionType": "league",
+   "source": "snapshots",
+   "side": "away",
+   "openOdds": 1.909,
+   "morningOdds": null,
+   "afternoonOdds": 2.07,
+   "currentOdds": 2.07,
+   "changePct": 8.4,
+   "morningToAfternoonPct": null,
+   "direction": "up",
+   "velocity": "steady_rise",
+   "firstTs": "2027-01-02T10:18:58Z",
+   "lastTs": "2027-01-02T12:08:30Z",
+   "snapshots": 2,
+   "trajectory": [
+    {
+     "ts": "2027-01-02T10:18:58Z",
+     "price": 1.909
+    },
+    {
+     "ts": "2027-01-02T12:08:30Z",
+     "price": 2.07
+    }
+   ],
+   "otherSide": {
+    "side": "home",
+    "openOdds": 1.909,
+    "currentOdds": 1.775,
+    "changePct": -7.0,
+    "direction": "down"
+   },
+   "cause": {
+    "category": "market_unknown",
+    "label": "Unconfirmed Market Move",
+    "confidence": "low",
+    "summary": "Line moved +8.4% with no verified public catalyst yet.",
+    "signals": [
+     "Monitoring pre-match lineups and news"
+    ],
+    "checkedAt": "2027-01-02T12:30:03Z"
+   }
+  },
+  "football|Liverpool vs Coventry": {
+   "sport": "football",
+   "homeTeam": "Liverpool",
+   "awayTeam": "Coventry",
+   "match": "Liverpool vs Coventry",
+   "league": "Premier League",
+   "eventDate": "2027-01-02",
+   "eventTime": "16:00",
+   "kickoffUtc": "2027-01-02T15:00:00Z",
+   "predictionGrade": "D",
+   "qualifies": false,
+   "isTopPick": false,
+   "competitionType": "league",
+   "source": "snapshots",
+   "side": "away",
+   "openOdds": 11.56,
+   "morningOdds": null,
+   "afternoonOdds": 10.59,
+   "currentOdds": 10.59,
+   "changePct": -8.4,
+   "morningToAfternoonPct": null,
+   "direction": "down",
+   "velocity": "steady_drop",
+   "firstTs": "2027-01-02T10:33:15Z",
+   "lastTs": "2027-01-02T12:24:23Z",
+   "snapshots": 2,
+   "trajectory": [
+    {
+     "ts": "2027-01-02T10:33:15Z",
+     "price": 11.56
+    },
+    {
+     "ts": "2027-01-02T12:24:23Z",
+     "price": 10.59
+    }
+   ],
+   "otherSide": null,
+   "cause": {
+    "category": "confirmed_xi",
+    "label": "Confirmed Lineup / Goalie",
+    "confidence": "high",
+    "summary": "Liverpool missing Bradley Barcola (QUES), Cody Gakpo (QUES), Ryan Gravenberch (QUES) — backing shifted toward Coventry.",
+    "signals": [
+     "3 notable absences for Liverpool"
+    ],
+    "checkedAt": "2027-01-02T12:30:03Z"
+   }
+  },
+  "bandy|Hammarby W vs Vanersborg W": {
+   "sport": "bandy",
+   "homeTeam": "Hammarby W",
+   "awayTeam": "Vanersborg W",
+   "match": "Hammarby W vs Vanersborg W",
+   "league": "Elitserien Women",
+   "eventDate": "2027-01-02",
+   "eventTime": "15:00",
+   "kickoffUtc": "2027-01-02T14:00:00Z",
+   "predictionGrade": "C",
+   "qualifies": false,
+   "isTopPick": false,
+   "competitionType": "league",
+   "source": "snapshots",
+   "side": "draw",
+   "openOdds": 12.0,
+   "morningOdds": null,
+   "afternoonOdds": 11.0,
+   "currentOdds": 11.0,
+   "changePct": -8.3,
+   "morningToAfternoonPct": null,
+   "direction": "down",
+   "velocity": "steady_drop",
+   "firstTs": "2027-01-02T10:18:08Z",
+   "lastTs": "2027-01-02T12:11:04Z",
+   "snapshots": 2,
+   "trajectory": [
+    {
+     "ts": "2027-01-02T10:18:08Z",
+     "price": 12.0
+    },
+    {
+     "ts": "2027-01-02T12:11:04Z",
+     "price": 11.0
     }
    ],
    "otherSide": null,
@@ -9290,190 +11170,100 @@
     "signals": [
      "Monitoring pre-match lineups and news"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
-  "football|Buxton vs Darlington": {
-   "sport": "football",
-   "homeTeam": "Buxton",
-   "awayTeam": "Darlington",
-   "match": "Buxton vs Darlington",
-   "league": "National League North",
+  "volleyball|Lublin vs Kedzierzyn-Kozle": {
+   "sport": "volleyball",
+   "homeTeam": "Lublin",
+   "awayTeam": "Kedzierzyn-Kozle",
+   "match": "Lublin vs Kedzierzyn-Kozle",
+   "league": "TAURON Liga",
    "eventDate": "2027-01-02",
-   "eventTime": "16:00",
-   "kickoffUtc": "2027-01-02T15:00:00Z",
-   "predictionGrade": "C",
-   "qualifies": true,
-   "isTopPick": false,
-   "competitionType": "league",
-   "source": "snapshots",
-   "side": "draw",
-   "openOdds": 3.81,
-   "morningOdds": null,
-   "afternoonOdds": null,
-   "currentOdds": 3.5,
-   "changePct": -8.1,
-   "morningToAfternoonPct": null,
-   "direction": "down",
-   "velocity": "steady_drop",
-   "firstTs": "2027-01-02T10:33:15Z",
-   "lastTs": "2027-01-02T10:37:01Z",
-   "snapshots": 2,
-   "trajectory": [
-    {
-     "ts": "2027-01-02T10:33:15Z",
-     "price": 3.81
-    },
-    {
-     "ts": "2027-01-02T10:37:01Z",
-     "price": 3.5
-    }
-   ],
-   "otherSide": null,
-   "cause": {
-    "category": "market_unknown",
-    "label": "Unconfirmed Market Move",
-    "confidence": "low",
-    "summary": "Line moved -8.1% with no verified public catalyst yet.",
-    "signals": [
-     "Monitoring pre-match lineups and news"
-    ],
-    "checkedAt": "2027-01-02T10:39:26Z"
-   }
-  },
-  "football|Alvechurch vs Rushall": {
-   "sport": "football",
-   "homeTeam": "Alvechurch",
-   "awayTeam": "Rushall",
-   "match": "Alvechurch vs Rushall",
-   "league": "Southern League Premier Central",
-   "eventDate": "2027-01-02",
-   "eventTime": "16:00",
-   "kickoffUtc": "2027-01-02T15:00:00Z",
-   "predictionGrade": "C",
-   "qualifies": true,
-   "isTopPick": false,
-   "competitionType": "league",
-   "source": "snapshots",
-   "side": "away",
-   "openOdds": 3.48,
-   "morningOdds": null,
-   "afternoonOdds": null,
-   "currentOdds": 3.2,
-   "changePct": -8.0,
-   "morningToAfternoonPct": null,
-   "direction": "down",
-   "velocity": "steady_drop",
-   "firstTs": "2027-01-02T10:33:15Z",
-   "lastTs": "2027-01-02T10:37:01Z",
-   "snapshots": 2,
-   "trajectory": [
-    {
-     "ts": "2027-01-02T10:33:15Z",
-     "price": 3.48
-    },
-    {
-     "ts": "2027-01-02T10:37:01Z",
-     "price": 3.2
-    }
-   ],
-   "otherSide": null,
-   "cause": {
-    "category": "market_unknown",
-    "label": "Unconfirmed Market Move",
-    "confidence": "low",
-    "summary": "Line moved -8.0% with no verified public catalyst yet.",
-    "signals": [
-     "Monitoring pre-match lineups and news"
-    ],
-    "checkedAt": "2027-01-02T10:39:26Z"
-   }
-  },
-  "football|Chabab Mohammedia vs Dcheira": {
-   "sport": "football",
-   "homeTeam": "Chabab Mohammedia",
-   "awayTeam": "Dcheira",
-   "match": "Chabab Mohammedia vs Dcheira",
-   "league": "Botola 2",
-   "eventDate": "2027-01-02",
-   "eventTime": "15:30",
-   "kickoffUtc": "2027-01-02T14:30:00Z",
-   "predictionGrade": "C",
-   "qualifies": true,
-   "isTopPick": false,
-   "competitionType": "league",
-   "source": "snapshots",
-   "side": "home",
-   "openOdds": 3.48,
-   "morningOdds": null,
-   "afternoonOdds": null,
-   "currentOdds": 3.2,
-   "changePct": -8.0,
-   "morningToAfternoonPct": null,
-   "direction": "down",
-   "velocity": "steady_drop",
-   "firstTs": "2027-01-02T10:33:15Z",
-   "lastTs": "2027-01-02T10:37:01Z",
-   "snapshots": 2,
-   "trajectory": [
-    {
-     "ts": "2027-01-02T10:33:15Z",
-     "price": 3.48
-    },
-    {
-     "ts": "2027-01-02T10:37:01Z",
-     "price": 3.2
-    }
-   ],
-   "otherSide": null,
-   "cause": {
-    "category": "market_unknown",
-    "label": "Unconfirmed Market Move",
-    "confidence": "low",
-    "summary": "Line moved -8.0% with no verified public catalyst yet.",
-    "signals": [
-     "Monitoring pre-match lineups and news"
-    ],
-    "checkedAt": "2027-01-02T10:39:26Z"
-   }
-  },
-  "basketball|Copenhagen vs Gladsaxe": {
-   "sport": "basketball",
-   "homeTeam": "Copenhagen",
-   "awayTeam": "Gladsaxe",
-   "match": "Copenhagen vs Gladsaxe",
-   "league": "Basketligaen",
-   "eventDate": "2027-01-02",
-   "eventTime": "17:00",
-   "kickoffUtc": "2027-01-02T16:00:00Z",
+   "eventTime": "15:00",
+   "kickoffUtc": "2027-01-02T14:00:00Z",
    "predictionGrade": "C",
    "qualifies": false,
    "isTopPick": false,
    "competitionType": "league",
    "source": "snapshots",
    "side": "away",
-   "openOdds": 3.24,
+   "openOdds": 6.23,
    "morningOdds": null,
-   "afternoonOdds": null,
-   "currentOdds": 3.5,
+   "afternoonOdds": 5.72,
+   "currentOdds": 5.72,
+   "changePct": -8.2,
+   "morningToAfternoonPct": null,
+   "direction": "down",
+   "velocity": "steady_drop",
+   "firstTs": "2027-01-02T10:18:58Z",
+   "lastTs": "2027-01-02T12:08:30Z",
+   "snapshots": 2,
+   "trajectory": [
+    {
+     "ts": "2027-01-02T10:18:58Z",
+     "price": 6.23
+    },
+    {
+     "ts": "2027-01-02T12:08:30Z",
+     "price": 5.72
+    }
+   ],
+   "otherSide": null,
+   "cause": {
+    "category": "market_unknown",
+    "label": "Unconfirmed Market Move",
+    "confidence": "low",
+    "summary": "Line moved -8.2% with no verified public catalyst yet.",
+    "signals": [
+     "Monitoring pre-match lineups and news"
+    ],
+    "checkedAt": "2027-01-02T12:30:03Z"
+   }
+  },
+  "football|Metlaoui vs PS Sakiet Eddaier": {
+   "sport": "football",
+   "homeTeam": "Metlaoui",
+   "awayTeam": "PS Sakiet Eddaier",
+   "match": "Metlaoui vs PS Sakiet Eddaier",
+   "league": "Ligue Professionnelle 1",
+   "eventDate": "2027-01-02",
+   "eventTime": "14:00",
+   "kickoffUtc": "2027-01-02T13:00:00Z",
+   "predictionGrade": "D",
+   "qualifies": false,
+   "isTopPick": false,
+   "competitionType": "league",
+   "source": "snapshots",
+   "side": "home",
+   "openOdds": 2.99,
+   "morningOdds": null,
+   "afternoonOdds": 3.23,
+   "currentOdds": 3.23,
    "changePct": 8.0,
    "morningToAfternoonPct": null,
    "direction": "up",
    "velocity": "steady_rise",
-   "firstTs": "2027-01-02T10:35:11Z",
-   "lastTs": "2027-01-02T10:37:01Z",
+   "firstTs": "2027-01-02T10:33:15Z",
+   "lastTs": "2027-01-02T12:24:23Z",
    "snapshots": 2,
    "trajectory": [
     {
-     "ts": "2027-01-02T10:35:11Z",
-     "price": 3.24
+     "ts": "2027-01-02T10:33:15Z",
+     "price": 2.99
     },
     {
-     "ts": "2027-01-02T10:37:01Z",
-     "price": 3.5
+     "ts": "2027-01-02T12:24:23Z",
+     "price": 3.23
     }
    ],
-   "otherSide": null,
+   "otherSide": {
+    "side": "away",
+    "openOdds": 2.87,
+    "currentOdds": 2.68,
+    "changePct": -6.6,
+    "direction": "down"
+   },
    "cause": {
     "category": "market_unknown",
     "label": "Unconfirmed Market Move",
@@ -9482,91 +11272,43 @@
     "signals": [
      "Monitoring pre-match lineups and news"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
-  "football|Levante vs Valencia": {
-   "sport": "football",
-   "homeTeam": "Levante",
-   "awayTeam": "Valencia",
-   "match": "Levante vs Valencia",
-   "league": "LaLiga",
+  "rugby|Clermont vs Vannes": {
+   "sport": "rugby",
+   "homeTeam": "Clermont",
+   "awayTeam": "Vannes",
+   "match": "Clermont vs Vannes",
+   "league": "Top 14",
    "eventDate": "2027-01-02",
-   "eventTime": "16:15",
-   "kickoffUtc": "2027-01-02T15:15:00Z",
-   "predictionGrade": "D",
+   "eventTime": "16:35",
+   "kickoffUtc": "2027-01-02T15:35:00Z",
+   "predictionGrade": "C",
    "qualifies": false,
    "isTopPick": false,
    "competitionType": "league",
    "source": "snapshots",
-   "side": "home",
-   "openOdds": 2.65,
-   "morningOdds": 2.65,
-   "afternoonOdds": null,
-   "currentOdds": 2.86,
-   "changePct": 7.9,
-   "morningToAfternoonPct": null,
-   "direction": "up",
-   "velocity": "steady_rise",
-   "firstTs": "2027-01-02T06:04:02Z",
-   "lastTs": "2027-01-02T10:33:15Z",
-   "snapshots": 2,
-   "trajectory": [
-    {
-     "ts": "2027-01-02T06:04:02Z",
-     "price": 2.65
-    },
-    {
-     "ts": "2027-01-02T10:33:15Z",
-     "price": 2.86
-    }
-   ],
-   "otherSide": null,
-   "cause": {
-    "category": "lineup_injury",
-    "label": "Lineup / Injury News",
-    "confidence": "high",
-    "summary": "Levante missing Nacho Perez (SUS), Manu Sanchez (OUT) — price drifted against Levante.",
-    "signals": [
-     "2 notable absences for Levante"
-    ],
-    "checkedAt": "2027-01-02T10:39:26Z"
-   }
-  },
-  "football|Hednesford vs Macclesfield": {
-   "sport": "football",
-   "homeTeam": "Hednesford",
-   "awayTeam": "Macclesfield",
-   "match": "Hednesford vs Macclesfield",
-   "league": "National League North",
-   "eventDate": "2027-01-02",
-   "eventTime": "16:00",
-   "kickoffUtc": "2027-01-02T15:00:00Z",
-   "predictionGrade": "C",
-   "qualifies": true,
-   "isTopPick": false,
-   "competitionType": "league",
-   "source": "snapshots",
-   "side": "draw",
-   "openOdds": 3.47,
+   "side": "away",
+   "openOdds": 8.5,
    "morningOdds": null,
-   "afternoonOdds": null,
-   "currentOdds": 3.2,
+   "afternoonOdds": 7.84,
+   "currentOdds": 7.84,
    "changePct": -7.8,
    "morningToAfternoonPct": null,
    "direction": "down",
    "velocity": "steady_drop",
-   "firstTs": "2027-01-02T10:33:15Z",
-   "lastTs": "2027-01-02T10:37:01Z",
+   "firstTs": "2027-01-02T10:17:25Z",
+   "lastTs": "2027-01-02T12:09:56Z",
    "snapshots": 2,
    "trajectory": [
     {
-     "ts": "2027-01-02T10:33:15Z",
-     "price": 3.47
+     "ts": "2027-01-02T10:17:25Z",
+     "price": 8.5
     },
     {
-     "ts": "2027-01-02T10:37:01Z",
-     "price": 3.2
+     "ts": "2027-01-02T12:09:56Z",
+     "price": 7.84
     }
    ],
    "otherSide": null,
@@ -9578,69 +11320,15 @@
     "signals": [
      "Monitoring pre-match lineups and news"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
-  "football|Al Ittifaq vs Al Bataeh": {
-   "sport": "football",
-   "homeTeam": "Al Ittifaq",
-   "awayTeam": "Al Bataeh",
-   "match": "Al Ittifaq vs Al Bataeh",
-   "league": "Division 1",
-   "eventDate": "2027-01-02",
-   "eventTime": "13:55",
-   "kickoffUtc": "2027-01-02T12:55:00Z",
-   "predictionGrade": "C",
-   "qualifies": true,
-   "isTopPick": false,
-   "competitionType": "league",
-   "source": "snapshots",
-   "side": "home",
-   "openOdds": 3.5,
-   "morningOdds": 3.5,
-   "afternoonOdds": null,
-   "currentOdds": 3.76,
-   "changePct": 7.4,
-   "morningToAfternoonPct": null,
-   "direction": "up",
-   "velocity": "steady_rise",
-   "firstTs": "2027-01-02T06:04:02Z",
-   "lastTs": "2027-01-02T10:33:15Z",
-   "snapshots": 2,
-   "trajectory": [
-    {
-     "ts": "2027-01-02T06:04:02Z",
-     "price": 3.5
-    },
-    {
-     "ts": "2027-01-02T10:33:15Z",
-     "price": 3.76
-    }
-   ],
-   "otherSide": {
-    "side": "away",
-    "openOdds": 1.8,
-    "currentOdds": 1.917,
-    "changePct": 6.5,
-    "direction": "up"
-   },
-   "cause": {
-    "category": "market_unknown",
-    "label": "Unconfirmed Market Move",
-    "confidence": "low",
-    "summary": "Line moved +7.4% with no verified public catalyst yet.",
-    "signals": [
-     "Monitoring pre-match lineups and news"
-    ],
-    "checkedAt": "2027-01-02T10:39:26Z"
-   }
-  },
-  "football|Bath vs Frome": {
-   "sport": "football",
-   "homeTeam": "Bath",
-   "awayTeam": "Frome",
-   "match": "Bath vs Frome",
-   "league": "Southern League Premier South",
+  "hockey|Ilves vs TPS Turku": {
+   "sport": "hockey",
+   "homeTeam": "Ilves",
+   "awayTeam": "TPS Turku",
+   "match": "Ilves vs TPS Turku",
+   "league": "Liiga",
    "eventDate": "2027-01-02",
    "eventTime": "16:00",
    "kickoffUtc": "2027-01-02T15:00:00Z",
@@ -9649,26 +11337,26 @@
    "isTopPick": false,
    "competitionType": "league",
    "source": "snapshots",
-   "side": "draw",
-   "openOdds": 3.83,
+   "side": "away",
+   "openOdds": 4.0,
    "morningOdds": null,
-   "afternoonOdds": null,
-   "currentOdds": 3.55,
-   "changePct": -7.3,
+   "afternoonOdds": 3.7,
+   "currentOdds": 3.7,
+   "changePct": -7.5,
    "morningToAfternoonPct": null,
    "direction": "down",
    "velocity": "steady_drop",
-   "firstTs": "2027-01-02T10:33:15Z",
-   "lastTs": "2027-01-02T10:37:01Z",
+   "firstTs": "2027-01-02T10:24:58Z",
+   "lastTs": "2027-01-02T12:18:30Z",
    "snapshots": 2,
    "trajectory": [
     {
-     "ts": "2027-01-02T10:33:15Z",
-     "price": 3.83
+     "ts": "2027-01-02T10:24:58Z",
+     "price": 4.0
     },
     {
-     "ts": "2027-01-02T10:37:01Z",
-     "price": 3.55
+     "ts": "2027-01-02T12:18:30Z",
+     "price": 3.7
     }
    ],
    "otherSide": null,
@@ -9676,11 +11364,65 @@
     "category": "market_unknown",
     "label": "Unconfirmed Market Move",
     "confidence": "low",
-    "summary": "Line moved -7.3% with no verified public catalyst yet.",
+    "summary": "Line moved -7.5% with no verified public catalyst yet.",
     "signals": [
      "Monitoring pre-match lineups and news"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
+   }
+  },
+  "bandy|Orebro vs Tellus": {
+   "sport": "bandy",
+   "homeTeam": "Orebro",
+   "awayTeam": "Tellus",
+   "match": "Orebro vs Tellus",
+   "league": "Allsvenskan",
+   "eventDate": "2027-01-02",
+   "eventTime": "14:00",
+   "kickoffUtc": "2027-01-02T13:00:00Z",
+   "predictionGrade": "C",
+   "qualifies": true,
+   "isTopPick": false,
+   "competitionType": "league",
+   "source": "snapshots",
+   "side": "home",
+   "openOdds": 2.0,
+   "morningOdds": null,
+   "afternoonOdds": 2.15,
+   "currentOdds": 2.15,
+   "changePct": 7.5,
+   "morningToAfternoonPct": null,
+   "direction": "up",
+   "velocity": "steady_rise",
+   "firstTs": "2027-01-02T10:18:08Z",
+   "lastTs": "2027-01-02T12:11:04Z",
+   "snapshots": 2,
+   "trajectory": [
+    {
+     "ts": "2027-01-02T10:18:08Z",
+     "price": 2.0
+    },
+    {
+     "ts": "2027-01-02T12:11:04Z",
+     "price": 2.15
+    }
+   ],
+   "otherSide": {
+    "side": "away",
+    "openOdds": 2.1,
+    "currentOdds": 1.95,
+    "changePct": -7.1,
+    "direction": "down"
+   },
+   "cause": {
+    "category": "market_unknown",
+    "label": "Unconfirmed Market Move",
+    "confidence": "low",
+    "summary": "Line moved +7.5% with no verified public catalyst yet.",
+    "signals": [
+     "Monitoring pre-match lineups and news"
+    ],
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "football|Chertsey vs Hanworth": {
@@ -9707,8 +11449,8 @@
    "direction": "up",
    "velocity": "steady_rise",
    "firstTs": "2027-01-02T06:04:02Z",
-   "lastTs": "2027-01-02T10:33:15Z",
-   "snapshots": 2,
+   "lastTs": "2027-01-02T10:47:37Z",
+   "snapshots": 3,
    "trajectory": [
     {
      "ts": "2027-01-02T06:04:02Z",
@@ -9716,6 +11458,10 @@
     },
     {
      "ts": "2027-01-02T10:33:15Z",
+     "price": 2.25
+    },
+    {
+     "ts": "2027-01-02T10:47:37Z",
      "price": 2.25
     }
    ],
@@ -9728,43 +11474,43 @@
     "signals": [
      "Monitoring pre-match lineups and news"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
-  "football|Dulwich Hamlet vs Leatherhead": {
-   "sport": "football",
-   "homeTeam": "Dulwich Hamlet",
-   "awayTeam": "Leatherhead",
-   "match": "Dulwich Hamlet vs Leatherhead",
-   "league": "Isthmian League Premier Division",
+  "basketball|Juventus vs Zalgiris Kaunas": {
+   "sport": "basketball",
+   "homeTeam": "Juventus",
+   "awayTeam": "Zalgiris Kaunas",
+   "match": "Juventus vs Zalgiris Kaunas",
+   "league": "King Mindaugas Cup - Play Offs",
    "eventDate": "2027-01-02",
-   "eventTime": "16:00",
-   "kickoffUtc": "2027-01-02T15:00:00Z",
-   "predictionGrade": "D",
-   "qualifies": true,
+   "eventTime": "15:20",
+   "kickoffUtc": "2027-01-02T14:20:00Z",
+   "predictionGrade": "C",
+   "qualifies": false,
    "isTopPick": false,
-   "competitionType": "league",
+   "competitionType": "domestic_cup",
    "source": "snapshots",
-   "side": "away",
-   "openOdds": 2.53,
+   "side": "home",
+   "openOdds": 5.65,
    "morningOdds": null,
-   "afternoonOdds": null,
-   "currentOdds": 2.35,
-   "changePct": -7.1,
+   "afternoonOdds": 6.05,
+   "currentOdds": 6.05,
+   "changePct": 7.1,
    "morningToAfternoonPct": null,
-   "direction": "down",
-   "velocity": "steady_drop",
-   "firstTs": "2027-01-02T10:33:15Z",
-   "lastTs": "2027-01-02T10:37:01Z",
+   "direction": "up",
+   "velocity": "steady_rise",
+   "firstTs": "2027-01-02T10:35:11Z",
+   "lastTs": "2027-01-02T12:20:45Z",
    "snapshots": 2,
    "trajectory": [
     {
-     "ts": "2027-01-02T10:33:15Z",
-     "price": 2.53
+     "ts": "2027-01-02T10:35:11Z",
+     "price": 5.65
     },
     {
-     "ts": "2027-01-02T10:37:01Z",
-     "price": 2.35
+     "ts": "2027-01-02T12:20:45Z",
+     "price": 6.05
     }
    ],
    "otherSide": null,
@@ -9772,47 +11518,143 @@
     "category": "market_unknown",
     "label": "Unconfirmed Market Move",
     "confidence": "low",
-    "summary": "Line moved -7.1% with no verified public catalyst yet.",
+    "summary": "Line moved +7.1% with no verified public catalyst yet.",
     "signals": [
      "Monitoring pre-match lineups and news"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
-  "football|Pontypridd vs Treowen": {
+  "hockey|Princeton Tigers vs Massachusetts Lowell": {
+   "sport": "hockey",
+   "homeTeam": "Princeton Tigers",
+   "awayTeam": "Massachusetts Lowell",
+   "match": "Princeton Tigers vs Massachusetts Lowell",
+   "league": "NCAA",
+   "eventDate": "2027-01-02",
+   "eventTime": "22:00",
+   "kickoffUtc": "2027-01-02T21:00:00Z",
+   "predictionGrade": "C",
+   "qualifies": true,
+   "isTopPick": false,
+   "competitionType": "league",
+   "source": "snapshots",
+   "side": "draw",
+   "openOdds": 3.5,
+   "morningOdds": null,
+   "afternoonOdds": 3.75,
+   "currentOdds": 3.75,
+   "changePct": 7.1,
+   "morningToAfternoonPct": null,
+   "direction": "up",
+   "velocity": "steady_rise",
+   "firstTs": "2027-01-02T10:24:58Z",
+   "lastTs": "2027-01-02T12:18:30Z",
+   "snapshots": 2,
+   "trajectory": [
+    {
+     "ts": "2027-01-02T10:24:58Z",
+     "price": 3.5
+    },
+    {
+     "ts": "2027-01-02T12:18:30Z",
+     "price": 3.75
+    }
+   ],
+   "otherSide": null,
+   "cause": {
+    "category": "market_unknown",
+    "label": "Unconfirmed Market Move",
+    "confidence": "low",
+    "summary": "Line moved +7.1% with no verified public catalyst yet.",
+    "signals": [
+     "Monitoring pre-match lineups and news"
+    ],
+    "checkedAt": "2027-01-02T12:30:03Z"
+   }
+  },
+  "hockey|Rensselaer Engineers vs Vermont Catamounts": {
+   "sport": "hockey",
+   "homeTeam": "Rensselaer Engineers",
+   "awayTeam": "Vermont Catamounts",
+   "match": "Rensselaer Engineers vs Vermont Catamounts",
+   "league": "NCAA",
+   "eventDate": "2027-01-02",
+   "eventTime": "22:00",
+   "kickoffUtc": "2027-01-02T21:00:00Z",
+   "predictionGrade": "C",
+   "qualifies": true,
+   "isTopPick": false,
+   "competitionType": "league",
+   "source": "snapshots",
+   "side": "draw",
+   "openOdds": 3.6,
+   "morningOdds": null,
+   "afternoonOdds": 3.85,
+   "currentOdds": 3.85,
+   "changePct": 6.9,
+   "morningToAfternoonPct": null,
+   "direction": "up",
+   "velocity": "steady_rise",
+   "firstTs": "2027-01-02T10:24:58Z",
+   "lastTs": "2027-01-02T12:18:30Z",
+   "snapshots": 2,
+   "trajectory": [
+    {
+     "ts": "2027-01-02T10:24:58Z",
+     "price": 3.6
+    },
+    {
+     "ts": "2027-01-02T12:18:30Z",
+     "price": 3.85
+    }
+   ],
+   "otherSide": null,
+   "cause": {
+    "category": "market_unknown",
+    "label": "Unconfirmed Market Move",
+    "confidence": "low",
+    "summary": "Line moved +6.9% with no verified public catalyst yet.",
+    "signals": [
+     "Monitoring pre-match lineups and news"
+    ],
+    "checkedAt": "2027-01-02T12:30:03Z"
+   }
+  },
+  "football|Caersws FC vs Penrhyncoch": {
    "sport": "football",
-   "homeTeam": "Pontypridd",
-   "awayTeam": "Treowen",
-   "match": "Pontypridd vs Treowen",
-   "league": "Cymru South",
+   "homeTeam": "Caersws FC",
+   "awayTeam": "Penrhyncoch",
+   "match": "Caersws FC vs Penrhyncoch",
+   "league": "Cymru North",
    "eventDate": "2027-01-02",
    "eventTime": "15:00",
    "kickoffUtc": "2027-01-02T14:00:00Z",
    "predictionGrade": "C",
-   "qualifies": true,
+   "qualifies": false,
    "isTopPick": false,
    "competitionType": "league",
    "source": "snapshots",
-   "side": "home",
-   "openOdds": 1.714,
+   "side": "away",
+   "openOdds": 15.0,
    "morningOdds": null,
-   "afternoonOdds": null,
-   "currentOdds": 1.6,
-   "changePct": -6.7,
+   "afternoonOdds": 16.0,
+   "currentOdds": 16.0,
+   "changePct": 6.7,
    "morningToAfternoonPct": null,
-   "direction": "down",
-   "velocity": "steady_drop",
+   "direction": "up",
+   "velocity": "steady_rise",
    "firstTs": "2027-01-02T10:33:15Z",
-   "lastTs": "2027-01-02T10:37:01Z",
+   "lastTs": "2027-01-02T12:24:23Z",
    "snapshots": 2,
    "trajectory": [
     {
      "ts": "2027-01-02T10:33:15Z",
-     "price": 1.714
+     "price": 15.0
     },
     {
-     "ts": "2027-01-02T10:37:01Z",
-     "price": 1.6
+     "ts": "2027-01-02T12:24:23Z",
+     "price": 16.0
     }
    ],
    "otherSide": null,
@@ -9820,103 +11662,121 @@
     "category": "market_unknown",
     "label": "Unconfirmed Market Move",
     "confidence": "low",
-    "summary": "Line moved -6.7% with no verified public catalyst yet.",
+    "summary": "Line moved +6.7% with no verified public catalyst yet.",
     "signals": [
      "Monitoring pre-match lineups and news"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
-  "football|Glentoran vs Cliftonville": {
+  "football|Al Ittifaq vs Al Bataeh": {
    "sport": "football",
-   "homeTeam": "Glentoran",
-   "awayTeam": "Cliftonville",
-   "match": "Glentoran vs Cliftonville",
-   "league": "NIFL Premiership",
+   "homeTeam": "Al Ittifaq",
+   "awayTeam": "Al Bataeh",
+   "match": "Al Ittifaq vs Al Bataeh",
+   "league": "Division 1",
    "eventDate": "2027-01-02",
-   "eventTime": "19:00",
-   "kickoffUtc": "2027-01-02T18:00:00Z",
+   "eventTime": "13:55",
+   "kickoffUtc": "2027-01-02T12:55:00Z",
    "predictionGrade": "C",
    "qualifies": true,
    "isTopPick": false,
    "competitionType": "league",
    "source": "snapshots",
    "side": "away",
-   "openOdds": 4.07,
-   "morningOdds": null,
-   "afternoonOdds": null,
-   "currentOdds": 3.8,
-   "changePct": -6.6,
-   "morningToAfternoonPct": null,
-   "direction": "down",
-   "velocity": "steady_drop",
-   "firstTs": "2027-01-02T10:33:15Z",
-   "lastTs": "2027-01-02T10:37:01Z",
-   "snapshots": 2,
+   "openOdds": 1.8,
+   "morningOdds": 1.8,
+   "afternoonOdds": 1.917,
+   "currentOdds": 1.917,
+   "changePct": 6.5,
+   "morningToAfternoonPct": 6.5,
+   "direction": "up",
+   "velocity": "steady_rise",
+   "firstTs": "2027-01-02T06:04:02Z",
+   "lastTs": "2027-01-02T12:24:23Z",
+   "snapshots": 4,
    "trajectory": [
     {
-     "ts": "2027-01-02T10:33:15Z",
-     "price": 4.07
+     "ts": "2027-01-02T06:04:02Z",
+     "price": 1.8
     },
     {
-     "ts": "2027-01-02T10:37:01Z",
-     "price": 3.8
-    }
-   ],
-   "otherSide": null,
-   "cause": {
-    "category": "market_unknown",
-    "label": "Unconfirmed Market Move",
-    "confidence": "low",
-    "summary": "Line moved -6.6% with no verified public catalyst yet.",
-    "signals": [
-     "Monitoring pre-match lineups and news"
-    ],
-    "checkedAt": "2027-01-02T10:39:26Z"
-   }
-  },
-  "football|Mirandes vs Cultural Leonesa": {
-   "sport": "football",
-   "homeTeam": "Mirandes",
-   "awayTeam": "Cultural Leonesa",
-   "match": "Mirandes vs Cultural Leonesa",
-   "league": "Primera RFEF - Group 1",
-   "eventDate": "2027-01-02",
-   "eventTime": "13:00",
-   "kickoffUtc": "2027-01-02T12:00:00Z",
-   "predictionGrade": "C",
-   "qualifies": true,
-   "isTopPick": false,
-   "competitionType": "league",
-   "source": "snapshots",
-   "side": "away",
-   "openOdds": 3.42,
-   "morningOdds": null,
-   "afternoonOdds": null,
-   "currentOdds": 3.2,
-   "changePct": -6.4,
-   "morningToAfternoonPct": null,
-   "direction": "down",
-   "velocity": "steady_drop",
-   "firstTs": "2027-01-02T10:33:15Z",
-   "lastTs": "2027-01-02T10:37:01Z",
-   "snapshots": 2,
-   "trajectory": [
-    {
      "ts": "2027-01-02T10:33:15Z",
-     "price": 3.42
+     "price": 1.917
     },
     {
-     "ts": "2027-01-02T10:37:01Z",
-     "price": 3.2
+     "ts": "2027-01-02T10:47:37Z",
+     "price": 1.917
+    },
+    {
+     "ts": "2027-01-02T12:24:23Z",
+     "price": 1.917
     }
    ],
    "otherSide": {
     "side": "home",
-    "openOdds": 2.16,
-    "currentOdds": 2.05,
-    "changePct": -5.1,
-    "direction": "down"
+    "openOdds": 3.5,
+    "currentOdds": 3.7,
+    "changePct": 5.7,
+    "direction": "up"
+   },
+   "cause": {
+    "category": "market_unknown",
+    "label": "Unconfirmed Market Move",
+    "confidence": "low",
+    "summary": "Line moved +6.5% with no verified public catalyst yet.",
+    "signals": [
+     "Monitoring pre-match lineups and news"
+    ],
+    "checkedAt": "2027-01-02T12:30:03Z"
+   }
+  },
+  "hockey|Assat vs Vaasan Sport": {
+   "sport": "hockey",
+   "homeTeam": "Assat",
+   "awayTeam": "Vaasan Sport",
+   "match": "Assat vs Vaasan Sport",
+   "league": "Liiga",
+   "eventDate": "2027-01-02",
+   "eventTime": "16:00",
+   "kickoffUtc": "2027-01-02T15:00:00Z",
+   "predictionGrade": "C",
+   "qualifies": true,
+   "isTopPick": false,
+   "competitionType": "league",
+   "source": "snapshots",
+   "side": "away",
+   "openOdds": 2.34,
+   "morningOdds": null,
+   "afternoonOdds": 2.19,
+   "currentOdds": 2.19,
+   "changePct": -6.4,
+   "morningToAfternoonPct": null,
+   "direction": "down",
+   "velocity": "steady_drop",
+   "firstTs": "2027-01-02T10:24:58Z",
+   "lastTs": "2027-01-02T12:18:30Z",
+   "snapshots": 3,
+   "trajectory": [
+    {
+     "ts": "2027-01-02T10:24:58Z",
+     "price": 2.34
+    },
+    {
+     "ts": "2027-01-02T10:47:37Z",
+     "price": 2.34
+    },
+    {
+     "ts": "2027-01-02T12:18:30Z",
+     "price": 2.19
+    }
+   ],
+   "otherSide": {
+    "side": "home",
+    "openOdds": 1.606,
+    "currentOdds": 1.69,
+    "changePct": 5.2,
+    "direction": "up"
    },
    "cause": {
     "category": "market_unknown",
@@ -9926,7 +11786,7 @@
     "signals": [
      "Monitoring pre-match lineups and news"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "football|Havant & W vs Chichester": {
@@ -9953,8 +11813,8 @@
    "direction": "up",
    "velocity": "steady_rise",
    "firstTs": "2027-01-02T06:04:02Z",
-   "lastTs": "2027-01-02T10:33:15Z",
-   "snapshots": 2,
+   "lastTs": "2027-01-02T10:47:37Z",
+   "snapshots": 3,
    "trajectory": [
     {
      "ts": "2027-01-02T06:04:02Z",
@@ -9962,6 +11822,10 @@
     },
     {
      "ts": "2027-01-02T10:33:15Z",
+     "price": 2.39
+    },
+    {
+     "ts": "2027-01-02T10:47:37Z",
      "price": 2.39
     }
    ],
@@ -9974,7 +11838,159 @@
     "signals": [
      "Monitoring pre-match lineups and news"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
+   }
+  },
+  "volleyball|OrPo W vs Puijo W": {
+   "sport": "volleyball",
+   "homeTeam": "OrPo W",
+   "awayTeam": "Puijo W",
+   "match": "OrPo W vs Puijo W",
+   "league": "Mestaruusliiga Women",
+   "eventDate": "2027-01-02",
+   "eventTime": "16:00",
+   "kickoffUtc": "2027-01-02T15:00:00Z",
+   "predictionGrade": "C",
+   "qualifies": false,
+   "isTopPick": false,
+   "competitionType": "league",
+   "source": "snapshots",
+   "side": "home",
+   "openOdds": 8.0,
+   "morningOdds": null,
+   "afternoonOdds": 7.5,
+   "currentOdds": 7.5,
+   "changePct": -6.2,
+   "morningToAfternoonPct": null,
+   "direction": "down",
+   "velocity": "steady_drop",
+   "firstTs": "2027-01-02T10:18:58Z",
+   "lastTs": "2027-01-02T12:08:30Z",
+   "snapshots": 2,
+   "trajectory": [
+    {
+     "ts": "2027-01-02T10:18:58Z",
+     "price": 8.0
+    },
+    {
+     "ts": "2027-01-02T12:08:30Z",
+     "price": 7.5
+    }
+   ],
+   "otherSide": null,
+   "cause": {
+    "category": "market_unknown",
+    "label": "Unconfirmed Market Move",
+    "confidence": "low",
+    "summary": "Line moved -6.2% with no verified public catalyst yet.",
+    "signals": [
+     "Monitoring pre-match lineups and news"
+    ],
+    "checkedAt": "2027-01-02T12:30:03Z"
+   }
+  },
+  "football|Olympique Khouribga vs USM Oujda": {
+   "sport": "football",
+   "homeTeam": "Olympique Khouribga",
+   "awayTeam": "USM Oujda",
+   "match": "Olympique Khouribga vs USM Oujda",
+   "league": "Botola 2",
+   "eventDate": "2027-01-02",
+   "eventTime": "14:30",
+   "kickoffUtc": "2027-01-02T14:30:00Z",
+   "predictionGrade": "C",
+   "qualifies": true,
+   "isTopPick": false,
+   "competitionType": "league",
+   "source": "snapshots",
+   "side": "away",
+   "openOdds": 4.43,
+   "morningOdds": null,
+   "afternoonOdds": 4.7,
+   "currentOdds": 4.7,
+   "changePct": 6.1,
+   "morningToAfternoonPct": null,
+   "direction": "up",
+   "velocity": "steady_rise",
+   "firstTs": "2027-01-02T10:33:15Z",
+   "lastTs": "2027-01-02T12:24:23Z",
+   "snapshots": 3,
+   "trajectory": [
+    {
+     "ts": "2027-01-02T10:33:15Z",
+     "price": 4.43
+    },
+    {
+     "ts": "2027-01-02T10:47:37Z",
+     "price": 4.43
+    },
+    {
+     "ts": "2027-01-02T12:24:23Z",
+     "price": 4.7
+    }
+   ],
+   "otherSide": null,
+   "cause": {
+    "category": "market_unknown",
+    "label": "Unconfirmed Market Move",
+    "confidence": "low",
+    "summary": "Line moved +6.1% with no verified public catalyst yet.",
+    "signals": [
+     "Monitoring pre-match lineups and news"
+    ],
+    "checkedAt": "2027-01-02T12:30:03Z"
+   }
+  },
+  "basketball|Unicaja vs Bilbao": {
+   "sport": "basketball",
+   "homeTeam": "Unicaja",
+   "awayTeam": "Bilbao",
+   "match": "Unicaja vs Bilbao",
+   "league": "ACB",
+   "eventDate": "2027-01-02",
+   "eventTime": "19:30",
+   "kickoffUtc": "2027-01-02T18:30:00Z",
+   "predictionGrade": "C",
+   "qualifies": false,
+   "isTopPick": false,
+   "competitionType": "league",
+   "source": "snapshots",
+   "side": "away",
+   "openOdds": 3.45,
+   "morningOdds": null,
+   "afternoonOdds": 3.66,
+   "currentOdds": 3.66,
+   "changePct": 6.1,
+   "morningToAfternoonPct": null,
+   "direction": "up",
+   "velocity": "steady_rise",
+   "firstTs": "2027-01-02T10:35:11Z",
+   "lastTs": "2027-01-02T12:20:45Z",
+   "snapshots": 3,
+   "trajectory": [
+    {
+     "ts": "2027-01-02T10:35:11Z",
+     "price": 3.45
+    },
+    {
+     "ts": "2027-01-02T10:37:01Z",
+     "price": 3.1
+    },
+    {
+     "ts": "2027-01-02T12:20:45Z",
+     "price": 3.66
+    }
+   ],
+   "otherSide": null,
+   "cause": {
+    "category": "market_unknown",
+    "label": "Unconfirmed Market Move",
+    "confidence": "low",
+    "summary": "Line moved +6.1% with no verified public catalyst yet.",
+    "signals": [
+     "Monitoring pre-match lineups and news"
+    ],
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
   "football|Annan vs Spartans": {
@@ -10001,8 +12017,8 @@
    "direction": "up",
    "velocity": "steady_rise",
    "firstTs": "2027-01-02T06:04:02Z",
-   "lastTs": "2027-01-02T10:33:15Z",
-   "snapshots": 2,
+   "lastTs": "2027-01-02T10:47:37Z",
+   "snapshots": 3,
    "trajectory": [
     {
      "ts": "2027-01-02T06:04:02Z",
@@ -10010,6 +12026,10 @@
     },
     {
      "ts": "2027-01-02T10:33:15Z",
+     "price": 3.34
+    },
+    {
+     "ts": "2027-01-02T10:47:37Z",
      "price": 3.34
     }
    ],
@@ -10022,43 +12042,347 @@
     "signals": [
      "Monitoring pre-match lineups and news"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   },
-  "football|Forli vs Sambenedettese": {
+  "football|Granada CF vs Almeria": {
    "sport": "football",
-   "homeTeam": "Forli",
-   "awayTeam": "Sambenedettese",
-   "match": "Forli vs Sambenedettese",
-   "league": "Serie C - Group B",
+   "homeTeam": "Granada CF",
+   "awayTeam": "Almeria",
+   "match": "Granada CF vs Almeria",
+   "league": "LaLiga2",
    "eventDate": "2027-01-02",
-   "eventTime": "14:30",
-   "kickoffUtc": "2027-01-02T13:30:00Z",
+   "eventTime": "21:00",
+   "kickoffUtc": "2027-01-02T20:00:00Z",
+   "predictionGrade": "C",
+   "qualifies": false,
+   "isTopPick": false,
+   "competitionType": "league",
+   "source": "snapshots",
+   "side": "draw",
+   "openOdds": 3.11,
+   "morningOdds": null,
+   "afternoonOdds": 3.29,
+   "currentOdds": 3.29,
+   "changePct": 5.8,
+   "morningToAfternoonPct": null,
+   "direction": "up",
+   "velocity": "steady_rise",
+   "firstTs": "2027-01-02T10:33:15Z",
+   "lastTs": "2027-01-02T12:24:23Z",
+   "snapshots": 2,
+   "trajectory": [
+    {
+     "ts": "2027-01-02T10:33:15Z",
+     "price": 3.11
+    },
+    {
+     "ts": "2027-01-02T12:24:23Z",
+     "price": 3.29
+    }
+   ],
+   "otherSide": null,
+   "cause": {
+    "category": "market_unknown",
+    "label": "Unconfirmed Market Move",
+    "confidence": "low",
+    "summary": "Line moved +5.8% with no verified public catalyst yet.",
+    "signals": [
+     "Monitoring pre-match lineups and news"
+    ],
+    "checkedAt": "2027-01-02T12:30:03Z"
+   }
+  },
+  "football|Levante vs Valencia": {
+   "sport": "football",
+   "homeTeam": "Levante",
+   "awayTeam": "Valencia",
+   "match": "Levante vs Valencia",
+   "league": "LaLiga",
+   "eventDate": "2027-01-02",
+   "eventTime": "16:15",
+   "kickoffUtc": "2027-01-02T15:15:00Z",
+   "predictionGrade": "D",
+   "qualifies": false,
+   "isTopPick": false,
+   "competitionType": "league",
+   "source": "snapshots",
+   "side": "home",
+   "openOdds": 2.65,
+   "morningOdds": 2.65,
+   "afternoonOdds": 2.8,
+   "currentOdds": 2.8,
+   "changePct": 5.7,
+   "morningToAfternoonPct": 5.7,
+   "direction": "up",
+   "velocity": "steady_rise",
+   "firstTs": "2027-01-02T06:04:02Z",
+   "lastTs": "2027-01-02T12:24:23Z",
+   "snapshots": 4,
+   "trajectory": [
+    {
+     "ts": "2027-01-02T06:04:02Z",
+     "price": 2.65
+    },
+    {
+     "ts": "2027-01-02T10:33:15Z",
+     "price": 2.86
+    },
+    {
+     "ts": "2027-01-02T10:47:37Z",
+     "price": 2.86
+    },
+    {
+     "ts": "2027-01-02T12:24:23Z",
+     "price": 2.8
+    }
+   ],
+   "otherSide": null,
+   "cause": {
+    "category": "lineup_injury",
+    "label": "Lineup / Injury News",
+    "confidence": "high",
+    "summary": "Levante missing Nacho Perez (SUS), Manu Sanchez (OUT) — price drifted against Levante.",
+    "signals": [
+     "2 notable absences for Levante"
+    ],
+    "checkedAt": "2027-01-02T12:30:03Z"
+   }
+  },
+  "football|Arsenal vs Ipswich": {
+   "sport": "football",
+   "homeTeam": "Arsenal",
+   "awayTeam": "Ipswich",
+   "match": "Arsenal vs Ipswich",
+   "league": "Premier League",
+   "eventDate": "2027-01-02",
+   "eventTime": "16:00",
+   "kickoffUtc": "2027-01-02T15:00:00Z",
+   "predictionGrade": "C",
+   "qualifies": false,
+   "isTopPick": false,
+   "competitionType": "league",
+   "source": "snapshots",
+   "side": "away",
+   "openOdds": 19.93,
+   "morningOdds": null,
+   "afternoonOdds": 21.01,
+   "currentOdds": 21.01,
+   "changePct": 5.4,
+   "morningToAfternoonPct": null,
+   "direction": "up",
+   "velocity": "steady_rise",
+   "firstTs": "2027-01-02T10:33:15Z",
+   "lastTs": "2027-01-02T12:24:23Z",
+   "snapshots": 2,
+   "trajectory": [
+    {
+     "ts": "2027-01-02T10:33:15Z",
+     "price": 19.93
+    },
+    {
+     "ts": "2027-01-02T12:24:23Z",
+     "price": 21.01
+    }
+   ],
+   "otherSide": null,
+   "cause": {
+    "category": "lineup_injury",
+    "label": "Lineup / Injury News",
+    "confidence": "high",
+    "summary": "Ipswich missing Darnell Furlong (Knee), Exequiel Palacios (Thigh), Sasa Lukic (Thigh) — price drifted against Ipswich.",
+    "signals": [
+     "3 notable absences for Ipswich"
+    ],
+    "checkedAt": "2027-01-02T12:30:03Z"
+   }
+  },
+  "rugby|Saracens vs Bath": {
+   "sport": "rugby",
+   "homeTeam": "Saracens",
+   "awayTeam": "Bath",
+   "match": "Saracens vs Bath",
+   "league": "Premiership Rugby",
+   "eventDate": "2027-01-02",
+   "eventTime": "16:05",
+   "kickoffUtc": "2027-01-02T15:05:00Z",
+   "predictionGrade": "C",
+   "qualifies": true,
+   "isTopPick": false,
+   "competitionType": "league",
+   "source": "snapshots",
+   "side": "away",
+   "openOdds": 2.95,
+   "morningOdds": null,
+   "afternoonOdds": 3.11,
+   "currentOdds": 3.11,
+   "changePct": 5.4,
+   "morningToAfternoonPct": null,
+   "direction": "up",
+   "velocity": "steady_rise",
+   "firstTs": "2027-01-02T10:17:25Z",
+   "lastTs": "2027-01-02T12:09:56Z",
+   "snapshots": 3,
+   "trajectory": [
+    {
+     "ts": "2027-01-02T10:17:25Z",
+     "price": 2.95
+    },
+    {
+     "ts": "2027-01-02T10:47:37Z",
+     "price": 2.95
+    },
+    {
+     "ts": "2027-01-02T12:09:56Z",
+     "price": 3.11
+    }
+   ],
+   "otherSide": null,
+   "cause": {
+    "category": "market_unknown",
+    "label": "Unconfirmed Market Move",
+    "confidence": "low",
+    "summary": "Line moved +5.4% with no verified public catalyst yet.",
+    "signals": [
+     "Monitoring pre-match lineups and news"
+    ],
+    "checkedAt": "2027-01-02T12:30:03Z"
+   }
+  },
+  "rugby|Cardiff Rugby vs Ospreys": {
+   "sport": "rugby",
+   "homeTeam": "Cardiff Rugby",
+   "awayTeam": "Ospreys",
+   "match": "Cardiff Rugby vs Ospreys",
+   "league": "United Rugby Championship",
+   "eventDate": "2027-01-02",
+   "eventTime": "18:30",
+   "kickoffUtc": "2027-01-02T17:30:00Z",
+   "predictionGrade": "D",
+   "qualifies": false,
+   "isTopPick": false,
+   "competitionType": "national_official",
+   "source": "snapshots",
+   "side": "away",
+   "openOdds": 3.5,
+   "morningOdds": null,
+   "afternoonOdds": 3.68,
+   "currentOdds": 3.68,
+   "changePct": 5.1,
+   "morningToAfternoonPct": null,
+   "direction": "up",
+   "velocity": "steady_rise",
+   "firstTs": "2027-01-02T10:17:25Z",
+   "lastTs": "2027-01-02T12:09:56Z",
+   "snapshots": 2,
+   "trajectory": [
+    {
+     "ts": "2027-01-02T10:17:25Z",
+     "price": 3.5
+    },
+    {
+     "ts": "2027-01-02T12:09:56Z",
+     "price": 3.68
+    }
+   ],
+   "otherSide": null,
+   "cause": {
+    "category": "market_unknown",
+    "label": "Unconfirmed Market Move",
+    "confidence": "low",
+    "summary": "Line moved +5.1% with no verified public catalyst yet.",
+    "signals": [
+     "Monitoring pre-match lineups and news"
+    ],
+    "checkedAt": "2027-01-02T12:30:03Z"
+   }
+  },
+  "football|Onze Createurs vs Real Bamako": {
+   "sport": "football",
+   "homeTeam": "Onze Createurs",
+   "awayTeam": "Real Bamako",
+   "match": "Onze Createurs vs Real Bamako",
+   "league": "Premiere Division",
+   "eventDate": "2027-01-02",
+   "eventTime": "17:00",
+   "kickoffUtc": "2027-01-02T16:00:00Z",
    "predictionGrade": "C",
    "qualifies": true,
    "isTopPick": false,
    "competitionType": "league",
    "source": "snapshots",
    "side": "draw",
-   "openOdds": 3.51,
+   "openOdds": 2.95,
    "morningOdds": null,
-   "afternoonOdds": null,
-   "currentOdds": 3.3,
-   "changePct": -6.0,
+   "afternoonOdds": 2.8,
+   "currentOdds": 2.8,
+   "changePct": -5.1,
    "morningToAfternoonPct": null,
    "direction": "down",
    "velocity": "steady_drop",
    "firstTs": "2027-01-02T10:33:15Z",
-   "lastTs": "2027-01-02T10:37:01Z",
+   "lastTs": "2027-01-02T12:24:23Z",
+   "snapshots": 3,
+   "trajectory": [
+    {
+     "ts": "2027-01-02T10:33:15Z",
+     "price": 2.95
+    },
+    {
+     "ts": "2027-01-02T10:47:37Z",
+     "price": 2.95
+    },
+    {
+     "ts": "2027-01-02T12:24:23Z",
+     "price": 2.8
+    }
+   ],
+   "otherSide": null,
+   "cause": {
+    "category": "market_unknown",
+    "label": "Unconfirmed Market Move",
+    "confidence": "low",
+    "summary": "Line moved -5.1% with no verified public catalyst yet.",
+    "signals": [
+     "Monitoring pre-match lineups and news"
+    ],
+    "checkedAt": "2027-01-02T12:30:03Z"
+   }
+  },
+  "football|Spezia vs Grosseto": {
+   "sport": "football",
+   "homeTeam": "Spezia",
+   "awayTeam": "Grosseto",
+   "match": "Spezia vs Grosseto",
+   "league": "Serie C - Group B",
+   "eventDate": "2027-01-02",
+   "eventTime": "14:30",
+   "kickoffUtc": "2027-01-02T13:30:00Z",
+   "predictionGrade": "C",
+   "qualifies": false,
+   "isTopPick": false,
+   "competitionType": "league",
+   "source": "snapshots",
+   "side": "away",
+   "openOdds": 11.04,
+   "morningOdds": null,
+   "afternoonOdds": 11.6,
+   "currentOdds": 11.6,
+   "changePct": 5.1,
+   "morningToAfternoonPct": null,
+   "direction": "up",
+   "velocity": "steady_rise",
+   "firstTs": "2027-01-02T10:33:15Z",
+   "lastTs": "2027-01-02T12:24:23Z",
    "snapshots": 2,
    "trajectory": [
     {
      "ts": "2027-01-02T10:33:15Z",
-     "price": 3.51
+     "price": 11.04
     },
     {
-     "ts": "2027-01-02T10:37:01Z",
-     "price": 3.3
+     "ts": "2027-01-02T12:24:23Z",
+     "price": 11.6
     }
    ],
    "otherSide": null,
@@ -10066,107 +12390,11 @@
     "category": "market_unknown",
     "label": "Unconfirmed Market Move",
     "confidence": "low",
-    "summary": "Line moved -6.0% with no verified public catalyst yet.",
+    "summary": "Line moved +5.1% with no verified public catalyst yet.",
     "signals": [
      "Monitoring pre-match lineups and news"
     ],
-    "checkedAt": "2027-01-02T10:39:26Z"
-   }
-  },
-  "basketball|Penn State vs Oregon": {
-   "sport": "basketball",
-   "homeTeam": "Penn State",
-   "awayTeam": "Oregon",
-   "match": "Penn State vs Oregon",
-   "league": "NCAA",
-   "eventDate": "2027-01-02",
-   "eventTime": "20:00",
-   "kickoffUtc": "2027-01-02T19:00:00Z",
-   "predictionGrade": "C",
-   "qualifies": true,
-   "isTopPick": false,
-   "competitionType": "league",
-   "source": "snapshots",
-   "side": "away",
-   "openOdds": 1.83,
-   "morningOdds": 1.83,
-   "afternoonOdds": null,
-   "currentOdds": 1.73,
-   "changePct": -5.5,
-   "morningToAfternoonPct": null,
-   "direction": "down",
-   "velocity": "steady_drop",
-   "firstTs": "2027-01-02T06:04:02Z",
-   "lastTs": "2027-01-02T10:35:11Z",
-   "snapshots": 2,
-   "trajectory": [
-    {
-     "ts": "2027-01-02T06:04:02Z",
-     "price": 1.83
-    },
-    {
-     "ts": "2027-01-02T10:35:11Z",
-     "price": 1.73
-    }
-   ],
-   "otherSide": null,
-   "cause": {
-    "category": "market_unknown",
-    "label": "Unconfirmed Market Move",
-    "confidence": "low",
-    "summary": "Line moved -5.5% with no verified public catalyst yet.",
-    "signals": [
-     "Monitoring pre-match lineups and news"
-    ],
-    "checkedAt": "2027-01-02T10:39:26Z"
-   }
-  },
-  "tennis|Stoiana M. vs Siskova A.": {
-   "sport": "tennis",
-   "homeTeam": "Stoiana M.",
-   "awayTeam": "Siskova A.",
-   "match": "Stoiana M. vs Siskova A.",
-   "league": "Auckland (New Zealand) - Qualification, hard",
-   "eventDate": "2027-01-02",
-   "eventTime": "23:00",
-   "kickoffUtc": "2027-01-02T22:00:00Z",
-   "predictionGrade": "C",
-   "qualifies": true,
-   "isTopPick": false,
-   "competitionType": "league",
-   "source": "snapshots",
-   "side": "away",
-   "openOdds": 2.8,
-   "morningOdds": null,
-   "afternoonOdds": null,
-   "currentOdds": 2.65,
-   "changePct": -5.4,
-   "morningToAfternoonPct": null,
-   "direction": "down",
-   "velocity": "steady_drop",
-   "firstTs": "2027-01-02T10:17:16Z",
-   "lastTs": "2027-01-02T10:37:01Z",
-   "snapshots": 2,
-   "trajectory": [
-    {
-     "ts": "2027-01-02T10:17:16Z",
-     "price": 2.8
-    },
-    {
-     "ts": "2027-01-02T10:37:01Z",
-     "price": 2.65
-    }
-   ],
-   "otherSide": null,
-   "cause": {
-    "category": "market_unknown",
-    "label": "Unconfirmed Market Move",
-    "confidence": "low",
-    "summary": "Line moved -5.4% with no verified public catalyst yet.",
-    "signals": [
-     "Monitoring pre-match lineups and news"
-    ],
-    "checkedAt": "2027-01-02T10:39:26Z"
+    "checkedAt": "2027-01-02T12:30:03Z"
    }
   }
  }
