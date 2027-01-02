@@ -21,11 +21,9 @@ interface Widget {
 }
 
 const WIDGETS: Widget[] = [
-  // Before kick-off this renders the fixture card (teams + kick-off time); it fills
-  // with the momentum graph once the match starts.
-  { key: 'attackMomentum', label: 'Match overview', height: 286, phase: 'pre', sports: ['football'] },
-  // Lineups render blank until SofaScore has lineups, so they are live/finished only.
-  { key: 'lineups', label: 'Lineups & player ratings', height: 760, phase: 'live', sports: ['football'] },
+  // Attack momentum widget (lineups embed removed because widgets.sofascore.com/embed/lineups
+  // returns HTTP 404 on many fixtures; native LiveMatchPanel renders real lineups & stats).
+  { key: 'attackMomentum', label: 'Attack momentum', height: 286, phase: 'pre', sports: ['football'] },
 ]
 
 interface Props {
@@ -51,19 +49,20 @@ function hasStarted(status?: LiveScore['status'], date?: string, time?: string):
 
 function WidgetFrame({ w, eventId, homeTeam, awayTeam }: { w: Widget; eventId: number; homeTeam: string; awayTeam: string }) {
   return (
-    <section className="rounded-xl border bg-[#1b1d22] p-2 space-y-2" aria-label={w.label}>
-      <div className="flex items-center gap-2 px-2 pt-1 text-sm font-medium">
+    <section className="relative overflow-hidden rounded-xl border bg-[#1b1d22] p-2 space-y-2" aria-label={w.label}>
+      <div className="flex items-center gap-2 px-2 pt-1 text-sm font-medium text-white">
         <Radio className="h-4 w-4 text-emerald-500" /> {w.label}
       </div>
-      <iframe
-        src={`${WIDGET_HOST}/${w.key}?id=${eventId}&widgetTheme=dark`}
-        title={`${w.label}: ${homeTeam} vs ${awayTeam}`}
-        loading="lazy"
-        className="block w-full rounded-lg border-0"
-        style={{ height: w.height }}
-        referrerPolicy="no-referrer-when-downgrade"
-        sandbox="allow-scripts allow-same-origin allow-popups"
-      />
+      <div className="relative w-full overflow-hidden rounded-lg" style={{ height: w.height }}>
+        <iframe
+          src={`${WIDGET_HOST}/${w.key}?id=${eventId}&widgetTheme=dark`}
+          title={`${w.label}: ${homeTeam} vs ${awayTeam}`}
+          loading="lazy"
+          className="block h-full w-full border-0"
+          referrerPolicy="no-referrer-when-downgrade"
+          sandbox="allow-scripts allow-same-origin allow-popups"
+        />
+      </div>
     </section>
   )
 }

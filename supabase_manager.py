@@ -689,6 +689,10 @@ class SupabaseManager:
             if not bets:
                 return {
                     'total_bets': 0,
+                    'pending': 0,
+                    'won': 0,
+                    'lost': 0,
+                    'void_count': 0,
                     'pending_bets': 0,
                     'won_bets': 0,
                     'lost_bets': 0,
@@ -702,6 +706,7 @@ class SupabaseManager:
             pending = sum(1 for b in bets if b['status'] == 'pending')
             won = sum(1 for b in bets if b['status'] == 'won')
             lost = sum(1 for b in bets if b['status'] == 'lost')
+            void_count = sum(1 for b in bets if b['status'] == 'void')
             
             settled_bets = [b for b in bets if b['status'] in ('won', 'lost')]
             total_staked = sum(float(b['stake'] or 0) for b in settled_bets)
@@ -712,6 +717,10 @@ class SupabaseManager:
             
             return {
                 'total_bets': total,
+                'pending': pending,
+                'won': won,
+                'lost': lost,
+                'void_count': void_count,
                 'pending_bets': pending,
                 'won_bets': won,
                 'lost_bets': lost,

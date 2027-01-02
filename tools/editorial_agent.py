@@ -596,22 +596,55 @@ def collect_story_candidates(
     # Fetch free public sports RSS news once per run (0 AI tokens)
     rss_by_sport = _fetch_free_rss_news([d['sport'] for d in dossiers.values()]) if (fetch_rss and dossiers) else {}
 
-    # 4. Attach lineups/injuries + confirmed availability + dropping odds + free RSS news
+    # 4. Attach REAL absences (never label healthy 'plays' starters as injury alerts!) + dropping odds + free RSS
+    _ABSENCE_STATUSES = ('out', 'inj', 'doubt', 'quest', 'susp', 'miss', 'bench', 'backup', 'day-to-day', 'il', 'ir')
+
+    def _split_lineup_rows(rows: List[Dict[str, Any]]) -> Tuple[List[Dict[str, str]], List[str]]:
+        absences: List[Dict[str, str]] = []
+        starters: List[str] = []
+        seen_abs, seen_st = set(), set()
+        for x in rows:
+            if not isinstance(x, dict):
+                continue
+            player = str(x.get('player') or x.get('name') or '').strip()
+            st_raw = str(x.get('status') or x.get('reason') or '').strip()
+            st_low = st_raw.lower()
+            if not player:
+                continue
+            if st_low == 'plays' or st_low.startswith('expected') or st_low == 'starter':
+                if player.lower() not in seen_st:
+                    seen_st.add(player.lower())
+                    starters.append(player)
+            elif any(tok in st_low for tok in _ABSENCE_STATUSES):
+                if player.lower() not in seen_abs:
+                    seen_abs.add(player.lower())
+                    absences.append({'player': player, 'status': st_raw or 'out'})
+        return absences[:5], starters[:6]
+
     out: List[Dict[str, Any]] = []
     for (sp, fh, fa), d in dossiers.items():
-        h_inj = lineups_map.get((sp, fh), [])
-        a_inj = lineups_map.get((sp, fa), [])
+        h_rows = lineups_map.get((sp, fh), [])
+        a_rows = lineups_map.get((sp, fa), [])
+        h_abs, h_exp = _split_lineup_rows(h_rows)
+        a_abs, a_exp = _split_lineup_rows(a_rows)
         av_rec = avail_map.get((sp, fh, fa))
-        if h_inj or a_inj or av_rec:
+        if isinstance(av_rec, dict):
+            for side_k, target in (('home', h_abs), ('away', a_abs)):
+                existing_names = {p['player'].lower() for p in target}
+                for p in (av_rec.get(side_k) or []):
+                    if isinstance(p, dict) and p.get('name'):
+                        nm = str(p['name']).strip()
+                        if nm.lower() not in existing_names:
+                            target.append({'player': nm, 'status': str(p.get('reason') or p.get('status') or 'out')})
+                            existing_names.add(nm.lower())
+        if h_abs or a_abs or h_exp or a_exp or av_rec:
             d['availability'] = {
-                'home': [
-                    {'player': x.get('player') or x.get('name'), 'status': x.get('status') or x.get('reason')}
-                    for x in h_inj[:5] if isinstance(x, dict)
-                ],
-                'away': [
-                    {'player': x.get('player') or x.get('name'), 'status': x.get('status') or x.get('reason')}
-                    for x in a_inj[:5] if isinstance(x, dict)
-                ],
+                'home': h_abs[:5],
+                'away': a_abs[:5],
+                'homeAbsences': h_abs[:5],
+                'awayAbsences': a_abs[:5],
+                'expectedHome': h_exp[:6],
+                'expectedAway': a_exp[:6],
                 **({'agentNote': str(av_rec.get('note') or av_rec.get('summary'))[:200]} if isinstance(av_rec, dict) and (av_rec.get('note') or av_rec.get('summary')) else {}),
             }
         drop = dropping_map.get((sp, fh, fa))
@@ -704,21 +737,23 @@ def select_stories_with_manager(candidates: List[Dict[str, Any]], limit: int = 6
 # ---------------------------------------------------------------------------
 
 EDITOR_SYSTEM_PROMPT = (
-    "You are the lead sports betting journalist and data editor at PicklyPro, writing crisp, "
-    "authoritative pre-match analysis in the style of The Athletic and Action Network.\n"
+    "You are the lead sports journalist and data editor at PicklyPro. You write crystal-clear, "
+    "engaging, human pre-match briefings that a fan actually enjoys reading in 30 seconds (like "
+    "SofaScore Insights / The Athletic), in BOTH English and natural Polish.\n"
     "STRICT STYLE RULES:\n"
-    "1. NEVER use em-dashes or en-dashes anywhere in your text. Use commas, periods, colons, "
-    "or parentheses instead. Use plain ASCII hyphen '-' for scores like 2-1.\n"
-    "2. Never write generic AI filler ('in today's exciting clash', 'it is worth noting', "
-    "'in conclusion', 'delve into', 'all eyes will be on'). Open immediately with the concrete angle.\n"
-    "3. Ground every number (recent scores, H2H totals, line coverage %, bookmaker line, odds, "
-    "expected total, injuries) strictly in the provided JSON dossier or verified search results. "
-    "Never invent injuries, lineups, or historical scores.\n"
-    "4. Do NOT mention competitor websites or external tipster sites.\n"
-    "5. If the pick grade is 'A' (PicklyPro Pass exclusive), discuss the matchup, form, H2H trends, "
-    "lineup news, and bookmaker line transparently, but keep the final betting recommendation "
-    "teaser-oriented so readers unlock the exact Grade A call inside the PicklyPro Model Box.\n"
-    "6. Return ONLY valid JSON matching the exact schema requested."
+    "1. NEVER use em-dashes or en-dashes anywhere. Use commas, periods, colons, or parentheses. "
+    "Use plain ASCII hyphen '-' for scores like 2-1.\n"
+    "2. ZERO robotic jargon! NEVER say 'the target side has landed', 'hit the mark', 'calibrated "
+    "Decision Manager rates this setup at X% approval with medium trap risk', 'in today's exciting clash', "
+    "or 'delve into'. Always name the actual market plainly (e.g. 'Under 3.25 goals' / 'Poniżej 3.25 gola', "
+    "'Both Teams to Score' / 'Obie drużyny strzelą', 'Arsenal to win' / 'Wygrana Arsenalu').\n"
+    "3. NEVER repeat the same paragraph in verdictSummary and sections. Each section must add new info.\n"
+    "4. Ground every number strictly in the provided JSON dossier. ONLY mention players listed as real "
+    "absences/injuries as missing; NEVER call healthy starters ('plays') injuries or alerts.\n"
+    "5. Do NOT mention competitor websites or external tipster sites.\n"
+    "6. If grade == 'A' (PicklyPro Pass exclusive), analyze form, H2H, tempo, injuries, and the market "
+    "line transparently, while directing readers to unlock the exact Grade A pick in the model box.\n"
+    "7. Return ONLY valid JSON matching the exact bilingual (English + Polish 'pl') schema requested."
 )
 
 
@@ -737,27 +772,76 @@ def _extract_json_dict(raw: Optional[str]) -> Optional[Dict[str, Any]]:
         return None
 
 
+def _human_market_phrases(d: Dict[str, Any]) -> Tuple[str, str, str, str]:
+    """Return plain-language (en_pick, pl_pick, en_market, pl_market) with zero jargon."""
+    sport = str(d.get('sport') or 'football').lower()
+    market = str(d.get('market') or 'over_under').lower()
+    pick_raw = str(d.get('pickLabel') or '').strip()
+    pick_up = pick_raw.upper()
+    line = d.get('line')
+    home = str(d.get('home') or '')
+    away = str(d.get('away') or '')
+
+    unit_en = 'goals' if sport in ('football', 'hockey', 'handball') else ('sets' if sport in ('tennis', 'volleyball') else 'points')
+    unit_pl = 'gola' if sport in ('football', 'hockey', 'handball') else ('seta' if sport in ('tennis', 'volleyball') else 'punktów')
+
+    if market == 'btts' or 'BTTS' in pick_up:
+        is_no = 'NO' in pick_up or 'NIE' in pick_up
+        return (
+            'Both teams NOT to score' if is_no else 'Both teams to score (BTTS Yes)',
+            'Brak bramek obu drużyn (BTTS Nie)' if is_no else 'Obie drużyny strzelą (BTTS Tak)',
+            'Both Teams to Score market',
+            'rynek BTTS (obie strzelą)',
+        )
+    if 'OVER' in pick_up or (market in ('over_under', 'sets_ou') and str(d.get('side') or '').upper() == 'OVER'):
+        lv = line if line is not None else pick_up.replace('OVER', '').replace('SETS', '').strip()
+        return (
+            f"Over {lv} {unit_en}",
+            f"Powyżej {lv} {unit_pl}",
+            f"Over/Under {lv} {unit_en} line",
+            f"linia {lv} {unit_pl}",
+        )
+    if 'UNDER' in pick_up or (market in ('over_under', 'sets_ou') and str(d.get('side') or '').upper() == 'UNDER'):
+        lv = line if line is not None else pick_up.replace('UNDER', '').replace('SETS', '').strip()
+        return (
+            f"Under {lv} {unit_en}",
+            f"Poniżej {lv} {unit_pl}",
+            f"Over/Under {lv} {unit_en} line",
+            f"linia {lv} {unit_pl}",
+        )
+    if line is not None:
+        return (
+            f"{pick_raw or f'Total {line}'}",
+            f"{pick_raw or f'Suma {line}'}",
+            f"Total {line} {unit_en} line",
+            f"linia {line} {unit_pl}",
+        )
+    if pick_raw in ('1', home) or str(d.get('side') or '') == '1':
+        return (f"{home} to win", f"Wygrana {home}", 'match winner market', 'rynek zwycięzcy meczu')
+    if pick_raw in ('2', away) or str(d.get('side') or '') == '2':
+        return (f"{away} to win", f"Wygrana {away}", 'match winner market', 'rynek zwycięzcy meczu')
+    return (
+        pick_raw or f"{home} vs {away}",
+        pick_raw or f"{home} vs {away}",
+        'match result market',
+        'rynek wyniku meczu',
+    )
+
+
 def _build_data_driven_article(d: Dict[str, Any]) -> Dict[str, Any]:
-    """Crisp, factual, zero-em-dash analytical preview built strictly from verified dossier metrics."""
+    """Readable, human, bilingual (EN + PL) pre-match analysis built strictly from verified dossier metrics."""
     home, away = d['home'], d['away']
-    sport_lbl = d['sport'].replace('_', ' ').title()
-    league = d['league']
+    league = str(d.get('league') or d.get('sport', '').title())
     cov = d.get('coverage') or {}
     line = d.get('line')
-    is_grade_a = d.get('grade') == 'A'
+    odds = d.get('odds')
+    odds_txt = f"{float(odds):.2f}" if odds not in (None, '') else ''
+    is_grade_a = str(d.get('grade') or '').upper() == 'A'
+    edge = d.get('edgePct')
+    edge_txt = f"+{float(edge):.1f}%" if edge not in (None, '') and float(edge) > 0 else ''
+    exp_tot = d.get('expectedTotal')
 
-    if d['market'] == 'btts':
-        market_phrase = 'Both Teams to Score market'
-        line_stat = f"odds of {d.get('odds')}"
-    elif d['market'] == 'sets_ou' and line is not None:
-        market_phrase = f"Sets Over/Under {line} line"
-        line_stat = f"{line} sets at {d.get('odds')}"
-    elif line is not None:
-        market_phrase = f"Total {line} line"
-        line_stat = f"{line} at odds of {d.get('odds')}"
-    else:
-        market_phrase = 'match winner market'
-        line_stat = f"odds of {d.get('odds')}"
+    en_pick, pl_pick, en_mkt, pl_mkt = _human_market_phrases(d)
 
     comb_pct = cov.get('combinedPct')
     comb_hits = cov.get('combinedHits')
@@ -768,114 +852,233 @@ def _build_data_driven_article(d: Dict[str, Any]) -> Dict[str, Any]:
     h2h_n = cov.get('h2hN') or 0
 
     try:
-        short_date = datetime.strptime(str(d.get('date') or '')[:10], '%Y-%m-%d').strftime('%b %d').replace(' 0', ' ')
+        short_date_en = datetime.strptime(str(d.get('date') or '')[:10], '%Y-%m-%d').strftime('%b %d').replace(' 0', ' ')
+        short_date_pl = datetime.strptime(str(d.get('date') or '')[:10], '%Y-%m-%d').strftime('%d.%m')
     except Exception:
-        short_date = ''
-    date_tag = f" ({short_date})" if short_date else ""
-    headline = (
-        f"{home} vs {away} Prediction, Odds & Form Trends{date_tag}"
-        if not comb_pct
-        else f"{home} vs {away} Prediction & Odds: {comb_pct:.0f}% Line Trend{date_tag}"
-    )
-    deck = (
-        f"{home} host {away} in {league} ({d['date']}), with the {d.get('bookmaker', 'sharp').title()} "
-        f"{market_phrase} drawing sharp analytical interest. PicklyPro breaks down recent scoring form, "
-        f"head-to-head coverage, and team availability before kick-off."
-    )
+        short_date_en, short_date_pl = '', ''
 
-    takeaways: List[str] = []
-    if comb_n and comb_pct is not None:
-        takeaways.append(
-            f"Combined sample hit rate: {comb_hits}/{comb_n} ({comb_pct:.0f}%) across recent team matches and H2H."
+    if is_grade_a:
+        headline_en = f"{home} vs {away} Preview & Odds ({short_date_en})" if short_date_en else f"{home} vs {away} Preview & Odds"
+        headline_pl = f"{home} - {away}: zapowiedź, statystyki i kursy ({short_date_pl})" if short_date_pl else f"{home} - {away}: zapowiedź i statystyki"
+        angle_en = f"{comb_pct:.0f}% trend · Grade A Pick" if comb_pct else "Grade A High-Conviction Setup"
+        angle_pl = f"Trend {comb_pct:.0f}% · Typ Grade A" if comb_pct else "Typ Grade A wysokiej pewności"
+    else:
+        headline_en = (
+            f"{home} vs {away}: Why {en_pick} Stands Out ({short_date_en})"
+            if short_date_en else f"{home} vs {away}: Why {en_pick} Stands Out"
         )
-    if d.get('expectedTotal') is not None and line is not None:
-        takeaways.append(
-            f"PicklyPro model projects {d['expectedTotal']} total versus the {d.get('bookmaker', 'bookmaker')} line of {line}."
+        headline_pl = (
+            f"{home} - {away}: analiza i typ {pl_pick} ({short_date_pl})"
+            if short_date_pl else f"{home} - {away}: analiza i typ {pl_pick}"
         )
-    if h2h_n >= 2 and h2h_pct is not None:
-        takeaways.append(f"Head-to-head meetings covered the target threshold in {cov.get('h2hHits', 0)}/{h2h_n} ({h2h_pct:.0f}%) clashes.")
-    if d.get('droppingOdds'):
-        dr = d['droppingOdds']
-        takeaways.append(f"Market watch: sharp odds movement detected ({dr.get('dropPct')}% shift toward {dr.get('side') or 'key side'}).")
-    if d.get('availability'):
-        av = d['availability']
-        takeaways.append(
-            f"Availability tracker flagged {len(av.get('home') or [])} home and {len(av.get('away') or [])} away status notes."
-        )
-    if not takeaways:
-        takeaways.append(f"{line_stat} with {d.get('edgePct', 0)}% modeled edge in {sport_lbl}.")
+        angle_en = f"{comb_pct:.0f}% sample hit rate" if comb_pct else f"{en_pick}"
+        angle_pl = f"Skuteczność trendu {comb_pct:.0f}%" if comb_pct else f"{pl_pick}"
 
-    # Build concise, grounded body sections
-    p1 = (
-        f"{league} action brings {home} against {away} on {d['date']}"
-        + (f" at {d['time']} UTC" if d.get('time') else '')
-        + f". Bookmakers currently center the {market_phrase} around {line_stat}. "
-        + (
-            f"Over the combined recent sample tracked by PicklyPro, the target side has landed in "
-            f"{comb_hits} of {comb_n} matches ({comb_pct:.0f}%), creating a measurable gap against implied market pricing."
+    if is_grade_a:
+        qv_en = (
+            f"Strong statistical mismatch on the {en_mkt} ({comb_hits}/{comb_n} games, {comb_pct:.0f}%). "
+            f"Unlock the exact Grade A call and fair odds inside the PicklyPro Model Box below."
             if comb_n and comb_pct is not None
-            else f"Model pricing indicates a {d.get('edgePct', 0)}% edge over the raw market probability."
+            else f"High-conviction Grade A setup in {league}. Unlock the exact selection in the PicklyPro Model Box below."
         )
-    )
+        qv_pl = (
+            f"Wyraźna przewaga statystyczna na rynku ({pl_mkt}: {comb_hits}/{comb_n} meczów, {comb_pct:.0f}%). "
+            f"Dokładny typ Grade A i kurs odblokujesz w panelu modelu poniżej."
+            if comb_n and comb_pct is not None
+            else f"Mecz zakwalifikowany do strefy Grade A w {league}. Dokładny typ dostępny w panelu modelu poniżej."
+        )
+    else:
+        qv_en = (
+            f"Model leans {en_pick}" + (f" at {odds_txt}" if odds_txt else "")
+            + (f": recent games hit this line {comb_hits}/{comb_n} times ({comb_pct:.0f}%)" if comb_n and comb_pct is not None else "")
+            + (f" and our projection sits at {exp_tot} vs the {line} line." if exp_tot is not None and line is not None else ".")
+        )
+        qv_pl = (
+            f"Model wskazuje: {pl_pick}" + (f" po kursie {odds_txt}" if odds_txt else "")
+            + (f". Ten scenariusz sprawdził się w {comb_hits} z {comb_n} ostatnich meczów ({comb_pct:.0f}%)" if comb_n and comb_pct is not None else "")
+            + (f", a nasza prognoza to {exp_tot} przy linii {line}." if exp_tot is not None and line is not None else ".")
+        )
 
-    form_bits: List[str] = []
-    if h_pct is not None and cov.get('homeN'):
-        form_bits.append(f"{home} have hit the mark in {cov.get('homeHits', 0)} of their last {cov['homeN']} outings ({h_pct:.0f}%)")
-    if a_pct is not None and cov.get('awayN'):
-        form_bits.append(f"{away} check in at {cov.get('awayHits', 0)} of {cov['awayN']} ({a_pct:.0f}%)")
-    if h2h_n >= 1 and h2h_pct is not None:
-        scores = ', '.join(str(g.get('score') or '') for g in (d.get('h2hRecent') or [])[:4] if g.get('score'))
-        form_bits.append(
-            f"head-to-head history sits at {cov.get('h2hHits', 0)}/{h2h_n} ({h2h_pct:.0f}%)"
-            + (f" with recent scorelines {scores}" if scores else '')
-        )
-    p2 = (
-        ('Recent numbers paint a clear profile: ' + '; '.join(form_bits) + '.')
-        if form_bits
-        else f"Both {home} and {away} enter with verified scoring logs across recent {league} fixtures."
+    deck_en = (
+        f"{home} meet {away} in {league} on {d['date']}"
+        + (f" ({d['time']} UTC)" if d.get('time') else "")
+        + f". Here is what the recent scoring numbers, head-to-head results, and squad updates actually tell us about the {en_mkt}."
+    )
+    deck_pl = (
+        f"{home} zagra z {away} w rozgrywkach {league} ({d['date']}"
+        + (f", {d['time']} UTC" if d.get('time') else "")
+        + f"). Sprawdzamy konkrety: formę strzelecką, mecze bezpośrednie, absencje i realną wartość na rynku ({pl_mkt})."
     )
 
     av = d.get('availability') or {}
-    h_notes = ', '.join(f"{x['player']} ({x['status']})" for x in (av.get('home') or [])[:4] if x.get('player'))
-    a_notes = ', '.join(f"{x['player']} ({x['status']})" for x in (av.get('away') or [])[:4] if x.get('player'))
-    if h_notes or a_notes:
-        p3 = (
-            f"Team news could tilt tempo and rotation. "
-            + (f"For {home}, monitor: {h_notes}. " if h_notes else '')
-            + (f"For {away}, key status notes include: {a_notes}. " if a_notes else '')
-            + "Always verify final confirmed lineups in the hour before kick-off."
-        )
-    else:
-        p3 = (
-            f"No major late absences are currently flagged on our lineup feeds for {home} or {away}. "
-            f"That puts the focus squarely on baseline scoring pace, venue splits, and closing line value."
-        )
+    h_abs = [x for x in (av.get('homeAbsences') or av.get('home') or []) if isinstance(x, dict) and x.get('player') and str(x.get('status') or '').lower() != 'plays']
+    a_abs = [x for x in (av.get('awayAbsences') or av.get('away') or []) if isinstance(x, dict) and x.get('player') and str(x.get('status') or '').lower() != 'plays']
 
-    dm = d.get('decisionManager') or {}
-    dm_pct = round(float(dm.get('approveProb', 0.65)) * 100)
-    p4 = (
-        f"PicklyPro's calibrated Decision Manager rates this setup at {dm_pct}% approval with "
-        f"{dm.get('trapRisk', 'low')} trap risk. "
+    tk_en: List[str] = []
+    tk_pl: List[str] = []
+    if comb_n and comb_pct is not None:
+        tk_en.append(f"Trend: {en_pick if not is_grade_a else en_mkt} hit in {comb_hits} of {comb_n} recent games ({comb_pct:.0f}%).")
+        tk_pl.append(f"Trend: {pl_pick if not is_grade_a else pl_mkt} sprawdziło się w {comb_hits} z {comb_n} ostatnich meczów ({comb_pct:.0f}%).")
+    if exp_tot is not None and line is not None:
+        tk_en.append(f"Model projection: {exp_tot} vs bookmaker line {line}" + (f" (edge {edge_txt})." if edge_txt else "."))
+        tk_pl.append(f"Prognoza modelu: {exp_tot} wobec linii bukmachera {line}" + (f" (przewaga {edge_txt})." if edge_txt else "."))
+    if h_pct is not None and cov.get('homeN') and a_pct is not None and cov.get('awayN'):
+        tk_en.append(f"Team split: {home} {cov.get('homeHits', 0)}/{cov['homeN']} ({h_pct:.0f}%) and {away} {cov.get('awayHits', 0)}/{cov['awayN']} ({a_pct:.0f}%).")
+        tk_pl.append(f"Podział na drużyny: {home} {cov.get('homeHits', 0)}/{cov['homeN']} ({h_pct:.0f}%), {away} {cov.get('awayHits', 0)}/{cov['awayN']} ({a_pct:.0f}%).")
+    if d.get('droppingOdds') and d['droppingOdds'].get('dropPct'):
+        dp = abs(float(d['droppingOdds']['dropPct']))
+        tk_en.append(f"Odds movement: market price dropped {dp:.0f}% ahead of kickoff.")
+        tk_pl.append(f"Ruch kursów: wyraźny spadek kursu o {dp:.0f}% przed rozpoczęciem meczu.")
+    if h_abs or a_abs:
+        tk_en.append(f"Confirmed absences: {len(h_abs)} for {home}, {len(a_abs)} for {away}.")
+        tk_pl.append(f"Zgłoszone absencje: {len(h_abs)} po stronie {home} i {len(a_abs)} po stronie {away}.")
+    if not tk_en:
+        tk_en.append(f"Key price: {en_pick if not is_grade_a else en_mkt}" + (f" @ {odds_txt}" if odds_txt else "") + ".")
+        tk_pl.append(f"Kluczowy kurs: {pl_pick if not is_grade_a else pl_mkt}" + (f" @ {odds_txt}" if odds_txt else "") + ".")
+
+    s1_en = (
+        f"The main angle in {home} vs {away} centers on the {en_mkt}"
+        + (f" priced around {odds_txt}" if odds_txt else "")
+        + ". "
         + (
-            "Because this matchup qualifies as a high-conviction Grade A selection, the exact side, "
-            "expected value, and stake size are unlocked for PicklyPro Pass members in the model box below."
-            if is_grade_a
-            else f"Current model pricing favors {d['pickLabel']} at {d.get('odds')}, backed by a {d.get('edgePct', 0)}% modeled edge."
+            f"Across the last {comb_n} combined matches (both clubs' recent games plus head-to-head), "
+            f"this outcome landed {comb_hits} times ({comb_pct:.0f}%). "
+            if comb_n and comb_pct is not None else ""
+        )
+        + (
+            f"Our statistical model estimates an average total of {exp_tot}, leaving clear daylight against the {line} line."
+            if exp_tot is not None and line is not None
+            else (f"At current prices, the model sees a {edge_txt} probability edge over the bookmaker's implied odds." if edge_txt else "Recent pace and scoring efficiency point to a clear tactical edge.")
+        )
+    )
+    s1_pl = (
+        f"Najciekawszy punkt tego meczu to {pl_mkt}"
+        + (f" po kursie około {odds_txt}" if odds_txt else "")
+        + ". "
+        + (
+            f"W ostatnich {comb_n} analizowanych spotkaniach (forma obu zespołów i mecze H2H) ten warunek "
+            f"wszedł {comb_hits} razy ({comb_pct:.0f}%). "
+            if comb_n and comb_pct is not None else ""
+        )
+        + (
+            f"Nasz model wylicza średnią na poziomie {exp_tot}, co daje wyraźną różnicę względem linii bukmachera {line}."
+            if exp_tot is not None and line is not None
+            else (f"Przy obecnym kursie model widzi realną przewagę {edge_txt} nad wyceną bukmachera." if edge_txt else "Statystyki tempa i skuteczności obu zespołów jasno wskazują kierunek meczu.")
         )
     )
 
+    h_scores = ', '.join(str(g.get('score') or '') for g in (d.get('homeRecent') or [])[:4] if isinstance(g, dict) and g.get('score'))
+    a_scores = ', '.join(str(g.get('score') or '') for g in (d.get('awayRecent') or [])[:4] if isinstance(g, dict) and g.get('score'))
+    h2h_scores = ', '.join(str(g.get('score') or '') for g in (d.get('h2hRecent') or [])[:4] if isinstance(g, dict) and g.get('score'))
+
+    form_parts_en: List[str] = []
+    form_parts_pl: List[str] = []
+    if h_pct is not None and cov.get('homeN'):
+        form_parts_en.append(
+            f"{home} covered the trend in {cov.get('homeHits', 0)} of their last {cov['homeN']} matches ({h_pct:.0f}%)"
+            + (f" (recent scores: {h_scores})" if h_scores else "")
+        )
+        form_parts_pl.append(
+            f"{home} pokrył ten trend w {cov.get('homeHits', 0)} z ostatnich {cov['homeN']} spotkań ({h_pct:.0f}%)"
+            + (f" (ostatnie wyniki: {h_scores})" if h_scores else "")
+        )
+    if a_pct is not None and cov.get('awayN'):
+        form_parts_en.append(
+            f"{away} matched it in {cov.get('awayHits', 0)} of {cov['awayN']} games ({a_pct:.0f}%)"
+            + (f" (recent scores: {a_scores})" if a_scores else "")
+        )
+        form_parts_pl.append(
+            f"{away} zaliczył taki wynik w {cov.get('awayHits', 0)} z {cov['awayN']} meczów ({a_pct:.0f}%)"
+            + (f" (ostatnie wyniki: {a_scores})" if a_scores else "")
+        )
+    if h2h_n >= 1 and h2h_pct is not None:
+        form_parts_en.append(
+            f"In direct head-to-head meetings, the record is {cov.get('h2hHits', 0)}/{h2h_n} ({h2h_pct:.0f}%)"
+            + (f" with scores {h2h_scores}" if h2h_scores else "")
+        )
+        form_parts_pl.append(
+            f"W bezpośrednich starciach (H2H) bilans to {cov.get('h2hHits', 0)}/{h2h_n} ({h2h_pct:.0f}%)"
+            + (f" (wyniki: {h2h_scores})" if h2h_scores else "")
+        )
+
+    s2_en = ('. '.join(form_parts_en) + '.') if form_parts_en else f"Both {home} and {away} bring steady recent league form into this matchup."
+    s2_pl = ('. '.join(form_parts_pl) + '.') if form_parts_pl else f"Zarówno {home}, jak i {away} wchodzą w ten mecz z ustabilizowaną formą ligową."
+
+    h_abs_txt = ', '.join(f"{x['player']} ({x['status']})" for x in h_abs[:4])
+    a_abs_txt = ', '.join(f"{x['player']} ({x['status']})" for x in a_abs[:4])
+    if h_abs_txt or a_abs_txt:
+        s3_en = (
+            "Reported absences to watch before kickoff: "
+            + (f"{home} could be without {h_abs_txt}. " if h_abs_txt else f"{home} have no major absences listed. ")
+            + (f"{away} list {a_abs_txt}. " if a_abs_txt else f"{away} report a clean bill of health. ")
+            + "Check confirmed starting lineups 45-60 minutes before start."
+        )
+        s3_pl = (
+            "Zgłoszone braki kadrowe przed meczem: "
+            + (f"u {home} pod znakiem zapytania lub poza kadrą są {h_abs_txt}. " if h_abs_txt else f"{home} bez zgłoszonych kluczowych kontuzji. ")
+            + (f"Po stronie {away}: {a_abs_txt}. " if a_abs_txt else f"{away} przystępuje w pełnym składzie. ")
+            + "Warto zerknąć na oficjalne składy ok. godzinę przed pierwszym gwizdkiem."
+        )
+    else:
+        s3_en = (
+            f"No major injuries or suspensions are currently flagged for either {home} or {away}. "
+            f"With both squads close to full strength, game tempo and finishing efficiency will decide the outcome."
+        )
+        s3_pl = (
+            f"Żadna z drużyn ({home} ani {away}) nie ma obecnie zgłoszonych poważnych kontuzji czy zawieszeń. "
+            f"Przy pełnych składach kluczowe będą tempo gry i skuteczność pod bramką."
+        )
+
+    dm = d.get('decisionManager') or {}
+    trap = str(dm.get('trapRisk') or 'low').lower()
+    if h2h_n <= 1:
+        risk_en = "Main risk: limited head-to-head history between these sides, so stick to disciplined flat staking."
+        risk_pl = "Na co uważać: mało bezpośrednich meczów H2H między tymi drużynami, więc graj spokojną, płaską stawką."
+    elif trap == 'high':
+        risk_en = "Main risk: elevated volatility flagged by the risk check, confirm final lineups and line movement before acting."
+        risk_pl = "Na co uważać: podwyższone ryzyko zmienności w tym meczu, przed decyzją sprawdź ostateczne składy i ruch kursu."
+    else:
+        risk_en = "Main risk: an early red card, sudden lineup rotation, or sharp pre-match line move against the pick."
+        risk_pl = "Na co uważać: ewentualna niespodziewana rotacja w wyjściowym składzie lub nagły ruch kursu przeciwko typowi tuż przed meczem."
+
+    verdict_en = (
+        f"Bottom line: Grade A signal locked for PicklyPro Pass members. Check the model box below to reveal the exact side and odds."
+        if is_grade_a
+        else f"Bottom line: {en_pick}" + (f" (@ {odds_txt})" if odds_txt else "") + " offers the cleanest value angle here based on current form and line pricing."
+    )
+    verdict_pl = (
+        f"Podsumowanie: typ klasy Grade A zarezerwowany dla PicklyPro Pass. Otwórz panel modelu poniżej, aby zobaczyć dokładny kierunek i kurs."
+        if is_grade_a
+        else f"Podsumowanie: {pl_pick}" + (f" (kurs {odds_txt})" if odds_txt else "") + " to najbardziej sensowny kierunek na ten mecz na bazie obecnej formy i wyceny linii."
+    )
+
     return {
-        'headline': headline,
-        'deck': deck,
-        'tacticalAngle': f"{league}: {comb_pct:.0f}% historical cover" if comb_pct else f"{league} statistical edge",
-        'keyTakeaways': takeaways[:4],
+        'headline': headline_en,
+        'deck': deck_en,
+        'tacticalAngle': angle_en,
+        'quickVerdict': qv_en,
+        'riskNote': risk_en,
+        'keyTakeaways': tk_en[:4],
         'sections': [
-            {'heading': 'Matchup Overview and Market Line', 'paragraphs': [p1]},
-            {'heading': 'Recent Form and H2H Line Coverage', 'paragraphs': [p2]},
-            {'heading': 'Lineups, Injuries and Tactical Context', 'paragraphs': [p3]},
-            {'heading': 'PicklyPro Model Outlook', 'paragraphs': [p4]},
+            {'heading': 'What the Numbers Say', 'paragraphs': [s1_en]},
+            {'heading': 'Recent Form and Head-to-Head', 'paragraphs': [s2_en]},
+            {'heading': 'Team News and Risk Check', 'paragraphs': [s3_en, risk_en]},
         ],
-        'verdictSummary': p4,
+        'verdictSummary': verdict_en,
+        'pl': {
+            'headline': headline_pl,
+            'deck': deck_pl,
+            'tacticalAngle': angle_pl,
+            'quickVerdict': qv_pl,
+            'riskNote': risk_pl,
+            'keyTakeaways': tk_pl[:4],
+            'sections': [
+                {'heading': 'O co chodzi w tym meczu', 'paragraphs': [s1_pl]},
+                {'heading': 'Forma i mecze bezpośrednie (H2H)', 'paragraphs': [s2_pl]},
+                {'heading': 'Składy, absencje i ryzyko', 'paragraphs': [s3_pl, risk_pl]},
+            ],
+            'verdictSummary': verdict_pl,
+        },
         'writerModel': 'pickly-data-desk',
         'groundingSources': [],
     }
@@ -944,25 +1147,44 @@ def _build_compact_prompt_brief(d: Dict[str, Any]) -> Dict[str, Any]:
 
 
 def write_article(d: Dict[str, Any], *, use_google_search: bool = True) -> Dict[str, Any]:
-    """Generate an editorial preview with token-efficient Gemini 4 (fallback if offline)."""
+    """Generate a bilingual (EN + PL), human-readable editorial preview (clean fallback if offline)."""
     compact_dossier = _build_compact_prompt_brief(d)
+    fallback = _build_data_driven_article(d)
 
     prompt = (
-        "Write a crisp, high-authority pre-match sports analytics article (450-620 words total) "
-        "based strictly on the verified PicklyPro match dossier below"
-        + (" plus any verified breaking news from Google Search (confirmed injuries, manager quotes, table stakes)."
-           if use_google_search else ".")
-        + "\nRemember: ZERO em-dashes and ZERO en-dashes anywhere.\n\n"
+        "Write a crisp, genuinely readable pre-match sports briefing in BOTH English and natural Polish "
+        "(around 280-380 words per language, scannable in 30 seconds) based strictly on the verified PicklyPro dossier below"
+        + (" plus any verified breaking news from Google Search." if use_google_search else ".")
+        + "\nRules: ZERO em-dashes or en-dashes. ZERO robotic jargon ('target side', 'hit the mark', 'medium trap risk'). "
+        "Explain clearly in plain language WHAT the play is, WHY the numbers back it, REAL injuries only (ignore healthy starters), and the main RISK.\n\n"
         "Return ONLY valid JSON with these exact keys:\n"
         "{\n"
-        '  "headline": "click-worthy SEO headline (55-72 chars) including both team names plus Prediction, Odds, or Picks",\n'
-        '  "deck": "2-sentence journalistic lead",\n'
-        '  "tacticalAngle": "3-7 word angle badge",\n'
-        '  "keyTakeaways": ["3 to 4 crisp factual bullet strings"],\n'
+        '  "headline": "clear English SEO headline (55-72 chars) with both teams",\n'
+        '  "deck": "1-2 sentence sharp English intro",\n'
+        '  "tacticalAngle": "3-6 word English angle badge (do NOT repeat league name)",\n'
+        '  "quickVerdict": "1-sentence plain English TL;DR of the angle",\n'
+        '  "riskNote": "1-sentence honest English risk factor",\n'
+        '  "keyTakeaways": ["3 crisp English bullets"],\n'
         '  "sections": [\n'
-        '    {"heading": "section title", "paragraphs": ["para 1", "para 2"]}\n'
+        '    {"heading": "What the Numbers Say", "paragraphs": ["para"]},\n'
+        '    {"heading": "Recent Form and Head-to-Head", "paragraphs": ["para"]},\n'
+        '    {"heading": "Team News and Risk Check", "paragraphs": ["para"]}\n'
         "  ],\n"
-        '  "verdictSummary": "2-sentence analytical conclusion"\n'
+        '  "verdictSummary": "1-2 sentence English bottom line (distinct from sections)",\n'
+        '  "pl": {\n'
+        '    "headline": "naturalny, ciekawy polski nagłówek z nazwami obu drużyn",\n'
+        '    "deck": "1-2 konkretne zdania wprowadzenia po polsku",\n'
+        '    "tacticalAngle": "krótki polski badge 3-6 słów (bez powtarzania nazwy ligi)",\n'
+        '    "quickVerdict": "1 zdanie po polsku: o co tu chodzi i jaki kierunek wskazuje model",\n'
+        '    "riskNote": "1 zdanie po polsku: na co trzeba uważać",\n'
+        '    "keyTakeaways": ["3 krótkie konkrety po polsku"],\n'
+        '    "sections": [\n'
+        '      {"heading": "O co chodzi w tym meczu", "paragraphs": ["akapit po polsku"]},\n'
+        '      {"heading": "Forma i mecze bezpośrednie (H2H)", "paragraphs": ["akapit po polsku"]},\n'
+        '      {"heading": "Składy, absencje i ryzyko", "paragraphs": ["akapit po polsku"]}\n'
+        "    ],\n"
+        '    "verdictSummary": "1-2 zdania podsumowania po polsku (inne niż akapity wyżej)"\n'
+        "  }\n"
         "}\n\n"
         f"VERIFIED DOSSIER JSON:\n{json.dumps(compact_dossier, ensure_ascii=False, default=str)[:4200]}"
     )
@@ -972,18 +1194,24 @@ def write_article(d: Dict[str, Any], *, use_google_search: bool = True) -> Dict[
         system_instruction=EDITOR_SYSTEM_PROMPT,
         use_google_search=use_google_search,
         json_mode=not use_google_search,
-        max_tokens=2600,
+        max_tokens=3200,
         temperature=0.35,
-        timeout=40,
-        max_total_s=65.0,
+        timeout=25,
+        max_total_s=60.0,
     )
     parsed = _extract_json_dict(txt)
     if parsed and parsed.get('headline') and isinstance(parsed.get('sections'), list) and parsed['sections']:
-        parsed['writerModel'] = model_used or 'gemini-4'
+        parsed['writerModel'] = model_used or 'gemini-2.5-flash'
         parsed['groundingSources'] = sources
+        if not parsed.get('quickVerdict'):
+            parsed['quickVerdict'] = fallback.get('quickVerdict')
+        if not parsed.get('riskNote'):
+            parsed['riskNote'] = fallback.get('riskNote')
+        if not isinstance(parsed.get('pl'), dict) or not parsed['pl'].get('headline'):
+            parsed['pl'] = fallback['pl']
         return parsed
 
-    return _build_data_driven_article(d)
+    return fallback
 
 
 # ---------------------------------------------------------------------------
@@ -1412,9 +1640,11 @@ def run_editorial_pipeline(
         if d.get('droppingOdds') and d['droppingOdds'].get('dropPct') is not None:
             key_metrics.append({'label': 'Market Move', 'value': f"-{abs(float(d['droppingOdds']['dropPct'])):.0f}% drop"})
         if d.get('availability'):
-            cnt = len(d['availability'].get('home') or []) + len(d['availability'].get('away') or [])
+            av_home = [x for x in (d['availability'].get('homeAbsences') or d['availability'].get('home') or []) if isinstance(x, dict) and str(x.get('status') or '').lower() != 'plays']
+            av_away = [x for x in (d['availability'].get('awayAbsences') or d['availability'].get('away') or []) if isinstance(x, dict) and str(x.get('status') or '').lower() != 'plays']
+            cnt = len(av_home) + len(av_away)
             if cnt:
-                key_metrics.append({'label': 'Lineup Alerts', 'value': f"{cnt} flagged"})
+                key_metrics.append({'label': 'Injury Alerts', 'value': f"{cnt} out/doubtful"})
 
         article = sanitize_article_obj({
             'id': hashlib.sha1(slug.encode('utf-8')).hexdigest()[:12],
@@ -1428,10 +1658,13 @@ def run_editorial_pipeline(
             'away': d['away'],
             'headline': draft.get('headline') or f"{d['home']} vs {d['away']} Match Preview",
             'deck': draft.get('deck') or '',
-            'tacticalAngle': draft.get('tacticalAngle') or d['league'],
+            'tacticalAngle': draft.get('tacticalAngle') or '',
+            'quickVerdict': draft.get('quickVerdict') or '',
+            'riskNote': draft.get('riskNote') or '',
             'keyTakeaways': (draft.get('keyTakeaways') or [])[:5],
             'sections': draft.get('sections') or [],
             'verdictSummary': draft.get('verdictSummary') or '',
+            'pl': draft.get('pl') if isinstance(draft.get('pl'), dict) else None,
             'keyMetrics': key_metrics[:5],
             'availability': d.get('availability'),
             'droppingOdds': d.get('droppingOdds'),

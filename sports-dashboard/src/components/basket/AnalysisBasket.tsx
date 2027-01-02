@@ -16,6 +16,7 @@ import { LocalTime } from '@/components/shared/LocalTime'
 import { useOddsFormat } from '@/store/oddsFormatStore'
 import { useBasketStore } from '@/store/basketStore'
 import { useAuthStore } from '@/store/authStore'
+import { useLang } from '@/store/languageStore'
 import { useCreateBet } from '@/hooks/useMatches'
 import { AuthDialog } from '@/components/auth/AuthDialog'
 import { normalizePickSelection } from '@/components/shared/AddToPicksButton'
@@ -28,6 +29,7 @@ import { normalizePickSelection } from '@/components/shared/AddToPicksButton'
 export function AnalysisBasket() {
   const { items, remove, clear } = useBasketStore()
   const { fmtOdds } = useOddsFormat()
+  const { t } = useLang()
   const user = useAuthStore(s => s.user)
   const createBet = useCreateBet()
   const [authOpen, setAuthOpen] = useState(false)
@@ -86,13 +88,15 @@ export function AnalysisBasket() {
   if (items.length === 0) {
     return (
       <div className="p-4">
-        <p className="text-sm font-semibold">Analysis slip</p>
+        <p className="text-sm font-semibold">{t('Kupon analityczny', 'Analysis slip')}</p>
         <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
-          Click the odds on an event to add it to the slip. We’ll calculate the
-          combined odds, the model’s combined probability and the expected value.
+          {t(
+            'Kliknij dowolny kurs przy meczu, aby dodać go do kuponu. Policzysz kurs łączny, prawdopodobieństwo modelu i EV.',
+            'Click the odds on an event to add it to the slip. We’ll calculate the combined odds, the model’s combined probability and the expected value.',
+          )}
         </p>
         <p className="mt-3 text-[11px] leading-relaxed text-muted-foreground/80">
-          The slip is for analysis only. We do not accept bets.
+          {t('Kupon służy wyłącznie do analizy. Nie przyjmujemy zakładów.', 'The slip is for analysis only. We do not accept bets.')}
         </p>
       </div>
     )
@@ -101,9 +105,9 @@ export function AnalysisBasket() {
   return (
     <div className="flex flex-col">
       <div className="flex items-center gap-2 border-b border-border bg-surface-lowest px-3 py-2.5">
-        <p className="font-display text-sm font-bold">Analysis Slip</p>
+        <p className="font-display text-sm font-bold">{t('Kupon analityczny', 'Analysis Slip')}</p>
         <span className="rounded bg-cobalt-tint px-1.5 py-0.5 font-mono text-[10px] font-bold text-on-cobalt-tint tabular-nums">
-          {items.length} Tracked
+          {items.length}
         </span>
         <Button
           variant="ghost"
@@ -112,7 +116,7 @@ export function AnalysisBasket() {
           className="ml-auto h-7 gap-1 px-2 text-xs text-muted-foreground hover:text-foreground"
         >
           <Trash2 className="h-3 w-3" />
-          Clear
+          {t('Wyczyść', 'Clear')}
         </Button>
       </div>
 
@@ -240,7 +244,12 @@ export function AnalysisBasket() {
           ) : (
             <TicketPlus className="h-3.5 w-3.5" />
           )}
-          {savedAll ? 'Saved to My Picks' : `Save ${items.length === 1 ? 'pick' : `all ${items.length}`} to My Picks`}
+          {savedAll
+            ? t('Zapisano w Moich Typach', 'Saved to My Picks')
+            : t(
+                `Zapisz ${items.length === 1 ? 'typ' : `wszystkie (${items.length})`} do Moich Typów`,
+                `Save ${items.length === 1 ? 'pick' : `all ${items.length}`} to My Picks`,
+              )}
         </Button>
 
         <p className="pt-1 text-[10px] leading-relaxed text-muted-foreground/80">

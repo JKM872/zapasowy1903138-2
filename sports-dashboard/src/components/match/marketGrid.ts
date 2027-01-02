@@ -9,10 +9,10 @@ import { getSportConfig, MARKET_COLUMNS_2WAY, MARKET_COLUMNS_3WAY } from '@/lib/
  * Both class strings are written out in full so Tailwind can see them.
  */
 export const MARKET_GRID_3WAY =
-  'grid grid-cols-[46px_minmax(0,1fr)] lg:grid-cols-[46px_minmax(0,1fr)_repeat(3,54px)_58px]'
+  'grid grid-cols-[54px_minmax(0,1fr)] lg:grid-cols-[54px_minmax(0,1fr)_repeat(3,58px)_62px]'
 
 export const MARKET_GRID_2WAY =
-  'grid grid-cols-[46px_minmax(0,1fr)] lg:grid-cols-[46px_minmax(0,1fr)_repeat(2,54px)_58px]'
+  'grid grid-cols-[54px_minmax(0,1fr)] lg:grid-cols-[54px_minmax(0,1fr)_repeat(2,58px)_62px]'
 
 export interface MarketLayout {
   /** Grid classes to apply to the header and each row. */

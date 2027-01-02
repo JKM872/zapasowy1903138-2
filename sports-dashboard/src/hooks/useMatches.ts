@@ -2,12 +2,16 @@
 // SPORTS DASHBOARD - React‑Query hooks
 // ============================================================================
 'use client'
-import { useQuery, useInfiniteQuery, useMutation, useQueryClient } from '@tanstack/react-query'
+import { useQuery, useInfiniteQuery, useMutation, useQueryClient, keepPreviousData } from '@tanstack/react-query'
 import { format } from 'date-fns'
 import * as api from '@/lib/api'
 import { useFilterStore } from '@/store/filterStore'
 import { useAuthStore } from '@/store/authStore'
 import { useSubscription } from '@/hooks/useSubscription'
+
+// Module-level per-date full sportCounts cache so clicking a single sport
+// doesn't shrink the "All Sports" total in SportSidebar (and avoids ref reads in render).
+const _fullSportCountsByDate = new Map<string, Record<string, number>>()
 
 export function useMatches() {
   const { sport, date, search, gradeFilter } = useFilterStore()
@@ -22,16 +26,23 @@ export function useMatches() {
     // userId + hasToken in the key and enabled: initialized so matches never fire
     // an anonymous request before Firebase/Supabase finishes hydrating the session.
     queryKey: ['matches', sport, dateStr ?? 'latest', search, gradeFilter ?? 'all', userId, hasToken],
-    queryFn: ({ pageParam }) => api.getMatches({
-      sport,
-      date: dateStr,
-      search,
-      grade: gradeFilter === 'A' ? 'A' : undefined,
-      page: pageParam,
-      per_page: 200,
-      sort: 'board',
-    }),
+    queryFn: async ({ pageParam }) => {
+      const res = await api.getMatches({
+        sport,
+        date: dateStr,
+        search,
+        grade: gradeFilter === 'A' ? 'A' : undefined,
+        page: pageParam,
+        per_page: 200,
+        sort: 'board',
+      })
+      if (sport === 'all' && !search && gradeFilter !== 'A' && res.sportCounts && Object.keys(res.sportCounts).length > 0) {
+        _fullSportCountsByDate.set(dateStr, res.sportCounts)
+      }
+      return res
+    },
     enabled: initialized,
+    placeholderData: keepPreviousData,
     initialPageParam: 1,
     getNextPageParam: (last) => {
       const m = last.meta
@@ -43,10 +54,18 @@ export function useMatches() {
   const pages = q.data?.pages ?? []
   const first = pages[0]
   const rows = pages.flatMap((p) => p.data ?? [])
+  const apiCounts = first?.sportCounts ?? {}
+  const cachedFull = _fullSportCountsByDate.get(dateStr)
+  const mergedSportCounts =
+    cachedFull && Object.keys(cachedFull).length > Object.keys(apiCounts).length
+      ? { ...cachedFull, ...apiCounts }
+      : apiCounts
+
   return {
-    data: first ? { ...first, data: rows } : undefined,
+    data: first ? { ...first, sportCounts: mergedSportCounts, data: rows } : undefined,
     total: first?.meta?.total ?? rows.length,
-    isLoading: !initialized || q.isLoading,
+    isLoading: !initialized || (q.isLoading && !q.data),
+    isFetching: q.isFetching,
     isError: q.isError,
     error: q.error,
     fetchNextPage: q.fetchNextPage,

@@ -84,8 +84,105 @@ def _load_raw_payload(path: Path = ARTICLES_PATH) -> Optional[Dict[str, Any]]:
         return None
 
 
+def _upgrade_legacy_article(item: Dict[str, Any]) -> None:
+    """Clean legacy pickly-data-desk articles on the fly: strip false '(plays)' alerts,
+    deduplicate Model Outlook vs Verdict Summary, and attach clear bilingual PL+EN copy."""
+    av = item.get('availability')
+    if isinstance(av, dict):
+        for k in ('home', 'away'):
+            rows = av.get(k)
+            if isinstance(rows, list):
+                av[k] = [
+                    r for r in rows
+                    if isinstance(r, dict) and str(r.get('status') or '').strip().lower() not in ('plays', 'starter')
+                ]
+        if not av.get('home') and not av.get('away') and not av.get('agentNote'):
+            item['availability'] = None
+
+    # Strip misleading "Lineup Alerts: 10 flagged" metric when no real absences exist
+    km = item.get('keyMetrics')
+    if isinstance(km, list) and not item.get('availability'):
+        item['keyMetrics'] = [
+            m for m in km
+            if not (isinstance(m, dict) and str(m.get('label') or '').lower() == 'lineup alerts')
+        ]
+
+    # Avoid repeated league prefix in tacticalAngle ("Spain - La Liga: 77%")
+    lg = str(item.get('league') or '').strip()
+    ta = str(item.get('tacticalAngle') or '').strip()
+    if lg and ta.lower().startswith(lg.lower()):
+        cleaned_ta = ta[len(lg):].lstrip(' :-·').strip()
+        if cleaned_ta:
+            item['tacticalAngle'] = cleaned_ta
+
+    # Upgrade legacy boilerplate articles lacking Polish 'pl' block using the new readable builder
+    is_legacy_desk = str(item.get('writerModel') or '') == 'pickly-data-desk'
+    if not isinstance(item.get('pl'), dict) or not item['pl'].get('headline'):
+        try:
+            from tools import editorial_agent as ea
+            mp = item.get('modelPick') if isinstance(item.get('modelPick'), dict) else {}
+            cov: Dict[str, Any] = {}
+            for m in (item.get('keyMetrics') or []):
+                if not isinstance(m, dict):
+                    continue
+                lbl = str(m.get('label') or '').lower()
+                val = str(m.get('value') or '')
+                mm = re.search(r'(\d+)\s*/\s*(\d+)\s*\((\d+)%\)', val)
+                if mm:
+                    hits, n, pct = int(mm.group(1)), int(mm.group(2)), float(mm.group(3))
+                    if 'h2h +' in lbl or 'combined' in lbl:
+                        cov.update(combinedHits=hits, combinedN=n, combinedPct=pct)
+                    elif 'h2h' in lbl:
+                        cov.update(h2hHits=hits, h2hN=n, h2hPct=pct)
+            # Extract expected total from keyMetrics if present
+            exp_tot = None
+            for m in (item.get('keyMetrics') or []):
+                if isinstance(m, dict) and 'projection' in str(m.get('label') or '').lower():
+                    try:
+                        exp_tot = float(str(m.get('value') or '').strip())
+                    except ValueError:
+                        pass
+            dossier = {
+                'date': item.get('date') or '',
+                'time': item.get('time') or '',
+                'sport': item.get('sport') or 'football',
+                'league': item.get('league') or '',
+                'home': item.get('home') or '',
+                'away': item.get('away') or '',
+                'grade': mp.get('grade') or 'B',
+                'market': mp.get('market') or 'over_under',
+                'pickLabel': mp.get('pickLabel') or '',
+                'line': mp.get('line'),
+                'odds': mp.get('odds'),
+                'bookmaker': mp.get('bookmaker') or 'pinnacle',
+                'edgePct': mp.get('edgePct'),
+                'expectedTotal': exp_tot,
+                'coverage': cov,
+                'availability': item.get('availability'),
+                'droppingOdds': item.get('droppingOdds'),
+                'decisionManager': item.get('decisionManager'),
+            }
+            upgraded = ea.sanitize_article_obj(ea._build_data_driven_article(dossier))
+            item['pl'] = upgraded.get('pl')
+            if not item.get('quickVerdict'):
+                item['quickVerdict'] = upgraded.get('quickVerdict')
+            if not item.get('riskNote'):
+                item['riskNote'] = upgraded.get('riskNote')
+            if is_legacy_desk:
+                # Replace robotic legacy English boilerplate with clean human copy
+                item['headline'] = upgraded['headline']
+                item['deck'] = upgraded['deck']
+                item['tacticalAngle'] = upgraded['tacticalAngle']
+                item['keyTakeaways'] = upgraded['keyTakeaways']
+                item['sections'] = upgraded['sections']
+                item['verdictSummary'] = upgraded['verdictSummary']
+        except Exception:
+            pass
+
+
 def _prepare_article(art: Dict[str, Any], *, is_subscriber: bool) -> Dict[str, Any]:
     item = copy.deepcopy(art)
+    _upgrade_legacy_article(item)
     tlr.attach_cached_media(
         item,
         sport=item.get('sport'),

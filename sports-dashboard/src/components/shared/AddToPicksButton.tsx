@@ -3,12 +3,13 @@
 // ============================================================================
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Check, Loader2, TicketPlus } from 'lucide-react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import { useAuthStore } from '@/store/authStore'
+import { useLang } from '@/store/languageStore'
 import { useCreateBet } from '@/hooks/useMatches'
 import { AuthDialog } from '@/components/auth/AuthDialog'
 
@@ -76,9 +77,14 @@ export function AddToPicksButton({
   onNeedAuth,
 }: AddToPicksButtonProps) {
   const user = useAuthStore((s) => s.user)
+  const { t } = useLang()
   const createBet = useCreateBet()
   const [saved, setSaved] = useState(false)
   const [authOpen, setAuthOpen] = useState(false)
+
+  useEffect(() => {
+    setSaved(false)
+  }, [homeTeam, awayTeam, selection, matchDate])
 
   if (!homeTeam || !awayTeam) return null
 
@@ -114,10 +120,15 @@ export function AddToPicksButton({
       {
         onSuccess: () => {
           setSaved(true)
-          toast.success(`Added to My Picks: ${homeTeam} vs ${awayTeam} (${normalizedSelection})`)
+          toast.success(
+            t(
+              `Dodano do Moich Typów: ${homeTeam} vs ${awayTeam} (${normalizedSelection})`,
+              `Added to My Picks: ${homeTeam} vs ${awayTeam} (${normalizedSelection})`,
+            ),
+          )
         },
         onError: (err) => {
-          toast.error(err instanceof Error ? err.message : 'Could not save pick')
+          toast.error(err instanceof Error ? err.message : t('Nie udało się zapisać typu', 'Could not save pick'))
         },
       },
     )
@@ -131,7 +142,14 @@ export function AddToPicksButton({
         size="sm"
         disabled={createBet.isPending}
         onClick={handleClick}
-        title={saved ? 'Saved in My Picks' : `Save ${normalizedSelection} @ ${safeOdds.toFixed(2)} to My Picks`}
+        title={
+          saved
+            ? t('Zapisano w Moich Typach', 'Saved in My Picks')
+            : t(
+                `Zapisz ${normalizedSelection} @ ${safeOdds.toFixed(2)} do Moich Typów`,
+                `Save ${normalizedSelection} @ ${safeOdds.toFixed(2)} to My Picks`,
+              )
+        }
         className={cn(
           compact ? 'h-7 px-2 text-[11px] gap-1' : 'h-7 px-2.5 text-xs gap-1.5',
           saved
@@ -147,7 +165,11 @@ export function AddToPicksButton({
         ) : (
           <TicketPlus className="h-3 w-3" />
         )}
-        <span>{saved ? 'Added' : (label ?? (compact ? 'My Picks' : 'Add to My Picks'))}</span>
+        <span>
+          {saved
+            ? t('Dodano', 'Added')
+            : (label ?? (compact ? t('Dodaj typ', 'My Picks') : t('Dodaj do Moich Typów', 'Add to My Picks')))}
+        </span>
       </Button>
       {!onNeedAuth && authOpen && (
         <AuthDialog open={authOpen} onOpenChange={setAuthOpen} />

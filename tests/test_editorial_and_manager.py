@@ -367,10 +367,60 @@ class TestSeoRetentionAndDedup:
             'pickLabel': 'UNDER 6',
             'edgePct': 11.8,
             'coverage': {'combinedHits': 10, 'combinedN': 17, 'combinedPct': 59.0},
+            'availability': {
+                'home': [{'player': 'Healthy Star', 'status': 'plays'}],
+                'away': [{'player': 'Injured Wing', 'status': 'out (knee)'}],
+            },
         })
         body = json.dumps(draft, ensure_ascii=False)
         assert 'around Bookmaker line' not in body
-        assert '6.0 at odds of 2.0' in body
+        assert 'target side' not in body.lower()
+        assert 'Healthy Star' not in body  # healthy starters must NOT be reported as injury alerts
+        assert 'Injured Wing' in body
+        assert 'Under 6.0 goals' in body
+        assert isinstance(draft.get('pl'), dict)
+        assert 'Poniżej 6.0 gola' in draft['pl']['quickVerdict']
+        assert draft['verdictSummary'] != draft['sections'][-1]['paragraphs'][0]
+
+    def test_legacy_article_upgrade_strips_plays_and_adds_polish(self, tmp_path):
+        articles_file = tmp_path / 'articles.json'
+        legacy = {
+            'updatedAt': '2027-01-01T10:00:00Z',
+            'count': 1,
+            'articles': [{
+                'id': 'leg1',
+                'slug': '2027-01-01-football-arsenal-vs-ipswich',
+                'date': '2027-01-01',
+                'publishedAt': '2027-01-01T10:00:00Z',
+                'sport': 'football',
+                'league': 'England - Premier League',
+                'home': 'Arsenal',
+                'away': 'Ipswich Town',
+                'headline': 'Old headline',
+                'deck': 'Old deck',
+                'tacticalAngle': 'England - Premier League: 67% historical cover',
+                'keyTakeaways': ['old'],
+                'sections': [{'heading': 'Old', 'paragraphs': ['target side landed']}],
+                'verdictSummary': 'target side landed',
+                'writerModel': 'pickly-data-desk',
+                'keyMetrics': [
+                    {'label': 'H2H + Recent Cover', 'value': '14/21 (67%)'},
+                    {'label': 'Lineup Alerts', 'value': '10 flagged'},
+                ],
+                'availability': {
+                    'home': [{'player': 'David Raya', 'status': 'plays'}],
+                    'away': [{'player': 'Leif Davis', 'status': 'plays'}],
+                },
+                'modelPick': {'grade': 'B', 'market': 'over_under', 'pickLabel': 'UNDER 3.25', 'line': 3.25, 'odds': 1.99, 'edgePct': 12.0},
+            }],
+        }
+        articles_file.write_text(json.dumps(legacy), encoding='utf-8')
+        loaded = af.load_articles(is_subscriber=False, path=articles_file)
+        art = loaded['articles'][0]
+        assert art['availability'] is None
+        assert not any(m['label'] == 'Lineup Alerts' for m in art['keyMetrics'])
+        assert isinstance(art.get('pl'), dict) and 'Poniżej 3.25 gola' in art['pl']['quickVerdict']
+        assert 'target side' not in json.dumps(art).lower()
 
     def test_match_dedup_key_collapses_club_affixes_only(self):
         k1 = ea._match_dedup_key({'date': '2026-12-05', 'sport': 'football', 'home': 'Manta FC', 'away': 'Mushuc Runa'})

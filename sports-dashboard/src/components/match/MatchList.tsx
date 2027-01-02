@@ -3,14 +3,17 @@
 // ============================================================================
 'use client'
 
+import Link from 'next/link'
+import { Crown, ArrowRight } from 'lucide-react'
 import { MatchRow, MatchRowSkeleton } from './MatchRow'
 import { LeagueGroup } from './LeagueGroup'
 import { EmptyState } from '@/components/shared/EmptyState'
 import type { Match, LiveScore } from '@/lib/types'
 import { useFilterStore } from '@/store/filterStore'
 import { useBasketStore } from '@/store/basketStore'
+import { useLang } from '@/store/languageStore'
 import { usePreferences } from '@/hooks/usePreferences'
-import { groupMatchesByLeague, sortLeagueGroups } from '@/lib/utils'
+import { groupMatchesByLeague, matchLeagueKey, sortLeagueGroups } from '@/lib/utils'
 
 interface Props {
   matches: Match[]
@@ -82,7 +85,9 @@ export function applyLocalFilters(
     result = result.filter((m) => getMatchConfidence(m) >= filters.minConfidence)
   }
   if (filters.league) {
-    result = result.filter((m) => m.league === filters.league)
+    result = result.filter(
+      (m) => matchLeagueKey(m) === filters.league || m.league === filters.league,
+    )
   }
   if (filters.hasPredictions) {
     result = result.filter(
@@ -159,6 +164,7 @@ function promoteFollowed(
 
 export function MatchList({ matches, liveScores, isLoading, onSelect }: Props) {
   const filters = useFilterStore()
+  const { t } = useLang()
   const filtered = applyLocalFilters(matches, filters)
   const { sports: followedSports, leagues: followedLeagues } = usePreferences()
 
@@ -214,14 +220,23 @@ export function MatchList({ matches, liveScores, isLoading, onSelect }: Props) {
   if (filtered.length === 0) {
     return (
       <EmptyState
-        title="No events match these filters"
-        description="Try clearing a filter, lowering Min confidence, or picking another day."
+        title={t('Brak meczów dla wybranych filtrów', 'No events match these filters')}
+        description={t(
+          'Wyczyść filtr, obniż próg pewności lub wybierz inny dzień.',
+          'Try clearing a filter, lowering Min confidence, or picking another day.',
+        )}
       />
     )
   }
 
-  // Group matches by league, honoring the user's chosen sortBy & sortOrder!
-  const grouped = groupMatchesByLeague(filtered)
+  // Unless the user explicitly filtered for Grade A, collapse locked Grade A
+  // paywall teasers into ONE sleek gold banner above the board so real live &
+  // top-league matches appear immediately at row 1 (SofaScore / Flashscore UX).
+  const lockedTeasers = filters.gradeFilter === 'A' ? [] : filtered.filter((m) => Boolean(m.locked))
+  const boardMatches = filters.gradeFilter === 'A' ? filtered : filtered.filter((m) => !m.locked)
+
+  // Group matches by country-qualified league, honoring the user's chosen sortBy & sortOrder
+  const grouped = groupMatchesByLeague(boardMatches)
   const dir = filters.sortOrder === 'desc' ? -1 : 1
   let sortedGroups: [string, Match[]][]
 
@@ -252,19 +267,52 @@ export function MatchList({ matches, liveScores, isLoading, onSelect }: Props) {
   }
 
   return (
-    <div className="overflow-hidden rounded-md border border-border bg-card">
-      {sortedGroups.map(([league, leagueMatches]) => {
+    <div className="space-y-2.5">
+      {lockedTeasers.length > 0 && (
+        <Link
+          href="/grade-a"
+          className="flex items-center justify-between gap-3 rounded-lg border border-gold-solid/60 bg-gold-tint/50 px-3.5 py-2.5 transition-colors hover:bg-gold-tint/80"
+        >
+          <div className="flex min-w-0 items-center gap-2.5">
+            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-gold-solid text-white">
+              <Crown className="h-4 w-4" />
+            </span>
+            <div className="min-w-0">
+              <p className="truncate text-xs font-bold text-foreground sm:text-sm">
+                {t(
+                  `${lockedTeasers.length} ekskluzywne typy Grade A na dziś`,
+                  `${lockedTeasers.length} Exclusive Grade A Picks Today`,
+                )}
+              </p>
+              <p className="truncate text-[11px] text-muted-foreground">
+                {t(
+                  'Najwyższa pewność silnika + dodatnie EV · Zobacz w strefie Grade A',
+                  'Highest-conviction +EV picks · Open Grade A Hub or unlock Pass',
+                )}
+              </p>
+            </div>
+          </div>
+          <span className="inline-flex shrink-0 items-center gap-1 rounded-md bg-gold-solid px-2.5 py-1 text-xs font-bold text-white">
+            {t('Otwórz', 'View')}
+            <ArrowRight className="h-3.5 w-3.5" />
+          </span>
+        </Link>
+      )}
+
+      {sortedGroups.map(([groupKey, leagueMatches]) => {
         const hasLive = leagueMatches.some(m => {
           const ls = findLiveScore(m)
           return ls?.status === 'live' || ls?.status === 'halftime'
         })
+        const first = leagueMatches[0]
+        const displayLeague = first?.league || groupKey
 
         return (
           <LeagueGroup
-            key={league}
-            league={league}
-            country={leagueMatches[0]?.country}
-            sport={leagueMatches[0]?.sport}
+            key={groupKey}
+            league={displayLeague}
+            country={first?.country}
+            sport={first?.sport}
             matchCount={leagueMatches.length}
             hasLive={hasLive}
             defaultOpen={true}

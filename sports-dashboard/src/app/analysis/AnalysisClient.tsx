@@ -25,19 +25,38 @@ import { EntityAvatar } from '@/components/match/SideAvatar'
 import { SportIcon } from '@/components/shared/SportIcon'
 import { useAuthStore } from '@/store/authStore'
 import { useOddsFormat } from '@/store/oddsFormatStore'
+import { useLang } from '@/store/languageStore'
 import { useCreateBet } from '@/hooks/useMatches'
 import { AuthDialog } from '@/components/auth/AuthDialog'
 import { RiskDisclaimer } from '@/components/top/RiskDisclaimer'
 
 const SPORT_FILTERS = [
-  { id: 'all', label: 'All sports' },
-  { id: 'football', label: 'Football' },
-  { id: 'basketball', label: 'Basketball' },
-  { id: 'hockey', label: 'Hockey' },
-  { id: 'tennis', label: 'Tennis' },
-  { id: 'volleyball', label: 'Volleyball' },
-  { id: 'handball', label: 'Handball' },
+  { id: 'all', labelEn: 'All sports', labelPl: 'Wszystkie' },
+  { id: 'football', labelEn: 'Football', labelPl: 'Piłka nożna' },
+  { id: 'basketball', labelEn: 'Basketball', labelPl: 'Koszykówka' },
+  { id: 'hockey', labelEn: 'Hockey', labelPl: 'Hokej' },
+  { id: 'tennis', labelEn: 'Tennis', labelPl: 'Tenis' },
+  { id: 'volleyball', labelEn: 'Volleyball', labelPl: 'Siatkówka' },
+  { id: 'handball', labelEn: 'Handball', labelPl: 'Piłka ręczna' },
 ]
+
+function localizedArticle(art: EditorialArticle, isPl: boolean) {
+  const pl = isPl && art.pl && art.pl.headline ? art.pl : null
+  const rawAngle = (pl?.tacticalAngle || art.tacticalAngle || '').trim()
+  const lg = (art.league || '').trim()
+  const cleanAngle = lg && rawAngle.toLowerCase().startsWith(lg.toLowerCase())
+    ? rawAngle.slice(lg.length).replace(/^[\s:·-]+/, '').trim()
+    : rawAngle
+  return {
+    headline: pl?.headline || art.headline,
+    deck: pl?.deck || art.deck,
+    tacticalAngle: cleanAngle,
+    quickVerdict: pl?.quickVerdict || art.quickVerdict || '',
+    keyTakeaways: (pl?.keyTakeaways?.length ? pl.keyTakeaways : art.keyTakeaways) || [],
+    sections: (pl?.sections?.length ? pl.sections : art.sections) || [],
+    verdictSummary: pl?.verdictSummary || art.verdictSummary || '',
+  }
+}
 
 function actionBadgeProps(action?: string): { label: string; cls: string } {
   switch ((action || '').toUpperCase()) {
@@ -67,10 +86,11 @@ function DecisionBadge({ dm }: { dm?: ArticleDecisionManager | null }) {
 function ArticleCover({ article, tall }: { article: EditorialArticle; tall?: boolean }) {
   const [failed, setFailed] = useState(false)
   const src = articleCoverSrc(article.coverUrl)
+  const isCardGraphic = article.coverSource === 'pickly-matchday-card'
 
   if (src && !failed) {
     return (
-      <div className="relative w-full aspect-[16/9] overflow-hidden bg-zinc-950">
+      <div className="relative w-full aspect-[16/9] overflow-hidden bg-slate-900">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={src}
@@ -79,17 +99,17 @@ function ArticleCover({ article, tall }: { article: EditorialArticle; tall?: boo
           onError={() => setFailed(true)}
           loading="lazy"
         />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/65 via-black/15 to-transparent" />
-        <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2">
-          <Badge className="bg-black/70 text-white border-white/15 backdrop-blur-xs text-[11px]">
-            {article.league}
-          </Badge>
-          {article.tacticalAngle && (
-            <Badge variant="secondary" className="hidden sm:inline-flex bg-black/65 text-emerald-300 border-emerald-400/20 text-[11px]">
-              {article.tacticalAngle}
-            </Badge>
-          )}
-        </div>
+        {/* Only overlay corner pill on photo covers — never overlap Matchday Card bottom stat bar */}
+        {!isCardGraphic && (
+          <>
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+            <div className="absolute bottom-2.5 left-3 flex items-center gap-2">
+              <Badge className="bg-black/75 text-white border-white/15 text-[11px]">
+                {article.league}
+              </Badge>
+            </div>
+          </>
+        )}
       </div>
     )
   }
@@ -118,9 +138,11 @@ function ArticleReader({
 }) {
   const user = useAuthStore((s) => s.user)
   const { fmtOdds } = useOddsFormat()
+  const { isPl, t } = useLang()
   const createBet = useCreateBet()
   const [authOpen, setAuthOpen] = useState(false)
   const [copied, setCopied] = useState(false)
+  const loc = localizedArticle(article, isPl)
 
   const handleShare = async () => {
     const url = typeof window !== 'undefined'
@@ -205,11 +227,22 @@ function ArticleReader({
         </div>
 
         <h1 className="text-2xl sm:text-4xl font-bold tracking-tight leading-tight">
-          {article.headline}
+          {loc.headline}
         </h1>
         <p className="text-base sm:text-lg text-muted-foreground leading-relaxed">
-          {article.deck}
+          {loc.deck}
         </p>
+
+        {loc.quickVerdict && (
+          <div className="rounded-xl border border-ev-solid/45 bg-ev-tint/35 p-4 space-y-1.5">
+            <p className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-on-ev-tint">
+              <Sparkles className="h-3.5 w-3.5" /> {t('Wniosek w 5 sekund', 'Quick Verdict')}
+            </p>
+            <p className="text-sm sm:text-base font-medium leading-relaxed text-foreground">
+              {loc.quickVerdict}
+            </p>
+          </div>
+        )}
 
         {/* Matchup bar with team history links */}
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border bg-card px-4 py-3">
@@ -259,14 +292,14 @@ function ArticleReader({
       )}
 
       {/* Key Takeaways */}
-      {article.keyTakeaways && article.keyTakeaways.length > 0 && (
+      {loc.keyTakeaways.length > 0 && (
         <Card className="border-primary/25 bg-primary/[0.03]">
           <CardContent className="p-5 space-y-2.5">
             <p className="text-xs font-semibold uppercase tracking-wider text-primary flex items-center gap-1.5">
-              <Sparkles className="h-3.5 w-3.5" /> Key takeaways
+              <Sparkles className="h-3.5 w-3.5" /> {t('Najważniejsze fakty', 'Key takeaways')}
             </p>
             <ul className="space-y-1.5 text-sm">
-              {article.keyTakeaways.map((bullet, idx) => (
+              {loc.keyTakeaways.map((bullet, idx) => (
                 <li key={idx} className="flex items-start gap-2">
                   <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-primary shrink-0" />
                   <span className="leading-relaxed">{bullet}</span>
@@ -279,7 +312,7 @@ function ArticleReader({
 
       {/* Article body sections */}
       <div className="space-y-6">
-        {(article.sections ?? []).map((sec, i) => (
+        {loc.sections.map((sec, i) => (
           <section key={i} className="space-y-2.5">
             <h2 className="text-xl font-bold tracking-tight">{sec.heading}</h2>
             {(sec.paragraphs ?? []).map((para, pi) => (
@@ -291,42 +324,51 @@ function ArticleReader({
         ))}
       </div>
 
-      {/* Availability / Lineup watch */}
-      {article.availability && ((article.availability.home?.length ?? 0) > 0 || (article.availability.away?.length ?? 0) > 0) && (
-        <Card>
-          <CardContent className="p-5 space-y-3">
-            <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
-              <Users className="h-3.5 w-3.5" /> Availability &amp; lineup watch
-            </p>
-            <div className="grid gap-4 sm:grid-cols-2 text-sm">
-              <div>
-                <p className="font-semibold mb-1.5">{article.home}</p>
-                {(article.availability.home?.length ?? 0) > 0 ? (
-                  <ul className="space-y-1 text-xs text-muted-foreground">
-                    {article.availability.home!.map((r, i) => (
-                      <li key={i}><strong className="text-foreground">{r.player}</strong> ({r.status})</li>
-                    ))}
-                  </ul>
-                ) : (
-                  <p className="text-xs text-muted-foreground">No major absences flagged.</p>
-                )}
+      {/* Availability / Real absences only (never list healthy 'plays' starters) */}
+      {(() => {
+        const hAbs = (article.availability?.homeAbsences ?? article.availability?.home ?? []).filter(
+          (r) => r?.player && String(r.status || '').toLowerCase() !== 'plays',
+        )
+        const aAbs = (article.availability?.awayAbsences ?? article.availability?.away ?? []).filter(
+          (r) => r?.player && String(r.status || '').toLowerCase() !== 'plays',
+        )
+        if (hAbs.length === 0 && aAbs.length === 0) return null
+        return (
+          <Card>
+            <CardContent className="p-5 space-y-3">
+              <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
+                <Users className="h-3.5 w-3.5" /> {t('Absencje i kontuzje', 'Injury & Absence Watch')}
+              </p>
+              <div className="grid gap-4 sm:grid-cols-2 text-sm">
+                <div>
+                  <p className="font-semibold mb-1.5">{article.home}</p>
+                  {hAbs.length > 0 ? (
+                    <ul className="space-y-1 text-xs text-muted-foreground">
+                      {hAbs.map((r, i) => (
+                        <li key={i}><strong className="text-foreground">{r.player}</strong> ({r.status})</li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <p className="text-xs text-muted-foreground">{t('Brak zgłoszonych kontuzji.', 'No major absences flagged.')}</p>
+                  )}
+                </div>
+                <div>
+                  <p className="font-semibold mb-1.5">{article.away}</p>
+                  {aAbs.length > 0 ? (
+                    <ul className="space-y-1 text-xs text-muted-foreground">
+                      {aAbs.map((r, i) => (
+                        <li key={i}><strong className="text-foreground">{r.player}</strong> ({r.status})</li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <p className="text-xs text-muted-foreground">{t('Brak zgłoszonych kontuzji.', 'No major absences flagged.')}</p>
+                  )}
+                </div>
               </div>
-              <div>
-                <p className="font-semibold mb-1.5">{article.away}</p>
-                {(article.availability.away?.length ?? 0) > 0 ? (
-                  <ul className="space-y-1 text-xs text-muted-foreground">
-                    {article.availability.away!.map((r, i) => (
-                      <li key={i}><strong className="text-foreground">{r.player}</strong> ({r.status})</li>
-                    ))}
-                  </ul>
-                ) : (
-                  <p className="text-xs text-muted-foreground">No major absences flagged.</p>
-                )}
-              </div>
-            </div>
-          </CardContent>
-        </Card>
-      )}
+            </CardContent>
+          </Card>
+        )
+      })()}
 
       {/* AI Decision Manager + PicklyPro Model Box */}
       <div className="grid gap-4 md:grid-cols-2">
@@ -442,6 +484,7 @@ function ArticleSlugReader({ onSlug }: { onSlug: (slug: string | null) => void }
 
 function AnalysisContent({ initialArticles = [] }: { initialArticles?: EditorialArticle[] }) {
   const router = useRouter()
+  const { isPl, lang, toggleLang, t } = useLang()
   const [activeSlug, setActiveSlug] = useState<string | null>(null)
   const [sport, setSport] = useState('all')
   const [search, setSearch] = useState('')
@@ -491,21 +534,35 @@ function AnalysisContent({ initialArticles = [] }: { initialArticles?: Editorial
       {/* Header */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <Badge variant="secondary" className="mb-2 gap-1">
-            <Newspaper className="h-3.5 w-3.5" /> PicklyPro Newsroom
-          </Badge>
+          <div className="mb-2 flex items-center gap-2">
+            <Badge variant="secondary" className="gap-1">
+              <Newspaper className="h-3.5 w-3.5" /> {t('Redakcja PicklyPro', 'PicklyPro Newsroom')}
+            </Badge>
+            <button
+              type="button"
+              translate="no"
+              onClick={toggleLang}
+              className="notranslate inline-flex h-6 items-center rounded-md border border-border bg-panel px-2 font-mono text-[10px] font-bold text-foreground hover:bg-panel-hover"
+            >
+              <span className={lang === 'pl' ? 'text-primary' : 'text-muted-foreground'}>PL</span>
+              <span className="mx-0.5 text-muted-foreground/50">/</span>
+              <span className={lang === 'en' ? 'text-primary' : 'text-muted-foreground'}>EN</span>
+            </button>
+          </div>
           <h1 className="text-2xl sm:text-3xl font-bold tracking-tight">
-            Match Analysis &amp; Previews
+            {t('Analizy Meczowe i Zapowiedzi AI', 'Match Analysis & Previews')}
           </h1>
           <p className="text-sm text-muted-foreground mt-1 max-w-2xl">
-            Data-backed pre-match briefings combining H2H line coverage, bookmaker pricing,
-            lineup alerts, and our calibrated AI Decision Manager.
+            {t(
+              'Krótkie, konkretne zapowiedzi przed meczem: jasny wniosek w 5 sekund, forma, H2H, realne kontuzje i wycena linii bez zbędnego żargonu.',
+              'Crisp pre-match briefings: 5-second quick verdict, recent form, H2H stats, real injury checks, and fair odds value.',
+            )}
           </p>
         </div>
         <div className="relative w-full sm:w-64">
           <Search className="h-4 w-4 text-muted-foreground absolute left-3 top-1/2 -translate-y-1/2" />
           <Input
-            placeholder="Search team or league..."
+            placeholder={t('Szukaj drużyny lub ligi...', 'Search team or league...')}
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             className="pl-9 h-9"
@@ -523,7 +580,7 @@ function AnalysisContent({ initialArticles = [] }: { initialArticles?: Editorial
             className="h-8 px-3 text-xs"
             onClick={() => setSport(s.id)}
           >
-            {s.label}
+            {isPl ? s.labelPl : s.labelEn}
           </Button>
         ))}
       </div>
@@ -556,7 +613,9 @@ function AnalysisContent({ initialArticles = [] }: { initialArticles?: Editorial
       )}
 
       {/* Featured Lead Story */}
-      {lead && (
+      {lead && (() => {
+        const leadLoc = localizedArticle(lead, isPl)
+        return (
         <Link href={`/analysis/${lead.slug}`} className="block group">
           <Card className="cursor-pointer overflow-hidden border-primary/25 hover:border-primary/50 transition-all shadow-sm">
           <div className="grid md:grid-cols-12">
@@ -566,14 +625,16 @@ function AnalysisContent({ initialArticles = [] }: { initialArticles?: Editorial
             <div className="md:col-span-5 p-5 sm:p-6 flex flex-col justify-between gap-4">
               <div className="space-y-3">
                 <div className="flex flex-wrap items-center gap-2">
-                  <Badge className="bg-primary text-primary-foreground text-[11px]">Featured</Badge>
-                  <DecisionBadge dm={lead.decisionManager} />
+                  <Badge className="bg-primary text-primary-foreground text-[11px]">
+                    {t('Wyróżnione', 'Featured')}
+                  </Badge>
+                  <Badge variant="outline" className="text-[11px]">{lead.league}</Badge>
                 </div>
                 <h2 className="text-xl sm:text-2xl font-bold tracking-tight group-hover:text-primary transition-colors">
-                  {lead.headline}
+                  {leadLoc.headline}
                 </h2>
                 <p className="text-sm text-muted-foreground line-clamp-3 leading-relaxed">
-                  {lead.deck}
+                  {leadLoc.quickVerdict || leadLoc.deck}
                 </p>
               </div>
               <div className="flex items-center justify-between pt-3 border-t text-xs text-muted-foreground">
@@ -582,25 +643,28 @@ function AnalysisContent({ initialArticles = [] }: { initialArticles?: Editorial
                   <EntityAvatar name={lead.away} sport={lead.sport} media={lead.awayMedia} size="xs" />
                   <span className="truncate">{lead.date}</span>
                 </div>
-                <span className="font-medium text-primary shrink-0">Read preview →</span>
+                <span className="font-medium text-primary shrink-0">{t('Czytaj analizę →', 'Read preview →')}</span>
               </div>
             </div>
           </div>
           </Card>
         </Link>
-      )}
+        )
+      })()}
 
       {/* Secondary Article Grid */}
       {rest.length > 0 && (
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {rest.map((art) => (
+          {rest.map((art) => {
+            const artLoc = localizedArticle(art, isPl)
+            return (
             <Link key={art.slug} href={`/analysis/${art.slug}`} className="group flex">
               <Card className="cursor-pointer overflow-hidden flex flex-col flex-1 hover:border-primary/40 transition-all">
               <ArticleCover article={art} />
               <div className="p-4 flex flex-col flex-1 justify-between gap-3">
                 <div className="space-y-2">
                   <div className="flex flex-wrap items-center gap-1.5">
-                    <DecisionBadge dm={art.decisionManager} />
+                    <Badge variant="secondary" className="text-[10px]">{art.league}</Badge>
                     {art.modelPick?.grade && (
                       <Badge variant={art.modelPick.grade === 'A' ? 'default' : 'outline'} className="text-[10px]">
                         Grade {art.modelPick.grade}
@@ -608,10 +672,10 @@ function AnalysisContent({ initialArticles = [] }: { initialArticles?: Editorial
                     )}
                   </div>
                   <h3 className="font-bold text-base leading-snug group-hover:text-primary transition-colors line-clamp-2">
-                    {art.headline}
+                    {artLoc.headline}
                   </h3>
                   <p className="text-xs text-muted-foreground line-clamp-2 leading-relaxed">
-                    {art.deck}
+                    {artLoc.quickVerdict || artLoc.deck}
                   </p>
                 </div>
                 <div className="flex items-center justify-between pt-2.5 border-t text-[11px] text-muted-foreground">
@@ -620,12 +684,13 @@ function AnalysisContent({ initialArticles = [] }: { initialArticles?: Editorial
                     <EntityAvatar name={art.away} sport={art.sport} media={art.awayMedia} size="xs" />
                     <span className="truncate">{art.home} vs {art.away}</span>
                   </div>
-                  <span className="shrink-0">{art.readingTimeMin ?? 3}m</span>
+                  <span className="shrink-0">{art.readingTimeMin ?? 2}m</span>
                 </div>
               </div>
               </Card>
             </Link>
-          ))}
+            )
+          })}
         </div>
       )}
     </div>

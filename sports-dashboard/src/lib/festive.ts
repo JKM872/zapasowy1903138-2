@@ -4,7 +4,7 @@
 // Christmas ornaments, snowfall, ribbons, and seasonal accents in one edit.
 // ============================================================================
 
-export const FESTIVE_HOLIDAY_ENABLED = true
+export const FESTIVE_HOLIDAY_ENABLED = false
 
 export const HOLIDAY_PROMO = {
   code: 'HOLIDAY50',

@@ -24,6 +24,7 @@ import { FESTIVE_HOLIDAY_ENABLED } from '@/lib/festive'
 import { SupportButton } from '@/components/shared/SupportFeedbackDialog'
 import { useAuthStore } from '@/store/authStore'
 import { ODDS_FORMAT_OPTIONS, useOddsFormat, type OddsFormat } from '@/store/oddsFormatStore'
+import { useLang } from '@/store/languageStore'
 import { useSubscription } from '@/hooks/useSubscription'
 import { useLiveScores } from '@/hooks/useMatches'
 import { SidebarNavContent } from './Sidebar'
@@ -41,6 +42,7 @@ export function Header({
   const { user, init, signOut } = useAuthStore()
   const { isSubscriber } = useSubscription()
   const { format: oddsFormat, setFormat: setOddsFormat } = useOddsFormat()
+  const { lang, toggleLang, t } = useLang()
   const [authOpen, setAuthOpen] = useState(false)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const { data: liveScores = [] } = useLiveScores('all')
@@ -103,6 +105,7 @@ export function Header({
                 </SelectContent>
               </Select>
               <div className="flex items-center gap-1">
+                <WatchlistDrawer />
                 <FestiveSnowToggleButton />
                 <SupportButton />
                 <Button
@@ -150,14 +153,14 @@ export function Header({
         {/* Spacer */}
         <div className="min-w-0 flex-1" />
 
-        {/* Prominent LIVE button on mobile, tablet, and desktop */}
+        {/* Prominent LIVE button — compact on 390px mobile so Sign in never clips offscreen */}
         <Link
           href="/live"
           translate="no"
           aria-label={liveCount > 0 ? `Live matches (${liveCount} ongoing)` : 'Live matches'}
-          title="Open Live Match Centre (live scores, shots, stats & lineups)"
+          title={t('Otwórz centrum meczów NA ŻYWO (wyniki, statystyki, składy)', 'Open Live Match Centre (live scores, shots, stats & lineups)')}
           className={cn(
-            'notranslate inline-flex h-8 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md border px-2.5 text-xs font-bold transition-colors',
+            'notranslate inline-flex h-8 shrink-0 items-center gap-1 whitespace-nowrap rounded-md border px-2 text-xs font-bold transition-colors sm:gap-1.5 sm:px-2.5',
             isOnLive
               ? 'border-red-700 bg-red-700 text-white'
               : 'border-live-solid bg-live-solid text-white hover:bg-red-700',
@@ -166,11 +169,25 @@ export function Header({
           <span className="h-1.5 w-1.5 shrink-0 animate-pulse rounded-full bg-white" />
           <span>LIVE</span>
           {liveCount > 0 && (
-            <span className="rounded bg-black/25 px-1.5 py-0 font-mono text-[10px] font-bold tabular-nums text-white">
+            <span className="rounded bg-black/25 px-1 py-0 font-mono text-[10px] font-bold tabular-nums text-white sm:px-1.5">
               {liveCount}
             </span>
           )}
         </Link>
+
+        {/* 1-click PL / EN language switcher */}
+        <button
+          type="button"
+          translate="no"
+          onClick={toggleLang}
+          aria-label={t('Zmień język na angielski', 'Switch language to Polish')}
+          title={t('Przełącz język aplikacji i artykułów AI (PL / EN)', 'Switch app & AI articles language (PL / EN)')}
+          className="notranslate inline-flex h-8 shrink-0 items-center rounded-md border border-border bg-panel px-2 font-mono text-[11px] font-bold text-foreground transition-colors hover:bg-panel-hover"
+        >
+          <span className={lang === 'pl' ? 'text-primary' : 'text-muted-foreground'}>PL</span>
+          <span className="mx-0.5 text-muted-foreground/50">/</span>
+          <span className={lang === 'en' ? 'text-primary' : 'text-muted-foreground'}>EN</span>
+        </button>
 
         {/* Global odds format selector: DEC (EU) · HK (Asia) · MY (SE Asia) · UK · US (desktop/tablet) */}
         <div className="hidden sm:inline-flex notranslate" translate="no">
@@ -207,8 +224,10 @@ export function Header({
           </Select>
         </div>
 
-        {/* Watchlist (saved interesting matches) */}
-        <WatchlistDrawer />
+        {/* Watchlist (desktop/tablet; on mobile inside nav drawer so Sign in stays visible at 390px) */}
+        <div className="hidden sm:inline-flex">
+          <WatchlistDrawer />
+        </div>
 
         {/* Support & Feedback (desktop/tablet; on mobile inside navigation drawer) */}
         <div className="hidden sm:inline-flex">
@@ -221,33 +240,32 @@ export function Header({
             variant="outline"
             size="sm"
             className={cn(
-              'h-8 shrink-0 gap-1 px-2.5 text-xs font-bold transition-colors sm:gap-1.5 sm:px-3',
+              'h-8 shrink-0 gap-1 px-2 text-xs font-bold transition-colors sm:gap-1.5 sm:px-3',
               isSubscriber
                 ? 'border-gold-solid bg-gold-solid text-white hover:opacity-90'
                 : 'border-gold-solid bg-gold-tint text-on-gold-tint hover:bg-gold-solid hover:text-white',
             )}
-            title={isSubscriber ? 'PicklyPro Pass active, manage plan' : 'Unlock Grade A, Smart Money & Full Tables'}
+            title={isSubscriber ? t('PicklyPro Pass aktywny', 'PicklyPro Pass active, manage plan') : t('Odblokuj Grade A i Smart Money', 'Unlock Grade A, Smart Money & Full Tables')}
           >
             <Crown className="h-3.5 w-3.5" />
-            <span className="sm:hidden">Pass</span>
             <span className="hidden sm:inline">{isSubscriber ? 'Pro Pass' : 'PicklyPro Pass'}</span>
           </Button>
         </Link>
 
-        {/* Auth controls */}
+        {/* Auth controls — always visible on 390px mobile */}
         {user ? (
-          <div className="flex items-center gap-1">
+          <div className="flex items-center gap-1 shrink-0">
             <span className="hidden md:inline text-xs text-muted-foreground truncate max-w-[140px]">
               {user.email}
             </span>
-            <Button variant="ghost" size="icon" className="h-8 w-8 shrink-0" onClick={() => signOut()} title="Sign out">
+            <Button variant="ghost" size="icon" className="h-8 w-8 shrink-0" onClick={() => signOut()} title={t('Wyloguj', 'Sign out')}>
               <LogOut className="h-4 w-4" />
             </Button>
           </div>
         ) : (
-          <Button variant="outline" size="sm" onClick={() => setAuthOpen(true)} className="h-8 shrink-0 gap-1.5 px-2 sm:px-3">
+          <Button variant="outline" size="sm" onClick={() => setAuthOpen(true)} className="h-8 shrink-0 gap-1.5 px-2 sm:px-3" aria-label={t('Zaloguj się', 'Sign in')}>
             <LogIn className="h-3.5 w-3.5" />
-            <span className="hidden sm:inline">Sign in</span>
+            <span className="hidden sm:inline">{t('Zaloguj', 'Sign in')}</span>
           </Button>
         )}
 

@@ -356,11 +356,13 @@ export function LiveMatchPanel({
   liveScore,
   enabled,
   compact = false,
+  hideScoreboard = false,
 }: {
   match: Match
   liveScore?: LiveScore | null
   enabled: boolean
   compact?: boolean
+  hideScoreboard?: boolean
 }) {
   const { fmtOdds } = useOddsFormat()
   const eventId = match.eventId || liveScore?.eventId || ''
@@ -526,7 +528,8 @@ export function LiveMatchPanel({
         ? 'border-live-solid/55 bg-card'
         : 'border-border bg-card',
     )}>
-      {/* ── Broadcast Scoreboard Header with real team logos ── */}
+      {/* ── Broadcast Scoreboard Header with real team logos (omitted when MatchHeaderHero sits right above) ── */}
+      {!hideScoreboard && (
       <div className="rounded-xl border border-border/70 bg-background/80 p-3 sm:p-4 space-y-2.5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <Badge translate="no" className={cn('notranslate gap-1.5 px-2.5 py-0.5 text-[11px] font-bold', isLive ? 'bg-red-600 text-white shadow-xs' : 'bg-zinc-600 text-white')}>
@@ -599,6 +602,7 @@ export function LiveMatchPanel({
           </div>
         )}
       </div>
+      )}
 
       {/* ── PicklyPro Prediction & Live Pick Tracker Banner ── */}
       {hasPredictionBanner && (

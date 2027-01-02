@@ -27,12 +27,14 @@ import {
 } from '@/components/ui/dropdown-menu'
 import { cn } from '@/lib/utils'
 import { useFilterStore } from '@/store/filterStore'
+import { useLang } from '@/store/languageStore'
 import { FilterBar } from './FilterBar'
 
 const QUICK_CHIPS = [
   {
     id: 'grade-a',
-    label: 'Grade A',
+    labelEn: 'Grade A',
+    labelPl: 'Grade A',
     icon: Crown,
     activeColor: 'bg-gold-solid text-white border-gold-solid font-bold',
     filter: { gradeFilter: 'A' as const },
@@ -42,7 +44,8 @@ const QUICK_CHIPS = [
   },
   {
     id: 'ai-picks',
-    label: 'Model picks',
+    labelEn: 'Model picks',
+    labelPl: 'Typy modelu',
     icon: Sparkles,
     activeColor: 'bg-gold-tint text-on-gold-tint border-gold-solid font-bold',
     filter: { geminiRecommendation: 'HIGH' as const, hasPredictions: true },
@@ -52,7 +55,8 @@ const QUICK_CHIPS = [
   },
   {
     id: 'value-bets',
-    label: 'Value',
+    labelEn: 'Value',
+    labelPl: 'Value',
     icon: Zap,
     activeColor: 'bg-ev-tint text-on-ev-tint border-ev-solid font-bold',
     filter: { hasPredictions: true },
@@ -62,7 +66,8 @@ const QUICK_CHIPS = [
   },
   {
     id: 'high-conf',
-    label: 'High confidence',
+    labelEn: 'High confidence',
+    labelPl: 'Pewne 70%+',
     icon: Target,
     activeColor: 'bg-cobalt-tint text-on-cobalt-tint border-cobalt-solid font-bold',
     filter: { minConfidence: 70, hasPredictions: true },
@@ -73,13 +78,14 @@ const QUICK_CHIPS = [
 ]
 
 const SORT_OPTIONS = [
-  { label: 'Time', value: 'time' as const },
-  { label: 'Confidence', value: 'confidence' as const },
-  { label: 'Sport', value: 'sport' as const },
+  { labelEn: 'Time', labelPl: 'Godzina', value: 'time' as const },
+  { labelEn: 'Confidence', labelPl: 'Pewność', value: 'confidence' as const },
+  { labelEn: 'Sport', labelPl: 'Sport', value: 'sport' as const },
 ]
 
 export function CompactFilters({ matchCount }: { matchCount?: number }) {
   const filters = useFilterStore()
+  const { isPl, t } = useLang()
   const [sheetOpen, setSheetOpen] = useState(false)
 
   const toggleChip = (chip: typeof QUICK_CHIPS[number]) => {
@@ -100,7 +106,7 @@ export function CompactFilters({ matchCount }: { matchCount?: number }) {
         <div className="relative min-w-0 flex-1 sm:w-[220px] sm:flex-none">
           <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground" />
           <Input
-            placeholder="Search teams, leagues..."
+            placeholder={t('Szukaj drużyn, lig...', 'Search teams, leagues...')}
             value={filters.search}
             onChange={(e) => filters.setSearch(e.target.value)}
             className="h-8 pl-8 pr-8 text-xs"
@@ -124,7 +130,10 @@ export function CompactFilters({ matchCount }: { matchCount?: number }) {
               <Button variant="ghost" size="sm" className="h-8 gap-1 px-2 text-xs shrink-0" aria-label="Sort matches">
                 <ArrowUpDown className="h-3.5 w-3.5" />
                 <span className="hidden sm:inline">
-                  {SORT_OPTIONS.find(o => o.value === filters.sortBy)?.label ?? 'Sort'}
+                  {(() => {
+                    const found = SORT_OPTIONS.find(o => o.value === filters.sortBy)
+                    return found ? (isPl ? found.labelPl : found.labelEn) : t('Sortuj', 'Sort')
+                  })()}
                 </span>
               </Button>
             </DropdownMenuTrigger>
@@ -138,7 +147,7 @@ export function CompactFilters({ matchCount }: { matchCount?: number }) {
                   }}
                   className={cn('justify-between gap-2', filters.sortBy === opt.value && 'font-bold')}
                 >
-                  <span>{opt.label}</span>
+                  <span>{isPl ? opt.labelPl : opt.labelEn}</span>
                   {filters.sortBy === opt.value && (
                     <span className="text-[10px] text-muted-foreground uppercase">
                       {filters.sortOrder}
@@ -154,7 +163,7 @@ export function CompactFilters({ matchCount }: { matchCount?: number }) {
             <SheetTrigger asChild>
               <Button variant="ghost" size="sm" className="relative h-8 gap-1 px-2 text-xs shrink-0" aria-label="All filters">
                 <SlidersHorizontal className="h-3.5 w-3.5" />
-                <span className="hidden sm:inline">Filters</span>
+                <span className="hidden sm:inline">{t('Filtry', 'Filters')}</span>
                 {filters.activeFilterCount > 0 && (
                   <Badge className="absolute -top-0.5 -right-0.5 flex h-4 w-4 items-center justify-center p-0 text-[9px] bg-primary text-primary-foreground">
                     {filters.activeFilterCount}
@@ -164,7 +173,7 @@ export function CompactFilters({ matchCount }: { matchCount?: number }) {
             </SheetTrigger>
             <SheetContent side="right" className="w-[330px] sm:w-[400px] overflow-y-auto px-4">
               <SheetHeader className="pb-2">
-                <SheetTitle>Filters</SheetTitle>
+                <SheetTitle>{t('Filtry', 'Filters')}</SheetTitle>
               </SheetHeader>
               <div className="mt-2">
                 <FilterBar
@@ -185,7 +194,7 @@ export function CompactFilters({ matchCount }: { matchCount?: number }) {
               className="h-8 gap-1 px-2 text-xs text-muted-foreground shrink-0"
             >
               <X className="h-3.5 w-3.5" />
-              <span className="hidden sm:inline">Clear</span>
+              <span className="hidden sm:inline">{t('Wyczyść', 'Clear')}</span>
             </Button>
           )}
         </div>
@@ -218,7 +227,7 @@ export function CompactFilters({ matchCount }: { matchCount?: number }) {
               )}
             >
               <Icon className="h-3 w-3 shrink-0" />
-              {chip.label}
+              {isPl ? chip.labelPl : chip.labelEn}
             </Button>
           )
         })}

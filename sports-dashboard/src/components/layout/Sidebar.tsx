@@ -10,6 +10,7 @@ import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
 import { PicklyLogo, PicklyMark } from '@/components/shared/PicklyLogo'
 import { useSubscription } from '@/hooks/useSubscription'
+import { useLang } from '@/store/languageStore'
 import { FESTIVE_HOLIDAY_ENABLED, HOLIDAY_PROMO, isHolidayPromoActive } from '@/lib/festive'
 import { NAV_GROUPS } from './navConfig'
 
@@ -22,6 +23,7 @@ export function SidebarNavContent({
 }) {
   const pathname = usePathname()
   const { isSubscriber, isVip, isOwner } = useSubscription()
+  const { isPl } = useLang()
 
   return (
     <div className="flex h-full flex-col">
@@ -31,17 +33,18 @@ export function SidebarNavContent({
           <div key={group.title} className="space-y-1">
             {!collapsed && (
               <p className="px-2.5 pb-1 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground/70">
-                {group.title}
+                {isPl && group.titlePl ? group.titlePl : group.title}
               </p>
             )}
-            {group.items.map(({ href, label, icon: Icon, badge, liveDot }) => {
+            {group.items.map(({ href, label, labelPl, icon: Icon, badge, liveDot }) => {
+              const displayLabel = isPl && labelPl ? labelPl : label
               const active = href === '/' ? pathname === '/' : pathname === href || pathname.startsWith(`${href}/`)
               return (
                 <Link
                   key={href}
                   href={href}
                   onClick={onNavigate}
-                  title={collapsed ? label : undefined}
+                  title={collapsed ? displayLabel : undefined}
                   className={cn(
                     'group relative flex items-center gap-2.5 rounded-md border px-2.5 py-2 text-[13px] font-medium transition-colors',
                     collapsed && 'justify-center px-0',
@@ -58,7 +61,7 @@ export function SidebarNavContent({
                   />
                   {!collapsed && (
                     <>
-                      <span className="min-w-0 flex-1 truncate">{label}</span>
+                      <span className="min-w-0 flex-1 truncate">{displayLabel}</span>
                       {liveDot && (
                         <span
                           className={cn(

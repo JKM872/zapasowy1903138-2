@@ -32,27 +32,50 @@ function getAuthToken(): string {
   }
 }
 
-async function fetchApi<T>(endpoint: string, options?: RequestInit & { auth?: boolean }): Promise<T> {
+async function fetchApi<T>(
+  endpoint: string,
+  options?: RequestInit & { auth?: boolean; timeoutMs?: number },
+): Promise<T> {
   const url = `${API_BASE_URL}${endpoint}`
+  const { auth, timeoutMs = 18_000, signal: externalSignal, ...fetchOpts } = options ?? {}
   const headers: Record<string, string> = {
     'Content-Type': 'application/json',
-    ...(options?.headers as Record<string, string> ?? {}),
+    ...(fetchOpts.headers as Record<string, string> ?? {}),
   }
 
   // Attach auth token when available (unless explicitly disabled).
   // Needed on GET /api/matches too, so the server can unlock Grade A for
   // active subscribers via the paywall.
-  if (options?.auth !== false && !headers['Authorization']) {
+  if (auth !== false && !headers['Authorization']) {
     const token = getAuthToken()
     if (token) headers['Authorization'] = token
   }
 
-  const res = await fetch(url, { ...options, headers })
-  if (!res.ok) {
-    const body = await res.text().catch(() => '')
-    throw new Error(`API Error ${res.status}: ${res.statusText}${body ? ` - ${body}` : ''}`)
+  // Guard against stalled backend requests freezing buttons/spinners indefinitely.
+  const controller = new AbortController()
+  const onExternalAbort = () => controller.abort()
+  if (externalSignal) {
+    if (externalSignal.aborted) controller.abort()
+    else externalSignal.addEventListener('abort', onExternalAbort, { once: true })
   }
-  return res.json()
+  const timer = timeoutMs > 0 ? setTimeout(() => controller.abort(), timeoutMs) : null
+
+  try {
+    const res = await fetch(url, { ...fetchOpts, headers, signal: controller.signal })
+    if (!res.ok) {
+      const body = await res.text().catch(() => '')
+      throw new Error(`API Error ${res.status}: ${res.statusText}${body ? ` - ${body}` : ''}`)
+    }
+    return res.json()
+  } catch (err) {
+    if (err instanceof DOMException && err.name === 'AbortError' && !externalSignal?.aborted) {
+      throw new Error('Request timed out. Please try again.')
+    }
+    throw err
+  } finally {
+    if (timer !== null) clearTimeout(timer)
+    if (externalSignal) externalSignal.removeEventListener('abort', onExternalAbort)
+  }
 }
 
 // ---------------------------------------------------------------------------
@@ -235,10 +258,13 @@ export interface ApiBet {
 
 export interface ApiBetStats {
   total_bets: number
-  won: number
-  lost: number
-  pending: number
-  void_count: number
+  won?: number
+  lost?: number
+  pending?: number
+  won_bets?: number
+  lost_bets?: number
+  pending_bets?: number
+  void_count?: number
   win_rate: number | null
   total_staked: number
   total_profit: number
@@ -1508,6 +1534,17 @@ export interface ArticleModelPick {
   locked?: boolean
 }
 
+export interface EditorialArticleLocale {
+  headline?: string
+  deck?: string
+  tacticalAngle?: string
+  quickVerdict?: string
+  keyTakeaways?: string[]
+  sections?: ArticleSection[]
+  verdictSummary?: string
+  riskNote?: string
+}
+
 export interface EditorialArticle {
   id: string
   slug: string
@@ -1523,13 +1560,20 @@ export interface EditorialArticle {
   headline: string
   deck: string
   tacticalAngle?: string
+  quickVerdict?: string
+  riskNote?: string
   keyTakeaways: string[]
   sections: ArticleSection[]
   verdictSummary?: string
+  pl?: EditorialArticleLocale | null
   keyMetrics?: { label: string; value: string }[]
   availability?: {
     home?: { player?: string; status?: string }[]
     away?: { player?: string; status?: string }[]
+    homeAbsences?: { player?: string; status?: string }[]
+    awayAbsences?: { player?: string; status?: string }[]
+    expectedHome?: string[]
+    expectedAway?: string[]
   } | null
   droppingOdds?: {
     dropPct?: number | null

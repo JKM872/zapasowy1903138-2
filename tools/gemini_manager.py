@@ -41,8 +41,8 @@ GENERATE_URL = 'https://generativelanguage.googleapis.com/v1beta/models/{model}:
 EDITORIAL_MODELS = [
     m.strip() for m in os.getenv(
         'GEMINI_EDITORIAL_MODELS',
-        # Prioritize Unlimited-RPD Gemini 4 models first so daily newsroom never exhausts RPD caps
-        'gemini-4-neon,gemini-4-carbon,gemini-4-argon,gemini-4-hydrogen,gemini-3.8-flash,gemini-3.5-flash-lite,gemini-3.7-flash,gemini-3.5-flash,gemma-4-31b-it,gemma-4-26b-a4b-it,gemini-2.5-flash,gemini-2.5-flash-lite',
+        # Fast, reliable Gemini models first so newsroom never stalls out with textCalls=0
+        'gemini-2.5-flash,gemini-4-neon,gemini-4-argon,gemini-3.8-flash,gemini-2.5-flash-lite,gemini-4-carbon,gemini-4-hydrogen,gemma-4-31b-it',
     ).split(',') if m.strip()
 ]
 IMAGE_MODELS = [
@@ -404,12 +404,17 @@ def generate_text(
         return None, None, []
 
     chain = models or EDITORIAL_MODELS
-    # If Google Search Grounding is requested, try grounded pass first, then non-grounded fallback
-    tool_modes = ([True, False] if use_google_search else [False])
+    # If Google Search Grounding is requested, try grounded pass ONLY on top 2 models
+    # with a short timeout so we always have plenty of budget for fast non-grounded JSON mode.
+    passes: List[Tuple[bool, List[str], int]] = (
+        [(True, chain[:2], min(timeout, 22)), (False, chain, min(timeout, 25))]
+        if use_google_search
+        else [(False, chain, min(timeout, 25))]
+    )
     deadline = time.monotonic() + max_total_s if max_total_s > 0 else None
 
-    for grounded in tool_modes:
-        for model in chain:
+    for grounded, pass_models, req_timeout in passes:
+        for model in pass_models:
             for key in keys:
                 if deadline is not None and time.monotonic() >= deadline:
                     return None, None, []
@@ -435,7 +440,7 @@ def generate_text(
                         GENERATE_URL.format(model=model),
                         headers={'x-goog-api-key': key, 'Content-Type': 'application/json'},
                         json=body,
-                        timeout=timeout,
+                        timeout=req_timeout,
                     )
                 except Exception:
                     _set_cooldown(key, bucket, 300)

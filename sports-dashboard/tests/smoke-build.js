@@ -79,7 +79,7 @@ const newMarkers = [
   { pattern: /LeagueGroup|CollapsibleTrigger/i, name: 'LeagueGroup reference' },
   // Three-column bookmaker shell
   { pattern: /Sports/, name: 'SportSidebar heading' },
-  { pattern: /lg:grid-cols-\[232px/i, name: 'EventsShell column template' },
+  { pattern: /lg:grid-cols-\[(?:224|232)px/i, name: 'EventsShell column template' },
   { pattern: /viewBox/i, name: 'Inline SVG icons' },
   // Text strings that survive minification
   { pattern: /Model picks/, name: 'CompactFilters: model picks chip' },

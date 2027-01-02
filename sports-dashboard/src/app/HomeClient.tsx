@@ -66,6 +66,7 @@ export function HomeClient() {
       <EventsShell
         sportCounts={sportCounts}
         matches={matches}
+        isLoading={isLoading}
         aside={
           <SafeBoundary compact fallbackTitle="Analysis slip unavailable">
             <AnalysisBasket />

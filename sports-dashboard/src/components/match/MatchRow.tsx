@@ -25,10 +25,20 @@ import { MovementCausePill, OddsMoveBadge, TeamNewsBadge } from './PickSignals'
 import { MatchStandingsPanel } from './MatchStandingsPanel'
 import { useWatchlistStore, watchlistKey } from '@/store/watchlistStore'
 import { useLiveWatchStore } from '@/store/liveWatchStore'
+import { useLang } from '@/store/languageStore'
 
 const INDIVIDUAL_STANDINGS_SPORTS = new Set([
   'tennis', 'table_tennis', 'badminton', 'darts', 'snooker', 'mma', 'boxing',
 ])
+
+/** Normalize trailing Polish ' K' (Kobiety) team suffix cleanly by active language. */
+function formatTeamDisplayName(name: string, isPl: boolean): string {
+  if (!name) return ''
+  if (!isPl) {
+    return name.replace(/\s+K$/, ' (W)')
+  }
+  return name
+}
 
 interface Props {
   match: Match
@@ -56,6 +66,7 @@ export function MatchRow({
   onPick,
   selectedOutcomes = [],
 }: Props) {
+  const { isPl, t } = useLang()
   const [tableOpen, setTableOpen] = useState(false)
   const showTableToggle = !match.locked && !INDIVIDUAL_STANDINGS_SPORTS.has(match.sport)
   const rawHomeRank = match.picklyEngine?.standings?.home?.rank
@@ -189,6 +200,11 @@ export function MatchRow({
     )
   }
 
+  const isHighConviction =
+    !match.locked &&
+    (match.predictionGrade === 'A' ||
+      (typeof match.scoring?.ev === 'number' && match.scoring.ev >= 0.04))
+
   return (
     /* The row itself is not a button: it contains odds buttons and a paywall
        link, and nesting interactive elements is invalid. Clicking anywhere opens
@@ -198,26 +214,41 @@ export function MatchRow({
     <div
       onClick={() => onSelect?.(match)}
       className={cn(
-        'group cursor-pointer items-stretch transition-colors',
+        'group relative cursor-pointer items-stretch border-l-[3px] transition-colors',
         gridClass,
         'hover:bg-panel-hover',
-        isLive && 'bg-live-tint/20',
+        isLive
+          ? 'border-l-live-solid bg-live-tint/15'
+          : match.predictionGrade === 'A'
+            ? 'border-l-gold-solid bg-gold-tint/10'
+            : isHighConviction
+              ? 'border-l-ev-solid'
+              : 'border-l-transparent',
       )}
     >
-      {/* ─── Time + Watchlist bookmark ─── */}
-      <div className="flex flex-col items-center justify-center gap-1 border-r border-border/30 py-2 text-muted-foreground">
+      {/* ─── Time / Live minute + Watchlist bookmark (clean 54px SofaScore style, never clips) ─── */}
+      <div className="flex flex-col items-center justify-center gap-1 border-r border-border/30 px-1 py-2 text-muted-foreground">
         {isLive ? (
-          <LiveScoreBadge liveScore={liveScore} className="px-1 py-0 text-[10px]" />
+          <span className="inline-flex items-center gap-1 rounded bg-live-solid px-1.5 py-0.5 font-mono text-[10px] font-bold leading-none text-white tabular-nums">
+            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-white" />
+            {liveScore?.status === 'halftime'
+              ? 'HT'
+              : liveScore?.time
+                ? `${liveScore.time}'`
+                : 'LIVE'}
+          </span>
         ) : isFinished ? (
-          <span className="text-[11px] font-medium">FT</span>
+          <span className="rounded bg-muted px-1.5 py-0.5 font-mono text-[10px] font-semibold text-muted-foreground">
+            FT
+          </span>
         ) : (
-          <LocalTime date={match.date} time={match.time} className="text-[11px] font-medium" />
+          <LocalTime date={match.date} time={match.time} className="font-mono text-[11px] font-medium tabular-nums" />
         )}
         <button
           type="button"
           onClick={handleToggleWatch}
-          aria-label={isSaved ? 'Remove from saved matches' : 'Save interesting match'}
-          title={isSaved ? 'Saved in Watchlist (click to remove)' : 'Save match to Watchlist'}
+          aria-label={isSaved ? t('Usuń z zapisanych', 'Remove from saved matches') : t('Zapisz mecz', 'Save interesting match')}
+          title={isSaved ? t('Zapisano w obserwowanych', 'Saved in Watchlist (click to remove)') : t('Dodaj do obserwowanych', 'Save match to Watchlist')}
           className={cn(
             'rounded p-0.5 transition-colors hover:bg-accent',
             isSaved ? 'text-amber-500' : 'text-muted-foreground/40 hover:text-foreground',
@@ -228,9 +259,10 @@ export function MatchRow({
       </div>
 
       {/* ─── Teams, form, model verdict ─── */}
-      <div className="flex min-w-0 flex-col justify-center gap-1 px-2 py-2 text-left">
+      <div className="flex min-w-0 flex-col justify-center gap-1 px-2.5 py-2 text-left">
         {(['home', 'away'] as const).map(side => {
-          const name = side === 'home' ? match.homeTeam : match.awayTeam
+          const rawName = side === 'home' ? match.homeTeam : match.awayTeam
+          const name = formatTeamDisplayName(rawName, isPl)
           const form = side === 'home' ? match.homeForm : match.awayForm
           const rank = side === 'home' ? homeRank : awayRank
           const score = side === 'home' ? liveScore?.homeScore : liveScore?.awayScore
@@ -243,7 +275,7 @@ export function MatchRow({
           return (
             <div
               key={side}
-              className="grid grid-cols-[28px_minmax(0,1fr)_auto_auto] items-center gap-2"
+              className="grid grid-cols-[26px_minmax(0,1fr)_auto_auto] items-center gap-2"
             >
               <SideAvatar match={match} side={side} size="sm" />
               <div className="flex min-w-0 items-center gap-1.5">
@@ -266,7 +298,7 @@ export function MatchRow({
                         ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
                         : 'bg-sky-500/15 text-sky-700 dark:text-sky-300',
                     )}
-                    title={`Table position #${rank}`}
+                    title={t(`Miejsce w tabeli #${rank}`, `Table position #${rank}`)}
                   >
                     #{rank}
                   </span>
@@ -276,7 +308,7 @@ export function MatchRow({
                 <FormTimeline
                   form={form}
                   teamName={name}
-                  maxItems={3}
+                  maxItems={4}
                   className="hidden shrink-0 sm:flex"
                 />
               ) : (
@@ -284,9 +316,9 @@ export function MatchRow({
               )}
               <span
                 className={cn(
-                  'min-w-[1.25rem] text-center font-mono text-[13px] font-bold tabular-nums',
+                  'min-w-[1.4rem] text-center font-mono text-[13px] font-bold tabular-nums',
                   isLive
-                    ? 'rounded-sm bg-live-solid px-1 py-0 text-white'
+                    ? 'rounded bg-live-solid px-1.5 py-0 text-white'
                     : 'text-foreground',
                 )}
               >
@@ -296,15 +328,14 @@ export function MatchRow({
           )
         })}
 
-        {/* Model verdict line: grade, pick, probability, paywall notice. Detailed
-            breakdowns live in the match dialog, not here. */}
+        {/* Clean, low-noise SofaScore-style verdict strip: Grade + Pick + Odds Drop + Table */}
         <div className="flex min-w-0 flex-wrap items-center gap-1.5 pt-0.5">
           <GradeBadge grade={match.predictionGrade} />
 
           {pick && pickDisplayName && (
             <span className="inline-flex min-w-0 max-w-full items-center gap-1.5 whitespace-nowrap rounded border border-ev-solid/55 bg-ev-tint/85 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-on-ev-tint">
               <span className="truncate max-w-[140px]" title={pickDisplayName}>
-                Pick: {pickDisplayName}
+                {t('Typ', 'Pick')}: {formatTeamDisplayName(pickDisplayName, isPl)}
               </span>
               {match.scoring?.prob != null && match.scoring.prob > 0 && (
                 <span className="shrink-0 tabular-nums opacity-90">

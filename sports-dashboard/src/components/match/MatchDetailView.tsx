@@ -49,11 +49,23 @@ const NON_CITY_CLUB_WORDS = new Set([
   'club', 'united', 'city', 'town', 'sporting', 'real', 'inter', 'athletic',
   'atletico', 'dynamo', 'dinamo', 'lokomotiv', 'spartak', 'youth', 'reserves',
   'u19', 'u20', 'u21', 'u23', 'ii', 'iii', 'women', 'ladies',
+  'shorta', 'ittihad', 'ahly', 'ahli', 'hilal', 'zamalek', 'shabab', 'wahda',
+  'ain', 'jaish', 'olympic', 'rovers', 'wanderers', 'rangers', 'hotspur',
+  'albion', 'athletics', 'forest', 'county', 'palace', 'villa', 'argyle',
+  'police', 'army', 'defence', 'defense', 'stars', 'eagles', 'lions', 'tigers',
+  'warriors', 'wolves', 'bulls', 'bears', 'hawks', 'sharks', 'kings', 'queens',
 ])
+
+const NON_CITY_PREFIXES = /^(?:al|el|fc|sc|cf|ac|as|fk|sk|nk|ks|cd|ud|sd|ca|cs)\s+/i
 
 function guessOutdoorCity(match: Match | null): string {
   if (!match || !OUTDOOR_SPORTS.has(match.sport)) return ''
   const raw = match.homeTeam?.trim() ?? ''
+  // Avoid mis-parsing Arabic/club names like "Al Shorta" or "FC Rangers" as cities
+  if (NON_CITY_PREFIXES.test(raw)) {
+    const tokens = raw.split(/\s+/)
+    if (tokens.length <= 2) return ''
+  }
   const candidate = raw.split(/\s+/).pop() ?? ''
   const low = candidate.toLowerCase().replace(/[^a-z]/g, '')
   if (candidate.length < 3 || candidate.endsWith('.') || !low || NON_CITY_CLUB_WORDS.has(low)) return ''
@@ -117,7 +129,7 @@ export function MatchDetailView({
   onBack,
   inDialog = false,
 }: Props) {
-  const isOutdoor = OUTDOOR_SPORTS.has(match.sport)
+  const isOutdoor = OUTDOOR_SPORTS.has(match.sport) && Boolean(guessOutdoorCity(match))
 
   const wKey = !match.locked ? watchlistKey(match.sport, match.date, match.homeTeam, match.awayTeam) : ''
   const isSaved = useWatchlistStore((s) => Boolean(wKey) && s.items.some((i) => i.key === wKey))
@@ -355,7 +367,7 @@ export function MatchDetailView({
           {showLiveTab && (
             <TabsContent value="live" className="mt-4 min-w-0">
               <SafeBoundary compact fallbackTitle="Live panel unavailable">
-                <LiveMatchPanel match={match} liveScore={liveScore} enabled compact={false} />
+                <LiveMatchPanel match={match} liveScore={liveScore} enabled compact={false} hideScoreboard />
               </SafeBoundary>
             </TabsContent>
           )}
@@ -364,7 +376,7 @@ export function MatchDetailView({
           <TabsContent value="predictions" className="mt-4 min-w-0 space-y-4">
             {isLiveNow && showLiveTab && (
               <SafeBoundary compact fallbackTitle="Live panel unavailable">
-                <LiveMatchPanel match={match} liveScore={liveScore} enabled compact />
+                <LiveMatchPanel match={match} liveScore={liveScore} enabled compact hideScoreboard />
               </SafeBoundary>
             )}
             {(match.oddsMove || match.teamNews) && (

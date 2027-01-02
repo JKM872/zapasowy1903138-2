@@ -38,6 +38,17 @@ export interface StaticArticleDecisionManager {
   confidence?: number
 }
 
+export interface StaticArticleLocale {
+  headline?: string
+  deck?: string
+  tacticalAngle?: string
+  quickVerdict?: string
+  riskNote?: string
+  keyTakeaways?: string[]
+  sections?: StaticArticleSection[]
+  verdictSummary?: string
+}
+
 export interface StaticArticle {
   id: string
   slug: string
@@ -51,9 +62,12 @@ export interface StaticArticle {
   headline: string
   deck: string
   tacticalAngle?: string
+  quickVerdict?: string
+  riskNote?: string
   keyTakeaways: string[]
   sections: StaticArticleSection[]
   verdictSummary?: string
+  pl?: StaticArticleLocale | null
   keyMetrics: StaticArticleMetric[]
   coverPath?: string | null
   coverSource?: string | null
@@ -366,12 +380,19 @@ function resolveArticlesJsonPath(): string | null {
 }
 
 function sanitizeStaticArticle(raw: StaticArticle): StaticArticle {
+  const cleanedMetrics = Array.isArray(raw.keyMetrics)
+    ? raw.keyMetrics.filter((m) => (m?.label || '').toLowerCase() !== 'lineup alerts')
+    : []
+  const cleaned: StaticArticle = {
+    ...raw,
+    keyMetrics: cleanedMetrics,
+  }
   const grade = (raw.modelPick?.grade || '').toUpperCase()
   if (grade !== 'A') {
-    return raw
+    return cleaned
   }
   return {
-    ...raw,
+    ...cleaned,
     modelPick: {
       grade: 'A',
       market: raw.modelPick?.market,

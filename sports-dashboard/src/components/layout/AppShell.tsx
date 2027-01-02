@@ -6,7 +6,6 @@
 import { useSyncExternalStore, type ReactNode } from 'react'
 import { Sidebar } from './Sidebar'
 import { Header } from './Header'
-import { LiveHeartbeatBar } from './LiveHeartbeatBar'
 import { Footer } from './Footer'
 import { FestiveOverlay } from '@/components/shared/FestiveOverlay'
 import { FestiveBanner } from '@/components/shared/FestiveBanner'
@@ -61,7 +60,6 @@ export function AppShell({ children }: { children: ReactNode }) {
       <div className="flex min-w-0 flex-1 flex-col">
         <Header collapsed={collapsed} onToggleSidebar={toggleSidebar} />
         <FestiveBanner />
-        <LiveHeartbeatBar />
         <main className="min-w-0 flex-1">{children}</main>
         <Footer />
       </div>

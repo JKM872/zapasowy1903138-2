@@ -8,9 +8,41 @@ import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 
 function Dialog({
+  open,
+  onOpenChange,
   ...props
 }: React.ComponentProps<typeof DialogPrimitive.Root>) {
-  return <DialogPrimitive.Root data-slot="dialog" {...props} />
+  // Safety guard: Radix modal layers (especially with nested portals/selects)
+  // can occasionally leave `pointer-events: none` stuck on <body> after close,
+  // freezing all clicks on the page. Always release body pointer-events when closed.
+  React.useEffect(() => {
+    if (open) return
+    const timer = window.setTimeout(() => {
+      const anyOpen = document.querySelector('[data-slot="dialog-content"][data-state="open"]')
+      if (!anyOpen && document.body.style.pointerEvents === 'none') {
+        document.body.style.pointerEvents = ''
+      }
+    }, 180)
+    return () => window.clearTimeout(timer)
+  }, [open])
+
+  React.useEffect(() => {
+    return () => {
+      const anyOpen = document.querySelector('[data-slot="dialog-content"][data-state="open"]')
+      if (!anyOpen && document.body.style.pointerEvents === 'none') {
+        document.body.style.pointerEvents = ''
+      }
+    }
+  }, [])
+
+  return (
+    <DialogPrimitive.Root
+      data-slot="dialog"
+      open={open}
+      onOpenChange={onOpenChange}
+      {...props}
+    />
+  )
 }
 
 function DialogTrigger({

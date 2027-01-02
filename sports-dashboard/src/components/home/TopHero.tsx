@@ -20,6 +20,7 @@ import { getTopPicks, topTodayLine, type TopPick } from '@/lib/api'
 import { EntityAvatar } from '@/components/match/SideAvatar'
 import { AddToPicksButton } from '@/components/shared/AddToPicksButton'
 import { useAuthStore } from '@/store/authStore'
+import { useLang } from '@/store/languageStore'
 import { useSubscription } from '@/hooks/useSubscription'
 
 function splitMatch(match: string): [string, string] {
@@ -95,6 +96,7 @@ export function TopHero() {
   const user = useAuthStore(s => s.user)
   const initialized = useAuthStore(s => s.initialized)
   const { isSubscriber: subActive } = useSubscription()
+  const { t } = useLang()
   const { data } = useQuery({
     queryKey: ['top-picks', user?.id ?? 'anon', subActive ? 'pro' : 'free'],
     queryFn: getTopPicks,
@@ -117,28 +119,25 @@ export function TopHero() {
   const statusLine = topTodayLine(data.todayStatus)
 
   return (
-    <section className="border-b border-border bg-card">
-      <div className="mx-auto max-w-[1700px] space-y-2.5 px-2 py-2 sm:px-4">
-        {/* Compact verified ledger command strip — matches sit immediately above the fold */}
-        <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
-          <div className="flex items-center gap-2">
-            <span className="inline-flex items-center gap-1 rounded border border-gold-solid bg-gold-tint px-2 py-0.5 text-[11px] font-bold text-on-gold-tint">
+    <section className="border-b border-border/70 bg-surface-lowest">
+      <div className="mx-auto max-w-[1700px] space-y-2 px-2 py-1.5 sm:px-4">
+        {/* Ultra-slim 1-line verified ledger strip so matches sit immediately above the fold */}
+        <div className="flex items-center gap-2 overflow-x-auto scrollbar-none">
+          <div className="flex shrink-0 items-center gap-1.5">
+            <Link
+              href="/top"
+              className="inline-flex items-center gap-1 rounded border border-gold-solid/80 bg-gold-tint px-2 py-0.5 text-[11px] font-bold text-on-gold-tint hover:opacity-90"
+            >
               <Star className="h-3 w-3 shrink-0" />
               Top Picks
-            </span>
-            {lockedToday > 0 && !isPro && (
-              <span className="inline-flex items-center gap-1 rounded border border-gold-solid/60 bg-gold-tint/60 px-2 py-0.5 font-mono text-[11px] font-bold text-on-gold-tint">
-                <Lock className="h-3 w-3" />
-                {lockedToday} locked today
-              </span>
-            )}
+            </Link>
             {isPro && (
               <Link
                 href="/grade-a"
                 className="inline-flex items-center gap-1 rounded border border-gold-solid bg-gold-solid px-2 py-0.5 text-[11px] font-bold text-white hover:opacity-90"
               >
                 <Crown className="h-3 w-3" />
-                Grade A Hub · Unlocked{openToday.length > 0 ? ` · ${openToday.length} live` : ''}
+                {t('Strefa Grade A', 'Grade A Hub')}{openToday.length > 0 ? ` · ${openToday.length}` : ''}
               </Link>
             )}
           </div>
@@ -147,14 +146,14 @@ export function TopHero() {
           {s.settled > 0 && (
             <Link
               href="/top"
-              className="flex flex-wrap items-center gap-1.5 text-xs transition-opacity hover:opacity-90"
-              title="View full settled record, ROI, CLV and bankroll chart"
+              className="flex shrink-0 items-center gap-1.5 text-xs transition-opacity hover:opacity-90"
+              title={t('Zobacz pełną historię, ROI, CLV i wykres bankrolla', 'View full settled record, ROI, CLV and bankroll chart')}
             >
               <span className="rounded bg-cobalt-tint px-2 py-0.5 font-mono text-[11px] font-bold tabular-nums text-on-cobalt-tint">
-                {s.hitRate != null ? `${s.hitRate.toFixed(1)}%` : '-'} Hit Rate
+                {s.hitRate != null ? `${s.hitRate.toFixed(1)}%` : '-'} {t('skuteczności', 'Hit Rate')}
               </span>
               <span className="hidden rounded bg-ev-tint px-2 py-0.5 font-mono text-[11px] font-bold tabular-nums text-on-ev-tint sm:inline">
-                {s.won}/{s.settled} settled
+                {s.won}/{s.settled} {t('rozliczonych', 'settled')}
               </span>
             </Link>
           )}
@@ -162,15 +161,15 @@ export function TopHero() {
           <span className="hidden text-xs text-muted-foreground xl:inline">
             {statusLine && lockedToday === 0 && openToday.length === 0
               ? statusLine
-              : 'Every settled pick stays public'}
+              : t('Każdy rozliczony typ jest w 100% publiczny', 'Every settled pick stays public')}
           </span>
 
-          <div className="ml-auto flex items-center gap-2">
+          <div className="ml-auto flex shrink-0 items-center gap-2">
             <Link
               href="/top"
               className="hidden items-center gap-1 text-xs font-bold text-primary hover:underline lg:inline-flex"
             >
-              Verified Public Ledger <ArrowRight className="h-3 w-3" />
+              {t('Publiczne wyniki', 'Public Ledger')} <ArrowRight className="h-3 w-3" />
             </Link>
             {recentWins.length > 0 && (
               <Button
@@ -178,23 +177,22 @@ export function TopHero() {
                 variant="ghost"
                 size="sm"
                 onClick={() => setShowWinners(v => !v)}
-                className="h-7 gap-1 px-2 text-xs text-muted-foreground hover:text-foreground"
+                className="h-6 gap-1 px-2 text-xs text-muted-foreground hover:text-foreground"
                 aria-expanded={showWinners}
               >
                 <CheckCircle2 className="h-3.5 w-3.5 text-ev-solid" />
-                <span className="hidden sm:inline">Recent winners</span>
-                <span className="sm:hidden">Winners</span>
+                <span className="hidden sm:inline">{t('Ostatnie trafienia', 'Recent winners')}</span>
+                <span className="sm:hidden">{t('Trafione', 'Wins')}</span>
                 <span className="font-mono tabular-nums opacity-75">({recentWins.length})</span>
                 <ChevronDown className={cn('h-3.5 w-3.5 transition-transform', showWinners && 'rotate-180')} />
               </Button>
             )}
 
             {!isPro && lockedToday > 0 && (
-              <Button asChild size="sm" className="h-7 gap-1.5 border border-gold-solid bg-gold-solid text-xs font-bold text-white hover:opacity-90">
+              <Button asChild size="sm" className="h-6 gap-1 border border-gold-solid bg-gold-solid px-2 text-[11px] font-bold text-white hover:opacity-90">
                 <Link href="/pricing">
                   <Crown className="h-3 w-3" />
-                  <span className="hidden sm:inline">Unlock · $6.99/wk</span>
-                  <span className="sm:hidden">Unlock</span>
+                  <span>{t(`Odblokuj Grade A (${lockedToday})`, `Unlock Grade A (${lockedToday})`)}</span>
                 </Link>
               </Button>
             )}

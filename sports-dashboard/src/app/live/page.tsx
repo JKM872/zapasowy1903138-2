@@ -237,8 +237,11 @@ function PicklyPredictionStrip({ ls }: { ls: LiveScore }) {
           </span>
         )}
         {ls.exactScore && (
-          <span className="hidden rounded bg-background/70 px-1.5 py-0.5 text-[10px] font-semibold tabular-nums sm:inline">
-            Score {ls.exactScore}
+          <span
+            className="hidden rounded border border-border/60 bg-background/70 px-1.5 py-0.5 text-[10px] font-semibold tabular-nums text-muted-foreground sm:inline"
+            title="Pre-match model projected score"
+          >
+            Proj. {ls.exactScore}
           </span>
         )}
         {ls.overUnder && (
@@ -513,9 +516,9 @@ export default function LivePage() {
         )}
       </div>
 
-      {/* Sport pills (single-row scroll, never splits) & search */}
-      <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
-        <div className="flex min-w-0 flex-1 flex-nowrap items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none sm:pb-0">
+      {/* Sport pills (clean wrapping row — never clipped behind search input) & search */}
+      <div className="space-y-2">
+        <div className="flex flex-wrap items-center gap-1.5">
           {LIVE_SPORTS.map((sp) => {
             const cfg = getSportConfig(sp)
             return (
@@ -536,15 +539,15 @@ export default function LivePage() {
               </button>
             )
           })}
-        </div>
-        <div className="relative w-full shrink-0 sm:w-64">
-          <Search className="pointer-events-none absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
-          <Input
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Filter team or league..."
-            className="h-9 pl-8 text-xs"
-          />
+          <div className="relative ml-auto w-full shrink-0 sm:w-64">
+            <Search className="pointer-events-none absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
+            <Input
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Filter team or league..."
+              className="h-9 pl-8 text-xs"
+            />
+          </div>
         </div>
       </div>
 
@@ -655,12 +658,13 @@ export default function LivePage() {
                           </Badge>
                           <button
                             type="button"
-                            onClick={() => {
+                            onClick={(e) => {
+                              e.stopPropagation()
                               const added = toggleWatch(h.eventId)
                               toast(added ? `Watching ${h.homeTeam} vs ${h.awayTeam} LIVE` : 'Removed from Live Watch')
                             }}
                             className={cn(
-                              'rounded-md border p-1 transition-colors',
+                              'relative z-10 inline-flex h-7 w-7 items-center justify-center rounded-md border transition-colors',
                               isPinned
                                 ? 'border-amber-500 bg-amber-500/20 text-amber-600 dark:text-amber-300'
                                 : 'border-border bg-background text-muted-foreground hover:text-foreground',
