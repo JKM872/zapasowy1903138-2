@@ -1,0 +1,561 @@
+{
+  "meta": {
+    "generated_at": "2027-01-02T01:41:46.833631+01:00",
+    "target_date": "2027-01-02",
+    "filter": {
+      "min_odds": 1.35,
+      "max_odds": 2.5,
+      "per_sport_range": true
+    },
+    "totals": {
+      "events": 3,
+      "qualified": 1
+    },
+    "enrichment_status_counts": {
+      "enriched": 1,
+      "resolve_failed": 0,
+      "process_match_error": 0
+    },
+    "skip_reason_counts": {
+      "odds_out_of_range": 2
+    },
+    "odds_change_counts": {
+      "down": 1,
+      "up": 0,
+      "flat": 0,
+      "new": 2
+    },
+    "elapsed_seconds": 62.6,
+    "dry_run": false
+  },
+  "events": [
+    {
+      "league": "France - Top 14",
+      "match_url": "https://www.oddssafari.com/matches/rugby-union/france/top-14/la-rochelle-vs-section-paloise/56206149?MarketTypeID=1301",
+      "match_id": "56206149",
+      "sport_slug": "rugby-union",
+      "sport": "rugby",
+      "home_team": "La Rochelle",
+      "away_team": "Section Paloise",
+      "event_date": "02/01",
+      "event_time": "13:30",
+      "outcome": "2",
+      "open_odds": 3.0,
+      "current_odds": 2.32,
+      "drop_pct": 23.0,
+      "max_odds": 2.39,
+      "sport_page_id": "130",
+      "notes": [],
+      "qualifies": true,
+      "skip_reason": null,
+      "dropped_outcome": "2",
+      "focus_team": "away",
+      "away_team_focus": true,
+      "odds_change": {
+        "prev_odds": 2.44,
+        "prev_seen_at": "2026-12-29T08:15:07+00:00",
+        "current_odds": 2.32,
+        "change_pct": -4.92,
+        "direction": "down",
+        "runs_seen": 3,
+        "first_odds": 2.53,
+        "first_seen_at": "2026-12-28T23:23:16+00:00",
+        "change_from_first_pct": -8.3
+      },
+      "enrichment_status": "enriched",
+      "livesport_url": "https://www.livesport.com/pl/mecz/rugby/section-paloise-G2QYSuX3/stade-rochelais-6o5WuRcP/?mid=SGIdJM4b",
+      "livesport_confidence": 1.0,
+      "enrichment": {
+        "home_team": "Stade Rochelais",
+        "away_team": "Section Paloise",
+        "match_time": "02.01.2027 13:30",
+        "sport": "rugby",
+        "league": null,
+        "h2h_count": 5,
+        "home_wins_in_h2h_last5": 2,
+        "away_wins_in_h2h_last5": 3,
+        "win_rate": 0.6,
+        "qualifies": true,
+        "home_form": [
+          "L",
+          "L",
+          "W",
+          "L",
+          "W"
+        ],
+        "away_form": [
+          "W",
+          "W",
+          "L",
+          "W",
+          "L"
+        ],
+        "home_form_overall": [
+          "L",
+          "L",
+          "W",
+          "L",
+          "W"
+        ],
+        "away_form_overall": [
+          "W",
+          "W",
+          "L",
+          "W",
+          "L"
+        ],
+        "home_form_home": [
+          "L",
+          "W",
+          "W",
+          "L",
+          "W"
+        ],
+        "away_form_away": [
+          "W",
+          "L",
+          "L",
+          "L",
+          "W"
+        ],
+        "home_odds": null,
+        "draw_odds": null,
+        "away_odds": null,
+        "forebet_prediction": "2",
+        "forebet_probability": 50.0,
+        "forebet_over_under": "Over 46.5",
+        "forebet_btts": null,
+        "forebet_exact_score": "26-27",
+        "forebet_avg_goals": 53.3,
+        "sofascore_home_win_prob": 51,
+        "sofascore_draw_prob": 3,
+        "sofascore_away_win_prob": 47,
+        "sofascore_total_votes": 273,
+        "h2h_last5": [
+          {
+            "date": "26.09.26",
+            "home": "Section Paloise",
+            "away": "Stade Rochelais",
+            "score": "39-17",
+            "winner": "home",
+            "raw": "26.09.26 Section Paloise 39-17 Stade Rochelais"
+          },
+          {
+            "date": "21.03.26",
+            "home": "Stade Rochelais",
+            "away": "Section Paloise",
+            "score": "20-6",
+            "winner": "home",
+            "raw": "21.03.26 Stade Rochelais 20-6 Section Paloise"
+          },
+          {
+            "date": "30.11.25",
+            "home": "Section Paloise",
+            "away": "Stade Rochelais",
+            "score": "53-33",
+            "winner": "home",
+            "raw": "30.11.25 Section Paloise 53-33 Stade Rochelais"
+          },
+          {
+            "date": "07.06.25",
+            "home": "Section Paloise",
+            "away": "Stade Rochelais",
+            "score": "32-18",
+            "winner": "home",
+            "raw": "07.06.25 Section Paloise 32-18 Stade Rochelais"
+          },
+          {
+            "date": "21.09.24",
+            "home": "Stade Rochelais",
+            "away": "Section Paloise",
+            "score": "49-25",
+            "winner": "home",
+            "raw": "21.09.24 Stade Rochelais 49-25 Section Paloise"
+          }
+        ],
+        "last_h2h_date": "26.09.26",
+        "last_h2h_score": "39-17",
+        "last_h2h_home": "Section Paloise",
+        "last_h2h_away": "Stade Rochelais",
+        "form_advantage": true,
+        "home_season_form": [
+          "L",
+          "L",
+          "W",
+          "L",
+          "W"
+        ],
+        "away_season_form": [
+          "W",
+          "W",
+          "L",
+          "W",
+          "L"
+        ],
+        "season_home_form": [
+          "L",
+          "W",
+          "W"
+        ],
+        "season_away_form": [
+          "W",
+          "L",
+          "L"
+        ],
+        "home_season_match_count": 5,
+        "away_season_match_count": 5,
+        "season_match_count": 5,
+        "early_season": false,
+        "season_form_conflict": false,
+        "home_form_nf": [
+          "L",
+          "L",
+          "W",
+          "L",
+          "W"
+        ],
+        "away_form_nf": [
+          "W",
+          "W",
+          "L",
+          "W",
+          "L"
+        ],
+        "home_form_home_nf": [
+          "L",
+          "W",
+          "W",
+          "L",
+          "W"
+        ],
+        "away_form_away_nf": [
+          "W",
+          "L",
+          "L",
+          "L",
+          "W"
+        ],
+        "home_friendlies_excluded": 0,
+        "away_friendlies_excluded": 0,
+        "home_home_friendlies_excluded": 0,
+        "away_away_friendlies_excluded": 0,
+        "friendlies_excluded": 0,
+        "home_cup_form": [
+          "W"
+        ],
+        "away_cup_form": [
+          "L"
+        ],
+        "home_cup_competitions": [
+          "Puchar Europy Mistrzów Rugby (Europa)"
+        ],
+        "away_cup_competitions": [
+          "Puchar Europy Mistrzów Rugby (Europa)"
+        ],
+        "home_form_competitions": [
+          "Top 14 (Francja)",
+          "Puchar Europy Mistrzów Rugby (Europa)"
+        ],
+        "away_form_competitions": [
+          "Top 14 (Francja)",
+          "Puchar Europy Mistrzów Rugby (Europa)"
+        ],
+        "national_friendly": false,
+        "venue_form_source": "livesport_h2h_pages",
+        "away_advantage": true,
+        "forebet_home_prob": 46,
+        "forebet_draw_prob": 4,
+        "forebet_away_prob": 50
+      },
+      "enrichment_error": null
+    },
+    {
+      "league": "France - Top 14",
+      "match_url": "https://www.oddssafari.com/matches/rugby-union/france/top-14/lyon-rugby-vs-racing-92/56206147?MarketTypeID=1301",
+      "match_id": "56206147",
+      "sport_slug": "rugby-union",
+      "sport": "rugby",
+      "home_team": "Lyon Rugby",
+      "away_team": "Racing 92",
+      "event_date": "02/01",
+      "event_time": "15:35",
+      "outcome": "1",
+      "open_odds": 1.36,
+      "current_odds": 1.2,
+      "drop_pct": 12.0,
+      "max_odds": 1.3,
+      "sport_page_id": "130",
+      "notes": [],
+      "qualifies": false,
+      "skip_reason": "odds_out_of_range",
+      "dropped_outcome": "1",
+      "focus_team": "home",
+      "away_team_focus": false
+    },
+    {
+      "league": "International Clubs - United Rugby Championship",
+      "match_url": "https://www.oddssafari.com/matches/rugby-union/united-rugby-championship/leinster-vs-ulster/56206162?MarketTypeID=1301",
+      "match_id": "56206162",
+      "sport_slug": "rugby-union",
+      "sport": "rugby",
+      "home_team": "Leinster",
+      "away_team": "Ulster",
+      "event_date": "02/01",
+      "event_time": "19:45",
+      "outcome": "2",
+      "open_odds": 6.5,
+      "current_odds": 5.69,
+      "drop_pct": 12.0,
+      "max_odds": 6.0,
+      "sport_page_id": "130",
+      "notes": [],
+      "qualifies": false,
+      "skip_reason": "odds_out_of_range",
+      "dropped_outcome": "2",
+      "focus_team": "away",
+      "away_team_focus": true
+    }
+  ],
+  "qualified": [
+    {
+      "league": "France - Top 14",
+      "match_url": "https://www.oddssafari.com/matches/rugby-union/france/top-14/la-rochelle-vs-section-paloise/56206149?MarketTypeID=1301",
+      "match_id": "56206149",
+      "sport_slug": "rugby-union",
+      "sport": "rugby",
+      "home_team": "La Rochelle",
+      "away_team": "Section Paloise",
+      "event_date": "02/01",
+      "event_time": "13:30",
+      "outcome": "2",
+      "open_odds": 3.0,
+      "current_odds": 2.32,
+      "drop_pct": 23.0,
+      "max_odds": 2.39,
+      "sport_page_id": "130",
+      "notes": [],
+      "qualifies": true,
+      "skip_reason": null,
+      "dropped_outcome": "2",
+      "focus_team": "away",
+      "away_team_focus": true,
+      "odds_change": {
+        "prev_odds": 2.44,
+        "prev_seen_at": "2026-12-29T08:15:07+00:00",
+        "current_odds": 2.32,
+        "change_pct": -4.92,
+        "direction": "down",
+        "runs_seen": 3,
+        "first_odds": 2.53,
+        "first_seen_at": "2026-12-28T23:23:16+00:00",
+        "change_from_first_pct": -8.3
+      },
+      "enrichment_status": "enriched",
+      "livesport_url": "https://www.livesport.com/pl/mecz/rugby/section-paloise-G2QYSuX3/stade-rochelais-6o5WuRcP/?mid=SGIdJM4b",
+      "livesport_confidence": 1.0,
+      "enrichment": {
+        "home_team": "Stade Rochelais",
+        "away_team": "Section Paloise",
+        "match_time": "02.01.2027 13:30",
+        "sport": "rugby",
+        "league": null,
+        "h2h_count": 5,
+        "home_wins_in_h2h_last5": 2,
+        "away_wins_in_h2h_last5": 3,
+        "win_rate": 0.6,
+        "qualifies": true,
+        "home_form": [
+          "L",
+          "L",
+          "W",
+          "L",
+          "W"
+        ],
+        "away_form": [
+          "W",
+          "W",
+          "L",
+          "W",
+          "L"
+        ],
+        "home_form_overall": [
+          "L",
+          "L",
+          "W",
+          "L",
+          "W"
+        ],
+        "away_form_overall": [
+          "W",
+          "W",
+          "L",
+          "W",
+          "L"
+        ],
+        "home_form_home": [
+          "L",
+          "W",
+          "W",
+          "L",
+          "W"
+        ],
+        "away_form_away": [
+          "W",
+          "L",
+          "L",
+          "L",
+          "W"
+        ],
+        "home_odds": null,
+        "draw_odds": null,
+        "away_odds": null,
+        "forebet_prediction": "2",
+        "forebet_probability": 50.0,
+        "forebet_over_under": "Over 46.5",
+        "forebet_btts": null,
+        "forebet_exact_score": "26-27",
+        "forebet_avg_goals": 53.3,
+        "sofascore_home_win_prob": 51,
+        "sofascore_draw_prob": 3,
+        "sofascore_away_win_prob": 47,
+        "sofascore_total_votes": 273,
+        "h2h_last5": [
+          {
+            "date": "26.09.26",
+            "home": "Section Paloise",
+            "away": "Stade Rochelais",
+            "score": "39-17",
+            "winner": "home",
+            "raw": "26.09.26 Section Paloise 39-17 Stade Rochelais"
+          },
+          {
+            "date": "21.03.26",
+            "home": "Stade Rochelais",
+            "away": "Section Paloise",
+            "score": "20-6",
+            "winner": "home",
+            "raw": "21.03.26 Stade Rochelais 20-6 Section Paloise"
+          },
+          {
+            "date": "30.11.25",
+            "home": "Section Paloise",
+            "away": "Stade Rochelais",
+            "score": "53-33",
+            "winner": "home",
+            "raw": "30.11.25 Section Paloise 53-33 Stade Rochelais"
+          },
+          {
+            "date": "07.06.25",
+            "home": "Section Paloise",
+            "away": "Stade Rochelais",
+            "score": "32-18",
+            "winner": "home",
+            "raw": "07.06.25 Section Paloise 32-18 Stade Rochelais"
+          },
+          {
+            "date": "21.09.24",
+            "home": "Stade Rochelais",
+            "away": "Section Paloise",
+            "score": "49-25",
+            "winner": "home",
+            "raw": "21.09.24 Stade Rochelais 49-25 Section Paloise"
+          }
+        ],
+        "last_h2h_date": "26.09.26",
+        "last_h2h_score": "39-17",
+        "last_h2h_home": "Section Paloise",
+        "last_h2h_away": "Stade Rochelais",
+        "form_advantage": true,
+        "home_season_form": [
+          "L",
+          "L",
+          "W",
+          "L",
+          "W"
+        ],
+        "away_season_form": [
+          "W",
+          "W",
+          "L",
+          "W",
+          "L"
+        ],
+        "season_home_form": [
+          "L",
+          "W",
+          "W"
+        ],
+        "season_away_form": [
+          "W",
+          "L",
+          "L"
+        ],
+        "home_season_match_count": 5,
+        "away_season_match_count": 5,
+        "season_match_count": 5,
+        "early_season": false,
+        "season_form_conflict": false,
+        "home_form_nf": [
+          "L",
+          "L",
+          "W",
+          "L",
+          "W"
+        ],
+        "away_form_nf": [
+          "W",
+          "W",
+          "L",
+          "W",
+          "L"
+        ],
+        "home_form_home_nf": [
+          "L",
+          "W",
+          "W",
+          "L",
+          "W"
+        ],
+        "away_form_away_nf": [
+          "W",
+          "L",
+          "L",
+          "L",
+          "W"
+        ],
+        "home_friendlies_excluded": 0,
+        "away_friendlies_excluded": 0,
+        "home_home_friendlies_excluded": 0,
+        "away_away_friendlies_excluded": 0,
+        "friendlies_excluded": 0,
+        "home_cup_form": [
+          "W"
+        ],
+        "away_cup_form": [
+          "L"
+        ],
+        "home_cup_competitions": [
+          "Puchar Europy Mistrzów Rugby (Europa)"
+        ],
+        "away_cup_competitions": [
+          "Puchar Europy Mistrzów Rugby (Europa)"
+        ],
+        "home_form_competitions": [
+          "Top 14 (Francja)",
+          "Puchar Europy Mistrzów Rugby (Europa)"
+        ],
+        "away_form_competitions": [
+          "Top 14 (Francja)",
+          "Puchar Europy Mistrzów Rugby (Europa)"
+        ],
+        "national_friendly": false,
+        "venue_form_source": "livesport_h2h_pages",
+        "away_advantage": true,
+        "forebet_home_prob": 46,
+        "forebet_draw_prob": 4,
+        "forebet_away_prob": 50
+      },
+      "enrichment_error": null
+    }
+  ]
+}
